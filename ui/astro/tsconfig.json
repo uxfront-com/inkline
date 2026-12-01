@@ -1,6 +1,14 @@
 {
 	"extends": "../../tsconfig.json",
-	"include": ["src", "test", "*.styleframe.ts", ".styleframe/**/*.d.ts"],
+	"include": [
+		"src",
+		"test",
+		"*.styleframe.ts",
+		".styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`). Since tsdown 0.23, it writes the
+		// declarations through TypeScript Go, which builds only files inside a project.
+		"../components/dist/astro/*.ts"
+	],
 	"compilerOptions": {
 		"types": ["node"]
 	}

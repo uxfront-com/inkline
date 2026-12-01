@@ -59,7 +59,7 @@ catalog:
   "@typescript/typescript6": ^6.0.2
   "@unframework.dev/testing": 0.3.4
   "@unframework.dev/visual": 0.6.0
-  "@uxfront/layer-docs": ^0.10.0
+  "@uxfront/layer-docs": ^0.11.0
   "@uxfront/layer-ui": ^0.1.11
   "@uxfront/oxfmt-config": ^0.2.0
   "@uxfront/oxlint-config": ^0.2.0
