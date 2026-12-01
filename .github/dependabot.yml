@@ -3,12 +3,12 @@ updates:
   # npm packages across the pnpm workspace, catalogs included. A new release waits 3 days
   # before an update PR proposes it, and a new major waits 14 days. Each package goes into
   # the first group it matches: first-party packages at any update type, then third-party
-  # minors and patches, then third-party majors, so each week brings at most three PRs.
+  # minors and patches, then third-party majors, so each month brings at most three PRs.
   # @types/node majors are ignored.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 3
       semver-major-days: 14
