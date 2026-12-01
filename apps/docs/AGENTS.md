@@ -24,10 +24,12 @@ apps/docs/
 │   ├── components/
 │   │   ├── app/              # AppHeaderCTA, AppHeaderBody: the layer's header with the
 │   │   │                     # version select; VersionSelect (<AppVersionSelect>)
+│   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/site.ts          # DOCS_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
-│   └── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
+│   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
+│   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── scripts/fetch-history.mjs # before `nuxt generate`: unshallows the clone for the sitemap's dates
 ├── server/
@@ -36,8 +38,8 @@ apps/docs/
 │   ├── middleware/raw-markdown.ts  # /raw/<path>.md from each page's source; the layer
 │   │                               # serves the /raw/docs/<framework>/… twins from it
 │   └── lib/                  # headers, docs, raw, git (lastModified())
-├── test/                     # brand palette, embed helpers, versions, frameworks, git;
-│                             # site.build.test.ts after generate
+├── test/                     # brand palette, embed helpers, embedded example ids, versions,
+│                             # frameworks, git; site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
     └── docs/
@@ -51,8 +53,8 @@ apps/docs/
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, colour mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query.
-- **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the embed port, the Vercel rules, the Cloudflare config and all markdown under `content/`.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query.
+- **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
 
@@ -89,7 +91,20 @@ The Button page shows a code sample for each framework inside its slot:
 ::
 ````
 
-The pages show no live component yet. `unframework preview`, which renders the examples on every target, deploys as static sites of its own from `ui/components`, one with every target and one per framework ([its `AGENTS.md`](../../ui/components/AGENTS.md)), and no page embeds them.
+`unframework preview`, which renders the examples on every target, deploys as static sites of its own from `ui/components`, one with every target and one per framework ([its `AGENTS.md`](../../ui/components/AGENTS.md)). A page embeds one of its examples with `::inkline-example` (`app/components/content/InklineExample.vue`):
+
+```md
+::inkline-example{example="button/ButtonVariants" title="Button variants"}
+::
+```
+
+- `example` is the example's folder and name, `<component>/<Name>`, for `ui/components/src/components/<component>/examples/<Name>.example.uf.tsx`. `inkline-examples.test.ts` fails on an id with no such file.
+- `title` names the frame for screen readers, which read "Button variants, in Vue". The test fails without one.
+- `controls` shows the example's controls beside it, as a playground.
+- `height` is the frame's height in pixels until the example reports its own, 72 by default. Set it to the reported height on a tall example, so the page jumps less.
+- The default slot shows under the frame, like a `::framework-switcher` with the code. Nest the switcher with as many colons as the example.
+
+The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props. The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' colour mode by message, without a reload.
 
 ## Framework landing pages
 
@@ -127,8 +142,8 @@ pnpm --filter website dev   # nuxt dev with HMR
 
 ```bash
 pnpm --filter website generate     # static prerender → .output/public
-pnpm --filter website test         # source tests: the brand palette, the embed helpers, the versions,
-                                   # the landing pages' entries, the sitemap's Git dates
+pnpm --filter website test         # source tests: the brand palette, the embed helpers, the embedded
+                                   # example ids, the versions, the landing pages' entries, the sitemap's Git dates
 pnpm --filter website test:build   # after generate: the files the deploy needs, the Version select, no assistant,
                                    # framework URLs, titles, links, the sitemap, the markdown twins
                                    # and the landing pages with their share image
