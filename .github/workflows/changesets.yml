@@ -4,8 +4,9 @@
 #
 # The release itself runs in the shared workflow in uxfront-com/.github, pinned
 # by commit SHA. It opens or updates the "chore: update versions" PR while
-# changesets are pending. With `publish: false`, it never packs or publishes,
-# so merging that PR publishes nothing.
+# changesets are pending. Once that PR is merged, it builds, packs and
+# publishes every package whose version isn't on npm yet, then tags and
+# releases it.
 name: Changesets
 
 on:
@@ -23,9 +24,9 @@ permissions: {}
 
 jobs:
   release:
-    # A called workflow can only lower these. GitHub checks them against every
-    # job of the shared workflow, so its publish job's `id-token: write` must be
-    # granted here even though `publish: false` skips that job.
+    # A called workflow can only lower these. The shared workflow passes
+    # `id-token: write` on only to its publish job, which trades it with npm
+    # for a short-lived publish credential.
     permissions:
       contents: write
       pull-requests: write
@@ -33,6 +34,5 @@ jobs:
     uses: uxfront-com/.github/.github/workflows/release.yml@18a1d7cb1576c8053a80f3d166cfefecd470f5b3 # main
     with:
       build: pnpm run ci:prepublish
-      publish: false
       commit-message: "chore: update versions"
       pr-title: "chore: update versions"

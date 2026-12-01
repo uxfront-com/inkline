@@ -51,16 +51,34 @@ This PR accumulates until a maintainer is ready to release.
 
 ### Phase B — publish
 
-Merging the `chore: update versions` PR triggers the workflow again, which now sees no pending changesets but the bumped versions. Publishing is turned off for now: [`changesets.yml`](../.github/workflows/changesets.yml) passes `publish: false`, so the shared workflow skips its pack and publish jobs, and merging the PR publishes nothing.
+Merging the `chore: update versions` PR triggers the workflow again, which now sees no pending changesets but versions that aren't on npm yet. The shared workflow then runs two jobs:
 
-Until it's turned on, `npm publish` is a manual step a maintainer takes after merging the version PR:
+- **Pack** runs `pnpm run ci:prepublish` and packs each package to publish, with read-only access, so nothing the build runs ever sees the npm credential.
+- **Publish** publishes those tarballs, then pushes a git tag and a GitHub release for each package.
+
+Publishing uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers), so the workflow holds no `NPM_TOKEN`. The publish job trades GitHub's OIDC token for a short-lived npm credential, which npm only grants when the run matches a package's trusted publisher. Each published package has one that names:
+
+| Field       | Value                 |
+| ----------- | --------------------- |
+| Provider    | GitHub Actions        |
+| Repository  | `uxfront-com/inkline` |
+| Workflow    | `changesets.yml`      |
+| Environment | none                  |
+| Permission  | publish               |
+
+Keep the workflow's file name, since the trusted publisher names it: after a rename, the publish fails with a misleading E404. npm also needs each package's `repository.url` to match this repository exactly, so keep `repository` in every published `package.json` pointing at `git+https://github.com/uxfront-com/inkline.git`. Because the repository is public, npm adds a provenance attestation to every package it publishes this way.
+
+### Adding a new published package
+
+npm only lets you add a trusted publisher to a package that already exists. Before a new package's first release, a maintainer with publish rights on the `@inkline` scope claims the name once from their machine, then adds the trusted publisher:
 
 ```bash
-pnpm run ci:prepublish   # builds all packages
-pnpm exec changeset publish  # publishes everything with bumped versions
+npm publish <placeholder-dir>   # a package.json at 0.0.0 with a README, public access
+npm trust github @inkline/<name> --repository uxfront-com/inkline --file changesets.yml --allow-publish
+npm trust list @inkline/<name>  # check it
 ```
 
-To publish from CI, remove `publish: false` and add an npm [trusted publisher](https://docs.npmjs.com/trusted-publishers) to each package, naming this repository and the `changesets.yml` workflow. The publish job then gets a short-lived credential through OIDC, so the workflow uses no `NPM_TOKEN`. Keep the file's name, since the trusted publisher names it: after a rename, the publish fails with a misleading E404.
+Keep in mind that npm expires a new trusted publisher that hasn't published within two days, so add it when the release is ready to merge, not weeks before. The first changeset then takes the package past `0.0.0`, and CI publishes it from there.
 
 ## Versioning policy
 
@@ -78,7 +96,7 @@ Not currently configured. If we add a `next` / `canary` channel, it goes here.
 
 ## Manual publish (escape hatch)
 
-For one-off releases (e.g. CI down):
+For one-off releases, like when CI is down, a maintainer logged in to npm can publish from their machine. The packages won't carry provenance, so keep this for emergencies:
 
 ```bash
 git checkout main && git pull
