@@ -21,7 +21,7 @@
 		"ci:publish": "pnpm run ci:prepublish && changeset publish"
 	},
 	"devDependencies": {
-		"@changesets/cli": "^3.0.3",
+		"@changesets/cli": "^3.1.0",
 		"@uxfront/oxfmt-config": "catalog:",
 		"@uxfront/oxlint-config": "catalog:",
 		"@uxfront/typescript-config": "catalog:",
