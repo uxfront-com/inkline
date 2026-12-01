@@ -27,6 +27,7 @@ apps/docs/
 │   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
+│   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
 │   ├── data/site.ts          # DOCS_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
@@ -39,7 +40,7 @@ apps/docs/
 │   │                               # serves the /raw/docs/<framework>/… twins from it
 │   └── lib/                  # headers, docs, raw, git (lastModified())
 ├── test/                     # brand palette, embed helpers, embedded example ids, versions,
-│                             # frameworks, git; site.build.test.ts after generate
+│                             # frameworks, git, mark; site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
     └── docs/
@@ -124,7 +125,9 @@ The dates need the repository's history. `generate` runs `scripts/fetch-history.
 
 A shared link shows a 1200 × 630 image. The docs pages generate theirs with nuxt-og-image, at the size `ogImage.defaults` in `nuxt.config.ts` sets, since its own default is 1200 × 600.
 
-The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-colour PNG near 400 KB, so the current image is quantised at quality 75, with sharp's `png({ palette: true, quality: 75 })`, to 208 KB. `test:build` checks its size and the share tags on all eight pages.
+The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-colour PNG near 400 KB, so the current image is quantised at quality 60, with sharp's `png({ palette: true, quality: 60 })`, to 254 KB. `test:build` checks its size and the share tags on all eight pages.
+
+The homepage hero pours ink behind the Inkline logo: `ink({ mark: INKLINE_MARK })`, whose path and size are those of `.github/assets/logo-black.svg`, copied into `app/data/mark.ts`. `test/mark.test.ts` fails when the two differ, so copy the path over when the logo changes. The landing pages keep the plain pour.
 
 ## Version select
 

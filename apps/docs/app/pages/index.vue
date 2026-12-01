@@ -2,6 +2,7 @@
 import { corridor, ink, prism, stack, tokens } from "@uxfront/scene/formations";
 import { FRAMEWORKS } from "@uxfront/ui";
 
+import { INKLINE_MARK } from "~/data/mark";
 import { GITHUB_URL, SHARE_IMAGE, SITE_DESCRIPTION } from "~/data/site";
 
 useUxHead({
@@ -15,11 +16,12 @@ useUxHead({
 // The first framework's introduction: the homepage isn't under a framework.
 const docsUrl = docsPath("/getting-started");
 
-// The hero pours ink, then each chapter has a formation of its own: the prism's
-// seven rails are the seven framework packages, the token matrix is the
-// Styleframe theme, and the stack deals the same form onto seven cards.
+// The hero pours ink behind the Inkline mark (app/data/mark.ts), then each
+// chapter has a formation of its own: the prism's seven rails are the seven
+// framework packages, the token matrix is the Styleframe theme, and the stack
+// deals the same form onto seven cards.
 const scene = [
-	ink({ label: "Inkline" }),
+	ink({ label: "Inkline", mark: INKLINE_MARK }),
 	prism({ label: "Seven frameworks" }),
 	tokens({ label: "Styled with Styleframe", views: { desktop: { shift: [-0.42, 0.02] } } }),
 	stack({ label: "Accessible by default" }),
