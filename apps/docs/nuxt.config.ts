@@ -2,11 +2,21 @@ import { existsSync } from "node:fs";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { LANDING_PATHS } from "./app/data/frameworks";
+import { LANDING_FRAMEWORKS, LANDING_PATHS } from "./app/data/frameworks";
+import { MOVED_PAGES } from "./app/data/moved-pages";
 import { SITE_DESCRIPTION } from "./app/data/site";
 import { SECURITY_HEADERS } from "./server/lib/headers";
 
 const SITE_URL = "https://inkline.io";
+
+// Each moved docs page (app/data/moved-pages.ts) under each framework: the old
+// URL, then the page it now lives at.
+const MOVED_REDIRECTS = LANDING_FRAMEWORKS.flatMap(({ value }) =>
+	Object.entries(MOVED_PAGES).map(([from, to]): [string, string] => [
+		`/docs/${value}${from}`,
+		`/docs/${value}${to}`,
+	]),
+);
 
 // Docus reads the site URL from the environment: for canonical URLs, robots.txt
 // and llms.txt at build time, and for the sitemap when it's prerendered.
@@ -107,6 +117,11 @@ export default defineNuxtConfig({
 		"/docs": {
 			redirect: "/docs/react/getting-started",
 		},
+		// A page that moved for good, like a recipe page merged into its component's
+		// page, so old links land on the new one.
+		...Object.fromEntries(
+			MOVED_REDIRECTS.map(([from, to]) => [from, { redirect: { to, statusCode: 301 } }]),
+		),
 		// Hashed build assets never change, so cache them forever.
 		"/_nuxt/**": {
 			headers: { "cache-control": "public, max-age=31536000, immutable" },
@@ -129,9 +144,10 @@ export default defineNuxtConfig({
 			crawlLinks: true,
 			// The layer adds every docs page under each framework, with the markdown
 			// twin each one links to. llms.txt adds the framework-neutral twins it
-			// lists. /docs only redirects. Nothing links to the framework landing
-			// pages (/react to /astro, app/data/frameworks.ts), so they're listed here.
-			routes: ["/", "/docs", ...LANDING_PATHS],
+			// lists. /docs and the moved pages only redirect, so nothing links to
+			// them, and nothing links to the framework landing pages (/react to
+			// /astro, app/data/frameworks.ts) yet, so they're all listed here.
+			routes: ["/", "/docs", ...MOVED_REDIRECTS.map(([from]) => from), ...LANDING_PATHS],
 			failOnError: true,
 		},
 		vercel: {

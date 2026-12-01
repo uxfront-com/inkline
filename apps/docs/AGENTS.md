@@ -27,6 +27,7 @@ apps/docs/
 │   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
+│   ├── data/moved-pages.ts   # MOVED_PAGES: old docs paths that redirect to their new page
 │   ├── data/site.ts          # DOCS_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
@@ -45,20 +46,26 @@ apps/docs/
     └── docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support
-        ├── 03.components/       # .navigation.yml, 01.button
+        ├── 03.components/       # .navigation.yml, then one page per shipped component,
+        │                        # with its recipe in that page: 01.button
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
-                                 # @inkline/theme recipe, 01.button to 44.chat-message
+                                 # @inkline/theme recipe whose component hasn't shipped,
+                                 # 02.hamburger-menu to 44.chat-message
 ```
 
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, colour mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The moved pages' redirects in `nuxt.config.ts`, from `app/data/moved-pages.ts`, are local too.
 - **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
 
 Docus renders `content/docs/` under `/docs`, once for each framework: framework URLs are on (`frameworkUrls` in `nuxt.config.ts`, and "Framework URLs" in the [`@uxfront/layer-docs` README](https://www.npmjs.com/package/@uxfront/layer-docs)). The numeric prefixes order the sidebar and are stripped from the URL: `01.getting-started/01.installation.md` is served at `/docs/react/getting-started/installation`, `/docs/vue/getting-started/installation` and so on, and `00.index.md` at `/docs/<framework>/getting-started`. The unprefixed `/docs/getting-started/installation` isn't built, and `/docs` redirects to the first framework's introduction.
+
+Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colours, sizes, icons and accessibility, appear once. A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, its recipe page merges into the new component page in the same PR: delete the recipe page, add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new section. The Button page shows the result.
+
+Give every `::framework-switcher` on a component page all seven slots. A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README), so a recipe's Vue and React switcher stays out of the merged page.
 
 Each section folder has a `.navigation.yml` with its sidebar title and icon. There is no section registry: a section shows once its folder holds a page.
 
