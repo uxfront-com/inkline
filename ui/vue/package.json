@@ -2,6 +2,11 @@
 	"name": "@inkline/vue",
 	"version": "0.0.0",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "ui/vue"
+	},
 	"files": [
 		"dist"
 	],
