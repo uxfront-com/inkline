@@ -72,7 +72,7 @@ The URL decides the framework: `/docs/vue/components/button` shows the Vue slot 
 
 The Framework select above the sidebar (in the header's menu below 768px) goes to the same page under the framework the reader picks. localStorage only remembers the last pick. Each built page carries only its framework's slot. The seven frameworks, in Inkline's order, are `docsTheme.frameworks` in `app/app.config.ts`, and the first one, React, is the one `/docs` and the homepage link to: reorder the list, and change the `/docs` redirect in `nuxt.config.ts` with it.
 
-The Button page shows a code sample for each framework inside its slot:
+Each slot holds that framework's code, like the Button page's install command and usage sample:
 
 ````md
 ::framework-switcher
@@ -190,13 +190,12 @@ The `/` → `/llms.txt` negotiation is Vercel-only, so on Cloudflare `/` always 
 - The root `"@nuxt/vite-builder>vite"` override gives the Nuxt builder the vite range it declares, rather than the `catalog:` vite every other package gets. Keep its range on the vite line `@nuxt/vite-builder` declares for the Nuxt in the lockfile.
 - `buildDir` is pinned to `.nuxt` in `nuxt.config.ts`. Nuxt 4.6 otherwise moves `build` and `generate` to `node_modules/.cache/nuxt`, where the root type check can't see Nitro's auto-imports.
 - `ui.colors.primary: "purple"` resolves onto the purple scale in `app/app.css`, based on the brand mark's `#863bff`. Keep the two in step.
-- Only document real, shipped components. The Button page mirrors `ui/components`'s `IButton` examples, in `src/components/button/examples/`.
+- Only document real, shipped components. The Button page embeds `ui/components`'s `IButton` examples, from `src/components/button/examples/`, with `::inkline-example`.
 
 ## Known gaps
 
 - **Lighthouse accessibility:** the category only warns in `lighthouserc.mjs`, because three docs pages score 0.90 to 0.94: Docus's "Copy page" menu button has no accessible name, and the text of the warning callout is below 4.5:1 contrast.
 - **Lighthouse performance:** the category only warns in `lighthouserc.mjs`, because the docs pages score 0.78 to 0.81 on CI's runners, where they block the main thread for 0.85 to 1 second. Locally they score 0.98 or more. The homepage scores 0.95.
-- **Live examples:** the component pages show code, not rendered components, and don't embed the deployed preview.
 - **Agent discovery on a static host:** Docus's `nuxt-agent-discovery` prerenders `/openapi.json`, `/sitemap.md` and `/raw/index.md`, and gives every docs page a `<link rel="alternate" type="text/markdown">` to its URL plus `.md`. Only Vercel answers those `.md` URLs, through Docus's rewrites, so on Cloudflare they 404. `/openapi.json` also lists `/.well-known/api-catalog`, which isn't built, and mentions the MCP endpoint, which is off here. `agentDiscovery.robots.aiPolicy: false` in `nuxt.config.ts` keeps `robots.txt` as it was on Docus 5.13, with no `Content-Signal` line and no list of AI crawlers. Only what's prerendered survives on a static host, so check what these files claim when Docus is bumped.
 
 ## See also
