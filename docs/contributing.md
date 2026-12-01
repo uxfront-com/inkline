@@ -43,6 +43,14 @@ exists until a build has produced it, and both are gitignored. One `pnpm run bui
 The same applies after `pnpm run clean`, and after switching to a branch that adds a package or a
 recipe.
 
+### Make `git blame` skip the reformat
+
+The whole repository was reformatted with the shared `@uxfront/oxfmt-config` in one commit, listed in [`.git-blame-ignore-revs`](../.git-blame-ignore-revs). GitHub's blame view skips it already. To make your local `git blame` skip it too, run this once in your clone:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 ## Dev loops
 
 | Goal                                        | Command                                           | Notes                                                                                                                                                                                                         |
