@@ -11,14 +11,14 @@ ui/components/src/**/*.uf.tsx
         │  scripts/styleframe-types.ts, unframework build, then scripts/barrels.ts
         ▼
 ui/components/dist/<target>/   (index.ts: styled, headless.ts: headless)
-        │  each package's vite build (vite build && tsdown on Astro)
+        │  each package's vite build (vite build, tsdown and an import rewrite on Astro)
         ▼
 ui/<framework>/dist/           (the published entries: ., ./headless, ./css)
 ```
 
 1. **Compile.** `pnpm --filter @inkline/components build` first writes Styleframe's type declarations to `ui/components/.styleframe/` with [`scripts/styleframe-types.ts`](../ui/components/scripts/styleframe-types.ts), since they type `virtual:styleframe` for the type check and `unframework build` doesn't run Styleframe's plugin. Then it runs `unframework build`, which compiles every `.uf.tsx` under `src/` to each target's tree in `dist/<target>`, copies the plain `.ts` modules the sources import, like each family's `types.ts` and the generated `src/recipes.ts`, and writes a barrel, `index.ts`.
 2. **Split.** [`scripts/barrels.ts`](../ui/components/scripts/barrels.ts) splits each barrel into the two entries the packages ship: `index.ts` exports the components under a `styled/` directory, and `headless.ts` those under `headless/`. It fails on any other line.
-3. **Package.** Each `ui/<framework>` package keeps its Vite library build, with Styleframe's plugin, which serves `virtual:styleframe`, the recipes the components import. Its entries re-export the two files in `ui/components/dist/<framework>`, and its `./css` entry, where it has one, is the stylesheet Vite extracts from `virtual:styleframe.css`.
+3. **Package.** Each `ui/<framework>` package keeps its Vite library build, with Styleframe's plugin, which serves `virtual:styleframe`, the recipes the components import. Its entries re-export the two files in `ui/components/dist/<framework>`, and its `./css` entry, where it has one, is the stylesheet Vite extracts from `virtual:styleframe.css`. Astro's package ships the `.astro` files as they are, so its build also emits the recipes to `dist/styleframe.js` and points the components' imports there, as [`ui/astro/AGENTS.md`](../ui/astro/AGENTS.md) explains.
 
 The components' outputs import `virtual:styleframe` as written. Unframework passes it through for the recipe functions a `class` calls, so a recipe's props are typed from `src/recipes.ts`, which [`scripts/recipes.ts`](../ui/components/scripts/recipes.ts) generates from the `*.styleframe.ts` files.
 

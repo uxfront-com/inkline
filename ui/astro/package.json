@@ -28,7 +28,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build && tsdown"
+		"build": "vite build && tsdown && node scripts/recipe-imports.ts"
 	},
 	"dependencies": {
 		"@styleframe/runtime": "catalog:"
