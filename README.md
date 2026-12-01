@@ -1,6 +1,9 @@
 <p align="center">
     <a href="https://inkline.io/">
-        <img src="./apps/docs/public/favicon.svg" alt="Inkline" width=72 height=72>
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-white.svg">
+            <img src="./.github/assets/logo-black.svg" alt="Inkline" width=68 height=72>
+        </picture>
     </a>
 </p>
 
