@@ -99,12 +99,14 @@ The Button page shows a code sample for each framework inside its slot:
 ```
 
 - `example` is the example's folder and name, `<component>/<Name>`, for `ui/components/src/components/<component>/examples/<Name>.example.uf.tsx`. `inkline-examples.test.ts` fails on an id with no such file.
-- `title` names the frame for screen readers, which read "Button variants, in Vue". The test fails without one.
+- `title` names the frame, with the framework it shows: "Button variants, in Vue". The test fails without one.
 - `controls` shows the example's controls beside it, as a playground.
 - `height` is the frame's height in pixels until the example reports its own, 72 by default. Set it to the reported height on a tall example, so the page jumps less.
 - The default slot shows under the frame, like a `::framework-switcher` with the code. Nest the switcher with as many colons as the example.
 
-The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props. The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' colour mode by message, without a reload.
+The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props.
+
+The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' colour mode by message, without a reload.
 
 ## Framework landing pages
 
