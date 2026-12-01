@@ -170,13 +170,19 @@ describe("framework URLs", () => {
 		expect(read("docs.html")).toContain(`url=/docs/${FRAMEWORKS[0]}/getting-started"`);
 	});
 
-	// D7: links keep the framework.
+	// D7: links keep the framework. nuxt-schema-org names a page by its canonical
+	// URL in the JSON-LD graph, and a `noindex` copy is canonical at another
+	// framework's page, so a JSON-LD URL may also be the page's canonical, with or
+	// without a `#fragment`. Every other JSON-LD URL, and every href, keeps the rule.
 	it("links only to docs pages under a framework, and under the page's own", () => {
 		const offenders: Array<string> = [];
 		for (const file of htmlFiles()) {
 			const html = read(file);
 			const own = frameworkOf(file) ?? landingOf(file);
 			const prefix = own ? `/docs/${own}/` : new RegExp(`^/docs/(${FRAMEWORKS.join("|")})/`);
+			const allowed = (url: string) =>
+				typeof prefix === "string" ? url.startsWith(prefix) : prefix.test(url);
+			const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
 			// Canonical and alternate links are absolute, so this skips them.
 			const hrefs = [...html.matchAll(/href="(\/docs[^"]*)"/g)].map((match) => match[1]!);
 			const jsonLd = [
@@ -184,9 +190,13 @@ describe("framework URLs", () => {
 			].flatMap(([, json]) =>
 				[...json!.matchAll(/https:\/\/inkline\.io(\/docs[^"]*)/g)].map((match) => match[1]!),
 			);
-			for (const url of [...hrefs, ...jsonLd]) {
-				const ok = typeof prefix === "string" ? url.startsWith(prefix) : prefix.test(url);
-				if (!ok) {
+			for (const url of hrefs) {
+				if (!allowed(url)) {
+					offenders.push(`${file}: ${url}`);
+				}
+			}
+			for (const url of jsonLd) {
+				if (!allowed(url) && `${SITE_URL}${url.split("#")[0]}` !== canonical) {
 					offenders.push(`${file}: ${url}`);
 				}
 			}

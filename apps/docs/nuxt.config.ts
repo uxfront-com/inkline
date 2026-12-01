@@ -55,6 +55,14 @@ export default defineNuxtConfig({
 		enabled: false,
 	},
 
+	// Since Docus 5.14, nuxt-agent-discovery adds a `Content-Signal` line and a list
+	// of AI crawlers to robots.txt. Off, robots.txt stays as it was on Docus 5.13.
+	agentDiscovery: {
+		robots: {
+			aiPolicy: false,
+		},
+	},
+
 	docus: {
 		// The assistant answers from a server route, which a static host doesn't have.
 		// Off, its button stays out of the docs header even when the build can reach

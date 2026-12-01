@@ -180,7 +180,7 @@ The `/` → `/llms.txt` negotiation is Vercel-only, so on Cloudflare `/` always 
 - **Lighthouse accessibility:** the category only warns in `lighthouserc.mjs`, because three docs pages score 0.90 to 0.94: Docus's "Copy page" menu button has no accessible name, and the text of the warning callout is below 4.5:1 contrast.
 - **Lighthouse performance:** the category only warns in `lighthouserc.mjs`, because the docs pages score 0.78 to 0.81 on CI's runners, where they block the main thread for 0.85 to 1 second. Locally they score 0.98 or more. The homepage scores 0.95.
 - **Live examples:** the component pages show code, not rendered components, and don't embed the deployed preview.
-- **Agent discovery on a static host:** the lockfile holds Docus 5.13.0. Docus 5.14 adds `nuxt-agent-discovery` and a prerendered `/openapi.json` that describes each page's Markdown twin and the MCP endpoint, which is off here. Only what's prerendered survives on a static host, and its server routes are inert, so check what both claim when Docus is bumped.
+- **Agent discovery on a static host:** Docus's `nuxt-agent-discovery` prerenders `/openapi.json`, `/sitemap.md` and `/raw/index.md`, and gives every docs page a `<link rel="alternate" type="text/markdown">` to its URL plus `.md`. Only Vercel answers those `.md` URLs, through Docus's rewrites, so on Cloudflare they 404. `/openapi.json` also lists `/.well-known/api-catalog`, which isn't built, and mentions the MCP endpoint, which is off here. `agentDiscovery.robots.aiPolicy: false` in `nuxt.config.ts` keeps `robots.txt` as it was on Docus 5.13, with no `Content-Signal` line and no list of AI crawlers. Only what's prerendered survives on a static host, so check what these files claim when Docus is bumped.
 
 ## See also
 
