@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { LANDING_FRAMEWORKS } from "../app/data/frameworks.ts";
+import { MOVED_PAGES } from "../app/data/moved-pages.ts";
 
 /**
  * Checks the static site `nuxt generate` wrote to `.output/public`.
@@ -71,6 +72,19 @@ const htmlFiles = () =>
 /** The framework of a file under `docs/<framework>/`, if it's in one. */
 const frameworkOf = (file: string) =>
 	FRAMEWORKS.find((framework) => file.startsWith(`docs/${framework}/`));
+
+/**
+ * Whether a file is the redirect a moved page leaves under a framework
+ * (app/data/moved-pages.ts). It's recognised by the map, not by its content,
+ * so a real page that turns into a redirect by mistake still fails.
+ */
+const isMoved = (file: string) =>
+	FRAMEWORKS.some((framework) =>
+		Object.keys(MOVED_PAGES).some((from) => file === `docs/${framework}${from}.html`),
+	);
+
+/** Every built docs page under a framework, without the moved pages' redirects. */
+const docsPages = () => htmlFiles().filter((file) => frameworkOf(file) && !isMoved(file));
 
 /** The framework of a landing page, `<framework>.html` at the top level. */
 const landingOf = (file: string) => FRAMEWORKS.find((framework) => file === `${framework}.html`);
@@ -239,7 +253,7 @@ describe("framework URLs", () => {
 	});
 
 	it("names the framework in the title of every framework page", () => {
-		for (const file of htmlFiles().filter(frameworkOf)) {
+		for (const file of docsPages()) {
 			const title = read(file).match(/<title>([^<]*)<\/title>/)?.[1];
 			expect(title, file).toContain(LABELS[frameworkOf(file)!]);
 			expect(title, file).toMatch(/ - Inkline$/);
@@ -257,7 +271,7 @@ describe("framework URLs", () => {
 	// D10 (descriptions): the layer names the framework in the meta description of a framework
 	// page too, so each page's seven copies differ.
 	it("names the framework in the description of every framework page", () => {
-		for (const file of htmlFiles().filter(frameworkOf)) {
+		for (const file of docsPages()) {
 			const [description] = metaContent(read(file), "name", "description");
 			expect(description, file).toContain(LABELS[frameworkOf(file)!]);
 		}
@@ -265,7 +279,7 @@ describe("framework URLs", () => {
 
 	it("gives each copy of a docs page its own title and description", () => {
 		const pages = new Map<string, { titles: Set<string>; descriptions: Set<string> }>();
-		for (const file of htmlFiles().filter(frameworkOf)) {
+		for (const file of docsPages()) {
 			const page = file.slice(`docs/${frameworkOf(file)}/`.length);
 			const html = read(file);
 			const entry = pages.get(page) ?? { titles: new Set(), descriptions: new Set() };
@@ -295,16 +309,16 @@ describe("the sitemap", () => {
 			...htmlFiles()
 				.filter(landingOf)
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
-			...htmlFiles()
-				.filter((file) => frameworkOf(file) && !isNoindex(read(file)))
+			...docsPages()
+				.filter((file) => !isNoindex(read(file)))
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
 		// `/`, the seven landing pages, the six Getting started and Components pages
-		// under each of the seven frameworks, and the 45 recipe pages: the index and
-		// Chat Message under all seven, and the 43 with Vue and React examples only
+		// under each of the seven frameworks, and the 44 recipe pages: the index and
+		// Chat Message under all seven, and the 42 with Vue and React examples only
 		// under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(150);
+		expect(locs).toHaveLength(148);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -313,10 +327,36 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(150);
+		expect(urls).toHaveLength(148);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
+	});
+});
+
+// A page that moved, like a recipe page merged into its component's page,
+// redirects from its old URL under every framework (app/data/moved-pages.ts).
+describe("moved pages", () => {
+	const redirects = Object.entries(MOVED_PAGES).flatMap(([from, to]) =>
+		FRAMEWORKS.map((framework) => [`docs/${framework}${from}.html`, `/docs/${framework}${to}`]),
+	);
+
+	it.each(redirects)("redirects %s to %s", (file, to) => {
+		const html = read(file);
+		expect(html).toContain('http-equiv="refresh"');
+		expect(html).toContain(`url=${to}"`);
+		expect(html).not.toMatch(/<title>/);
+	});
+
+	it("redirects from no other docs page", () => {
+		const redirecting = docsPages().filter((file) => read(file).includes('http-equiv="refresh"'));
+		expect(redirecting).toEqual([]);
+	});
+
+	// The Button page holds its recipe, and every switcher on it has all seven
+	// slots, so no copy of it is noindex.
+	it.each(FRAMEWORKS)("keeps docs/%s/components/button.html indexed", (framework) => {
+		expect(isNoindex(read(`docs/${framework}/components/button.html`))).toBe(false);
 	});
 });
 

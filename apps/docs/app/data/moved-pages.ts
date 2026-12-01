@@ -1,0 +1,12 @@
+/**
+ * Docs pages that moved, as paths without a framework: the old path, then the
+ * page it redirects to. `nuxt.config.ts` redirects the old path under each
+ * framework, so old links keep working, and `test/site.build.test.ts` checks
+ * each redirect.
+ *
+ * When a recipe's component ships, its recipe page merges into the component
+ * page, and the old recipe path gets a line here.
+ */
+export const MOVED_PAGES: Record<string, string> = {
+	"/recipes/button": "/components/button",
+};
