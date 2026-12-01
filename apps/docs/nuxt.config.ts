@@ -144,10 +144,19 @@ export default defineNuxtConfig({
 			crawlLinks: true,
 			// The layer adds every docs page under each framework, with the markdown
 			// twin each one links to. llms.txt adds the framework-neutral twins it
-			// lists. /docs and the moved pages only redirect, so nothing links to
-			// them, and nothing links to the framework landing pages (/react to
-			// /astro, app/data/frameworks.ts) yet, so they're all listed here.
-			routes: ["/", "/docs", ...MOVED_REDIRECTS.map(([from]) => from), ...LANDING_PATHS],
+			// lists, but only if it renders before `/`: Nuxt Content hands them to
+			// the prerenderer in the response for `/`. So llms.txt comes first, where
+			// it starts before `/` however many routes follow. /docs and the moved
+			// pages only redirect, so nothing links to them, and nothing links to the
+			// framework landing pages (/react to /astro, app/data/frameworks.ts) yet,
+			// so they're all listed here.
+			routes: [
+				"/llms.txt",
+				"/",
+				"/docs",
+				...MOVED_REDIRECTS.map(([from]) => from),
+				...LANDING_PATHS,
+			],
 			failOnError: true,
 		},
 		vercel: {
