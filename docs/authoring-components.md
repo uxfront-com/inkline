@@ -88,8 +88,8 @@ export interface BadgeProps
 3. Add an example for each variant (below), and a test case for each component (below).
 4. Run `pnpm build`, `pnpm test:targets` and `pnpm visual` in `ui/components`, and `unframework check` to see every diagnostic.
 5. Add the new exports to each framework package's `test/api.json`: run `pnpm run build` from the repository's root, then `pnpm api:update` in `ui/components`, and read the diff.
-6. Add a changeset for each framework package before you open a PR. See [release-process.md](./release-process.md).
-7. Write the component's docs page in `apps/docs/content/docs/03.components/`, with its recipe in a "Build your own with the recipe" section, since each component has one page. If its recipe has a page in `04.recipes/`, merge that page into the new one in the same PR, and redirect the old URL, as [the docs site's guide](../apps/docs/AGENTS.md#docs-content) describes.
+6. Write the component's docs page in `apps/docs/content/docs/03.components/`, with its recipe in a "Build your own with the recipe" section, since each component has one page. If its recipe has a page in `04.recipes/`, merge that page into the new one in the same PR, and redirect the old URL, as [the docs site's guide](../apps/docs/AGENTS.md#docs-content) describes.
+7. Add a changeset for each framework package before you open a PR. See [release-process.md](./release-process.md).
 
 ## Examples
 

@@ -91,8 +91,8 @@ catalogs:
       specifier: ^0.11.0
       version: 0.11.0
     '@uxfront/layer-ui':
-      specifier: ^0.2.0
-      version: 0.2.0
+      specifier: ^0.2.1
+      version: 0.2.1
     '@uxfront/oxfmt-config':
       specifier: ^0.2.1
       version: 0.2.1
@@ -100,8 +100,8 @@ catalogs:
       specifier: ^0.2.0
       version: 0.2.0
     '@uxfront/scene':
-      specifier: ^0.6.0
-      version: 0.6.0
+      specifier: ^0.7.0
+      version: 0.7.0
     '@uxfront/site-checks':
       specifier: 0.1.1
       version: 0.1.1
@@ -109,8 +109,8 @@ catalogs:
       specifier: ^0.2.1
       version: 0.2.1
     '@uxfront/ui':
-      specifier: ^0.10.0
-      version: 0.10.0
+      specifier: ^0.10.1
+      version: 0.10.1
     '@uxfront/unframework':
       specifier: 0.6.2
       version: 0.6.2
@@ -253,13 +253,13 @@ importers:
         version: 0.11.0(7b6e2e5f0153ecc18a6f9057a61745c3)
       '@uxfront/layer-ui':
         specifier: 'catalog:'
-        version: 0.2.0(f6040f32386a918a35b27e971509ea11)
+        version: 0.2.1(f6040f32386a918a35b27e971509ea11)
       '@uxfront/scene':
         specifier: 'catalog:'
-        version: 0.6.0
+        version: 0.7.0
       '@uxfront/ui':
         specifier: 'catalog:'
-        version: 0.10.0(vue@3.5.46(@typescript/typescript6@6.0.2))
+        version: 0.10.1(vue@3.5.46(@typescript/typescript6@6.0.2))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.5.46(@typescript/typescript6@6.0.2))
@@ -8137,8 +8137,8 @@ packages:
       nuxt: ^4.5.0
       vue: ^3.5.0
 
-  '@uxfront/layer-ui@0.2.0':
-    resolution: {integrity: sha512-ADrJBT9gZOf4WI8pMoIgoZjNgir4MdqLYjgIUW+qJzf2Vw7FZ47cogYe/xW83mDOH1P/uKWe/CHogUHC0+mGHw==}
+  '@uxfront/layer-ui@0.2.1':
+    resolution: {integrity: sha512-KGl6pHFWdHc0B/5DzKf2jpE9dwaPUpwTTiRUQz/isc3r+0rovHai3AkhiZ8bIIhwvtyFbBn47YWeM9vHWGu2Mw==}
     peerDependencies:
       nuxt: ^4.5.0
       vue: ^3.5.0
@@ -8153,8 +8153,8 @@ packages:
     peerDependencies:
       oxlint: ^1.94.0
 
-  '@uxfront/scene@0.6.0':
-    resolution: {integrity: sha512-8AbVXP5VmeBjD7jY7AJXCns4ifTO8wLHW5IdveIIvKS2P7TrTBh1rpuFUESorsp+J5sdzIPBRF/P8SGmcOvecA==}
+  '@uxfront/scene@0.7.0':
+    resolution: {integrity: sha512-J7c/XkJ+fHZDurWbQuPnWFhOxkSeVHUp370O+G0sIDTYZz9oOoNCIvTX+lxjDgT42SnrQE5CMkPXNjNCr5Tbvw==}
 
   '@uxfront/site-checks@0.1.1':
     resolution: {integrity: sha512-o4VhBST5hangF++whY0WDIL22CbbMXzWoBGQVRzgFLRu/7+eK7oycLDSHauVV0cnmPDdDHzN039bNcgzjV17jA==}
@@ -8164,8 +8164,8 @@ packages:
   '@uxfront/typescript-config@0.2.1':
     resolution: {integrity: sha512-xzUC7ox/96VZjJZtGVFgHHrid+C/BOTqmJsz5/sGbUNmidgXj4xhUWyzvfFMhG4lPx4nY/QsRL6lMoiHz4J9ig==}
 
-  '@uxfront/ui@0.10.0':
-    resolution: {integrity: sha512-0GeY61iQW5IRWtlCMDnyrZdMBdj8LNSvJoinLdMyzm8tvn9KoP1ryuDTRfw2ub5TN6mfkC4J1kbOzGrNssJnyw==}
+  '@uxfront/ui@0.10.1':
+    resolution: {integrity: sha512-46ajl6Qoel9lzj2MX1hRUsc1rCl7cCAgeYJTg9BjiJDxp0THKpzYHSUFDHOQNU52RNuLQW5qegvE+cnXNV+BpQ==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -22610,7 +22610,7 @@ snapshots:
   '@uxfront/layer-docs@0.11.0(7b6e2e5f0153ecc18a6f9057a61745c3)':
     dependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@rspack/core@2.0.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.9)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0)))
-      '@uxfront/ui': 0.10.0(vue@3.5.46(@typescript/typescript6@6.0.2))
+      '@uxfront/ui': 0.10.1(vue@3.5.46(@typescript/typescript6@6.0.2))
       '@vueuse/core': 15.1.0(vue@3.5.46(@typescript/typescript6@6.0.2))
       docus: 5.15.1(70f4a3a4d6c0c04533044b884710fb60)
       jiti: 2.7.0
@@ -22750,12 +22750,12 @@ snapshots:
       - webpack
       - yup
 
-  '@uxfront/layer-ui@0.2.0(f6040f32386a918a35b27e971509ea11)':
+  '@uxfront/layer-ui@0.2.1(f6040f32386a918a35b27e971509ea11)':
     dependencies:
       '@nuxt/fonts': 1.2.1(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@nuxt/schema@4.7.0)(@rspack/core@2.0.8(@swc/helpers@0.5.23))(cac@7.1.1)(confbox@0.2.4)(db0@0.3.4(better-sqlite3@12.11.1))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.0)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(postcss@8.5.34)(rolldown@1.2.19)(rollup@4.68.9)(srvx@1.0.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0))
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@rspack/core@2.0.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.9)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0)))
-      '@uxfront/scene': 0.6.0
-      '@uxfront/ui': 0.10.0(vue@3.5.46(@typescript/typescript6@6.0.2))
+      '@uxfront/scene': 0.7.0
+      '@uxfront/ui': 0.10.1(vue@3.5.46(@typescript/typescript6@6.0.2))
       nuxt: 4.7.0(9706d642c31080216a1c74da6496dbf2)
       vue: 3.5.46(@typescript/typescript6@6.0.2)
     transitivePeerDependencies:
@@ -22819,15 +22819,15 @@ snapshots:
       - tsrs
       - vite-plus
 
-  '@uxfront/scene@0.6.0': {}
+  '@uxfront/scene@0.7.0': {}
 
   '@uxfront/site-checks@0.1.1': {}
 
   '@uxfront/typescript-config@0.2.1': {}
 
-  '@uxfront/ui@0.10.0(vue@3.5.46(@typescript/typescript6@6.0.2))':
+  '@uxfront/ui@0.10.1(vue@3.5.46(@typescript/typescript6@6.0.2))':
     dependencies:
-      '@uxfront/scene': 0.6.0
+      '@uxfront/scene': 0.7.0
       vue: 3.5.46(@typescript/typescript6@6.0.2)
 
   '@uxfront/unframework@0.6.2(0b806291c0e10c13c36ce3bed24dd966)':

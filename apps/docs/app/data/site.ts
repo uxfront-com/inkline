@@ -18,5 +18,5 @@ export const SHARE_IMAGE = {
 	path: "/share.png",
 	width: 1200,
 	height: 630,
-	alt: 'The Inkline homepage hero: the heading "One UI library for seven frameworks" and its summary, beside a cloud of coloured ink particles.',
+	alt: 'The Inkline homepage hero: the heading "One UI library for seven frameworks" and its summary, beside the Inkline cat-and-nib logo drawn in particles, with coloured ink flowing behind it.',
 };
