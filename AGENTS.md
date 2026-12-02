@@ -42,7 +42,7 @@ The gate is everything CI runs on a pull request that your machine can run. `pnp
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
 - CI shards the unit tests in two and uploads their coverage to Codecov.
-- Vercel and Cloudflare Workers Builds deploy a preview of the website for every PR, and Workers Builds one of each of the eight component previews.
+- Cloudflare Workers Builds builds the website (the `inkline` Worker) and the component preview (`inkline-preview`) for every PR, each as a check of its own.
 - `CI Success` collects every job, and it's the check `main` requires.
 - [`lighthouse.yml`](./.github/workflows/lighthouse.yml) audits the website each night, not on PRs ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "SEO and Lighthouse checks").
 
@@ -124,7 +124,7 @@ The website deploys to Vercel and Cloudflare Workers Builds ([`apps/docs/AGENTS.
 - **PRs merge by squash**, so the PR title becomes the commit.
 - **The PR body follows the [template](./.github/pull_request_template.md)**: Summary, Related issues, Type of change, Test plan and Checklist. A PR that rewrites `__expected__/` files with `--update` says why.
 - **`main` requires `CI Success`** and one code-owner approval, given after the last push.
-- **Bots comment on every PR:** Codecov (`codecov/patch` and `codecov/project`), Vercel and Workers Builds with the website's preview links, and Workers Builds for `inkline-preview` and each of the seven `inkline-preview-<framework>` Workers.
+- **Two deploy checks run beside CI:** `Workers Builds: inkline` and `Workers Builds: inkline-preview`. Neither is required, and a red one is a failed build of that Worker.
 
 ## Where to look next
 
