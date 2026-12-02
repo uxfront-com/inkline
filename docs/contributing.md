@@ -66,13 +66,13 @@ The full command surface for the root is in [`package.json`](../package.json) `s
 
 ## Before opening a PR
 
-Run the standard gate from the repo root:
+Run the gate from the repo root: the line in the root [`AGENTS.md`](../AGENTS.md) → "Commands" that ends with `# the gate`. It runs everything CI runs on a PR that your machine can run, and its core is:
 
 ```bash
 pnpm run ready
 ```
 
-This runs `pnpm run build && pnpm run check && pnpm run test`, then the components' `test:recipes`, `test:targets` (every case on every target, in Chromium and in a server render) and `api:check` (each framework package's API, compared with its `test/api.json`) — the same shape as CI. `pnpm run check` covers format (Oxfmt) + lint (OXLint, which also type-checks through `oxlint-tsgolint`). `test:targets` needs Playwright's Chromium: install it once with `pnpm --filter @inkline/components exec playwright install chromium`.
+This runs `pnpm run build && pnpm run check && pnpm run test`, then the components' `test:recipes`, `test:targets` (every case on every target, in Chromium and in a server render) and `api:check` (each framework package's API, compared with its `test/api.json`). The rest of the gate adds the type check, `visual`, the eight previews and the website, which CI also runs. `pnpm run check` covers format (Oxfmt) + lint (OXLint, which also type-checks through `oxlint-tsgolint`). `test:targets` needs Playwright's Chromium: install it once with `pnpm --filter @inkline/components exec playwright install chromium`.
 
 If you only need part of the gate while iterating, use `pnpm run check`, `pnpm run lint`, `pnpm run format:check`, `pnpm run check-types` or `pnpm run test` independently. CI runs the same commands with stricter flags — see below.
 
@@ -93,11 +93,11 @@ To run the real compiler against a single package, do it from inside that packag
 
 Three workflows live under [`.github/workflows/`](../.github/workflows/):
 
-- [`ci.yml`](../.github/workflows/ci.yml) — runs on every push to `main` and every PR. Granular parallel jobs: `build`, `build-website`, `lint`, `api-report` (the components' `api:check`, once per run), `typecheck`, `test`, `component-tests` (the components' `test:recipes` and `test:targets`, every case on every target) `visual` (`unframework visual`: every example on every target, compared with the reference target's capture) and `build-preview` (the components' build, then `preview:build` and each `preview:build:<framework>`, as Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers, with the sites kept as an artefact). `build-website`, `lint`, `api-report` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so that the job is the same command a contributor runs and cannot check against a stale `dist/`, and `component-tests`, `visual` and `build-preview` compile the components themselves, from source. A final `ci-success` job aggregates the status of every job and fails when any of them fails or is cancelled. PR runs are cancelled when a new push arrives on the same ref; main runs are not. So a PR commit that a newer push supersedes shows a red `CI Success`, which is expected: branch protection reads only the head commit.
+- [`ci.yml`](../.github/workflows/ci.yml) — runs on every push to `main` and every PR to `main`. Granular parallel jobs: `build`, `build-website`, `lint`, `api-report` (the components' `api:check`, once per run), `typecheck`, `test`, `component-tests` (the components' `test:recipes` and `test:targets`, every case on every target) `visual` (`unframework visual`: every example on every target, compared with the reference target's capture) and `build-preview` (the components' build, then `preview:build` and each `preview:build:<framework>`, as Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers, with the sites kept as an artefact). `build-website`, `lint`, `api-report` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so that the job is the same command a contributor runs and cannot check against a stale `dist/`, and `component-tests`, `visual` and `build-preview` compile the components themselves, from source. A final `ci-success` job aggregates the status of every job and fails when any of them fails or is cancelled. PR runs are cancelled when a new push arrives on the same ref; main runs are not. So a PR commit that a newer push supersedes shows a red `CI Success`, which is expected: branch protection reads only the head commit.
 - [`changesets.yml`](../.github/workflows/changesets.yml) — runs on push to `main`. Uses `changesets/action` to maintain a "chore: update versions" PR. See [release-process.md](./release-process.md).
 - [`lighthouse.yml`](../.github/workflows/lighthouse.yml) runs Lighthouse CI on the docs site each night, through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. A PR that changes it runs it once. Run it by hand from the Actions tab at any time. See [`apps/docs/AGENTS.md`](../apps/docs/AGENTS.md).
 
-CI uses Node 24. If you see local-only test passes / CI failures, first compare your local Node version against the workflow's `NODE_VERSION`.
+CI uses Node 24. If you see local-only test passes / CI failures, first compare your local Node version against [`.node-version`](../.node-version), which CI's shared setup action reads.
 
 ## Changesets
 
@@ -115,7 +115,7 @@ Full release flow: [release-process.md](./release-process.md).
 
 ## Pull requests
 
-Opening a PR fills in the [pull request template](../.github/pull_request_template.md); [`CODEOWNERS`](../.github/CODEOWNERS) auto-requests review. Keep PRs scoped, include a changeset when applicable, check that `pnpm run ready` passes locally, and write a commit message following [conventions.md](./conventions.md) → "Commit messages".
+Opening a PR fills in the [pull request template](../.github/pull_request_template.md); [`CODEOWNERS`](../.github/CODEOWNERS) auto-requests review. Keep PRs scoped, include a changeset when applicable, check that the gate passes locally, and write a commit message following [conventions.md](./conventions.md) → "Commit messages".
 
 If your change touches public API, build flow, repo conventions, or directory structure, **also update the relevant `AGENTS.md` and/or `docs/*.md`**. See [maintenance.md](./maintenance.md) for what counts as a "doc-touching" change.
 

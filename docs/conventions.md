@@ -81,7 +81,7 @@ Conventional commits with package-scoped names. Format:
 | `chore`    | Tooling, configs, dependencies                    |
 | `ci`       | CI workflow changes                               |
 
-Common scopes: `components`, `react`, `vue`, `svelte`, `solid`, `angular`, `qwik`, `astro`, `ci`.
+Scopes: `components`, `theme`, `website`, `ci`, `deps`, `release` and `adrs`, or a framework's name (`react`, `vue`, `svelte`, `solid`, `angular`, `qwik` or `astro`) for a change to one framework package. The root [`AGENTS.md`](../AGENTS.md) → "Commits and pull requests" holds the same list.
 
 Recent examples to follow:
 
