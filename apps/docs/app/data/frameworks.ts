@@ -33,7 +33,7 @@ export const LANDING_FRAMEWORKS: Array<LandingFramework> = [
 		install: "npm install @inkline/react",
 		stylesheet: "@inkline/react/css",
 		metaFramework: "Next.js",
-		peer: { name: "react", version: "18 or newer" },
+		peer: { name: "react", version: "19.2 or newer" },
 		example: {
 			title: "src/App.tsx",
 			code: `import { IButton } from "@inkline/react";
