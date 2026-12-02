@@ -10,7 +10,7 @@
 <h1 align="center">Inkline</h1>
 
 <p align="center">
-    Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro, each a native package for its framework, all themed from one Styleframe config.<br/><br/> Inkline is part of <a href="https://uxfront.com">UXFront</a>, written and maintained by <a href="https://github.com/alexgrozav">@alexgrozav</a>.
+    Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro. Each one is a native package for its framework, and one Styleframe config themes them all.<br/><br/> Inkline is part of <a href="https://uxfront.com">UXFront</a>, written and maintained by <a href="https://github.com/alexgrozav">@alexgrozav</a>.
     <br/>
     <br/>
     <br/>
@@ -76,8 +76,9 @@ around someone else's.
 
 ## Packages
 
-Install the package for your framework. Each one ships styled components and, under `/headless`,
-the same components with behaviour and accessibility but no styles.
+Install the package for your framework. Each one ships styled components from its root, and the
+same components under `/headless`, with their behaviour and accessibility but no styles, for when
+you bring your own.
 
 | Package                            | For                                               |
 | ---------------------------------- | ------------------------------------------------- |
@@ -96,36 +97,36 @@ Switch. You can try each one on all seven frameworks in the [preview](https://pr
 ## Status
 
 Inkline is being rebuilt on Unframework, and its first release is on its way to npm. Until then,
-the packages above hold a `0.0.0` placeholder. The `@inkline/inkline` package on npm is the
+the packages above hold a `0.0.0` placeholder, and the `@inkline/inkline` package on npm is the
 Vue-only Inkline 4, from before the rebuild. Watch this repository to hear about
 each release, and read the [documentation](https://inkline.io/docs/) as it grows.
 
 ## Part of UXFront
 
-Inkline is one of the [UXFront](https://uxfront.com) projects, which share one foundation:
+Inkline is one of the [UXFront](https://uxfront.com) projects, and it builds on the other three:
 
-- [Open Components](https://opencomponents.dev): the standard for perfect UI components.
+- [Open Components](https://opencomponents.dev): the guidelines every Inkline component follows.
 - [Unframework](https://unframework.dev): the compiler that speaks seven UI frameworks.
-- [Styleframe](https://styleframe.dev): the styling engine.
+- [Styleframe](https://styleframe.dev): the styling engine behind the recipes that give each component its look.
 
 The [UXFront vision](https://github.com/uxfront-com/.github/blob/main/VISION.md) says how the
 projects fit together and which one owns what.
 
 ## Bugs and feature requests
 
-Found a bug, or have an idea for a component? Please first search for existing and closed issues.
-If your problem or idea is not addressed yet,
-[please open a new issue](https://github.com/uxfront-com/inkline/issues/new/choose).
+If you've found a bug or have an idea for a component, search the open and closed issues first.
+If nobody has raised it yet,
+[open a new issue](https://github.com/uxfront-com/inkline/issues/new/choose).
 
 ## Contributing
 
-Please read through our [contributing guide](./docs/contributing.md). There you can find how the
-monorepo is laid out, how to add or change a component and how releases work. If you're an agent,
-start with [`AGENTS.md`](./AGENTS.md). Run `pnpm run ready` before you open a pull request, since
-it's the same build, check and test gate as CI. Everyone taking part in the project agrees to
-follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
+Start with our [contributing guide](./docs/contributing.md). It takes you from a fresh clone to a
+pull request, and links to the guides on adding a component and on releases. If you're an agent,
+start with [`AGENTS.md`](./AGENTS.md). Before you open a pull request, run the gate, the line in
+`AGENTS.md` that ends with `# the gate`, since it runs everything CI runs that your machine can.
+Everyone taking part in the project agrees to follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
 
-Thanks goes to these [wonderful people](https://github.com/uxfront-com/inkline/graphs/contributors)!
+Thank you to [everyone who has contributed](https://github.com/uxfront-com/inkline/graphs/contributors).
 
 ## Creator
 
@@ -134,8 +135,8 @@ Thanks goes to these [wonderful people](https://github.com/uxfront-com/inkline/g
 - <https://github.com/alexgrozav>
 - <https://uxfront.com>
 
-If you use Inkline in your daily work and feel that it has made your life easier, please consider
-sponsoring me on [GitHub Sponsors](https://github.com/sponsors/alexgrozav). 💖
+If Inkline saves you time in your daily work, you can support Alex on
+[GitHub Sponsors](https://github.com/sponsors/alexgrozav).
 
 ## Copyright
 

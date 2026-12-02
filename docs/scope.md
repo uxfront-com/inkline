@@ -1,6 +1,6 @@
 # Scope
 
-What Inkline ships today, and what it leaves to the projects it builds on. It lists boundaries, not a backlog: roadmap discussion happens in GitHub issues.
+This page says what Inkline ships today, and what it leaves to the projects it builds on. Use it to tell where a request belongs. It lists boundaries, not a backlog, and we discuss the roadmap in GitHub issues.
 
 ## What ships today
 

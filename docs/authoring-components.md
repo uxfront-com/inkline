@@ -1,8 +1,8 @@
 # Authoring components
 
-How to add or change an Inkline component. Every component is a `.uf.tsx` file in [`ui/components/`](../ui/components/), which [Unframework](https://unframework.dev) compiles to all seven frameworks.
+This guide shows you how to add or change an Inkline component. Every component is a `.uf.tsx` file in [`ui/components/`](../ui/components/), which [Unframework](https://unframework.dev) compiles to all seven frameworks.
 
-This page covers where the files live, how a component is put together and how to test it. For the language itself, its props, state, models, slots and events, read [Unframework's documentation](https://unframework.dev/docs). For how the packages are built, read [architecture.md](./architecture.md).
+You'll see where the files live, how a component is put together and how to test it. For the language, with its props, state, models, slots and events, read [Unframework's documentation](https://unframework.dev/docs). For how the packages are built, read [architecture.md](./architecture.md).
 
 ## Where components live
 
@@ -19,12 +19,12 @@ ui/components/
 
 [`ui/components/src/components/badge/`](../ui/components/src/components/badge/) is the pattern to copy.
 
-The split between `headless/` and `styled/` is deliberate:
+We split each family into `headless/` and `styled/` on purpose:
 
 - **Headless** components define structure, slots, props, models and events, with no design tokens and no recipe classes. They're the behaviour and accessibility a consumer can style their own way.
 - **Styled** components compose the headless ones and give each the class its recipe returns.
 
-Consumers of `@inkline/{react,vue,…}` import the styled components from the package's root, and the headless ones from `/headless`.
+People who install `@inkline/{react,vue,…}` import the styled components from the package's root, and the headless ones from `/headless`, so they can pick the look we ship or bring their own.
 
 ## A minimal component
 
@@ -64,7 +64,7 @@ export default function IBadge({ label, color, variant, size }: BadgeProps) {
 }
 ```
 
-A headless root carries no class of its own when a styled component passes it a recipe, since the recipe's class already includes the component's name.
+A headless root carries no class when a styled component passes it a recipe, since the recipe's class already includes the component's name.
 
 ## Props types
 
@@ -127,7 +127,7 @@ A spec checks the component's ARIA tree with `toHaveAriaTree`, axe-core with `to
 
 - **Only a component with one root element takes what it doesn't declare.** A parent's attributes, DOM listeners, `class`, `style` and `ref` fall through to that element. A component whose root is a fragment or several elements, like `IInputControlBase`, gets none of them, so give it a prop for everything it must receive. [Unframework's fallthrough page](https://unframework.dev/docs/components/fallthrough) has the rules.
 - **Form state is a model, not an attribute.** Bind a control's `value` or `checked` with `v-model`, never as an attribute.
-- **React fires a checkbox's or a radio's `change` from the click itself,** before a click handler can cancel it. A read-only control that cancels its click must also put back any value the change writes, as `ICheckboxControlBase` and `IRadioGroup` do.
+- **React fires a checkbox's or a radio's `change` from the click,** before a click handler can cancel it. A read-only control that cancels its click must also put back any value the change writes, as `ICheckboxControlBase` and `IRadioGroup` do.
 - **Default-slot presence doesn't work on Angular and Qwik.** Render a default slot, or give it a fallback, but don't test whether it's filled. A named slot works everywhere.
 
 `pnpm exec unframework explain <code>` explains a diagnostic.
