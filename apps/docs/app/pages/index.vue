@@ -16,12 +16,18 @@ useUxHead({
 // The first framework's introduction: the homepage isn't under a framework.
 const docsUrl = docsPath("/getting-started");
 
-// The hero pours ink behind the Inkline mark (app/data/mark.ts), then each
-// chapter has a formation of its own: the prism's seven rails are the seven
-// framework packages, the token matrix is the Styleframe theme, and the stack
-// deals the same form onto seven cards.
+// The hero pours ink behind the Inkline mark (app/data/mark.ts), a solid that
+// turns on its reflection, framed on desktop about a fifth shorter than ink's
+// default so it stays clear of the copy. Then each chapter has a formation of
+// its own: the prism's seven rails are the seven framework packages, the token
+// matrix is the Styleframe theme, and the stack deals the same form onto seven
+// cards.
 const scene = [
-	ink({ label: "Inkline", mark: INKLINE_MARK }),
+	ink({
+		label: "Inkline",
+		mark: { ...INKLINE_MARK, depth: 0.3 },
+		views: { desktop: { span: [4.25, 2.75] } },
+	}),
 	prism({ label: "Seven frameworks" }),
 	tokens({ label: "Styled with Styleframe", views: { desktop: { shift: [-0.42, 0.02] } } }),
 	stack({ label: "Accessible by default" }),

@@ -134,9 +134,11 @@ The dates need the repository's history. `generate` runs `scripts/fetch-history.
 
 A shared link shows a 1200 × 630 image. The docs pages generate theirs with nuxt-og-image, at the size `ogImage.defaults` in `nuxt.config.ts` sets, since its own default is 1200 × 600.
 
-The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-colour PNG near 400 KB, so the current image is quantised at quality 60, with sharp's `png({ palette: true, quality: 60 })`, to 254 KB. `test:build` checks its size and the share tags on all eight pages.
+The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-colour PNG near 400 KB, so the current image is quantised at quality 60, with sharp's `png({ palette: true, quality: 60 })`, to 239 KB. `test:build` checks its size and the share tags on all eight pages.
 
-The homepage hero pours ink behind the Inkline logo: `ink({ mark: INKLINE_MARK })`, whose path and size are those of `.github/assets/logo-black.svg`, copied into `app/data/mark.ts`. `test/mark.test.ts` fails when the two differ, so copy the path over when the logo changes. The landing pages keep the plain pour.
+The homepage hero pours ink behind the Inkline logo, which stands as a solid on its reflection and turns slowly: `ink({ mark: { ...INKLINE_MARK, depth: 0.3 }, views: { desktop: { span: [4.25, 2.75] } } })`. The `depth` gives the logo its thickness, and the desktop span, larger than `ink`'s default of `[3.4, 2.2]`, draws it about a fifth shorter, clear of the copy. Phones keep `ink`'s default view.
+
+`INKLINE_MARK`'s path and size are those of `.github/assets/logo-black.svg`, copied into `app/data/mark.ts`. `test/mark.test.ts` fails when the two differ, so copy the path over when the logo changes. The landing pages keep the plain pour.
 
 ## Version select
 
