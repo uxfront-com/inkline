@@ -60,13 +60,13 @@ catalog:
   "@unframework.dev/testing": 0.3.4
   "@unframework.dev/visual": 0.6.0
   "@uxfront/layer-docs": ^0.11.0
-  "@uxfront/layer-ui": ^0.2.1
+  "@uxfront/layer-ui": ^0.2.2
   "@uxfront/oxfmt-config": ^0.2.1
   "@uxfront/oxlint-config": ^0.2.0
-  "@uxfront/scene": ^0.7.0
+  "@uxfront/scene": ^0.8.0
   "@uxfront/site-checks": 0.1.1
   "@uxfront/typescript-config": ^0.2.1
-  "@uxfront/ui": ^0.10.1
+  "@uxfront/ui": ^0.10.2
   "@uxfront/unframework": 0.6.2
   "@vitejs/plugin-react": ^6.1.1
   "@vitejs/plugin-vue": ^6.0.11
