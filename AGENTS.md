@@ -43,7 +43,7 @@ The gate is everything CI runs on a pull request that your machine can run. `pnp
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
 - CI shards the unit tests in two and uploads their coverage to Codecov.
 - Cloudflare Workers Builds builds the website (the `inkline` Worker) and the component preview (`inkline-preview`) for every PR, each as a check of its own.
-- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
+- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other six jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
 - [`lighthouse.yml`](./.github/workflows/lighthouse.yml) audits the website each night, not on PRs ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "SEO and Lighthouse checks").
 
 While you work, run the part of the gate you need:

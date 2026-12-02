@@ -18,15 +18,21 @@ permissions:
 
 jobs:
   # Decides whether this change can change any job's result, through the shared changes action
-  # (uxfront-com/.github, README, "Changes action"). The jobs below run unless it says `false`,
-  # which it does for the Version Packages pull request and for a change that touches only
-  # changesets, changelogs and `version` fields. It's a job, not an `on.<event>.paths` filter,
-  # because a workflow a path filter skips never reports `CI Success`, so the pull request
-  # would wait for it for ever.
+  # (uxfront-com/.github, README, "Changes action"). It has two outputs, and a gated job runs unless
+  # its output says `false`. It's a job, not an `on.<event>.paths` filter, because a workflow a path
+  # filter skips never reports `CI Success`, so the pull request would wait for it for ever.
+  #
+  # - `source` is `false` for the Version Packages pull request and for a change that touches only
+  #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
+  #   Tests skip with `build`.
+  # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
+  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website and API
+  #   Report gate on it as well as on `build`. Lint and Unit Tests still run on a guide-only
+  #   change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
   # a status function, a job skips whenever any job above it failed, so the jobs after `build` check
-  # `needs.build.result` themselves. They skip with `build`, which carries the `source` gate.
+  # `needs.build.result` themselves.
   changes:
     name: Changes
     runs-on: ubuntu-latest
@@ -35,6 +41,7 @@ jobs:
       contents: read
     outputs:
       source: ${{ steps.changes.outputs.source }}
+      code: ${{ steps.code.outputs.source }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -43,13 +50,42 @@ jobs:
           fetch-depth: 0
 
       # `**`: every file counts. oxfmt checks every Markdown, YAML and JSON file, and agents-check
-      # reads the docs, so nearly every file can change a result. The action takes no exclusions,
-      # and a list of folders would quietly skip the suite for a folder added later.
+      # reads the docs, so nearly every file can change a result. A list of folders would quietly
+      # skip the suite for a folder added later.
       - name: Changes
         id: changes
-        uses: uxfront-com/.github/.github/actions/changes@3e78f1f7d85d696f051a5deb47aa0438f6c7fe6e # main
+        uses: uxfront-com/.github/.github/actions/changes@1a457d6d6d3b49101ee4de8ce70dc1643e37ca8b # main
         with:
           paths: "**"
+
+      # The same, but for the jobs that read no guide. A guide is a Markdown file at the root, in
+      # `docs/` or in an agent's folder, the issue templates and the README logos, or the `AGENTS.md`
+      # or `README.md` of a package under `apps/*`, `ui/` or `tooling/`. The folders' globs name a
+      # file type, so a script added there still runs the suite. A guide anywhere else, like in a new
+      # top-level folder or in `apps/docs/content/`, where a Markdown file becomes a page, runs it too.
+      # No heavy job reads these files: the website renders only `apps/docs/content/`, oxlint reads
+      # only JS and TS, and the one test that reads `.github/assets/` runs in Unit Tests.
+      - name: Changes outside the guides
+        id: code
+        uses: uxfront-com/.github/.github/actions/changes@1a457d6d6d3b49101ee4de8ce70dc1643e37ca8b # main
+        with:
+          paths: "**"
+          ignore: |
+            *.md
+            docs/**/*.md
+            .claude/**/*.md
+            .cursor/**/*.mdc
+            .aiassistant/**/*.md
+            .context/**/*.md
+            .github/*.md
+            .github/ISSUE_TEMPLATE/**
+            .github/assets/**
+            apps/*/AGENTS.md
+            apps/*/README.md
+            ui/**/AGENTS.md
+            ui/**/README.md
+            tooling/**/AGENTS.md
+            tooling/**/README.md
 
   build:
     name: Build Packages
@@ -84,8 +120,8 @@ jobs:
   build-website:
     name: Build Website
     runs-on: ubuntu-latest
-    needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: [changes, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -172,8 +208,8 @@ jobs:
   api-report:
     name: API Report
     runs-on: ubuntu-latest
-    needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: [changes, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -203,7 +239,7 @@ jobs:
     name: Type Check
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.source != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -270,7 +306,7 @@ jobs:
     name: Component Tests
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.source != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -296,7 +332,7 @@ jobs:
     name: Visual
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.source != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -332,7 +368,7 @@ jobs:
     name: Build Preview
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.source != 'false' }}
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
