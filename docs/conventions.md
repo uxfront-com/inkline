@@ -1,24 +1,26 @@
 # Conventions
 
-Repo-wide conventions for code, tests, files, and commits. This document is a pointer to canonical sources wherever possible — when in doubt, check the config file referenced here rather than this page.
+These are the conventions the whole repository follows for code, tests, files and commits. Most of them live in a config file, and this page points you to that file instead of copying what it says, so when you're in doubt, trust the file over this page.
 
 ## Tooling
+
+Each concern has one tool, set up in one place:
 
 | Concern                 | Tool                      | Configured in                                                                                                               |
 | ----------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Package manager         | pnpm 11.x                 | [`package.json`](../package.json) `packageManager` field                                                                    |
-| Node runtime            | Node ≥24                  | [`package.json`](../package.json) `engines.node`                                                                            |
+| Node runtime            | Node 24 or later          | [`package.json`](../package.json) `engines.node`                                                                            |
 | Workspace layout        | pnpm workspaces           | [`pnpm-workspace.yaml`](../pnpm-workspace.yaml)                                                                             |
 | Task runner             | Turbo                     | root [`turbo.json`](../turbo.json)                                                                                          |
 | Build / dev / test      | Vite, Vitest, tsdown      | per-package [`vite.config.ts`](../ui/react/vite.config.ts), and [`tsdown.config.ts`](../ui/astro/tsdown.config.ts) on Astro |
 | Linter                  | OXLint (`pnpm run lint`)  | root [`oxlint.config.ts`](../oxlint.config.ts), which extends `@uxfront/oxlint-config/vue`                                  |
 | Formatter               | Oxfmt (`pnpm run format`) | root [`oxfmt.config.ts`](../oxfmt.config.ts), which spreads `@uxfront/oxfmt-config`                                         |
-| Type checker            | `pnpm run typecheck`      | root [`tsconfig.json`](../tsconfig.json) + per-package extensions — never bare `tsc` from the root                          |
+| Type checker            | `pnpm run typecheck`      | root [`tsconfig.json`](../tsconfig.json) and each package's own, never a bare `tsc` from the root                           |
 | Test runner             | Vitest                    | per-package `vite.config.ts` `test` section                                                                                 |
-| Versioning / publishing | Changesets                | [`.changeset/config.json`](../.changeset/config.json) — see [release-process.md](./release-process.md)                      |
+| Versioning / publishing | Changesets                | [`.changeset/config.json`](../.changeset/config.json), as [release-process.md](./release-process.md) explains               |
 | Component previews      | `unframework preview`     | [`ui/components/unframework.config.ts`](../ui/components/unframework.config.ts)                                             |
 
-ESLint and Prettier are **not** used. Their config schemas appear in the catalog because some framework plugins (Vue, Svelte, Angular, Astro, Solid, Qwik) ship ESLint configs as transitive deps — we do not invoke them.
+We don't use ESLint or Prettier. Some framework plugins, for Vue, Svelte, Angular, Astro, Solid and Qwik, ship ESLint configs as transitive dependencies, and we never run them.
 
 ## Workspace layout
 
@@ -28,44 +30,48 @@ ui/        single-source components + 7 generated framework packages
 apps/      docs website
 ```
 
-See [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) for the authoritative glob list and [AGENTS.md](../AGENTS.md) for orientation. A `tools/*` slot exists in the workspace globs but has no packages today.
+[`pnpm-workspace.yaml`](../pnpm-workspace.yaml) holds the full list of globs, and the root [AGENTS.md](../AGENTS.md) explains what each folder is. The globs also hold a `tools/*` slot, with no packages in it today.
 
 ## File naming
 
-| Pattern          | Where                                 | Meaning                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `*.uf.tsx`       | `ui/components/src/components/**`     | Authored Inkline component. Unframework compiles it to all seven framework targets.                                                                                                                                    |
-| `*.test.ts`      | colocated next to source              | Vitest test for the adjacent module. Tests never live in a separate `tests/` directory, except the component cases in `ui/components/test/` and the tests of each framework package's build in `ui/<framework>/test/`. |
-| `*.test.ts`      | `ui/components/test/<family>/<case>/` | A component case's spec, through `@unframework.dev/testing`. `test:targets` runs it on every target.                                                                                                                   |
-| `__snapshots__/` | colocated                             | Vitest snapshot files.                                                                                                                                                                                                 |
-| `dist/`          | `ui/<framework>/dist/`                | **Auto-generated**: the package's library build of Unframework's output in `ui/components/dist/<framework>/`. Never hand-edit.                                                                                         |
-| `.styleframe/`   | `ui/<framework>/.styleframe/`         | **Auto-generated** style artifacts. Never hand-edit.                                                                                                                                                                   |
-| `dist/`          | per-package                           | Build output. Never hand-edit.                                                                                                                                                                                         |
+Each file pattern has one meaning:
+
+| Pattern          | Where                                 | Meaning                                                                                                                                                                                                                                                                         |
+| ---------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.uf.tsx`       | `ui/components/src/components/**`     | Authored Inkline component. Unframework compiles it to all seven framework targets.                                                                                                                                                                                             |
+| `*.test.ts`      | colocated next to source              | Test for the adjacent module, run by Vitest, or by `node --test` in `ui/components/scripts/`. Tests never live in a separate `tests/` directory, except the component cases in `ui/components/test/` and the tests of each framework package's build in `ui/<framework>/test/`. |
+| `*.test.ts`      | `ui/components/test/<family>/<case>/` | A component case's spec, through `@unframework.dev/testing`. `test:targets` runs it on every target.                                                                                                                                                                            |
+| `__snapshots__/` | colocated                             | Vitest snapshot files.                                                                                                                                                                                                                                                          |
+| `dist/`          | `ui/<framework>/dist/`                | **Auto-generated**: the package's library build of Unframework's output in `ui/components/dist/<framework>/`. Never hand-edit.                                                                                                                                                  |
+| `.styleframe/`   | `ui/<framework>/.styleframe/`         | **Auto-generated** style artefacts. Never hand-edit.                                                                                                                                                                                                                            |
+| `dist/`          | per-package                           | Build output. Never hand-edit.                                                                                                                                                                                                                                                  |
 
 ## Test layout
 
-Tests live next to their source as `<file>.test.ts`. Examples:
+Tests live next to their source as `<file>.test.ts`. For example:
 
-- [`ui/components/scripts/recipes.test.ts`](../ui/components/scripts/recipes.test.ts) is colocated with `recipes.ts`.
-- [`ui/components/scripts/barrels.test.ts`](../ui/components/scripts/barrels.test.ts) is colocated with `barrels.ts`.
+- [`ui/components/scripts/recipes.test.ts`](../ui/components/scripts/recipes.test.ts) sits beside `recipes.ts`.
+- [`ui/components/scripts/barrels.test.ts`](../ui/components/scripts/barrels.test.ts) sits beside `barrels.ts`.
 
-Run all tests with `pnpm run test` from the repo root, and a single package's tests with `pnpm --filter <pkg> test`, which runs `vitest run`. Coverage uses `@vitest/coverage-v8`.
+You run every test with `pnpm run test` from the repository's root, and one package's tests with `pnpm --filter <pkg> test`, which runs `vitest run`. Coverage comes from `@vitest/coverage-v8`.
 
-**Exception: the component tests.** `ui/components` runs its tests with Unframework, which runs Vitest in Chromium on every target. Each component's case is a directory under [`ui/components/test/`](../ui/components/test/), with its spec, a harness parent and its expectations, and `test:targets` runs them, not `test`. See [`ui/components/AGENTS.md`](../ui/components/AGENTS.md).
+**Exception: the component tests.** `ui/components` runs its tests with Unframework, which runs Vitest in Chromium on every target. Each component's case is a directory under [`ui/components/test/`](../ui/components/test/), with its spec, a harness parent and its expectations, and you run them with `test:targets`, not with `test`. See [`ui/components/AGENTS.md`](../ui/components/AGENTS.md).
 
 **Exception: the framework packages.** Each framework package keeps its API report (`test/api.json`) and the tests of its build in [`ui/<framework>/test/`](../ui/react/test/), since they test the package's build, not one module. `pnpm --filter @inkline/components api:check` checks the reports. See [`ui/react/AGENTS.md`](../ui/react/AGENTS.md).
 
 ## Code style
 
-- TypeScript everywhere. No JavaScript source.
-- Oxfmt is authoritative — do not configure editor formatters that disagree. Run `pnpm run format` before you commit, since CI's Lint job runs `pnpm run format:check`.
-- The lint config in [`oxlint.config.ts`](../oxlint.config.ts) extends `@uxfront/oxlint-config/vue`, the config the other uxfront repositories share, and enables `typeAware: true, typeCheck: true`. Each rule it turns off has its reason in a comment above it. Lint failures are CI-blocking.
-- No `console.log` in shipped code (lint will catch it).
-- Public APIs are explicitly typed at the boundary (no inferred return types on exported functions).
+The code follows five rules:
+
+- You write TypeScript everywhere, and there's no JavaScript source.
+- Oxfmt has the last word on formatting, so don't set up editor formatters that disagree with it. Run `pnpm run format` before you commit, since CI's Lint job runs `pnpm run format:check`.
+- The lint config in [`oxlint.config.ts`](../oxlint.config.ts) extends `@uxfront/oxlint-config/vue`, the config the other UXFront repositories share, and sets `typeAware: true, typeCheck: true`. Each rule it turns off has its reason in a comment above it. A lint failure fails CI.
+- Keep `console.log` out of shipped code, since the linter flags it as an error.
+- Public APIs are typed explicitly at the boundary, with no inferred return types on exported functions.
 
 ## Commit messages
 
-Conventional commits with package-scoped names. Format:
+Commits are Conventional Commits, with the name of the package they change as the scope. The format is:
 
 ```
 <type>(<scope>): <subject>
@@ -75,29 +81,29 @@ Conventional commits with package-scoped names. Format:
 | ---------- | ------------------------------------------------- |
 | `feat`     | New user-facing capability or public API addition |
 | `fix`      | Bug fix                                           |
-| `refactor` | Internal restructure with no behavior change      |
+| `refactor` | Internal restructure with no behaviour change     |
 | `docs`     | Documentation only                                |
-| `test`     | Test additions / changes only                     |
+| `test`     | Test additions or changes only                    |
 | `chore`    | Tooling, configs, dependencies                    |
 | `ci`       | CI workflow changes                               |
 
-Scopes: `components`, `theme`, `website`, `ci`, `deps`, `release` and `adrs`, or a framework's name (`react`, `vue`, `svelte`, `solid`, `angular`, `qwik` or `astro`) for a change to one framework package. The root [`AGENTS.md`](../AGENTS.md) → "Commits and pull requests" holds the same list.
+The scopes are `components`, `theme`, `website`, `ci`, `deps`, `release` and `adrs`, or a framework's name (`react`, `vue`, `svelte`, `solid`, `angular`, `qwik` or `astro`) for a change to one framework package. The root [`AGENTS.md`](../AGENTS.md), "Commits and pull requests", holds the same list.
 
-Recent examples to follow:
+Here are a few from the history to follow:
 
 - `fix(components): write styleframe's type declarations in the build`
 - `feat(ci): expand CI workflow with granular jobs and app builds`
-- `fix(ci): ignore auto-generated .styleframe files`
+- `docs(website): merge the button recipe page into the button page`
 
 ## Changesets
 
-Any change that affects a published package's behavior, API, or types **requires a changeset**. Add one with `pnpm changeset` before opening a PR. See [release-process.md](./release-process.md) for the full flow and for which packages are excluded from publishing.
+Any change to a published package's behaviour, API or types **needs a changeset**. Add one with `pnpm changeset` before you open a PR. You'll find the whole flow in [release-process.md](./release-process.md), along with the packages that aren't published.
 
 ## Archived code
 
-`.old/` contains the v0 codebase, kept for reference only. Do not link into it from docs, do not import from it, do not edit it.
+`.old/` holds the v0 codebase, kept for reference only, so don't link to it from the docs, import from it or edit it.
 
 ## See also
 
-- [contributing.md](./contributing.md) — dev workflow.
-- [maintenance.md](./maintenance.md) — how we keep these conventions documented and current.
+- [contributing.md](./contributing.md): the dev workflow.
+- [maintenance.md](./maintenance.md): how we keep these conventions written down and current.

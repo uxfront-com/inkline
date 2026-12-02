@@ -2,7 +2,7 @@
 
 Inkline is a UI library in seven frameworks. Each component is written once as a `.uf.tsx` file in [`ui/components`](../ui/components/), and [Unframework](https://unframework.dev) compiles it to idiomatic React, Vue 3, Svelte 5, Solid, Angular, Qwik and Astro components, styled with [Styleframe](https://github.com/styleframe-dev/styleframe). No Inkline runtime ships in the output.
 
-This page explains how a component goes from its source to the seven packages, and how it's tested. For practical authoring guidance, see [authoring-components.md](./authoring-components.md). [ADR-012](./adrs/012-components-compile-with-unframework.md) records the decision.
+This page follows a component from its source to the seven packages, and shows how it's tested. To write one, read [authoring-components.md](./authoring-components.md). [ADR-012](./adrs/012-components-compile-with-unframework.md) records the decision.
 
 ## High-level flow
 
@@ -16,7 +16,7 @@ ui/components/dist/<target>/   (index.ts: styled, headless.ts: headless)
 ui/<framework>/dist/           (the published entries: ., ./headless, ./css)
 ```
 
-1. **Compile.** `pnpm --filter @inkline/components build` first writes Styleframe's type declarations to `ui/components/.styleframe/` with [`scripts/styleframe-types.ts`](../ui/components/scripts/styleframe-types.ts), since they type `virtual:styleframe` for the type check and `unframework build` doesn't run Styleframe's plugin. Then it runs `unframework build`, which compiles every `.uf.tsx` under `src/` to each target's tree in `dist/<target>`, copies the plain `.ts` modules the sources import, like each family's `types.ts` and the generated `src/recipes.ts`, and writes a barrel, `index.ts`.
+1. **Compile.** `pnpm --filter @inkline/components build` first writes Styleframe's type declarations to `ui/components/.styleframe/` with [`scripts/styleframe-types.ts`](../ui/components/scripts/styleframe-types.ts), since they type `virtual:styleframe` for the type check and `unframework build` doesn't run Styleframe's plugin. Then it runs `unframework build`, which compiles every `.uf.tsx` under `src/` to each target's tree in `dist/<target>`. It also copies the plain `.ts` modules the sources import, like each family's `types.ts` and the generated `src/recipes.ts`, and writes a barrel, `index.ts`.
 2. **Split.** [`scripts/barrels.ts`](../ui/components/scripts/barrels.ts) splits each barrel into the two entries the packages ship: `index.ts` exports the components under a `styled/` directory, and `headless.ts` those under `headless/`. It fails on any other line.
 3. **Package.** Each `ui/<framework>` package keeps its Vite library build, with Styleframe's plugin, which serves `virtual:styleframe`, the recipes the components import. Its entries re-export the two files in `ui/components/dist/<framework>`, and its `./css` entry, where it has one, is the stylesheet Vite extracts from `virtual:styleframe.css`. Astro's package ships the `.astro` files as they are, so its build also emits the recipes to `dist/styleframe.js` and points the components' imports there, as [`ui/astro/AGENTS.md`](../ui/astro/AGENTS.md) explains.
 
@@ -33,17 +33,17 @@ The components' outputs import `virtual:styleframe` as written. Unframework pass
 | `@inkline/agents-check` (private)                      | Checks that every relative link in the contributor docs resolves                   |
 | `website` (`apps/docs`)                                | The documentation site                                                             |
 
-Inkline's own compiler packages were removed once the components moved to Unframework.
+Inkline's compiler packages were removed once the components moved to Unframework.
 
 ## Testing
 
-Four checks cover the components:
+Five checks cover the components:
 
 - **`pnpm --filter @inkline/components test:targets`** runs `unframework test`: every case under [`ui/components/test/`](../ui/components/test/) on every target, in Chromium and in a server render. A case's spec mounts a component, or a harness parent that fills its slots or binds its models, acts through `view.user` and checks the ARIA tree, axe-core and the component's own states. Each `expectParity` compares the target's DOM, ARIA tree, steps, geometry and pixels with what Vue, the reference, wrote under the case's `__expected__/`.
 - **`pnpm --filter @inkline/components visual`** runs `unframework visual`: every `*.example.uf.tsx` on every target, with its geometry and pixels compared with Vue's in the same run.
 - **`pnpm --filter @inkline/components test:recipes`** checks that `src/recipes.ts` is current and that the barrel split and the API report's diff work.
 - **`pnpm --filter @inkline/components api:check`** builds each framework package's API report from its build, the names each entry exports and each component's props, models and events, with its selector on Angular, and compares it with the committed [`test/api.json`](../ui/react/test/api.json). When one differs, it prints the lines that differ and fails. CI runs it once, in the API Report job, and `api:update` writes the reports again ([ADR-013](./adrs/013-api-reports-are-checked-once.md)).
-- **`pnpm --filter @inkline/angular test`** loads the built `dist/` and checks that every exported component is compiled with all its inputs, and server-renders a styled and a headless button from it, since a component Analog's plugin skips still builds ([`ui/angular/AGENTS.md`](../ui/angular/AGENTS.md)). React's and Solid's `test` check from their builds that a model's callback reports only the component's own changes.
+- **`pnpm --filter @inkline/angular test`** loads the built `dist/` and checks that every exported component is compiled with all its inputs. It also server-renders a styled and a headless button from it, since a component Analog's plugin skips still builds ([`ui/angular/AGENTS.md`](../ui/angular/AGENTS.md)). React's and Solid's `test` check from their builds that a model's callback reports only the component's own changes.
 
 `pnpm --filter @inkline/components dev` runs `unframework preview`, which shows every example and component on every target side by side. `pnpm --filter @inkline/components preview:build` writes the same preview as a static site, and `preview:build:<framework>` writes one framework's preview. Cloudflare Workers Builds deploys the first to the `inkline-preview` Worker and each framework's to `inkline-preview-<framework>`, so each framework has a URL of its own ([`ui/components/AGENTS.md`](../ui/components/AGENTS.md)).
 
