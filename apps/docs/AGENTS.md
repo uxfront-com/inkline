@@ -114,7 +114,7 @@ Each slot holds that framework's code, like the Button page's install command an
 - `height` is the frame's height in pixels until the example reports its own, 72 by default. Set it to the reported height on a tall example, so the page jumps less.
 - The default slot shows under the frame, like a `::framework-switcher` with the code. Nest the switcher with as many colons as the example.
 
-The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props.
+The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. That's the deployed preview at `https://preview.inkline.io`, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props.
 
 The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' colour mode by message, without a reload.
 

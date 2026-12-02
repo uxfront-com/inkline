@@ -53,6 +53,18 @@ pnpm api:update     # writes each framework package's test/api.json from its bui
 
 `test:targets` and `visual` drive Playwright's Chromium: install it once with `pnpm exec playwright install chromium`. When a component's output changes on purpose, run `pnpm test:targets --update`, then review every file it writes under `test/*/*/__expected__/`. Those files are what every target is held to.
 
+While you work on one family, narrow the run:
+
+```bash
+pnpm test:targets -- test/button                   # one family's cases on every target
+pnpm test:targets --target react -- test/button    # the same, on one target
+pnpm test:targets --update -- test/button          # rewrite one family's expectations
+pnpm visual --target react                         # one target's examples, compared with the reference
+```
+
+- `--update` refuses to run while `CI` is set ("CI never writes artefacts"), so unset it for an update.
+- A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
+
 ## Examples and the preview
 
 Each `examples/<Example>.example.uf.tsx` takes no props, and its default export carries a doc comment with the family's category, like `/** @category Components/Actions/Button */`. The preview groups the examples by it, and takes each title from the file name without the family's name, so `ButtonColors` is `Colors`. The comment's text, if any, is the description the preview shows, and `@title` and `@order` override the title and the place in the list. Unframework's [preview page](https://unframework.dev/docs/tooling/preview) has the rules.
@@ -65,6 +77,8 @@ Each `examples/<Example>.example.uf.tsx` takes no props, and its default export 
 | `inkline-preview-<framework>` | One target                | `ui/<framework>/wrangler.json`, like [React's](../react/wrangler.json) | `pnpm preview:build:<framework>` |
 
 The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. Each Worker serves `main` at `https://<worker>.<subdomain>.workers.dev`, on the Cloudflare account's `workers.dev` subdomain, so React's preview is at `https://inkline-preview-react.<subdomain>.workers.dev`. Each config lives in its framework's package so that its Workers Builds project needs no `--config`: its root directory is `ui/<framework>`, and its `assets.directory` points back to `ui/components/preview-<framework>`. CI's `Build Preview` job builds all eight sites the same way on every pull request.
+
+To look at one example on one target, build that framework's preview, serve `preview-<framework>/` statically and open `embed.html?example=src/components/<family>/examples/<Example>&target=<framework>` under it, like `embed.html?example=src/components/button/examples/ButtonDefault&target=react`. `pnpm visual` writes its report to `.unframework/visual/report.html`.
 
 This package has no `test` script, so the repository's `pnpm run test` doesn't run the browser tests. `pnpm run ready` runs `test:recipes`, `test:targets` and `api:check` after it.
 
@@ -92,10 +106,23 @@ Props types live in each family's `types.ts`, a plain module every output copies
 2. Add a case under `test/<name>/` for each component, with a harness parent where a slot or a model needs one. A harness parent never takes a component's file name.
 3. Add the component to each framework package's `test/api.json` with `pnpm api:update`, after a build, and add a changeset for the seven packages.
 
+## Accessibility baseline
+
+Every component clears this:
+
+- **Reach for a native semantic element first** (`<button>`, `<input>`, `<a href>`, `<nav>`, `<dialog>`, `<label>`). Native gives you role, keyboard operability, and focus for free. Use `<div role="…">` only when no native element fits.
+- When a native element doesn't fit, **follow the WAI-ARIA Authoring Practices (APG) pattern** for that widget — its required roles, states, properties, and keyboard map.
+- **Reflect state in ARIA**: `disabled`/`aria-disabled`, `aria-busy` (loading), `aria-invalid` (invalid), plus widget states where they apply (`aria-expanded`, `aria-selected`, `aria-checked`, `aria-pressed`, `aria-current`).
+- **Hide decorative nodes** from the a11y tree: `aria-hidden="true"` on spinners and icons that merely duplicate adjacent text.
+- **Accessible name**: every interactive control has one — a visible `<label for>`/`id`, `aria-label`, or `aria-labelledby`. Icon-only controls require `aria-label`.
+- **Keyboard + focus**: all interactions operable by keyboard per the APG key bindings (Enter/Space to activate, arrows for composite widgets, Escape to dismiss). Preserve a visible focus indicator; never strip the outline without a replacement. Logical tab order; manage focus for overlays/menus.
+- **Motion**: gate animations behind `prefers-reduced-motion` in the styleframe layer.
+
 ## Pitfalls
 
 - **Don't edit `dist/`, `src/recipes.ts` or `.styleframe/`.** They're generated. `pnpm build` writes `.styleframe/` first, because `tsconfig.json` types `virtual:styleframe` only through it, so the sources type-check only after a build.
 - **A target difference is a failing test, not a flake.** Unframework compares every target with the reference, Vue. Fix the source, or record the difference in Unframework.
+- **Style through the Styleframe recipes and tokens**, with no hardcoded values, so every target and theme gets the same design.
 - **`virtual:styleframe` needs Styleframe's plugin in the consumer's Vite config.** The framework packages and `unframework.config.ts` set it up.
 
 ## See also
