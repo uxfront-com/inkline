@@ -18,5 +18,8 @@ export default defineConfig({
 		// `apps/docs/app/data/frameworks.ts` copies this page's code blocks for the framework landing
 		// pages, and `apps/docs/test/frameworks.test.ts` checks that the page still contains each copy.
 		"apps/docs/content/docs/01.getting-started/01.installation.md",
+		// Changesets writes every changelog, and nobody edits one by hand. CI skips the Version Packages
+		// pull request that adds them, so Lint would first see one on a later pull request it didn't change.
+		"**/CHANGELOG.md",
 	],
 });
