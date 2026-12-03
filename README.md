@@ -1,19 +1,10 @@
-<p align="center">
-    <a href="https://inkline.io/">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-white.svg">
-            <img src="./.github/assets/logo-black.svg" alt="Inkline" width=68 height=72>
-        </picture>
-    </a>
-</p>
+# Inkline
 
-<h1 align="center">Inkline</h1>
+Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro. Each one is a native package for its framework, and one Styleframe config themes them all.
+
+Inkline is part of [UXFront](https://uxfront.com), written and maintained by [@alexgrozav](https://github.com/alexgrozav).
 
 <p align="center">
-    Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro. Each one is a native package for its framework, and one Styleframe config themes them all.<br/><br/> Inkline is part of <a href="https://uxfront.com">UXFront</a>, written and maintained by <a href="https://github.com/alexgrozav">@alexgrozav</a>.
-    <br/>
-    <br/>
-    <br/>
     <a href="https://inkline.io">
         <img src="./apps/docs/public/share.png" width="1009" alt="Inkline - One UI library for seven frameworks" />
     </a>
@@ -123,9 +114,11 @@ If nobody has raised it yet,
 Start with our [contributing guide](./docs/contributing.md). It takes you from a fresh clone to a
 pull request, and links to the release guide. To add or change a component, read
 [`docs/authoring-components.md`](./docs/authoring-components.md). If you're an agent, start with
-[`AGENTS.md`](./AGENTS.md). Before you open a pull request, run the gate, the line in `AGENTS.md`
-that ends with `# the gate`, since it runs everything CI runs that your machine can. Everyone taking
-part in the project agrees to follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
+[`AGENTS.md`](./AGENTS.md).
+
+Before you open a pull request, run the gate, the line in `AGENTS.md` that ends with `# the gate`,
+since it runs everything CI runs that your machine can. Everyone taking part in the project agrees
+to follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
 
 Thank you to [everyone who has contributed](https://github.com/uxfront-com/inkline/graphs/contributors).
 
