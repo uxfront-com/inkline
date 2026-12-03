@@ -21,7 +21,7 @@ Some requests belong to the projects Inkline builds on, so we route them there:
 
 - **The compiler.** [Unframework](https://unframework.dev) compiles every component, so a missing primitive, a new target or a wrong output for one framework is an Unframework change. Inkline's own compiler was removed when the components moved to Unframework, and [ADR-012](./adrs/012-components-compile-with-unframework.md) records why.
 - **The styling engine.** Tokens, utilities, modifiers and themes come from [Styleframe](https://github.com/styleframe-dev/styleframe), so a new kind of token or utility is a Styleframe change. The components' recipes live in `@inkline/theme`, built on Styleframe's tokens, utilities and `createUseRecipe`.
-- **A runtime layer.** No Inkline runtime ships in the output. Each component is plain code for its framework, so a request for shared runtime behaviour across frameworks needs a design first.
+- **A runtime layer.** No Inkline runtime ships in the output. Each component is plain code for its framework, so a request for shared runtime behavior across frameworks needs a design first.
 
 ## See also
 

@@ -43,7 +43,7 @@ Each file pattern has one meaning:
 | `*.test.ts`      | `ui/components/test/<family>/<case>/` | A component case's spec, through `@unframework.dev/testing`. `test:targets` runs it on every target.                                                                                                                                                                            |
 | `__snapshots__/` | colocated                             | Vitest snapshot files.                                                                                                                                                                                                                                                          |
 | `dist/`          | `ui/<framework>/dist/`                | **Auto-generated**: the package's library build of Unframework's output in `ui/components/dist/<framework>/`. Never hand-edit.                                                                                                                                                  |
-| `.styleframe/`   | `ui/<framework>/.styleframe/`         | **Auto-generated** style artefacts. Never hand-edit.                                                                                                                                                                                                                            |
+| `.styleframe/`   | `ui/<framework>/.styleframe/`         | **Auto-generated** style artifacts. Never hand-edit.                                                                                                                                                                                                                            |
 | `dist/`          | per-package                           | Build output. Never hand-edit.                                                                                                                                                                                                                                                  |
 
 ## Test layout
@@ -81,7 +81,7 @@ Commits are Conventional Commits, with the name of the package they change as th
 | ---------- | ------------------------------------------------- |
 | `feat`     | New user-facing capability or public API addition |
 | `fix`      | Bug fix                                           |
-| `refactor` | Internal restructure with no behaviour change     |
+| `refactor` | Internal restructure with no behavior change      |
 | `docs`     | Documentation only                                |
 | `test`     | Test additions or changes only                    |
 | `chore`    | Tooling, configs, dependencies                    |
@@ -97,7 +97,7 @@ Here are a few from the history to follow:
 
 ## Changesets
 
-Any change to a published package's behaviour, API or types **needs a changeset**. Add one with `pnpm changeset` before you open a PR. You'll find the whole flow in [release-process.md](./release-process.md), along with the packages that aren't published.
+Any change to a published package's behavior, API or types **needs a changeset**. Add one with `pnpm changeset` before you open a PR. You'll find the whole flow in [release-process.md](./release-process.md), along with the packages that aren't published.
 
 ## Archived code
 

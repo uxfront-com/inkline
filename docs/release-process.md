@@ -15,7 +15,7 @@ The framework packages (`@inkline/react`, `@inkline/vue`, …) hold generated co
 
 ## Adding a changeset
 
-Add a changeset whenever your change affects a published package's behaviour, public API or types:
+Add a changeset whenever your change affects a published package's behavior, public API or types:
 
 ```bash
 pnpm changeset
@@ -29,7 +29,7 @@ The CLI asks you to:
 
 It writes a markdown file in [`.changeset/`](../.changeset/), which you commit with your code change. The summary is what appears in `CHANGELOG.md`, so write it for the people who install the package, not for the diff.
 
-An internal refactor that doesn't change behaviour, public API or generated output needs no changeset.
+An internal refactor that doesn't change behavior, public API or generated output needs no changeset.
 
 ## Release flow
 

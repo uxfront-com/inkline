@@ -77,7 +77,7 @@ around someone else's.
 ## Packages
 
 Install the package for your framework. Each one ships styled components from its root, and the
-same components under `/headless`, with their behaviour and accessibility but no styles, for when
+same components under `/headless`, with their behavior and accessibility but no styles, for when
 you bring your own.
 
 | Package                            | For                                               |
@@ -121,10 +121,11 @@ If nobody has raised it yet,
 ## Contributing
 
 Start with our [contributing guide](./docs/contributing.md). It takes you from a fresh clone to a
-pull request, and links to the guides on adding a component and on releases. If you're an agent,
-start with [`AGENTS.md`](./AGENTS.md). Before you open a pull request, run the gate, the line in
-`AGENTS.md` that ends with `# the gate`, since it runs everything CI runs that your machine can.
-Everyone taking part in the project agrees to follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
+pull request, and links to the release guide. To add or change a component, read
+[`docs/authoring-components.md`](./docs/authoring-components.md). If you're an agent, start with
+[`AGENTS.md`](./AGENTS.md). Before you open a pull request, run the gate, the line in `AGENTS.md`
+that ends with `# the gate`, since it runs everything CI runs that your machine can. Everyone taking
+part in the project agrees to follow our [Code of Conduct](./.github/CODE_OF_CONDUCT.md).
 
 Thank you to [everyone who has contributed](https://github.com/uxfront-com/inkline/graphs/contributors).
 
