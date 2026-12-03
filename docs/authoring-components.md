@@ -21,7 +21,7 @@ ui/components/
 
 We split each family into `headless/` and `styled/` on purpose:
 
-- **Headless** components define structure, slots, props, models and events, with no design tokens and no recipe classes. They're the behaviour and accessibility a consumer can style their own way.
+- **Headless** components define structure, slots, props, models and events, with no design tokens and no recipe classes. They're the behavior and accessibility a consumer can style their own way.
 - **Styled** components compose the headless ones and give each the class its recipe returns.
 
 People who install `@inkline/{react,vue,…}` import the styled components from the package's root, and the headless ones from `/headless`, so they can pick the look we ship or bring their own.

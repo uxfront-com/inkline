@@ -98,7 +98,7 @@ Three workflows live in [`.github/workflows/`](../.github/workflows/):
 - [`changesets.yml`](../.github/workflows/changesets.yml) runs on every push to `main`. It uses `changesets/action` to keep a "chore: update versions" PR up to date. See [release-process.md](./release-process.md).
 - [`lighthouse.yml`](../.github/workflows/lighthouse.yml) runs Lighthouse CI on the docs site each night, through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. A PR that changes it runs it once. You can run it by hand from the Actions tab at any time. See [`apps/docs/AGENTS.md`](../apps/docs/AGENTS.md).
 
-In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides. Then `build`, `lint` and `test` run, and `build-website`, `api-report`, `typecheck`, `component-tests`, `visual` and `build-preview` skip.
+In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides, so `build`, `lint` and `test` run, and `build-website`, `api-report`, `typecheck`, `component-tests`, `visual` and `build-preview` skip.
 
 The guides are the Markdown at the root, in `docs/` and in the agents' folders, the issue templates and README logos under `.github/`, and the `AGENTS.md` and `README.md` of each package under `apps/`, `ui/` and `tooling/`. Their globs are listed in `ci.yml`, above the `Changes outside the guides` step. A run you start by hand (`workflow_dispatch`) runs every job.
 
@@ -109,17 +109,17 @@ The rest of `ci.yml` is parallel jobs:
 - `typecheck`.
 - `component-tests`: the components' `test:recipes` and `test:targets`, every case on every target.
 - `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
-- `build-preview`: the components' build, then `preview:build` and each `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. It keeps the sites as an artefact.
+- `build-preview`: the components' build, then `preview:build` and each `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. It keeps the sites as an artifact.
 
-`build-website`, `lint`, `api-report` and `test` depend on `build` and reuse its artefacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
+`build-website`, `lint`, `api-report` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
 
-A final `ci-success` job collects the status of every job. It fails when any of them fails or is cancelled, and counts a skipped one as passing. A new push to the same ref cancels a PR's run, and runs on `main` are never cancelled. So a PR commit that a newer push replaces shows a red `CI Success`, and that's expected: branch protection reads only the head commit.
+A final `ci-success` job collects the status of every job. It fails when any of them fails or is canceled, and counts a skipped one as passing. A new push to the same ref cancels a PR's run, and runs on `main` are never canceled. So a PR commit that a newer push replaces shows a red `CI Success`, and that's expected: branch protection reads only the head commit.
 
 CI uses Node 24. If your tests pass locally and fail in CI, start by comparing your Node version with [`.node-version`](../.node-version), which CI's shared setup action reads.
 
 ## Changesets
 
-Any change to a published package's behaviour, public API, types or generated output **must** include a changeset:
+Any change to a published package's behavior, public API, types or generated output **must** include a changeset:
 
 ```bash
 pnpm changeset

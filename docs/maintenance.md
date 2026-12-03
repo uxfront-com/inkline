@@ -13,11 +13,11 @@ Here's the difference:
 
 When you write or review a doc, ask whether a reader would lose anything important if a paragraph became a link to its source. If they wouldn't, make it the link.
 
-## Five defences in depth
+## Five defenses in depth
 
 We guard against drift in five ways:
 
-| #   | Defence                                   | Where it lives                                                                       |
+| #   | Defense                                   | Where it lives                                                                       |
 | --- | ----------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1   | Pointers, not duplicates                  | This principle, in every doc                                                         |
 | 2   | Automated link/path integrity check       | [`tooling/agents-check`](../tooling/agents-check/): Vitest, in the standard test job |
@@ -37,7 +37,7 @@ Use this table when you review your own PR. If something in the left column chan
 | `.changeset/config.json`                                                                                          | [release-process.md](./release-process.md)                                                                                          |
 | `ui/components`' build, test or preview commands, or `unframework.config.ts`                                      | [contributing.md](./contributing.md), [`ui/components/AGENTS.md`](../ui/components/AGENTS.md), the per-framework UI AGENTS.md files |
 | Adding/removing a workspace package                                                                               | [AGENTS.md](../AGENTS.md), [architecture.md](./architecture.md) "Packages", create a new `AGENTS.md` for the package                |
-| Making a decision that is hard to reverse, was genuinely contested, or that others will build on                  | File an ADR in [`docs/adrs/`](./adrs/) and add it to the [index](./adrs/README.md)                                                  |
+| Making a decision that is hard to reverse, was genuinely contested or that others will build on                   | File an ADR in [`docs/adrs/`](./adrs/) and add it to the [index](./adrs/README.md)                                                  |
 
 This table can drift too, so keep it short. Add a link in the doc that needs it before you add a row here.
 
