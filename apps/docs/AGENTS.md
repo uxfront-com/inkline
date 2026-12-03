@@ -101,7 +101,9 @@ Give every `::framework-switcher` on a component page all seven slots. A page th
 
 ### Recipe pages
 
-A recipe page is the other page type only Inkline has. It shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one. Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
+A recipe page is the other page type only Inkline has. It shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one.
+
+Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
 
 | Section                      | What it holds                                                                                                                                                                                  | How it opens                                                                                                                                                                           |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
