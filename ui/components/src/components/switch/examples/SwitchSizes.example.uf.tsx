@@ -3,17 +3,24 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ISwitch from "../styled/ISwitch.uf.tsx";
 
-// Each size switch is live via `v-model:checked`; toggle any of them and the bound ref flips.
-/** @category Components/Forms/Switch */
+/**
+ * A switch at each of the five sizes, each beside its label.
+ *
+ * @category Components/Forms/Switch
+ */
 export default function SwitchSizes() {
-	const sm = ref(false);
-	const md = ref(false);
-	const lg = ref(false);
+	const xs = ref(true);
+	const sm = ref(true);
+	const md = ref(true);
+	const lg = ref(true);
+	const xl = ref(true);
 	return (
-		<div>
-			<ISwitch size="sm" label="Small" v-model:checked={sm.value} />
-			<ISwitch size="md" label="Medium" v-model:checked={md.value} />
-			<ISwitch size="lg" label="Large" v-model:checked={lg.value} />
+		<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing--xs)">
+			<ISwitch size="xs" label="Notifications (xs)" v-model:checked={xs.value} />
+			<ISwitch size="sm" label="Notifications (sm)" v-model:checked={sm.value} />
+			<ISwitch size="md" label="Notifications (md)" v-model:checked={md.value} />
+			<ISwitch size="lg" label="Notifications (lg)" v-model:checked={lg.value} />
+			<ISwitch size="xl" label="Notifications (xl)" v-model:checked={xl.value} />
 		</div>
 	);
 }

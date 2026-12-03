@@ -3,20 +3,37 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ISwitch from "../styled/ISwitch.uf.tsx";
 
-// The two enabled switches are live; the disabled pair keep their seeded state (disabled controls
-// don't take input) to show the off/on disabled appearance.
-/** @category Components/Forms/Switch */
+/**
+ * Off, on, disabled, read-only, and invalid, its error message linked through `ariaDescribedby`.
+ *
+ * @category Components/Forms/Switch
+ */
 export default function SwitchStates() {
-	const off = ref(false);
-	const on = ref(true);
-	const disabledOff = ref(false);
-	const disabledOn = ref(true);
+	const wifi = ref(false);
+	const bluetooth = ref(true);
+	const sync = ref(true);
+	const sso = ref(true);
+	const alerts = ref(false);
 	return (
-		<div>
-			<ISwitch label="Off" v-model:checked={off.value} />
-			<ISwitch label="On" v-model:checked={on.value} />
-			<ISwitch label="Disabled off" disabled={true} v-model:checked={disabledOff.value} />
-			<ISwitch label="Disabled on" disabled={true} v-model:checked={disabledOn.value} />
+		<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing--xs)">
+			<ISwitch label="Wi-Fi" v-model:checked={wifi.value} />
+			<ISwitch label="Bluetooth" v-model:checked={bluetooth.value} />
+			<ISwitch label="Sync" disabled={true} v-model:checked={sync.value} />
+			<ISwitch label="Single sign-on" readonly={true} v-model:checked={sso.value} />
+			<div style="display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+				<ISwitch
+					label="Price alerts"
+					ariaInvalid={true}
+					ariaDescribedby="states-alerts-error"
+					v-model:checked={alerts.value}
+				/>
+				<p
+					id="states-alerts-error"
+					style="margin: 0; font-size: var(--font-size--sm); color: var(--color--error)"
+				>
+					Couldn't turn on price alerts. Try again.
+				</p>
+			</div>
 		</div>
 	);
 }

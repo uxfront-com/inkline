@@ -5,6 +5,8 @@ export interface SwitchControlBaseProps {
 	id?: string;
 	/** Name of the native control, for form submission. */
 	name?: string;
+	/** Value the form sends under `name` while the switch is on. Defaults to `on`, as the browser's does. */
+	value?: string;
 	/** Disables the control. */
 	disabled?: boolean;
 	/**
@@ -16,6 +18,11 @@ export interface SwitchControlBaseProps {
 	ariaLabel?: string;
 	/** Id of the element that describes the control, exposed as `aria-describedby`. */
 	ariaDescribedby?: string;
+	/**
+	 * Marks the control invalid, exposed as `aria-invalid="true"`. Set it only while an error message
+	 * shows, and link that message with `ariaDescribedby`.
+	 */
+	ariaInvalid?: boolean;
 }
 
 // `color` and `size` come from the `switch-field` recipe. The shell `switch` recipe shares its

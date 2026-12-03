@@ -1,0 +1,10 @@
+{
+	"description": "The styled switch with nothing to name it, which warns in development.",
+	"main": "../../../src/components/switch/styled/ISwitch.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	},
+	"axe": ["label"]
+}

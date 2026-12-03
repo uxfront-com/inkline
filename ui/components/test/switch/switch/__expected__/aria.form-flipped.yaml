@@ -1,0 +1,5 @@
+- form "Settings":
+  - switch "Newsletter"
+  - text: Newsletter
+  - switch "Offers" [checked]
+  - text: Offers

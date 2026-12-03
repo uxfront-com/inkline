@@ -3,6 +3,7 @@ import type { AtRule, Selector } from "@styleframe/core";
 import { useDesignTokensPreset } from "@styleframe/theme";
 import { useModifiersPreset } from "@styleframe/theme";
 import { useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useSwitchFieldRecipe } from "./useSwitchFieldRecipe";
@@ -150,6 +151,11 @@ describe("useSwitchFieldRecipe", () => {
 		const recipe = useSwitchFieldRecipe(s);
 
 		expect(recipe.variants!.size).toEqual({
+			xs: {
+				width: "1.75rem",
+				height: "1rem",
+				backgroundSize: "0.75rem 0.75rem",
+			},
 			sm: {
 				width: "2rem",
 				height: "1.125rem",
@@ -165,7 +171,30 @@ describe("useSwitchFieldRecipe", () => {
 				height: "1.5rem",
 				backgroundSize: "1.25rem 1.25rem",
 			},
+			xl: {
+				width: "3.25rem",
+				height: "1.75rem",
+				backgroundSize: "1.5rem 1.5rem",
+			},
 		});
+	});
+
+	it("switch sizes emit xs and xl tracks, as the Open Components size table sets at 16px text", () => {
+		const s = createInstance();
+		useSwitchFieldRecipe(s);
+
+		const css = consumeCSS(s.root, s.options);
+		// xs: 28 × 16px, with a 12px thumb. xl: 52 × 28px, with a 24px thumb.
+		for (const declaration of [
+			"width: 1.75rem;",
+			"height: 1rem;",
+			"background-size: 0.75rem 0.75rem;",
+			"width: 3.25rem;",
+			"height: 1.75rem;",
+			"background-size: 1.5rem 1.5rem;",
+		]) {
+			expect(css).toContain(declaration);
+		}
 	});
 
 	it("switch/stable-size changes no size in any state", () => {
@@ -373,7 +402,7 @@ describe("useSwitchFieldRecipe", () => {
 			const s = createInstance();
 			const recipe = useSwitchFieldRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 		});
 	});
 

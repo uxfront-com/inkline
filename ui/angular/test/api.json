@@ -487,6 +487,7 @@
       ],
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "class",
         "color",
@@ -498,7 +499,8 @@
         "size",
         "style",
         "ufAttributes",
-        "ufListeners"
+        "ufListeners",
+        "value"
       ],
       "models": [
         "checked"
@@ -526,6 +528,7 @@
       ],
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "class",
         "disabled",
@@ -534,7 +537,8 @@
         "readonly",
         "style",
         "ufAttributes",
-        "ufListeners"
+        "ufListeners",
+        "value"
       ],
       "models": [
         "checked"

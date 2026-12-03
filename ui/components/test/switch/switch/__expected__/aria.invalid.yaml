@@ -1,0 +1,5 @@
+- switch "Price alerts" [invalid]
+- text: Price alerts
+- paragraph: Couldn't turn on price alerts. Try again.
+- switch "Sync"
+- text: Sync

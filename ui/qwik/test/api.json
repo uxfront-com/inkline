@@ -404,6 +404,7 @@
     "ISwitch": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "class",
         "color",
@@ -413,7 +414,8 @@
         "name",
         "readonly",
         "size",
-        "style"
+        "style",
+        "value"
       ],
       "models": [
         "checked"
@@ -435,13 +437,16 @@
     "ISwitchControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "class",
         "disabled",
         "id",
         "name",
         "readonly",
-        "style"
+        "ref",
+        "style",
+        "value"
       ],
       "models": [
         "checked"
