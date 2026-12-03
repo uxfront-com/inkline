@@ -62,13 +62,28 @@ apps/docs/
 
 ## Docs content
 
+Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
+
+### Page types
+
+Each page's type comes from the first row whose path matches it. The structure check reads this table, and the docs structure gives each type's outline:
+
+| Path                                                                | Page type         | Note                                                              |
+| ------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------- |
+| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                    |
+| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                   |
+| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      |                                                                   |
+| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                   |
+| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component and Theming                                  |
+| `apps/docs/content/docs/03.components/**`                           | product:Component | One page per shipped component, with the Button page as its model |
+| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                   |
+| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                     |
+| `README.md`                                                         | README            |                                                                   |
+| `ui/theme/README.md`                                                | README            |                                                                   |
+
+### How the site builds the pages
+
 Docus renders `content/docs/` under `/docs`, once for each framework: framework URLs are on (`frameworkUrls` in `nuxt.config.ts`, and "Framework URLs" in the [`@uxfront/layer-docs` README](https://www.npmjs.com/package/@uxfront/layer-docs)). The numeric prefixes order the sidebar and are stripped from the URL: `01.getting-started/01.installation.md` is served at `/docs/react/getting-started/installation`, `/docs/vue/getting-started/installation` and so on, and `00.index.md` at `/docs/<framework>/getting-started`. The unprefixed `/docs/getting-started/installation` isn't built, and `/docs` redirects to the first framework's introduction.
-
-Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colors, sizes, icons and accessibility, appear once.
-
-A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, its recipe page merges into the new component page in the same PR: delete the recipe page, add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new section. The Button page shows the result.
-
-Give every `::framework-switcher` on a component page all seven slots. A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README), so a recipe's Vue and React switcher stays out of the merged page.
 
 Each section folder has a `.navigation.yml` with its sidebar title and icon. There is no section registry: a section shows once its folder holds a page.
 
@@ -76,11 +91,17 @@ Give links between pages a path without a framework, like `/docs/getting-started
 
 Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, the same file, which Docus's "Copy page" fetches. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
 
-Write every page under `content/docs/` in American spelling, the spelling the code next to it uses, like `color` and `gray-50`. A reader then sees a word spelled the same way in the prose and in the code they copy.
+### Component pages
+
+A component page is a page type only Inkline has, and the [Button](./content/docs/03.components/01.button.md) page is its model. Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colors, sizes, icons and accessibility, appear once.
+
+A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, its recipe page merges into the new component page in the same PR: delete the recipe page, add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new section. The Button page shows the result.
+
+Give every `::framework-switcher` on a component page all seven slots. A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README), so a recipe's Vue and React switcher stays out of the merged page.
 
 ### Recipe pages
 
-A recipe page shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one. Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
+A recipe page is the other page type only Inkline has. It shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one. Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
 
 | Section                      | What it holds                                                                                                                                                                                  | How it opens                                                                                                                                                                           |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -95,11 +116,9 @@ A recipe page shows readers how to style their own markup with one `@inkline/the
 | `## API reference`           | One `###` for each composable, named like `` `useSelectRecipe(s, options?)` ``: what it is and what it registers, the parameters table on the first and a variants table with each default     | What the recipes register and return                                                                                                                                                   |
 | `## FAQ`                     | The `::accordion`, one question per item                                                                                                                                                       | Every answer starts with the answer: "Yes, once you define the tokens it reads."                                                                                                       |
 
-A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes". No recipe page keeps a "Why use…" section or a list of tips at the end. Each of their points goes in the section it's about, so it's said once.
+A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes".
 
 When the component ships, the page becomes the "Build your own with the recipe" section of the component's page. The three Usage steps, Anatomy (as "The markup it styles"), Customization and the API reference become its `###` sections, as on the Button page. How it looks, Accessibility and the FAQ merge into the component page's own sections, so the facts the two share appear once.
-
-In recipe pages, leave the serial comma out of the prose, and every dash, semicolon and exclamation mark too. Keep each code block and embed unchanged, apart from the prose inside it, like a callout's text. A rewrite then changes the words and not what the code shows.
 
 Keep the frontmatter `description` to 134 characters or fewer. The layer adds a sentence like "Part of the Angular docs." to each framework's copy, and `check:seo` fails a description past 160 characters.
 
@@ -201,7 +220,7 @@ pnpm --filter website lighthouse   # after generate: Lighthouse CI on the homepa
 Both checks come from [`@uxfront/site-checks`](https://www.npmjs.com/package/@uxfront/site-checks), which the other uxfront.com sites share. Both read `.output/public`, so run `generate` first:
 
 - **`check:seo`** reads every page in the sitemap the way a crawler does: titles, descriptions, canonical links, share images, structured data, `sitemap.xml`, `robots.txt` and `llms.txt`. It runs the package's 20 core rules with their defaults, set in [`site-checks.config.mjs`](./site-checks.config.mjs). `sitemap-pages` takes `paths: "lookup"`, since Cloudflare serves a page at both `/a` and `/a/`. It prints one line per rule and exits 1 on any problem. CI's Build Website job runs it after `test:build`.
-- **`lighthouse`** runs Lighthouse CI three times on the homepage and five docs pages, with the package's thresholds: an error below 0.95 in performance, accessibility and best practices, and below 1 in SEO. [`lighthouserc.mjs`](./lighthouserc.mjs) lists the pages by file name, like `/docs/react/components/button.html`, because the static server Lighthouse CI starts sends `/a` to `/a/`, where `generate` writes no page. Reports go to `.lighthouseci/`. [`lighthouse.yml`](../../.github/workflows/lighthouse.yml) runs it each night through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. Run it by hand from the Actions tab at any time.
+- **`lighthouse`** runs Lighthouse CI three times on the homepage and five docs pages, with the package's thresholds: an error below 0.95 in the `performance`, `accessibility` and `best-practices` categories, and below 1 in `seo`. [`lighthouserc.mjs`](./lighthouserc.mjs) lists the pages by file name, like `/docs/react/components/button.html`, since the static server Lighthouse CI starts sends `/a` to `/a/`, where `generate` writes no page. Reports go to `.lighthouseci/`. [`lighthouse.yml`](../../.github/workflows/lighthouse.yml) runs it each night through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. Run it by hand from the Actions tab at any time.
 
 Turn the performance and accessibility categories back to `error` once the site passes them: **Known gaps** says why they warn.
 
@@ -218,7 +237,7 @@ The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `ni
 On Cloudflare, set the `inkline` Worker's build command to `pnpm run generate`. [`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). Workers Builds sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
 
 - It writes `dist/` with a `_headers` file built from `routeRules`, so the security headers and the `/_nuxt/**` cache carry over.
-- A `nitro:init` hook drops the `/* /404.html 404` line it writes to `_redirects`, because Workers rejects 404 as a redirect status and fails the deploy.
+- A `nitro:init` hook drops the `/* /404.html 404` line it writes to `_redirects`, since Workers rejects 404 as a redirect status and fails the deploy.
 - Keep `NITRO_PRESET` off the `inkline` Worker. `nuxt generate` passes it as an override that wins over `nitro.preset`, and Vercel relies on exactly that.
 - The pin applies only under `WORKERS_CI`, so the local and CI `generate` keep writing `.output/public`, which `test:build` reads.
 
@@ -235,8 +254,8 @@ The `/` → `/llms.txt` negotiation is Vercel-only, so on Cloudflare `/` always 
 
 ## Known gaps
 
-- **Lighthouse accessibility:** the category only warns in `lighthouserc.mjs`, because three docs pages score 0.90 to 0.94: Docus's "Copy page" menu button has no accessible name, and the text of the warning callout is below 4.5:1 contrast.
-- **Lighthouse performance:** the category only warns in `lighthouserc.mjs`, because the docs pages score 0.78 to 0.81 on CI's runners, where they block the main thread for 0.85 to 1 second. Locally they score 0.98 or more. The homepage scores 0.95.
+- **Lighthouse accessibility:** the category only warns in `lighthouserc.mjs`, since three docs pages score 0.90 to 0.94: Docus's "Copy page" menu button has no accessible name, and the text of the warning callout is below 4.5:1 contrast.
+- **Lighthouse performance:** the category only warns in `lighthouserc.mjs`, since the docs pages score 0.78 to 0.81 on CI's runners, where they block the main thread for 0.85 to 1 second. Locally they score 0.98 or more. The homepage scores 0.95.
 - **Agent discovery on a static host:** Docus's `nuxt-agent-discovery` prerenders `/openapi.json`, `/sitemap.md` and `/raw/index.md`, and gives every docs page a `<link rel="alternate" type="text/markdown">` to its URL plus `.md`. Only Vercel answers those `.md` URLs, through Docus's rewrites, so on Cloudflare they 404. `/openapi.json` also lists `/.well-known/api-catalog`, which isn't built, and mentions the MCP endpoint, which is off here. `agentDiscovery.robots.aiPolicy: false` in `nuxt.config.ts` keeps `robots.txt` as it was on Docus 5.13, with no `Content-Signal` line and no list of AI crawlers. Only what's prerendered survives on a static host, so check what these files claim when Docus is bumped.
 
 ## See also

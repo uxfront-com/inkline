@@ -1,19 +1,10 @@
-<p align="center">
-    <a href="https://inkline.io/">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-white.svg">
-            <img src="./.github/assets/logo-black.svg" alt="Inkline" width=68 height=72>
-        </picture>
-    </a>
-</p>
+# Inkline
 
-<h1 align="center">Inkline</h1>
+Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro. Each one is a native package for its framework, and one Styleframe config themes them all.
+
+Inkline is part of [UXFront](https://uxfront.com), written and maintained by [@alexgrozav](https://github.com/alexgrozav).
 
 <p align="center">
-    Inkline is the UI library for seven frameworks: accessible components with one API in React, Vue, Svelte, Solid, Angular, Qwik and Astro. Each one is a native package for its framework, and one Styleframe config themes them all.<br/><br/> Inkline is part of <a href="https://uxfront.com">UXFront</a>, written and maintained by <a href="https://github.com/alexgrozav">@alexgrozav</a>.
-    <br/>
-    <br/>
-    <br/>
     <a href="https://inkline.io">
         <img src="./apps/docs/public/share.png" width="1009" alt="Inkline - One UI library for seven frameworks" />
     </a>
