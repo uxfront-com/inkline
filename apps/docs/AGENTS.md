@@ -56,7 +56,7 @@ apps/docs/
 
 ## Shared and local
 
-- **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, colour mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
+- **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, color mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
 - **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The moved pages' redirects in `nuxt.config.ts`, from `app/data/moved-pages.ts`, are local too.
 - **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
@@ -64,7 +64,7 @@ apps/docs/
 
 Docus renders `content/docs/` under `/docs`, once for each framework: framework URLs are on (`frameworkUrls` in `nuxt.config.ts`, and "Framework URLs" in the [`@uxfront/layer-docs` README](https://www.npmjs.com/package/@uxfront/layer-docs)). The numeric prefixes order the sidebar and are stripped from the URL: `01.getting-started/01.installation.md` is served at `/docs/react/getting-started/installation`, `/docs/vue/getting-started/installation` and so on, and `00.index.md` at `/docs/<framework>/getting-started`. The unprefixed `/docs/getting-started/installation` isn't built, and `/docs` redirects to the first framework's introduction.
 
-Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colours, sizes, icons and accessibility, appear once.
+Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colors, sizes, icons and accessibility, appear once.
 
 A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, its recipe page merges into the new component page in the same PR: delete the recipe page, add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new section. The Button page shows the result.
 
@@ -143,7 +143,7 @@ Each slot holds that framework's code, like the Button page's install command an
 
 The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. That's the deployed preview at `https://preview.inkline.io`, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it. Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props.
 
-The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' colour mode by message, without a reload.
+The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' color mode by message, without a reload.
 
 ## Framework landing pages
 
@@ -161,7 +161,7 @@ The dates need the repository's history. `generate` runs `scripts/fetch-history.
 
 A shared link shows a 1200 × 630 image. The docs pages generate theirs with nuxt-og-image, at the size `ogImage.defaults` in `nuxt.config.ts` sets, since its own default is 1200 × 600.
 
-The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-colour PNG near 400 KB, so the current image is quantised at quality 60, with sharp's `png({ palette: true, quality: 60 })`, to 239 KB. `test:build` checks its size and the share tags on all eight pages.
+The homepage and the seven landing pages share `public/share.png`, `SHARE_IMAGE` in `app/data/site.ts`: a screenshot of the homepage hero with the scene ready, and with the header's links, the button, the scroll hint and the HUD hidden (`.ux-header__nav`, `.ux-header__end`, `.ux-hero .ux-pill-link`, `.ux-hero__scroll`, `.ux-hud`). Take it again when the hero changes, at a 1200 × 630 viewport, and keep it under 300 KB. The scene's particles keep a full 256-color PNG near 400 KB, so the current image is quantized at quality 60, with sharp's `png({ palette: true, quality: 60 })`, to 239 KB. `test:build` checks its size and the share tags on all eight pages.
 
 The homepage hero pours ink behind the Inkline logo, which stands as a solid on its reflection and turns slowly: `ink({ mark: { ...INKLINE_MARK, depth: 0.3 }, views: { desktop: { span: [4.25, 2.75] } } })`. The `depth` gives the logo its thickness, and the desktop span, larger than `ink`'s default of `[3.4, 2.2]`, draws it about a fifth shorter, clear of the copy. Phones keep `ink`'s default view.
 
@@ -173,7 +173,7 @@ Both headers have a Version select that shows v5, this site, and lists the older
 
 Picking a version opens its site in the same tab. Only a click, or Enter or Space on an option, picks one: the arrow keys move through the open list without leaving the page. Keep it off a native `<select>`, which fires `change` on each arrow key on Windows and Linux.
 
-The homepage and the landing pages paint before Tailwind loads, so `SiteHeader` styles the trigger like its header links. Those rules are unlayered and win over Nuxt UI's, whose text colour follows the docs' colour mode. The open list follows that colour mode, light or dark.
+The homepage and the landing pages paint before Tailwind loads, so `SiteHeader` styles the trigger like its header links. Those rules are unlayered and win over Nuxt UI's, whose text color follows the docs' color mode. The open list follows that color mode, light or dark.
 
 ## Running
 
@@ -213,7 +213,7 @@ On Vercel, it's fully static. `vercel.json` sets `NITRO_PRESET=vercel_static`, w
 
 Docus's server features have nothing to run on here, so they're off: `mcp.enabled: false` and `docus.assistant.enabled: false`, which also keeps the assistant's button out of the docs header when the build can reach an AI gateway (`VERCEL_OIDC_TOKEN`). A `nitro:config` hook drops the assistant's endpoint from the public runtime config, where Docus writes it even when it's off.
 
-The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `nitro.vercel.config.routes` in [`nuxt.config.ts`](./nuxt.config.ts), not in `vercel.json`, whose `routes` and `redirects` Vercel ignores once `.vercel/output/config.json` exists. On Vercel builds, Docus now writes the same negotiation as rewrites to `/llms.txt` and `/raw/<path>.md` ahead of those two rules. Any other server-only behaviour needs the same treatment or it does nothing; ADR-007 records this as a standing cost.
+The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `nitro.vercel.config.routes` in [`nuxt.config.ts`](./nuxt.config.ts), not in `vercel.json`, whose `routes` and `redirects` Vercel ignores once `.vercel/output/config.json` exists. On Vercel builds, Docus now writes the same negotiation as rewrites to `/llms.txt` and `/raw/<path>.md` ahead of those two rules. Any other server-only behavior needs the same treatment or it does nothing; ADR-007 records this as a standing cost.
 
 On Cloudflare, set the `inkline` Worker's build command to `pnpm run generate`. [`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). Workers Builds sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
 
