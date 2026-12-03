@@ -76,6 +76,8 @@ Give links between pages a path without a framework, like `/docs/getting-started
 
 Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, the same file, which Docus's "Copy page" fetches. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
 
+Write every page under `content/docs/` in American spelling, the spelling the code next to it uses, like `color` and `gray-50`. A reader then sees a word spelled the same way in the prose and in the code they copy.
+
 ### Recipe pages
 
 A recipe page shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one. Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
@@ -97,7 +99,7 @@ A short recipe with one part and no extra topics can leave out At a glance, Anat
 
 When the component ships, the page becomes the "Build your own with the recipe" section of the component's page. The three Usage steps, Anatomy (as "The markup it styles"), Customization and the API reference become its `###` sections, as on the Button page. How it looks, Accessibility and the FAQ merge into the component page's own sections, so the facts the two share appear once.
 
-Write recipe pages in American spelling, the spelling the code next to it uses, like `color` and `gray-50`. Leave the serial comma out of the prose, and every dash, semicolon and exclamation mark too. Keep each code block and embed unchanged, apart from the prose inside it, like a callout's text. A rewrite then changes the words and not what the code shows.
+In recipe pages, leave the serial comma out of the prose, and every dash, semicolon and exclamation mark too. Keep each code block and embed unchanged, apart from the prose inside it, like a callout's text. A rewrite then changes the words and not what the code shows.
 
 Keep the frontmatter `description` to 134 characters or fewer. The layer adds a sentence like "Part of the Angular docs." to each framework's copy, and `check:seo` fails a description past 160 characters.
 
