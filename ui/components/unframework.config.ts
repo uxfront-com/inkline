@@ -61,6 +61,13 @@ function freezeAnimations(plugins: Plugin | Array<Plugin>): Array<Plugin> {
 	});
 }
 
+/** The utility classes, like `_gap:xs`, in a source's `class="…"` attributes. */
+function utilityClasses(content: string): Array<string> {
+	return [...content.matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value = ""]) =>
+		value.split(/\s+/).filter((name) => name.startsWith("_")),
+	);
+}
+
 export default defineConfig({
 	targets: ["react", "vue", "svelte", "solid", "angular", "qwik", "astro"],
 	srcDir: "src",
@@ -76,6 +83,18 @@ export default defineConfig({
 		const plugin = styleframe({
 			entry: resolve(import.meta.dirname, "styleframe.config.ts"),
 			include: [resolve(import.meta.dirname, "src/**/*.styleframe.ts")],
+			// The examples lay themselves out with utility classes, like `_gap:xs`, which the scanner
+			// finds so the stylesheet carries them. Its JSX extractor reads only `className`, and
+			// Unframework writes `class`.
+			scanner: {
+				content: [resolve(import.meta.dirname, "src/components/*/examples/*.example.uf.tsx")],
+				extractors: [utilityClasses],
+			},
+			// A build shortens the class names in the stylesheet, but not in the examples' markup.
+			minify: false,
+			// The scanner reads only the examples, so it sees no recipe imports: keep every recipe, as
+			// before it ran.
+			recipes: { treeshake: false },
 		});
 		return {
 			plugins: [mode === "preview" ? plugin : freezeAnimations(plugin), themeBody()],

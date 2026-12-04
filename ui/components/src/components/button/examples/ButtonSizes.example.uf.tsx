@@ -8,8 +8,8 @@ import IButton from "../styled/IButton.uf.tsx";
  */
 export default function ButtonSizes() {
 	return (
-		<div style="display: flex; flex-direction: column; gap: var(--spacing--sm)">
-			<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)">
+		<div class="_display:flex _flex-direction:column _gap:sm">
+			<div class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 				<IButton size="xs" color="primary" variant="soft" label="Add xs">
 					{{
 						leading: () => (
@@ -106,7 +106,7 @@ export default function ButtonSizes() {
 					}}
 				</IButton>
 			</div>
-			<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)">
+			<div class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 				<IButton size="xs" variant="outline" iconOnly={true} label="Settings (xs)">
 					{{
 						leading: () => (

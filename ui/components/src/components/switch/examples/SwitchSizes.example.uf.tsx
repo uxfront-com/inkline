@@ -15,7 +15,7 @@ export default function SwitchSizes() {
 	const lg = ref(true);
 	const xl = ref(true);
 	return (
-		<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing--xs)">
+		<div class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:xs">
 			<ISwitch size="xs" label="Notifications (xs)" v-model:checked={xs.value} />
 			<ISwitch size="sm" label="Notifications (sm)" v-model:checked={sm.value} />
 			<ISwitch size="md" label="Notifications (md)" v-model:checked={md.value} />

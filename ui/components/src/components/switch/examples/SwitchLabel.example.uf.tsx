@@ -11,18 +11,12 @@ import ISwitch from "../styled/ISwitch.uf.tsx";
 export default function SwitchLabel() {
 	const on = ref(false);
 	return (
-		<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing--md); max-width: 24rem">
-			<div style="display: flex; flex-direction: column; gap: var(--spacing--2xs)">
-				<label
-					for="label-replies"
-					style="font-size: var(--font-size--sm); font-weight: var(--font-weight--medium)"
-				>
+		<div class="_display:flex _align-items:[flex-start] _justify-content:[space-between] _gap:md _max-width:[24rem]">
+			<div class="_display:flex _flex-direction:column _gap:2xs">
+				<label for="label-replies" class="_font-size:sm _font-weight:medium">
 					Email me about replies
 				</label>
-				<p
-					id="label-replies-hint"
-					style="margin: 0; font-size: var(--font-size--sm); color: var(--color--text-weak)"
-				>
+				<p id="label-replies-hint" class="_margin:0 _font-size:sm _color:text-weak">
 					At most one email a day
 				</p>
 			</div>

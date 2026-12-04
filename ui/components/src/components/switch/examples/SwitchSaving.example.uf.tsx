@@ -48,7 +48,7 @@ export default function SwitchSaving() {
 	);
 
 	return (
-		<div style="display: flex; flex-direction: column; gap: var(--spacing--2xs); max-width: 20rem">
+		<div class="_display:flex _flex-direction:column _gap:2xs _max-width:[20rem]">
 			<ISwitch
 				label="Dark mode"
 				ariaInvalid={error.value !== ""}
@@ -56,17 +56,11 @@ export default function SwitchSaving() {
 				v-model:checked={on.value}
 			/>
 			{error.value && (
-				<p
-					id="saving-dark-mode-error"
-					style="margin: 0; font-size: var(--font-size--sm); color: var(--color--error)"
-				>
+				<p id="saving-dark-mode-error" class="_margin:0 _font-size:sm _color:error">
 					{error.value}
 				</p>
 			)}
-			<p
-				role="status"
-				style="margin: 0; min-height: 1.25rem; font-size: var(--font-size--sm); color: var(--color--text-weak)"
-			>
+			<p role="status" class="_margin:0 _min-height:[1.25rem] _font-size:sm _color:text-weak">
 				{status.value}
 			</p>
 		</div>

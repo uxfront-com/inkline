@@ -16,47 +16,36 @@ export default function SwitchStates() {
 	const sso = ref(true);
 	const alerts = ref(false);
 	return (
-		<div style="display: flex; flex-direction: column; gap: var(--spacing--sm)">
-			<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+		<div class="_display:flex _flex-direction:column _gap:sm">
+			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<ISwitch label="Wi-Fi" v-model:checked={wifi.value} />
-				<figcaption style="font-size: var(--font-size--xs); color: var(--color--text-weak)">
+				<figcaption class="_font-size:xs _color:text-weak">
 					Off (try clicking or tabbing to it)
 				</figcaption>
 			</figure>
-			<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<ISwitch label="Bluetooth" v-model:checked={bluetooth.value} />
-				<figcaption style="font-size: var(--font-size--xs); color: var(--color--text-weak)">
-					On
-				</figcaption>
+				<figcaption class="_font-size:xs _color:text-weak">On</figcaption>
 			</figure>
-			<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<ISwitch label="Sync" disabled={true} v-model:checked={sync.value} />
-				<figcaption style="font-size: var(--font-size--xs); color: var(--color--text-weak)">
-					Disabled
-				</figcaption>
+				<figcaption class="_font-size:xs _color:text-weak">Disabled</figcaption>
 			</figure>
-			<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<ISwitch label="Single sign-on" readonly={true} v-model:checked={sso.value} />
-				<figcaption style="font-size: var(--font-size--xs); color: var(--color--text-weak)">
-					Read-only (try flipping it)
-				</figcaption>
+				<figcaption class="_font-size:xs _color:text-weak">Read-only (try flipping it)</figcaption>
 			</figure>
-			<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--spacing--2xs)">
+			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<ISwitch
 					label="Price alerts"
 					ariaInvalid={true}
 					ariaDescribedby="states-alerts-error"
 					v-model:checked={alerts.value}
 				/>
-				<p
-					id="states-alerts-error"
-					style="margin: 0; font-size: var(--font-size--sm); color: var(--color--error)"
-				>
+				<p id="states-alerts-error" class="_margin:0 _font-size:sm _color:error">
 					Couldn't turn on price alerts. Try again.
 				</p>
-				<figcaption style="font-size: var(--font-size--xs); color: var(--color--text-weak)">
-					Invalid
-				</figcaption>
+				<figcaption class="_font-size:xs _color:text-weak">Invalid</figcaption>
 			</figure>
 		</div>
 	);

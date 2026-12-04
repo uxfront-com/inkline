@@ -95,6 +95,8 @@ export interface BadgeProps
 
 An example is a `*.example.uf.tsx` file whose default export takes no props. It renders the component the way a page would, with the props, slots and models it shows written into it, and imports `virtual:styleframe.css`. `pnpm visual` renders every example on every target and compares each with Vue's, and `pnpm dev` shows them all side by side.
 
+Lay an example out with Styleframe's utility classes, like `class="_display:flex _gap:xs"`, never an inline `style`, and `pnpm test:recipes` fails on one. A utility class takes the theme's tokens by name, and the scanner in `ui/components/unframework.config.ts` finds the classes in every example, so the stylesheet defines each one and the tokens it reads. An inline `style` can read a token the stylesheet never defines, and then silently does nothing. Bare values are token names, like `_gap:xs` or `_color:text-weak`, and a CSS keyword a utility has no token for goes in brackets, like `_align-items:[flex-start]`, as do lengths, like `_max-width:[24rem]`. A class the build can't resolve logs an `unresolved-reference` warning from `[styleframe]`, so read the build's log.
+
 The doc comment on the default export gives the family's category, `Components/<Group>/<Family>`, which the preview groups the examples by. The preview takes the title from the file name without the family's name, so `BadgeSizes` is `Sizes`.
 
 ```tsx [badge/examples/BadgeSizes.example.uf.tsx]

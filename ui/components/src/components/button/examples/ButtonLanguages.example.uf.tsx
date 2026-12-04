@@ -8,8 +8,8 @@ import IButton from "../styled/IButton.uf.tsx";
  */
 export default function ButtonLanguages() {
 	return (
-		<div style="display: flex; flex-direction: column; gap: var(--spacing--sm)">
-			<div lang="de" style="width: 10rem">
+		<div class="_display:flex _flex-direction:column _gap:sm">
+			<div lang="de" class="_width:[10rem]">
 				<IButton color="primary" label="Alle Änderungen speichern" />
 			</div>
 			<div dir="rtl" lang="ar">

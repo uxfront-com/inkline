@@ -8,7 +8,7 @@ import IButton from "../styled/IButton.uf.tsx";
  */
 export default function ButtonIcon() {
 	return (
-		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)">
+		<div class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 			<IButton color="primary" label="New project">
 				{{
 					leading: () => (

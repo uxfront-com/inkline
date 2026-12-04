@@ -15,7 +15,7 @@ export default function SwitchLanguages() {
 		<div
 			dir="rtl"
 			lang="ar"
-			style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing--xs)"
+			class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:xs"
 		>
 			<ISwitch label="واي فاي" v-model:checked={wifi.value} />
 			<ISwitch label="بلوتوث" v-model:checked={bluetooth.value} />

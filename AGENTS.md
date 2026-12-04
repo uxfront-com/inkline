@@ -52,7 +52,7 @@ While you work, run the part of the gate you need:
 pnpm run check        # format:check, then lint: oxfmt and oxlint
 pnpm run typecheck    # builds first, then the type-aware `oxlint -A all`
 pnpm run test         # every package's Vitest through Turbo, but not the component cases
-pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split and the API report
+pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split, the API report and no inline style in an example
 pnpm --filter @inkline/components build          # Unframework's output for every target, in ui/components/dist/<target>
 pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the website, as CI's Build Website runs it
 ```
