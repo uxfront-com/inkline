@@ -48,7 +48,7 @@ apps/docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support
         ├── 03.components/       # .navigation.yml, then one page per shipped component,
-        │                        # with its recipe in that page: 01.button
+        │                        # with its recipe in that page: 01.button, 02.switch
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
                                  # 02.hamburger-menu to 44.chat-message
