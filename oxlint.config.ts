@@ -41,6 +41,13 @@ export default defineConfig({
 			},
 		},
 		{
+			// A component warns its author in development, under `isDev`, which a production build drops.
+			files: ["ui/components/src/components/**/*.uf.tsx"],
+			rules: {
+				"no-console": ["error", { allow: ["warn"] }],
+			},
+		},
+		{
 			// When Git can't date the pages, the sitemap's build says so in its log and carries on.
 			files: ["apps/docs/server/lib/git.ts"],
 			rules: {

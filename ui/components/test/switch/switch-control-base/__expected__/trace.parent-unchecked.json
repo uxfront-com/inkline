@@ -6,7 +6,7 @@
       "dom": [
         "<div>",
         "  <label>",
-        "    <input aria-checked=\"false\" id=\"wifi\" name=\"wifi\" role=\"switch\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\">",
+        "    <input aria-checked=\"false\" data-slot=\"control\" id=\"wifi\" name=\"wifi\" role=\"switch\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\" value=\"on\">",
         "    \"Accept\"",
         "  </label>",
         "  <output>",

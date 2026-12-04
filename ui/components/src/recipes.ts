@@ -15,5 +15,5 @@ export type RadioGroupRecipeProps = { orientation?: "vertical" | "horizontal"; s
 export type RadioRecipeProps = { size?: "sm" | "md" | "lg" };
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SpinnerRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; size?: "auto" | "sm" | "md" | "lg" | "inherit" };
-export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg" };
-export type SwitchRecipeProps = { size?: "sm" | "md" | "lg" };
+export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

@@ -1,5 +1,6 @@
 import { styleframe } from "@styleframe/core";
 import { useAnyPointerCoarseModifier, useDarkModifier } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useSwitchRecipe } from "./useSwitchRecipe";
@@ -99,11 +100,28 @@ describe("useSwitchRecipe", () => {
 			const s = createInstance();
 			const recipe = useSwitchRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toEqual({
 				gap: "@0.5",
 				fontSize: "@font-size.sm",
 			});
+		});
+
+		it("emits the xs and xl sizes, with the Button's label sizes", () => {
+			const s = createInstance();
+			const recipe = useSwitchRecipe(s);
+
+			expect(recipe.variants!.size.xs).toEqual({
+				gap: "@0.25",
+				fontSize: "@font-size.xs",
+			});
+			expect(recipe.variants!.size.xl).toEqual({
+				gap: "@0.75",
+				fontSize: "@font-size.lg",
+			});
+			const css = consumeCSS(s.root, s.options);
+			expect(css).toContain("font-size: var(--font-size--xs);");
+			expect(css).toContain("font-size: var(--font-size--lg);");
 		});
 	});
 

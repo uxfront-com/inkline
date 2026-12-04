@@ -1,4 +1,4 @@
-import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
+import { capturedConsole, describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 
 import SwitchCase from "./SwitchCase.uf.tsx";
@@ -109,4 +109,82 @@ describeTargets("switch/switch", () => {
 		await expect.element(control).toHaveAttribute("aria-describedby", "wifi-hint");
 		await expect.element(control).toHaveAccessibleDescription("Joins known networks.");
 	});
+
+	it("switch/invalid-state sets aria-invalid only while asked to, described by its error", async () => {
+		const view = await mountScenario(SwitchCase, "invalid");
+		await view.expectParity("invalid");
+		await expect.element(view.locator).toHaveNoAxeViolations();
+		const invalid = view.getByRole("switch", { name: "Price alerts" });
+		await expect.element(invalid).toHaveAttribute("aria-invalid", "true");
+		await expect
+			.element(invalid)
+			.toHaveAccessibleDescription("Couldn't turn on price alerts. Try again.");
+		await expect
+			.element(view.getByRole("switch", { name: "Sync" }))
+			.not.toHaveAttribute("aria-invalid");
+	});
+
+	it("switch/form-control sends its value under its name while it's on", async () => {
+		const view = await mountScenario(SwitchCase, "form");
+		await view.expectParity("form");
+		const form = view.getByRole("form", { name: "Settings" }).element() as HTMLFormElement;
+		const data = new FormData(form);
+		expect(data.getAll("newsletter")).toEqual(["weekly"]);
+		expect(data.has("offers")).toBe(false);
+	});
+
+	it(
+		"switch/form-control sends an unbound switch once it's on, and a bound one no more once it's off",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "form");
+			await view.expectParity("form-2");
+			const form = view.getByRole("form", { name: "Settings" }).element() as HTMLFormElement;
+			await view.user.click(view.getByRole("switch", { name: "Offers" }));
+			await view.user.click(view.getByRole("switch", { name: "Newsletter" }));
+			await view.expectParity("form-flipped");
+			const data = new FormData(form);
+			expect(data.getAll("offers")).toEqual(["on"]);
+			expect(data.has("newsletter")).toBe(false);
+			expect(view.emitted("change")).toEqual([[false]]);
+		},
+	);
+
+	it("switch/data-attributes mirrors the size as data-size and marks its parts with data-slot", async () => {
+		const view = await mountScenario(SwitchCase, "sizes");
+		await view.expectParity("sizes");
+		const control = view.getByRole("switch", { name: "Medium" }).element();
+		expect(control.getAttribute("data-slot")).toBe("control");
+		const root = control.closest("label");
+		expect(root?.getAttribute("data-size")).toBe("md");
+		expect(root?.querySelector("[data-slot='label']")?.textContent).toBe("Medium");
+	});
+
+	it("switch sizes give each of the five its Open Components track, at 16px text", async () => {
+		const view = await mountScenario(SwitchCase, "sizes");
+		// The test page loads no styles, so the recipe's classes stand in for the track's size.
+		const tracks = [
+			["Extra small", "xs", "1.75rem", "1rem"],
+			["Small", "sm", "2rem", "1.125rem"],
+			["Medium", "md", "2.25rem", "1.25rem"],
+			["Large", "lg", "2.75rem", "1.5rem"],
+			["Extra large", "xl", "3.25rem", "1.75rem"],
+		] as const;
+		for (const [name, size, width, height] of tracks) {
+			const control = view.getByRole("switch", { name }).element();
+			expect(control.closest("label")?.getAttribute("data-size"), name).toBe(size);
+			expect(control.classList, name).toContain(`_width:[${width}]`);
+			expect(control.classList, name).toContain(`_height:[${height}]`);
+		}
+	});
+
+	it(
+		"switch/dev-warnings stays quiet for a switch named by its label or aria-label",
+		{ requires: ["interactivity"] },
+		async () => {
+			await mountScenario(SwitchCase, "attributes");
+			await mountScenario(SwitchCase, "unchecked");
+			expect(capturedConsole().filter((entry) => entry.level === "warn")).toEqual([]);
+		},
+	);
 });

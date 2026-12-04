@@ -31,6 +31,10 @@ export const useSwitchRecipe = createUseRecipe(
 		},
 		variants: {
 			size: {
+				xs: {
+					gap: "@0.25",
+					fontSize: "@font-size.xs",
+				},
 				sm: {
 					gap: "@0.375",
 					fontSize: "@font-size.xs",
@@ -42,6 +46,10 @@ export const useSwitchRecipe = createUseRecipe(
 				lg: {
 					gap: "@0.625",
 					fontSize: "@font-size.md",
+				},
+				xl: {
+					gap: "@0.75",
+					fontSize: "@font-size.lg",
 				},
 			},
 		},

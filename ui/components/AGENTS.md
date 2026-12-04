@@ -44,7 +44,7 @@ pnpm build          # scripts/styleframe-types.ts, then unframework build and sc
 pnpm dev            # unframework preview: every example and component on every target
 pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
 pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
+pnpm test:recipes   # node --test: no example sets an inline style, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -67,7 +67,7 @@ pnpm visual --target react                         # one target's examples, comp
 
 ## Examples and the preview
 
-Each `examples/<Example>.example.uf.tsx` takes no props, and its default export carries a doc comment with the family's category, like `/** @category Components/Actions/Button */`. The preview groups the examples by it, and takes each title from the file name without the family's name, so `ButtonColors` is `Colors`. The comment's text, if any, is the description the preview shows, and `@title` and `@order` override the title and the place in the list. Unframework's [preview page](https://unframework.dev/docs/tooling/preview) has the rules.
+Each `examples/<Example>.example.uf.tsx` takes no props, and its default export carries a doc comment with the family's category, like `/** @category Components/Actions/Button */`. The preview groups the examples by it, and takes each title from the file name without the family's name, so `ButtonColors` is `Colors`. An example lays itself out with Styleframe's utility classes, never an inline `style`: `docs/authoring-components.md`, "Examples", has the rule. The comment's text, if any, is the description the preview shows, and `@title` and `@order` override the title and the place in the list. Unframework's [preview page](https://unframework.dev/docs/tooling/preview) has the rules.
 
 `pnpm preview:build` writes the preview as a static site to `preview/`, and `pnpm preview:build:<framework>` writes one framework's preview, built with `--target <framework>`, to `preview-<framework>/`. Git ignores both. Cloudflare Workers Builds deploys each to a Worker of its own, from the Git repository, and gives each pull request a preview URL on every Worker:
 

@@ -7,5 +7,9 @@ import type { Element } from "@uxfront/unframework";
 export default function ISwitchLabelBase() {
 	const slots = defineSlots<{ default?(): Element }>();
 
-	return <span class="switch-label">{slots.default?.()}</span>;
+	return (
+		<span class="switch-label" data-slot="label">
+			{slots.default?.()}
+		</span>
+	);
 }

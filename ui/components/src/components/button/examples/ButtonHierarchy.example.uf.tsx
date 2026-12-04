@@ -8,7 +8,7 @@ import IButton from "../styled/IButton.uf.tsx";
  */
 export default function ButtonHierarchy() {
 	return (
-		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)">
+		<div class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 			<IButton variant="ghost" label="Cancel" />
 			<IButton variant="outline" label="Schedule…" />
 			<IButton color="primary" label="Publish post" />

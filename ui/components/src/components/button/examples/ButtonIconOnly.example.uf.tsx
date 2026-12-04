@@ -11,12 +11,9 @@ const variants = ["solid", "outline", "soft", "ghost"] as const;
  */
 export default function ButtonIconOnly() {
 	return (
-		<div style="display: flex; flex-direction: column; gap: var(--spacing--sm)">
+		<div class="_display:flex _flex-direction:column _gap:sm">
 			{sizes.map((size) => (
-				<div
-					key={size}
-					style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)"
-				>
+				<div key={size} class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 					{variants.map((variant) => (
 						<IButton
 							key={variant}

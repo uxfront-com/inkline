@@ -100,6 +100,11 @@ export const useSwitchFieldRecipe = createUseRecipe(
 				neutral: {},
 			},
 			size: {
+				xs: {
+					width: "1.75rem",
+					height: "1rem",
+					backgroundSize: "0.75rem 0.75rem",
+				},
 				sm: {
 					width: "2rem",
 					height: "1.125rem",
@@ -114,6 +119,11 @@ export const useSwitchFieldRecipe = createUseRecipe(
 					width: "2.75rem",
 					height: "1.5rem",
 					backgroundSize: "1.25rem 1.25rem",
+				},
+				xl: {
+					width: "3.25rem",
+					height: "1.75rem",
+					backgroundSize: "1.5rem 1.5rem",
 				},
 			},
 		},

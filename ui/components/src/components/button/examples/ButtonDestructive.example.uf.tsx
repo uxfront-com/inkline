@@ -8,7 +8,7 @@ import IButton from "../styled/IButton.uf.tsx";
  */
 export default function ButtonDestructive() {
 	return (
-		<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing--xs)">
+		<div class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs">
 			<IButton variant="outline" label="Keep project" />
 			<IButton color="error" label="Delete project" />
 		</div>
