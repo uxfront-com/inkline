@@ -24,7 +24,8 @@ apps/docs/
 │   ├── components/
 │   │   ├── app/              # AppHeaderCTA, AppHeaderBody: the layer's header with the
 │   │   │                     # version select; VersionSelect (<AppVersionSelect>)
-│   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview
+│   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview;
+│   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
@@ -47,9 +48,10 @@ apps/docs/
     └── docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support
-        ├── 03.components/       # .navigation.yml, then one page per shipped component,
-        │                        # with its recipe in that page: 01.button, 02.switch,
-        │                        # 03.checkbox
+        ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
+        │                        # a folder with its overview and its styled, headless and
+        │                        # recipe pages, and 02.switch and 03.checkbox, one page each
+        │                        # for now
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
                                  # 02.hamburger-menu to 44.chat-message
@@ -76,7 +78,8 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      |                                                                   |
 | `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                   |
 | `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component and Theming                                  |
-| `apps/docs/content/docs/03.components/**`                           | product:Component | One page per shipped component, with the Button page as its model |
+| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages) |
+| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model |
 | `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                   |
 | `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                     |
 | `README.md`                                                         | README            |                                                                   |
@@ -94,17 +97,94 @@ Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists 
 
 ### Component pages
 
-A component page is a page type only Inkline has, and the [Button](./content/docs/03.components/01.button.md) page is its model. Each component has one page, in `03.components/`, and its `@inkline/theme` recipe is part of it, so a reader never has to choose between two pages for one component. The recipe goes in a "Build your own with the recipe" section after "Styling", and topics the two share, like variants, colors, sizes, icons and accessibility, appear once.
+A component page is a page type only Inkline has, and the [Button](./content/docs/03.components/01.button/index.md) is its model. Read the Button's four pages before you write a component's.
 
-A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, its recipe page merges into the new component page in the same PR: delete the recipe page, add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new section. The Button page shows the result.
+A component is two things, its behavior and its look, and Inkline ships each one apart from the other. The headless `I<Name>Base` is the behavior, the `@inkline/theme` recipe is the look, and the styled `I<Name>` is the headless component with the recipe's classes. Every page says so where its reader meets it, so nobody takes the three for three unrelated things. A component gets a folder in `03.components/`, with an overview and one page for each piece:
 
-Give every `::framework-switcher` on a component page all seven slots. A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README), so a recipe's Vue and React switcher stays out of the merged page.
+| File            | Served at                     | Sidebar  | Its reader wants                                         |
+| --------------- | ----------------------------- | -------- | -------------------------------------------------------- |
+| `index.md`      | `/components/<name>`          | Overview | To see how the three fit together, and to pick one       |
+| `1.styled.md`   | `/components/<name>/styled`   | Styled   | To use the component as it comes                         |
+| `2.headless.md` | `/components/<name>/headless` | Headless | The behavior, under CSS of their own                     |
+| `3.recipe.md`   | `/components/<name>/recipe`   | Recipe   | The look, on markup of their own or on the headless part |
+
+The folder's `.navigation.yml` holds the component's name, and each page's `navigation.title` is its Sidebar name. The titles are the component's name, "Styled <Name>", "Headless <Name>" and "<Name> recipe".
+
+Each page answers its reader's question and links to the others for theirs. A fact two pages share lives on the styled page, and the others give it one sentence and a link. No component page has an "Install" section: [Installation](./content/docs/01.getting-started/01.installation.md) covers the framework package once, and the styled page's Usage links to it. The recipe page keeps its "Install the recipe" step, since `@inkline/theme` is a package Installation doesn't add.
+
+The overview is an Index page. These are its sections, in order:
+
+| Section                      | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The opening, with no heading | What the control lets people do, what the component does about it, and the three pieces in one sentence each. Then one live example                                                                                                                                                                                                                                                                                                                                                                 |
+| `## At a glance`             | An Aspect table: the styled, headless and recipe names with their packages and pages, the element, the keyboard, each axis with its default, the states and the standard                                                                                                                                                                                                                                                                                                                            |
+| `## How it fits together`    | That the behavior is a headless component and the look a Styleframe recipe, in a sentence or two. Then the `::component-pieces` diagram, with one or two sentences in each slot on what the piece holds and what it leaves out. Then a paragraph on what the styled component adds, and what follows from it. No table of the pieces, since the cards say it, and no source listing: the reader uses the component, and doesn't read its `.uf.tsx` file. It has the same heading on every component |
+| `## Which one to use`        | A table from what the reader wants to the piece, what they bring and its page, then the cases that look like they need more than the styled component and don't, like a change the tokens cover                                                                                                                                                                                                                                                                                                     |
+
+It has no `::framework-switcher`, so it covers every framework, and it has no "Next steps", since the whole page points into the section. Under "How it fits together", its prose calls the pieces "the headless Button", "the recipe" and "the styled Button". Their code names stay in the tables and small in the diagram, since the reader has to see how the pieces add up before a name to import is any use to them.
+
+These are the styled page's sections, in order:
+
+| Section                      | What it holds                                                                                                                                                                                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The opening, with no heading | That `I<Name>` is the headless component with the recipe's classes, with a link to each and to the overview. Then what the page covers, the link to its Open Components standard and the playground                                                                                      |
+| `## At a glance`             | An Aspect table: the component, the element, the keyboard, each axis with its default, the states, the slots, the events, the headless part it renders, the recipe its classes come from and the standard                                                                                |
+| `## Usage`                   | A link to Installation, then the smallest example that works, imports included. Then a `###` for the first thing a reader does next, like the Button's `### Run code on a click`                                                                                                         |
+| `## Examples`                | A `###` for each axis and feature, with its live example, and a table where its values need one. Where the frameworks write something differently, like a slot, a `::framework-switcher` shows it                                                                                        |
+| `## Accessibility`           | `### Keyboard`, a Key table. `### What's built in`, the list that comes from the headless part and then the list that comes from the recipe. `### What's left to you`, the rules that change what the reader writes. `### Before the page's code runs`, when the server's render differs |
+| `## Customization`           | A table from the smallest change to the largest: the tokens, the reader's CSS, the headless page, the recipe page and the recipe on the headless part. Then `### Style it from your CSS`                                                                                                 |
+| `## API reference`           | `### Props`, `### Slots`, `### Events` and `### Data attributes`, with the markup the component renders                                                                                                                                                                                  |
+| `## Next steps`              | The overview, the two other pages, Theming and the standard                                                                                                                                                                                                                              |
+
+The headless page has the same arc, for `I<Name>Base`:
+
+| Section                      | What it holds                                                                                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The opening, with no heading | The design it's for, that `I<Name>Base` is what the styled component renders underneath, what it keeps and drops, and where the reader goes when the tokens or the recipe fit better            |
+| `## At a glance`             | An Aspect table: the component, the styled component it's part of, the element, its classes (none), the props, the slots, the events, the states and what's left to the reader                  |
+| `## Usage`                   | The import from `/headless` with a class, in a `::framework-switcher`                                                                                                                           |
+| `## Anatomy`                 | The markup it renders, and a Part table with each part's selector                                                                                                                               |
+| `## Style its states`        | A State table with each state's selector and the prop that sets it, a stylesheet that covers every state and the rules that go wrong. It ends on the recipe's classes, which go on the same way |
+| `## Accessibility`           | `### What's built in`, the behavior it keeps. `### What's left to you`, what the styles did. `### Before the page's code runs`                                                                  |
+| `## API reference`           | A table of its differences from the styled component, then `### Slots` and `### Events`                                                                                                         |
+| `## Next steps`              | The styled page, the recipe page and the standard                                                                                                                                               |
+
+The recipe page follows the [recipe page](#recipe-pages)'s outline. Its "How it looks" links to the styled page's examples, since that page shows each look live. After it comes `` ## Use it with `I<Name>Base` ``: the recipe's classes on `I<Name>Base` in a `::framework-switcher`, which is the styled component built by hand, and what the styled component adds on top, like the Button's spinner.
+
+The diagram is `app/components/content/ComponentPieces.vue`. It draws three cards that read as an equation: Headless plus Recipe equals Styled. Each card opens with what its piece brings, then its title and its slot's sentences, and it ends on the name the reader imports, kept small. Each card links to its piece's page, at `headless`, `recipe` and `styled` beside the overview. It takes the three names as props, and a `#headless`, `#recipe` and `#styled` slot:
+
+```md
+::component-pieces{headless="IButtonBase" recipe="useButtonRecipe()" styled="IButton"}
+#headless
+A native button with its states, its ARIA and its loading message. It has no classes.
+
+#recipe
+The classes of every color, variant and size, with each state styled. It has no markup.
+
+#styled
+The headless Button with the recipe's classes. It's the one you use as it comes.
+::
+```
+
+One rule holds on all four pages:
+
+- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences.
+
+A few more hold on the styled, headless and recipe pages:
+
+- **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence, as Angular's does under the Button's Icons.
+- **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.
+- **Keep the three Accessibility headings.** "What's built in" and "What's left to you" split every rule by who meets it, the component or the reader. The headless and recipe pages link to them on the styled page.
+
+The Switch and the Checkbox still have one page each, with the recipe in a "Build your own with the recipe" section, until they move to this outline.
+
+A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, move its recipe page to the component's folder as `3.recipe.md` in the same PR. Add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new page. The Button's pages show the result.
 
 ### Recipe pages
 
 A recipe page is the other page type only Inkline has. It shows readers how to style their own markup with one `@inkline/theme` recipe. Every recipe page follows the same arc, so a reader finds the same thing in the same place on each one.
 
-Once the component ships, the page merges into the component's page section for section. [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
+Once the component ships, the page moves to the component's folder as its Recipe page ([Component pages](#component-pages)). [Select](./content/docs/04.recipes/25.select.md) is the example to copy. These are its sections, in order:
 
 | Section                      | What it holds                                                                                                                                                                                  | How it opens                                                                                                                                                                           |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -121,7 +201,7 @@ Once the component ships, the page merges into the component's page section for 
 
 A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes".
 
-When the component ships, the page becomes the "Build your own with the recipe" section of the component's page. The three Usage steps, Anatomy (as "The markup it styles"), Customization and the API reference become its `###` sections, as on the Button page. How it looks, Accessibility and the FAQ merge into the component page's own sections, so the facts the two share appear once.
+When the component ships, the page becomes the component's Recipe page, as the [Button recipe](./content/docs/03.components/01.button/3.recipe.md) has. It keeps Usage, Anatomy, Customization and the API reference, and gains the section that puts its classes on the headless component. "How it looks" turns into links to the styled page's examples, Accessibility takes the two headings every component page has, and the FAQ's answers go to the section each one is about, so the facts the pages share appear once.
 
 Keep the frontmatter `description` to 134 characters or fewer. The layer adds a sentence like "Part of the Angular docs." to each framework's copy, and `check:seo` fails a description past 160 characters.
 
@@ -253,7 +333,7 @@ The `/` → `/llms.txt` negotiation is Vercel-only, so on Cloudflare `/` always 
 - The root `"@nuxt/vite-builder>vite"` override gives the Nuxt builder the vite range it declares, rather than the `catalog:` vite every other package gets. Keep its range on the vite line `@nuxt/vite-builder` declares for the Nuxt in the lockfile.
 - `buildDir` is pinned to `.nuxt` in `nuxt.config.ts`. Nuxt 4.6 otherwise moves `build` and `generate` to `node_modules/.cache/nuxt`, where the root type check can't see Nitro's auto-imports.
 - `ui.colors.primary: "purple"` resolves onto the purple scale in `app/app.css`, based on the brand mark's `#863bff`. Keep the two in step.
-- Only document real, shipped components. The Button page embeds `ui/components`'s `IButton` examples, from `src/components/button/examples/`, with `::inkline-example`.
+- Only document real, shipped components. The Button's styled page embeds `ui/components`'s `IButton` examples, from `src/components/button/examples/`, with `::inkline-example`.
 
 ## Known gaps
 

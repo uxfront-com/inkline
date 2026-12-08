@@ -42,6 +42,9 @@ const files = [
 	"docs/react/getting-started/theming.html",
 	"docs/react/getting-started/framework-support.html",
 	"docs/react/components/button.html",
+	"docs/react/components/button/styled.html",
+	"docs/react/components/button/headless.html",
+	"docs/react/components/button/recipe.html",
 	"llms.txt",
 	"sitemap.xml",
 	"robots.txt",
@@ -149,14 +152,21 @@ describe("the generated site", () => {
 });
 
 describe("framework URLs", () => {
-	// B1: each page carries only its framework's examples.
-	it.each(FRAMEWORKS)("docs/%s/components/button.html shows only %s", (framework) => {
-		const html = read(`docs/${framework}/components/button.html`);
-		expect(html).toContain(`@inkline/${framework}`);
-		for (const other of FRAMEWORKS.filter((value) => value !== framework)) {
-			expect(html).not.toMatch(new RegExp(`@inkline/${other}(?![a-z])`));
-		}
-	});
+	// B1: each page carries only its framework's examples. The Button's styled,
+	// headless and recipe pages each have a `::framework-switcher`.
+	const switcherPages = FRAMEWORKS.flatMap((framework) =>
+		["button/styled", "button/headless", "button/recipe"].map((page) => [framework, page] as const),
+	);
+	it.each(switcherPages)(
+		"docs/%s/components/%s.html shows only its framework",
+		(framework, page) => {
+			const html = read(`docs/${framework}/components/${page}.html`);
+			expect(html).toContain(`@inkline/${framework}`);
+			for (const other of FRAMEWORKS.filter((value) => value !== framework)) {
+				expect(html).not.toMatch(new RegExp(`@inkline/${other}(?![a-z])`));
+			}
+		},
+	);
 
 	// B5 and D11: no docs page is built outside a framework, and the old URLs go.
 	it("builds every docs page under a framework", () => {
@@ -314,11 +324,12 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the eight Getting started and Components pages
-		// under each of the seven frameworks, and the 42 recipe pages: the index and
-		// Chat Message under all seven, and the 40 with Vue and React examples only
-		// under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(158);
+		// `/`, the seven landing pages, the eleven Getting started and Components
+		// pages under each of the seven frameworks, with the Button's four among them,
+		// and the 42 recipe pages: the index and Chat Message under all seven, and
+		// the 40 with Vue and React examples only under those two, since the other
+		// copies are noindex.
+		expect(locs).toHaveLength(179);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -327,15 +338,15 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(158);
+		expect(urls).toHaveLength(179);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
 	});
 });
 
-// A page that moved, like a recipe page merged into its component's page,
-// redirects from its old URL under every framework (app/data/moved-pages.ts).
+// A page that moved, like a recipe page that went under its component, redirects
+// from its old URL under every framework (app/data/moved-pages.ts).
 describe("moved pages", () => {
 	const redirects = Object.entries(MOVED_PAGES).flatMap(([from, to]) =>
 		FRAMEWORKS.map((framework) => [`docs/${framework}${from}.html`, `/docs/${framework}${to}`]),
@@ -353,10 +364,39 @@ describe("moved pages", () => {
 		expect(redirecting).toEqual([]);
 	});
 
-	// The Button page holds its recipe, and every switcher on it has all seven
-	// slots, so no copy of it is noindex.
-	it.each(FRAMEWORKS)("keeps docs/%s/components/button.html indexed", (framework) => {
-		expect(isNoindex(read(`docs/${framework}/components/button.html`))).toBe(false);
+	// Every switcher on the Button's styled, headless and recipe pages has all
+	// seven slots, and its overview has none, so no copy of the four is noindex.
+	const buttonPages = FRAMEWORKS.flatMap((framework) =>
+		["button", "button/styled", "button/headless", "button/recipe"].map(
+			(page) => [framework, page] as const,
+		),
+	);
+	// The overview's `::component-pieces` diagram reads as headless plus recipe
+	// equals styled. Each card holds its piece's name, and links to its page
+	// under the reader's framework.
+	it("draws the Button's three pieces on its overview", () => {
+		const html = read("docs/react/components/button.html");
+		const diagram = html.match(/<div[^>]*class="component-pieces[^>]*>[\s\S]*?<h2/)?.[0] ?? "";
+		expect(diagram).toContain('aria-label="How the pieces fit together"');
+		const parts = [
+			">Headless<",
+			">IButtonBase<",
+			'href="/docs/react/components/button/headless"',
+			">plus<",
+			">Recipe<",
+			">useButtonRecipe()<",
+			'href="/docs/react/components/button/recipe"',
+			">equals<",
+			">Styled<",
+			">IButton<",
+			'href="/docs/react/components/button/styled"',
+		].map((part) => diagram.indexOf(part));
+		expect(parts.every((at) => at > -1)).toBe(true);
+		expect(parts).toEqual([...parts].sort((a, b) => a - b));
+	});
+
+	it.each(buttonPages)("keeps docs/%s/components/%s.html indexed", (framework, page) => {
+		expect(isNoindex(read(`docs/${framework}/components/${page}.html`))).toBe(false);
 	});
 });
 
@@ -379,11 +419,11 @@ describe("markdown twins", () => {
 	});
 
 	it("serves the same markdown at the neutral and the framework path", () => {
-		const neutral = read("raw/docs/components/button.md");
+		const neutral = read("raw/docs/components/button/styled.md");
 		expect(neutral).toContain("@inkline/react");
 		expect(neutral).toContain("@inkline/astro");
 		for (const framework of FRAMEWORKS) {
-			expect(read(`raw/docs/${framework}/components/button.md`)).toBe(neutral);
+			expect(read(`raw/docs/${framework}/components/button/styled.md`)).toBe(neutral);
 		}
 	});
 });

@@ -4,11 +4,13 @@
  * framework, so old links keep working, and `test/site.build.test.ts` checks
  * each redirect.
  *
- * When a recipe's component ships, its recipe page merges into the component
- * page, and the old recipe path gets a line here.
+ * When a recipe's component ships, its recipe page moves under the component,
+ * to `/components/<name>/recipe`, and the old recipe path gets a line here. The
+ * Switch's and the Checkbox's recipes are still a section of their component's
+ * page, so their old paths go to that page.
  */
 export const MOVED_PAGES: Record<string, string> = {
-	"/recipes/button": "/components/button",
+	"/recipes/button": "/components/button/recipe",
 	"/recipes/switch": "/components/switch",
 	"/recipes/checkbox": "/components/checkbox",
 };
