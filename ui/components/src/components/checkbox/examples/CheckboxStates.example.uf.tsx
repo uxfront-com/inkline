@@ -56,7 +56,10 @@ export default function CheckboxStates() {
 					ariaDescribedby="states-terms-error"
 					v-model:checked={terms.value}
 				/>
-				<p id="states-terms-error" class="_margin:0 _font-size:sm _color:error">
+				<p
+					id="states-terms-error"
+					class="_margin:0 _font-size:sm _color:error _dark:color:error-300"
+				>
 					Agree to the terms to create an account
 				</p>
 				<figcaption class="_font-size:xs _color:text-weak">Invalid</figcaption>
