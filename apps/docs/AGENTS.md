@@ -24,7 +24,8 @@ apps/docs/
 │   ├── components/
 │   │   ├── app/              # AppHeaderCTA, AppHeaderBody: the layer's header with the
 │   │   │                     # version select; VersionSelect (<AppVersionSelect>)
-│   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview
+│   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview;
+│   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
@@ -113,12 +114,12 @@ Each page answers its reader's question and links to the others for theirs. A fa
 
 The overview is an Index page. These are its sections, in order:
 
-| Section                      | What it holds                                                                                                                                                                                                                                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The opening, with no heading | What the control lets people do, what the component does about it, and the three pieces in one sentence each. Then one live example                                                                                                                                      |
-| `## At a glance`             | An Aspect table: the styled, headless and recipe names with their packages and pages, the element, the keyboard, each axis with its default, the states and the standard                                                                                                 |
-| `## How it fits together`    | The line `I<Name>Base + use<Name>Recipe() = I<Name>`, a Piece table with what each one is and brings, the styled component's source cut down to the headless component taking the recipe's classes, and what follows from it. It has the same heading on every component |
-| `## Which one to use`        | A table from what the reader wants to the piece, what they bring and its page, then the cases that look like they need more than the styled component and don't, like a change the tokens cover                                                                          |
+| Section                      | What it holds                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The opening, with no heading | What the control lets people do, what the component does about it, and the three pieces in one sentence each. Then one live example                                                                                                                                                                                                                                            |
+| `## At a glance`             | An Aspect table: the styled, headless and recipe names with their packages and pages, the element, the keyboard, each axis with its default, the states and the standard                                                                                                                                                                                                       |
+| `## How it fits together`    | The `::component-pieces` diagram, with the three names and one sentence in each slot on what the piece brings. Then a Piece table with what each one is and brings, a paragraph on what the styled component adds, and what follows from it. No source listing: the reader uses the component, and doesn't read its `.uf.tsx` file. It has the same heading on every component |
+| `## Which one to use`        | A table from what the reader wants to the piece, what they bring and its page, then the cases that look like they need more than the styled component and don't, like a change the tokens cover                                                                                                                                                                                |
 
 It has no `::framework-switcher`, so it covers every framework, and it has no "Next steps", since the whole page points into the section.
 
@@ -150,7 +151,26 @@ The headless page has the same arc, for `I<Name>Base`:
 
 The recipe page follows the [recipe page](#recipe-pages)'s outline. Its "How it looks" links to the styled page's examples, since that page shows each look live. After it comes `` ## Use it with `I<Name>Base` ``: the recipe's classes on `I<Name>Base` in a `::framework-switcher`, which is the styled component built by hand, and what the styled component adds on top, like the Button's spinner.
 
-A few rules hold on the styled, headless and recipe pages:
+The diagram is `app/components/content/ComponentPieces.vue`. It takes the `headless`, `recipe` and `styled` names as props, and a `#headless`, `#recipe` and `#styled` slot:
+
+```md
+::component-pieces{headless="IButtonBase" recipe="useButtonRecipe()" styled="IButton"}
+#headless
+A native button with its states, its ARIA and its loading message.
+
+#recipe
+The classes of every color, variant and size.
+
+#styled
+The headless Button with the recipe's classes, ready to use.
+::
+```
+
+One rule holds on all four pages:
+
+- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences.
+
+A few more hold on the styled, headless and recipe pages:
 
 - **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence, as Angular's does under the Button's Icons.
 - **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.

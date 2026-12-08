@@ -42,11 +42,16 @@ A button is two things: what it does and how it looks. Inkline builds each one
 apart from the other, and the styled Button is what you get when you put them
 together:
 
-```text
-IButtonBase            +   useButtonRecipe()    =   IButton
-the headless Button        the Button recipe        the styled Button
-its behavior               its look                 both
-```
+::component-pieces{headless="IButtonBase" recipe="useButtonRecipe()" styled="IButton"}
+#headless
+A native button with its states, its ARIA and its loading message.
+
+#recipe
+The classes of every color, variant and size.
+
+#styled
+The headless Button with the recipe's classes, ready to use.
+::
 
 | Piece                                                 | What it is           | What it brings                                                                                            |
 | ----------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -54,32 +59,9 @@ its behavior               its look                 both
 | [`useButtonRecipe()`](/docs/components/button/recipe) | A Styleframe recipe  | The look: the classes of every color, variant and size, with each state styled. It has no markup.         |
 | [`IButton`](/docs/components/button/styled)           | The styled component | Both. It renders `IButtonBase` and gives it the recipe's classes for the color, variant and size you set. |
 
-There's very little in `IButton` itself. Here's what its
-[source](https://github.com/uxfront-com/inkline/blob/main/ui/components/src/components/button/styled/IButton.uf.tsx)
-comes down to. The full file names every prop where this one says `...props`:
-
-```tsx [IButton.uf.tsx]
-import { buttonRecipe } from "virtual:styleframe";
-
-import IButtonBase from "../headless/IButtonBase.uf.tsx";
-
-export default function IButton({ color = "neutral", variant = "solid", size = "md", ...props }) {
-	return (
-		<IButtonBase
-			class={buttonRecipe({ color, variant, size })}
-			color={color}
-			variant={variant}
-			size={size}
-			{...props}
-		/>
-	);
-}
-```
-
-`buttonRecipe` is what `useButtonRecipe()` returns, a function that picks the
-classes for a color, a variant and a size. `IButton` calls it and hands the
-classes to `IButtonBase`, along with every prop you pass. It adds three things:
-the defaults `neutral`, `solid` and `md`, the `block` prop and
+The styled Button renders `IButtonBase` and hands it the classes the recipe
+picks for your color, variant and size, along with every prop you pass. It adds
+three things: the defaults `neutral`, `solid` and `md`, the `block` prop and
 Inkline's spinner in a loading button.
 
 So what's true of a piece is true of the Button it's part of:

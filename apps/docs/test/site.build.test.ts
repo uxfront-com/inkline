@@ -371,6 +371,19 @@ describe("moved pages", () => {
 			(page) => [framework, page] as const,
 		),
 	);
+	// The overview's `::component-pieces` diagram names the three pieces, in the
+	// order they add up.
+	it("draws the Button's three pieces on its overview", () => {
+		const html = read("docs/react/components/button.html");
+		const diagram = html.match(/<div[^>]*class="component-pieces[^>]*>[\s\S]*?<h2/)?.[0] ?? "";
+		expect(diagram).toContain('aria-label="How the pieces fit together"');
+		const names = ["IButtonBase", "useButtonRecipe()", "IButton<"].map((name) =>
+			diagram.indexOf(`>${name}`),
+		);
+		expect(names.every((at) => at > -1)).toBe(true);
+		expect(names).toEqual([...names].sort((a, b) => a - b));
+	});
+
 	it.each(buttonPages)("keeps docs/%s/components/%s.html indexed", (framework, page) => {
 		expect(isNoindex(read(`docs/${framework}/components/${page}.html`))).toBe(false);
 	});
