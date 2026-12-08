@@ -38,3 +38,8 @@ take two new sizes, `xs`, with a `1.5rem` minimum height and `@font-size.xs` tex
 `md` and `lg`. `useTextareaRecipe()` also styles a count, `.textarea-count`, under the text at the
 end of the field, in the field's muted text color, and mixes in `@color.error` over the limit
 (`data-over-limit`), which keeps 4.5:1 on every color and variant in both modes.
+
+The field recipes now read the native control's `aria-invalid="true"`, `readonly` and `disabled`
+through any element between it and the wrapper, like Angular's component hosts, with
+`.input:has(.input-field[aria-invalid="true"])` and its siblings. They used to read only a direct
+child.

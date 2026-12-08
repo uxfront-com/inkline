@@ -571,7 +571,7 @@ export function useFieldSelector(s: Styleframe, query: string) {
  */
 export function useFieldStateSelectors(s: Styleframe, name: string) {
 	const { selector } = s;
-	const control = (state: string) => `.${name}:has(> .${name}-field${state})`;
+	const control = (state: string) => `.${name}:has(.${name}-field${state})`;
 
 	selector(control('[aria-invalid="true"]'), {
 		borderColor: "@color.error",

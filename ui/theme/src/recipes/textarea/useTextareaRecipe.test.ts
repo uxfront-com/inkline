@@ -604,7 +604,7 @@ describe("Open Components rules", () => {
 		) as Record<string, unknown>;
 	}
 
-	const state = (attribute: string) => `.textarea:has(> .textarea-field${attribute})`;
+	const state = (attribute: string) => `.textarea:has(.textarea-field${attribute})`;
 	const autogrow = ".textarea.-autogrow .textarea-field";
 	const lines = (attribute: string, fallback = "") =>
 		`calc(attr(${attribute} type(<number>)${fallback}) * 1lh)`;
@@ -649,7 +649,7 @@ describe("Open Components rules", () => {
 			.map((child) => child.declarations.minHeight)
 			.filter(Boolean);
 		expect(coarse).toEqual(["2.75rem", `max(${lines("rows", ", 2")}, 2.75rem)`]);
-		expect(find(s, ".textarea:has(> .textarea-field)")).toEqual([]);
+		expect(find(s, ".textarea:has(.textarea-field)")).toEqual([]);
 	});
 
 	it("textarea/no-zoom-on-focus sets the textarea's text to at least 16px on touch screens", () => {
@@ -695,7 +695,7 @@ describe("Open Components rules", () => {
 	it("textarea/count puts the count under the text at the end, in the muted color, and over the limit in the error color", () => {
 		const { s } = createPresetInstance();
 
-		expect(declarations(s, ".textarea:has(> .textarea-count)")).toEqual({ flexWrap: "wrap" });
+		expect(declarations(s, ".textarea:has(.textarea-count)")).toEqual({ flexWrap: "wrap" });
 		expect(declarations(s, ".textarea-count")).toEqual({
 			flexBasis: "100%",
 			color: FIELD_MUTED_TEXT,

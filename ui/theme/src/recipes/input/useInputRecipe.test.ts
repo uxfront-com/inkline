@@ -583,7 +583,7 @@ describe("Open Components rules", () => {
 		) as Record<string, unknown>;
 	}
 
-	const state = (attribute: string) => `.input:has(> .input-field${attribute})`;
+	const state = (attribute: string) => `.input:has(.input-field${attribute})`;
 
 	const css = (cv: { css?: unknown }) => cv.css as Record<string, unknown>;
 

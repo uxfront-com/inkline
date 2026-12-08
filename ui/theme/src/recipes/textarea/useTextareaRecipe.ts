@@ -120,7 +120,7 @@ export const useTextareaRecipe = createFieldRecipe(
 		// The count wraps onto a line of its own, under the text, inside the
 		// field. Its digits keep one width, so the line doesn't shift as it
 		// counts.
-		selector(".textarea:has(> .textarea-count)", { flexWrap: "wrap" });
+		selector(".textarea:has(.textarea-count)", { flexWrap: "wrap" });
 		selector(".textarea-count", {
 			flexBasis: "100%",
 			color: FIELD_MUTED_TEXT,
