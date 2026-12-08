@@ -1,4 +1,12 @@
-import { createFieldRecipe } from "../input/createFieldRecipe";
+import { FIELD_MUTED_TEXT, createFieldRecipe } from "../input/createFieldRecipe";
+
+/**
+ * The count's text over the limit: the error color mixed with the field's own
+ * text color, which keeps 4.5:1 on every color, variant and mode
+ * (`textareaContrast.test.ts`), where the error color alone doesn't on the
+ * dark fills.
+ */
+export const TEXTAREA_COUNT_OVER_TEXT = "color-mix(in srgb, @color.error 40%, currentColor)";
 
 /**
  * Textarea wrapper recipe. The `.textarea` class sits on a wrapper element that
@@ -17,6 +25,11 @@ import { createFieldRecipe } from "../input/createFieldRecipe";
  * maps it onto the nested `.textarea-field`. The `autogrow` axis works the same
  * way: the textarea grows with its text through `field-sizing: content`, up to
  * the rows in its `data-max-rows` attribute.
+ *
+ * A textarea with a limit shows its count, `.textarea-count`, under its text
+ * at the end of the field, muted like the placeholder, and in
+ * {@link TEXTAREA_COUNT_OVER_TEXT} with `data-over-limit`. Sizes are `xs` to
+ * `xl`, as the Input's.
  */
 export const useTextareaRecipe = createFieldRecipe(
 	"textarea",
@@ -48,6 +61,7 @@ export const useTextareaRecipe = createFieldRecipe(
 			resize: "vertical",
 			autogrow: "false",
 		},
+		allSizes: true,
 	},
 	(s) => {
 		const { selector } = s;
@@ -102,5 +116,17 @@ export const useTextareaRecipe = createFieldRecipe(
 				maxHeight: "calc(attr(data-max-rows type(<number>)) * 1lh)",
 			},
 		});
+
+		// The count wraps onto a line of its own, under the text, inside the
+		// field. Its digits keep one width, so the line doesn't shift as it
+		// counts.
+		selector(".textarea:has(> .textarea-count)", { flexWrap: "wrap" });
+		selector(".textarea-count", {
+			flexBasis: "100%",
+			color: FIELD_MUTED_TEXT,
+			textAlign: "end",
+			fontVariantNumeric: "tabular-nums",
+		});
+		selector(".textarea-count[data-over-limit]", { color: TEXTAREA_COUNT_OVER_TEXT });
 	},
 );
