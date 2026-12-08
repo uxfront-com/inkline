@@ -44,7 +44,7 @@ two together and you get the styled Switch:
 
 ::component-pieces{headless="ISwitchBase, ISwitchControlBase and ISwitchLabelBase" recipe="useSwitchRecipe() and useSwitchFieldRecipe()" styled="ISwitch"}
 #headless
-A native switch with its states, its ARIA and its keyboard, in a label that names it. It has no classes.
+A native switch with its states, its ARIA and its keyboard, in a label that names it. Its only class is `switch-label`, on the text.
 
 #recipe
 The classes of every color and size, with each state styled. It has no markup.
