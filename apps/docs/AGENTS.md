@@ -114,14 +114,14 @@ Each page answers its reader's question and links to the others for theirs. A fa
 
 The overview is an Index page. These are its sections, in order:
 
-| Section                      | What it holds                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The opening, with no heading | What the control lets people do, what the component does about it, and the three pieces in one sentence each. Then one live example                                                                                                                                                                                                                                            |
-| `## At a glance`             | An Aspect table: the styled, headless and recipe names with their packages and pages, the element, the keyboard, each axis with its default, the states and the standard                                                                                                                                                                                                       |
-| `## How it fits together`    | The `::component-pieces` diagram, with the three names and one sentence in each slot on what the piece brings. Then a Piece table with what each one is and brings, a paragraph on what the styled component adds, and what follows from it. No source listing: the reader uses the component, and doesn't read its `.uf.tsx` file. It has the same heading on every component |
-| `## Which one to use`        | A table from what the reader wants to the piece, what they bring and its page, then the cases that look like they need more than the styled component and don't, like a change the tokens cover                                                                                                                                                                                |
+| Section                      | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The opening, with no heading | What the control lets people do, what the component does about it, and the three pieces in one sentence each. Then one live example                                                                                                                                                                                                                                                                                                                                                                 |
+| `## At a glance`             | An Aspect table: the styled, headless and recipe names with their packages and pages, the element, the keyboard, each axis with its default, the states and the standard                                                                                                                                                                                                                                                                                                                            |
+| `## How it fits together`    | That the behavior is a headless component and the look a Styleframe recipe, in a sentence or two. Then the `::component-pieces` diagram, with one or two sentences in each slot on what the piece holds and what it leaves out. Then a paragraph on what the styled component adds, and what follows from it. No table of the pieces, since the cards say it, and no source listing: the reader uses the component, and doesn't read its `.uf.tsx` file. It has the same heading on every component |
+| `## Which one to use`        | A table from what the reader wants to the piece, what they bring and its page, then the cases that look like they need more than the styled component and don't, like a change the tokens cover                                                                                                                                                                                                                                                                                                     |
 
-It has no `::framework-switcher`, so it covers every framework, and it has no "Next steps", since the whole page points into the section.
+It has no `::framework-switcher`, so it covers every framework, and it has no "Next steps", since the whole page points into the section. Under "How it fits together", its prose calls the pieces "the headless Button", "the recipe" and "the styled Button". Their code names stay in the tables and small in the diagram, since the reader has to see how the pieces add up before a name to import is any use to them.
 
 These are the styled page's sections, in order:
 
@@ -151,18 +151,18 @@ The headless page has the same arc, for `I<Name>Base`:
 
 The recipe page follows the [recipe page](#recipe-pages)'s outline. Its "How it looks" links to the styled page's examples, since that page shows each look live. After it comes `` ## Use it with `I<Name>Base` ``: the recipe's classes on `I<Name>Base` in a `::framework-switcher`, which is the styled component built by hand, and what the styled component adds on top, like the Button's spinner.
 
-The diagram is `app/components/content/ComponentPieces.vue`. It takes the `headless`, `recipe` and `styled` names as props, and a `#headless`, `#recipe` and `#styled` slot:
+The diagram is `app/components/content/ComponentPieces.vue`. It draws three cards that read as an equation: Headless plus Recipe equals Styled. Each card opens with what its piece brings, then its title and its slot's sentences, and it ends on the name the reader imports, kept small. Each card links to its piece's page, at `headless`, `recipe` and `styled` beside the overview. It takes the three names as props, and a `#headless`, `#recipe` and `#styled` slot:
 
 ```md
 ::component-pieces{headless="IButtonBase" recipe="useButtonRecipe()" styled="IButton"}
 #headless
-A native button with its states, its ARIA and its loading message.
+A native button with its states, its ARIA and its loading message. It has no classes.
 
 #recipe
-The classes of every color, variant and size.
+The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Button with the recipe's classes, ready to use.
+The headless Button with the recipe's classes. It's the one you use as it comes.
 ::
 ```
 

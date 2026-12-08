@@ -371,17 +371,28 @@ describe("moved pages", () => {
 			(page) => [framework, page] as const,
 		),
 	);
-	// The overview's `::component-pieces` diagram names the three pieces, in the
-	// order they add up.
+	// The overview's `::component-pieces` diagram reads as headless plus recipe
+	// equals styled. Each card holds its piece's name, and links to its page
+	// under the reader's framework.
 	it("draws the Button's three pieces on its overview", () => {
 		const html = read("docs/react/components/button.html");
 		const diagram = html.match(/<div[^>]*class="component-pieces[^>]*>[\s\S]*?<h2/)?.[0] ?? "";
 		expect(diagram).toContain('aria-label="How the pieces fit together"');
-		const names = ["IButtonBase", "useButtonRecipe()", "IButton<"].map((name) =>
-			diagram.indexOf(`>${name}`),
-		);
-		expect(names.every((at) => at > -1)).toBe(true);
-		expect(names).toEqual([...names].sort((a, b) => a - b));
+		const parts = [
+			">Headless<",
+			">IButtonBase<",
+			'href="/docs/react/components/button/headless"',
+			">plus<",
+			">Recipe<",
+			">useButtonRecipe()<",
+			'href="/docs/react/components/button/recipe"',
+			">equals<",
+			">Styled<",
+			">IButton<",
+			'href="/docs/react/components/button/styled"',
+		].map((part) => diagram.indexOf(part));
+		expect(parts.every((at) => at > -1)).toBe(true);
+		expect(parts).toEqual([...parts].sort((a, b) => a - b));
 	});
 
 	it.each(buttonPages)("keeps docs/%s/components/%s.html indexed", (framework, page) => {

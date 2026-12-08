@@ -39,41 +39,37 @@ Here's the styled Button, in each of its variants:
 ## How it fits together
 
 A button is two things: what it does and how it looks. Inkline builds each one
-apart from the other, and the styled Button is what you get when you put them
-together:
+apart from the other. What it does is a headless component, and how it looks is
+a [Styleframe recipe](https://styleframe.dev/docs/api/recipes). Put the two
+together and you get the styled Button:
 
 ::component-pieces{headless="IButtonBase" recipe="useButtonRecipe()" styled="IButton"}
 #headless
-A native button with its states, its ARIA and its loading message.
+A native button with its states, its ARIA and its loading message. It has no classes.
 
 #recipe
-The classes of every color, variant and size.
+The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Button with the recipe's classes, ready to use.
+The headless Button with the recipe's classes. It's the one you use as it comes.
 ::
 
-| Piece                                                 | What it is           | What it brings                                                                                            |
-| ----------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`IButtonBase`](/docs/components/button/headless)     | A headless component | The behavior: the native element, its states, its ARIA and its loading message. It has no classes.        |
-| [`useButtonRecipe()`](/docs/components/button/recipe) | A Styleframe recipe  | The look: the classes of every color, variant and size, with each state styled. It has no markup.         |
-| [`IButton`](/docs/components/button/styled)           | The styled component | Both. It renders `IButtonBase` and gives it the recipe's classes for the color, variant and size you set. |
-
-The styled Button renders `IButtonBase` and hands it the classes the recipe
-picks for your color, variant and size, along with every prop you pass. It adds
-three things: the defaults `neutral`, `solid` and `md`, the `block` prop and
-Inkline's spinner in a loading button.
+The styled Button renders the headless Button and hands it the classes the
+recipe picks for your color, variant and size, along with every prop you pass.
+It adds three things: the defaults `neutral`, `solid` and `md`, the `block` prop
+and Inkline's spinner in a loading button.
 
 So what's true of a piece is true of the Button it's part of:
 
-- **What `IButtonBase` does, `IButton` does.** They share their props, their
-  slots, their `click` event and every accessibility behavior under
+- **What the headless Button does, the styled Button does.** They share their
+  props, their slots, their `click` event and every accessibility behavior under
   [What's built in](/docs/components/button/styled#whats-built-in).
-- **What the recipe styles, `IButton` shows.** Every variant, color, size and
-  state you see on the [styled page](/docs/components/button/styled#examples) is
-  a class the recipe wrote, so markup with those classes looks the same.
-- **You can put the two together yourself.** Give `IButtonBase` the classes of a
-  recipe you've changed, and you have a styled Button of your own.
+- **What the recipe styles, the styled Button shows.** Every variant, color,
+  size and state you see on the
+  [styled page](/docs/components/button/styled#examples) is a class the recipe
+  wrote, so markup with those classes looks the same.
+- **You can put the two together yourself.** Give the headless Button the
+  classes of a recipe you've changed, and you have a styled Button of your own.
   [Use it with `IButtonBase`](/docs/components/button/recipe#use-it-with-ibuttonbase)
   shows how.
 
