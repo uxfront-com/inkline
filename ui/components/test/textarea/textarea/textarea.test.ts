@@ -5,7 +5,7 @@ import {
 	it,
 	mountScenario,
 } from "@unframework.dev/testing";
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 
 import TextareaCase from "./TextareaCase.uf.tsx";
 
@@ -372,11 +372,8 @@ describeTargets("textarea/textarea", () => {
 		"textarea/auto-grow grows with its text up to maxRows where field-sizing isn't supported",
 		{ requires: ["interactivity"] },
 		async () => {
-			const supports = CSS.supports;
-			CSS.supports = ((property: string, value?: string) =>
-				property === "field-sizing"
-					? false
-					: supports.call(CSS, property, value as string)) as typeof CSS.supports;
+			// Chromium supports `field-sizing`, so the test takes it away.
+			const supports = vi.spyOn(CSS, "supports").mockReturnValue(false);
 			try {
 				const view = await mountScenario(TextareaCase, "grow");
 				await view.expectParity("grow");
@@ -393,7 +390,7 @@ describeTargets("textarea/textarea", () => {
 				expect(el.clientHeight).toBe(capped);
 				expect(el.getAttribute("rows")).toBe("1");
 			} finally {
-				CSS.supports = supports;
+				supports.mockRestore();
 			}
 		},
 	);

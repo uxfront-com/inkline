@@ -23,7 +23,7 @@ export default function TextareaValidation() {
 	// Returns an error message, or an empty string when the message is fine.
 	function validate(value: string) {
 		if (!value.trim()) return "Enter a message";
-		if ([...value].length > LIMIT) return `Message must be ${LIMIT} characters or fewer`;
+		if (Array.from(value).length > LIMIT) return `Message must be ${LIMIT} characters or fewer`;
 		return "";
 	}
 

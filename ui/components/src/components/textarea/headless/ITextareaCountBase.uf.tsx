@@ -21,7 +21,7 @@ const PAUSE = 1000;
 export default function ITextareaCountBase({ id, value = "", limit }: TextareaCountBaseProps) {
 	// Code points rather than UTF-16 code units, which is how many databases count a length limit,
 	// like PostgreSQL's \`varchar(n)\`, so an emoji made of several, like a family, counts as several.
-	const left = computed(() => limit - [...value].length);
+	const left = computed(() => limit - Array.from(value).length);
 	const text = computed(() => {
 		const count = Math.abs(left.value);
 		const characters = count === 1 ? "character" : "characters";

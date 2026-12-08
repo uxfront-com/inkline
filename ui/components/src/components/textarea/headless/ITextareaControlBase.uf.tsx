@@ -44,7 +44,7 @@ export default function ITextareaControlBase({
 	const control = useTemplateRef<HTMLTextAreaElement>();
 	// Code points rather than UTF-16 code units, which is how many databases count a length limit,
 	// like PostgreSQL's `varchar(n)`.
-	const over = computed(() => limit !== undefined && [...value.value].length > limit);
+	const over = computed(() => limit !== undefined && Array.from(value.value).length > limit);
 
 	function grow() {
 		const el = control.value;
