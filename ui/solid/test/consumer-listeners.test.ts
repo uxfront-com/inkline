@@ -4,12 +4,12 @@ import type { Component } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// A consumer's own listeners land on the Checkbox's `<input>`, beside the component's: a `change`
-// listener runs with the bound model, and a `click` listener runs on a read-only box, which still
-// doesn't toggle. Unframework's target tests can't pass a `change` listener through to a component
-// on React (UF1002), so they leave it out, and this test renders the package's build as a Solid
-// consumer would.
-type Checkbox = Component<{
+// A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, beside the
+// component's: a `change` listener runs with the bound model, and a `click` listener runs on a
+// read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
+// listener through to a component on React (UF1002), so they leave it out, and this test renders
+// the package's build as a Solid consumer would.
+type Control = Component<{
 	label?: string;
 	readonly?: boolean;
 	checked?: boolean;
@@ -20,13 +20,16 @@ type Checkbox = Component<{
 
 // The package's build, as a consumer imports it. It ships no declarations, so the component takes
 // the type of the props this test passes.
-const load = (entry: string): Promise<Record<string, Checkbox>> =>
+const load = (entry: string): Promise<Record<string, Control | undefined>> =>
 	import(new URL(`../dist/${entry}.js`, import.meta.url).href);
-const { ICheckbox: loaded } = await load("index");
-if (!loaded) {
-	throw new Error("the build doesn't export ICheckbox");
-}
-const ICheckbox: Checkbox = loaded;
+const build = await load("index");
+const exported = (name: string): Control => {
+	const component = build[name];
+	if (!component) {
+		throw new Error(`the build doesn't export ${name}`);
+	}
+	return component;
+};
 
 let dispose: (() => void) | undefined;
 
@@ -39,13 +42,16 @@ afterEach(() => {
 	document.body.replaceChildren();
 });
 
-function mount(props: { readonly?: boolean; initial: boolean } & Partial<Record<string, unknown>>) {
+function mount(
+	control: Control,
+	props: { readonly?: boolean; initial: boolean } & Partial<Record<string, unknown>>,
+) {
 	const [checked, setChecked] = createSignal(props.initial);
 	const container = document.createElement("div");
 	document.body.append(container);
 	dispose = render(
 		() =>
-			createComponent(ICheckbox, {
+			createComponent(control, {
 				label: "Accept",
 				readonly: props.readonly,
 				get checked() {
@@ -63,29 +69,44 @@ function mount(props: { readonly?: boolean; initial: boolean } & Partial<Record<
 	return { checked, input: () => container.querySelector("input") as HTMLInputElement };
 }
 
-describe("ICheckbox", () => {
-	it("checkbox/shared-vocabulary runs a consumer's onChange beside the bound model", async () => {
-		const onChange = vi.fn((event: Event) => {
-			const target = event.currentTarget as HTMLInputElement;
-			return `${target.localName} ${target.checked}`;
-		});
-		const onCheckedChange = vi.fn();
-		const { checked, input } = mount({ initial: false, onChange, onCheckedChange });
-		input().click();
-		await settle();
-		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input true"]);
-		expect(onCheckedChange.mock.calls).toEqual([[true]]);
-		expect(checked()).toBe(true);
-	});
+// Each control, its spec family, what the read-only spec calls it and what it doesn't do.
+const controls = [
+	{ name: "ICheckbox", family: "checkbox", noun: "box", flip: "toggle" },
+	{ name: "ISwitch", family: "switch", noun: "switch", flip: "flip" },
+] as const;
 
-	it("checkbox/control-attributes runs a consumer's onClick on a read-only box, which doesn't toggle", async () => {
-		const onClick = vi.fn((event: Event) => (event.currentTarget as Element).localName);
-		const onCheckedChange = vi.fn();
-		const { input } = mount({ initial: true, readonly: true, onClick, onCheckedChange });
-		input().click();
-		await settle();
-		expect(onClick.mock.results.map((result) => result.value as string)).toEqual(["input"]);
-		expect(input().checked).toBe(true);
-		expect(onCheckedChange).not.toHaveBeenCalled();
+for (const { name, family, noun, flip } of controls) {
+	const Component = exported(name);
+
+	describe(name, () => {
+		it(`${family}/shared-vocabulary runs a consumer's onChange beside the bound model`, async () => {
+			const onChange = vi.fn((event: Event) => {
+				const target = event.currentTarget as HTMLInputElement;
+				return `${target.localName} ${target.checked}`;
+			});
+			const onCheckedChange = vi.fn();
+			const { checked, input } = mount(Component, { initial: false, onChange, onCheckedChange });
+			input().click();
+			await settle();
+			expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input true"]);
+			expect(onCheckedChange.mock.calls).toEqual([[true]]);
+			expect(checked()).toBe(true);
+		});
+
+		it(`${family}/control-attributes runs a consumer's onClick on a read-only ${noun}, which doesn't ${flip}`, async () => {
+			const onClick = vi.fn((event: Event) => (event.currentTarget as Element).localName);
+			const onCheckedChange = vi.fn();
+			const { input } = mount(Component, {
+				initial: true,
+				readonly: true,
+				onClick,
+				onCheckedChange,
+			});
+			input().click();
+			await settle();
+			expect(onClick.mock.results.map((result) => result.value as string)).toEqual(["input"]);
+			expect(input().checked).toBe(true);
+			expect(onCheckedChange).not.toHaveBeenCalled();
+		});
 	});
-});
+}
