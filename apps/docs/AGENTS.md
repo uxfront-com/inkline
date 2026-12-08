@@ -65,7 +65,11 @@ apps/docs/
 
 ## Docs content
 
-Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
+Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: a rule every page follows, which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
+
+One rule holds on every page under `content/docs/`, whatever its type:
+
+- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences. A table cell that's a sentence follows the rule too, and a cell that lists names or values, like "`sm`, `md`, the default, and `lg`", doesn't.
 
 ### Page types
 
@@ -166,11 +170,7 @@ The headless Button with the recipe's classes. It's the one you use as it comes.
 ::
 ```
 
-One rule holds on all four pages:
-
-- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences.
-
-A few more hold on the styled, headless and recipe pages:
+A few rules hold on the styled, headless and recipe pages:
 
 - **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence, as Angular's does under the Button's Icons.
 - **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.
