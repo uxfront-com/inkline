@@ -97,7 +97,7 @@ What catches people out:
 
 Each of these changes in one PR, and two PRs that touch the same one collide:
 
-- **One component family:** its sources under `ui/components/src/components/<family>/`, its cases under `ui/components/test/<family>/`, its examples and its docs page.
+- **One component family:** its sources under `ui/components/src/components/<family>/`, its cases under `ui/components/test/<family>/`, its examples and its docs pages.
 - **The API reports:** a new component or an API change rewrites every `ui/<framework>/test/api.json`, all seven of them.
 - **The expectations** under `ui/components/test/<family>/<case>/__expected__/`: what every target is held to, rewritten only with `test:targets --update`.
 - **Example names:** the website embeds each example by name (`::inkline-example{example="button/ButtonVariants"}` in `apps/docs/content/docs/**`), so renaming an `examples/<Example>.example.uf.tsx` updates those pages in the same PR.
