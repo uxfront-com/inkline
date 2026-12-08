@@ -69,7 +69,7 @@ Every page here follows the UXFront [docs structure](https://github.com/uxfront-
 
 One rule holds on every page under `content/docs/`, whatever its type:
 
-- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences.
+- **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences. A table cell that's a sentence follows the rule too, and a cell that lists names or values, like "`sm`, `md`, the default, and `lg`", doesn't.
 
 ### Page types
 

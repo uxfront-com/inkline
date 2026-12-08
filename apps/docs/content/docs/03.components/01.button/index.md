@@ -29,7 +29,7 @@ Here's the styled Button, in each of its variants:
 | Headless | [`IButtonBase`](/docs/components/button/headless), from `@inkline/<framework>/headless`                   |
 | Recipe   | [`useButtonRecipe()`](/docs/components/button/recipe), from `@inkline/theme`                              |
 | Element  | `<button type="button">`, or `<a href>` when it has an `href`                                             |
-| Keyboard | `Enter` and `Space` activate it, and a link follows on `Enter` only                                       |
+| Keyboard | The `Enter` and `Space` keys activate it, and a link follows on `Enter` only                              |
 | Variants | `solid`, the default, `outline`, `soft`, `subtle`, `ghost` and `link`                                     |
 | Colors   | `neutral`, the default, `primary`, `secondary`, `success`, `info`, `warning`, `error`, `light` and `dark` |
 | Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                              |
