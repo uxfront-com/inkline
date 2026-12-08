@@ -112,6 +112,7 @@
     "ICheckbox": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "checked",
         "class",
@@ -124,7 +125,8 @@
         "readonly",
         "required",
         "size",
-        "style"
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],
@@ -142,6 +144,7 @@
     "ICheckboxControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "checked",
         "class",
@@ -151,7 +154,8 @@
         "name",
         "readonly",
         "required",
-        "style"
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],

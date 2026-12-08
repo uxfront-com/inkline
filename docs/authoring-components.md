@@ -128,6 +128,28 @@ A spec checks the component's ARIA tree with `toHaveAriaTree`, axe-core with `to
 ## Common gotchas
 
 - **Only a component with one root element takes what it doesn't declare.** A parent's attributes, DOM listeners, `class`, `style` and `ref` fall through to that element. A component whose root is a fragment or several elements, like `IInputControlBase`, gets none of them, so give it a prop for everything it must receive. [Unframework's fallthrough page](https://unframework.dev/docs/components/fallthrough) has the rules.
+- **Put a form control's attributes on its control, not its label.** A styled control whose root is a `<label>` around a headless `<input>`, like `ICheckbox`, turns fallthrough off, ends its props with a rest and spreads it on the headless control, whose root is the `<input>`. The `<label>` keeps a consumer's `class` and `style`, and every other attribute, DOM listener and `ref` lands on the `<input>`. The rest carries none of the headless control's own props or models, so declare each on the styled component and pass it by name, or Unframework refuses the spread ([On a child component](https://unframework.dev/docs/components/fallthrough#on-a-child-component)). React's target can't pass a `change` listener through to a component yet, so a test case can't pass one: test it on the framework packages, as `ui/react/test/consumer-listeners.test.ts` does.
+
+  ```tsx [checkbox/styled/ICheckbox.uf.tsx]
+  export default function ICheckbox({ name, size = "md", label, ...rest }: CheckboxProps) {
+  	defineOptions({ inheritAttrs: false });
+  	const checked = defineModel<boolean>("checked", { default: false });
+  	return (
+  		<ICheckboxBase class={checkboxRecipe({ size })} data-size={size}>
+  			<ICheckboxControlBase
+  				{...rest}
+  				class={checkboxFieldRecipe({ size })}
+  				name={name}
+  				v-model:checked={checked.value}
+  			/>
+  			<span class="checkbox-label" data-slot="label">
+  				{label}
+  			</span>
+  		</ICheckboxBase>
+  	);
+  }
+  ```
+
 - **Form state is a model, not an attribute.** Bind a control's `value` or `checked` with `v-model`, never as an attribute.
 - **React fires a checkbox's or a radio's `change` from the click,** before a click handler can cancel it. A read-only control that cancels its click must also put back any value the change writes, as `ICheckboxControlBase` and `IRadioGroup` do.
 - **An attribute that may be `undefined` needs a fallback on an `<input>`.** Svelte sets `value` as a property, which writes `""` once it's unset, so Unframework refuses a bound `value` that may be `undefined` (UF1002). Give the prop the browser's own default, as `ISwitchControlBase` gives its `value` `"on"`.

@@ -59,6 +59,7 @@ While you work on one family, narrow the run:
 pnpm test:targets -- test/button                   # one family's cases on every target
 pnpm test:targets --target react -- test/button    # the same, on one target
 pnpm test:targets --update -- test/button          # rewrite one family's expectations
+pnpm test:targets --update -- --project 'ssr:*'    # rewrite the server-render expectations, which a family's path leaves out
 pnpm visual --target react                         # one target's examples, compared with the reference
 ```
 

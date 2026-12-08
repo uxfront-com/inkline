@@ -3,17 +3,25 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ICheckbox from "../styled/ICheckbox.uf.tsx";
 
-// Each box owns its own ref via `v-model:checked`, so every one toggles independently.
-/** @category Components/Forms/Checkbox */
+/**
+ * A checkbox at each of the five sizes, from `xs` to `xl`, with the default `md` checked. Each box
+ * binds its own value, so every one toggles on its own.
+ *
+ * @category Components/Forms/Checkbox
+ */
 export default function CheckboxSizes() {
-	const small = ref(true);
-	const medium = ref(true);
-	const large = ref(true);
+	const xs = ref(false);
+	const sm = ref(false);
+	const md = ref(true);
+	const lg = ref(false);
+	const xl = ref(false);
 	return (
-		<div>
-			<ICheckbox size="sm" label="Small" v-model:checked={small.value} />
-			<ICheckbox size="md" label="Medium" v-model:checked={medium.value} />
-			<ICheckbox size="lg" label="Large" v-model:checked={large.value} />
+		<div class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:xs">
+			<ICheckbox size="xs" label="Email me updates (xs)" v-model:checked={xs.value} />
+			<ICheckbox size="sm" label="Email me updates (sm)" v-model:checked={sm.value} />
+			<ICheckbox size="md" label="Email me updates (md)" v-model:checked={md.value} />
+			<ICheckbox size="lg" label="Email me updates (lg)" v-model:checked={lg.value} />
+			<ICheckbox size="xl" label="Email me updates (xl)" v-model:checked={xl.value} />
 		</div>
 	);
 }

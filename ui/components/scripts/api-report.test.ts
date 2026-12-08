@@ -1,7 +1,7 @@
 import { strictEqual } from "node:assert";
 import { test } from "node:test";
 
-import { diffReports } from "./api-report.ts";
+import { diffReports, vueTakesAttributes } from "./api-report.ts";
 
 const report = (...lines: Array<string>) => `${lines.join("\n")}\n`;
 
@@ -45,4 +45,16 @@ await test("shows every built line when no report is committed", () => {
 
 await test("names a missing final newline, which no line shows", () => {
 	strictEqual(diffReports("a", "a\n"), report("(only the final newline differs)"));
+});
+
+await test("counts a Vue component that places $attrs itself as taking attributes", () => {
+	strictEqual(vueTakesAttributes({}), true);
+	strictEqual(vueTakesAttributes({ inheritAttrs: false }), false);
+	strictEqual(
+		vueTakesAttributes({
+			inheritAttrs: false,
+			setup: () => (ctx: { $attrs: object }) => ctx.$attrs,
+		}),
+		true,
+	);
 });
