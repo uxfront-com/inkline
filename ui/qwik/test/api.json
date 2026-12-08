@@ -8,7 +8,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -27,7 +28,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -466,6 +470,86 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "rows",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "rows",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "class",
+        "id",
+        "limit",
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],

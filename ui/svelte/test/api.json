@@ -8,7 +8,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -27,7 +28,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -495,6 +499,87 @@
         "children",
         "class",
         "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "children",
+        "class",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "class",
+        "id",
+        "limit",
+        "style",
+        "value"
       ],
       "models": [
         "ref"
