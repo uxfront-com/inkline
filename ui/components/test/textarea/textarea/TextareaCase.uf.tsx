@@ -16,6 +16,8 @@
 // - `limit-no-id`: a textarea named by its `ariaLabel`, with a limit and no id.
 // - `reset`: a form with a bound "Bio" and an unbound "Notes", each with a limit of 10, and a reset
 //   button.
+// - `reset-cancelled`: a form with a bound "Bio" with a limit of 10, and a reset button, which
+//   cancels every reset, as a page that asks before it discards changes does when people say no.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ITextarea from "../../../src/components/textarea/styled/ITextarea.uf.tsx";
@@ -46,7 +48,8 @@ export default function TextareaCase({
 		| "aria-label"
 		| "labelledby"
 		| "limit-no-id"
-		| "reset";
+		| "reset"
+		| "reset-cancelled";
 }) {
 	const emit = defineEmits<{ input: [value: string]; native: [event: string]; submit: [] }>();
 	const value = ref(initial);
@@ -160,6 +163,13 @@ export default function TextareaCase({
 					<ITextarea id="reset-bio" name="bio" limit={10} v-model:value={value.value} />
 					<label for="reset-notes">Notes</label>
 					<ITextarea id="reset-notes" name="notes" limit={10} />
+					<output>{value.value}</output>
+					<button type="reset">Clear</button>
+				</form>
+			) : scenario === "reset-cancelled" ? (
+				<form aria-label="Draft" onReset={(event: Event) => event.preventDefault()}>
+					<label for="kept-bio">Bio</label>
+					<ITextarea id="kept-bio" name="bio" limit={10} v-model:value={value.value} />
 					<output>{value.value}</output>
 					<button type="reset">Clear</button>
 				</form>

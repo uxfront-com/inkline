@@ -201,6 +201,24 @@ describeTargets("textarea/textarea", () => {
 		},
 	);
 
+	it(
+		"textarea/count keeps the text, the model and the count when the page cancels a reset",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(TextareaCase, "reset-cancelled");
+			await view.expectParity("reset-cancelled");
+			const bio = view.getByRole("textbox", { name: "Bio" });
+			await view.user.type(bio, " Ada");
+			await view.expectParity("reset-cancelled-typed");
+			await view.user.click(view.getByRole("button", { name: "Clear" }));
+			await pause(100);
+			await expect.element(bio).toHaveValue("Hello Ada");
+			await expect.element(view.locator.getByText("1 character left")).toBeInTheDocument();
+			expect(view.locator.element().querySelector("output")?.textContent).toBe("Hello Ada");
+			await view.expectParity("reset-cancelled-done");
+		},
+	);
+
 	it("textarea/count says none are left at the limit, and stays valid", async () => {
 		const view = await mountScenario(TextareaCase, "count-at");
 		await view.expectParity("count-at");

@@ -25,7 +25,7 @@ import type { TextareaControlBaseProps } from "../types.ts";
 //
 // A form reset puts the textarea's default value back without an `input` event, so no model hears
 // it. So a reset puts back the text it was mounted with, and fires `input`, which every target's
-// model listens for, so the count and `aria-invalid` follow.
+// model listens for, so the count and `aria-invalid` follow. A reset the page cancels keeps the text.
 //
 // In development, it warns once it's mounted when nothing names it, no label with text, no
 // `aria-label` and no `aria-labelledby`, and when it has a `limit` but no `id`, so no count can
@@ -88,14 +88,16 @@ export default function ITextareaControlBase({
 				"reset",
 				(event) => {
 					if (event.target !== field.form) return;
-					// The form resets its fields after this event, to their default value, which
-					// is the first text for as long as the reset takes, so a target that reads it,
-					// like Svelte, reads the first text too.
+					// The form resets its fields after this event, to their default value. For as long
+					// as the reset takes, that's the text it holds, so neither the reset nor a target
+					// that reads it, like Svelte, changes the text before the page can cancel it.
 					const previous = field.defaultValue;
-					field.defaultValue = first;
+					field.defaultValue = field.value;
 					// After the reset, and after the microtasks that follow a reset button's click.
 					setTimeout(() => {
 						field.defaultValue = previous;
+						// A cancelled reset leaves the text as it was.
+						if (event.defaultPrevented) return;
 						// Through the prototype's setter, so a target that tracks the value it set
 						// itself, like React, sees the change.
 						Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
