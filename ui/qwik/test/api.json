@@ -418,6 +418,7 @@
         "label",
         "name",
         "readonly",
+        "ref",
         "size",
         "style",
         "value"

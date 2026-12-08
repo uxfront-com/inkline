@@ -178,6 +178,88 @@ describeTargets("switch/switch", () => {
 		}
 	});
 
+	it("switch/control-attributes puts a consumer's attributes on the <input>, and its class and style on the <label>", async () => {
+		const view = await mountScenario(SwitchCase, "rest");
+		await view.expectParity("rest");
+		const control = view.getByRole("switch", { name: "Wi-Fi" }).element();
+		expect(control.getAttribute("data-test")).toBe("wifi");
+		expect(control.getAttribute("title")).toBe("Joins known networks");
+		expect(control.classList).not.toContain("wide");
+		expect((control as HTMLElement).style.marginTop).toBe("");
+		const root = control.closest("label") as HTMLElement;
+		expect(root.classList).toContain("wide");
+		expect(root.classList).toContain("switch");
+		expect(root.style.marginTop).toBe("4px");
+		expect(root.hasAttribute("data-test")).toBe(false);
+		expect(root.hasAttribute("title")).toBe(false);
+	});
+
+	it(
+		"switch/control-attributes gives a consumer's ref the <input>",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "rest");
+			await view.expectParity("rest-2");
+			await view.user.click(view.getByRole("button", { name: "Focus the switch" }));
+			await view.expectParity("rest-focused");
+			await expect.element(view.getByRole("switch", { name: "Wi-Fi" })).toHaveFocus();
+		},
+	);
+
+	it(
+		"switch/control-attributes runs a consumer's click listener beside the bound model",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "rest");
+			await view.expectParity("rest-3");
+			const control = view.getByRole("switch", { name: "Wi-Fi" });
+			await view.user.click(control);
+			await view.expectParity("rest-checked");
+			await expect.element(control).toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("on");
+			await view.user.click(control);
+			await view.expectParity("rest-unchecked");
+			await expect.element(view.getByRole("status")).toHaveTextContent("off");
+			expect(view.emitted("native")).toEqual([["click on input"], ["click on input"]]);
+			expect(view.emitted("change")).toEqual([[true], [false]]);
+		},
+	);
+
+	it(
+		"switch/control-attributes runs a consumer's keydown listener beside Enter, which still flips the switch",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "rest");
+			await view.expectParity("rest-5");
+			const control = view.getByRole("switch", { name: "Wi-Fi" });
+			await view.user.focus(control);
+			await view.user.keyboard("{Enter}");
+			await view.expectParity("rest-entered");
+			await expect.element(control).toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("on");
+			// Enter clicks the <input>, so the consumer's click listener hears it too.
+			expect(view.emitted("native")).toEqual(
+				expect.arrayContaining([["keydown Enter on input"], ["click on input"]]),
+			);
+			expect(view.emitted("native")).toHaveLength(2);
+			expect(view.emitted("change")).toEqual([[true]]);
+		},
+	);
+
+	it(
+		"switch/control-attributes runs a consumer's click listener on a read-only switch, which still doesn't flip",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "rest");
+			await view.expectParity("rest-4");
+			const control = view.getByRole("switch", { name: "Locked" });
+			await view.user.click(control);
+			await view.expectParity("rest-locked");
+			await expect.element(control).toBeChecked();
+			expect(view.emitted("native")).toEqual([["locked click on input"]]);
+		},
+	);
+
 	it(
 		"switch/dev-warnings stays quiet for a switch named by its label or aria-label",
 		{ requires: ["interactivity"] },

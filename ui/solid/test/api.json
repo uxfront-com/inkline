@@ -430,7 +430,10 @@
         "checked"
       ],
       "events": [
-        "onCheckedChange"
+        "onChange",
+        "onCheckedChange",
+        "onClick",
+        "onKeyDown"
       ],
       "attributes": true
     },
