@@ -58,7 +58,7 @@ export default function CheckboxValidation() {
 			{error.value && (
 				<p
 					id="validation-terms-error"
-					class="_margin:0 _padding-inline-start:[1.5rem] _font-size:sm _color:error"
+					class="_margin:0 _padding-inline-start:[1.5rem] _font-size:sm _color:error _dark:color:error-300"
 				>
 					{error.value}
 				</p>
