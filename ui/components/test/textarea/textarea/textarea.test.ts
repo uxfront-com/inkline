@@ -176,6 +176,31 @@ describeTargets("textarea/textarea", () => {
 		await expect.element(view.locator).toHaveNoAxeViolations();
 	});
 
+	it(
+		"textarea/count follows a form reset back to the first value, and drops aria-invalid",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(TextareaCase, "reset");
+			await view.expectParity("reset");
+			const bio = view.getByRole("textbox", { name: "Bio" });
+			const notes = view.getByRole("textbox", { name: "Notes" });
+			await view.user.type(bio, " Ada, hi!");
+			await view.user.type(notes, "Hello Ada, hi!");
+			await view.expectParity("reset-over");
+			await expect.element(bio).toHaveAttribute("aria-invalid", "true");
+			await expect.element(notes).toHaveAttribute("aria-invalid", "true");
+			await view.user.click(view.getByRole("button", { name: "Clear" }));
+			await expect.element(bio).toHaveValue("Hello");
+			await expect.element(notes).toHaveValue("");
+			await expect.element(bio).not.toHaveAttribute("aria-invalid");
+			await expect.element(notes).not.toHaveAttribute("aria-invalid");
+			await expect.element(view.locator.getByText("5 characters left")).toBeInTheDocument();
+			await expect.element(view.locator.getByText("10 characters left")).toBeInTheDocument();
+			expect(view.locator.element().querySelector("output")?.textContent).toBe("Hello");
+			await view.expectParity("reset-done");
+		},
+	);
+
 	it("textarea/count says none are left at the limit, and stays valid", async () => {
 		const view = await mountScenario(TextareaCase, "count-at");
 		await view.expectParity("count-at");
@@ -255,6 +280,26 @@ describeTargets("textarea/textarea", () => {
 				.poll(() => announcer()?.textContent, { timeout: 3000 })
 				.toBe("2 characters left");
 			expect(announcer()?.childElementCount).toBe(1);
+		},
+	);
+
+	it(
+		"textarea/announce-count says nothing again when the count is what it last said",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(TextareaCase, "count-under");
+			await view.expectParity("count-under-5");
+			const control = view.getByRole("textbox", { name: "Bio" });
+			await view.user.type(control, "!!!");
+			await view.expectParity("count-typed-near-2");
+			await expect
+				.poll(() => announcer()?.textContent, { timeout: 3000 })
+				.toBe("2 characters left");
+			const said = announcer()?.firstElementChild;
+			await view.user.type(control, "?{Backspace}");
+			await view.expectParity("count-retyped-near");
+			await pause(1500);
+			expect(announcer()?.firstElementChild).toBe(said);
 		},
 	);
 

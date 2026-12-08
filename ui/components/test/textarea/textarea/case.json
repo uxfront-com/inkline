@@ -1,5 +1,5 @@
 {
-	"description": "The styled textarea, its `value` model bound by a parent: its states, rows and sizes, its data attributes, its count under, at and over a limit, in a form, with a consumer's attributes, listeners and ref, growing with its text, and named each way.",
+	"description": "The styled textarea, its `value` model bound by a parent: its states, rows and sizes, its data attributes, its count under, at and over a limit, in a form, with a consumer's attributes, listeners and ref, growing with its text, named each way, and after a form reset.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -93,6 +93,12 @@
 		"limit-no-id": {
 			"props": {
 				"scenario": "limit-no-id"
+			}
+		},
+		"reset": {
+			"props": {
+				"initial": "Hello",
+				"scenario": "reset"
 			}
 		}
 	}

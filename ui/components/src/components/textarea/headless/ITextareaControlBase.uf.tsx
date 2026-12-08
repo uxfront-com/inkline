@@ -3,6 +3,8 @@ import {
 	defineModel,
 	isDev,
 	onMounted,
+	onUnmounted,
+	ref,
 	useTemplateRef,
 	watch,
 } from "@uxfront/unframework";
@@ -20,6 +22,10 @@ import type { TextareaControlBaseProps } from "../types.ts";
 // With `autoGrow`, browsers with `field-sizing: content` grow it from the styles. In the others, it's
 // set to the height of its text after each change, up to the height of `maxRows` rows, which it
 // mirrors as `data-max-rows` for the styles too.
+//
+// A form reset puts the textarea's default value back without an `input` event, so no model hears
+// it. So a reset puts back the text it was mounted with, and fires `input`, which every target's
+// model listens for, so the count and `aria-invalid` follow.
 //
 // In development, it warns once it's mounted when nothing names it, no label with text, no
 // `aria-label` and no `aria-labelledby`, and when it has a `limit` but no `id`, so no count can
@@ -45,6 +51,7 @@ export default function ITextareaControlBase({
 	// Code points rather than UTF-16 code units, which is how many databases count a length limit,
 	// like PostgreSQL's `varchar(n)`.
 	const over = computed(() => limit !== undefined && Array.from(value.value).length > limit);
+	const listening = ref<AbortController | null>(null);
 
 	function grow() {
 		const el = control.value;
@@ -71,6 +78,37 @@ export default function ITextareaControlBase({
 
 	onMounted(() => {
 		grow();
+		const field = control.value;
+		if (field) {
+			const first = value.value;
+			const resets = new AbortController();
+			// On the window, as the reset's capture starts, so it runs before any target's own
+			// listener, like Svelte's on the document.
+			window.addEventListener(
+				"reset",
+				(event) => {
+					if (event.target !== field.form) return;
+					// The form resets its fields after this event, to their default value, which
+					// is the first text for as long as the reset takes, so a target that reads it,
+					// like Svelte, reads the first text too.
+					const previous = field.defaultValue;
+					field.defaultValue = first;
+					// After the reset, and after the microtasks that follow a reset button's click.
+					setTimeout(() => {
+						field.defaultValue = previous;
+						// Through the prototype's setter, so a target that tracks the value it set
+						// itself, like React, sees the change.
+						Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
+							field,
+							first,
+						);
+						field.dispatchEvent(new Event("input", { bubbles: true }));
+					});
+				},
+				{ capture: true, signal: resets.signal },
+			);
+			listening.value = resets;
+		}
 		if (isDev) {
 			const el = control.value;
 			const named =
@@ -91,6 +129,8 @@ export default function ITextareaControlBase({
 			}
 		}
 	});
+
+	onUnmounted(() => listening.value?.abort());
 
 	return (
 		<textarea

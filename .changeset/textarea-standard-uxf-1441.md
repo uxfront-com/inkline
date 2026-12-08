@@ -13,7 +13,8 @@ feat(components): add ITextarea, to the Open Components standard
 
 `ITextarea` is a native `<textarea>` for text over several lines, styled by the Textarea recipe,
 with the Input's `color`, `variant` and five sizes. `value` is a model, so bind it or leave it to
-the browser, and the form sends the text under `name` either way. It shows 3 rows by default, and
+the browser, and the form sends the text under `name` either way. A form reset puts back the text it
+was mounted with, and the model, the count and `aria-invalid` follow. It shows 3 rows by default, and
 `rows` sets how many. `autoGrow` grows it with its text up to `maxRows` rows, and browsers without
 `field-sizing: content` grow it from client code. `limit` shows a count under the text, which says
 how many characters are left or how many too many, counted in code points. Over the limit, the

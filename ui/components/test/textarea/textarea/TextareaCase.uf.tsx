@@ -14,6 +14,8 @@
 // - `label`, `aria-label`, `labelledby`: a textarea named only by a label with text, an
 //   `ariaLabel` or an `aria-labelledby`.
 // - `limit-no-id`: a textarea named by its `ariaLabel`, with a limit and no id.
+// - `reset`: a form with a bound "Bio" and an unbound "Notes", each with a limit of 10, and a reset
+//   button.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ITextarea from "../../../src/components/textarea/styled/ITextarea.uf.tsx";
@@ -43,7 +45,8 @@ export default function TextareaCase({
 		| "label"
 		| "aria-label"
 		| "labelledby"
-		| "limit-no-id";
+		| "limit-no-id"
+		| "reset";
 }) {
 	const emit = defineEmits<{ input: [value: string]; native: [event: string]; submit: [] }>();
 	const value = ref(initial);
@@ -151,6 +154,15 @@ export default function TextareaCase({
 				</div>
 			) : scenario === "limit-no-id" ? (
 				<ITextarea ariaLabel="Bio" limit={10} />
+			) : scenario === "reset" ? (
+				<form aria-label="Profile">
+					<label for="reset-bio">Bio</label>
+					<ITextarea id="reset-bio" name="bio" limit={10} v-model:value={value.value} />
+					<label for="reset-notes">Notes</label>
+					<ITextarea id="reset-notes" name="notes" limit={10} />
+					<output>{value.value}</output>
+					<button type="reset">Clear</button>
+				</form>
 			) : (
 				<div>
 					<label for="message">Message</label>
