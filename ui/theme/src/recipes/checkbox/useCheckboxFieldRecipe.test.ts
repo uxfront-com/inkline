@@ -60,6 +60,7 @@ function createInstance() {
 		"font-size.xs",
 		"font-size.sm",
 		"font-size.md",
+		"font-size.lg",
 		"line-height.normal",
 	]) {
 		s.variable(name, "0");
@@ -158,12 +159,30 @@ describe("useCheckboxFieldRecipe", () => {
 			const s = createInstance();
 			const recipe = useCheckboxFieldRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toEqual({
 				width: "1rem",
 				height: "1rem",
 				marginBlock: "calc((@font-size.sm * @line-height.normal - 1rem) / 2)",
 				borderRadius: "@border-radius.sm",
+			});
+		});
+
+		it("emits xs and xl boxes in rem, centred on the first line of the matching label size", () => {
+			const s = createInstance();
+			const recipe = useCheckboxFieldRecipe(s);
+
+			expect(recipe.variants!.size.xs).toEqual({
+				width: "0.75rem",
+				height: "0.75rem",
+				marginBlock: "calc((@font-size.xs * @line-height.normal - 0.75rem) / 2)",
+				borderRadius: "@border-radius.sm",
+			});
+			expect(recipe.variants!.size.xl).toEqual({
+				width: "1.5rem",
+				height: "1.5rem",
+				marginBlock: "calc((@font-size.lg * @line-height.normal - 1.5rem) / 2)",
+				borderRadius: "@border-radius.md",
 			});
 		});
 	});

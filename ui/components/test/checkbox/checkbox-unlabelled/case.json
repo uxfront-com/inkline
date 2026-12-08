@@ -1,0 +1,10 @@
+{
+	"description": "The styled checkbox with nothing to name it, which warns in development.",
+	"main": "../../../src/components/checkbox/styled/ICheckbox.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	},
+	"axe": ["label"]
+}

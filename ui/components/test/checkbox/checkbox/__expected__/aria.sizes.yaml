@@ -1,0 +1,10 @@
+- checkbox "Extra small"
+- text: Extra small
+- checkbox "Small"
+- text: Small
+- checkbox "Medium"
+- text: Medium
+- checkbox "Large"
+- text: Large
+- checkbox "Extra large"
+- text: Extra large

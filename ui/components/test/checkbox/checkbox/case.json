@@ -1,5 +1,5 @@
 {
-	"description": "The styled checkbox, its `checked` model bound by a parent, in each state, and labelled by its slot.",
+	"description": "The styled checkbox, its `checked` model bound by a parent, in each state and size, in a form, with a consumer's attributes, listeners and ref, and labelled by its slot.",
 	"ssr": {
 		"unchecked": {
 			"props": {}
@@ -34,6 +34,32 @@
 		"parent": {
 			"props": {
 				"parent": true
+			}
+		},
+		"invalid": {
+			"props": {
+				"invalid": true
+			}
+		},
+		"form": {
+			"props": {
+				"initial": true,
+				"form": true
+			}
+		},
+		"sizes": {
+			"props": {
+				"sizes": true
+			}
+		},
+		"rest": {
+			"props": {
+				"rest": true
+			}
+		},
+		"mixed": {
+			"props": {
+				"mixed": true
 			}
 		}
 	}

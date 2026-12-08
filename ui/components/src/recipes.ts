@@ -3,8 +3,8 @@
 
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
-export type CheckboxFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg" };
-export type CheckboxRecipeProps = { size?: "sm" | "md" | "lg" };
+export type CheckboxFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type CheckboxRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical"; block?: "true" | "false" | boolean };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };
 export type InputPrefixRecipeProps = { size?: "sm" | "md" | "lg" };
