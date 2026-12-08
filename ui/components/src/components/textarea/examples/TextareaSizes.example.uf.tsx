@@ -12,13 +12,13 @@ export default function TextareaSizes() {
 	return (
 		<div class="_display:flex _flex-direction:column _gap:sm _max-width:[28rem]">
 			<div class="_display:flex _align-items:[flex-start] _gap:xs">
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-subject-xs" class="_font-size:sm _font-weight:medium">
 						Subject (xs)
 					</label>
 					<IInput id="sizes-subject-xs" size="xs" />
 				</div>
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-message-xs" class="_font-size:sm _font-weight:medium">
 						Message (xs)
 					</label>
@@ -26,13 +26,13 @@ export default function TextareaSizes() {
 				</div>
 			</div>
 			<div class="_display:flex _align-items:[flex-start] _gap:xs">
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-subject-sm" class="_font-size:sm _font-weight:medium">
 						Subject (sm)
 					</label>
 					<IInput id="sizes-subject-sm" size="sm" />
 				</div>
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-message-sm" class="_font-size:sm _font-weight:medium">
 						Message (sm)
 					</label>
@@ -40,13 +40,13 @@ export default function TextareaSizes() {
 				</div>
 			</div>
 			<div class="_display:flex _align-items:[flex-start] _gap:xs">
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-subject-md" class="_font-size:sm _font-weight:medium">
 						Subject (md)
 					</label>
 					<IInput id="sizes-subject-md" />
 				</div>
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-message-md" class="_font-size:sm _font-weight:medium">
 						Message (md)
 					</label>
@@ -54,13 +54,13 @@ export default function TextareaSizes() {
 				</div>
 			</div>
 			<div class="_display:flex _align-items:[flex-start] _gap:xs">
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-subject-lg" class="_font-size:sm _font-weight:medium">
 						Subject (lg)
 					</label>
 					<IInput id="sizes-subject-lg" size="lg" />
 				</div>
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-message-lg" class="_font-size:sm _font-weight:medium">
 						Message (lg)
 					</label>
@@ -68,13 +68,13 @@ export default function TextareaSizes() {
 				</div>
 			</div>
 			<div class="_display:flex _align-items:[flex-start] _gap:xs">
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-subject-xl" class="_font-size:sm _font-weight:medium">
 						Subject (xl)
 					</label>
 					<IInput id="sizes-subject-xl" size="xl" />
 				</div>
-				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:1">
+				<div class="_display:flex _flex-direction:column _gap:2xs _flex-grow:[1] _flex-basis:[0] _min-width:[0]">
 					<label for="sizes-message-xl" class="_font-size:sm _font-weight:medium">
 						Message (xl)
 					</label>
