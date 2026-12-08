@@ -1,0 +1,11 @@
+- group "Which emails would you like?":
+  - text: Which emails would you like?
+  - checkbox "Product news" [checked]
+  - text: Product news
+  - checkbox "Tips and guides"
+  - text: Tips and guides
+  - checkbox "Events near you" [checked]
+  - text: Events near you
+- status: events,news
+- button "Pick events and news"
+- button "Pick none"

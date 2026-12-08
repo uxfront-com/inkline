@@ -1,0 +1,12 @@
+- group "Which emails would you like?":
+  - text: Which emails would you like?
+  - checkbox "All emails"
+  - text: All emails
+  - checkbox "Product news" [invalid]
+  - text: Product news
+  - checkbox "Tips and guides" [invalid]
+  - text: Tips and guides
+  - checkbox "Events near you" [invalid]
+  - text: Events near you
+- paragraph: Pick at least one.
+- paragraph: Pick at least one email to sign up for

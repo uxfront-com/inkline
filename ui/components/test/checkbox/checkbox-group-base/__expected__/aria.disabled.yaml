@@ -1,0 +1,6 @@
+- group "Which emails would you like?":
+  - text: Which emails would you like?
+  - checkbox "Product news" [disabled]
+  - text: Product news
+  - checkbox "Tips and guides" [disabled]
+  - text: Tips and guides

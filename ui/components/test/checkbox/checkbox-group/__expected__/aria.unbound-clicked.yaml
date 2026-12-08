@@ -1,0 +1,8 @@
+- group "How can we reach you?":
+  - text: How can we reach you?
+  - checkbox "Product news" [checked]
+  - text: Product news
+  - checkbox "Tips and guides"
+  - text: Tips and guides
+  - checkbox "Events near you"
+  - text: Events near you

@@ -85,6 +85,17 @@ describe("checkbox group contrast", () => {
 		}));
 	});
 
+	it.each(["xs", "sm", "md", "lg", "xl"] as const)(
+		"checkbox-group/legend-contrast keeps the legend's color at size %s",
+		(size) => {
+			const node = s.root.children.find(
+				(child) => (child as Node).query === `.checkbox-group.-size-${size} > legend`,
+			) as Node | undefined;
+			expect(node, size).toBeDefined();
+			expect(Object.keys(node!.declarations)).toEqual(["fontSize"]);
+		},
+	);
+
 	it("covers the three colors in both themes", () => {
 		expect(cases).toHaveLength(6);
 	});
@@ -94,7 +105,7 @@ describe("checkbox group contrast", () => {
 		({ theme, fill }) => {
 			const error = resolve(
 				selectorColor(
-					'.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field',
+					'.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field',
 					"borderColor",
 				),
 				theme,

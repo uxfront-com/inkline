@@ -61,8 +61,10 @@ describe("useCheckboxGroupRecipe", () => {
 			const s = createInstance();
 			const recipe = useCheckboxGroupRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+			expect(recipe.variants!.size.xs).toEqual({ gapY: "@0.5" });
 			expect(recipe.variants!.size.md).toEqual({ gapY: "@0.75" });
+			expect(recipe.variants!.size.xl).toEqual({ gapY: "@1.25" });
 		});
 	});
 
@@ -81,9 +83,11 @@ describe("useCheckboxGroupRecipe", () => {
 		const recipe = useCheckboxGroupRecipe(s);
 
 		expect(recipe.compoundVariants).toEqual([
+			{ match: { size: "xs" }, className: "-size-xs" },
 			{ match: { size: "sm" }, className: "-size-sm" },
 			{ match: { size: "md" }, className: "-size-md" },
 			{ match: { size: "lg" }, className: "-size-lg" },
+			{ match: { size: "xl" }, className: "-size-xl" },
 		]);
 	});
 
@@ -209,7 +213,7 @@ describe("Open Components rules", () => {
 	it("checkbox-group/select-all-indent sits the options in from a select-all box by its box and gap", () => {
 		const { s, checkbox, field } = createAll();
 
-		for (const size of ["sm", "md", "lg"] as const) {
+		for (const size of ["xs", "sm", "md", "lg", "xl"] as const) {
 			const indent = find(
 				s,
 				`.checkbox-group.-size-${size} > [data-slot="select-all"] + [data-slot="options"]`,
@@ -246,9 +250,11 @@ describe("Open Components rules", () => {
 			}
 		}
 		for (const [size, font] of [
+			["xs", "font-size.xs"],
 			["sm", "font-size.xs"],
 			["md", "font-size.sm"],
 			["lg", "font-size.md"],
+			["xl", "font-size.lg"],
 		] as const) {
 			expect(find(s, `.checkbox-group.-size-${size} > legend`).declarations.fontSize).toMatchObject(
 				{ name: font },
@@ -277,7 +283,7 @@ describe("Open Components rules", () => {
 
 		const disabled = find(
 			s,
-			'.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field:disabled',
+			'.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field:disabled',
 		);
 		expect(disabled.declarations).toEqual({});
 		const forced = disabled.children.find(
@@ -291,7 +297,7 @@ describe("Open Components rules", () => {
 
 		for (const query of [
 			".checkbox-group:disabled > legend",
-			'.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field',
+			'.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field',
 		]) {
 			const node = find(s, query);
 			const all = [node.declarations, ...node.children.map((child) => child.declarations)];
@@ -305,7 +311,7 @@ describe("Open Components rules", () => {
 	it("checkbox-group/invalid-state gives every box the invalid border from the group's aria-invalid, never from :invalid", () => {
 		const { s, group } = createAll();
 
-		const invalid = find(s, '.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field');
+		const invalid = find(s, '.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field');
 		expect(invalid.declarations).toMatchObject({
 			borderColor: expect.objectContaining({ name: "color.error" }),
 			boxShadow: expect.objectContaining({ type: "css" }),

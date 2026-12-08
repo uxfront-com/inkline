@@ -51,6 +51,10 @@ export const useCheckboxGroupRecipe = createUseRecipe(
 				},
 			},
 			size: {
+				// `xs` keeps `sm`'s gap: a column's rows never sit closer than 8px.
+				xs: {
+					gapY: "@0.5",
+				},
 				sm: {
 					gapY: "@0.5",
 				},
@@ -60,14 +64,19 @@ export const useCheckboxGroupRecipe = createUseRecipe(
 				lg: {
 					gapY: "@1",
 				},
+				xl: {
+					gapY: "@1.25",
+				},
 			},
 		},
 		// Hook classes for the legend's size and the select-all indent, which
 		// the `setup` callback styles per size.
 		compoundVariants: [
+			{ match: { size: "xs" as const }, className: "-size-xs" },
 			{ match: { size: "sm" as const }, className: "-size-sm" },
 			{ match: { size: "md" as const }, className: "-size-md" },
 			{ match: { size: "lg" as const }, className: "-size-lg" },
+			{ match: { size: "xl" as const }, className: "-size-xl" },
 		],
 		defaultVariants: {
 			orientation: "vertical",
@@ -87,9 +96,11 @@ export const useCheckboxGroupRecipe = createUseRecipe(
 
 		// The legend is the same size as the options' text in `checkbox`.
 		for (const [size, fontSize] of [
+			["xs", "@font-size.xs"],
 			["sm", "@font-size.xs"],
 			["md", "@font-size.sm"],
 			["lg", "@font-size.md"],
+			["xl", "@font-size.lg"],
 		] as const) {
 			selector(`.checkbox-group.-size-${size} > legend`, { fontSize });
 		}
@@ -117,9 +128,11 @@ export const useCheckboxGroupRecipe = createUseRecipe(
 		// The indent is the select-all box and its gap in `checkbox` of the
 		// same size, so the options' boxes line up with its label.
 		for (const [size, box, gap] of [
+			["xs", "0.75rem", 0.25],
 			["sm", "0.875rem", 0.375],
 			["md", "1rem", 0.5],
 			["lg", "1.25rem", 0.625],
+			["xl", "1.5rem", 0.75],
 		] as const) {
 			selector(`.checkbox-group.-size-${size} > [data-slot="select-all"] + [data-slot="options"]`, {
 				paddingInlineStart: css`calc(${box} + ${ref("spacing")} * ${gap})`,
@@ -134,14 +147,16 @@ export const useCheckboxGroupRecipe = createUseRecipe(
 			},
 		});
 
-		selector('.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field', {
+		// A descendant, not a child: Angular renders a host element between the `.checkbox` label and
+		// its box.
+		selector('.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field', {
 			borderColor: "@color.error",
 			boxShadow: "inset 0 0 0 1px @color.error",
 		});
 
 		// The invalid border outranks the box's own forced colors disabled
 		// border, so a disabled box keeps its `GrayText` border here.
-		selector('.checkbox-group[aria-invalid="true"] .checkbox > .checkbox-field:disabled', {
+		selector('.checkbox-group[aria-invalid="true"] .checkbox .checkbox-field:disabled', {
 			"@media (forced-colors: active)": {
 				borderColor: "GrayText",
 			},
