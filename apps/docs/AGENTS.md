@@ -48,10 +48,9 @@ apps/docs/
     └── docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support
-        ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
-        │                        # a folder with its overview and its styled, headless and
-        │                        # recipe pages, and 02.switch and 03.checkbox, one page each
-        │                        # for now
+        ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/
+        │                        # and 03.checkbox/, folders with an overview and the styled,
+        │                        # headless and recipe pages, and 02.switch, one page for now
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
                                  # 02.hamburger-menu to 44.chat-message
@@ -176,7 +175,7 @@ A few rules hold on the styled, headless and recipe pages:
 - **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.
 - **Keep the three Accessibility headings.** "What's built in" and "What's left to you" split every rule by who meets it, the component or the reader. The headless and recipe pages link to them on the styled page.
 
-The Switch and the Checkbox still have one page each, with the recipe in a "Build your own with the recipe" section, until they move to this outline.
+The Switch still has one page, with the recipe in a "Build your own with the recipe" section, until it moves to this outline.
 
 A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, move its recipe page to the component's folder as `3.recipe.md` in the same PR. Add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new page. The Button's pages show the result.
 
