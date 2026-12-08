@@ -22,10 +22,11 @@ type Checkbox = Component<{
 // the type of the props this test passes.
 const load = (entry: string): Promise<Record<string, Checkbox>> =>
 	import(new URL(`../dist/${entry}.js`, import.meta.url).href);
-const { ICheckbox } = await load("index");
-if (!ICheckbox) {
+const { ICheckbox: loaded } = await load("index");
+if (!loaded) {
 	throw new Error("the build doesn't export ICheckbox");
 }
+const ICheckbox: Checkbox = loaded;
 
 let dispose: (() => void) | undefined;
 
@@ -72,7 +73,7 @@ describe("ICheckbox", () => {
 		const { checked, input } = mount({ initial: false, onChange, onCheckedChange });
 		input().click();
 		await settle();
-		expect(onChange.mock.results.map((result) => result.value)).toEqual(["input true"]);
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input true"]);
 		expect(onCheckedChange.mock.calls).toEqual([[true]]);
 		expect(checked()).toBe(true);
 	});
@@ -83,7 +84,7 @@ describe("ICheckbox", () => {
 		const { input } = mount({ initial: true, readonly: true, onClick, onCheckedChange });
 		input().click();
 		await settle();
-		expect(onClick.mock.results.map((result) => result.value)).toEqual(["input"]);
+		expect(onClick.mock.results.map((result) => result.value as string)).toEqual(["input"]);
 		expect(input().checked).toBe(true);
 		expect(onCheckedChange).not.toHaveBeenCalled();
 	});

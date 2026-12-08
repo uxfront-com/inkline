@@ -24,10 +24,11 @@ type Checkbox = ComponentType<{
 // the type of the props this test passes.
 const load = (entry: string): Promise<Record<string, Checkbox>> =>
 	import(new URL(`../dist/${entry}.js`, import.meta.url).href);
-const { ICheckbox } = await load("index");
-if (!ICheckbox) {
+const { ICheckbox: loaded } = await load("index");
+if (!loaded) {
 	throw new Error("the build doesn't export ICheckbox");
 }
+const ICheckbox: Checkbox = loaded;
 
 let container: HTMLElement;
 let root: Root;
@@ -58,7 +59,7 @@ describe("ICheckbox", () => {
 			),
 		);
 		await act(async () => input().click());
-		expect(onChange.mock.results.map((result) => result.value)).toEqual(["input true"]);
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input true"]);
 		expect(onCheckedChange.mock.calls).toEqual([[true]]);
 	});
 
@@ -77,7 +78,7 @@ describe("ICheckbox", () => {
 			),
 		);
 		await act(async () => input().click());
-		expect(onClick.mock.results.map((result) => result.value)).toEqual(["input"]);
+		expect(onClick.mock.results.map((result) => result.value as string)).toEqual(["input"]);
 		expect(input().checked).toBe(true);
 		expect(onCheckedChange).not.toHaveBeenCalled();
 	});

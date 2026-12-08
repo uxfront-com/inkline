@@ -663,8 +663,23 @@ async function vueComponentApi(packageDir: string, name: string): Promise<Compon
 		props: props.sort(),
 		models: models.sort(),
 		events: emits.filter((event) => !event.startsWith("update:")).sort(),
-		attributes: component.inheritAttrs !== false,
+		attributes: vueTakesAttributes(component as Parameters<typeof vueTakesAttributes>[0]),
 	};
+}
+
+/**
+ * Whether a built Vue component takes attributes: it inherits them, or it turns inheriting off and
+ * places `$attrs` itself, as a component that spreads its props' rest on a child does.
+ */
+export function vueTakesAttributes(component: {
+	inheritAttrs?: boolean;
+	setup?: unknown;
+	render?: unknown;
+}): boolean {
+	const source = [component.setup, component.render]
+		.map((part) => (typeof part === "function" ? part.toString() : ""))
+		.join("");
+	return component.inheritAttrs !== false || /\$attrs\b/.test(source);
 }
 
 // ---------------------------------------------------------------------------------------------------

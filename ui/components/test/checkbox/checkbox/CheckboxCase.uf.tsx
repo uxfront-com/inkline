@@ -53,13 +53,22 @@ export default function CheckboxCase({
 		<>
 			{invalid ? (
 				<div>
-					<ICheckbox label="I agree to the terms" ariaInvalid={true} ariaDescribedby="terms-error" />
+					<ICheckbox
+						label="I agree to the terms"
+						ariaInvalid={true}
+						ariaDescribedby="terms-error"
+					/>
 					<p id="terms-error">Agree to the terms to create an account</p>
 					<ICheckbox label="Remember me" ariaInvalid={false} />
 				</div>
 			) : form ? (
 				<form aria-label="Sign up">
-					<ICheckbox label="Updates" name="updates" value="weekly" v-model:checked={checked.value} />
+					<ICheckbox
+						label="Updates"
+						name="updates"
+						value="weekly"
+						v-model:checked={checked.value}
+					/>
 					<ICheckbox label="Remember me" name="remember" />
 				</form>
 			) : sizes ? (
@@ -99,7 +108,11 @@ export default function CheckboxCase({
 				</div>
 			) : mixed ? (
 				<div>
-					<ICheckbox label="Select all" indeterminate={partial.value} v-model:checked={checked.value} />
+					<ICheckbox
+						label="Select all"
+						indeterminate={partial.value}
+						v-model:checked={checked.value}
+					/>
 					<button type="button" onClick={() => (partial.value = !partial.value)}>
 						Toggle mixed
 					</button>
