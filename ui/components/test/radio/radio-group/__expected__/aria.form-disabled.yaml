@@ -1,0 +1,11 @@
+- form "Order":
+  - radiogroup "Fruit":
+    - text: Fruit
+    - radio "Apple" [checked] [disabled]
+    - text: Apple
+    - radio "Pear" [disabled]
+    - text: Pear
+    - radio "Plum" [disabled]
+    - text: Plum
+  - button "Next"
+- status: apple

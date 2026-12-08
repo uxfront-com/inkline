@@ -3,21 +3,26 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IRadioGroup from "../styled/IRadioGroup.uf.tsx";
 
-// A horizontally-laid-out group with a ref for `value`, two-way bound via `v-model:value`,
-// defaulting to "apple" so one option is selected on load and clicks move the selection.
-/** @category Components/Forms/Radio */
+// The group owns a ref for `value`, two-way bound via `v-model:value`, so a click moves the
+// selection. Nothing is checked until someone answers.
+/**
+ * Two short options, side by side, with a hint for the whole group.
+ *
+ * @category Components/Forms/RadioGroup
+ */
 export default function RadioHorizontal() {
-	const value = ref<string | undefined>("apple");
+	const contact = ref<string | undefined>(undefined);
 	return (
-		<div>
+		<div class="_max-width:[24rem]">
 			<IRadioGroup
 				orientation="horizontal"
-				name="fruit"
-				v-model:value={value.value}
+				name="orientation-contact"
+				legend="Can we call you about your order?"
+				hint="We only call if something's wrong with it"
+				v-model:value={contact.value}
 				options={[
-					{ value: "apple", label: "Apple" },
-					{ value: "banana", label: "Banana" },
-					{ value: "cherry", label: "Cherry" },
+					{ value: "yes", label: "Yes" },
+					{ value: "no", label: "No" },
 				]}
 			/>
 		</div>

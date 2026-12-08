@@ -2,6 +2,7 @@ import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset } from "@styleframe/theme";
 import { useModifiersPreset } from "@styleframe/theme";
 import { useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useRadioFieldRecipe } from "./useRadioFieldRecipe";
@@ -96,12 +97,23 @@ describe("useRadioFieldRecipe", () => {
 			const s = createInstance();
 			const recipe = useRadioFieldRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toEqual({
 				width: "1rem",
 				height: "1rem",
 				borderRadius: "@border-radius.full",
 			});
+		});
+
+		it("emits the xs and xl sizes, with the standard's indicator sizes", () => {
+			const s = createInstance();
+			const recipe = useRadioFieldRecipe(s);
+
+			expect(recipe.variants!.size.xs).toMatchObject({ width: "0.875rem", height: "0.875rem" });
+			expect(recipe.variants!.size.xl).toMatchObject({ width: "1.25rem", height: "1.25rem" });
+			const css = consumeCSS(s.root, s.options);
+			expect(css).toContain("width: 0.875rem;");
+			expect(css).toContain("width: 1.25rem;");
 		});
 	});
 

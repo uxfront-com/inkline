@@ -5,7 +5,11 @@ import IRadioGroup from "../styled/IRadioGroup.uf.tsx";
 
 // Each group owns a ref for `value`, two-way bound via `v-model:value`, so a click actually
 // moves the selection. Distinct `name`s keep the groups mutually independent.
-/** @category Components/Forms/Radio */
+/**
+ * The same group stacked, one radio per line, and side by side.
+ *
+ * @category Components/Forms/RadioGroup
+ */
 export default function RadioOrientations() {
 	const vertical = ref<string | undefined>("apple");
 	const horizontal = ref<string | undefined>("apple");
@@ -14,6 +18,7 @@ export default function RadioOrientations() {
 			<IRadioGroup
 				orientation="vertical"
 				name="orientation-vertical"
+				legend="Fruit (vertical)"
 				v-model:value={vertical.value}
 				options={[
 					{ value: "apple", label: "Apple" },
@@ -24,6 +29,7 @@ export default function RadioOrientations() {
 			<IRadioGroup
 				orientation="horizontal"
 				name="orientation-horizontal"
+				legend="Fruit (horizontal)"
 				v-model:value={horizontal.value}
 				options={[
 					{ value: "apple", label: "Apple" },

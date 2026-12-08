@@ -91,6 +91,11 @@ export const useRadioFieldRecipe = createUseRecipe(
 				neutral: {},
 			},
 			size: {
+				xs: {
+					width: "0.875rem",
+					height: "0.875rem",
+					borderRadius: "@border-radius.full",
+				},
 				sm: {
 					width: "0.875rem",
 					height: "0.875rem",
@@ -102,6 +107,11 @@ export const useRadioFieldRecipe = createUseRecipe(
 					borderRadius: "@border-radius.full",
 				},
 				lg: {
+					width: "1.25rem",
+					height: "1.25rem",
+					borderRadius: "@border-radius.full",
+				},
+				xl: {
 					width: "1.25rem",
 					height: "1.25rem",
 					borderRadius: "@border-radius.full",
