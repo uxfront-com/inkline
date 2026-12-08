@@ -137,6 +137,12 @@ export const useCheckboxFieldRecipe = createUseRecipe("checkbox-field", {
 			neutral: {},
 		},
 		size: {
+			xs: {
+				width: "0.75rem",
+				height: "0.75rem",
+				marginBlock: "calc((@font-size.xs * @line-height.normal - 0.75rem) / 2)",
+				borderRadius: "@border-radius.sm",
+			},
 			sm: {
 				width: "0.875rem",
 				height: "0.875rem",
@@ -153,6 +159,12 @@ export const useCheckboxFieldRecipe = createUseRecipe("checkbox-field", {
 				width: "1.25rem",
 				height: "1.25rem",
 				marginBlock: "calc((@font-size.md * @line-height.normal - 1.25rem) / 2)",
+				borderRadius: "@border-radius.md",
+			},
+			xl: {
+				width: "1.5rem",
+				height: "1.5rem",
+				marginBlock: "calc((@font-size.lg * @line-height.normal - 1.5rem) / 2)",
 				borderRadius: "@border-radius.md",
 			},
 		},

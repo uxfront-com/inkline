@@ -1,0 +1,6 @@
+- checkbox "Remember me"
+- text: Remember me
+- checkbox "Locked" [checked]
+- text: Locked
+- status: "off"
+- button "Focus the box"

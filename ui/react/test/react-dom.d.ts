@@ -1,5 +1,5 @@
 // `react-dom` ships no declarations, and the workspace has no `@types/react-dom`. This declares the
-// part of its client API that `model-echo.test.ts` renders with.
+// part of its client API that the tests render with.
 declare module "react-dom/client" {
 	import type { ReactNode } from "react";
 

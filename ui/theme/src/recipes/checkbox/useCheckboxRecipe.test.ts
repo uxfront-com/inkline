@@ -1,6 +1,7 @@
 import { styleframe } from "@styleframe/core";
 import { useDarkModifier } from "@styleframe/theme";
 import { useBeforeModifier } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useCheckboxRecipe } from "./useCheckboxRecipe";
@@ -28,7 +29,13 @@ function createInstance() {
 	}
 	// Tokens referenced inside composite values (calc, box-shadow) resolve
 	// when the recipe registers its utilities.
-	for (const name of ["font-size.xs", "font-size.sm", "font-size.md", "line-height.normal"]) {
+	for (const name of [
+		"font-size.xs",
+		"font-size.sm",
+		"font-size.md",
+		"font-size.lg",
+		"line-height.normal",
+	]) {
 		s.variable(name, "0");
 	}
 	useDarkModifier(s);
@@ -63,11 +70,28 @@ describe("useCheckboxRecipe", () => {
 			const s = createInstance();
 			const recipe = useCheckboxRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toMatchObject({
 				gap: "@0.5",
 				fontSize: "@font-size.sm",
 			});
+		});
+
+		it("emits the xs and xl sizes, with the Switch's label sizes", () => {
+			const s = createInstance();
+			const recipe = useCheckboxRecipe(s);
+
+			expect(recipe.variants!.size.xs).toMatchObject({
+				gap: "@0.25",
+				fontSize: "@font-size.xs",
+			});
+			expect(recipe.variants!.size.xl).toMatchObject({
+				gap: "@0.75",
+				fontSize: "@font-size.lg",
+			});
+			const css = consumeCSS(s.root, s.options);
+			expect(css).toContain("font-size: var(--font-size--xs);");
+			expect(css).toContain("font-size: var(--font-size--lg);");
 		});
 	});
 
@@ -119,8 +143,8 @@ describe("useCheckboxRecipe", () => {
 	describe("Open Components rules", () => {
 		type Block = Record<string, unknown>;
 
-		const boxSizes = { sm: "0.875rem", md: "1rem", lg: "1.25rem" };
-		const fontSizes = { sm: "xs", md: "sm", lg: "md" };
+		const boxSizes = { xs: "0.75rem", sm: "0.875rem", md: "1rem", lg: "1.25rem", xl: "1.5rem" };
+		const fontSizes = { xs: "xs", sm: "xs", md: "sm", lg: "md", xl: "lg" };
 
 		it("checkbox/target-size draws a 1.5rem hit area centred on the box", () => {
 			const s = createInstance();

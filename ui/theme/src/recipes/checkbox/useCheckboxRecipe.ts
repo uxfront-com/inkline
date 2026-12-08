@@ -36,6 +36,15 @@ export const useCheckboxRecipe = createUseRecipe(
 		},
 		variants: {
 			size: {
+				xs: {
+					gap: "@0.25",
+					fontSize: "@font-size.xs",
+					paddingBlock: "max(0px, calc((1.5rem - @font-size.xs * @line-height.normal) / 2))",
+					"&:before": {
+						top: "max(0px, calc((@font-size.xs * @line-height.normal - 1.5rem) / 2))",
+						insetInlineStart: "calc((0.75rem - 1.5rem) / 2)",
+					},
+				},
 				sm: {
 					gap: "@0.375",
 					fontSize: "@font-size.xs",
@@ -61,6 +70,15 @@ export const useCheckboxRecipe = createUseRecipe(
 					"&:before": {
 						top: "max(0px, calc((@font-size.md * @line-height.normal - 1.5rem) / 2))",
 						insetInlineStart: "calc((1.25rem - 1.5rem) / 2)",
+					},
+				},
+				xl: {
+					gap: "@0.75",
+					fontSize: "@font-size.lg",
+					paddingBlock: "max(0px, calc((1.5rem - @font-size.lg * @line-height.normal) / 2))",
+					"&:before": {
+						top: "max(0px, calc((@font-size.lg * @line-height.normal - 1.5rem) / 2))",
+						insetInlineStart: "calc((1.5rem - 1.5rem) / 2)",
 					},
 				},
 			},

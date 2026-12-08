@@ -1,0 +1,5 @@
+- form "Sign up":
+  - checkbox "Updates" [checked]
+  - text: Updates
+  - checkbox "Remember me"
+  - text: Remember me

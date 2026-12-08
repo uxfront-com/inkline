@@ -1,0 +1,3 @@
+- checkbox "Select all" [checked=mixed]
+- text: Select all
+- button "Toggle mixed"

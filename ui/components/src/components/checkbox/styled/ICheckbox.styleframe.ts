@@ -10,3 +10,11 @@ const s = styleframe();
 // `:checked`/`:indeterminate`/`:focus-visible`/`:disabled` pseudo-class states).
 export const checkboxRecipe = useCheckboxRecipe(s);
 export const checkboxFieldRecipe = useCheckboxFieldRecipe(s);
+
+// ICheckbox always renders its text wrapper, so a box with no label would otherwise keep a trailing
+// gap from the wrapper's flex layout. Collapsing the empty wrapper removes it, on every target.
+const { selector } = s;
+
+selector(".checkbox-label:empty", {
+	display: "none",
+});

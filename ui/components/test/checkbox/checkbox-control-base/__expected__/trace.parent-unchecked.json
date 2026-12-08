@@ -6,7 +6,7 @@
       "dom": [
         "<div>",
         "  <label>",
-        "    <input id=\"terms\" name=\"terms\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\">",
+        "    <input data-slot=\"box\" id=\"terms\" name=\"terms\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\" value=\"on\">",
         "    \"Accept\"",
         "  </label>",
         "  <output>",

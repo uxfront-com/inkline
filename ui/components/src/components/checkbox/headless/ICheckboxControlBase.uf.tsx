@@ -1,4 +1,4 @@
-import { defineModel, onMounted, ref, useTemplateRef, watch } from "@uxfront/unframework";
+import { defineModel, isDev, onMounted, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import type { CheckboxControlBaseProps } from "../types.ts";
 
@@ -16,15 +16,22 @@ import type { CheckboxControlBaseProps } from "../types.ts";
 // control isn't read-only, and goes back to the model's value otherwise. It writes the model only
 // when the two differ, so a parent's own change, which the first watcher copies into `state`, doesn't
 // come back to the parent as a change the control made.
+//
+// In development, it warns once it's mounted when nothing names it: no label with text, no
+// `aria-label` and no `aria-labelledby`. The styled Checkbox always wraps the control in a `<label>`,
+// so an empty one doesn't count.
 export default function ICheckboxControlBase({
 	id,
 	name,
+	// A checkbox's own default, which Svelte would otherwise write as "" when it's unset.
+	value = "on",
 	disabled = false,
 	required = false,
 	readonly = false,
 	indeterminate = false,
 	ariaLabel,
 	ariaDescribedby,
+	ariaInvalid = false,
 }: CheckboxControlBaseProps) {
 	const checked = defineModel<boolean>("checked", { default: false });
 	const state = ref(checked.value);
@@ -32,25 +39,38 @@ export default function ICheckboxControlBase({
 
 	watch(
 		() => checked.value,
-		(value) => {
-			state.value = value;
+		(next) => {
+			state.value = next;
 		},
 	);
 	watch(
 		() => state.value,
-		(value) => {
+		(next) => {
 			if (readonly) state.value = checked.value;
-			else if (value !== checked.value) checked.value = value;
+			else if (next !== checked.value) checked.value = next;
 		},
 	);
 
 	onMounted(() => {
 		if (control.value) control.value.indeterminate = indeterminate;
+		if (isDev) {
+			const el = control.value;
+			const named =
+				Array.from(el?.labels ?? []).some((label) => label.textContent?.trim()) ||
+				el?.hasAttribute("aria-label") ||
+				el?.hasAttribute("aria-labelledby");
+			if (el && !named) {
+				console.warn(
+					"[ICheckbox] has no accessible name: give it a label, or an `ariaLabel` that names the option.",
+					el,
+				);
+			}
+		}
 	});
 	watch(
 		() => indeterminate,
-		(value) => {
-			if (control.value) control.value.indeterminate = value;
+		(next) => {
+			if (control.value) control.value.indeterminate = next;
 		},
 		{ flush: "post" },
 	);
@@ -58,15 +78,18 @@ export default function ICheckboxControlBase({
 	return (
 		<input
 			ref={control}
+			data-slot="box"
 			type="checkbox"
 			id={id}
 			name={name}
+			value={value}
 			v-model={state.value}
 			disabled={disabled}
 			required={required}
 			aria-readonly={readonly ? "true" : undefined}
 			aria-label={ariaLabel}
 			aria-describedby={ariaDescribedby}
+			aria-invalid={ariaInvalid ? "true" : undefined}
 			onClick={(event: MouseEvent) => {
 				if ((event.currentTarget as HTMLElement).getAttribute("aria-readonly") === "true") {
 					event.preventDefault();

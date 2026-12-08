@@ -1,4 +1,4 @@
-import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
+import { capturedConsole, describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 
 import CheckboxCase from "./CheckboxCase.uf.tsx";
@@ -104,4 +104,167 @@ describeTargets("checkbox/checkbox", () => {
 		await expect.element(control).toHaveAttribute("aria-describedby", "terms-hint");
 		await expect.element(control).toHaveAccessibleDescription("You can withdraw at any time.");
 	});
+
+	it("checkbox/invalid-state sets aria-invalid only while asked to, described by its error", async () => {
+		const view = await mountScenario(CheckboxCase, "invalid");
+		await view.expectParity("invalid");
+		await expect.element(view.locator).toHaveNoAxeViolations();
+		const invalid = view.getByRole("checkbox", { name: "I agree to the terms" });
+		await expect.element(invalid).toHaveAttribute("aria-invalid", "true");
+		await expect
+			.element(invalid)
+			.toHaveAccessibleDescription("Agree to the terms to create an account");
+		await expect
+			.element(view.getByRole("checkbox", { name: "Remember me" }))
+			.not.toHaveAttribute("aria-invalid");
+	});
+
+	it("checkbox/form-control sends its value under its name while it's checked", async () => {
+		const view = await mountScenario(CheckboxCase, "form");
+		await view.expectParity("form");
+		const form = view.getByRole("form", { name: "Sign up" }).element() as HTMLFormElement;
+		const data = new FormData(form);
+		expect(data.getAll("updates")).toEqual(["weekly"]);
+		expect(data.has("remember")).toBe(false);
+	});
+
+	it(
+		"checkbox/form-control sends an unbound box once it's checked, and a bound one no more once it's unchecked",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(CheckboxCase, "form");
+			await view.expectParity("form-2");
+			const form = view.getByRole("form", { name: "Sign up" }).element() as HTMLFormElement;
+			await view.user.click(view.getByRole("checkbox", { name: "Remember me" }));
+			await view.user.click(view.getByRole("checkbox", { name: "Updates" }));
+			await view.expectParity("form-flipped");
+			const data = new FormData(form);
+			expect(data.getAll("remember")).toEqual(["on"]);
+			expect(data.has("updates")).toBe(false);
+			expect(view.emitted("change")).toEqual([[false]]);
+		},
+	);
+
+	it("checkbox/data-attributes mirrors the size as data-size and marks its parts with data-slot", async () => {
+		const view = await mountScenario(CheckboxCase, "sizes");
+		await view.expectParity("sizes");
+		const control = view.getByRole("checkbox", { name: "Medium" }).element();
+		expect(control.getAttribute("data-slot")).toBe("box");
+		const root = control.closest("label");
+		expect(root?.getAttribute("data-size")).toBe("md");
+		expect(root?.querySelector("[data-slot='label']")?.textContent).toBe("Medium");
+	});
+
+	it("checkbox sizes give each of the five its box in rem", async () => {
+		const view = await mountScenario(CheckboxCase, "sizes");
+		// The test page loads no styles, so the recipe's classes stand in for the box's size.
+		const boxes = [
+			["Extra small", "xs", "0.75rem"],
+			["Small", "sm", "0.875rem"],
+			["Medium", "md", "1rem"],
+			["Large", "lg", "1.25rem"],
+			["Extra large", "xl", "1.5rem"],
+		] as const;
+		for (const [name, size, width] of boxes) {
+			const control = view.getByRole("checkbox", { name }).element();
+			expect(control.closest("label")?.getAttribute("data-size"), name).toBe(size);
+			expect(control.classList, name).toContain(`_width:[${width}]`);
+			expect(control.classList, name).toContain(`_height:[${width}]`);
+		}
+	});
+
+	it("checkbox/control-attributes puts a consumer's attributes on the <input>, and its class and style on the <label>", async () => {
+		const view = await mountScenario(CheckboxCase, "rest");
+		await view.expectParity("rest");
+		const control = view.getByRole("checkbox", { name: "Remember me" }).element();
+		expect(control.getAttribute("data-test")).toBe("remember");
+		expect(control.getAttribute("title")).toBe("Keeps you signed in");
+		expect(control.classList).not.toContain("wide");
+		expect((control as HTMLElement).style.marginTop).toBe("");
+		const root = control.closest("label") as HTMLElement;
+		expect(root.classList).toContain("wide");
+		expect(root.classList).toContain("checkbox");
+		expect(root.style.marginTop).toBe("4px");
+		expect(root.hasAttribute("data-test")).toBe(false);
+		expect(root.hasAttribute("title")).toBe(false);
+	});
+
+	it(
+		"checkbox/control-attributes gives a consumer's ref the <input>",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(CheckboxCase, "rest");
+			await view.expectParity("rest-2");
+			await view.user.click(view.getByRole("button", { name: "Focus the box" }));
+			await view.expectParity("rest-focused");
+			await expect.element(view.getByRole("checkbox", { name: "Remember me" })).toHaveFocus();
+		},
+	);
+
+	it(
+		"checkbox/control-attributes runs a consumer's click listener beside the bound model",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(CheckboxCase, "rest");
+			await view.expectParity("rest-3");
+			const control = view.getByRole("checkbox", { name: "Remember me" });
+			await view.user.click(control);
+			await view.expectParity("rest-checked");
+			await expect.element(control).toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("on");
+			await view.user.click(control);
+			await view.expectParity("rest-unchecked");
+			await expect.element(view.getByRole("status")).toHaveTextContent("off");
+			expect(view.emitted("native")).toEqual([["click on input"], ["click on input"]]);
+			expect(view.emitted("change")).toEqual([[true], [false]]);
+		},
+	);
+
+	it(
+		"checkbox/control-attributes runs a consumer's click listener on a read-only box, which still doesn't toggle",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(CheckboxCase, "rest");
+			await view.expectParity("rest-4");
+			const control = view.getByRole("checkbox", { name: "Locked" });
+			await view.user.click(control);
+			await view.expectParity("rest-locked");
+			await expect.element(control).toBeChecked();
+			expect(view.emitted("native")).toEqual([["locked click on input"]]);
+		},
+	);
+
+	it(
+		"checkbox/indeterminate sets and clears the mixed state from its prop, and a click clears it",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(CheckboxCase, "mixed");
+			await view.expectParity("mixed");
+			const control = view.getByRole("checkbox", { name: "Select all" });
+			const toggle = view.getByRole("button", { name: "Toggle mixed" });
+			await expect.element(control).not.toBePartiallyChecked();
+			await view.user.click(toggle);
+			await view.expectParity("mixed-set");
+			await expect.element(control).toBePartiallyChecked();
+			await view.user.click(toggle);
+			await view.expectParity("mixed-cleared");
+			await expect.element(control).not.toBePartiallyChecked();
+			await expect.element(control).not.toBeChecked();
+			await view.user.click(toggle);
+			await view.user.click(control);
+			await view.expectParity("mixed-clicked");
+			expect((control.element() as HTMLInputElement).indeterminate).toBe(false);
+			await expect.element(control).toBeChecked();
+		},
+	);
+
+	it(
+		"checkbox/dev-warnings stays quiet for a box named by its label or aria-label",
+		{ requires: ["interactivity"] },
+		async () => {
+			await mountScenario(CheckboxCase, "attributes");
+			await mountScenario(CheckboxCase, "unchecked");
+			expect(capturedConsole().filter((entry) => entry.level === "warn")).toEqual([]);
+		},
+	);
 });
