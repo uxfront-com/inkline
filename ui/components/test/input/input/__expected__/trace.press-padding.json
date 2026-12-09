@@ -2,14 +2,14 @@
   "version": 1,
   "steps": [
     {
-      "action": "click getByTestId('press-field') {\"position\":{\"x\":168,\"y\":2}}",
+      "action": "click getByTestId('press-field') {\"position\":{\"x\":2,\"y\":2}}",
       "dom": [
         "<div>",
         "  <label for=\"press-amount\">",
         "    \"Amount\"",
         "  </label>",
         "  <div data-testid=\"press-field\">",
-        "    <div class=\"_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input\" data-size=\"md\">",
+        "    <div class=\"_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input\" data-size=\"md\" style=\"padding: 4px;\">",
         "      <span aria-hidden=\"true\" class=\"_align-items:[center] _color:2db796d _display:[inline-flex] _flex-shrink:[0] _font-size:sm _gap:0.375 _padding-inline-end:0.5 _user-select:[none] _white-space:[nowrap] input-prefix\" data-slot=\"leading\">",
         "        \"$\"",
         "      </span>",
