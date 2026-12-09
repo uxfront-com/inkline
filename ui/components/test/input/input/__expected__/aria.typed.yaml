@@ -1,4 +1,3 @@
 - text: Name
 - textbox "Name": Grace
-- textbox "Bio"
 - status: Grace

@@ -1,7 +1,7 @@
 import "virtual:styleframe.css";
 import IInput from "../styled/IInput.uf.tsx";
 
-// The story's Default variant renders the prefix and suffix showcase.
+// The story's Default variant renders the leading and trailing showcase.
 /** @category Components/Forms/Input */
 export default function InputDefault() {
 	return (
@@ -15,8 +15,8 @@ export default function InputDefault() {
 				ariaLabel="Amount, in US dollars"
 			>
 				{{
-					prefix: () => <>$</>,
-					suffix: () => <>USD</>,
+					leading: () => <>$</>,
+					trailing: () => <>USD</>,
 				}}
 			</IInput>
 		</div>

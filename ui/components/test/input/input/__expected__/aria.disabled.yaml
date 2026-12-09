@@ -1,4 +1,3 @@
 - text: Name
 - textbox "Name" [disabled]
-- textbox "Bio"
 - status
