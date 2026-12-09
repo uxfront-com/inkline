@@ -45,6 +45,10 @@ const files = [
 	"docs/react/components/button/styled.html",
 	"docs/react/components/button/headless.html",
 	"docs/react/components/button/recipe.html",
+	"docs/react/components/textarea.html",
+	"docs/react/components/textarea/styled.html",
+	"docs/react/components/textarea/headless.html",
+	"docs/react/components/textarea/recipe.html",
 	"llms.txt",
 	"sitemap.xml",
 	"robots.txt",
@@ -152,10 +156,17 @@ describe("the generated site", () => {
 });
 
 describe("framework URLs", () => {
-	// B1: each page carries only its framework's examples. The Button's styled,
-	// headless and recipe pages each have a `::framework-switcher`.
+	// B1: each page carries only its framework's examples. The Button's and the
+	// Textarea's styled, headless and recipe pages each have a `::framework-switcher`.
 	const switcherPages = FRAMEWORKS.flatMap((framework) =>
-		["button/styled", "button/headless", "button/recipe"].map((page) => [framework, page] as const),
+		[
+			"button/styled",
+			"button/headless",
+			"button/recipe",
+			"textarea/styled",
+			"textarea/headless",
+			"textarea/recipe",
+		].map((page) => [framework, page] as const),
 	);
 	it.each(switcherPages)(
 		"docs/%s/components/%s.html shows only its framework",
@@ -324,13 +335,12 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the fourteen Getting started and Components
-		// pages under each of the seven frameworks, with the Button's four and the
-		// Switch's four among them,
-		// and the 42 recipe pages: the index and Chat Message under all seven, and
-		// the 40 with Vue and React examples only under those two, since the other
-		// copies are noindex.
-		expect(locs).toHaveLength(200);
+		// `/`, the seven landing pages, the eighteen Getting started and Components
+		// pages under each of the seven frameworks, with the Button's, the Switch's
+		// and the Textarea's four among them, and the 41 recipe pages: the index and
+		// Chat Message under all seven, and the 39 with Vue and React examples only
+		// under those two, since the other copies are noindex.
+		expect(locs).toHaveLength(226);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -339,7 +349,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(200);
+		expect(urls).toHaveLength(226);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -365,12 +375,20 @@ describe("moved pages", () => {
 		expect(redirecting).toEqual([]);
 	});
 
-	// Every switcher on the Button's styled, headless and recipe pages has all
-	// seven slots, and its overview has none, so no copy of the four is noindex.
-	const buttonPages = FRAMEWORKS.flatMap((framework) =>
-		["button", "button/styled", "button/headless", "button/recipe"].map(
-			(page) => [framework, page] as const,
-		),
+	// Every switcher on the Button's and the Textarea's styled, headless and recipe
+	// pages has all seven slots, and each overview has none, so no copy of the
+	// eight is noindex.
+	const componentPages = FRAMEWORKS.flatMap((framework) =>
+		[
+			"button",
+			"button/styled",
+			"button/headless",
+			"button/recipe",
+			"textarea",
+			"textarea/styled",
+			"textarea/headless",
+			"textarea/recipe",
+		].map((page) => [framework, page] as const),
 	);
 	// The overview's `::component-pieces` diagram reads as headless plus recipe
 	// equals styled. Each card holds its piece's name, and links to its page
@@ -396,7 +414,7 @@ describe("moved pages", () => {
 		expect(parts).toEqual([...parts].sort((a, b) => a - b));
 	});
 
-	it.each(buttonPages)("keeps docs/%s/components/%s.html indexed", (framework, page) => {
+	it.each(componentPages)("keeps docs/%s/components/%s.html indexed", (framework, page) => {
 		expect(isNoindex(read(`docs/${framework}/components/${page}.html`))).toBe(false);
 	});
 });
