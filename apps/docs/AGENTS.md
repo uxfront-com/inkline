@@ -153,6 +153,10 @@ The headless page has the same arc, for `I<Name>Base`:
 | `## API reference`           | A table of its differences from the styled component, then `### Slots` and `### Events`                                                                                                         |
 | `## Next steps`              | The styled page, the recipe page and the standard                                                                                                                                               |
 
+Write the stylesheet under `## Style its states` with descendant selectors, and never `>`, `:has(> …)` included. In Angular, each part component renders inside a `display: contents` host element of its own, so a child selector between two parts matches nothing there. Write `.my-switch [data-slot="control"]`, not `.my-switch > [data-slot="control"]`.
+
+A descendant selector also matches what's inside a part, like the spinner's `circle`, so scope each one to the parts it styles. The Button's parts render inside one element, and its stylesheet uses descendant selectors too, so every headless page shows the same pattern.
+
 The recipe page follows the [recipe page](#recipe-pages)'s outline. Its "How it looks" links to the styled page's examples, since that page shows each look live. After it comes `` ## Use it with `I<Name>Base` ``: the recipe's classes on `I<Name>Base` in a `::framework-switcher`, which is the styled component built by hand, and what the styled component adds on top, like the Button's spinner.
 
 The diagram is `app/components/content/ComponentPieces.vue`. It draws three cards that read as an equation: Headless plus Recipe equals Styled. Each card opens with what its piece brings, then its title and its slot's sentences, and it ends on the name the reader imports, kept small. Each card links to its piece's page, at `headless`, `recipe` and `styled` beside the overview. It takes the three names as props, and a `#headless`, `#recipe` and `#styled` slot:
