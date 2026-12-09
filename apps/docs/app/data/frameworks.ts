@@ -86,7 +86,7 @@ import { IButton } from "@inkline/vue";
 		install: "npm install @inkline/solid",
 		stylesheet: "@inkline/solid/css",
 		metaFramework: "SolidStart",
-		peer: { name: "solid-js", version: "1 or newer" },
+		peer: { name: "solid-js", version: "1" },
 		example: {
 			title: "src/App.tsx",
 			code: `import { IButton } from "@inkline/solid";

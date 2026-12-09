@@ -67,10 +67,11 @@ apps/docs/
 
 Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: a rule every page follows, which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
 
-Two rules hold on every page under `content/docs/`, whatever its type:
+Three rules hold on every page under `content/docs/`, whatever its type:
 
 - **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences. A table cell that's a sentence follows the rule too, and a cell that lists names or values, like "`sm`, `md`, the default, and `lg`", doesn't.
-- **A reader's theme loads after the package's stylesheet, never in its place.** The package's `/css` holds the components' classes, whose names are fixed when the package is built. The stylesheet the Styleframe CLI builds from a reader's `styleframe.config.ts` holds their tokens and their rules, and none of those classes. So a page that sets up a theme imports both, with the reader's second, as [Installation](./content/docs/01.getting-started/01.installation.md) does. Angular and Qwik ship no `/css` yet, so no page tells their readers to build one.
+- **A reader's theme loads after the package's stylesheet, never in its place.** The package's `/css` holds the components' classes, whose names are fixed when the package is built. The theme Styleframe builds from a reader's `styleframe.config.ts` holds their tokens and their rules, and none of those classes. So a page that sets up a theme imports both, with the reader's second, as [Installation](./content/docs/01.getting-started/01.installation.md) does. Angular and Qwik ship no `/css` yet, so no page tells their readers to build one.
+- **A page that sets up Styleframe follows Styleframe's own steps, and turns the plugin's tree-shaking off.** Styleframe's [installation guide](https://styleframe.dev/docs/getting-started/installation) owns the setup: `styleframe init`, the Vite plugin or the Nuxt module, and the `virtual:styleframe.css` import. Link it, and add only what Inkline needs on top. The plugin writes a token only when the reader's own styles use it, and the components' classes sit in the package's `/css`, where it can't see them. With its defaults, a reader's theme keeps `--color--primary` and loses the shades around it, so a button in their color turns back to the default one on hover. So every page that sets up the plugin passes it `transpiler: { treeshake: false }`, as Installation's `### Keep every token` does. The CLI's `styleframe build` keeps every token, and it's the path for a build tool the plugin doesn't cover.
 
 ### Page types
 
@@ -89,6 +90,12 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                         |
 | `README.md`                                                         | README            |                                                                       |
 | `ui/theme/README.md`                                                | README            |                                                                       |
+
+Installation's prompt and its steps say the same thing, so change them together. The prompt wraps at 78 columns and keeps each code span on one line, like the prompt on Styleframe's installation page.
+
+Before you change the prompt, run it with a coding agent in a fresh project of each setup it names. Those are Vite, Nuxt, Astro and a build tool with no plugin, like webpack. Then check the button in a browser, at rest and on hover. An agent reports success once the build passes, and the build also passes with an unstyled button.
+
+Three notes on that page wait on fixes elsewhere, and each goes when its fix ships. The `tsconfig.json` note waits on Styleframe's `init`. The webpack `sideEffects` rule waits on the packages' own `sideEffects` field, which leaves out their CSS. The Solid note waits on a package that runs on Solid 2.
 
 ### How the site builds the pages
 

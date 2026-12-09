@@ -200,8 +200,8 @@ describe("framework URLs", () => {
 			for (const step of [
 				"install-the-package",
 				"install-styleframe",
+				"keep-every-token",
 				"create-your-theme",
-				"build-the-theme",
 				"load-the-styles",
 				"check-that-it-works",
 			]) {
