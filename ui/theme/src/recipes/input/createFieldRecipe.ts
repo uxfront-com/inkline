@@ -287,16 +287,84 @@ export function fieldSurfaceCompoundVariants({
  * field surface with per-field `extras` (e.g. the `display`/`alignItems` base
  * deltas, or textarea's `resize` axis) and registers the transparent nested
  * `.${name}-field` reset. The optional `setup` runs additional rules after the
- * field reset (e.g. textarea's resize selectors).
+ * field reset (e.g. textarea's resize selectors). `allSizes` gives it `xs` and
+ * `xl` beside `sm`, `md` and `lg`.
  *
  * Generic over the extra variant axes so the merged variants flow into the
  * recipe's type — `useTextareaRecipe(...)` keeps a precise `resize` axis.
  */
+/**
+ * The field sizes every field recipe has. Each sets a `min-height` in rem, so a
+ * field grows with its text instead of clipping it. The padding is the same on
+ * both sides, so it mirrors in right-to-left layouts as it is.
+ */
+const fieldSizes = {
+	sm: {
+		fontSize: "@font-size.xs",
+		minHeight: "2rem",
+		paddingTop: "@0.375",
+		paddingBottom: "@0.375",
+		paddingLeft: "@0.625",
+		paddingRight: "@0.625",
+		borderRadius: "@border-radius.sm",
+	},
+	md: {
+		fontSize: "@font-size.sm",
+		minHeight: "2.25rem",
+		paddingTop: "@0.5",
+		paddingBottom: "@0.5",
+		paddingLeft: "@0.75",
+		paddingRight: "@0.75",
+		borderRadius: "@border-radius.md",
+	},
+	lg: {
+		fontSize: "@font-size.md",
+		minHeight: "2.5rem",
+		paddingTop: "@0.625",
+		paddingBottom: "@0.625",
+		paddingLeft: "@0.875",
+		paddingRight: "@0.875",
+		borderRadius: "@border-radius.md",
+	},
+};
+
+/**
+ * The five sizes of the Input and the Textarea, which the Open Components
+ * standard gives them: `xs` and `xl` around the three every field has.
+ */
+const allFieldSizes = {
+	xs: {
+		fontSize: "@font-size.xs",
+		minHeight: "1.5rem",
+		paddingTop: "@0.25",
+		paddingBottom: "@0.25",
+		paddingLeft: "@0.5",
+		paddingRight: "@0.5",
+		borderRadius: "@border-radius.sm",
+	},
+	...fieldSizes,
+	xl: {
+		fontSize: "@font-size.md",
+		minHeight: "3rem",
+		paddingTop: "@0.75",
+		paddingBottom: "@0.75",
+		paddingLeft: "@1",
+		paddingRight: "@1",
+		borderRadius: "@border-radius.lg",
+	},
+};
+
+/** The sizes of a field recipe: all five with `allSizes`, or else `sm`, `md` and `lg`. */
+type FieldSizes<AllSizes extends boolean> = AllSizes extends true
+	? typeof allFieldSizes
+	: typeof fieldSizes;
+
 export function createFieldRecipe<
 	const ExtraVariants extends Record<string, Record<string, VariantDeclarationsBlock>> = Record<
 		string,
 		Record<string, VariantDeclarationsBlock>
 	>,
+	const AllSizes extends boolean = false,
 >(
 	name: string,
 	extras: {
@@ -304,14 +372,14 @@ export function createFieldRecipe<
 		variants?: ExtraVariants;
 		compoundVariants?: RecipeConfig["compoundVariants"];
 		defaultVariants?: Record<string, string>;
+		/** Gives the field `xs` and `xl` too, as the Input and the Textarea have. */
+		allSizes?: AllSizes;
 	} = {},
 	setup?: (s: Styleframe) => void,
 ) {
 	/**
 	 * Shared variant axes: color, visual style, size, and the three boolean
-	 * states. Sizes set a `min-height` in rem, so a field grows with its text
-	 * instead of clipping it. The padding is the same on both sides, so it
-	 * mirrors in right-to-left layouts as it is.
+	 * states.
 	 */
 	const fieldRecipeVariants = {
 		color: {
@@ -324,35 +392,7 @@ export function createFieldRecipe<
 			soft: {},
 			ghost: {},
 		},
-		size: {
-			sm: {
-				fontSize: "@font-size.xs",
-				minHeight: "2rem",
-				paddingTop: "@0.375",
-				paddingBottom: "@0.375",
-				paddingLeft: "@0.625",
-				paddingRight: "@0.625",
-				borderRadius: "@border-radius.sm",
-			},
-			md: {
-				fontSize: "@font-size.sm",
-				minHeight: "2.25rem",
-				paddingTop: "@0.5",
-				paddingBottom: "@0.5",
-				paddingLeft: "@0.75",
-				paddingRight: "@0.75",
-				borderRadius: "@border-radius.md",
-			},
-			lg: {
-				fontSize: "@font-size.md",
-				minHeight: "2.5rem",
-				paddingTop: "@0.625",
-				paddingBottom: "@0.625",
-				paddingLeft: "@0.875",
-				paddingRight: "@0.875",
-				borderRadius: "@border-radius.md",
-			},
-		},
+		size: (extras.allSizes ? allFieldSizes : fieldSizes) as FieldSizes<AllSizes>,
 		invalid: {
 			true: {},
 			false: {},
@@ -463,9 +503,11 @@ export function createFieldAddonRecipe(
 		},
 		variants: {
 			size: {
+				xs: { fontSize: "@font-size.xs", [side]: "@0.25", gap: "@0.125" },
 				sm: { fontSize: "@font-size.xs", [side]: "@0.375", gap: "@0.25" },
 				md: { fontSize: "@font-size.sm", [side]: "@0.5", gap: "@0.375" },
 				lg: { fontSize: "@font-size.md", [side]: "@0.625", gap: "@0.5" },
+				xl: { fontSize: "@font-size.md", [side]: "@0.75", gap: "@0.5" },
 			},
 		},
 		defaultVariants: {
@@ -529,7 +571,7 @@ export function useFieldSelector(s: Styleframe, query: string) {
  */
 export function useFieldStateSelectors(s: Styleframe, name: string) {
 	const { selector } = s;
-	const control = (state: string) => `.${name}:has(> .${name}-field${state})`;
+	const control = (state: string) => `.${name}:has(.${name}-field${state})`;
 
 	selector(control('[aria-invalid="true"]'), {
 		borderColor: "@color.error",

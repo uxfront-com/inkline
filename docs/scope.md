@@ -4,7 +4,7 @@ This page says what Inkline ships today, and what it leaves to the projects it b
 
 ## What ships today
 
-Inkline is a UI library. It ships eight component families in seven frameworks, styled with Styleframe:
+Inkline is a UI library. It ships nine component families in seven frameworks, styled with Styleframe:
 
 | Package                                                | What it holds                                                                                                                                  |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,7 +13,7 @@ Inkline is a UI library. It ships eight component families in seven frameworks, 
 | `@inkline/theme`                                       | The Styleframe recipes the components use, with the names and options they had in `@styleframe/theme` 3.x                                      |
 | `website` ([`apps/docs`](../apps/docs/AGENTS.md))      | The documentation site                                                                                                                         |
 
-The families are badge, button, checkbox, field group, hamburger menu, input, radio and switch, under [`ui/components/src/components/`](../ui/components/src/components/). Each framework package depends only on its framework and `@styleframe/runtime` at runtime. [architecture.md](./architecture.md) explains how a component becomes the seven packages.
+The families are badge, button, checkbox, field group, hamburger menu, input, radio, switch and textarea, under [`ui/components/src/components/`](../ui/components/src/components/). Each framework package depends only on its framework and `@styleframe/runtime` at runtime. [architecture.md](./architecture.md) explains how a component becomes the seven packages.
 
 ## Left to other projects
 

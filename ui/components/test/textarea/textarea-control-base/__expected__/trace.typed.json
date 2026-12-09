@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "fill getByRole('textbox', { name: 'Message' }) \"Hello\"",
+      "dom": [
+        "<div>",
+        "  <label for=\"control-message\">",
+        "    \"Message\"",
+        "  </label>",
+        "  <textarea data-slot=\"control\" id=\"control-message\" name=\"message\" rows=\"3\" uf:focused=\"\" uf:value=\"Hello\"></textarea>",
+        "  <p id=\"control-hint\">",
+        "    \"Up to 5 characters\"",
+        "  </p>",
+        "  <p id=\"control-message-count\">",
+        "    \"Counted\"",
+        "  </p>",
+        "  <output>",
+        "    \"Hello\"",
+        "  </output>",
+        "</div>"
+      ],
+      "aria": [
+        "- text: Message",
+        "- textbox \"Message\": Hello",
+        "- paragraph: Up to 5 characters",
+        "- paragraph: Counted",
+        "- status: Hello"
+      ],
+      "events": {
+        "input": [
+          [
+            "Hello"
+          ]
+        ]
+      }
+    }
+  ]
+}

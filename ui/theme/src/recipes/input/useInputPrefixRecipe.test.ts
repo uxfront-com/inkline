@@ -48,7 +48,23 @@ describe("useInputPrefixRecipe", () => {
 			const s = createInstance();
 			const recipe = useInputPrefixRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+		});
+
+		it("should follow the field's xs and xl sizes", () => {
+			const s = createInstance();
+			const recipe = useInputPrefixRecipe(s);
+
+			expect(recipe.variants!.size.xs).toEqual({
+				fontSize: "@font-size.xs",
+				paddingInlineEnd: "@0.25",
+				gap: "@0.125",
+			});
+			expect(recipe.variants!.size.xl).toEqual({
+				fontSize: "@font-size.md",
+				paddingInlineEnd: "@0.75",
+				gap: "@0.5",
+			});
 		});
 
 		it("should have correct md size styles", () => {

@@ -1,0 +1,111 @@
+{
+	"description": "The styled textarea, its `value` model bound by a parent: its states, rows and sizes, its data attributes, its count under, at and over a limit, in a form, with a consumer's attributes, listeners and ref, growing with its text, named each way, and after a form reset, carried out or cancelled.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"filled": {
+			"props": {
+				"initial": "Could we move our call to Friday?"
+			}
+		},
+		"rows": {
+			"props": {
+				"rows": 5
+			}
+		},
+		"disabled": {
+			"props": {
+				"disabled": true,
+				"required": true
+			}
+		},
+		"readonly": {
+			"props": {
+				"initial": "Payment is due within 30 days.",
+				"readonly": true
+			}
+		},
+		"form": {
+			"props": {
+				"initial": "Hello",
+				"scenario": "form"
+			}
+		},
+		"rest": {
+			"props": {
+				"scenario": "rest"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"data": {
+			"props": {
+				"scenario": "data"
+			}
+		},
+		"count-under": {
+			"props": {
+				"initial": "Hello",
+				"scenario": "count"
+			}
+		},
+		"count-at": {
+			"props": {
+				"initial": "Hello Ada!",
+				"scenario": "count"
+			}
+		},
+		"count-over": {
+			"props": {
+				"initial": "Hello Ada, hi!",
+				"scenario": "count"
+			}
+		},
+		"invalid": {
+			"props": {
+				"scenario": "invalid"
+			}
+		},
+		"grow": {
+			"props": {
+				"scenario": "grow"
+			}
+		},
+		"label": {
+			"props": {
+				"scenario": "label"
+			}
+		},
+		"aria-label": {
+			"props": {
+				"scenario": "aria-label"
+			}
+		},
+		"labelledby": {
+			"props": {
+				"scenario": "labelledby"
+			}
+		},
+		"limit-no-id": {
+			"props": {
+				"scenario": "limit-no-id"
+			}
+		},
+		"reset": {
+			"props": {
+				"initial": "Hello",
+				"scenario": "reset"
+			}
+		},
+		"reset-cancelled": {
+			"props": {
+				"initial": "Hello",
+				"scenario": "reset-cancelled"
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+- form "Profile":
+  - text: Bio
+  - textbox "Bio": Hello
+  - text: 5 characters left Notes
+  - textbox "Notes"
+  - text: 10 characters left
+  - status: Hello
+  - button "Clear"
