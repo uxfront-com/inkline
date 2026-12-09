@@ -69,8 +69,8 @@ The styled Textarea renders the three headless parts and hands them the classes
 the recipe picks for your color, variant and size, along with every prop you
 pass. It adds three things: the `color`, `variant` and `size` props, with
 `neutral`, `default` and `md` as their defaults, the count, wired to the
-textarea by its `id`, and data attributes on its root that show its size, rows
-and limit.
+textarea by its `id`, and data attributes on its root that show its size, its
+rows, its limit and whether it grows.
 
 So what's true of a piece is true of the Textarea it's part of:
 
