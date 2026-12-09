@@ -5,9 +5,9 @@ import IInput from "../styled/IInput.uf.tsx";
 export default function InputVariants() {
 	return (
 		<div>
-			<IInput variant="default" placeholder="Default" />
-			<IInput variant="soft" placeholder="Soft" />
-			<IInput variant="ghost" placeholder="Ghost" />
+			<IInput variant="default" placeholder="Default" ariaLabel="Default" />
+			<IInput variant="soft" placeholder="Soft" ariaLabel="Soft" />
+			<IInput variant="ghost" placeholder="Ghost" ariaLabel="Ghost" />
 		</div>
 	);
 }
