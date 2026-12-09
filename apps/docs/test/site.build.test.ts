@@ -324,13 +324,13 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the fourteen Getting started and Components
-		// pages under each of the seven frameworks, with the Button's four and the
-		// Switch's four among them,
-		// and the 42 recipe pages: the index and Chat Message under all seven, and
-		// the 40 with Vue and React examples only under those two, since the other
+		// `/`, the seven landing pages, the eighteen Getting started and Components
+		// pages under each of the seven frameworks, with the Button's four, the
+		// Switch's four and the Radio Group's four among them,
+		// and the 40 recipe pages: the index and Chat Message under all seven, and
+		// the 38 with Vue and React examples only under those two, since the other
 		// copies are noindex.
-		expect(locs).toHaveLength(200);
+		expect(locs).toHaveLength(224);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -339,7 +339,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(200);
+		expect(urls).toHaveLength(224);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
