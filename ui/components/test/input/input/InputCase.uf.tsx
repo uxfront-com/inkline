@@ -16,7 +16,8 @@
 // - `sizes`: an input at each of the five sizes.
 // - `form`: a form with a bound "Name", an unbound "Email", a disabled "Draft" and a submit button.
 //   The form emits `submit` and cancels it.
-// - `press`: an "Amount" with `$` leading, which emits `focus` and `blur` with its id.
+// - `press`: an "Amount" with `$` leading, which emits `focus` and `blur` with its id, alone in a
+//   wrapper a test can press at a point of its own.
 // - `label`, `aria-label`, `labelledby`: an input named only by a label with text, an `ariaLabel`
 //   or an `aria-labelledby`.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
@@ -215,14 +216,15 @@ export default function InputCase({
 			) : scenario === "press" ? (
 				<div>
 					<label for="press-amount">Amount</label>
-					<IInput
-						id="press-amount"
-						class="press"
-						onFocus={() => emit("focus", "amount")}
-						onBlur={() => emit("blur", "amount")}
-					>
-						{{ leading: () => <>$</> }}
-					</IInput>
+					<div data-testid="press-field">
+						<IInput
+							id="press-amount"
+							onFocus={() => emit("focus", "amount")}
+							onBlur={() => emit("blur", "amount")}
+						>
+							{{ leading: () => <>$</> }}
+						</IInput>
+					</div>
 				</div>
 			) : scenario === "label" ? (
 				<div>

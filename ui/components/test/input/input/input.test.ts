@@ -309,9 +309,10 @@ describeTargets("input/input", () => {
 			await expect.element(control).toHaveFocus();
 			await view.user.click(view.getByText("$"));
 			await view.expectParity("press-leading-again");
-			// The root is the only element with the consumer's class.
-			const root = view.locator.element().querySelector<HTMLElement>(".press")!;
-			await view.user.click(view.locator.locator(".press"), {
+			// A press near the field's top end corner, in its padding. The wrapper starts where the
+			// field does.
+			const root = rootOf(control.element());
+			await view.user.click(view.getByTestId("press-field"), {
 				position: { x: root.clientWidth - 2, y: 2 },
 			});
 			await view.expectParity("press-padding");
