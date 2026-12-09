@@ -209,12 +209,16 @@ describeTargets("textarea/textarea", () => {
 			await view.expectParity("reset-cancelled");
 			const bio = view.getByRole("textbox", { name: "Bio" });
 			await view.user.type(bio, " Ada");
+			// 9 of 10 is near the limit, so the count is announced a pause after the last keystroke.
+			// Waiting for it keeps both captures from racing that timer.
+			await expect.poll(() => announcer()?.textContent, { timeout: 3000 }).toBe("1 character left");
 			await view.expectParity("reset-cancelled-typed");
 			await view.user.click(view.getByRole("button", { name: "Clear" }));
 			await pause(100);
 			await expect.element(bio).toHaveValue("Hello Ada");
 			await expect.element(view.locator.getByText("1 character left")).toBeInTheDocument();
 			expect(view.locator.element().querySelector("output")?.textContent).toBe("Hello Ada");
+			expect(announcer()?.textContent).toBe("1 character left");
 			await view.expectParity("reset-cancelled-done");
 		},
 	);
