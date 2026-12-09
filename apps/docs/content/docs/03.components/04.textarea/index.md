@@ -113,5 +113,5 @@ default look, and the recipe when the markup isn't an Inkline component, like a
 textarea a server template renders.
 
 The Input, `IInput`, still renders a `<textarea>` when its `type` is
-`"textarea"`, styled with the [Input recipe](/docs/recipes/input). That keeps working for now, and
+`"textarea"`, styled with the [Input recipe](/docs/components/input/recipe). That keeps working for now, and
 `ITextarea` replaces it. A new form uses `ITextarea`.
