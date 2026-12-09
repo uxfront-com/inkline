@@ -1,9 +1,8 @@
 // A harness parent: it binds the control's `value` model to its own state, shows that state, and
 // emits `input` whenever the model writes it. Each `scenario` renders a different set:
 //
-// - `default`: a "Name" wrapped in its label, with a `prefix` and a `suffix`, that takes the state
-//   props, beside an input with `type="textarea"`.
-// - `attributes`: a text field and a textarea that take the declared props, and emit `focus` and
+// - `default`: a "Name" wrapped in its label, that takes the state props.
+// - `attributes`: an email field and a URL field that take the declared props, and emit `focus` and
 //   `blur` with the field's id whenever either control does.
 // - `rest`: an input given attributes, a class, a style, an `input` listener and a ref, which a
 //   button focuses. The listener emits `native`.
@@ -12,7 +11,7 @@
 // - `slots`: a search with a leading icon, and a "Price, in US dollars" with `$` leading, `USD`
 //   trailing and a Clear button in `actions`, followed by a "Note" field.
 // - `invalid`: an "Email address" with `ariaInvalid`, described by its error message, a "Full name"
-//   with `invalid`, a "Bio" textarea with `invalid`, and a valid "Username".
+//   with `ariaInvalid`, a "Username" with `ariaInvalid={false}` and a "Note" with no `ariaInvalid`.
 // - `sizes`: an input at each of the five sizes.
 // - `form`: a form with a bound "Name", an unbound "Email", a disabled "Draft" and a submit button.
 //   The form emits `submit` and cancels it.
@@ -83,16 +82,16 @@ export default function InputCase({
 						onBlur={() => emit("blur", "email")}
 					/>
 					<IInput
-						type="textarea"
+						type="url"
 						required={true}
 						autocomplete="off"
-						ariaLabel="Bio"
-						ariaDescribedby="bio-hint"
-						onFocus={() => emit("focus", "bio")}
-						onBlur={() => emit("blur", "bio")}
+						ariaLabel="Website"
+						ariaDescribedby="website-hint"
+						onFocus={() => emit("focus", "website")}
+						onBlur={() => emit("blur", "website")}
 					/>
 					<p id="email-hint">We never share it.</p>
-					<p id="bio-hint">A line or two.</p>
+					<p id="website-hint">Starting with https://</p>
 				</div>
 			) : scenario === "rest" ? (
 				<div>
@@ -184,11 +183,11 @@ export default function InputCase({
 					/>
 					<p id="invalid-email-error">Enter an email address, like name@example.com</p>
 					<label for="invalid-name">Full name</label>
-					<IInput id="invalid-name" invalid={true} />
-					<label for="invalid-bio">Bio</label>
-					<IInput id="invalid-bio" type="textarea" invalid={true} />
+					<IInput id="invalid-name" ariaInvalid={true} />
 					<label for="invalid-username">Username</label>
-					<IInput id="invalid-username" ariaInvalid={false} invalid={false} />
+					<IInput id="invalid-username" ariaInvalid={false} />
+					<label for="invalid-note">Note</label>
+					<IInput id="invalid-note" />
 				</div>
 			) : scenario === "sizes" ? (
 				<div>
@@ -249,18 +248,11 @@ export default function InputCase({
 							name="name"
 							color="dark"
 							size="lg"
-							invalid={false}
 							disabled={disabled}
 							readonly={readonly}
 							v-model:value={value.value}
-						>
-							{{
-								prefix: () => <>@</>,
-								suffix: () => <>.dev</>,
-							}}
-						</IInput>
+						/>
 					</label>
-					<IInput type="textarea" placeholder="Bio" />
 					<output>{value.value}</output>
 				</div>
 			)}

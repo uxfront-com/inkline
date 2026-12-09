@@ -1,0 +1,15 @@
+{
+	"description": "The styled checkbox group with nothing to name it, which warns in development.",
+	"main": "../../../src/components/checkbox/styled/ICheckboxGroup.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {
+				"name": "emails",
+				"options": [
+					{ "value": "news", "label": "Product news" },
+					{ "value": "tips", "label": "Tips and guides" }
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+- group "From the slot":
+  - text: From the slot
+  - checkbox "Product news"
+  - text: Product news
+  - checkbox "Tips and guides"
+  - text: Tips and guides
+  - checkbox "Events near you"
+  - text: Events near you

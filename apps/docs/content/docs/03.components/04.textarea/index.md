@@ -112,6 +112,5 @@ Pick the headless Textarea when your design shares nothing with Inkline's
 default look, and the recipe when the markup isn't an Inkline component, like a
 textarea a server template renders.
 
-The Input, `IInput`, still renders a `<textarea>` when its `type` is
-`"textarea"`, styled with the [Input recipe](/docs/components/input/recipe). That keeps working for now, and
-`ITextarea` replaces it. A new form uses `ITextarea`.
+The [Input](/docs/components/input), `IInput`, takes the single-line text types
+only, so a field for more than one line is always an `ITextarea`.

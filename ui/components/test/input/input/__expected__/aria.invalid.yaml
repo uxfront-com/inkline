@@ -3,7 +3,7 @@
 - paragraph: Enter an email address, like name@example.com
 - text: Full name
 - textbox "Full name" [invalid]
-- text: Bio
-- textbox "Bio" [invalid]
 - text: Username
 - textbox "Username"
+- text: Note
+- textbox "Note"

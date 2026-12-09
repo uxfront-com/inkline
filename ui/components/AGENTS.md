@@ -90,7 +90,7 @@ Every family ships in two layers:
 - **`headless/I<Name>Base.uf.tsx`**: structure, slots, props, models and events, with no design tokens and no recipe classes. This is what a consumer swaps in to ship their own styling.
 - **`styled/I<Name>.uf.tsx`**: composes the family's headless parts and gives each the class its recipe returns, imported from `virtual:styleframe`. A parent's `class` falls through to a component's root element.
 
-One styled component composes all of a family's parts: [`src/components/input/`](./src/components/input/) is the model, where [`styled/IInput.uf.tsx`](./src/components/input/styled/IInput.uf.tsx) composes the shell, the control, the textarea and the prefix and suffix addons.
+One styled component composes all of a family's parts: [`src/components/input/`](./src/components/input/) is the model, where [`styled/IInput.uf.tsx`](./src/components/input/styled/IInput.uf.tsx) composes the shell, the control, the leading and trailing parts and the actions.
 
 Props types live in each family's `types.ts`, a plain module every output copies, since Vue's compiler can't read a props type from another component's file. A recipe's props are typed from [`src/recipes.ts`](./src/recipes.ts) with `Pick`, like `Pick<ButtonRecipeProps, "color" | "variant" | "size">`: Unframework passes `virtual:styleframe` through only for the recipe functions a `class` calls.
 

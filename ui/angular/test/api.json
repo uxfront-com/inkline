@@ -4,6 +4,8 @@
       "IBadge",
       "IButton",
       "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -16,13 +18,13 @@
       "IButtonBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
+      "ICheckboxGroupBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
-      "IInputTextareaBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -206,6 +208,82 @@
       "events": [],
       "attributes": true
     },
+    "ICheckboxGroup": {
+      "selectors": [
+        "uf-i-checkbox-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "legend",
+        "name",
+        "options",
+        "orientation",
+        "selectAll",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupBase": {
+      "selectors": [
+        "uf-i-checkbox-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "disabled",
+        "id",
+        "legend",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupItem": {
+      "selectors": [
+        "uf-i-checkbox-group-item"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "checked",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "indeterminate",
+        "label",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "checkedChange"
+      ],
+      "attributes": true
+    },
     "IFieldGroup": {
       "selectors": [
         "uf-i-field-group"
@@ -292,7 +370,6 @@
         "color",
         "disabled",
         "id",
-        "invalid",
         "name",
         "placeholder",
         "readonly",
@@ -384,35 +461,6 @@
       ],
       "models": [],
       "events": [],
-      "attributes": true
-    },
-    "IInputTextareaBase": {
-      "selectors": [
-        "uf-i-input-textarea-base"
-      ],
-      "props": [
-        "ariaDescribedby",
-        "ariaInvalid",
-        "ariaLabel",
-        "autocomplete",
-        "class",
-        "disabled",
-        "id",
-        "name",
-        "placeholder",
-        "readonly",
-        "required",
-        "style",
-        "ufAttributes",
-        "ufListeners"
-      ],
-      "models": [
-        "value"
-      ],
-      "events": [
-        "ufBlur",
-        "ufFocus"
-      ],
       "attributes": true
     },
     "IRadioBase": {

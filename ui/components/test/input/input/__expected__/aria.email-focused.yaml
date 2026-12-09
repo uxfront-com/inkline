@@ -1,4 +1,4 @@
 - textbox "Email"
-- textbox "Bio"
+- textbox "Website"
 - paragraph: We never share it.
-- paragraph: A line or two.
+- paragraph: Starting with https://

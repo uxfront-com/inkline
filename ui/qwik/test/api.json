@@ -4,6 +4,8 @@
       "IBadge",
       "IButton",
       "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -16,13 +18,13 @@
       "IButtonBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
+      "ICheckboxGroupBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
-      "IInputTextareaBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -182,6 +184,74 @@
       ],
       "attributes": true
     },
+    "ICheckboxGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "legend",
+        "name",
+        "options",
+        "orientation",
+        "ref",
+        "selectAll",
+        "size",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ICheckboxGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "disabled",
+        "id",
+        "legend",
+        "options$",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupItem": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "indeterminate",
+        "label",
+        "name",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "value"
+      ],
+      "models": [
+        "checked"
+      ],
+      "events": [
+        "onCheckedChange$"
+      ],
+      "attributes": true
+    },
     "IFieldGroup": {
       "props": [
         "block",
@@ -250,17 +320,14 @@
         "color",
         "disabled",
         "id",
-        "invalid",
         "leading$",
         "name",
         "placeholder",
-        "prefix$",
         "readonly",
         "ref",
         "required",
         "size",
         "style",
-        "suffix$",
         "trailing$",
         "type",
         "variant"
@@ -329,31 +396,6 @@
       ],
       "models": [],
       "events": [],
-      "attributes": true
-    },
-    "IInputTextareaBase": {
-      "props": [
-        "ariaDescribedby",
-        "ariaInvalid",
-        "ariaLabel",
-        "autocomplete",
-        "class",
-        "disabled",
-        "id",
-        "name",
-        "placeholder",
-        "readonly",
-        "required",
-        "style"
-      ],
-      "models": [
-        "value"
-      ],
-      "events": [
-        "onBlur$",
-        "onFocus$",
-        "onValueChange$"
-      ],
       "attributes": true
     },
     "IRadioBase": {

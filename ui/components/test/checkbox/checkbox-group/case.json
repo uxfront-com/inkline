@@ -1,0 +1,63 @@
+{
+	"description": "The styled checkbox group, its `value` model bound by a parent, with and without a select-all box, disabled, invalid, in a form, unbound, at a size and orientation, with a consumer's attributes, listeners and ref, and named by its slot.",
+	"ssr": {
+		"default": {
+			"props": {
+				"initial": ["news"]
+			}
+		},
+		"select-all": {
+			"props": {
+				"initial": ["news"],
+				"selectAll": "All emails"
+			}
+		},
+		"disabled": {
+			"props": {
+				"initial": ["news", "tips", "events"],
+				"selectAll": "All emails",
+				"disabled": true
+			}
+		},
+		"invalid": {
+			"props": {
+				"invalid": true
+			}
+		},
+		"form": {
+			"props": {
+				"initial": ["events", "tips", "news"],
+				"form": true
+			}
+		},
+		"unbound": {
+			"props": {
+				"unbound": true
+			}
+		},
+		"horizontal": {
+			"props": {
+				"size": "lg",
+				"orientation": "horizontal"
+			}
+		},
+		"rest": {
+			"props": {
+				"rest": true
+			}
+		},
+		"slotted": {
+			"props": {
+				"slotted": true
+			}
+		},
+		"styled": {
+			"props": {
+				"initial": ["news", "tips", "events"],
+				"selectAll": "All emails",
+				"size": "lg",
+				"color": "dark"
+			}
+		}
+	}
+}

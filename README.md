@@ -82,8 +82,8 @@ you bring your own.
 | [`@inkline/astro`](./ui/astro)     | Astro 7                                           |
 | [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components |
 
-The components so far are Badge, Button, Checkbox, Field Group, Hamburger Menu, Input, Radio and
-Switch. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
+The components so far are Badge, Button, Checkbox, Checkbox Group, Field Group, Hamburger Menu,
+Input, Radio and Switch. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
 
 ## Status
 

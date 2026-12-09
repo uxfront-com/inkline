@@ -4,8 +4,7 @@ import type { InputControlBaseProps } from "../types.ts";
 
 // The native `<input>` control, one element for every text type, so a parent's attributes,
 // listeners and ref fall through to it, and switching `type`, like a Show password button does,
-// keeps the element, its focus and its value. The `<textarea>` variant is a sibling component,
-// `IInputTextareaBase`.
+// keeps the element, its focus and its value. A `<textarea>` is a component of its own, `ITextarea`.
 //
 // In development, it warns once it's mounted when nothing names it: no label with text, no
 // `aria-label` and no `aria-labelledby`.

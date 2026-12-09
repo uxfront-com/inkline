@@ -4,6 +4,8 @@
       "IBadge",
       "IButton",
       "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -16,13 +18,13 @@
       "IButtonBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
+      "ICheckboxGroupBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
-      "IInputTextareaBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -156,6 +158,55 @@
       "events": [],
       "attributes": true
     },
+    "ICheckboxGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "color",
+        "disabled",
+        "id",
+        "legend",
+        "name",
+        "options",
+        "orientation",
+        "selectAll",
+        "size"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "disabled",
+        "id",
+        "legend"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupItem": {
+      "props": [
+        "ariaInvalid",
+        "checked",
+        "color",
+        "indeterminate",
+        "label",
+        "name",
+        "size",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "checkedChange"
+      ],
+      "attributes": true
+    },
     "IFieldGroup": {
       "props": [
         "block",
@@ -210,7 +261,6 @@
         "color",
         "disabled",
         "id",
-        "invalid",
         "name",
         "placeholder",
         "readonly",
@@ -269,28 +319,6 @@
       "props": [],
       "models": [],
       "events": [],
-      "attributes": true
-    },
-    "IInputTextareaBase": {
-      "props": [
-        "ariaDescribedby",
-        "ariaInvalid",
-        "ariaLabel",
-        "autocomplete",
-        "disabled",
-        "id",
-        "name",
-        "placeholder",
-        "readonly",
-        "required"
-      ],
-      "models": [
-        "value"
-      ],
-      "events": [
-        "blur",
-        "focus"
-      ],
       "attributes": true
     },
     "IRadioBase": {
