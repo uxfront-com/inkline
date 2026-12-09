@@ -5,7 +5,10 @@
       "action": "click getByRole('radio', { name: 'Pear' })",
       "dom": [
         "<div>",
-        "  <div aria-label=\"Fruit\" id=\"fruit\" role=\"radiogroup\">",
+        "  <fieldset aria-labelledby=\"fruit-legend\" id=\"fruit\" role=\"radiogroup\">",
+        "    <legend data-slot=\"legend\" id=\"fruit-legend\">",
+        "      \"Fruit\"",
+        "    </legend>",
         "    <label>",
         "      <input name=\"fruit\" type=\"radio\" uf:checked=\"false\" value=\"apple\">",
         "      \"Apple\"",
@@ -18,7 +21,7 @@
         "      <input name=\"fruit\" type=\"radio\" uf:checked=\"false\" value=\"fig\">",
         "      \"Fig\"",
         "    </label>",
-        "  </div>",
+        "  </fieldset>",
         "  <output>",
         "    \"pear\"",
         "  </output>",
@@ -26,6 +29,7 @@
       ],
       "aria": [
         "- radiogroup \"Fruit\":",
+        "  - text: Fruit",
         "  - radio \"Apple\"",
         "  - text: Apple",
         "  - radio \"Pear\" [checked]",

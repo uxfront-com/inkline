@@ -42,6 +42,9 @@ export const useRadioGroupRecipe = createUseRecipe(
 				},
 			},
 			size: {
+				xs: {
+					gap: "@0.25",
+				},
 				sm: {
 					gap: "@0.5",
 				},
@@ -50,6 +53,9 @@ export const useRadioGroupRecipe = createUseRecipe(
 				},
 				lg: {
 					gap: "@1",
+				},
+				xl: {
+					gap: "@1.25",
 				},
 			},
 		},
@@ -86,7 +92,7 @@ export const useRadioGroupRecipe = createUseRecipe(
 			},
 		});
 
-		selector('.radio-group[aria-invalid="true"] .radio > .radio-field', {
+		selector('.radio-group[aria-invalid="true"] .radio .radio-field', {
 			borderColor: "@color.error",
 			boxShadow: "inset 0 0 0 1px @color.error",
 		});

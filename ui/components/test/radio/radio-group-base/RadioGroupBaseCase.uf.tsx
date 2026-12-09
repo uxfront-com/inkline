@@ -27,7 +27,7 @@ export default function RadioGroupBaseCase({
 		<>
 			{fields ? (
 				<div>
-					<IRadioGroupBase id="fruit" label="Fruit" readonly={readonly}>
+					<IRadioGroupBase id="fruit" name="fruit" legend="Fruit" readonly={readonly}>
 						<label>
 							<IRadioFieldBase
 								name="fruit"
@@ -60,7 +60,7 @@ export default function RadioGroupBaseCase({
 				</div>
 			) : attributes ? (
 				<div>
-					<IRadioGroupBase id="fruit" label="Fruit" ariaDescribedby="fruit-hint">
+					<IRadioGroupBase id="fruit" name="fruit" legend="Fruit" ariaDescribedby="fruit-hint">
 						<label>
 							<input type="radio" name="fruit" value="apple" />
 							Apple
@@ -73,7 +73,7 @@ export default function RadioGroupBaseCase({
 					<p id="fruit-hint">Pick one.</p>
 				</div>
 			) : (
-				<IRadioGroupBase id="fruit" label="Fruit" readonly={readonly}>
+				<IRadioGroupBase id="fruit" name="fruit" legend="Fruit" readonly={readonly}>
 					<label>
 						<input type="radio" name="fruit" value="apple" />
 						Apple

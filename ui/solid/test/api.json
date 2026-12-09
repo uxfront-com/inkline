@@ -382,14 +382,18 @@
     "IRadioGroup": {
       "props": [
         "ariaDescribedby",
+        "children",
         "color",
         "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
         "name",
         "options",
         "orientation",
         "readonly",
+        "required",
         "size",
         "style"
       ],
@@ -405,8 +409,12 @@
       "props": [
         "ariaDescribedby",
         "children",
+        "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
+        "name",
         "readonly",
         "style"
       ],

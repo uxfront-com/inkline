@@ -5,7 +5,10 @@
       "action": "keyboard \" \"",
       "dom": [
         "<div>",
-        "  <div aria-label=\"Fruit\" aria-readonly=\"true\" id=\"fruit\" role=\"radiogroup\">",
+        "  <fieldset aria-labelledby=\"fruit-legend\" aria-readonly=\"true\" id=\"fruit\" role=\"radiogroup\">",
+        "    <legend data-slot=\"legend\" id=\"fruit-legend\">",
+        "      \"Fruit\"",
+        "    </legend>",
         "    <label>",
         "      <input data-readonly=\"true\" data-selected=\"true\" name=\"fruit\" type=\"radio\" uf:checked=\"true\" uf:focused=\"\" value=\"apple\">",
         "      \"Apple\"",
@@ -18,7 +21,7 @@
         "      <input data-readonly=\"true\" name=\"fruit\" type=\"radio\" uf:checked=\"false\" value=\"fig\">",
         "      \"Fig\"",
         "    </label>",
-        "  </div>",
+        "  </fieldset>",
         "  <output>",
         "    \"apple\"",
         "  </output>",
@@ -26,6 +29,7 @@
       ],
       "aria": [
         "- radiogroup \"Fruit\":",
+        "  - text: Fruit",
         "  - radio \"Apple\" [checked]",
         "  - text: Apple",
         "  - radio \"Pear\"",
