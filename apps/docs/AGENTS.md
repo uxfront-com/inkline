@@ -67,27 +67,28 @@ apps/docs/
 
 Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: a rule every page follows, which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
 
-One rule holds on every page under `content/docs/`, whatever its type:
+Two rules hold on every page under `content/docs/`, whatever its type:
 
 - **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences. A table cell that's a sentence follows the rule too, and a cell that lists names or values, like "`sm`, `md`, the default, and `lg`", doesn't.
+- **A reader's theme loads after the package's stylesheet, never in its place.** The package's `/css` holds the components' classes, whose names are fixed when the package is built. The stylesheet the Styleframe CLI builds from a reader's `styleframe.config.ts` holds their tokens and their rules, and none of those classes. So a page that sets up a theme imports both, with the reader's second, as [Installation](./content/docs/01.getting-started/01.installation.md) does. Angular and Qwik ship no `/css` yet, so no page tells their readers to build one.
 
 ### Page types
 
 Each page's type comes from the first row whose path matches it. The structure check reads this table, and the docs structure gives each type's outline:
 
-| Path                                                                | Page type         | Note                                                              |
-| ------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------- |
-| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                    |
-| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                   |
-| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      |                                                                   |
-| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                   |
-| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component and Theming                                  |
-| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages) |
-| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model |
-| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                   |
-| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                     |
-| `README.md`                                                         | README            |                                                                   |
-| `ui/theme/README.md`                                                | README            |                                                                   |
+| Path                                                                | Page type         | Note                                                                  |
+| ------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                        |
+| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                       |
+| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}` |
+| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                       |
+| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component and Theming                                      |
+| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)     |
+| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model     |
+| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                       |
+| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                         |
+| `README.md`                                                         | README            |                                                                       |
+| `ui/theme/README.md`                                                | README            |                                                                       |
 
 ### How the site builds the pages
 
@@ -136,9 +137,11 @@ These are the styled page's sections, in order:
 | `## Usage`                   | A link to Installation, then the smallest example that works, imports included. Then a `###` for the first thing a reader does next, like the Button's `### Run code on a click`                                                                                                         |
 | `## Examples`                | A `###` for each axis and feature, with its live example, and a table where its values need one. Where the frameworks write something differently, like a slot, a `::framework-switcher` shows it                                                                                        |
 | `## Accessibility`           | `### Keyboard`, a Key table. `### What's built in`, the list that comes from the headless part and then the list that comes from the recipe. `### What's left to you`, the rules that change what the reader writes. `### Before the page's code runs`, when the server's render differs |
-| `## Customization`           | A table from the smallest change to the largest: the tokens, the reader's CSS, the headless page, the recipe page and the recipe on the headless part. Then `### Style it from your CSS`                                                                                                 |
+| `## Customization`           | A table from the smallest change to the largest: the tokens, the reader's CSS, the headless page, the recipe page and the recipe on the headless part. Then `### Style it from your CSS`. The Button's also starts from the reader's `styleframe.config.ts`, as below                    |
 | `## API reference`           | `### Props`, `### Slots`, `### Events` and `### Data attributes`, with the markup the component renders                                                                                                                                                                                  |
 | `## Next steps`              | The overview, the two other pages, Theming and the standard                                                                                                                                                                                                                              |
+
+The Button's Customization starts from the reader's `styleframe.config.ts`, the file Installation creates. After its table come `### Change its tokens`, with a table of the tokens the Button's classes read, `### Add a rule in your config` and `### Change the recipe on the headless Button`, and then `### Style it from your CSS`. The other components' styled pages don't have those three sections yet.
 
 The headless page has the same arc, for `I<Name>Base`:
 
@@ -227,6 +230,8 @@ Each slot holds that framework's code, like the Button page's install command an
 
 ::
 ````
+
+Inside another component, like the `::steps` on the Installation page, open the switcher with as many colons as that component. With one more, MDC gives the `#react` slots to the outer component, so the switcher shows nothing and the rest of the outer component is lost, without an error from the build. `site.build.test.ts` checks the Installation page for it.
 
 `unframework preview`, which renders the examples on every target, deploys as static sites of its own from `ui/components`, one with every target and one per framework ([its `AGENTS.md`](../../ui/components/AGENTS.md)). A page embeds one of its examples with `::inkline-example` (`app/components/content/InklineExample.vue`):
 
