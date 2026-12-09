@@ -187,6 +187,31 @@ describe("framework URLs", () => {
 		},
 	);
 
+	// The Installation page's switchers sit inside `::steps`. A switcher opened
+	// with more colons than the steps renders nothing and takes every later step
+	// with it, so each copy has to show its own package and all five steps.
+	it.each(FRAMEWORKS)(
+		"docs/%s/getting-started/installation.html shows its package in every step",
+		(framework) => {
+			const html = read(`docs/${framework}/getting-started/installation.html`);
+			const text = html.replaceAll(/<[^>]+>/g, "").replaceAll("&quot;", '"');
+			expect(text).toContain(`npm install @inkline/${framework}`);
+			expect(text).toContain(`from "@inkline/${framework}"`);
+			for (const step of [
+				"install-the-package",
+				"set-up-styleframe",
+				"create-your-theme",
+				"load-the-styles",
+				"check-that-it-works",
+			]) {
+				expect(html).toContain(`<h3 id="${step}"`);
+			}
+			for (const other of FRAMEWORKS.filter((value) => value !== framework)) {
+				expect(text).not.toContain(`npm install @inkline/${other}`);
+			}
+		},
+	);
+
 	// B5 and D11: no docs page is built outside a framework, and the old URLs go.
 	it("builds every docs page under a framework", () => {
 		const outside = htmlFiles().filter((file) => file.startsWith("docs/") && !frameworkOf(file));

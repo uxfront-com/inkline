@@ -17,9 +17,9 @@ export interface LandingFramework {
 	metaFramework: string;
 	/** The package's peer dependency and the versions it takes, as the installation page gives them. */
 	peer: { name: string; version: string };
-	/** The bundled stylesheet's import. Angular and Qwik have none: their CSS is built from a `styleframe.config.ts`. */
+	/** The bundled stylesheet's import. Angular and Qwik have none yet. */
 	stylesheet?: string;
-	/** The installation page's "Verify the install" snippet, with its file name. */
+	/** The installation page's "Check that it works" snippet, with its file name. */
 	example: { title: string; code: string };
 	/** Other component libraries its readers may know, as plain names. */
 	alternatives: Array<string>;
@@ -86,7 +86,7 @@ import { IButton } from "@inkline/vue";
 		install: "npm install @inkline/solid",
 		stylesheet: "@inkline/solid/css",
 		metaFramework: "SolidStart",
-		peer: { name: "solid-js", version: "1 or newer" },
+		peer: { name: "solid-js", version: "1" },
 		example: {
 			title: "src/App.tsx",
 			code: `import { IButton } from "@inkline/solid";
