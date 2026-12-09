@@ -1,0 +1,5 @@
+- group:
+  - checkbox "Product news"
+  - text: Product news
+  - checkbox "Tips and guides"
+  - text: Tips and guides

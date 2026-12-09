@@ -4,6 +4,8 @@
       "IBadge",
       "IButton",
       "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -16,6 +18,7 @@
       "IButtonBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
+      "ICheckboxGroupBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
@@ -154,6 +157,55 @@
         "checked"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "color",
+        "disabled",
+        "id",
+        "legend",
+        "name",
+        "options",
+        "orientation",
+        "selectAll",
+        "size"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "disabled",
+        "id",
+        "legend"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupItem": {
+      "props": [
+        "ariaInvalid",
+        "checked",
+        "color",
+        "indeterminate",
+        "label",
+        "name",
+        "size",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "checkedChange"
+      ],
       "attributes": true
     },
     "IFieldGroup": {

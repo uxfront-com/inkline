@@ -4,6 +4,8 @@
       "IBadge",
       "IButton",
       "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -16,6 +18,7 @@
       "IButtonBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
+      "ICheckboxGroupBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
@@ -204,6 +207,82 @@
         "checked"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroup": {
+      "selectors": [
+        "uf-i-checkbox-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "legend",
+        "name",
+        "options",
+        "orientation",
+        "selectAll",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupBase": {
+      "selectors": [
+        "uf-i-checkbox-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "class",
+        "disabled",
+        "id",
+        "legend",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICheckboxGroupItem": {
+      "selectors": [
+        "uf-i-checkbox-group-item"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "checked",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "indeterminate",
+        "label",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "checkedChange"
+      ],
       "attributes": true
     },
     "IFieldGroup": {

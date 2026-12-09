@@ -1,0 +1,10 @@
+- group "Which emails would you like?":
+  - text: Which emails would you like?
+  - checkbox "Product news"
+  - text: Product news
+  - checkbox "Tips and guides"
+  - text: Tips and guides
+  - checkbox "Events near you"
+  - text: Events near you
+- button "Read the ref"
+- paragraph: "Ref: fieldset"

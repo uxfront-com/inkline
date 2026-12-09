@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, and on the
 // Textarea's `<textarea>` and the Input's `<input>`, beside the component's: a `change` listener runs with the bound model,
-// and a `click` listener runs on a read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
+// and a `click` listener runs on a read-only control, which still doesn't toggle. The Checkbox Group's land on its `<fieldset>`,
+// where each box's `change` bubbles up to them. Unframework's target tests can't pass a `change`
 // listener through to a component on React (UF1002), so this test renders the package's build as
 // a React consumer would.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -18,8 +19,11 @@ type Control = ComponentType<{
 	checked?: boolean;
 	onCheckedChange?: (value: boolean) => void;
 	ariaLabel?: string;
-	value?: string;
-	onValueChange?: (value: string) => void;
+	legend?: string;
+	name?: string;
+	options?: Array<{ value: string; label: string }>;
+	value?: string | Array<string>;
+	onValueChange?: (value: string | Array<string>) => void;
 	onChange?: (event: Event) => void;
 	onClick?: (event: Event) => void;
 }>;
@@ -151,5 +155,38 @@ describe("IInput", () => {
 		});
 		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input Hi"]);
 		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
+	});
+});
+
+describe("ICheckboxGroup", () => {
+	const Component = exported("ICheckboxGroup");
+
+	it("checkbox-group/fieldset-attributes runs a consumer's onChange on the <fieldset> for each box, beside the bound model", async () => {
+		const onChange = vi.fn((event: Event) => {
+			const box = event.target as HTMLInputElement;
+			return `${(event.currentTarget as Element).localName} ${box.value} ${box.checked}`;
+		});
+		const onValueChange = vi.fn();
+		await act(async () =>
+			root.render(
+				createElement(Component, {
+					legend: "Which emails would you like?",
+					name: "emails",
+					options: [
+						{ value: "news", label: "Product news" },
+						{ value: "tips", label: "Tips and guides" },
+					],
+					value: ["news"],
+					onValueChange,
+					onChange,
+				}),
+			),
+		);
+		const tips = container.querySelector('input[value="tips"]') as HTMLInputElement;
+		await act(async () => tips.click());
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual([
+			"fieldset tips true",
+		]);
+		expect(onValueChange.mock.calls).toEqual([[["news", "tips"]]]);
 	});
 });

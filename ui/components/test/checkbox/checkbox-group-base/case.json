@@ -1,0 +1,23 @@
+{
+	"description": "The headless checkbox group: a fieldset named by its legend, around the boxes its parent fills it with, disabled, invalid, and with its legend from the slot.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"disabled": {
+			"props": {
+				"disabled": true
+			}
+		},
+		"invalid": {
+			"props": {
+				"invalid": true
+			}
+		},
+		"slotted": {
+			"props": {
+				"slotted": true
+			}
+		}
+	}
+}
