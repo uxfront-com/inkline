@@ -1,0 +1,10 @@
+{
+	"description": "The styled input with nothing to name it, which warns in development.",
+	"main": "../../../src/components/input/styled/IInput.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	},
+	"axe": ["label"]
+}

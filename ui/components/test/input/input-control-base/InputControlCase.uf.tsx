@@ -51,7 +51,7 @@ export default function InputControlCase({
 							v-model:value={value.value}
 						/>
 					</label>
-					<IInputControlBase type="email" placeholder="Email" />
+					<IInputControlBase type="email" placeholder="Email" ariaLabel="Email" />
 					<output>{value.value}</output>
 				</div>
 			)}

@@ -1,5 +1,5 @@
 {
-	"description": "The styled input, its `value` model bound by a parent, in each state, with its prefix and suffix, and as a textarea.",
+	"description": "The styled input, its `value` model bound by a parent: in each state, with its prefix and suffix and as a textarea, with a consumer's attributes, listeners and ref, switching its type, with its leading, trailing and actions parts, invalid, at each size, in a form, pressed outside its control, and named each way.",
 	"ssr": {
 		"empty": {
 			"props": {}
@@ -23,6 +23,65 @@
 		"attributes": {
 			"props": {
 				"attributes": true
+			}
+		},
+		"rest": {
+			"props": {
+				"scenario": "rest"
+			}
+		},
+		"type": {
+			"props": {
+				"initial": "",
+				"scenario": "type",
+				"type": "password"
+			}
+		},
+		"password": {
+			"props": {
+				"scenario": "password"
+			}
+		},
+		"slots": {
+			"props": {
+				"initial": "1,250.00",
+				"scenario": "slots"
+			}
+		},
+		"invalid": {
+			"props": {
+				"scenario": "invalid"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"form": {
+			"props": {
+				"initial": "Ada",
+				"scenario": "form"
+			}
+		},
+		"press": {
+			"props": {
+				"scenario": "press"
+			}
+		},
+		"label": {
+			"props": {
+				"scenario": "label"
+			}
+		},
+		"aria-label": {
+			"props": {
+				"scenario": "aria-label"
+			}
+		},
+		"labelledby": {
+			"props": {
+				"scenario": "labelledby"
 			}
 		}
 	}

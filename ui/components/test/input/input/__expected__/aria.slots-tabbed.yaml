@@ -1,0 +1,7 @@
+- searchbox "Search"
+- text: Price, in US dollars
+- textbox "Price, in US dollars": 1,250.00
+- button "Clear"
+- text: Note
+- textbox "Note"
+- status

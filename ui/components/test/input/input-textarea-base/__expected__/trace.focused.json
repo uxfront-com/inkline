@@ -5,7 +5,7 @@
       "action": "click getByRole('textbox', { name: 'Bio' })",
       "dom": [
         "<div>",
-        "  <textarea aria-describedby=\"bio-hint\" aria-label=\"Bio\" autocomplete=\"off\" class=\"input-field\" required=\"\" uf:focused=\"\" uf:value=\"\"></textarea>",
+        "  <textarea aria-describedby=\"bio-hint\" aria-label=\"Bio\" autocomplete=\"off\" class=\"input-field\" data-slot=\"control\" required=\"\" uf:focused=\"\" uf:value=\"\"></textarea>",
         "  <p id=\"bio-hint\">",
         "    \"A line or two.\"",
         "  </p>",

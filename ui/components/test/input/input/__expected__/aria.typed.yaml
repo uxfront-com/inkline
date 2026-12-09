@@ -1,5 +1,4 @@
-- text: Name @
-- textbox "Name @ .dev": Grace
-- text: .dev
+- text: Name
+- textbox "Name": Grace
 - textbox "Bio"
 - status: Grace

@@ -1,0 +1,4 @@
+- text: Email
+- textbox "Email": Hi
+- status: Hi
+- button "Focus the input"
