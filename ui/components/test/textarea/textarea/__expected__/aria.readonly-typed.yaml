@@ -1,0 +1,3 @@
+- text: Message
+- textbox "Message": Payment is due within 30 days.
+- status: Payment is due within 30 days.

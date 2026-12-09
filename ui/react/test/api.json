@@ -8,7 +8,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -27,7 +28,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -432,6 +436,77 @@
     "ISwitchLabelBase": {
       "props": [
         "children"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "children"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "id",
+        "limit",
+        "value"
       ],
       "models": [],
       "events": [],

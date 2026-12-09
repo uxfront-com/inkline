@@ -1,0 +1,8 @@
+{
+	"description": "The headless textarea root, a `<div>` around what its slot holds, which takes the attributes it's given.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

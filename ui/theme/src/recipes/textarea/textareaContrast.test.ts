@@ -5,7 +5,7 @@ import { oklch, rgb, wcagContrast } from "culori";
 
 import { FIELD_MUTED_TEXT } from "../input/createFieldRecipe";
 import { useTextareaPrefixRecipe } from "./useTextareaPrefixRecipe";
-import { useTextareaRecipe } from "./useTextareaRecipe";
+import { TEXTAREA_COUNT_OVER_TEXT, useTextareaRecipe } from "./useTextareaRecipe";
 import { useTextareaSuffixRecipe } from "./useTextareaSuffixRecipe";
 
 type Slot = Record<string, unknown>;
@@ -13,7 +13,8 @@ type Slot = Record<string, unknown>;
 /**
  * The Textarea page asks for 4.5:1 for the text, the placeholder and the
  * count, and 3:1 for the border and the focus ring (WCAG 1.4.3, 1.4.11). The
- * count goes in the suffix, which shares the placeholder's muted color. Every
+ * count shares the placeholder's muted color, and over the limit mixes the
+ * error color with the text color. Every
  * color × variant compound of the textarea recipe is checked in the light and
  * the dark theme, since the `light` and `dark` colors keep their look in
  * either mode. A transparent fill shows the page, so it is checked
@@ -126,7 +127,7 @@ describe("useTextareaRecipe contrast", () => {
 		}
 	});
 
-	it("textarea/contrast paints the placeholder, and a count in the prefix or suffix, in the muted text color", () => {
+	it("textarea/contrast paints the placeholder, the prefix and the suffix in the muted text color", () => {
 		expect(useTextareaPrefixRecipe(s).base!.color).toBe(FIELD_MUTED_TEXT);
 		expect(useTextareaSuffixRecipe(s).base!.color).toBe(FIELD_MUTED_TEXT);
 		const field = s.root.children.find(
@@ -143,6 +144,29 @@ describe("useTextareaRecipe contrast", () => {
 		({ text, fills }) => {
 			for (const fill of fills) {
 				expect(wcagContrast(muted(text, fill), fill), fill).toBeGreaterThanOrEqual(4.5);
+			}
+		},
+	);
+
+	// The count over the limit is the error color at this share, mixed in sRGB
+	// with the text color, as `color-mix(in srgb, @color.error n%, currentColor)`
+	// paints it.
+	const overShare = Number(/@color\.error (\d+)%/.exec(TEXTAREA_COUNT_OVER_TEXT)?.[1]) / 100;
+	function over(text: string, theme: Theme) {
+		const [error, fg] = [srgb(resolve("@color.error", theme)), srgb(text)];
+		const channel = (key: "r" | "g" | "b") =>
+			Math.round(Math.min(1, Math.max(0, overShare * error[key] + (1 - overShare) * fg[key])) * 255)
+				.toString(16)
+				.padStart(2, "0");
+		return `#${channel("r")}${channel("g")}${channel("b")}`;
+	}
+
+	it.each(cases)(
+		"textarea/contrast gives the count over the limit 4.5:1 on $name",
+		({ theme, text, fills }) => {
+			expect(overShare).toBeGreaterThan(0);
+			for (const fill of fills) {
+				expect(wcagContrast(over(text, theme), fill), fill).toBeGreaterThanOrEqual(4.5);
 			}
 		},
 	);

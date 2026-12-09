@@ -1,0 +1,6 @@
+- text: Bio
+- paragraph: Up to 10 characters
+- textbox "Bio" [invalid]: Hello Ada!!!
+- text: 2 characters too many
+- status: Hello Ada!!!
+- status

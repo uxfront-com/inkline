@@ -1,0 +1,5 @@
+- text: Bio
+- paragraph: Up to 10 characters
+- textbox "Bio": Hello Ada!
+- text: 0 characters left
+- status: Hello Ada!
