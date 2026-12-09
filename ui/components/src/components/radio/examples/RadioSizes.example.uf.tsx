@@ -5,42 +5,57 @@ import IRadioGroup from "../styled/IRadioGroup.uf.tsx";
 
 // Each group owns a ref for `value`, two-way bound via `v-model:value`, so a click actually
 // moves the selection. Distinct `name`s keep the groups mutually independent.
-/** @category Components/Forms/Radio */
+/**
+ * The same group at each of the five sizes, from `xs` to `xl`, each legend naming its size.
+ *
+ * @category Components/Forms/RadioGroup
+ */
 export default function RadioSizes() {
-	const sm = ref<string | undefined>("apple");
-	const md = ref<string | undefined>("apple");
-	const lg = ref<string | undefined>("apple");
+	const xs = ref<string | undefined>("standard");
+	const sm = ref<string | undefined>("standard");
+	const md = ref<string | undefined>("standard");
+	const lg = ref<string | undefined>("standard");
+	const xl = ref<string | undefined>("standard");
+	const options = [
+		{ value: "standard", label: "Standard" },
+		{ value: "express", label: "Express" },
+	];
 	return (
-		<div>
+		<div class="_display:flex _flex-wrap:wrap _align-items:[flex-start] _gap:md">
+			<IRadioGroup
+				size="xs"
+				name="sizes-delivery-xs"
+				legend="Delivery (xs)"
+				v-model:value={xs.value}
+				options={options}
+			/>
 			<IRadioGroup
 				size="sm"
-				name="size-sm"
+				name="sizes-delivery-sm"
+				legend="Delivery (sm)"
 				v-model:value={sm.value}
-				options={[
-					{ value: "apple", label: "Apple" },
-					{ value: "banana", label: "Banana" },
-					{ value: "cherry", label: "Cherry" },
-				]}
+				options={options}
 			/>
 			<IRadioGroup
 				size="md"
-				name="size-md"
+				name="sizes-delivery-md"
+				legend="Delivery (md)"
 				v-model:value={md.value}
-				options={[
-					{ value: "apple", label: "Apple" },
-					{ value: "banana", label: "Banana" },
-					{ value: "cherry", label: "Cherry" },
-				]}
+				options={options}
 			/>
 			<IRadioGroup
 				size="lg"
-				name="size-lg"
+				name="sizes-delivery-lg"
+				legend="Delivery (lg)"
 				v-model:value={lg.value}
-				options={[
-					{ value: "apple", label: "Apple" },
-					{ value: "banana", label: "Banana" },
-					{ value: "cherry", label: "Cherry" },
-				]}
+				options={options}
+			/>
+			<IRadioGroup
+				size="xl"
+				name="sizes-delivery-xl"
+				legend="Delivery (xl)"
+				v-model:value={xl.value}
+				options={options}
 			/>
 		</div>
 	);

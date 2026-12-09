@@ -82,6 +82,11 @@ export interface InputControlBaseProps {
 	ariaLabel?: string;
 	/** Id of the element that describes the control, exposed as `aria-describedby`. */
 	ariaDescribedby?: string;
+	/**
+	 * Marks the control invalid, exposed as `aria-invalid="true"`. Set it only while an error message
+	 * shows, and link that message with `ariaDescribedby`.
+	 */
+	ariaInvalid?: boolean;
 }
 
 export interface InputTextareaBaseProps {
@@ -103,6 +108,11 @@ export interface InputTextareaBaseProps {
 	ariaLabel?: string;
 	/** Id of the element that describes the control, exposed as `aria-describedby`. */
 	ariaDescribedby?: string;
+	/**
+	 * Marks the control invalid, exposed as `aria-invalid="true"`. Set it only while an error message
+	 * shows, and link that message with `ariaDescribedby`.
+	 */
+	ariaInvalid?: boolean;
 }
 
 // `disabled` and `readonly` come from the control: the recipe's `"true" | "false" | boolean` takes
@@ -111,6 +121,9 @@ export interface InputProps
 	extends
 		Omit<InputControlBaseProps, "type">,
 		Pick<InputRecipeProps, "color" | "variant" | "size" | "invalid"> {
-	/** Input type, like `"text"` or `"email"`, or `"textarea"` for a `<textarea>`. */
+	/**
+	 * Input type, like `"text"` or `"email"`. `"textarea"` still renders a `<textarea>` with the
+	 * Input's styles, but `ITextarea` supersedes it, with rows, a count and growing with its text.
+	 */
 	type?: InputType | "textarea";
 }

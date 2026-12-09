@@ -1,5 +1,8 @@
 <div>
-  <div aria-label="Fruit" aria-readonly="true" id="fruit" role="radiogroup">
+  <fieldset aria-labelledby="fruit-legend" aria-readonly="true" id="fruit" role="radiogroup">
+    <legend data-slot="legend" id="fruit-legend">
+      "Fruit"
+    </legend>
     <label>
       <input checked="" data-readonly="true" data-selected="true" name="fruit" type="radio" value="apple">
       "Apple"
@@ -12,7 +15,7 @@
       <input data-readonly="true" name="fruit" type="radio" value="fig">
       "Fig"
     </label>
-  </div>
+  </fieldset>
   <output>
     "apple"
   </output>

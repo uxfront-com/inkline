@@ -1,0 +1,9 @@
+- form "Profile":
+  - text: Bio
+  - textbox "Bio" [invalid]: Hello Ada, hi!
+  - text: 4 characters too many Notes
+  - textbox "Notes" [invalid]: Hello Ada, hi!
+  - text: 4 characters too many
+  - status: Hello Ada, hi!
+  - button "Clear"
+- status: 4 characters too many

@@ -10,7 +10,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -30,7 +31,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -270,6 +274,7 @@
     "IInput": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -304,20 +309,23 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
         "required",
+        "style",
         "type",
         "value"
       ],
       "models": [],
       "events": [],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -340,6 +348,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -388,12 +397,15 @@
         "class",
         "color",
         "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
         "name",
         "options",
         "orientation",
         "readonly",
+        "required",
         "size",
         "style",
         "value"
@@ -406,8 +418,12 @@
       "props": [
         "ariaDescribedby",
         "class",
+        "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
+        "name",
         "readonly",
         "style"
       ],
@@ -467,6 +483,78 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "size",
+        "style",
+        "value",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "style",
+        "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "class",
+        "id",
+        "limit",
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],

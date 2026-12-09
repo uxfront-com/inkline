@@ -2,6 +2,7 @@ import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset } from "@styleframe/theme";
 import { useModifiersPreset } from "@styleframe/theme";
 import { useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useRadioRecipe } from "./useRadioRecipe";
@@ -41,12 +42,31 @@ describe("useRadioRecipe", () => {
 			const s = createInstance();
 			const recipe = useRadioRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toEqual({
 				gap: "@0.5",
 				fontSize: "@font-size.sm",
 				minHeight: "2.25rem",
 			});
+		});
+
+		it("emits the xs and xl sizes, with the standard's text sizes", () => {
+			const s = createInstance();
+			const recipe = useRadioRecipe(s);
+
+			expect(recipe.variants!.size.xs).toEqual({
+				gap: "@0.25",
+				fontSize: "@font-size.xs",
+				minHeight: "1.5rem",
+			});
+			expect(recipe.variants!.size.xl).toEqual({
+				gap: "@0.75",
+				fontSize: "@font-size.md",
+				minHeight: "3rem",
+			});
+			const css = consumeCSS(s.root, s.options);
+			expect(css).toContain("min-height: 1.5rem;");
+			expect(css).toContain("min-height: 3rem;");
 		});
 	});
 

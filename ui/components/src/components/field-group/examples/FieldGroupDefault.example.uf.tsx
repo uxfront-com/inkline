@@ -9,7 +9,7 @@ export default function FieldGroupDefault() {
 	return (
 		<div>
 			<IFieldGroup>
-				<IInput name="search" type="text" placeholder="Search" />
+				<IInput name="search" type="text" placeholder="Search" ariaLabel="Search" />
 				<IButton label="Search" color="primary" />
 			</IFieldGroup>
 		</div>

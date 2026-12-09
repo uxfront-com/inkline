@@ -1,0 +1,25 @@
+{
+	"description": "The headless textarea control, its `value` model bound by a parent, with its rows, its limit and its growth.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"under": {
+			"props": {
+				"initial": "Hi",
+				"limit": true
+			}
+		},
+		"over": {
+			"props": {
+				"initial": "Hello!",
+				"limit": true
+			}
+		},
+		"grow": {
+			"props": {
+				"grow": true
+			}
+		}
+	}
+}

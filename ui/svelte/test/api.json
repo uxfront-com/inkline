@@ -10,7 +10,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -30,7 +31,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -319,7 +323,9 @@
     },
     "IInput": {
       "props": [
+        "actions",
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -327,6 +333,7 @@
         "disabled",
         "id",
         "invalid",
+        "leading",
         "name",
         "placeholder",
         "prefix",
@@ -335,6 +342,7 @@
         "size",
         "style",
         "suffix",
+        "trailing",
         "type",
         "variant"
       ],
@@ -364,24 +372,28 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
         "required",
+        "style",
         "type"
       ],
       "models": [
+        "ref",
         "value"
       ],
       "events": [
         "onblur",
         "onfocus"
       ],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -410,6 +422,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -465,15 +478,19 @@
     "IRadioGroup": {
       "props": [
         "ariaDescribedby",
+        "children",
         "class",
         "color",
         "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
         "name",
         "options",
         "orientation",
         "readonly",
+        "required",
         "size",
         "style"
       ],
@@ -489,8 +506,12 @@
         "ariaDescribedby",
         "children",
         "class",
+        "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
+        "name",
         "readonly",
         "style"
       ],
@@ -561,6 +582,87 @@
         "children",
         "class",
         "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "children",
+        "class",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "rows",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "class",
+        "id",
+        "limit",
+        "style",
+        "value"
       ],
       "models": [
         "ref"

@@ -5,12 +5,14 @@
  * each redirect.
  *
  * When a recipe's component ships, its recipe page moves under the component,
- * to `/components/<name>/recipe`, and the old recipe path gets a line here. The
- * Switch's and the Checkbox's recipes are still a section of their component's
- * page, so their old paths go to that page.
+ * to `/components/<name>/recipe`, and the old recipe path gets a line here.
  */
 export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/button": "/components/button/recipe",
-	"/recipes/switch": "/components/switch",
-	"/recipes/checkbox": "/components/checkbox",
+	"/recipes/switch": "/components/switch/recipe",
+	"/recipes/checkbox": "/components/checkbox/recipe",
+	"/recipes/textarea": "/components/textarea/recipe",
+	"/recipes/radio": "/components/radio-group/recipe",
+	"/recipes/radio-group": "/components/radio-group/recipe",
+	"/recipes/input": "/components/input/recipe",
 };

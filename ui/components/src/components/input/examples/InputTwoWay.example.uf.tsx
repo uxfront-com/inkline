@@ -9,7 +9,13 @@ export default function InputTwoWay() {
 	const text = ref("world");
 	return (
 		<div>
-			<IInput size="md" name="name" placeholder="Type your name" v-model:value={text.value} />
+			<IInput
+				size="md"
+				name="name"
+				placeholder="Type your name"
+				ariaLabel="Name"
+				v-model:value={text.value}
+			/>
 			<p>Hello, {text.value}!</p>
 		</div>
 	);

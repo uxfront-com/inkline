@@ -1,5 +1,5 @@
 {
-	"description": "The styled radio group, its `value` model bound by a parent, in each state.",
+	"description": "The styled radio group, its `value` model bound by a parent, in each state, with a hint, an error, required radios and slotted content, in a form, and at each size.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -28,6 +28,50 @@
 			"props": {
 				"none": true,
 				"initial": ""
+			}
+		},
+		"hint": {
+			"props": {
+				"hint": "Pick what's ripe."
+			}
+		},
+		"error": {
+			"props": {
+				"error": "Choose a fruit.",
+				"initial": ""
+			}
+		},
+		"described": {
+			"props": {
+				"hint": "Pick what's ripe.",
+				"error": "Choose a fruit.",
+				"attributes": true
+			}
+		},
+		"required": {
+			"props": {
+				"required": true
+			}
+		},
+		"extra": {
+			"props": {
+				"extra": true
+			}
+		},
+		"form": {
+			"props": {
+				"form": true
+			}
+		},
+		"form-disabled": {
+			"props": {
+				"form": true,
+				"disabled": true
+			}
+		},
+		"sizes": {
+			"props": {
+				"sizes": true
 			}
 		}
 	}

@@ -49,9 +49,9 @@ apps/docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support
         ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
-        │                        # a folder with its overview and its styled, headless and
-        │                        # recipe pages, and 02.switch and 03.checkbox, one page each
-        │                        # for now
+        │                        # 02.switch/, 03.checkbox/, 04.textarea/, 05.radio-group/
+        │                        # and 06.input/, each a folder with its overview and its
+        │                        # styled, headless and recipe pages
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
                                  # 02.hamburger-menu to 44.chat-message
@@ -153,6 +153,10 @@ The headless page has the same arc, for `I<Name>Base`:
 | `## API reference`           | A table of its differences from the styled component, then `### Slots` and `### Events`                                                                                                         |
 | `## Next steps`              | The styled page, the recipe page and the standard                                                                                                                                               |
 
+Write the stylesheet under `## Style its states` with descendant selectors, and never `>`, `:has(> …)` included. In Angular, each part component renders inside a `display: contents` host element of its own, so a child selector between two parts matches nothing there. Write `.my-switch [data-slot="control"]`, not `.my-switch > [data-slot="control"]`.
+
+A descendant selector also matches what's inside a part, like the spinner's `circle`, so scope each one to the parts it styles. The Button's parts render inside one element, and its stylesheet uses descendant selectors too, so every headless page shows the same pattern.
+
 The recipe page follows the [recipe page](#recipe-pages)'s outline. Its "How it looks" links to the styled page's examples, since that page shows each look live. After it comes `` ## Use it with `I<Name>Base` ``: the recipe's classes on `I<Name>Base` in a `::framework-switcher`, which is the styled component built by hand, and what the styled component adds on top, like the Button's spinner.
 
 The diagram is `app/components/content/ComponentPieces.vue`. It draws three cards that read as an equation: Headless plus Recipe equals Styled. Each card opens with what its piece brings, then its title and its slot's sentences, and it ends on the name the reader imports, kept small. Each card links to its piece's page, at `headless`, `recipe` and `styled` beside the overview. It takes the three names as props, and a `#headless`, `#recipe` and `#styled` slot:
@@ -175,8 +179,6 @@ A few rules hold on the styled, headless and recipe pages:
 - **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence, as Angular's does under the Button's Icons.
 - **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.
 - **Keep the three Accessibility headings.** "What's built in" and "What's left to you" split every rule by who meets it, the component or the reader. The headless and recipe pages link to them on the styled page.
-
-The Switch and the Checkbox still have one page each, with the recipe in a "Build your own with the recipe" section, until they move to this outline.
 
 A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, move its recipe page to the component's folder as `3.recipe.md` in the same PR. Add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new page. The Button's pages show the result.
 

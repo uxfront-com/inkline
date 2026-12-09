@@ -10,7 +10,8 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
-      "ISwitch"
+      "ISwitch",
+      "ITextarea"
     ],
     "./headless": [
       "IBadgeBase",
@@ -30,7 +31,10 @@
       "IRadioGroupBase",
       "ISwitchBase",
       "ISwitchControlBase",
-      "ISwitchLabelBase"
+      "ISwitchLabelBase",
+      "ITextareaBase",
+      "ITextareaControlBase",
+      "ITextareaCountBase"
     ]
   },
   "components": {
@@ -308,7 +312,9 @@
     },
     "IInput": {
       "props": [
+        "actions$",
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -316,14 +322,17 @@
         "disabled",
         "id",
         "invalid",
+        "leading$",
         "name",
         "placeholder",
         "prefix$",
         "readonly",
+        "ref",
         "required",
         "size",
         "style",
         "suffix$",
+        "trailing$",
         "type",
         "variant"
       ],
@@ -341,6 +350,7 @@
       "props": [
         "class",
         "id",
+        "ref",
         "style"
       ],
       "models": [],
@@ -350,14 +360,18 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
+        "ref",
         "required",
+        "style",
         "type"
       ],
       "models": [
@@ -368,7 +382,7 @@
         "onFocus$",
         "onValueChange$"
       ],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -391,6 +405,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -447,12 +462,16 @@
         "class",
         "color",
         "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
         "name",
         "options",
         "orientation",
         "readonly",
+        "ref",
+        "required",
         "size",
         "style"
       ],
@@ -468,9 +487,14 @@
       "props": [
         "ariaDescribedby",
         "class",
+        "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
+        "name",
         "readonly",
+        "ref",
         "style"
       ],
       "models": [],
@@ -537,6 +561,86 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextarea": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "rows",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ITextareaBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITextareaControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autoGrow",
+        "autocomplete",
+        "class",
+        "disabled",
+        "id",
+        "limit",
+        "maxRows",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "rows",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ITextareaCountBase": {
+      "props": [
+        "class",
+        "id",
+        "limit",
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],

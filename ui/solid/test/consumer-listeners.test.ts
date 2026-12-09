@@ -4,9 +4,9 @@ import type { Component } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, beside the
-// component's: a `change` listener runs with the bound model, and a `click` listener runs on a
-// read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
+// A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, and on the
+// Textarea's `<textarea>` and the Input's `<input>`, beside the component's: a `change` listener runs with the bound model,
+// and a `click` listener runs on a read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
 // listener through to a component on React (UF1002), so they leave it out, and this test renders
 // the package's build as a Solid consumer would.
 type Control = Component<{
@@ -14,6 +14,9 @@ type Control = Component<{
 	readonly?: boolean;
 	checked?: boolean;
 	onCheckedChange?: (value: boolean) => void;
+	ariaLabel?: string;
+	value?: string;
+	onValueChange?: (value: string) => void;
 	onChange?: (event: Event) => void;
 	onClick?: (event: Event) => void;
 }>;
@@ -110,3 +113,75 @@ for (const { name, family, noun, flip } of controls) {
 		});
 	});
 }
+
+describe("ITextarea", () => {
+	it("textarea/control-attributes runs a consumer's onChange beside the bound model", async () => {
+		const onChange = vi.fn((event: Event) => {
+			const target = event.currentTarget as HTMLTextAreaElement;
+			return `${target.localName} ${target.value}`;
+		});
+		const onValueChange = vi.fn();
+		const [value, setValue] = createSignal("");
+		const container = document.createElement("div");
+		document.body.append(container);
+		dispose = render(
+			() =>
+				createComponent(exported("ITextarea"), {
+					ariaLabel: "Message",
+					get value() {
+						return value();
+					},
+					onValueChange: (next: string) => {
+						setValue(next);
+						onValueChange(next);
+					},
+					onChange,
+				}),
+			container,
+		);
+		const textarea = container.querySelector("textarea") as HTMLTextAreaElement;
+		textarea.value = "Hi";
+		textarea.dispatchEvent(new Event("input", { bubbles: true }));
+		textarea.dispatchEvent(new Event("change", { bubbles: true }));
+		await settle();
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["textarea Hi"]);
+		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
+		expect(value()).toBe("Hi");
+	});
+});
+
+describe("IInput", () => {
+	it("input/control-attributes runs a consumer's onChange beside the bound model", async () => {
+		const onChange = vi.fn((event: Event) => {
+			const target = event.currentTarget as HTMLInputElement;
+			return `${target.localName} ${target.value}`;
+		});
+		const onValueChange = vi.fn();
+		const [value, setValue] = createSignal("");
+		const container = document.createElement("div");
+		document.body.append(container);
+		dispose = render(
+			() =>
+				createComponent(exported("IInput"), {
+					ariaLabel: "Search",
+					get value() {
+						return value();
+					},
+					onValueChange: (next: string) => {
+						setValue(next);
+						onValueChange(next);
+					},
+					onChange,
+				}),
+			container,
+		);
+		const field = container.querySelector("input") as HTMLInputElement;
+		field.value = "Hi";
+		field.dispatchEvent(new Event("input", { bubbles: true }));
+		field.dispatchEvent(new Event("change", { bubbles: true }));
+		await settle();
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input Hi"]);
+		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
+		expect(value()).toBe("Hi");
+	});
+});

@@ -5,7 +5,7 @@
       "action": "click getByText('A line or two.')",
       "dom": [
         "<div>",
-        "  <textarea aria-describedby=\"bio-hint\" aria-label=\"Bio\" autocomplete=\"off\" class=\"input-field\" required=\"\" uf:value=\"\"></textarea>",
+        "  <textarea aria-describedby=\"bio-hint\" aria-label=\"Bio\" autocomplete=\"off\" class=\"input-field\" data-slot=\"control\" required=\"\" uf:value=\"\"></textarea>",
         "  <p id=\"bio-hint\">",
         "    \"A line or two.\"",
         "  </p>",

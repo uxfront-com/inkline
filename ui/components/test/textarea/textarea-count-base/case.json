@@ -1,0 +1,27 @@
+{
+	"description": "The headless count of a textarea with a limit of 10, under, at and over it.",
+	"main": "../../../src/components/textarea/headless/ITextareaCountBase.uf.tsx",
+	"ssr": {
+		"under": {
+			"props": {
+				"id": "bio-count",
+				"value": "Hello",
+				"limit": 10
+			}
+		},
+		"at": {
+			"props": {
+				"id": "bio-count",
+				"value": "Hello Ada!",
+				"limit": 10
+			}
+		},
+		"over": {
+			"props": {
+				"id": "bio-count",
+				"value": "Hello Ada!!",
+				"limit": 10
+			}
+		}
+	}
+}
