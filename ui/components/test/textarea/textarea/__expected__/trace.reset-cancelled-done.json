@@ -22,7 +22,11 @@
         "  </button>",
         "</form>",
         "<uf:teleported>",
-        "  <div data-inkline-announcer=\"1\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\"></div>",
+        "  <div data-inkline-announcer=\"1\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\">",
+        "    <div>",
+        "      \"1 character left\"",
+        "    </div>",
+        "  </div>",
         "</uf:teleported>"
       ],
       "aria": [
@@ -32,7 +36,7 @@
         "  - text: 1 character left",
         "  - status: Hello Ada",
         "  - button \"Clear\"",
-        "- status"
+        "- status: 1 character left"
       ],
       "events": {}
     }
