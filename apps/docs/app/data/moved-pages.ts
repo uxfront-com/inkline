@@ -11,6 +11,7 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/button": "/components/button/recipe",
 	"/recipes/switch": "/components/switch/recipe",
 	"/recipes/checkbox": "/components/checkbox/recipe",
+	"/recipes/checkbox-group": "/components/checkbox-group/recipe",
 	"/recipes/textarea": "/components/textarea/recipe",
 	"/recipes/radio": "/components/radio-group/recipe",
 	"/recipes/radio-group": "/components/radio-group/recipe",
