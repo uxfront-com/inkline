@@ -143,7 +143,7 @@ These are the styled page's sections, in order:
 
 The Button's Customization starts from the reader's `styleframe.config.ts`, the file Installation creates. After its table come `### Change its tokens`, with a table of the main tokens the Button's classes read, `### Add a rule in your config` and `### Change the recipe on the headless button`, and then `### Style it from your CSS`. The other components' styled pages don't have those three sections yet.
 
-A token goes in that table only when the Button's classes read it through `var()` in the built `ui/react/dist/index.css`. The recipe's source doesn't settle it: the Button's font weight and border width are `@font-weight.medium` and `@border-width.thin` there, and its `_fw:me` and `_bw:thi` classes hold the fixed values `500` and `thin`, so those two tokens don't change it.
+A token goes in that table only when the Button's classes read it through `var()` in the built `ui/react/dist/index.css`. The recipe's source doesn't settle it: the Button's font weight and border width are `@font-weight.medium` and `@border-width.thin` there, and its `_fw:me` and `_bw:thi` classes hold the fixed values `500` and `thin`. So `fontWeight.medium` doesn't change the Button, and `borderWidth.thin` reaches only the border a `link` Button gets in forced colors mode.
 
 The headless page has the same arc, for `I<Name>Base`:
 
