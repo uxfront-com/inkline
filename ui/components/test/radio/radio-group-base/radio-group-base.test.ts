@@ -9,6 +9,7 @@ describeTargets("radio/radio-group-base", () => {
 		await view.expectParity("default");
 		await expect.element(view.locator).toHaveAriaTree(`
       - radiogroup "Fruit":
+        - text: Fruit
         - radio "Apple"
         - text: Apple
         - radio "Pear"

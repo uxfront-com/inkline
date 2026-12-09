@@ -1,4 +1,7 @@
-<div aria-label="Fruit" aria-readonly="true" id="fruit" role="radiogroup">
+<fieldset aria-labelledby="fruit-legend" aria-readonly="true" id="fruit" role="radiogroup">
+  <legend data-slot="legend" id="fruit-legend">
+    "Fruit"
+  </legend>
   <label>
     <input name="fruit" type="radio" value="apple">
     "Apple"
@@ -7,4 +10,4 @@
     <input name="fruit" type="radio" value="pear">
     "Pear"
   </label>
-</div>
+</fieldset>
