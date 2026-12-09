@@ -7,14 +7,14 @@ import IInput from "../styled/IInput.uf.tsx";
 /** What an email address looks like: something, an `@`, then a domain with a dot. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Returns an error message, or an empty string when the address looks right.
-function validate(value: string) {
+/** Returns an error message, or an empty string when the address looks right. */
+const validate = (value: string): string => {
 	if (!value) return "Enter your email address";
 	if (!EMAIL.test(value)) {
 		return "Enter an email address in the correct format, like name@example.com";
 	}
 	return "";
-}
+};
 
 /**
  * An email address that's checked when people leave it or submit, never while they first type.
