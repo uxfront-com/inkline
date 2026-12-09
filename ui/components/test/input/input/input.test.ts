@@ -309,12 +309,16 @@ describeTargets("input/input", () => {
 			await expect.element(control).toHaveFocus();
 			await view.user.click(view.getByText("$"));
 			await view.expectParity("press-leading-again");
-			// A press near the field's top end corner, in its padding. The wrapper starts where the
-			// field does.
-			const root = rootOf(control.element());
-			await view.user.click(view.getByTestId("press-field"), {
-				position: { x: root.clientWidth - 2, y: 2 },
-			});
+			// A press near the field's top start corner, in the scenario's padding, before the `$`. The
+			// trace records the position, so it's fixed rather than measured from the layout, which
+			// differs between machines. The wrapper starts where the field does.
+			const position = { x: 2, y: 2 };
+			const wrapper = view.getByTestId("press-field");
+			const box = wrapper.element().getBoundingClientRect();
+			expect(document.elementFromPoint(box.left + position.x, box.top + position.y)).toBe(
+				rootOf(control.element()),
+			);
+			await view.user.click(wrapper, { position });
 			await view.expectParity("press-padding");
 			await expect.element(control).toHaveFocus();
 			expect(view.events()).toEqual([["focus", "amount"]]);
