@@ -66,34 +66,8 @@ export interface InputControlBaseProps {
 	id?: string;
 	/** Name of the native control. */
 	name?: string;
-	/** Input type, like `"text"` or `"email"`. Use `IInputTextareaBase` for a `<textarea>`. */
+	/** Input type, like `"text"` or `"email"`. Use `ITextarea` for a `<textarea>`. */
 	type?: InputType;
-	/** Placeholder text. */
-	placeholder?: string;
-	/** Disables the control. */
-	disabled?: boolean;
-	/** Marks the control as read-only. */
-	readonly?: boolean;
-	/** Marks the control as required. */
-	required?: boolean;
-	/** The browser's autofill hint, like `"email"` or `"current-password"`. */
-	autocomplete?: InputAutocomplete;
-	/** Accessible name, exposed as `aria-label`, for a control with no visible label. */
-	ariaLabel?: string;
-	/** Id of the element that describes the control, exposed as `aria-describedby`. */
-	ariaDescribedby?: string;
-	/**
-	 * Marks the control invalid, exposed as `aria-invalid="true"`. Set it only while an error message
-	 * shows, and link that message with `ariaDescribedby`.
-	 */
-	ariaInvalid?: boolean;
-}
-
-export interface InputTextareaBaseProps {
-	/** Id of the native control. */
-	id?: string;
-	/** Name of the native control. */
-	name?: string;
 	/** Placeholder text. */
 	placeholder?: string;
 	/** Disables the control. */
@@ -118,12 +92,4 @@ export interface InputTextareaBaseProps {
 // `disabled` and `readonly` come from the control: the recipe's `"true" | "false" | boolean` takes
 // its `boolean`.
 export interface InputProps
-	extends
-		Omit<InputControlBaseProps, "type">,
-		Pick<InputRecipeProps, "color" | "variant" | "size" | "invalid"> {
-	/**
-	 * Input type, like `"text"` or `"email"`. `"textarea"` still renders a `<textarea>` with the
-	 * Input's styles, but `ITextarea` supersedes it, with rows, a count and growing with its text.
-	 */
-	type?: InputType | "textarea";
-}
+	extends InputControlBaseProps, Pick<InputRecipeProps, "color" | "variant" | "size"> {}

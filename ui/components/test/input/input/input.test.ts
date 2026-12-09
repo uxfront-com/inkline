@@ -6,6 +6,9 @@ import InputCase from "./InputCase.uf.tsx";
 /** The field around a control: its root, which carries `data-size`. */
 const rootOf = (control: Element) => control.closest("[data-size]") as HTMLElement;
 
+/** The class the recipe's `invalid` axis gives the root: its error border. */
+const INVALID_BORDER = "_border-color:error";
+
 describeTargets("input/input", () => {
 	it("input/role-and-name renders the bound model's value in a native input named by its label alone", async () => {
 		const view = await mountScenario(InputCase, "filled");
@@ -47,29 +50,13 @@ describeTargets("input/input", () => {
 		await expect.element(view.getByRole("textbox", { name: "Name" })).toBeDisabled();
 	});
 
-	it("still renders prefix and suffix as the hidden leading and trailing parts, and a textarea for that type", async () => {
-		const view = await mountScenario(InputCase, "empty");
-		await view.expectParity("empty-2");
-		const prefix = view.getByText("@").element();
-		const suffix = view.getByText(".dev").element();
-		expect(prefix.getAttribute("data-slot")).toBe("leading");
-		expect(prefix.getAttribute("aria-hidden")).toBe("true");
-		expect(suffix.getAttribute("data-slot")).toBe("trailing");
-		expect(suffix.getAttribute("aria-hidden")).toBe("true");
-		expect(view.container.querySelectorAll(".input-prefix")).toHaveLength(1);
-		expect(view.container.querySelectorAll(".input-suffix")).toHaveLength(1);
-		const textarea = view.getByPlaceholder("Bio").element();
-		expect(textarea.tagName).toBe("TEXTAREA");
-		expect(textarea.getAttribute("data-slot")).toBe("control");
-	});
-
 	it("passes its required state, autofill hint, accessible name and description to each control", async () => {
 		const view = await mountScenario(InputCase, "attributes");
 		await view.expectParity("attributes");
 		await expect.element(view.locator).toHaveNoAxeViolations();
 		for (const [name, autocomplete, hint, description] of [
 			["Email", "email", "email-hint", "We never share it."],
-			["Bio", "off", "bio-hint", "A line or two."],
+			["Website", "off", "website-hint", "Starting with https://"],
 		]) {
 			const field = view.getByRole("textbox", { name });
 			await expect.element(field).toBeRequired();
@@ -88,15 +75,15 @@ describeTargets("input/input", () => {
 			await view.expectParity("attributes-2");
 			await view.user.click(view.getByRole("textbox", { name: "Email" }));
 			await view.expectParity("email-focused");
-			await view.user.click(view.getByRole("textbox", { name: "Bio" }));
-			await view.expectParity("bio-focused");
-			await view.user.click(view.getByText("A line or two."));
+			await view.user.click(view.getByRole("textbox", { name: "Website" }));
+			await view.expectParity("website-focused");
+			await view.user.click(view.getByText("Starting with https://"));
 			await view.expectParity("blurred");
 			expect(view.events()).toEqual([
 				["focus", "email"],
 				["blur", "email"],
-				["focus", "bio"],
-				["blur", "bio"],
+				["focus", "website"],
+				["blur", "website"],
 			]);
 		},
 	);
@@ -228,7 +215,7 @@ describeTargets("input/input", () => {
 		},
 	);
 
-	it("input/invalid-state sets aria-invalid from ariaInvalid, and from invalid, which it supersedes", async () => {
+	it("input/invalid-state sets aria-invalid and the recipe's invalid axis from ariaInvalid alone", async () => {
 		const view = await mountScenario(InputCase, "invalid");
 		await view.expectParity("invalid");
 		await expect.element(view.locator).toHaveNoAxeViolations();
@@ -240,12 +227,19 @@ describeTargets("input/input", () => {
 		await expect
 			.element(view.getByRole("textbox", { name: "Full name" }))
 			.toHaveAttribute("aria-invalid", "true");
-		await expect
-			.element(view.getByRole("textbox", { name: "Bio" }))
-			.toHaveAttribute("aria-invalid", "true");
-		await expect
-			.element(view.getByRole("textbox", { name: "Username" }))
-			.not.toHaveAttribute("aria-invalid");
+		for (const name of ["Username", "Note"]) {
+			await expect.element(view.getByRole("textbox", { name })).not.toHaveAttribute("aria-invalid");
+		}
+		// The test page loads no styles, so the invalid axis's error border class stands in for it.
+		for (const [name, invalid] of [
+			["Email address", true],
+			["Full name", true],
+			["Username", false],
+			["Note", false],
+		] as const) {
+			const root = rootOf(view.getByRole("textbox", { name }).element());
+			expect(root.classList.contains(INVALID_BORDER), name).toBe(invalid);
+		}
 	});
 
 	it("input/data-attributes mirrors each of the five sizes as data-size, with its min-height in rem", async () => {

@@ -114,7 +114,3 @@ look, and the recipe when the markup isn't an Inkline component, like an input
 a server template renders.
 
 For more than one line of text, use the [Textarea](/docs/components/textarea).
-The Input still renders a `<textarea>` when its `type` is `"textarea"`, and that
-keeps working for now, as
-[Older names that still work](/docs/components/input/styled#older-names-that-still-work)
-says.

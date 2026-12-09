@@ -25,7 +25,6 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
-      "IInputTextareaBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -324,16 +323,13 @@
         "color",
         "disabled",
         "id",
-        "invalid",
         "leading",
         "name",
         "placeholder",
-        "prefix",
         "readonly",
         "required",
         "size",
         "style",
-        "suffix",
         "trailing",
         "type",
         "variant"
@@ -401,31 +397,6 @@
       ],
       "models": [],
       "events": [],
-      "attributes": true
-    },
-    "IInputTextareaBase": {
-      "props": [
-        "ariaDescribedby",
-        "ariaInvalid",
-        "ariaLabel",
-        "autocomplete",
-        "disabled",
-        "id",
-        "name",
-        "placeholder",
-        "readonly",
-        "required",
-        "style"
-      ],
-      "models": [
-        "value"
-      ],
-      "events": [
-        "onBlur",
-        "onFocus",
-        "onInput",
-        "onValueChange"
-      ],
       "attributes": true
     },
     "IRadioBase": {
