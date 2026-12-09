@@ -93,7 +93,9 @@ Each page's type comes from the first row whose path matches it. The structure c
 
 Installation's prompt and its steps say the same thing, so change them together. The prompt wraps at 78 columns and keeps each code span on one line, like the prompt on Styleframe's installation page.
 
-Before you change the prompt, run it with a coding agent in a fresh project of each setup the page covers. Those are Vite, Nuxt, Astro and a build tool with no plugin, like webpack. Then check the button in a browser, at rest and on hover. An agent reports success once the build passes, and the build also passes with an unstyled button.
+Before you change the prompt, run it with a coding agent in a fresh project of each setup the page covers. Those are Vite, Nuxt, Astro and a build tool with no plugin, like webpack. Run it once more with no color in the prompt, and check that the agent asks for one before it changes a file.
+
+Then check the button in a browser, at rest and on hover. An agent reports success once the build passes, and the build also passes with an unstyled button.
 
 The prompt and the steps describe a setup that works, and nothing else. When a step fails on a bug in a package, in Styleframe or in a build tool, raise the bug where it lives. Its workaround stays off the page, since a list of what can go wrong tells a reader to expect it.
 
