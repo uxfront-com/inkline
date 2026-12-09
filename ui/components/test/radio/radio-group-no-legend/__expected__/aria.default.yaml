@@ -1,0 +1,5 @@
+- radiogroup:
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear

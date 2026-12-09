@@ -33,6 +33,11 @@ export const useRadioRecipe = createUseRecipe(
 		},
 		variants: {
 			size: {
+				xs: {
+					gap: "@0.25",
+					fontSize: "@font-size.xs",
+					minHeight: "1.5rem",
+				},
 				sm: {
 					gap: "@0.375",
 					fontSize: "@font-size.xs",
@@ -48,6 +53,11 @@ export const useRadioRecipe = createUseRecipe(
 					fontSize: "@font-size.md",
 					minHeight: "2.5rem",
 				},
+				xl: {
+					gap: "@0.75",
+					fontSize: "@font-size.md",
+					minHeight: "3rem",
+				},
 			},
 		},
 		defaultVariants: {
@@ -59,7 +69,7 @@ export const useRadioRecipe = createUseRecipe(
 
 		// On touch screens each row is at least 44px tall. `:has()` lifts the rule
 		// above the size's own `min-height` utility, whatever order they're in.
-		selector(".radio:has(> .radio-field)", {
+		selector(".radio:has(.radio-field)", {
 			"@media (any-pointer: coarse)": {
 				minHeight: "2.75rem",
 			},

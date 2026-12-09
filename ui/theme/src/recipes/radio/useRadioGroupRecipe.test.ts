@@ -2,6 +2,7 @@ import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset } from "@styleframe/theme";
 import { useModifiersPreset } from "@styleframe/theme";
 import { useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 import { describe, expect, it } from "vitest";
 
 import { useRadioFieldRecipe } from "./useRadioFieldRecipe";
@@ -59,8 +60,19 @@ describe("useRadioGroupRecipe", () => {
 			const s = createInstance();
 			const recipe = useRadioGroupRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 			expect(recipe.variants!.size.md).toEqual({ gap: "@0.75" });
+		});
+
+		it("emits the xs and xl sizes' gaps", () => {
+			const s = createInstance();
+			const recipe = useRadioGroupRecipe(s);
+
+			expect(recipe.variants!.size.xs).toEqual({ gap: "@0.25" });
+			expect(recipe.variants!.size.xl).toEqual({ gap: "@1.25" });
+			const css = consumeCSS(s.root, s.options);
+			expect(css).toContain(String.raw`._gap\:0\.25`);
+			expect(css).toContain(String.raw`._gap\:1\.25`);
 		});
 	});
 
@@ -218,17 +230,19 @@ describe("Open Components rules", () => {
 		for (const size of Object.values(radio.variants!.size)) {
 			expect(Number.parseFloat(size.minHeight as string)).toBeGreaterThanOrEqual(1.5);
 		}
-		const coarse = media(find(s, ".radio:has(> .radio-field)"), "(any-pointer: coarse)");
+		const coarse = media(find(s, ".radio:has(.radio-field)"), "(any-pointer: coarse)");
 		expect(coarse.declarations).toEqual({ minHeight: "2.75rem" });
 	});
 
 	it("radio-group/input-heights gives each row the minimum height the standard gives the Input of the same size", () => {
 		const { radio } = createAll();
 
-		// The Open Components Input's sm, md and lg heights.
+		// The Open Components Input's heights, from xs to xl.
+		expect(radio.variants!.size.xs.minHeight).toBe("1.5rem");
 		expect(radio.variants!.size.sm.minHeight).toBe("2rem");
 		expect(radio.variants!.size.md.minHeight).toBe("2.25rem");
 		expect(radio.variants!.size.lg.minHeight).toBe("2.5rem");
+		expect(radio.variants!.size.xl.minHeight).toBe("3rem");
 	});
 
 	it("radio-group/resizable sizes rows with a min-height in rem and the circle in rem", () => {
@@ -258,7 +272,7 @@ describe("Open Components rules", () => {
 		}
 		for (const query of [
 			".radio:has(.radio-field:disabled)",
-			'.radio-group[aria-invalid="true"] .radio > .radio-field',
+			'.radio-group[aria-invalid="true"] .radio .radio-field',
 		]) {
 			expect(keys(find(s, query).declarations).filter((key) => sizing.test(key))).toEqual([]);
 		}
@@ -267,7 +281,7 @@ describe("Open Components rules", () => {
 	it("radio-group/state-selectors styles states from the input's and the group's attributes, never :invalid", () => {
 		const { s, field } = createAll();
 
-		find(s, '.radio-group[aria-invalid="true"] .radio > .radio-field');
+		find(s, '.radio-group[aria-invalid="true"] .radio .radio-field');
 		find(s, ".radio:has(.radio-field:disabled)");
 		expect(field.base).toHaveProperty("&:checked");
 		expect(field.base).toHaveProperty("&:disabled");
@@ -281,7 +295,7 @@ describe("Open Components rules", () => {
 	it("radio-group/invalid-state turns the rings red from the group's aria-invalid, through the border and an inset shadow", () => {
 		const { s } = createAll();
 
-		const invalid = find(s, '.radio-group[aria-invalid="true"] .radio > .radio-field');
+		const invalid = find(s, '.radio-group[aria-invalid="true"] .radio .radio-field');
 		expect(invalid.declarations).toMatchObject({
 			borderColor: expect.objectContaining({ name: "color.error" }),
 			boxShadow: expect.objectContaining({ type: "css" }),

@@ -1,0 +1,30 @@
+- radiogroup "Extra small":
+  - text: Extra small
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear
+- radiogroup "Small":
+  - text: Small
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear
+- radiogroup "Medium":
+  - text: Medium
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear
+- radiogroup "Large":
+  - text: Large
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear
+- radiogroup "Extra large":
+  - text: Extra large
+  - radio "Apple"
+  - text: Apple
+  - radio "Pear"
+  - text: Pear

@@ -318,12 +318,15 @@
         "ariaDescribedby",
         "color",
         "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
         "name",
         "options",
         "orientation",
         "readonly",
+        "required",
         "size"
       ],
       "models": [
@@ -335,8 +338,12 @@
     "IRadioGroupBase": {
       "props": [
         "ariaDescribedby",
+        "disabled",
+        "error",
+        "hint",
         "id",
-        "label",
+        "legend",
+        "name",
         "readonly"
       ],
       "models": [],

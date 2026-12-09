@@ -1,4 +1,5 @@
 - radiogroup "Fruit":
+  - text: Fruit
   - radio "Apple" [checked]
   - text: Apple
   - radio "Pear"

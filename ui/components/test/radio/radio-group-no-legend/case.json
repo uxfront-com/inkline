@@ -1,0 +1,16 @@
+{
+	"description": "The styled radio group with an empty legend, which warns in development.",
+	"main": "../../../src/components/radio/styled/IRadioGroup.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {
+				"name": "fruit",
+				"legend": "",
+				"options": [
+					{ "value": "apple", "label": "Apple" },
+					{ "value": "pear", "label": "Pear" }
+				]
+			}
+		}
+	}
+}

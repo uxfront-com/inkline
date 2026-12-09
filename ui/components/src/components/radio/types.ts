@@ -24,13 +24,26 @@ export interface RadioFieldBaseProps {
 }
 
 export interface RadioGroupBaseProps {
-	/** Id of the group element. */
+	/** Id of the `<fieldset>`. */
 	id?: string;
-	/** Accessible name for the group, exposed as `aria-label`. */
-	label?: string;
+	/**
+	 * The name the group's radios share. The ids of the legend, hint and error start with it, so give
+	 * each group on a page its own.
+	 */
+	name: string;
+	/** Names the group, as its `<legend>`. Ask the question the radios answer, like "Delivery". */
+	legend: string;
+	/** Help for the whole group, linked to it with `aria-describedby`. */
+	hint?: string;
+	/**
+	 * What's wrong and how to fix it. While it's set, the group is `aria-invalid` and described by it.
+	 */
+	error?: string;
+	/** Disables the `<fieldset>`, and every control in it. */
+	disabled?: boolean;
 	/** Marks the whole group read-only, exposed as `aria-readonly` on the radiogroup. */
 	readonly?: boolean;
-	/** Id of the element that describes the group, exposed as `aria-describedby`. */
+	/** Id of another element that describes the group, added to its `aria-describedby`. */
 	ariaDescribedby?: string;
 }
 
@@ -53,8 +66,6 @@ export interface RadioGroupProps
 		Pick<RadioGroupRecipeProps, "size" | "orientation"> {
 	/** The options rendered as radios. */
 	options?: RadioOption[];
-	/** Shared control name, for native mutual exclusivity within the group. */
-	name?: string;
-	/** Disables every option in the group. */
-	disabled?: boolean;
+	/** Makes every radio required, so its form can't be sent until one is checked. */
+	required?: boolean;
 }
