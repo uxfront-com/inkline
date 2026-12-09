@@ -189,7 +189,7 @@ describe("framework URLs", () => {
 
 	// The Installation page's switchers sit inside `::steps`. A switcher opened
 	// with more colons than the steps renders nothing and takes every later step
-	// with it, so each copy has to show its own package and all six steps.
+	// with it, so each copy has to show its own package and all five steps.
 	it.each(FRAMEWORKS)(
 		"docs/%s/getting-started/installation.html shows its package in every step",
 		(framework) => {
@@ -199,8 +199,7 @@ describe("framework URLs", () => {
 			expect(text).toContain(`from "@inkline/${framework}"`);
 			for (const step of [
 				"install-the-package",
-				"install-styleframe",
-				"keep-every-token",
+				"set-up-styleframe",
 				"create-your-theme",
 				"load-the-styles",
 				"check-that-it-works",
