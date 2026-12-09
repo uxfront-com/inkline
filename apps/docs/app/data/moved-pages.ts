@@ -14,4 +14,5 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/textarea": "/components/textarea/recipe",
 	"/recipes/radio": "/components/radio-group/recipe",
 	"/recipes/radio-group": "/components/radio-group/recipe",
+	"/recipes/input": "/components/input/recipe",
 };

@@ -49,6 +49,10 @@ const files = [
 	"docs/react/components/textarea/styled.html",
 	"docs/react/components/textarea/headless.html",
 	"docs/react/components/textarea/recipe.html",
+	"docs/react/components/input.html",
+	"docs/react/components/input/styled.html",
+	"docs/react/components/input/headless.html",
+	"docs/react/components/input/recipe.html",
 	"llms.txt",
 	"sitemap.xml",
 	"robots.txt",
@@ -156,8 +160,9 @@ describe("the generated site", () => {
 });
 
 describe("framework URLs", () => {
-	// B1: each page carries only its framework's examples. The Button's and the
-	// Textarea's styled, headless and recipe pages each have a `::framework-switcher`.
+	// B1: each page carries only its framework's examples. The Button's, the
+	// Textarea's and the Input's styled, headless and recipe pages each have a
+	// `::framework-switcher`.
 	const switcherPages = FRAMEWORKS.flatMap((framework) =>
 		[
 			"button/styled",
@@ -166,6 +171,9 @@ describe("framework URLs", () => {
 			"textarea/styled",
 			"textarea/headless",
 			"textarea/recipe",
+			"input/styled",
+			"input/headless",
+			"input/recipe",
 		].map((page) => [framework, page] as const),
 	);
 	it.each(switcherPages)(
@@ -361,13 +369,13 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 25 Getting started and Components pages
+		// `/`, the seven landing pages, the 29 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
-		// Checkbox's, the Textarea's and the Radio Group's four among them, and the
-		// 39 recipe pages: the index and Chat Message under all seven, and the 37
-		// with Vue and React examples only under those two, since the other copies
-		// are noindex.
-		expect(locs).toHaveLength(271);
+		// Checkbox's, the Textarea's, the Radio Group's and the Input's four among
+		// them, and the 38 recipe pages: the index and Chat Message under all seven,
+		// and the 36 with Vue and React examples only under those two, since the
+		// other copies are noindex.
+		expect(locs).toHaveLength(297);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -376,7 +384,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(271);
+		expect(urls).toHaveLength(297);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -402,9 +410,9 @@ describe("moved pages", () => {
 		expect(redirecting).toEqual([]);
 	});
 
-	// Every switcher on the Button's and the Textarea's styled, headless and recipe
-	// pages has all seven slots, and each overview has none, so no copy of the
-	// eight is noindex.
+	// Every switcher on the Button's, the Textarea's and the Input's styled,
+	// headless and recipe pages has all seven slots, and each overview has none, so
+	// no copy of the twelve is noindex.
 	const componentPages = FRAMEWORKS.flatMap((framework) =>
 		[
 			"button",
@@ -415,6 +423,10 @@ describe("moved pages", () => {
 			"textarea/styled",
 			"textarea/headless",
 			"textarea/recipe",
+			"input",
+			"input/styled",
+			"input/headless",
+			"input/recipe",
 		].map((page) => [framework, page] as const),
 	);
 	// The overview's `::component-pieces` diagram reads as headless plus recipe
