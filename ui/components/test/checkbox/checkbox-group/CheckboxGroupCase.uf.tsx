@@ -15,6 +15,7 @@ export default function CheckboxGroupCase({
 	selectAll,
 	disabled = false,
 	size,
+	color,
 	orientation,
 	form = false,
 	invalid = false,
@@ -26,6 +27,7 @@ export default function CheckboxGroupCase({
 	selectAll?: string;
 	disabled?: boolean;
 	size?: "xs" | "sm" | "md" | "lg" | "xl";
+	color?: "light" | "dark" | "neutral";
 	orientation?: "vertical" | "horizontal";
 	form?: boolean;
 	invalid?: boolean;
@@ -108,6 +110,7 @@ export default function CheckboxGroupCase({
 						selectAll={selectAll}
 						disabled={disabled}
 						size={size}
+						color={color}
 						orientation={orientation}
 						options={emails}
 						v-model:value={picked.value}

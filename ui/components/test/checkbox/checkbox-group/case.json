@@ -50,6 +50,14 @@
 			"props": {
 				"slotted": true
 			}
+		},
+		"styled": {
+			"props": {
+				"initial": ["news", "tips", "events"],
+				"selectAll": "All emails",
+				"size": "lg",
+				"color": "dark"
+			}
 		}
 	}
 }

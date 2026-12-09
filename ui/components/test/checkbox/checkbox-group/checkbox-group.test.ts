@@ -64,6 +64,24 @@ describeTargets("checkbox/checkbox-group", () => {
 		expect(fieldset.querySelector("[data-slot='select-all']")).toBeNull();
 	});
 
+	it("checkbox-group/composes-checkbox gives every box, select-all included, the group's size and color", async () => {
+		const styled = await mountScenario(CheckboxGroupCase, "styled");
+		await styled.expectParity("styled");
+		const boxes = [...styled.container.querySelectorAll("fieldset input")];
+		expect(boxes).toHaveLength(4);
+		for (const box of boxes) {
+			expect(box.closest("label")?.getAttribute("data-size"), box.getAttribute("value") ?? "").toBe(
+				"lg",
+			);
+			expect(box.className).toBe(boxes[0]!.className);
+		}
+		// The default color draws a different box, so the class list shows the color reached each one.
+		const plain = await mountScenario(CheckboxGroupCase, "horizontal");
+		expect(plain.container.querySelector("fieldset input")?.className).not.toBe(
+			boxes[0]!.className,
+		);
+	});
+
 	it("checkbox-group/data-attributes defaults to md and vertical", async () => {
 		const view = await mountScenario(CheckboxGroupCase, "default");
 		await view.expectParity("default-3");
