@@ -1,0 +1,8 @@
+- form "Feedback":
+  - text: Message
+  - textbox "Message": Hello there
+  - text: Notes
+  - textbox "Notes"
+  - text: Draft
+  - textbox "Draft" [disabled]
+  - button "Send"

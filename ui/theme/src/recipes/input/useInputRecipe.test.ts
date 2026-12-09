@@ -132,6 +132,15 @@ describe("useInputRecipe", () => {
 			const recipe = useInputRecipe(s);
 
 			expect(recipe.variants!.size).toEqual({
+				xs: {
+					fontSize: "@font-size.xs",
+					minHeight: "1.5rem",
+					paddingTop: "@0.25",
+					paddingBottom: "@0.25",
+					paddingLeft: "@0.5",
+					paddingRight: "@0.5",
+					borderRadius: "@border-radius.sm",
+				},
 				sm: {
 					fontSize: "@font-size.xs",
 					minHeight: "2rem",
@@ -158,6 +167,15 @@ describe("useInputRecipe", () => {
 					paddingLeft: "@0.875",
 					paddingRight: "@0.875",
 					borderRadius: "@border-radius.md",
+				},
+				xl: {
+					fontSize: "@font-size.md",
+					minHeight: "3rem",
+					paddingTop: "@0.75",
+					paddingBottom: "@0.75",
+					paddingLeft: "@1",
+					paddingRight: "@1",
+					borderRadius: "@border-radius.lg",
 				},
 			});
 		});
@@ -565,7 +583,7 @@ describe("Open Components rules", () => {
 		) as Record<string, unknown>;
 	}
 
-	const state = (attribute: string) => `.input:has(> .input-field${attribute})`;
+	const state = (attribute: string) => `.input:has(.input-field${attribute})`;
 
 	const css = (cv: { css?: unknown }) => cv.css as Record<string, unknown>;
 
@@ -620,6 +638,15 @@ describe("Open Components rules", () => {
 			expect(size).not.toHaveProperty("height");
 		}
 		expect(recipe.base).not.toHaveProperty("height");
+	});
+
+	it("input/shared-vocabulary emits five sizes, xs and xl in rem", () => {
+		const { s, recipe } = createPresetInstance();
+
+		expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+		const output = consumeCSS(s.root, s.options);
+		expect(output).toContain("min-height: 1.5rem;");
+		expect(output).toContain("min-height: 3rem;");
 	});
 
 	it("input/stable-size changes no size in any state", () => {

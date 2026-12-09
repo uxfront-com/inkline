@@ -1,0 +1,4 @@
+- text: Message
+- textbox "Message"
+- status
+- button "Focus the textarea"

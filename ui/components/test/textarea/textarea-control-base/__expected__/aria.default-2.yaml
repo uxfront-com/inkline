@@ -1,0 +1,5 @@
+- text: Message
+- textbox "Message"
+- paragraph: Up to 5 characters
+- paragraph: Counted
+- status

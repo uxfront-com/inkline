@@ -1,0 +1,6 @@
+- form "Draft":
+  - text: Bio
+  - textbox "Bio": Hello
+  - text: 5 characters left
+  - status: Hello
+  - button "Clear"

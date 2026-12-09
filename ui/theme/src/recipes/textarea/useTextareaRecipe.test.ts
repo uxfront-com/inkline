@@ -8,8 +8,9 @@ import { useFocusWithinModifier, useHoverModifier } from "@styleframe/theme";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { consumeCSS } from "@styleframe/transpiler";
 
+import { FIELD_MUTED_TEXT } from "../input/createFieldRecipe";
 import { useTextareaPrefixRecipe } from "./useTextareaPrefixRecipe";
-import { useTextareaRecipe } from "./useTextareaRecipe";
+import { TEXTAREA_COUNT_OVER_TEXT, useTextareaRecipe } from "./useTextareaRecipe";
 import { useTextareaSuffixRecipe } from "./useTextareaSuffixRecipe";
 
 function createInstance() {
@@ -131,6 +132,15 @@ describe("useTextareaRecipe", () => {
 			const recipe = useTextareaRecipe(s);
 
 			expect(recipe.variants!.size).toEqual({
+				xs: {
+					fontSize: "@font-size.xs",
+					minHeight: "1.5rem",
+					paddingTop: "@0.25",
+					paddingBottom: "@0.25",
+					paddingLeft: "@0.5",
+					paddingRight: "@0.5",
+					borderRadius: "@border-radius.sm",
+				},
 				sm: {
 					fontSize: "@font-size.xs",
 					minHeight: "2rem",
@@ -157,6 +167,15 @@ describe("useTextareaRecipe", () => {
 					paddingLeft: "@0.875",
 					paddingRight: "@0.875",
 					borderRadius: "@border-radius.md",
+				},
+				xl: {
+					fontSize: "@font-size.md",
+					minHeight: "3rem",
+					paddingTop: "@0.75",
+					paddingBottom: "@0.75",
+					paddingLeft: "@1",
+					paddingRight: "@1",
+					borderRadius: "@border-radius.lg",
 				},
 			});
 		});
@@ -585,7 +604,7 @@ describe("Open Components rules", () => {
 		) as Record<string, unknown>;
 	}
 
-	const state = (attribute: string) => `.textarea:has(> .textarea-field${attribute})`;
+	const state = (attribute: string) => `.textarea:has(.textarea-field${attribute})`;
 	const autogrow = ".textarea.-autogrow .textarea-field";
 	const lines = (attribute: string, fallback = "") =>
 		`calc(attr(${attribute} type(<number>)${fallback}) * 1lh)`;
@@ -630,7 +649,7 @@ describe("Open Components rules", () => {
 			.map((child) => child.declarations.minHeight)
 			.filter(Boolean);
 		expect(coarse).toEqual(["2.75rem", `max(${lines("rows", ", 2")}, 2.75rem)`]);
-		expect(find(s, ".textarea:has(> .textarea-field)")).toEqual([]);
+		expect(find(s, ".textarea:has(.textarea-field)")).toEqual([]);
 	});
 
 	it("textarea/no-zoom-on-focus sets the textarea's text to at least 16px on touch screens", () => {
@@ -662,6 +681,31 @@ describe("Open Components rules", () => {
 		expect(recipe.base).not.toHaveProperty("height");
 		expect(declarations(s, ".textarea-field").minHeight).toMatch(/\* 1lh\)$/);
 		expect(declarations(s, ".textarea-field")).not.toHaveProperty("height");
+	});
+
+	it("textarea/shared-vocabulary emits the Input's five sizes, xs and xl in rem", () => {
+		const { s, recipe } = createPresetInstance();
+
+		expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+		const output = consumeCSS(s.root, s.options);
+		expect(output).toContain("min-height: 1.5rem;");
+		expect(output).toContain("min-height: 3rem;");
+	});
+
+	it("textarea/count puts the count under the text at the end, in the muted color, and over the limit in the error color", () => {
+		const { s } = createPresetInstance();
+
+		expect(declarations(s, ".textarea:has(.textarea-count)")).toEqual({ flexWrap: "wrap" });
+		expect(declarations(s, ".textarea-count")).toEqual({
+			flexBasis: "100%",
+			color: FIELD_MUTED_TEXT,
+			textAlign: "end",
+			fontVariantNumeric: "tabular-nums",
+		});
+		expect(TEXTAREA_COUNT_OVER_TEXT).toContain("@color.error");
+		expect(consumeCSS(s.root, s.options)).toMatch(
+			/\.textarea-count\[data-over-limit\]\s*\{\s*color: color-mix\(in srgb, var\(--color--error\) 40%, currentColor\);/,
+		);
 	});
 
 	it("textarea/block-resize resizes on the block axis by default, and turns resizing off only to grow or when disabled", () => {

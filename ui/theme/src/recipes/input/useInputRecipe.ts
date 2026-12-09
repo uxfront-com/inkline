@@ -12,7 +12,7 @@ import { createFieldRecipe } from "./createFieldRecipe";
  * the attributes give the same look.
  *
  * Supports color (light, dark, neutral), variant (default, soft, ghost),
- * size, and three boolean axes — `invalid`, `disabled`, `readonly` — that
+ * size (`xs` to `xl`), and three boolean axes — `invalid`, `disabled`, `readonly` — that
  * map to the equivalent native `<input>` attributes from the consumer.
  *
  * Built from the shared field surface in `./createFieldRecipe`; the input
@@ -25,6 +25,7 @@ export const useInputRecipe = createFieldRecipe(
 			display: "inline-flex",
 			alignItems: "center",
 		},
+		allSizes: true,
 	},
 	(s) => {
 		const { selector } = s;
