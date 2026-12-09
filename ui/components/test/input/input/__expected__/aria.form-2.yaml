@@ -1,0 +1,8 @@
+- form "Contact":
+  - text: Name
+  - textbox "Name": Ada
+  - text: Email
+  - textbox "Email"
+  - text: Draft
+  - textbox "Draft" [disabled]
+  - button "Send"

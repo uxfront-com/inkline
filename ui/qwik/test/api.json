@@ -241,7 +241,9 @@
     },
     "IInput": {
       "props": [
+        "actions$",
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -249,14 +251,17 @@
         "disabled",
         "id",
         "invalid",
+        "leading$",
         "name",
         "placeholder",
         "prefix$",
         "readonly",
+        "ref",
         "required",
         "size",
         "style",
         "suffix$",
+        "trailing$",
         "type",
         "variant"
       ],
@@ -274,6 +279,7 @@
       "props": [
         "class",
         "id",
+        "ref",
         "style"
       ],
       "models": [],
@@ -283,14 +289,18 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
+        "ref",
         "required",
+        "style",
         "type"
       ],
       "models": [
@@ -301,7 +311,7 @@
         "onFocus$",
         "onValueChange$"
       ],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -324,6 +334,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",

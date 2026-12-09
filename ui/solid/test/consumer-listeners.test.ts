@@ -5,7 +5,7 @@ import { render } from "solid-js/web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, and on the
-// Textarea's `<textarea>`, beside the component's: a `change` listener runs with the bound model,
+// Textarea's `<textarea>` and the Input's `<input>`, beside the component's: a `change` listener runs with the bound model,
 // and a `click` listener runs on a read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
 // listener through to a component on React (UF1002), so they leave it out, and this test renders
 // the package's build as a Solid consumer would.
@@ -145,6 +145,42 @@ describe("ITextarea", () => {
 		textarea.dispatchEvent(new Event("change", { bubbles: true }));
 		await settle();
 		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["textarea Hi"]);
+		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
+		expect(value()).toBe("Hi");
+	});
+});
+
+describe("IInput", () => {
+	it("input/control-attributes runs a consumer's onChange beside the bound model", async () => {
+		const onChange = vi.fn((event: Event) => {
+			const target = event.currentTarget as HTMLInputElement;
+			return `${target.localName} ${target.value}`;
+		});
+		const onValueChange = vi.fn();
+		const [value, setValue] = createSignal("");
+		const container = document.createElement("div");
+		document.body.append(container);
+		dispose = render(
+			() =>
+				createComponent(exported("IInput"), {
+					ariaLabel: "Search",
+					get value() {
+						return value();
+					},
+					onValueChange: (next: string) => {
+						setValue(next);
+						onValueChange(next);
+					},
+					onChange,
+				}),
+			container,
+		);
+		const field = container.querySelector("input") as HTMLInputElement;
+		field.value = "Hi";
+		field.dispatchEvent(new Event("input", { bubbles: true }));
+		field.dispatchEvent(new Event("change", { bubbles: true }));
+		await settle();
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input Hi"]);
 		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
 		expect(value()).toBe("Hi");
 	});

@@ -7,6 +7,7 @@ export type CheckboxFieldRecipeProps = { color?: "light" | "dark" | "neutral"; s
 export type CheckboxRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical"; block?: "true" | "false" | boolean };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };
+export type InputActionsRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type InputPrefixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type InputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean };
 export type InputSuffixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

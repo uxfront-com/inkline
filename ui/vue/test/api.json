@@ -204,6 +204,7 @@
     "IInput": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "color",
@@ -238,6 +239,7 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "disabled",
@@ -272,6 +274,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "disabled",

@@ -246,13 +246,16 @@
     },
     "IInput": {
       "props": [
+        "actions",
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "color",
         "disabled",
         "id",
         "invalid",
+        "leading",
         "name",
         "placeholder",
         "prefix",
@@ -261,6 +264,7 @@
         "size",
         "style",
         "suffix",
+        "trailing",
         "type",
         "variant"
       ],
@@ -270,6 +274,7 @@
       "events": [
         "onBlur",
         "onFocus",
+        "onInput",
         "onValueChange"
       ],
       "attributes": true
@@ -287,6 +292,7 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "disabled",
@@ -295,6 +301,7 @@
         "placeholder",
         "readonly",
         "required",
+        "style",
         "type"
       ],
       "models": [
@@ -303,9 +310,10 @@
       "events": [
         "onBlur",
         "onFocus",
+        "onInput",
         "onValueChange"
       ],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -328,6 +336,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "disabled",

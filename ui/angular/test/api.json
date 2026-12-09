@@ -285,6 +285,7 @@
       ],
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -333,15 +334,20 @@
       ],
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
         "required",
-        "type"
+        "style",
+        "type",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [
         "value"
@@ -386,6 +392,7 @@
       ],
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",

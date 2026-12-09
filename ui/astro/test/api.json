@@ -219,6 +219,7 @@
     "IInput": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",
@@ -253,20 +254,23 @@
     "IInputControlBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
+        "class",
         "disabled",
         "id",
         "name",
         "placeholder",
         "readonly",
         "required",
+        "style",
         "type",
         "value"
       ],
       "models": [],
       "events": [],
-      "attributes": false
+      "attributes": true
     },
     "IInputPrefixBase": {
       "props": [
@@ -289,6 +293,7 @@
     "IInputTextareaBase": {
       "props": [
         "ariaDescribedby",
+        "ariaInvalid",
         "ariaLabel",
         "autocomplete",
         "class",

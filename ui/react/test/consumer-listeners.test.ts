@@ -6,7 +6,7 @@ import type { Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, and on the
-// Textarea's `<textarea>`, beside the component's: a `change` listener runs with the bound model,
+// Textarea's `<textarea>` and the Input's `<input>`, beside the component's: a `change` listener runs with the bound model,
 // and a `click` listener runs on a read-only control, which still doesn't toggle. Unframework's target tests can't pass a `change`
 // listener through to a component on React (UF1002), so this test renders the package's build as
 // a React consumer would.
@@ -124,6 +124,32 @@ describe("ITextarea", () => {
 			textarea.dispatchEvent(new Event("input", { bubbles: true }));
 		});
 		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["textarea Hi"]);
+		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
+	});
+});
+
+describe("IInput", () => {
+	const Component = exported("IInput");
+	// The value as people type it: through the prototype's setter, which React tracks, then the
+	// `input` event, which React's `onChange` listens for.
+	const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+
+	it("input/control-attributes runs a consumer's onChange beside the bound model", async () => {
+		const onChange = vi.fn((event: Event) => {
+			const target = event.currentTarget as HTMLInputElement;
+			return `${target.localName} ${target.value}`;
+		});
+		const onValueChange = vi.fn();
+		await act(async () =>
+			root.render(
+				createElement(Component, { ariaLabel: "Search", value: "", onValueChange, onChange }),
+			),
+		);
+		await act(async () => {
+			setValue.call(input(), "Hi");
+			input().dispatchEvent(new Event("input", { bubbles: true }));
+		});
+		expect(onChange.mock.results.map((result) => result.value as string)).toEqual(["input Hi"]);
 		expect(onValueChange.mock.calls).toEqual([["Hi"]]);
 	});
 });
