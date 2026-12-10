@@ -66,6 +66,19 @@ describeTargets("button/button-base", () => {
 					"true",
 				);
 			}
+			// The default spinner is the Open Components Spinner's markup, drawn in the text color.
+			const spinner = element.querySelector('[data-slot="spinner"]');
+			expect(spinner?.localName).toBe("svg");
+			expect(spinner?.getAttribute("viewBox")).toBe("0 0 16 16");
+			const parts = [...(spinner?.children ?? [])];
+			expect(parts.map((part) => `${part.localName}[${part.getAttribute("data-slot")}]`)).toEqual([
+				"circle[track]",
+				"path[indicator]",
+			]);
+			for (const part of parts) {
+				expect(part.getAttribute("fill")).toBe("none");
+				expect(part.getAttribute("stroke")).toBe("currentColor");
+			}
 		},
 	);
 

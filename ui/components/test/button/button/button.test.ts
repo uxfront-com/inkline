@@ -208,6 +208,16 @@ describeTargets("button/button", () => {
 			expect(element.querySelector('[data-slot="spinner"]')?.getAttribute("aria-hidden")).toBe(
 				"true",
 			);
+			// It's the Open Components Spinner: an `<svg class="spinner">` with a track and an indicator.
+			const spinner = element.querySelector('[data-slot="spinner"]');
+			expect(spinner?.localName).toBe("svg");
+			expect(spinner?.classList.contains("spinner")).toBe(true);
+			expect(spinner?.getAttribute("viewBox")).toBe("0 0 16 16");
+			expect(
+				[...(spinner?.children ?? [])].map(
+					(part) => `${part.localName}[${part.getAttribute("data-slot")}]`,
+				),
+			).toEqual(["circle[track]", "path[indicator]"]);
 			await view.user.keyboard("{Enter}");
 			await view.expectParity("loading-entered");
 			await view.user.keyboard("{Space}");

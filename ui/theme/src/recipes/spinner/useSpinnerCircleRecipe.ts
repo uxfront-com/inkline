@@ -3,7 +3,9 @@ import { createUseRecipe } from "@styleframe/theme";
 /**
  * Spinner circle recipe.
  * Styles the SVG spinner element with rotation animation and size variants.
- * With reduced motion it pulses instead of turning.
+ * With reduced motion it pulses instead of turning. A lone `<circle>` inside
+ * it draws a growing arc. The Open Components Spinner's markup, a track and an
+ * indicator, draws itself with its attributes, and turns with the `<svg>`.
  */
 export const useSpinnerCircleRecipe = createUseRecipe(
 	"spinner-circle",
@@ -81,7 +83,9 @@ export const useSpinnerCircleRecipe = createUseRecipe(
 			},
 		});
 
-		s.selector(".spinner-circle circle", {
+		// The growing arc, on a lone `<circle>`. The Open Components Spinner's track is a circle too, and
+		// it draws itself with its own attributes, under the indicator, so this leaves it alone.
+		s.selector('.spinner-circle circle:not([data-slot="track"])', {
 			stroke: "currentColor",
 			fill: "none",
 			strokeWidth: "4",

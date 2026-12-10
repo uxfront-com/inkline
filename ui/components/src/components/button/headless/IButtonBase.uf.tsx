@@ -4,7 +4,9 @@ import type { Element } from "@uxfront/unframework";
 import type { ButtonBaseProps } from "../types.ts";
 
 // The native `<button>`, or with an `href` a link (`<a href>`) for navigation, with its parts in a
-// fixed order: leading, label, trailing, spinner.
+// fixed order: leading, label, trailing, spinner. The spinner is the Open Components Spinner's
+// markup, a track and an indicator drawn in `currentColor`, without the `spinner` class a theme
+// styles it by, as the root has no `button` class.
 //
 // A loading button, and a disabled one that stays focusable, can't be activated, but keep their
 // focus, so they're `aria-disabled` rather than natively disabled. `aria-disabled` stops nothing on
@@ -149,11 +151,26 @@ export default function IButtonBase({
 			) : null}
 			{loading
 				? (slots.spinner?.() ?? (
-						<span data-slot="spinner" aria-hidden="true">
-							<svg viewBox="0 0 50 50">
-								<circle cx="25" cy="25" r="20" />
-							</svg>
-						</span>
+						<svg viewBox="0 0 16 16" aria-hidden="true" data-slot="spinner">
+							<circle
+								data-slot="track"
+								cx="8"
+								cy="8"
+								r="6.5"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								opacity="0.25"
+							/>
+							<path
+								data-slot="indicator"
+								d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+							/>
+						</svg>
 					))
 				: null}
 		</component>
