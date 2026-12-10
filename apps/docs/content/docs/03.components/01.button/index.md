@@ -35,6 +35,7 @@ Here's the styled Button, in each of its variants:
 | Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                              |
 | States   | Disabled, disabled but focusable, loading, pressed and expanded                                           |
 | Standard | [Open Components Button](https://opencomponents.dev/docs/components/button)                               |
+| Contract | [`button.yaml`](/raw/docs/components/button.yaml){external=""}, the Button's API in one file for agents   |
 
 ## How it fits together
 
@@ -59,19 +60,9 @@ recipe picks for your color, variant and size, along with every prop you pass.
 It adds three things: the defaults `neutral`, `solid` and `md`, the `block` prop
 and Inkline's spinner in a loading button.
 
-So what's true of a piece is true of the Button it's part of:
-
-- **What the headless Button does, the styled Button does.** They share their
-  props, their slots, their `click` event and every accessibility behavior under
-  [What's built in](/docs/components/button/styled#whats-built-in).
-- **What the recipe styles, the styled Button shows.** Every variant, color,
-  size and state you see on the
-  [styled page](/docs/components/button/styled#examples) is a class the recipe
-  wrote, so markup with those classes looks the same.
-- **You can put the two together yourself.** Give the headless Button the
-  classes of a recipe you've changed, and you have a styled Button of your own.
-  [Use it with `IButtonBase`](/docs/components/button/recipe#use-it-with-ibuttonbase)
-  shows how.
+Every Inkline component is built this way, and
+[Component pieces](/docs/getting-started/component-pieces) says what follows
+from it.
 
 ## Which one to use
 
@@ -85,15 +76,7 @@ cover:
 | The Button's look on markup that isn't an Inkline component | `useButtonRecipe()` | The markup and the behavior | [Recipe](/docs/components/button/recipe)                                            |
 | The Button's behavior with a recipe you've changed          | Both                | The recipe's options        | [Use it with `IButtonBase`](/docs/components/button/recipe#use-it-with-ibuttonbase) |
 
-Two cases look like they need more than `IButton`, and don't:
-
-- **Other colors, spacing or radii.** Keep `IButton` and change the design
-  tokens its styles read, as [Theming](/docs/getting-started/theming) shows.
-- **A change to one button, or to the buttons in one part of your app.** Keep
-  `IButton` and write CSS for its class and its attributes, as
-  [Style it from your CSS](/docs/components/button/styled#style-it-from-your-css)
-  shows.
-
-Pick the headless Button when your design shares nothing with Inkline's default
-look, and the recipe when the markup isn't an Inkline component, like a button a
-server template renders.
+Some changes look like they need more than `IButton`, and don't, like other
+colors or CSS for one part of your app.
+[Component pieces](/docs/getting-started/component-pieces#when-the-styled-component-is-enough)
+lists them.
