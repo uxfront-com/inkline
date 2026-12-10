@@ -1,5 +1,196 @@
 # @inkline/vue
 
+## 0.2.0
+
+### Minor Changes
+
+- ef78aba: feat(components): add the Checkbox Group
+  
+  `ICheckboxGroup` is a `<fieldset>` named by its legend, with a checkbox for each of its `options`.
+  Its `value` model lists the checked options' values, in the options' order, and you can bind it or
+  leave it to the group. Every box shares the group's `name`, so its form sends a value for each
+  checked option. `selectAll` adds a box above the options that's checked when every option is, mixed
+  when only some are, and checks or clears them all. `size` runs from `xs` to `xl`, `orientation` is
+  `vertical` or `horizontal`, and `disabled` disables the fieldset and every box in it. Set
+  `ariaInvalid` while the group's error message shows, and every option reads invalid with it. Link
+  the hint and the error message with `ariaDescribedby`. The default slot, or `legend`, names the
+  group, and a consumer's attributes, listeners and ref land on the `<fieldset>`.
+  
+  `ICheckboxGroupBase`, from `/headless`, is the `<fieldset>` and its `<legend>`, with `disabled`,
+  `ariaInvalid` and `ariaDescribedby`, and the boxes go in its `options` slot. `ICheckboxGroupItem`
+  is one box of the group: an `ICheckbox` that shows the `checked` it's given and asks for a change
+  with `checkedChange`.
+  
+  In development, React, Vue, Svelte, Solid and Qwik warn in the console when nothing names the
+  group: no legend text, no `aria-label` and no `aria-labelledby`. Angular's package doesn't warn
+  yet, and Astro can't, since it runs no client code.
+  
+  `useCheckboxGroupRecipe` in `@inkline/theme` gains the `xs` and `xl` sizes, so it has the same five
+  as `useCheckboxRecipe`. Its invalid border now reaches a box that isn't a direct child of its
+  `.checkbox` label.
+- f85923a: feat(components): bring the Checkbox to the Open Components standard
+  
+  `ICheckbox` and `ICheckboxControlBase` take two new props. `ariaInvalid` sets `aria-invalid="true"`
+  on the native control, so set it while the checkbox's error message shows, and link the message
+  with `ariaDescribedby`. `value` is what the form sends under `name` while the box is checked, and it
+  defaults to `on`, as the browser's does.
+  
+  `ICheckbox` now puts what you pass it and doesn't declare on its `<input>`: attributes like
+  `data-*` or `title`, DOM listeners like `onChange` and `onClick`, and a `ref`, which holds the
+  `<input>`. Your `class` and `style` stay on its `<label>`. Astro renders on the server only, so it
+  places the attributes and drops the listeners and the `ref`.
+  
+  The Checkbox shows its size in `data-size` on its `<label>`, and marks its parts with `data-slot`:
+  `box` on the `<input>` and `label` on a new `<span>` around its text. In development, React, Vue,
+  Svelte, Solid and Qwik warn in the console when nothing names the checkbox: no label with text, no
+  `ariaLabel` and no `aria-labelledby`. Angular's package doesn't warn yet, and Astro can't, since it
+  runs no client code.
+  
+  `useCheckboxRecipe()` and `useCheckboxFieldRecipe()` in `@inkline/theme` take two new sizes, `xs`
+  and `xl`, so the Checkbox has the same five sizes as the Button and the Switch. `xs` draws a
+  `0.75rem` box beside `@font-size.xs` text, and `xl` a `1.5rem` box beside `@font-size.lg` text,
+  each inside the same `1.5rem` hit area. `md` stays the default.
+- 0230176: feat(components): remove IInput's type="textarea", prefix, suffix and invalid
+  
+  Remove the names `IInput` had before the Open Components standard. `type` now takes only the text
+  types, `"text"`, `"email"`, `"password"`, `"search"`, `"tel"` and `"url"`, so `type="textarea"` is a
+  type error, and the `IInputTextareaBase` headless part is gone. The `prefix` and `suffix` slots and
+  the `invalid` prop are gone too. `ariaInvalid` already set `aria-invalid="true"` and the error
+  border, and it now also sets the recipe's `invalid` axis on the root, so an invalid field looks the
+  same as before.
+  
+  **Breaking:** change each one to its replacement, shown here in React:
+  
+  - `<IInput type="textarea" />` becomes `<ITextarea />`, which adds rows, a count and growing with
+    its text. The headless `IInputTextareaBase` becomes `ITextareaBase` around an
+    `ITextareaControlBase`.
+  - `prefix` becomes `leading`, and `suffix` becomes `trailing`, which fill the same parts:
+    `<IInput prefix={<>$</>} suffix={<>USD</>} />` becomes
+    `<IInput leading={<>$</>} trailing={<>USD</>} />`. Solid takes the same props. In Vue, Svelte and Astro, rename the slot, like `<template #leading>`
+    in Vue. In Qwik, `prefix$` becomes `leading$`, and `suffix$` becomes `trailing$`.
+  - `invalid` becomes `ariaInvalid`: `<IInput invalid />` becomes `<IInput ariaInvalid />`. Link the
+    error message with `ariaDescribedby`.
+- 190ad9f: feat(components): bring IInput to the Open Components standard
+  
+  `IInput` takes the standard's names. `leading` and `trailing` hold an icon or text before and after
+  the value, like a currency or a unit, and screen readers skip both, since they're marked
+  `aria-hidden="true"`. So say what they say in the label or the hint. `actions` holds buttons that
+  act on the value, like Show password, after the trailing part, and `Tab` reaches them after the
+  input. `ariaInvalid` sets `aria-invalid="true"` while an error message shows, as on the other
+  controls, and the error border follows it, so what people see and what screen readers hear can't
+  disagree.
+  
+  It renders one `<input>` for every `type`, so switching `type`, like a Show password button does,
+  keeps the element, its focus and its value. It puts what you pass it and doesn't declare on that
+  `<input>`: attributes like `inputmode`, `dir` or `data-*`, DOM listeners like `onChange`, and a
+  `ref`, which holds the `<input>`. They used to land on the root. Your `class` and `style` stay on
+  its root, which mirrors `size` as `data-size`, and the parts carry `data-slot="leading"`,
+  `"control"`, `"trailing"` and `"actions"`. A press on the field's icons or padding focuses the
+  input, and an input that has focus keeps it, without a blur. In development, React, Vue, Svelte,
+  Solid and Qwik warn in the console when nothing names the input. Angular's package doesn't warn yet,
+  and Astro can't, since it runs no client code. Astro renders every part, but doesn't run listeners
+  or focus the input from a press.
+  
+  The headless parts change with it. `IInputControlBase` takes `ariaInvalid`, and what it doesn't
+  declare, since its root is now one `<input>`, which carries `data-slot="control"`.
+  `IInputPrefixBase` and `IInputSuffixBase` render `aria-hidden="true"` and `data-slot="leading"` or
+  `"trailing"`. `IInputBase` focuses the control from a press on anything in it that isn't focusable.
+  
+  In `@inkline/theme`, `useInputActionsRecipe()` styles the actions, `.input-actions`, in the Input's
+  five sizes, `md` by default. Each size puts a logical gap before the buttons and pulls them into the
+  field's padding, so a small ghost button lines up inside the field without making it taller.
+- dc53256: feat(components): bring the Radio Group to the Open Components standard
+  
+  `IRadioGroup` and `IRadioGroupBase` now render a `<fieldset role="radiogroup">` named by a visible
+  `<legend>`, in place of a `<div role="radiogroup">` named through `aria-label`. Both take three new
+  props: `hint`, help for the whole group, and `error`, which marks the group `aria-invalid` while
+  it's set, each shown above the radios and linked with `aria-describedby`, beside your own
+  `ariaDescribedby`, and `disabled`, which disables the fieldset. `IRadioGroup` also takes `required`,
+  which makes every radio required, and a default slot, rendered inside the fieldset after the radios,
+  for content that belongs to the question, like a text field for an Other option.
+  
+  The ids of the legend, hint and error come from `name`: `<name>-legend`, `<name>-hint` and
+  `<name>-error`, so give each group on a page its own `name`. The group shows its size and orientation
+  in `data-size` and `data-orientation`, each radio's `<label>` its size in `data-size`, and the parts
+  carry `data-slot`: `legend`, `hint`, `error`, `radio` on each `<label>`, `control` on each `<input>`
+  and `label` on its text. In development, React, Vue, Svelte, Solid and Qwik warn in the console when
+  the group's legend is empty. Angular's package doesn't warn yet, and Astro can't, since it runs no
+  client code.
+  
+  `useRadioRecipe()`, `useRadioFieldRecipe()` and `useRadioGroupRecipe()` in `@inkline/theme` take two
+  new sizes, `xs` and `xl`, so the Radio Group has the same five sizes as the Button, the Checkbox and
+  the Switch. `xs` draws a `0.875rem` circle beside `@font-size.xs` text in a `1.5rem` row, and `xl` a
+  `1.25rem` circle beside `@font-size.md` text in a `3rem` row. `md` stays the default. The group's
+  invalid rings and the rows' 44px touch height now also apply on Angular, whose host elements sat
+  between each `<label>` and its `<input>`.
+  
+  **Migrating.** `label` is now `legend` on `IRadioGroup` and `IRadioGroupBase`, and the group's
+  `name` and `legend` are required:
+  
+  ```diff
+  - <IRadioGroup label="Fruit" options={options} />
+  + <IRadioGroup name="fruit" legend="Fruit" options={options} />
+  ```
+- 887a8b3: feat(components): put a consumer's attributes, listeners and ref on the switch's input
+  
+  `ISwitch` now puts what you pass it and doesn't declare on its `<input>`: attributes like
+  `aria-labelledby`, `data-*` or `title`, DOM listeners like `onChange`, `onClick` and `onKeyDown`,
+  and a `ref`, which holds the `<input>`. Your `class` and `style` stay on its `<label>`. Until now,
+  all of them landed on the `<label>`. Astro renders on the server only, so it places the attributes
+  and drops the listeners and the `ref`.
+- 21e460f: feat(components): bring the Switch to the Open Components standard
+  
+  `ISwitch` and `ISwitchControlBase` take two new props. `ariaInvalid` sets `aria-invalid="true"` on
+  the native control, so set it while the switch's error message shows, and link the message with
+  `ariaDescribedby`. `value` is what the form sends under `name` while the switch is on, and it
+  defaults to `on`, as the browser's does.
+  
+  The Switch shows its size in `data-size` on its `<label>`, and marks its parts with `data-slot`:
+  `control` on the `<input>` and `label` on its text. In development, React, Vue, Svelte, Solid and
+  Qwik warn in the console when nothing names the switch: no label with text, no `ariaLabel` and no
+  `aria-labelledby`. Angular's package doesn't warn yet, and Astro can't, since it runs no client
+  code.
+  
+  `useSwitchRecipe()` and `useSwitchFieldRecipe()` in `@inkline/theme` take two new sizes, `xs` and
+  `xl`, so the Switch has the same five sizes as the Button. `xs` draws a 28 × 16px track and `xl` a
+  52 × 28px one, at 16px text, and `md` stays the default.
+- 42facca: feat(components): add ITextarea, to the Open Components standard
+  
+  `ITextarea` is a native `<textarea>` for text over several lines, styled by the Textarea recipe,
+  with the Input's `color`, `variant` and five sizes. `value` is a model, so bind it or leave it to
+  the browser, and the form sends the text under `name` either way. A form reset puts back the text it
+  was mounted with, and the model, the count and `aria-invalid` follow. A reset the page cancels
+  leaves the text as it is. It shows 3 rows by default, and
+  `rows` sets how many. `autoGrow` grows it with its text up to `maxRows` rows, and browsers without
+  `field-sizing: content` grow it from client code. `limit` shows a count under the text, which says
+  how many characters are left or how many too many, counted in code points. Over the limit, the
+  textarea is invalid, and nothing it takes is cut off, since it never sets `maxlength`. Screen
+  readers hear the count once people pause near the limit, through the page's one polite live region.
+  `ariaInvalid` sets `aria-invalid="true"` while its error message shows.
+  
+  It puts what you pass it and doesn't declare on its `<textarea>`: attributes like `dir` or
+  `data-*`, DOM listeners like `onChange`, and a `ref`, which holds the `<textarea>`. Your `class` and
+  `style` stay on its root `<div>`, which mirrors `size`, `rows`, `autoGrow`, `maxRows` and `limit` as
+  `data-size`, `data-rows`, `data-auto-grow`, `data-max-rows` and `data-limit`. The headless entry
+  exports its parts, `ITextareaBase`, `ITextareaControlBase` and `ITextareaCountBase`. In development,
+  React, Vue, Svelte, Solid and Qwik warn in the console when nothing names the textarea, and when it
+  has a `limit` but no `id`. Angular's package doesn't warn yet, and Astro can't, since it runs no
+  client code. Astro renders the count, but doesn't update it, grow the textarea or run listeners.
+  
+  `IInput`'s `size` takes `xs` and `xl` too, and its prefix and suffix follow it.
+  
+  In `@inkline/theme`, `useInputRecipe()`, `useTextareaRecipe()` and their prefix and suffix recipes
+  take two new sizes, `xs`, with a `1.5rem` minimum height and `@font-size.xs` text, and `xl`, with a
+  `3rem` one and `@font-size.md` text. `md` stays the default, and `useInputDateRecipe()` keeps `sm`,
+  `md` and `lg`. `useTextareaRecipe()` also styles a count, `.textarea-count`, under the text at the
+  end of the field, in the field's muted text color, and mixes in `@color.error` over the limit
+  (`data-over-limit`), which keeps 4.5:1 on every color and variant in both modes.
+  
+  The field recipes now read the native control's `aria-invalid="true"`, `readonly` and `disabled`
+  through any element between it and the wrapper, like Angular's component hosts, with
+  `.input:has(.input-field[aria-invalid="true"])` and its siblings. They used to read only a direct
+  child.
+
 ## 0.1.0
 
 ### Minor Changes
