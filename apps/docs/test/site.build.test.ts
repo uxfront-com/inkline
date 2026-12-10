@@ -457,6 +457,34 @@ describe("moved pages", () => {
 	});
 });
 
+// A playground on Astro shows React, and its frame says so in a note under it,
+// in the prerendered HTML, so no page says it in prose.
+describe("the playground's note", () => {
+	const PLAYGROUND_PAGES = [
+		"button",
+		"switch",
+		"checkbox",
+		"textarea",
+		"radio-group",
+		"input",
+		"checkbox-group",
+	];
+	const notes = (html: string) =>
+		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
+			([, text]) => text,
+		);
+
+	it.each(PLAYGROUND_PAGES)("names React under the frame on the Astro %s page", (component) => {
+		expect(notes(read(`docs/astro/components/${component}/styled.html`))).toEqual([
+			"This playground shows React, since Astro&#39;s static build renders an example with its first props only.",
+		]);
+	});
+
+	it.each(PLAYGROUND_PAGES)("has no note on the React %s page", (component) => {
+		expect(notes(read(`docs/react/components/${component}/styled.html`))).toEqual([]);
+	});
+});
+
 // D12: every URL llms.txt lists is built, the framework-neutral markdown twins
 // included, which no page links to any more.
 describe("markdown twins", () => {
