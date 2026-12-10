@@ -41,6 +41,12 @@ const props = withDefaults(
 		controls?: boolean;
 		/** The height the frame keeps until the example reports its own, in pixels, so the page jumps less. */
 		height?: number;
+		/**
+		 * The height the frame keeps while it's narrower than 640px, until the
+		 * example reports its own, in pixels. A playground's controls stack under
+		 * the example there, so it's taller. It defaults to `height`.
+		 */
+		heightNarrow?: number;
 	}>(),
 	{ controls: false, height: 72 },
 );
@@ -52,6 +58,13 @@ const target = computed(() => inklineTarget(current.value?.value, { controls: pr
 // The framework the frame shows, which isn't the page's for a playground on Astro.
 const label = computed(
 	() => frameworks.value.find((option) => option.value === target.value)?.label ?? target.value,
+);
+// Under the frame when it shows another framework than the page's. The page's
+// framework comes from its URL, so the note is in the prerendered HTML.
+const note = computed(() =>
+	target.value === current.value?.value
+		? undefined
+		: `This playground shows ${label.value}, since Astro's static build renders an example with its first props only.`,
 );
 const theme = computed(() => embedTheme(colorMode.value));
 
@@ -120,6 +133,9 @@ onMounted(() => {
 onBeforeUnmount(() => window.removeEventListener("message", onMessage));
 
 const frameHeight = computed(() => `${reported.value ?? props.height}px`);
+const frameHeightNarrow = computed(
+	() => `${reported.value ?? props.heightNarrow ?? props.height}px`,
+);
 </script>
 
 <template>
@@ -145,13 +161,29 @@ const frameHeight = computed(() => `${reported.value ?? props.height}px`);
 		>
 			<slot />
 		</div>
+
+		<p v-if="note" class="inkline-example-note mt-2 mb-0 text-sm text-muted">{{ note }}</p>
 	</div>
 </template>
 
 <style scoped>
+/* The frame's own width, not the window's, decides the example's layout. */
+.inkline-example {
+	container-type: inline-size;
+}
+
 /* The frame's height comes from the example's own reports, which a class can't hold. */
 iframe,
 .inkline-example-frame {
 	height: v-bind(frameHeight);
+}
+
+/* Unframework's preview stacks a playground's controls under the example in a
+   frame narrower than 640px (SIDE_BY_SIDE in its packages/visual/src/preview/frame.ts). */
+@container (width < 640px) {
+	iframe,
+	.inkline-example-frame {
+		height: v-bind(frameHeightNarrow);
+	}
 }
 </style>

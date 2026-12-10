@@ -74,7 +74,7 @@ const accessibility = [
 	},
 	{
 		title: "Roles and states",
-		text: "The Switch has the switch role and aria-checked, and a loading Button sets aria-busy.",
+		text: "The Switch has the switch role and aria-checked, and a loading Button keeps its focus with aria-disabled.",
 	},
 	{
 		title: "One pattern each",

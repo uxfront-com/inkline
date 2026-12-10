@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://opencomponents.dev/schemas/contract.json
+component: Button
+summary: Runs an action in place, and renders a link when it has an href. IButton, from @inkline/<framework>, is the styled Button. IButtonBase, from @inkline/<framework>/headless, is the headless Button it renders, with the same props but block.
+standard: https://opencomponents.dev/docs/components/button
+element: button # a, with href
+role: button # link, with href
+props:
+  label: { type: string }
+  color:
+    {
+      type: [primary, secondary, success, info, warning, error, light, dark, neutral],
+      default: neutral,
+    }
+  variant: { type: [solid, outline, soft, subtle, ghost, link], default: solid }
+  size: { type: [xs, sm, md, lg, xl], default: md }
+  type: { type: [button, submit, reset], default: button }
+  href: { type: string }
+  disabled: { type: boolean, default: false }
+  focusableWhenDisabled: { type: boolean, default: false }
+  loading: { type: boolean, default: false }
+  loadingLabel: { type: string, default: Loading }
+  iconOnly: { type: boolean, default: false }
+  block: { type: boolean, default: false }
+  id: { type: string }
+  ariaLabel: { type: string }
+  ariaDescribedby: { type: string }
+  ariaPressed: { type: boolean }
+  ariaExpanded: { type: boolean }
+  ariaHaspopup: { type: ["true", menu, listbox, tree, grid, dialog] }
+  ariaControls: { type: string }
+slots:
+  default: The label, in place of label.
+  leading: An icon before the label, and the icon of an icon-only button. Hidden from assistive technology.
+  trailing: An icon after the label. An icon-only button doesn't show it. Hidden from assistive technology.
+events:
+  click: No payload, so the handler gets no event object. Never fires while disabled or loading.
+states:
+  hover: ":hover, in @media (hover: hover)"
+  active: ":active"
+  focus: ":focus-visible"
+  disabled: ":disabled, or [aria-disabled=true] with focusableWhenDisabled or an href"
+  loading: "[aria-disabled=true][data-loading]"
+  pressed: "[aria-pressed=true]"
+  expanded: "[aria-expanded=true]"
+keyboard:
+  Enter: Activates a button, and follows a link.
+  Space: Activates a button. A link doesn't respond to it.
+parts: [leading, label, trailing, spinner] # data-slot, in this order
+tokens:
+  variables: [--button--icon--size]
+rules: https://opencomponents.dev/docs/components/button#checklist

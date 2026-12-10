@@ -368,13 +368,13 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 33 Getting started and Components pages
+		// `/`, the seven landing pages, the 34 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's and the
 		// Checkbox Group's four among them, and the 37 recipe pages: the index and
 		// Chat Message under all seven, and the 35 with Vue and React examples only
 		// under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(323);
+		expect(locs).toHaveLength(330);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -383,7 +383,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(323);
+		expect(urls).toHaveLength(330);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -457,6 +457,80 @@ describe("moved pages", () => {
 	});
 });
 
+// The playground's frame keeps the height of the layout its width gives the
+// embed, so the page doesn't jump as it loads: the controls sit beside the
+// example from 640px wide up, and stack under it below.
+describe("the playground's frame", () => {
+	const css = readdirSync(join(output, "_nuxt"))
+		.filter((file) => file.endsWith(".css"))
+		.map((file) => read(`_nuxt/${file}`))
+		.find((text) => text.includes(".inkline-example-frame"));
+	// The height rule outside the container query, and the one inside it.
+	const wide = css?.match(
+		/(?:^|\})[^{}@]*\.inkline-example-frame[^{}]*\{height:var\((--[\w-]+)\)\}/,
+	)?.[1];
+	const narrow = css?.match(
+		/@container \(width<640px\)\{[^{}]*\.inkline-example-frame[^{}]*\{height:var\((--[\w-]+)\)\}\}/,
+	)?.[1];
+	// Each example's wrapper, with the two heights its frame keeps until the
+	// example reports its own.
+	const heights = (html: string) =>
+		[...html.matchAll(/<div class="my-5" style="([^"]*)"/g)].map(([, style = ""]) => {
+			const value = (name?: string) => style.match(new RegExp(`${name}:([^;]+);`))?.[1];
+			return { wide: value(wide), narrow: value(narrow) };
+		});
+
+	it("swaps the frame's height below the embed's 640px breakpoint", () => {
+		expect(wide).toBeDefined();
+		expect(narrow).toBeDefined();
+		expect(narrow).not.toBe(wide);
+	});
+
+	it("keeps the Button playground at 420px wide and 1304px narrow", () => {
+		const html = read("docs/react/components/button/styled.html");
+		// The playground is the first example under Examples.
+		const [playground] = heights(html.slice(html.indexOf('id="examples"')));
+		expect(playground).toEqual({ wide: "420px", narrow: "1304px" });
+	});
+
+	it("keeps one height for an example without height-narrow", () => {
+		const all = heights(read("docs/react/components/switch/styled.html"));
+		expect(all.length).toBeGreaterThan(0);
+		for (const { wide, narrow } of all) {
+			expect(wide).toBeDefined();
+			expect(narrow).toBe(wide);
+		}
+	});
+});
+
+// A playground on Astro shows React, and its frame says so in a note under it,
+// in the prerendered HTML, so no page says it in prose.
+describe("the playground's note", () => {
+	const PLAYGROUND_PAGES = [
+		"button",
+		"switch",
+		"checkbox",
+		"textarea",
+		"radio-group",
+		"input",
+		"checkbox-group",
+	];
+	const notes = (html: string) =>
+		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
+			([, text]) => text,
+		);
+
+	it.each(PLAYGROUND_PAGES)("names React under the frame on the Astro %s page", (component) => {
+		expect(notes(read(`docs/astro/components/${component}/styled.html`))).toEqual([
+			"This playground shows React, since Astro&#39;s static build renders an example with its first props only.",
+		]);
+	});
+
+	it.each(PLAYGROUND_PAGES)("has no note on the React %s page", (component) => {
+		expect(notes(read(`docs/react/components/${component}/styled.html`))).toEqual([]);
+	});
+});
+
 // D12: every URL llms.txt lists is built, the framework-neutral markdown twins
 // included, which no page links to any more.
 describe("markdown twins", () => {
@@ -467,21 +541,55 @@ describe("markdown twins", () => {
 			return existsSync(full) && statSync(full).isFile();
 		});
 
-	it("builds every same-site URL in llms.txt", () => {
-		const urls = [...read("llms.txt").matchAll(/\]\(((?:https:\/\/inkline\.io)?\/[^)\s]*)\)/g)].map(
-			(match) => match[1]!.replace(SITE_URL, ""),
+	// Every markdown link to this site in `text`, as a path, with its anchor.
+	const sameSiteUrls = (text: string) =>
+		[...text.matchAll(/\]\(((?:https:\/\/inkline\.io)?\/[^)\s]*)\)/g)].map((match) =>
+			match[1]!.replace(SITE_URL, ""),
 		);
-		expect(urls.length).toBeGreaterThan(0);
-		expect(urls.filter((url) => !resolves(url))).toEqual([]);
+	const unresolved = (text: string) =>
+		sameSiteUrls(text).filter((url) => !resolves(url.split("#")[0]!));
+
+	it("builds every same-site URL in llms.txt", () => {
+		expect(sameSiteUrls(read("llms.txt")).length).toBeGreaterThan(0);
+		expect(unresolved(read("llms.txt"))).toEqual([]);
 	});
 
-	it("serves the same markdown at the neutral and the framework path", () => {
-		const neutral = read("raw/docs/components/button/styled.md");
-		expect(neutral).toContain("@inkline/react");
-		expect(neutral).toContain("@inkline/astro");
-		for (const framework of FRAMEWORKS) {
-			expect(read(`raw/docs/${framework}/components/button/styled.md`)).toBe(neutral);
+	it("keeps only React's examples in React's copy, without the switchers' lines", () => {
+		const react = read("raw/docs/react/components/button/styled.md");
+		expect(react).toContain("@inkline/react");
+		for (const framework of FRAMEWORKS.filter((framework) => framework !== "react")) {
+			expect(react).not.toContain(`@inkline/${framework}`);
 		}
+		expect(react).not.toMatch(/^:+framework-switcher/m);
+		expect(react).not.toMatch(new RegExp(`^#(${FRAMEWORKS.join("|")})\\s*$`, "m"));
+	});
+
+	it("keeps every framework's examples in the neutral copy", () => {
+		const neutral = read("raw/docs/components/button/styled.md");
+		for (const framework of FRAMEWORKS) {
+			expect(neutral).toContain(`@inkline/${framework}`);
+		}
+	});
+
+	it.each(["raw/docs/components/button/styled.md", "raw/docs/react/components/button/styled.md"])(
+		"links %s only to built files",
+		(file) => {
+			expect(sameSiteUrls(read(file)).length).toBeGreaterThan(0);
+			expect(unresolved(read(file))).toEqual([]);
+		},
+	);
+
+	it("shows the first framework a switcher covers, with the layer's note, where a page misses one", () => {
+		const badge = read("raw/docs/svelte/recipes/badge.md");
+		expect(badge).toContain("src/components/Badge.tsx");
+		expect(badge).toContain("Not available for Svelte, showing React.");
+	});
+
+	it("builds the Button's contract, and llms.txt lists it and says how to ask for one framework", () => {
+		expect(existsSync(join(output, "raw/docs/components/button.yaml"))).toBe(true);
+		const llms = read("llms.txt");
+		expect(llms).toContain(`(${SITE_URL}/raw/docs/components/button.yaml)`);
+		expect(llms).toContain("/raw/docs/<framework>/<page>.md");
 	});
 });
 
