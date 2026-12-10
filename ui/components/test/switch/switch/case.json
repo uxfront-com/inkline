@@ -1,5 +1,5 @@
 {
-	"description": "The styled switch, its `checked` model bound by a parent, in each state and size, in a form, with a consumer's attributes, listeners and ref, and labelled by its slot.",
+	"description": "The styled switch, its `checked` model bound by a parent, in each state and size, in a form, with a consumer's attributes, listeners and ref, and labelled by its slot, and as the Open Components contract's example.",
 	"ssr": {
 		"unchecked": {
 			"props": {}
@@ -49,6 +49,11 @@
 		"rest": {
 			"props": {
 				"rest": true
+			}
+		},
+		"contract": {
+			"props": {
+				"contract": true
 			}
 		}
 	}

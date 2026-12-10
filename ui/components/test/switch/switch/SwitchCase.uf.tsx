@@ -8,7 +8,8 @@
 // class, a style, `click` and `keydown` listeners and a ref, and a read-only switch a `click`
 // listener, and emits `native` for each event those listeners hear. React's target can't pass a
 // `change` listener through to a component yet (UF1002), so `ui/react` and `ui/solid` test a
-// consumer's `onChange` on their builds.
+// consumer's `onChange` on their builds. With `contract`, it renders the Open Components contract's
+// own example, a "wifi" switch that's on, labelled by its slot, and nothing around it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ISwitch from "../../../src/components/switch/styled/ISwitch.uf.tsx";
@@ -23,6 +24,7 @@ export default function SwitchCase({
 	form = false,
 	sizes = false,
 	rest = false,
+	contract = false,
 }: {
 	initial?: boolean;
 	disabled?: boolean;
@@ -33,10 +35,12 @@ export default function SwitchCase({
 	form?: boolean;
 	sizes?: boolean;
 	rest?: boolean;
+	contract?: boolean;
 }) {
 	const emit = defineEmits<{ change: [checked: boolean]; native: [event: string] }>();
 	const checked = ref(initial);
 	const locked = ref(true);
+	const wifi = ref(true);
 	const control = useTemplateRef<HTMLInputElement>();
 	watch(
 		() => checked.value,
@@ -45,7 +49,11 @@ export default function SwitchCase({
 
 	return (
 		<>
-			{invalid ? (
+			{contract ? (
+				<ISwitch id="wifi" name="wifi" v-model:checked={wifi.value}>
+					Wi-Fi
+				</ISwitch>
+			) : invalid ? (
 				<div>
 					<ISwitch label="Price alerts" ariaInvalid={true} ariaDescribedby="alerts-error" />
 					<p id="alerts-error">Couldn't turn on price alerts. Try again.</p>
