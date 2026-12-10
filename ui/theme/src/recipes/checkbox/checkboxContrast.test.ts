@@ -140,9 +140,13 @@ describe("checkbox contrast", () => {
 				for (const page of pages[theme]) {
 					expect(wcagContrast(fill, page)).toBeGreaterThanOrEqual(3);
 				}
-				// The mark is drawn in white.
-				expect(token(base, state, "backgroundImage")).toContain("stroke='white'");
-				expect(wcagContrast("#ffffff", fill)).toBeGreaterThanOrEqual(3);
+				// The indicator draws the mark.
+				const indicator = s.root.children.find(
+					(child) =>
+						child.type === "selector" && child.query === '.checkbox [data-slot="indicator"]',
+				) as { declarations: { color: { name: string } } } | undefined;
+				const mark = resolve(`@${indicator!.declarations.color.name}`, theme);
+				expect(wcagContrast(mark, fill)).toBeGreaterThanOrEqual(3);
 			}
 		},
 	);

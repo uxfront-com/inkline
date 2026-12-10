@@ -218,7 +218,7 @@ describe("Open Components rules", () => {
 				s,
 				`.checkbox-group.-size-${size} > [data-slot="select-all"] + [data-slot="options"]`,
 			).declarations.paddingInlineStart;
-			const box = field.variants!.size[size].width as string;
+			const box = field.variants!.size[size].width;
 			const gap = Number((checkbox.variants!.size[size].gap as string).slice(1));
 			expect(JSON.stringify(indent), size).toBe(
 				JSON.stringify(s.css`calc(${box} + ${s.ref("spacing")} * ${gap})`),

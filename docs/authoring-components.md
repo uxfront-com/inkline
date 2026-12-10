@@ -118,7 +118,7 @@ export default function BadgeSizes() {
 
 Each styled component ships an anatomy example as well, `examples/<Name>Anatomy.example.uf.tsx`. Open Components embeds it as the component's anatomy. It renders the component at `lg` or `xl`, in a state that shows every part, like a Button with an icon on each side.
 
-The parts are the root, each `data-slot` the component renders and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Checkbox's check, is described in the part it's painted on.
+The parts are the root, each `data-slot` the component renders and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Radio's dot, is described in the part it's painted on.
 
 The component sits in a stage, a `<div inert>` with `_position:relative` and padding around it for the numbers. `inert` keeps the diagram out of the tab order. Each part gets a marker: a `<span aria-hidden="true" data-anatomy="<n>">` placed over the stage, with a numbered dot and a 1px line that ends on the part.
 

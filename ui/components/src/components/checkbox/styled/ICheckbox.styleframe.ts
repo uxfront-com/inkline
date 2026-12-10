@@ -7,7 +7,8 @@ const s = styleframe();
 // consumer), so `virtual:styleframe` exports each recipe and emits its rules. `checkboxRecipe` owns
 // the `<label>` wrapper (size + the `:has(.checkbox-field:disabled)` label-dim rule via its own
 // setup); `checkboxFieldRecipe` owns the `<input>` box (color + size, plus the
-// `:checked`/`:indeterminate`/`:focus-visible`/`:disabled` pseudo-class states).
+// `:checked`/`:indeterminate`/`:focus-visible`/`:disabled` pseudo-class states) and, via its own
+// setup, the indicator's check and dash.
 export const checkboxRecipe = useCheckboxRecipe(s);
 export const checkboxFieldRecipe = useCheckboxFieldRecipe(s);
 

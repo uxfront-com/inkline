@@ -1,0 +1,5 @@
+- checkbox "I agree to the terms" [invalid]
+- text: I agree to the terms
+- paragraph: Agree to the terms to create an account
+- checkbox "Remember me"
+- text: Remember me

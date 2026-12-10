@@ -75,15 +75,18 @@ describe("checkbox group contrast", () => {
 		},
 	);
 
-	const cases = field.compoundVariants!.flatMap((cv) => {
-		const css = cv.css as Block;
-		const inDark = { ...css, ...(css["&:dark"] as Block | undefined) };
-		return (["light", "dark"] as const).map((theme) => ({
-			name: `${cv.match.color} in the ${theme} theme`,
-			theme,
-			fill: resolve((theme === "light" ? css : inDark).backgroundColor as string, theme),
-		}));
-	});
+	// The color surfaces: the size variants only add hook classes.
+	const cases = field
+		.compoundVariants!.filter((cv) => cv.css)
+		.flatMap((cv) => {
+			const css = cv.css as Block;
+			const inDark = { ...css, ...(css["&:dark"] as Block | undefined) };
+			return (["light", "dark"] as const).map((theme) => ({
+				name: `${cv.match.color} in the ${theme} theme`,
+				theme,
+				fill: resolve((theme === "light" ? css : inDark).backgroundColor as string, theme),
+			}));
+		});
 
 	it.each(["xs", "sm", "md", "lg", "xl"] as const)(
 		"checkbox-group/legend-contrast keeps the legend's color at size %s",
