@@ -2,9 +2,10 @@ import { createUseRecipe } from "@styleframe/theme";
 
 /**
  * Switch wrapper recipe — sits on the `<label>` that wraps a
- * `<input class="switch-field">` and its text. Owns the inline layout
- * (gap, alignment), label typography, and dims the label when the nested
- * field is disabled. The visual switch lives on `switch-field`.
+ * `<input class="switch-field">`, the track and thumb after it, and its text.
+ * Owns the inline layout (gap, alignment), label typography, and dims the
+ * label when the nested field is disabled. It's positioned, so the input can
+ * lie over the track. The `switch-field` recipe draws the track and thumb.
  *
  * The label is the switch's hit area: it's at least 24px tall, and 44px on
  * touch screens, however small the track is, and a click anywhere on it flips
@@ -18,6 +19,7 @@ export const useSwitchRecipe = createUseRecipe(
 	"switch",
 	{
 		base: {
+			position: "relative",
 			display: "inline-flex",
 			alignItems: "center",
 			cursor: "pointer",

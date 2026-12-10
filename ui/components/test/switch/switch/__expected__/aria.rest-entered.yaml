@@ -1,6 +1,6 @@
-- switch "Wi-Fi" [checked]
+- switch "Wi-Fi"
 - text: Wi-Fi
 - switch "Locked" [checked]
 - text: Locked
-- status: "on"
+- status: "off"
 - button "Focus the switch"

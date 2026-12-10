@@ -20,8 +20,8 @@ import type { TextareaControlBaseProps } from "../types.ts";
 // Astro's, which runs no client code, shows it too.
 //
 // With `autoGrow`, browsers with `field-sizing: content` grow it from the styles. In the others, it's
-// set to the height of its text after each change, up to the height of `maxRows` rows, which it
-// mirrors as `data-max-rows` for the styles too.
+// set to the height of its text after each change, up to the height of `maxRows` rows. It doesn't
+// mirror `maxRows`: the styled Textarea mirrors it on its root, as `data-max-rows`, for the styles.
 //
 // A form reset puts the textarea's default value back without an `input` event, so no model hears
 // it. So a reset puts back the text it was mounted with, and fires `input`, which every target's
@@ -154,7 +154,6 @@ export default function ITextareaControlBase({
 					.join(" ") || undefined
 			}
 			aria-invalid={ariaInvalid || over.value ? "true" : undefined}
-			data-max-rows={autoGrow ? maxRows : undefined}
 		/>
 	);
 }

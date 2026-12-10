@@ -23,6 +23,9 @@ function createInstance() {
 	return s;
 }
 
+// The growing arc's selector, which leaves the Open Components Spinner's track out.
+const ARC = '.spinner-circle circle:not([data-slot="track"])';
+
 function findSelector(s: ReturnType<typeof styleframe>, query: string) {
 	return s.root.children.find(
 		(child): child is Selector => child.type === "selector" && child.query === query,
@@ -121,7 +124,7 @@ describe("useSpinnerCircleRecipe", () => {
 			const s = createInstance();
 			useSpinnerCircleRecipe(s);
 
-			const circle = findSelector(s, ".spinner-circle circle");
+			const circle = findSelector(s, ARC);
 			expect(circle?.declarations.stroke).toBe("currentColor");
 			expect(circle?.declarations.fill).toBe("none");
 		});
@@ -146,7 +149,7 @@ describe("useSpinnerCircleRecipe", () => {
 			const s = createInstance();
 			useSpinnerCircleRecipe(s);
 
-			const circle = findSelector(s, ".spinner-circle circle");
+			const circle = findSelector(s, ARC);
 			const reduced = circle?.children.find(
 				(child): child is AtRule =>
 					child.type === "at-rule" &&
@@ -154,6 +157,16 @@ describe("useSpinnerCircleRecipe", () => {
 					child.rule === "(prefers-reduced-motion: reduce)",
 			);
 			expect(reduced?.declarations).toEqual({ animationName: "none" });
+		});
+
+		it("draws the growing arc on a lone circle, and leaves the Open Components Spinner's track to its own attributes", () => {
+			const s = createInstance();
+			useSpinnerCircleRecipe(s);
+
+			const queries = s.root.children
+				.filter((child): child is Selector => child.type === "selector")
+				.map((child) => child.query);
+			expect(queries).toEqual([ARC]);
 		});
 
 		it("spinner/stable-layout keeps a fixed size and turns without taking more room", () => {

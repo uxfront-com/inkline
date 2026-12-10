@@ -208,6 +208,16 @@ describeTargets("button/button", () => {
 			expect(element.querySelector('[data-slot="spinner"]')?.getAttribute("aria-hidden")).toBe(
 				"true",
 			);
+			// It's the Open Components Spinner: an `<svg class="spinner">` with a track and an indicator.
+			const spinner = element.querySelector('[data-slot="spinner"]');
+			expect(spinner?.localName).toBe("svg");
+			expect(spinner?.classList.contains("spinner")).toBe(true);
+			expect(spinner?.getAttribute("viewBox")).toBe("0 0 16 16");
+			expect(
+				[...(spinner?.children ?? [])].map(
+					(part) => `${part.localName}[${part.getAttribute("data-slot")}]`,
+				),
+			).toEqual(["circle[track]", "path[indicator]"]);
 			await view.user.keyboard("{Enter}");
 			await view.expectParity("loading-entered");
 			await view.user.keyboard("{Space}");
@@ -312,7 +322,24 @@ describeTargets("button/button", () => {
 	);
 
 	it(
-		"switches an inert button from native disabled to aria-disabled once mounted",
+		"keeps a loading button that's also disabled focusable, and emits nothing",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mount(ButtonCase, { props: { disabled: true, loading: true } });
+			const save = view.getByRole("button", { name: "Save" });
+			await expect.element(save).toHaveAttribute("aria-disabled", "true");
+			await expect.element(save).not.toHaveAttribute("disabled");
+			await view.user.tab();
+			await view.expectParity("disabled-loading-tabbed");
+			await expect.element(save).toHaveFocus();
+			await view.user.keyboard("{Enter}");
+			await view.expectParity("disabled-loading-entered");
+			expect(view.emitted("click")).toEqual([]);
+		},
+	);
+
+	it(
+		"renders an inert button aria-disabled, and never natively disabled, from the server on",
 		{ requires: ["interactivity"] },
 		async () => {
 			const view = await mountScenario(ButtonCase, "inert");

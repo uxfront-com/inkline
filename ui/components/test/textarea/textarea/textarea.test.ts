@@ -352,7 +352,7 @@ describeTargets("textarea/textarea", () => {
 			.not.toHaveAttribute("aria-invalid");
 	});
 
-	it("textarea/data-attributes mirrors size, rows, autoGrow, maxRows and limit on the root", async () => {
+	it("textarea/data-attributes mirrors size, rows, autoGrow, maxRows and limit on the root, and maxRows only there", async () => {
 		const view = await mountScenario(TextareaCase, "data");
 		await view.expectParity("data");
 		const comment = view.getByRole("textbox", { name: "Comment" }).element();
@@ -361,6 +361,7 @@ describeTargets("textarea/textarea", () => {
 		expect(root.getAttribute("data-rows")).toBe("2");
 		expect(root.getAttribute("data-auto-grow")).toBe("");
 		expect(root.getAttribute("data-max-rows")).toBe("6");
+		expect(comment.hasAttribute("data-max-rows")).toBe(false);
 		expect(root.getAttribute("data-limit")).toBe("100");
 		expect(root.querySelector("[data-slot='count']")?.textContent).toBe("100 characters left");
 		const notes = view
@@ -458,6 +459,47 @@ describeTargets("textarea/textarea", () => {
 				expect(el.getAttribute("rows")).toBe("1");
 			} finally {
 				supports.mockRestore();
+			}
+		},
+	);
+
+	it(
+		"textarea/auto-grow stops growing at maxRows through field-sizing, from the root's data-max-rows",
+		{ requires: ["interactivity"] },
+		async () => {
+			// The test page loads no styles, so this test brings in the stylesheet, whose
+			// `field-sizing` and `max-height` it checks, and takes it out again after. Chromium
+			// supports `field-sizing` and typed `attr()`.
+			await import("virtual:styleframe.css");
+			const sheet = document.querySelector('style[data-vite-dev-id*="virtual:styleframe.css"]');
+			expect(sheet).not.toBeNull();
+			try {
+				const view = await mountScenario(TextareaCase, "grow");
+				const el = view.getByRole("textbox", { name: "Comment" }).element() as HTMLTextAreaElement;
+				expect(getComputedStyle(el).getPropertyValue("field-sizing")).toBe("content");
+				expect(getComputedStyle(el).maxHeight).not.toBe("none");
+				// Typed as an input event rather than through `view.user`, so the steps leave no trace
+				// for a capture to compare. The prototype's setter is the one React tracks.
+				const setValue = Object.getOwnPropertyDescriptor(
+					HTMLTextAreaElement.prototype,
+					"value",
+				)!.set!;
+				const input = async (text: string) => {
+					setValue.call(el, text);
+					el.dispatchEvent(new Event("input", { bubbles: true }));
+					await expect.poll(() => el.value).toBe(text);
+				};
+				await input("1");
+				const one = el.clientHeight;
+				await input("1\n2");
+				await expect.poll(() => el.clientHeight).toBeGreaterThan(one);
+				await input("1\n2\n3\n4\n5\n6\n7\n8");
+				await expect.poll(() => el.scrollHeight).toBeGreaterThan(el.clientHeight);
+				const capped = el.clientHeight;
+				await input("1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12");
+				expect(el.clientHeight).toBe(capped);
+			} finally {
+				sheet?.remove();
 			}
 		},
 	);

@@ -1,5 +1,5 @@
 {
-	"description": "The styled button: its recipe and data attributes, its icons and parts, its toggle and popup states, the states that can't be activated, which the server renders natively disabled, and the link it renders with an href, which drops its href while disabled.",
+	"description": "The styled button: its recipe and data attributes, its icons and parts, its toggle and popup states, the states that can't be activated, which the server renders aria-disabled and not natively disabled, and the link it renders with an href, which drops its href while disabled, and the Open Components contract's example.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -21,6 +21,11 @@
 				"scenario": "link",
 				"href": "/docs",
 				"disabled": true
+			}
+		},
+		"contract": {
+			"props": {
+				"scenario": "contract"
 			}
 		}
 	}

@@ -12,8 +12,10 @@ import type { SwitchProps } from "../types.ts";
  * `<input type="checkbox" role="switch">` and its text, styled with the `switch` and `switch-field`
  * recipes. `checked` binds through to the control, and the label's text, from the default slot or
  * `label`, names it. A consumer's `class` and `style` stay on the shell `<label>`, and every
- * other attribute, listener and ref lands on the `<input>`. The shell mirrors `size` as `data-size`,
- * and the control and the text carry `data-slot="control"` and `data-slot="label"`.
+ * other attribute, listener and ref lands on the `<input>`. The shell mirrors `size` as `data-size`.
+ * The control carries `data-slot="control"`, and after it comes the `data-slot="track"`, hidden from
+ * assistive technologies, with the `data-slot="thumb"` inside it, which the field recipe draws from
+ * the control's state. The text carries `data-slot="label"`.
  */
 export default function ISwitch({
 	id,
@@ -48,6 +50,9 @@ export default function ISwitch({
 				ariaDescribedby={ariaDescribedby}
 				ariaInvalid={ariaInvalid}
 			/>
+			<span data-slot="track" aria-hidden="true">
+				<span data-slot="thumb" />
+			</span>
 			<ISwitchLabelBase>{slots.default?.() ?? label}</ISwitchLabelBase>
 		</ISwitchBase>
 	);

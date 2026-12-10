@@ -12,8 +12,9 @@ import type { CheckboxProps } from "../types.ts";
  * falls through to the `<label>` and the field recipe's to the `<input>`. `checked` binds through to
  * the control, and `indeterminate` and `readonly` pass on as props. A consumer's `class` and `style`
  * stay on the `<label>`, and every other attribute, listener and ref lands on the `<input>`. The
- * `<label>` mirrors `size` as `data-size`, and the box and the text carry `data-slot="box"` and
- * `data-slot="label"`.
+ * `<label>` mirrors `size` as `data-size`. The box carries `data-slot="box"`, and after it comes the
+ * `data-slot="indicator"` SVG, hidden from assistive technologies, with both marks, which the field
+ * recipe shows one at a time. The text carries `data-slot="label"`.
  */
 export default function ICheckbox({
 	id,
@@ -52,6 +53,10 @@ export default function ICheckbox({
 				ariaInvalid={ariaInvalid}
 				v-model:checked={checked.value}
 			/>
+			<svg data-slot="indicator" viewBox="0 0 16 16" aria-hidden="true">
+				<path data-mark="check" d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+				<path data-mark="dash" d="M4 8h8" />
+			</svg>
 			<span class="checkbox-label" data-slot="label">
 				{slots.default?.() ?? label}
 			</span>

@@ -16,10 +16,11 @@ import IRadioGroup from "../styled/IRadioGroup.uf.tsx";
  * 2. **Legend** — The question the radios answer.
  * 3. **Hint** — Help that applies to every option, shown when `hint` is set.
  * 4. **Error** — What to fix, shown when `error` is set, which marks the group invalid.
- * 5. **Radio** — The `<label>` of one option, which holds its control and its text.
- * 6. **Control** — The native `<input type="radio">`, with the dot painted on it when it's checked.
- * 7. **Label** — The text that names the option.
- * 8. **Focus ring** — The outline the control draws when it has keyboard focus.
+ * 5. **Options** — The box that holds the radios, and lays them out in a column or a row.
+ * 6. **Radio** — The `<label>` of one option, which holds its control and its text.
+ * 7. **Control** — The native `<input type="radio">`, with the dot painted on it when it's checked.
+ * 8. **Label** — The text that names the option.
+ * 9. **Focus ring** — The outline the control draws when it has keyboard focus.
  *
  * @title Anatomy
  * @category Components/Forms/RadioGroup
@@ -48,6 +49,11 @@ export default function RadioGroupAnatomy() {
 			<span
 				aria-hidden="true"
 				class="_position:absolute _top:[3rem] _right:[2.5rem] _bottom:[3rem] _left:[2.5rem] _border-radius:md _outline-width:[1px] _outline-style:dashed _outline-color:text-weak _outline-offset:[8px]"
+			/>
+			{/* The options' box, which draws no border of its own: both radios and the gap between them. */}
+			<span
+				aria-hidden="true"
+				class="_position:absolute _right:[2.5rem] _bottom:[3rem] _left:[2.5rem] _height:[6rem] _border-radius:md _outline-width:[1px] _outline-style:dashed _outline-color:text-weak _outline-offset:[5px]"
 			/>
 			{/* The first radio's box, which draws no border of its own. */}
 			<span
@@ -103,9 +109,9 @@ export default function RadioGroupAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="5"
-				class="_position:absolute _bottom:[76px] _margin-bottom:[2.375rem] _right:[0.25rem] _display:flex _align-items:center"
+				class="_position:absolute _bottom:[5.375rem] _right:[0.25rem] _display:flex _align-items:center"
 			>
-				<span class="_width:[calc(1rem_-_2px)] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[calc(1rem_-_5px)] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					5
 				</span>
@@ -113,9 +119,9 @@ export default function RadioGroupAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="6"
-				class="_position:absolute _bottom:[0.5rem] _left:[3.125rem] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
+				class="_position:absolute _bottom:[76px] _margin-bottom:[2.375rem] _right:[0.25rem] _display:flex _align-items:center"
 			>
-				<span class="_width:[0] _height:[1.875rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[calc(1rem_-_2px)] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					6
 				</span>
@@ -123,9 +129,9 @@ export default function RadioGroupAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="7"
-				class="_position:absolute _bottom:[0.5rem] _left:[5.625rem] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
+				class="_position:absolute _bottom:[0.5rem] _left:[3.125rem] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
 			>
-				<span class="_width:[0] _height:[1.75rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[0] _height:[1.875rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					7
 				</span>
@@ -133,10 +139,20 @@ export default function RadioGroupAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="8"
+				class="_position:absolute _bottom:[0.5rem] _left:[5.625rem] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
+			>
+				<span class="_width:[0] _height:[1.75rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
+					8
+				</span>
+			</span>
+			<span
+				aria-hidden="true"
+				data-anatomy="9"
 				class="_position:absolute _bottom:[20px] _margin-bottom:[2.375rem] _left:[0.25rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
-					8
+					9
 				</span>
 				<span class="_width:[calc(1rem_-_3px)] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 			</span>

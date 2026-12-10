@@ -72,7 +72,7 @@ Each `examples/<Example>.example.uf.tsx` takes no props, and its default export 
 
 Each styled component also ships an anatomy example, `examples/<Name>Anatomy.example.uf.tsx`, and Open Components embeds it as the component's anatomy. It draws the component at a large size, in a state that shows every part, with a numbered marker on each part.
 
-The parts are the root, each `data-slot` the component renders in that state, and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Switch's thumb, is described in the part it's painted on.
+The parts are the root, each `data-slot` the component renders in that state, and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Radio's dot, is described in the part it's painted on.
 
 The doc comment lists the parts one per line, as ` * 1. **Name** — description`, numbered as the markers and before `@category`. Open Components copies that list, so the names and the order live here.
 

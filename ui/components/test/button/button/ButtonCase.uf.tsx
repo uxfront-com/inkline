@@ -11,6 +11,8 @@
 // - `link`: a button with an `href`, which renders a link, and takes the state props, before a
 //   search field that takes the focus a link gives up.
 // - `link-icons`: an icon-only link, and one with a leading and a trailing icon.
+// - `contract`: the Open Components contract's own example, a primary button that's loading,
+//   labelled "Save" by its slot, and nothing around it.
 //
 // It emits `click` with the button's id whenever one of them does.
 import { defineEmits, ref } from "@uxfront/unframework";
@@ -45,7 +47,8 @@ export default function ButtonCase({
 		| "inert"
 		| "saving"
 		| "link"
-		| "link-icons";
+		| "link-icons"
+		| "contract";
 }) {
 	const emit = defineEmits<{ click: [button: string]; submit: [] }>();
 	const saving = ref(false);
@@ -222,6 +225,10 @@ export default function ButtonCase({
 						}}
 					</IButton>
 				</div>
+			) : scenario === "contract" ? (
+				<IButton color="primary" loading={true}>
+					Save
+				</IButton>
 			) : scenario === "inert" ? (
 				<form aria-label="Post">
 					<IButton type="submit" label="Publish" color="primary" loading={true} />

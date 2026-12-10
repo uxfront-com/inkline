@@ -18,11 +18,10 @@
     <span data-slot="label">
       "Wait"
     </span>
-    <span aria-hidden="true" data-slot="spinner">
-      <svg viewBox="0 0 50 50">
-        <circle cx="25" cy="25" r="20"></circle>
-      </svg>
-    </span>
+    <svg aria-hidden="true" data-slot="spinner" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" data-slot="track" fill="none" opacity="0.25" r="6.5" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" data-slot="indicator" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+    </svg>
   </a>
 </div>
 <uf:teleported>

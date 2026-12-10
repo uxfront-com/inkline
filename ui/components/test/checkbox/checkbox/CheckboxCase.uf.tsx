@@ -8,6 +8,8 @@
 // style, a `click` listener and a ref, and a read-only box a `click` listener, and emits `native`
 // for each click those listeners hear. React's target can't pass a `change` listener through to a
 // component yet (UF1002), so `ui/react` and `ui/solid` test a consumer's `onChange` on their builds. With `mixed`, a button sets and clears `indeterminate`.
+// With `contract`, it renders the Open Components contract's own example, a required "terms" box
+// that's invalid and described by its error, labelled by its slot, and nothing around it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ICheckbox from "../../../src/components/checkbox/styled/ICheckbox.uf.tsx";
@@ -25,6 +27,7 @@ export default function CheckboxCase({
 	sizes = false,
 	rest = false,
 	mixed = false,
+	contract = false,
 }: {
 	initial?: boolean;
 	disabled?: boolean;
@@ -38,6 +41,7 @@ export default function CheckboxCase({
 	sizes?: boolean;
 	rest?: boolean;
 	mixed?: boolean;
+	contract?: boolean;
 }) {
 	const emit = defineEmits<{ change: [checked: boolean]; native: [event: string] }>();
 	const checked = ref(initial);
@@ -51,7 +55,11 @@ export default function CheckboxCase({
 
 	return (
 		<>
-			{invalid ? (
+			{contract ? (
+				<ICheckbox name="terms" required={true} ariaInvalid={true} ariaDescribedby="terms-error">
+					I agree to the terms
+				</ICheckbox>
+			) : invalid ? (
 				<div>
 					<ICheckbox
 						label="I agree to the terms"

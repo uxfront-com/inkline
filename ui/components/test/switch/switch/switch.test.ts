@@ -54,16 +54,21 @@ describeTargets("switch/switch", () => {
 		expect(view.emitted("change")).toEqual([[true], [false]]);
 	});
 
-	it("writes the model on Enter", { requires: ["interactivity"] }, async () => {
-		const view = await mountScenario(SwitchCase, "unchecked");
-		await view.expectParity("unchecked-3");
-		await view.user.focus(view.getByRole("switch", { name: "Accept" }));
-		await view.expectParity("focused");
-		await view.user.keyboard("{Enter}");
-		await view.expectParity("entered");
-		await expect.element(view.getByRole("switch", { name: "Accept" })).toBeChecked();
-		expect(view.emitted("change")).toEqual([[true]]);
-	});
+	it(
+		"switch/keyboard doesn't flip on Enter, as a native checkbox doesn't",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchCase, "unchecked");
+			await view.expectParity("unchecked-3");
+			await view.user.focus(view.getByRole("switch", { name: "Accept" }));
+			await view.expectParity("focused");
+			await view.user.keyboard("{Enter}");
+			await view.expectParity("entered");
+			await expect.element(view.getByRole("switch", { name: "Accept" })).not.toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("off");
+			expect(view.emitted("change")).toEqual([]);
+		},
+	);
 
 	it(
 		"marks a read-only control and keeps its value on a click, on Space and on Enter",
@@ -160,6 +165,23 @@ describeTargets("switch/switch", () => {
 		expect(root?.querySelector("[data-slot='label']")?.textContent).toBe("Medium");
 	});
 
+	it("switch/decorative-track renders the track after the control, with the thumb inside it, hidden from assistive technologies", async () => {
+		const view = await mountScenario(SwitchCase, "sizes");
+		await view.expectParity("sizes-2");
+		const control = view.getByRole("switch", { name: "Medium" }).element();
+		const root = control.closest("label") as HTMLElement;
+		const parts = [...root.querySelectorAll("[data-slot]")].map((part) =>
+			part.getAttribute("data-slot"),
+		);
+		expect(parts).toEqual(["control", "track", "thumb", "label"]);
+		const track = root.querySelector("[data-slot='track']");
+		expect(track?.localName).toBe("span");
+		expect(track?.getAttribute("aria-hidden")).toBe("true");
+		expect(track?.children).toHaveLength(1);
+		expect(track?.firstElementChild?.getAttribute("data-slot")).toBe("thumb");
+		expect(track?.firstElementChild?.localName).toBe("span");
+	});
+
 	it("switch sizes give each of the five its Open Components track, at 16px text", async () => {
 		const view = await mountScenario(SwitchCase, "sizes");
 		// The test page loads no styles, so the recipe's classes stand in for the track's size.
@@ -175,6 +197,8 @@ describeTargets("switch/switch", () => {
 			expect(control.closest("label")?.getAttribute("data-size"), name).toBe(size);
 			expect(control.classList, name).toContain(`_width:[${width}]`);
 			expect(control.classList, name).toContain(`_height:[${height}]`);
+			// The hook class the recipe draws the track's size from.
+			expect(control.classList, name).toContain(`-size-${size}`);
 		}
 	});
 
@@ -226,7 +250,7 @@ describeTargets("switch/switch", () => {
 	);
 
 	it(
-		"switch/control-attributes runs a consumer's keydown listener beside Enter, which still flips the switch",
+		"switch/control-attributes runs a consumer's keydown listener on Enter, which doesn't flip the switch",
 		{ requires: ["interactivity"] },
 		async () => {
 			const view = await mountScenario(SwitchCase, "rest");
@@ -235,14 +259,11 @@ describeTargets("switch/switch", () => {
 			await view.user.focus(control);
 			await view.user.keyboard("{Enter}");
 			await view.expectParity("rest-entered");
-			await expect.element(control).toBeChecked();
-			await expect.element(view.getByRole("status")).toHaveTextContent("on");
-			// Enter clicks the <input>, so the consumer's click listener hears it too.
-			expect(view.emitted("native")).toEqual(
-				expect.arrayContaining([["keydown Enter on input"], ["click on input"]]),
-			);
-			expect(view.emitted("native")).toHaveLength(2);
-			expect(view.emitted("change")).toEqual([[true]]);
+			await expect.element(control).not.toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("off");
+			// Enter clicks nothing, so the consumer's click listener hears nothing.
+			expect(view.emitted("native")).toEqual([["keydown Enter on input"]]);
+			expect(view.emitted("change")).toEqual([]);
 		},
 	);
 

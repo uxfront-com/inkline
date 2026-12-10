@@ -82,6 +82,22 @@ describeTargets("checkbox/checkbox-group", () => {
 		);
 	});
 
+	it("checkbox-group/composes-checkbox gives the select-all box and every option the Checkbox's indicator", async () => {
+		const view = await mountScenario(CheckboxGroupCase, "styled");
+		await view.expectParity("styled-2");
+		const boxes = [...view.container.querySelectorAll("fieldset label")];
+		expect(boxes).toHaveLength(4);
+		for (const box of boxes) {
+			const parts = [...box.querySelectorAll("[data-slot]")].map((part) =>
+				part.getAttribute("data-slot"),
+			);
+			expect(parts).toEqual(["box", "indicator", "label"]);
+			expect(box.querySelector("[data-slot='indicator']")?.getAttribute("aria-hidden")).toBe(
+				"true",
+			);
+		}
+	});
+
 	it("checkbox-group/data-attributes defaults to md and vertical", async () => {
 		const view = await mountScenario(CheckboxGroupCase, "default");
 		await view.expectParity("default-3");

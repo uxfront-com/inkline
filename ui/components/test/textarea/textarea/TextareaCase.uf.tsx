@@ -18,6 +18,8 @@
 //   button.
 // - `reset-cancelled`: a form with a bound "Bio" with a limit of 10, and a reset button, which
 //   cancels every reset, as a page that asks before it discards changes does when people say no.
+// - `contract`: the Open Components contract's own example, a "bio" with a limit of 160, described
+//   by a hint, and nothing around it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ITextarea from "../../../src/components/textarea/styled/ITextarea.uf.tsx";
@@ -49,7 +51,8 @@ export default function TextareaCase({
 		| "labelledby"
 		| "limit-no-id"
 		| "reset"
-		| "reset-cancelled";
+		| "reset-cancelled"
+		| "contract";
 }) {
 	const emit = defineEmits<{ input: [value: string]; native: [event: string]; submit: [] }>();
 	const value = ref(initial);
@@ -173,6 +176,8 @@ export default function TextareaCase({
 					<output>{value.value}</output>
 					<button type="reset">Clear</button>
 				</form>
+			) : scenario === "contract" ? (
+				<ITextarea id="bio" limit={160} ariaDescribedby="bio-hint" />
 			) : (
 				<div>
 					<label for="message">Message</label>

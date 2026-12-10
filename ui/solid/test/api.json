@@ -494,8 +494,7 @@
       "events": [
         "onChange",
         "onCheckedChange",
-        "onClick",
-        "onKeyDown"
+        "onClick"
       ],
       "attributes": true
     },
@@ -526,8 +525,7 @@
       "events": [
         "onChange",
         "onCheckedChange",
-        "onClick",
-        "onKeyDown"
+        "onClick"
       ],
       "attributes": true
     },

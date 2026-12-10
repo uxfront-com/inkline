@@ -1,0 +1,10 @@
+- switch "Extra small"
+- text: Extra small
+- switch "Small"
+- text: Small
+- switch "Medium"
+- text: Medium
+- switch "Large"
+- text: Large
+- switch "Extra large"
+- text: Extra large

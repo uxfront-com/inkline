@@ -1,5 +1,5 @@
 {
-	"description": "The styled input, its `value` model bound by a parent: in each state, with a consumer's attributes, listeners and ref, switching its type, with its leading, trailing and actions parts, invalid, at each size, in a form, pressed outside its control, and named each way.",
+	"description": "The styled input, its `value` model bound by a parent: in each state, with a consumer's attributes, listeners and ref, switching its type, with its leading, trailing and actions parts, invalid, at each size, in a form, pressed outside its control, named each way, and as the Open Components contract's example.",
 	"ssr": {
 		"empty": {
 			"props": {}
@@ -82,6 +82,11 @@
 		"labelledby": {
 			"props": {
 				"scenario": "labelledby"
+			}
+		},
+		"contract": {
+			"props": {
+				"scenario": "contract"
 			}
 		}
 	}

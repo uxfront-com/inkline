@@ -155,6 +155,22 @@ describeTargets("checkbox/checkbox", () => {
 		expect(root?.querySelector("[data-slot='label']")?.textContent).toBe("Medium");
 	});
 
+	it("checkbox/decorative-indicator renders the indicator between the box and the label, with both marks, hidden from assistive technologies", async () => {
+		const view = await mountScenario(CheckboxCase, "invalid");
+		await view.expectParity("invalid-2");
+		const control = view.getByRole("checkbox", { name: "I agree to the terms" }).element();
+		const root = control.closest("label") as HTMLElement;
+		const parts = [...root.querySelectorAll("[data-slot]")].map((part) =>
+			part.getAttribute("data-slot"),
+		);
+		expect(parts).toEqual(["box", "indicator", "label"]);
+		const indicator = root.querySelector("[data-slot='indicator']");
+		expect(indicator?.localName).toBe("svg");
+		expect(indicator?.getAttribute("aria-hidden")).toBe("true");
+		const marks = [...(indicator?.children ?? [])].map((mark) => mark.getAttribute("data-mark"));
+		expect(marks).toEqual(["check", "dash"]);
+	});
+
 	it("checkbox sizes give each of the five its box in rem", async () => {
 		const view = await mountScenario(CheckboxCase, "sizes");
 		// The test page loads no styles, so the recipe's classes stand in for the box's size.

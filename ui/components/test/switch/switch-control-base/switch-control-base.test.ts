@@ -54,16 +54,21 @@ describeTargets("switch/switch-control-base", () => {
 		expect(view.emitted("change")).toEqual([[true], [false]]);
 	});
 
-	it("writes the model on Enter", { requires: ["interactivity"] }, async () => {
-		const view = await mountScenario(SwitchControlCase, "unchecked");
-		await view.expectParity("unchecked-3");
-		await view.user.focus(view.getByRole("switch", { name: "Accept" }));
-		await view.expectParity("focused");
-		await view.user.keyboard("{Enter}");
-		await view.expectParity("entered");
-		await expect.element(view.getByRole("switch", { name: "Accept" })).toBeChecked();
-		expect(view.emitted("change")).toEqual([[true]]);
-	});
+	it(
+		"switch/keyboard doesn't flip on Enter, as a native checkbox doesn't",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mountScenario(SwitchControlCase, "unchecked");
+			await view.expectParity("unchecked-3");
+			await view.user.focus(view.getByRole("switch", { name: "Accept" }));
+			await view.expectParity("focused");
+			await view.user.keyboard("{Enter}");
+			await view.expectParity("entered");
+			await expect.element(view.getByRole("switch", { name: "Accept" })).not.toBeChecked();
+			await expect.element(view.getByRole("status")).toHaveTextContent("off");
+			expect(view.emitted("change")).toEqual([]);
+		},
+	);
 
 	it(
 		"marks a read-only control and keeps its value on a click, on Space and on Enter",
@@ -93,11 +98,12 @@ describeTargets("switch/switch-control-base", () => {
 		await expect.element(view.getByRole("switch", { name: "Accept" })).toBeDisabled();
 	});
 
-	it("announces its state with aria-checked", async () => {
+	it("switch/checked-state announces its state from the native checked state, with no aria-checked", async () => {
 		const view = await mountScenario(SwitchControlCase, "checked");
 		await view.expectParity("checked-2");
 		const control = view.getByRole("switch", { name: "Accept" });
-		await expect.element(control).toHaveAttribute("aria-checked", "true");
+		await expect.element(control).toBeChecked();
+		await expect.element(control).not.toHaveAttribute("aria-checked");
 		await expect.element(control).toHaveAttribute("name", "wifi");
 	});
 

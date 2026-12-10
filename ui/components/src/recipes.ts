@@ -16,7 +16,6 @@ export type RadioFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size
 export type RadioGroupRecipeProps = { orientation?: "vertical" | "horizontal"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type RadioRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
-export type SpinnerRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TextareaRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean; resize?: "none" | "vertical" | "horizontal" | "both"; autogrow?: "true" | "false" | boolean };

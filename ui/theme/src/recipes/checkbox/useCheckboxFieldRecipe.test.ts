@@ -31,10 +31,6 @@ function createInstance() {
 		"borderColor",
 		"borderRadius",
 		"backgroundColor",
-		"backgroundImage",
-		"backgroundRepeat",
-		"backgroundPosition",
-		"backgroundSize",
 		"cursor",
 		"transitionProperty",
 		"transitionDuration",
@@ -57,6 +53,8 @@ function createInstance() {
 	// when the recipe registers its utilities.
 	for (const name of [
 		"color.error",
+		"color.white",
+		"border-width.thin",
 		"font-size.xs",
 		"font-size.sm",
 		"font-size.md",
@@ -76,6 +74,49 @@ function createInstance() {
 	useContrastMoreModifier(s);
 	return s;
 }
+
+type Declarations = Record<string, unknown>;
+
+// A declaration's value as the recipe writes it: a token reference as `@name`, inside a `calc()` too.
+function written(value: unknown): string {
+	const node = value as { type?: string; name?: string; value?: Array<unknown> };
+	if (node?.type === "reference") {
+		return `@${node.name}`;
+	}
+	if (node?.type === "css") {
+		return (node.value ?? []).map(written).join("");
+	}
+	return String(value);
+}
+
+// The declarations of a rule the recipe's `setup` callback adds, by its selector, as it writes them.
+function rule(s: ReturnType<typeof createInstance>, query: string) {
+	const found = s.root.children.find(
+		(child) => child.type === "selector" && child.query === query,
+	) as { declarations: Declarations; children: Array<Declarations> } | undefined;
+	if (!found) {
+		throw new Error(`No rule for ${query}`);
+	}
+	return {
+		declarations: Object.fromEntries(
+			Object.entries(found.declarations).map(([key, value]) => [key, written(value)]),
+		),
+		children: found.children,
+	};
+}
+
+// The declarations a rule adds inside `@media (forced-colors: active)`.
+function forced(found: { children: Array<Declarations> }) {
+	return found.children.find(
+		(child) => child.identifier === "media" && child.rule === "(forced-colors: active)",
+	)?.declarations;
+}
+
+const indicator = '.checkbox [data-slot="indicator"]';
+const showCheck =
+	'.checkbox:has(.checkbox-field:checked:not(:indeterminate)) [data-slot="indicator"] > [data-mark="check"]';
+const showDash =
+	'.checkbox:has(.checkbox-field:indeterminate) [data-slot="indicator"] > [data-mark="dash"]';
 
 describe("useCheckboxFieldRecipe", () => {
 	it("should create a recipe with correct metadata", () => {
@@ -108,30 +149,38 @@ describe("useCheckboxFieldRecipe", () => {
 			borderWidth: "@border-width.thin",
 			borderStyle: "@border-style.solid",
 			cursor: "pointer",
-			backgroundRepeat: "no-repeat",
-			backgroundPosition: "center",
-			backgroundSize: "contain",
 		});
 	});
 
-	it("should fill the box with primary and paint an SVG mark when checked or indeterminate", () => {
+	it("should fill the box with primary when checked or indeterminate, and paint nothing on it", () => {
 		const s = createInstance();
 		const recipe = useCheckboxFieldRecipe(s);
 
-		const checked = recipe.base?.["&:checked"] as Record<string, string>;
-		expect(checked).toMatchObject({
-			backgroundColor: "@color.primary",
-			borderColor: "@color.primary",
-		});
-		expect(checked.backgroundImage).toContain("data:image/svg+xml");
-		expect(checked.backgroundImage).toContain("M3.5 8.5l3 3 6-6");
+		for (const state of ["&:checked", "&:indeterminate"]) {
+			expect(recipe.base?.[state]).toEqual({
+				backgroundColor: "@color.primary",
+				borderColor: "@color.primary",
+			});
+		}
+		expect(JSON.stringify(recipe)).not.toContain("backgroundImage");
+	});
 
-		const indeterminate = recipe.base?.["&:indeterminate"] as Record<string, string>;
-		expect(indeterminate).toMatchObject({
-			backgroundColor: "@color.primary",
-			borderColor: "@color.primary",
+	it("should draw the indicator's marks in white, over the box and inside its border, without taking a press", () => {
+		const s = createInstance();
+		useCheckboxFieldRecipe(s);
+
+		expect(rule(s, indicator).declarations).toEqual({
+			position: "absolute",
+			boxSizing: "border-box",
+			padding: "@border-width.thin",
+			pointerEvents: "none",
+			color: "@color.white",
+			fill: "none",
+			stroke: "currentColor",
+			strokeWidth: "2",
+			strokeLinecap: "round",
+			strokeLinejoin: "round",
 		});
-		expect(indeterminate.backgroundImage).toContain("M4 8h8");
 	});
 
 	it("should style focus-visible and disabled states", () => {
@@ -198,11 +247,22 @@ describe("useCheckboxFieldRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 3 compound variants", () => {
+		it("should have 3 color compound variants and a hook class per size", () => {
 			const s = createInstance();
 			const recipe = useCheckboxFieldRecipe(s);
 
-			expect(recipe.compoundVariants).toHaveLength(3);
+			expect(recipe.compoundVariants).toHaveLength(8);
+			expect(
+				recipe
+					.compoundVariants!.filter((cv) => cv.className)
+					.map((cv) => [cv.match.size, cv.className]),
+			).toEqual([
+				["xs", "-size-xs"],
+				["sm", "-size-sm"],
+				["md", "-size-md"],
+				["lg", "-size-lg"],
+				["xl", "-size-xl"],
+			]);
 		});
 
 		it("should set the neutral unchecked surface and re-assert the checked fill in dark mode", () => {
@@ -262,7 +322,8 @@ describe("useCheckboxFieldRecipe", () => {
 			});
 
 			expect(Object.keys(recipe.variants!.color)).toEqual(["neutral"]);
-			expect(recipe.compoundVariants).toHaveLength(1);
+			// The neutral surface, and the five size hook classes.
+			expect(recipe.compoundVariants).toHaveLength(6);
 		});
 
 		it("should adjust default variants when filtered out", () => {
@@ -294,7 +355,8 @@ describe("useCheckboxFieldRecipe", () => {
 				...Object.values(recipe.variants!).flatMap((axis) =>
 					Object.values(axis).flatMap((value) => allKeys(value as Block)),
 				),
-				...recipe.compoundVariants!.flatMap((cv) => allKeys(cv.css as Block)),
+				// The size hook classes have no styles.
+				...recipe.compoundVariants!.flatMap((cv) => (cv.css ? allKeys(cv.css as Block) : [])),
 			];
 		}
 
@@ -310,15 +372,27 @@ describe("useCheckboxFieldRecipe", () => {
 			});
 		});
 
-		it("checkbox/distinct-marks paints a check when checked and a dash when indeterminate", () => {
+		it("checkbox/distinct-marks shows the check when checked and the dash when indeterminate, one at a time", () => {
+			const s = createInstance();
+			useCheckboxFieldRecipe(s);
+
+			expect(rule(s, `${indicator} > [data-mark]`).declarations).toEqual({ display: "none" });
+			// The dash wins over the check, as on a native checkbox.
+			expect(rule(s, `${showCheck}, ${showDash}`).declarations).toEqual({ display: "inline" });
+		});
+
+		it("checkbox/stable-size gives the indicator the box's size and offset at every size", () => {
 			const s = createInstance();
 			const recipe = useCheckboxFieldRecipe(s);
 
-			const checked = recipe.base?.["&:checked"] as Block;
-			const indeterminate = recipe.base?.["&:indeterminate"] as Block;
-			expect(checked.backgroundImage).toContain("M3.5 8.5l3 3 6-6");
-			expect(indeterminate.backgroundImage).toContain("M4 8h8");
-			expect(checked.backgroundImage).not.toBe(indeterminate.backgroundImage);
+			for (const [size, box] of Object.entries(recipe.variants!.size) as Array<[string, Block]>) {
+				const { width, height, marginBlock } = box;
+				expect(
+					rule(s, `.checkbox:has(.checkbox-field.-size-${size}) [data-slot="indicator"]`)
+						.declarations,
+					size,
+				).toEqual({ width, height, marginBlock });
+			}
 		});
 
 		it("checkbox/resizable sizes the box in rem", () => {
@@ -419,27 +493,22 @@ describe("useCheckboxFieldRecipe", () => {
 			const recipe = useCheckboxFieldRecipe(s);
 			const base = recipe.base as Record<string, Block>;
 
-			// The outlined marks: a black stroke under the white one, on the same path.
-			const outlinedCheck = expect.stringMatching(
-				/M3\.5 8\.5l3 3 6-6' stroke='black'.*M3\.5 8\.5l3 3 6-6' stroke='white'/,
-			);
-			const outlinedDash = expect.stringMatching(/M4 8h8' stroke='black'.*M4 8h8' stroke='white'/);
 			const gray = { backgroundColor: "GrayText", borderColor: "GrayText" };
 
 			expect(base["&:forced-colors:checked"]).toEqual({
 				backgroundColor: "Highlight",
 				borderColor: "Highlight",
-				backgroundImage: outlinedCheck,
 			});
-			expect(base["&:forced-colors:checked"]?.backgroundImage).not.toContain("M4 8h8");
 			expect(base["&:forced-colors:indeterminate"]).toEqual({
 				backgroundColor: "Highlight",
 				borderColor: "Highlight",
-				backgroundImage: outlinedDash,
 			});
-			expect(base["&:forced-colors:indeterminate"]?.backgroundImage).not.toContain(
-				"M3.5 8.5l3 3 6-6",
-			);
+			// The marks take the text color that goes on `Highlight`, and `Canvas` on a disabled
+			// box's `GrayText`.
+			expect(forced(rule(s, indicator))).toEqual({ color: "HighlightText" });
+			expect(
+				forced(rule(s, '.checkbox:has(.checkbox-field:disabled) [data-slot="indicator"]')),
+			).toEqual({ color: "Canvas" });
 			expect(base["&:forced-colors:focus-visible"]).toEqual({
 				outlineColor: "Highlight",
 			});
@@ -487,10 +556,14 @@ describe("useCheckboxFieldRecipe", () => {
 			});
 		});
 
-		it("checkbox/mirrors-in-rtl uses only block-axis spacing on the box", () => {
+		it("checkbox/mirrors-in-rtl uses only block-axis spacing on the box and its indicator", () => {
 			const s = createInstance();
 			const recipe = useCheckboxFieldRecipe(s);
 
+			// The indicator sets no inset, so it sits where the box starts, in either direction.
+			for (const property of ["top", "right", "bottom", "left", "inset", "insetInlineStart"]) {
+				expect(rule(s, indicator).declarations).not.toHaveProperty(property);
+			}
 			for (const size of Object.values(recipe.variants!.size) as Array<Block>) {
 				for (const property of [
 					"marginLeft",
