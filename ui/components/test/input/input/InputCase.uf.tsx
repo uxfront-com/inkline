@@ -20,6 +20,8 @@
 //   a point of its own.
 // - `label`, `aria-label`, `labelledby`: an input named only by a label with text, an `ariaLabel`
 //   or an `aria-labelledby`.
+// - `contract`: the Open Components contract's own example, an "email" input with an error, and
+//   nothing around it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import IButton from "../../../src/components/button/styled/IButton.uf.tsx";
@@ -51,7 +53,8 @@ export default function InputCase({
 		| "press"
 		| "label"
 		| "aria-label"
-		| "labelledby";
+		| "labelledby"
+		| "contract";
 }) {
 	const emit = defineEmits<{
 		input: [value: string];
@@ -239,6 +242,14 @@ export default function InputCase({
 					<p id="named-heading">Name</p>
 					<IInput aria-labelledby="named-heading" />
 				</div>
+			) : scenario === "contract" ? (
+				<IInput
+					id="email"
+					type="email"
+					autocomplete="email"
+					ariaInvalid={true}
+					ariaDescribedby="email-error"
+				/>
 			) : (
 				<div>
 					<label>
