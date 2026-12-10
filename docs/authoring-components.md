@@ -114,6 +114,27 @@ export default function BadgeSizes() {
 }
 ```
 
+### Anatomy examples
+
+Each styled component ships an anatomy example as well, `examples/<Name>Anatomy.example.uf.tsx`. Open Components embeds it as the component's anatomy. It renders the component at `lg` or `xl`, in a state that shows every part, like a Button with an icon on each side.
+
+The parts are the root, each `data-slot` the component renders and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Checkbox's check, is described in the part it's painted on.
+
+The component sits in a stage, a `<div inert>` with `_position:relative` and padding around it for the numbers. `inert` keeps the diagram out of the tab order. Each part gets a marker: a `<span aria-hidden="true" data-anatomy="<n>">` placed over the stage, with a numbered dot and a 1px line that ends on the part.
+
+Draw the dots and the lines with borders as well as fills, in the `text` token. They then show in dark mode and in forced colors mode.
+
+Focusing the control on load would take focus from the page. Draw the focus ring with outline utilities that match the recipe's instead, and name the recipe lines it mirrors in a comment. A root with no border of its own, like a `<label>` or a `<fieldset>`, gets a dashed outline 8px out. That gives its marker an edge to point at.
+
+The doc comment lists the parts one per line, as ` * 1. **Name** — description`, numbered as the markers and before `@category`. Open Components copies that list, so the names and the order live here. `pnpm test:recipes` checks that every styled component has an anatomy example, or a reason in `NO_ANATOMY` in `ui/components/scripts/examples.test.ts`. It also checks that the list and the markers both count from 1 to n.
+
+Font sizes grow with the viewport, and a part's place moves with its lines of text. Set the stage's font size to the component's, and place a marker by a line of text in `em`: a line is `1.5em` tall. Two Styleframe gaps catch people out here:
+
+- A `+` in a bracket value isn't escaped in the class's selector, and `_top:[calc(1rem_+_2px)]` never matches. Write the sum out, as a difference, or as a margin added to the offset.
+- The `_translate-x` and `_translate-y` utilities set a `transform` that reads variables nothing defines. They do nothing, so center a marker with a negative margin of half its dot.
+
+[`ButtonAnatomy`](../ui/components/src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model to copy.
+
 ## Testing
 
 Each component has a case under `ui/components/test/<name>/<case>/`, which `pnpm test:targets` runs on every target with `@unframework.dev/testing`. A case holds:

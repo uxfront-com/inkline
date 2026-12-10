@@ -44,7 +44,7 @@ pnpm build          # scripts/styleframe-types.ts, then unframework build and sc
 pnpm dev            # unframework preview: every example and component on every target
 pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
 pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -69,6 +69,14 @@ pnpm visual --target react                         # one target's examples, comp
 ## Examples and the preview
 
 Each `examples/<Example>.example.uf.tsx` takes no props, and its default export carries a doc comment with the family's category, like `/** @category Components/Actions/Button */`. The preview groups the examples by it, and takes each title from the file name without the family's name, so `ButtonColors` is `Colors`. An example lays itself out with Styleframe's utility classes, never an inline `style`: `docs/authoring-components.md`, "Examples", has the rule. The comment's text, if any, is the description the preview shows, and `@title` and `@order` override the title and the place in the list. Unframework's [preview page](https://unframework.dev/docs/tooling/preview) has the rules.
+
+Each styled component also ships an anatomy example, `examples/<Name>Anatomy.example.uf.tsx`, and Open Components embeds it as the component's anatomy. It draws the component at a large size, in a state that shows every part, with a numbered marker on each part.
+
+The parts are the root, each `data-slot` the component renders in that state, and the focus ring where the recipe draws one. A piece the recipe paints without an element, like the Switch's thumb, is described in the part it's painted on.
+
+The doc comment lists the parts one per line, as ` * 1. **Name** — description`, numbered as the markers and before `@category`. Open Components copies that list, so the names and the order live here.
+
+`pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), or when the list and the markers don't both count from 1 to n. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
 
 `pnpm preview:build` writes the preview as a static site to `preview/`, and `pnpm preview:build:<framework>` writes one framework's preview, built with `--target <framework>`, to `preview-<framework>/`. Git ignores both. Cloudflare Workers Builds deploys each to a Worker of its own, from the Git repository, and gives each pull request a preview URL on every Worker:
 
@@ -103,7 +111,7 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## When you add a component
 
-1. Create `src/components/<name>/` with its `types.ts`, `headless/`, `styled/` and `examples/`. The barrel split ships a component only from a `styled/` or `headless/` directory.
+1. Create `src/components/<name>/` with its `types.ts`, `headless/`, `styled/` and `examples/`, and a `<Name>Anatomy` example for each styled component, as "Examples and the preview" says. The barrel split ships a component only from a `styled/` or `headless/` directory.
 2. Add a case under `test/<name>/` for each component, with a harness parent where a slot or a model needs one. A harness parent never takes a component's file name.
 3. Add the component to each framework package's `test/api.json` with `pnpm api:update`, after a build, and add a changeset for the seven packages.
 
