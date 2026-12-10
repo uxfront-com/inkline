@@ -73,6 +73,8 @@ catalog:
   "@vitest/browser-playwright": 5.1.2
   "@vitest/coverage-v8": 5.1.2
   "@vueuse/core": ^15.1.0
+  ajv: ^8.20.0
+  ajv-formats: ^3.0.1
   astro: ^7.4.13
   babel-plugin-react-compiler: ^1.0.0
   culori: ^4.0.2
@@ -97,6 +99,7 @@ catalog:
   vite-plugin-solid: ^2.11.17
   vitest: 5.1.2
   vue: ^3.5.46
+  yaml: ^2.9.1
   zone.js: ^0.16.3
 
 # TS6 holdout catalog. TypeScript 7's native compiler drops the classic
