@@ -3,12 +3,12 @@ import { defineModel, isDev, onMounted, ref, useTemplateRef, watch } from "@uxfr
 import type { SwitchControlBaseProps } from "../types.ts";
 
 // The native toggle: an `<input type="checkbox">`, which `.switch-field` lays, invisible, over the
-// styled Switch's track. `role="switch"` and `aria-checked` announce it as a switch. The browser
-// toggles it on Space, and the keydown handler clicks it on Enter, to complete the APG switch's
-// keyboard map.
+// styled Switch's track. `role="switch"` announces it as a switch that's on or off, from the
+// checkbox's own checked state. The browser toggles it on Space, and Enter doesn't toggle it, as on
+// a native checkbox.
 //
 // Read-only: a click handler cancels the click while the element carries `aria-readonly`. A pointer
-// click, Space and Enter all toggle through a click, so one guard covers them, and a cancelled
+// click and Space both toggle through a click, so one guard covers them, and a cancelled
 // click fires no `change`. Focus and form submission still work, unlike `disabled`. The handler
 // reads only the element, so Qwik can run it synchronously. React fires its `change` from the click
 // itself, though, before the click is cancelled, so the box binds a local `state`, which writes the
@@ -74,7 +74,6 @@ export default function ISwitchControlBase({
 			name={name}
 			value={value}
 			v-model={state.value}
-			aria-checked={state.value ? "true" : "false"}
 			aria-readonly={readonly ? "true" : undefined}
 			aria-label={ariaLabel}
 			aria-describedby={ariaDescribedby}
@@ -84,9 +83,6 @@ export default function ISwitchControlBase({
 				if ((event.currentTarget as HTMLElement).getAttribute("aria-readonly") === "true") {
 					event.preventDefault();
 				}
-			}}
-			onKeydown={(event: KeyboardEvent) => {
-				if (event.key === "Enter") (event.currentTarget as HTMLInputElement).click();
 			}}
 		/>
 	);

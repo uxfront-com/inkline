@@ -6,26 +6,20 @@
       "dom": [
         "<div>",
         "  <label>",
-        "    <input aria-checked=\"true\" data-slot=\"control\" id=\"wifi\" name=\"wifi\" role=\"switch\" type=\"checkbox\" uf:checked=\"true\" uf:focused=\"\" uf:indeterminate=\"false\" value=\"on\">",
+        "    <input data-slot=\"control\" id=\"wifi\" name=\"wifi\" role=\"switch\" type=\"checkbox\" uf:checked=\"false\" uf:focused=\"\" uf:indeterminate=\"false\" value=\"on\">",
         "    \"Accept\"",
         "  </label>",
         "  <output>",
-        "    \"on\"",
+        "    \"off\"",
         "  </output>",
         "</div>"
       ],
       "aria": [
-        "- switch \"Accept\" [checked]",
+        "- switch \"Accept\"",
         "- text: Accept",
-        "- status: \"on\""
+        "- status: \"off\""
       ],
-      "events": {
-        "change": [
-          [
-            true
-          ]
-        ]
-      }
+      "events": {}
     }
   ]
 }

@@ -29,7 +29,7 @@ Here's the styled Switch, in each of its states:
 | Headless | [`ISwitchBase`, `ISwitchControlBase` and `ISwitchLabelBase`](/docs/components/switch/headless), from `@inkline/<framework>/headless` |
 | Recipes  | [`useSwitchRecipe()` and `useSwitchFieldRecipe()`](/docs/components/switch/recipe), from `@inkline/theme`                            |
 | Element  | `<input type="checkbox" role="switch">` inside a `<label>`                                                                           |
-| Keyboard | The `Space` and `Enter` keys flip it                                                                                                 |
+| Keyboard | The `Space` key flips it, and `Enter` doesn't                                                                                        |
 | Colors   | `neutral`, the default, `light` and `dark`                                                                                           |
 | Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                         |
 | States   | Off, on, disabled, read-only and invalid                                                                                             |

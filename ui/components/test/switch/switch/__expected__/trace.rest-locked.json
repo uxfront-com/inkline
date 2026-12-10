@@ -6,7 +6,7 @@
       "dom": [
         "<div>",
         "  <label class=\"_align-items:[center] _any-pointer-coarse:min-height:[2.75rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _min-height:[1.5rem] _position:[relative] _user-select:[none] switch wide\" data-size=\"md\" style=\"margin-top: 4px;\">",
-        "    <input aria-checked=\"false\" class=\"-color-neutral -size-md _-webkit-appearance:[none] _appearance:[none] _aria-readonly:cursor:[default] _bottom:[0] _box-sizing:[border-box] _cursor:[pointer] _disabled:cursor:[not-allowed] _height:[1.25rem] _inset-inline-start:[0] _margin-block:[auto] _opacity:[0] _position:[absolute] _top:[0] _width:[2.25rem] switch-field\" data-slot=\"control\" data-test=\"wifi\" role=\"switch\" title=\"Joins known networks\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\" value=\"on\">",
+        "    <input class=\"-color-neutral -size-md _-webkit-appearance:[none] _appearance:[none] _aria-readonly:cursor:[default] _bottom:[0] _box-sizing:[border-box] _cursor:[pointer] _disabled:cursor:[not-allowed] _height:[1.25rem] _inset-inline-start:[0] _margin-block:[auto] _opacity:[0] _position:[absolute] _top:[0] _width:[2.25rem] switch-field\" data-slot=\"control\" data-test=\"wifi\" role=\"switch\" title=\"Joins known networks\" type=\"checkbox\" uf:checked=\"false\" uf:indeterminate=\"false\" value=\"on\">",
         "    <span aria-hidden=\"true\" data-slot=\"track\">",
         "      <span data-slot=\"thumb\"></span>",
         "    </span>",
@@ -15,7 +15,7 @@
         "    </span>",
         "  </label>",
         "  <label class=\"_align-items:[center] _any-pointer-coarse:min-height:[2.75rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _min-height:[1.5rem] _position:[relative] _user-select:[none] switch\" data-size=\"md\">",
-        "    <input aria-checked=\"true\" aria-readonly=\"true\" class=\"-color-neutral -size-md _-webkit-appearance:[none] _appearance:[none] _aria-readonly:cursor:[default] _bottom:[0] _box-sizing:[border-box] _cursor:[pointer] _disabled:cursor:[not-allowed] _height:[1.25rem] _inset-inline-start:[0] _margin-block:[auto] _opacity:[0] _position:[absolute] _top:[0] _width:[2.25rem] switch-field\" data-slot=\"control\" role=\"switch\" type=\"checkbox\" uf:checked=\"true\" uf:focused=\"\" uf:indeterminate=\"false\" value=\"on\">",
+        "    <input aria-readonly=\"true\" class=\"-color-neutral -size-md _-webkit-appearance:[none] _appearance:[none] _aria-readonly:cursor:[default] _bottom:[0] _box-sizing:[border-box] _cursor:[pointer] _disabled:cursor:[not-allowed] _height:[1.25rem] _inset-inline-start:[0] _margin-block:[auto] _opacity:[0] _position:[absolute] _top:[0] _width:[2.25rem] switch-field\" data-slot=\"control\" role=\"switch\" type=\"checkbox\" uf:checked=\"true\" uf:focused=\"\" uf:indeterminate=\"false\" value=\"on\">",
         "    <span aria-hidden=\"true\" data-slot=\"track\">",
         "      <span data-slot=\"thumb\"></span>",
         "    </span>",
