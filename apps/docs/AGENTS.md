@@ -38,11 +38,12 @@ apps/docs/
 ├── server/
 │   ├── routes/sitemap.xml.ts # the homepage, the landing pages, then getDocsSitemapEntries(),
 │   │                         # each dated by Git
-│   ├── middleware/raw-markdown.ts  # /raw/<path>.md from each page's source; the layer
-│   │                               # serves the /raw/docs/<framework>/… twins from it
-│   └── lib/                  # headers, docs, raw, git (lastModified())
+│   ├── middleware/raw-markdown.ts  # /raw/<path>.md from each page's source, and
+│   │                               # /raw/docs/<framework>/… with that framework's examples
+│   └── lib/                  # headers, docs, raw (rawPage()), git (lastModified())
 ├── test/                     # brand palette, embed helpers, embedded example ids, versions,
-│                             # frameworks, git, mark; site.build.test.ts after generate
+│                             # frameworks, git, mark, raw copies, the Button's contract and
+│                             # its page's snippets; site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
     └── docs/
@@ -61,7 +62,7 @@ apps/docs/
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, color mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The moved pages' redirects in `nuxt.config.ts`, from `app/data/moved-pages.ts`, are local too. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The moved pages' redirects in `nuxt.config.ts`, from `app/data/moved-pages.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
 - **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
@@ -109,7 +110,7 @@ Each section folder has a `.navigation.yml` with its sidebar title and icon. The
 
 Give links between pages a path without a framework, like `/docs/getting-started/theming`: the layer puts them under the page's framework, and so does `DOCS_URL` in `docsTheme.headerLinks`. Links outside the docs shell, like the homepage's, take their URL from `docsPath("/getting-started")`, which gives the first framework there. Keep content folders from sharing a name with a framework, and keep every other top-level page off a framework's name, since `/<framework>` is its landing page.
 
-Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, the same file, which Docus's "Copy page" fetches. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
+Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, which Docus's "Copy page" fetches. That one keeps only its framework's slot of each `::framework-switcher`, without the switcher's lines. Where a switcher has no slot for it, it keeps the first framework the switcher covers, under the line the HTML page shows, like "Not available for Svelte, showing React." In both, a link to a docs page points at that page's raw copy, with its anchor. `server/middleware/raw-markdown.ts` serves both, ahead of the layer's handler, which serves the whole page at the framework path. The `llms` block in `nuxt.config.ts` adds a note on asking for one framework's copy, and a Contracts section that lists each component's contract, like the Button's in `public/raw/docs/components/button.yaml`. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
 
 ### Component pages
 

@@ -31,7 +31,10 @@
 	"devDependencies": {
 		"@uxfront/site-checks": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
+		"ajv": "catalog:",
+		"ajv-formats": "catalog:",
 		"typescript": "catalog:ts6",
-		"vitest": "catalog:"
+		"vitest": "catalog:",
+		"yaml": "catalog:"
 	}
 }

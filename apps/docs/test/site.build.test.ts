@@ -541,21 +541,55 @@ describe("markdown twins", () => {
 			return existsSync(full) && statSync(full).isFile();
 		});
 
-	it("builds every same-site URL in llms.txt", () => {
-		const urls = [...read("llms.txt").matchAll(/\]\(((?:https:\/\/inkline\.io)?\/[^)\s]*)\)/g)].map(
-			(match) => match[1]!.replace(SITE_URL, ""),
+	// Every markdown link to this site in `text`, as a path, with its anchor.
+	const sameSiteUrls = (text: string) =>
+		[...text.matchAll(/\]\(((?:https:\/\/inkline\.io)?\/[^)\s]*)\)/g)].map((match) =>
+			match[1]!.replace(SITE_URL, ""),
 		);
-		expect(urls.length).toBeGreaterThan(0);
-		expect(urls.filter((url) => !resolves(url))).toEqual([]);
+	const unresolved = (text: string) =>
+		sameSiteUrls(text).filter((url) => !resolves(url.split("#")[0]!));
+
+	it("builds every same-site URL in llms.txt", () => {
+		expect(sameSiteUrls(read("llms.txt")).length).toBeGreaterThan(0);
+		expect(unresolved(read("llms.txt"))).toEqual([]);
 	});
 
-	it("serves the same markdown at the neutral and the framework path", () => {
-		const neutral = read("raw/docs/components/button/styled.md");
-		expect(neutral).toContain("@inkline/react");
-		expect(neutral).toContain("@inkline/astro");
-		for (const framework of FRAMEWORKS) {
-			expect(read(`raw/docs/${framework}/components/button/styled.md`)).toBe(neutral);
+	it("keeps only React's examples in React's copy, without the switchers' lines", () => {
+		const react = read("raw/docs/react/components/button/styled.md");
+		expect(react).toContain("@inkline/react");
+		for (const framework of FRAMEWORKS.filter((framework) => framework !== "react")) {
+			expect(react).not.toContain(`@inkline/${framework}`);
 		}
+		expect(react).not.toMatch(/^:+framework-switcher/m);
+		expect(react).not.toMatch(new RegExp(`^#(${FRAMEWORKS.join("|")})\\s*$`, "m"));
+	});
+
+	it("keeps every framework's examples in the neutral copy", () => {
+		const neutral = read("raw/docs/components/button/styled.md");
+		for (const framework of FRAMEWORKS) {
+			expect(neutral).toContain(`@inkline/${framework}`);
+		}
+	});
+
+	it.each(["raw/docs/components/button/styled.md", "raw/docs/react/components/button/styled.md"])(
+		"links %s only to built files",
+		(file) => {
+			expect(sameSiteUrls(read(file)).length).toBeGreaterThan(0);
+			expect(unresolved(read(file))).toEqual([]);
+		},
+	);
+
+	it("shows the first framework a switcher covers, with the layer's note, where a page misses one", () => {
+		const badge = read("raw/docs/svelte/recipes/badge.md");
+		expect(badge).toContain("src/components/Badge.tsx");
+		expect(badge).toContain("Not available for Svelte, showing React.");
+	});
+
+	it("builds the Button's contract, and llms.txt lists it and says how to ask for one framework", () => {
+		expect(existsSync(join(output, "raw/docs/components/button.yaml"))).toBe(true);
+		const llms = read("llms.txt");
+		expect(llms).toContain(`(${SITE_URL}/raw/docs/components/button.yaml)`);
+		expect(llms).toContain("/raw/docs/<framework>/<page>.md");
 	});
 });
 
