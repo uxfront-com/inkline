@@ -62,8 +62,8 @@ one lays out each label and its text, and one draws the circle on each radio.
 
 The styled Radio Group renders the three headless parts and hands them the
 classes the recipes pick for your color, size and orientation. It adds the
-`options` prop, which renders one radio for each option, and a `value` that
-holds the answer. It also adds the `color`, `size` and `orientation` props,
+`options` prop, which renders one radio for each option in an `options` box,
+and a `value` that holds the answer. It also adds the `color`, `size` and `orientation` props,
 with `neutral`, `md` and `vertical` as their defaults, and the data attributes
 your CSS can read.
 

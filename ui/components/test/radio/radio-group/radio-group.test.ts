@@ -79,11 +79,22 @@ describeTargets("radio/radio-group", () => {
 		},
 	);
 
-	it("disables every option", async () => {
+	it("disables every option through its fieldset, and dims each one", async () => {
 		const view = await mountScenario(RadioGroupCase, "disabled");
 		await view.expectParity("disabled");
 		await expect.element(view.getByRole("radio", { name: "Apple" })).toBeDisabled();
 		await expect.element(view.getByRole("radio", { name: "Pear" })).toBeDisabled();
+		// The disabled `<fieldset>` disables the radios, so only an option's own `disabled` is on its
+		// radio. The radio recipes style `:disabled`, which a radio in a disabled fieldset matches.
+		for (const name of ["Apple", "Pear", "fig"]) {
+			const control = view.getByRole("radio", { name }).element();
+			expect(control.hasAttribute("disabled"), name).toBe(false);
+			expect(control.matches(".radio-field:disabled"), name).toBe(true);
+			expect(control.closest("label")?.matches(".radio:has(.radio-field:disabled)"), name).toBe(
+				true,
+			);
+		}
+		expect(view.getByRole("radio", { name: "Plum" }).element().hasAttribute("disabled")).toBe(true);
 	});
 
 	it("passes its description to the radiogroup", async () => {
@@ -176,6 +187,16 @@ describeTargets("radio/radio-group", () => {
 		expect(group.querySelector(":scope > [data-slot='error']")?.textContent).toBe(
 			"Choose a fruit.",
 		);
+		// The radios sit in an `options` box of their own, after the legend, hint and error.
+		expect(Array.from(group.children, (part) => part.getAttribute("data-slot"))).toEqual([
+			"legend",
+			"hint",
+			"error",
+			"options",
+		]);
+		const options = group.querySelector(":scope > [data-slot='options']");
+		expect(options?.tagName).toBe("DIV");
+		expect(options?.querySelectorAll("[data-slot='radio']")).toHaveLength(4);
 		const control = view.getByRole("radio", { name: "Apple" }).element();
 		expect(control.getAttribute("data-slot")).toBe("control");
 		const row = control.closest("label");
@@ -234,7 +255,7 @@ describeTargets("radio/radio-group", () => {
 		},
 	);
 
-	it("renders its default slot after the radios, inside the fieldset", async () => {
+	it("renders its default slot after the radios, inside the options", async () => {
 		const view = await mountScenario(RadioGroupCase, "extra");
 		await view.expectParity("extra");
 		const group = view.getByRole("radiogroup", { name: "Fruit" }).element();
@@ -242,6 +263,7 @@ describeTargets("radio/radio-group", () => {
 			(p) => p.textContent === "Pick what's in season.",
 		) as HTMLElement;
 		expect(extra).toBeDefined();
+		expect(extra.parentElement?.getAttribute("data-slot")).toBe("options");
 		const fig = view.getByRole("radio", { name: "fig" }).element();
 		expect(fig.compareDocumentPosition(extra) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});

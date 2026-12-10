@@ -32,6 +32,7 @@ describe("useRadioGroupRecipe", () => {
 
 		expect(recipe.base).toEqual({
 			display: "flex",
+			flexDirection: "column",
 			minWidth: "0",
 			margin: "0",
 			padding: "0",
@@ -46,14 +47,8 @@ describe("useRadioGroupRecipe", () => {
 			const recipe = useRadioGroupRecipe(s);
 
 			expect(Object.keys(recipe.variants!.orientation)).toEqual(["vertical", "horizontal"]);
-			expect(recipe.variants!.orientation.vertical).toEqual({
-				flexDirection: "column",
-			});
-			expect(recipe.variants!.orientation.horizontal).toEqual({
-				flexDirection: "row",
-				flexWrap: "wrap",
-				alignItems: "center",
-			});
+			expect(recipe.variants!.orientation.vertical).toEqual({});
+			expect(recipe.variants!.orientation.horizontal).toEqual({});
 		});
 
 		it("should have size variants with correct styles", () => {
@@ -86,11 +81,39 @@ describe("useRadioGroupRecipe", () => {
 		});
 	});
 
-	it("should not define compound variants", () => {
+	it("should mark the horizontal orientation with a class", () => {
 		const s = createInstance();
 		const recipe = useRadioGroupRecipe(s);
 
-		expect(recipe.compoundVariants ?? []).toHaveLength(0);
+		expect(recipe.compoundVariants).toEqual([
+			{ match: { orientation: "horizontal" }, className: "-orientation-horizontal" },
+		]);
+	});
+
+	it("lays the options out in the group's orientation, below the hint and error", () => {
+		const s = createInstance();
+		useRadioGroupRecipe(s);
+
+		const query = (q: string) =>
+			s.root.children.find(
+				(child) => child.type === "selector" && (child as { query?: string }).query === q,
+			) as { declarations: Record<string, unknown> } | undefined;
+		expect(query('.radio-group > [data-slot="options"]')?.declarations).toEqual({
+			display: "flex",
+			flexDirection: "column",
+			gap: "inherit",
+		});
+		expect(
+			query('.radio-group.-orientation-horizontal > [data-slot="options"]')?.declarations,
+		).toEqual({
+			flexDirection: "row",
+			flexWrap: "wrap",
+			alignItems: "center",
+		});
+		// The hint and error need no line of their own: they sit outside the row.
+		expect(
+			query('.radio-group > [data-slot="hint"], .radio-group > [data-slot="error"]')?.declarations,
+		).not.toHaveProperty("flexBasis");
 	});
 
 	describe("config overrides", () => {
@@ -167,12 +190,13 @@ describe("Open Components rules", () => {
 	}
 
 	// Every declaration block of the three recipes: base, variant values and
-	// compound variants, with their nested modifier blocks.
+	// compound variants, with their nested modifier blocks. A compound variant
+	// that only adds a marker class has no block.
 	function blocks(all: ReturnType<typeof createAll>) {
 		return [all.radio, all.field, all.group].flatMap((recipe) => [
 			recipe.base as Block,
 			...Object.values(recipe.variants ?? {}).flatMap((axis) => Object.values<Block>(axis)),
-			...(recipe.compoundVariants ?? []).map((cv) => cv.css as Block),
+			...(recipe.compoundVariants ?? []).flatMap((cv) => (cv.css ? [cv.css as Block] : [])),
 		]);
 	}
 
