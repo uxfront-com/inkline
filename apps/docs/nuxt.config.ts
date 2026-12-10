@@ -9,6 +9,9 @@ import { SECURITY_HEADERS } from "./server/lib/headers";
 
 const SITE_URL = "https://inkline.io";
 
+// The frameworks' URL segments, in the order of `docsTheme.frameworks`.
+const FRAMEWORK_VALUES = LANDING_FRAMEWORKS.map(({ value }) => value);
+
 // Each moved docs page (app/data/moved-pages.ts) under each framework: the old
 // URL, then the page it now lives at.
 const MOVED_REDIRECTS = LANDING_FRAMEWORKS.flatMap(({ value }) =>
@@ -100,9 +103,28 @@ export default defineNuxtConfig({
 	},
 
 	// The summary llmstxt.org puts under llms.txt's title. Docus takes it from
-	// package.json's description otherwise, and this app's has none.
+	// package.json's description otherwise, and this app's has none. Nuxt Content
+	// adds its Docs section after this one, at build time. The note's path is the
+	// one server/middleware/raw-markdown.ts serves.
 	llms: {
 		description: SITE_DESCRIPTION,
+		sections: [
+			{
+				title: "Contracts",
+				description:
+					"Each component's API in one YAML file, which follows the Open Components contract schema.",
+				links: [
+					{
+						title: "Button",
+						href: `${SITE_URL}/raw/docs/components/button.yaml`,
+						description: "Its props, slots, events, states, keyboard, parts and rules.",
+					},
+				],
+			},
+		],
+		notes: [
+			`Each page above holds every framework's examples. For one framework's examples only, ask for /raw/docs/<framework>/<page>.md, like /raw/docs/react/components/button/styled.md. The frameworks are ${FRAMEWORK_VALUES.slice(0, -1).join(", ")} and ${FRAMEWORK_VALUES.at(-1)}.`,
+		],
 	},
 
 	experimental: {
