@@ -457,6 +457,80 @@ describe("moved pages", () => {
 	});
 });
 
+// The playground's frame keeps the height of the layout its width gives the
+// embed, so the page doesn't jump as it loads: the controls sit beside the
+// example from 640px wide up, and stack under it below.
+describe("the playground's frame", () => {
+	const css = readdirSync(join(output, "_nuxt"))
+		.filter((file) => file.endsWith(".css"))
+		.map((file) => read(`_nuxt/${file}`))
+		.find((text) => text.includes(".inkline-example-frame"));
+	// The height rule outside the container query, and the one inside it.
+	const wide = css?.match(
+		/(?:^|\})[^{}@]*\.inkline-example-frame[^{}]*\{height:var\((--[\w-]+)\)\}/,
+	)?.[1];
+	const narrow = css?.match(
+		/@container \(width<640px\)\{[^{}]*\.inkline-example-frame[^{}]*\{height:var\((--[\w-]+)\)\}\}/,
+	)?.[1];
+	// Each example's wrapper, with the two heights its frame keeps until the
+	// example reports its own.
+	const heights = (html: string) =>
+		[...html.matchAll(/<div class="my-5" style="([^"]*)"/g)].map(([, style = ""]) => {
+			const value = (name?: string) => style.match(new RegExp(`${name}:([^;]+);`))?.[1];
+			return { wide: value(wide), narrow: value(narrow) };
+		});
+
+	it("swaps the frame's height below the embed's 640px breakpoint", () => {
+		expect(wide).toBeDefined();
+		expect(narrow).toBeDefined();
+		expect(narrow).not.toBe(wide);
+	});
+
+	it("keeps the Button playground at 420px wide and 1304px narrow", () => {
+		const html = read("docs/react/components/button/styled.html");
+		// The playground is the first example under Examples.
+		const [playground] = heights(html.slice(html.indexOf('id="examples"')));
+		expect(playground).toEqual({ wide: "420px", narrow: "1304px" });
+	});
+
+	it("keeps one height for an example without height-narrow", () => {
+		const all = heights(read("docs/react/components/switch/styled.html"));
+		expect(all.length).toBeGreaterThan(0);
+		for (const { wide, narrow } of all) {
+			expect(wide).toBeDefined();
+			expect(narrow).toBe(wide);
+		}
+	});
+});
+
+// A playground on Astro shows React, and its frame says so in a note under it,
+// in the prerendered HTML, so no page says it in prose.
+describe("the playground's note", () => {
+	const PLAYGROUND_PAGES = [
+		"button",
+		"switch",
+		"checkbox",
+		"textarea",
+		"radio-group",
+		"input",
+		"checkbox-group",
+	];
+	const notes = (html: string) =>
+		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
+			([, text]) => text,
+		);
+
+	it.each(PLAYGROUND_PAGES)("names React under the frame on the Astro %s page", (component) => {
+		expect(notes(read(`docs/astro/components/${component}/styled.html`))).toEqual([
+			"This playground shows React, since Astro&#39;s static build renders an example with its first props only.",
+		]);
+	});
+
+	it.each(PLAYGROUND_PAGES)("has no note on the React %s page", (component) => {
+		expect(notes(read(`docs/react/components/${component}/styled.html`))).toEqual([]);
+	});
+});
+
 // D12: every URL llms.txt lists is built, the framework-neutral markdown twins
 // included, which no page links to any more.
 describe("markdown twins", () => {
