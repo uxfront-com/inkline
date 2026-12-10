@@ -4,6 +4,8 @@
 // one with an empty value, beside the bound group, which gains the same option. `hint`, `error` and
 // `required` pass on to the group, and `extra` fills its default slot. With `form`, the group sits in
 // a form, with a button after it. With `sizes`, it renders one group at each of the five sizes.
+// With `contract`, it renders the Open Components contract's own example, a required "delivery"
+// group with a hint, an error and "express" checked, and nothing around it.
 import { defineEmits, ref, watch } from "@uxfront/unframework";
 
 import IRadioGroup from "../../../src/components/radio/styled/IRadioGroup.uf.tsx";
@@ -20,6 +22,7 @@ export default function RadioGroupCase({
 	extra = false,
 	form = false,
 	sizes = false,
+	contract = false,
 }: {
 	initial?: string;
 	readonly?: boolean;
@@ -32,6 +35,7 @@ export default function RadioGroupCase({
 	extra?: boolean;
 	form?: boolean;
 	sizes?: boolean;
+	contract?: boolean;
 }) {
 	const emit = defineEmits<{ change: [value: string | undefined] }>();
 	const value = ref<string | undefined>(initial);
@@ -43,10 +47,24 @@ export default function RadioGroupCase({
 		{ value: "apple", label: "Apple" },
 		{ value: "pear", label: "Pear" },
 	];
+	const delivery = ref<string | undefined>("express");
 
 	return (
 		<>
-			{sizes ? (
+			{contract ? (
+				<IRadioGroup
+					name="delivery"
+					legend="Delivery"
+					hint="Express arrives the next working day"
+					error="Choose how you'd like your order delivered"
+					required={true}
+					options={[
+						{ value: "standard", label: "Standard" },
+						{ value: "express", label: "Express" },
+					]}
+					v-model:value={delivery.value}
+				/>
+			) : sizes ? (
 				<div>
 					<IRadioGroup size="xs" name="size-xs" legend="Extra small" options={options} />
 					<IRadioGroup size="sm" name="size-sm" legend="Small" options={options} />

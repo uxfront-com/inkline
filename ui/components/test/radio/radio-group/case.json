@@ -1,5 +1,5 @@
 {
-	"description": "The styled radio group, its `value` model bound by a parent, in each state, with a hint, an error, required radios and slotted content, in a form, and at each size.",
+	"description": "The styled radio group, its `value` model bound by a parent, in each state, with a hint, an error, required radios and slotted content, in a form, at each size, and as the Open Components contract's example.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -72,6 +72,11 @@
 		"sizes": {
 			"props": {
 				"sizes": true
+			}
+		},
+		"contract": {
+			"props": {
+				"contract": true
 			}
 		}
 	}
