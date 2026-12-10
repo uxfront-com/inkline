@@ -1,4 +1,4 @@
-import { defineEmits, defineSlots, onMounted, onUnmounted, ref, watch } from "@uxfront/unframework";
+import { defineEmits, defineSlots, onUnmounted, ref, watch } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
 import type { ButtonBaseProps } from "../types.ts";
@@ -9,11 +9,12 @@ import type { ButtonBaseProps } from "../types.ts";
 // styles it by, as the root has no `button` class.
 //
 // A loading button, and a disabled one that stays focusable, can't be activated, but keep their
-// focus, so they're `aria-disabled` rather than natively disabled. `aria-disabled` stops nothing on
-// its own, so the click handler cancels the click, which also cancels a form submission. That needs
-// client code, so both states render natively disabled until the component mounts: on the server,
-// and on Astro, which runs no client code, the button stays inert. The handler reads only the
-// element, so Qwik can run it synchronously, before the browser submits the form.
+// focus, so they're `aria-disabled` rather than natively disabled, on the server too, and the
+// server's markup is the client's. `aria-disabled` stops nothing on its own, so the click handler
+// cancels the click, which also cancels a form submission. That needs client code: until the
+// component mounts, and on Astro, which runs no client code, a click still goes through. The
+// handler reads only the element, so Qwik can run it synchronously, before the browser submits the
+// form.
 //
 // A link that's disabled or loading drops its `href`, so it can't navigate even before it mounts,
 // and stays `role="link"` with `aria-disabled`, since an `<a>` without `href` has no role. It keeps
@@ -55,7 +56,6 @@ export default function IButtonBase({
 		trailing?(): Element;
 		spinner?(): Element;
 	}>();
-	const mounted = ref(false);
 	// Whether this button counts in the shared live region's `data-inkline-announcer`.
 	const counted = ref(false);
 
@@ -80,10 +80,6 @@ export default function IButtonBase({
 		}
 		return region;
 	}
-
-	onMounted(() => {
-		mounted.value = true;
-	});
 
 	onUnmounted(() => {
 		const region = document.querySelector<HTMLElement>("[data-inkline-announcer]");
@@ -113,10 +109,7 @@ export default function IButtonBase({
 			role={href && (disabled || loading) ? "link" : undefined}
 			tabindex={href && (loading || (disabled && focusableWhenDisabled)) ? 0 : undefined}
 			id={id}
-			disabled={
-				(disabled && !focusableWhenDisabled) ||
-				(!mounted.value && (loading || (disabled && focusableWhenDisabled)))
-			}
+			disabled={disabled && !focusableWhenDisabled && !loading}
 			aria-disabled={loading || (disabled && (focusableWhenDisabled || href)) ? "true" : undefined}
 			aria-pressed={href ? undefined : ariaPressed}
 			aria-expanded={ariaExpanded}
