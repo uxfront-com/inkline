@@ -45,11 +45,11 @@ describeTargets("textarea/textarea-control-base", () => {
 			.toHaveAttribute("aria-invalid", "true");
 	});
 
-	it("mirrors maxRows as data-max-rows only with autoGrow", async () => {
+	it("never mirrors maxRows on the textarea, even with autoGrow", async () => {
 		const view = await mountScenario(TextareaControlCase, "grow");
 		await view.expectParity("grow");
 		const control = view.getByRole("textbox", { name: "Message" });
-		await expect.element(control).toHaveAttribute("data-max-rows", "4");
+		await expect.element(control).not.toHaveAttribute("data-max-rows");
 		await expect.element(control).toHaveAttribute("rows", "2");
 	});
 });

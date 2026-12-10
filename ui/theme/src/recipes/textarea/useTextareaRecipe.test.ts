@@ -734,7 +734,7 @@ describe("Open Components rules", () => {
 		]);
 	});
 
-	it("textarea/auto-grow grows with its text through field-sizing, up to its data-max-rows", () => {
+	it("textarea/auto-grow grows with its text through field-sizing, up to the wrapper's data-max-rows", () => {
 		const { s, recipe } = createPresetInstance();
 
 		expect(recipe.defaultVariants!.autogrow).toBe("false");
@@ -746,8 +746,16 @@ describe("Open Components rules", () => {
 		expect(declarations(s, autogrow, "(field-sizing: content)")).toEqual({
 			fieldSizing: "content",
 			resize: "none",
-			maxHeight: lines("data-max-rows"),
+			maxHeight: "calc(var(--textarea-max-rows) * 1lh)",
 		});
+		// The wrapper resolves its own `data-max-rows` into the custom property,
+		// so the textarea needs no copy of the attribute.
+		expect(declarations(s, ".textarea.-autogrow")).toEqual({
+			"--textarea-max-rows": "attr(data-max-rows type(<number>))",
+		});
+		expect(consumeCSS(s.root, s.options)).toMatch(
+			/\.textarea\.-autogrow\s*\{\s*--textarea-max-rows: attr\(data-max-rows type\(<number>\)\);/,
+		);
 		// It comes after every resize selector, so it wins over them.
 		const queries = selectors(s).map((node) => node.query!);
 		for (const query of queries.filter((q) => q.includes("-resize-"))) {

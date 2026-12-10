@@ -24,7 +24,7 @@ export const TEXTAREA_COUNT_OVER_TEXT = "color-mix(in srgb, @color.error 40%, cu
  * real `<textarea>`, each value adds a marker class on the wrapper and the setup
  * maps it onto the nested `.textarea-field`. The `autogrow` axis works the same
  * way: the textarea grows with its text through `field-sizing: content`, up to
- * the rows in its `data-max-rows` attribute.
+ * the rows in the wrapper's `data-max-rows` attribute.
  *
  * A textarea with a limit shows its count, `.textarea-count`, under its text
  * at the end of the field, muted like the placeholder, and in
@@ -105,15 +105,22 @@ export const useTextareaRecipe = createFieldRecipe(
 		selector(".textarea.-resize-both .textarea-field", { resize: "both" });
 		// Same specificity as the resize selectors, so it wins by coming last.
 		selector(".textarea .textarea-field:disabled", { resize: "none" });
-		// It grows with its text, so there's nothing left to resize. Without a
-		// `data-max-rows`, `attr()` has no value and the height has no cap. A
-		// browser without `field-sizing` keeps the resize handle instead, so
-		// people can still make room.
+		// The cap is the wrapper's `data-max-rows`. A custom property resolves
+		// `attr()` on the element that declares it, so the wrapper reads its
+		// own attribute here, and the textarea gets the number, in lines of its
+		// own line height. Without a `data-max-rows`, `attr()` has no value and
+		// the height has no cap.
+		selector(".textarea.-autogrow", {
+			"--textarea-max-rows": "attr(data-max-rows type(<number>))",
+		});
+		// It grows with its text, so there's nothing left to resize. A browser
+		// without `field-sizing` keeps the resize handle instead, so people can
+		// still make room.
 		selector(".textarea.-autogrow .textarea-field", {
 			"@supports (field-sizing: content)": {
 				fieldSizing: "content",
 				resize: "none",
-				maxHeight: "calc(attr(data-max-rows type(<number>)) * 1lh)",
+				maxHeight: "calc(var(--textarea-max-rows) * 1lh)",
 			},
 		});
 
