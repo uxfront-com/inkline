@@ -1,5 +1,5 @@
 import { deepStrictEqual } from "node:assert";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { glob } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { test } from "node:test";
@@ -26,18 +26,19 @@ const NO_ANATOMY: Record<string, string> = {
 	IHamburgerMenu: "no Open Components page yet",
 };
 
+/** The anatomy example of the styled component in `file`, which may not exist. */
+function anatomyExampleOf(file: string): string {
+	const name = basename(file, ".uf.tsx").slice(1);
+	return join(dirname(dirname(file)), "examples", `${name}Anatomy.example.uf.tsx`);
+}
+
 // Every styled component draws its parts in `examples/<Name>Anatomy.example.uf.tsx`, which Open
 // Components embeds as the component's anatomy.
 await test("every styled component has an anatomy example", async () => {
 	const missing: Array<string> = [];
 	for await (const file of glob("src/components/*/styled/I*.uf.tsx")) {
 		const component = basename(file, ".uf.tsx");
-		const example = join(
-			dirname(dirname(file)),
-			"examples",
-			`${component.slice(1)}Anatomy.example.uf.tsx`,
-		);
-		if (!(component in NO_ANATOMY) && !existsSync(example)) {
+		if (!(component in NO_ANATOMY) && !existsSync(anatomyExampleOf(file))) {
 			missing.push(component);
 		}
 	}
@@ -46,6 +47,15 @@ await test("every styled component has an anatomy example", async () => {
 		[],
 		"Add an `examples/<Name>Anatomy.example.uf.tsx` for these components, or list why not in NO_ANATOMY",
 	);
+});
+
+// An entry in NO_ANATOMY stays only while its component exists and has no anatomy example.
+await test("NO_ANATOMY lists only styled components without an anatomy example", async () => {
+	const stale = Object.keys(NO_ANATOMY).filter((component) => {
+		const [file] = globSync(`src/components/*/styled/${component}.uf.tsx`);
+		return !file || existsSync(anatomyExampleOf(file));
+	});
+	deepStrictEqual(stale, [], "Remove these entries from NO_ANATOMY");
 });
 
 /** Whether `numbers` are exactly 1, 2, …, n in order, with at least one. */

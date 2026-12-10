@@ -18,7 +18,7 @@ import IInput from "../styled/IInput.uf.tsx";
  * 3. **Control** — The native `<input>` that holds the value.
  * 4. **Trailing** — Text or an icon after the value, like a unit, hidden from assistive technologies.
  * 5. **Actions** — Buttons that act on the value, like Clear, which `Tab` reaches after the control.
- * 6. **Focus ring** — The outline the root draws while the control, or an action, has keyboard focus.
+ * 6. **Focus ring** — The outline the root draws while the control, or an action, has focus.
  *
  * @category Components/Forms/Input
  */

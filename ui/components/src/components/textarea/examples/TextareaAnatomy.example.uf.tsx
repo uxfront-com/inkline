@@ -14,7 +14,7 @@ import ITextarea from "../styled/ITextarea.uf.tsx";
  * 1. **Root** — The `<div>` that draws the field: its border, background and padding.
  * 2. **Control** — The native `<textarea>`, with the browser's resize handle in its corner.
  * 3. **Count** — How many characters are left, or how many too many, shown when the textarea has a `limit`.
- * 4. **Focus ring** — The outline the root draws while the control has keyboard focus.
+ * 4. **Focus ring** — The outline the root draws while the control has focus.
  *
  * @category Components/Forms/Textarea
  */

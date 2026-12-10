@@ -21,6 +21,7 @@ import IRadioGroup from "../styled/IRadioGroup.uf.tsx";
  * 7. **Label** — The text that names the option.
  * 8. **Focus ring** — The outline the control draws when it has keyboard focus.
  *
+ * @title Anatomy
  * @category Components/Forms/RadioGroup
  */
 export default function RadioGroupAnatomy() {
