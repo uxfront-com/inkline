@@ -5,7 +5,10 @@
 // `unbound`, the group keeps its own value. With `rest`, it passes the group attributes, a class, a
 // style, an `input` listener and a ref, and emits `native` for each input the listener hears. React's
 // target can't pass a `change` listener through to a component yet (UF1002), so `ui/react` tests a
-// consumer's `onChange` on its build. With `slotted`, the default slot fills the legend.
+// consumer's `onChange` on its build. With `slotted`, the default slot fills the legend. With
+// `contract`, it renders the Open Components contract's own example, an unbound "emails" group with
+// a select-all box and two options, described by its hint and named by its slot, and nothing around
+// it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ICheckboxGroup from "../../../src/components/checkbox/styled/ICheckboxGroup.uf.tsx";
@@ -22,6 +25,7 @@ export default function CheckboxGroupCase({
 	unbound = false,
 	rest = false,
 	slotted = false,
+	contract = false,
 }: {
 	initial?: Array<string>;
 	selectAll?: string;
@@ -34,6 +38,7 @@ export default function CheckboxGroupCase({
 	unbound?: boolean;
 	rest?: boolean;
 	slotted?: boolean;
+	contract?: boolean;
 }) {
 	const emit = defineEmits<{ change: [value: string]; native: [event: string] }>();
 	const picked = ref<Array<string>>(initial);
@@ -51,7 +56,19 @@ export default function CheckboxGroupCase({
 
 	return (
 		<>
-			{form ? (
+			{contract ? (
+				<ICheckboxGroup
+					name="emails"
+					selectAll="All emails"
+					ariaDescribedby="emails-hint"
+					options={[
+						{ value: "news", label: "Product news" },
+						{ value: "tips", label: "Tips and guides" },
+					]}
+				>
+					Which emails would you like?
+				</ICheckboxGroup>
+			) : form ? (
 				<form aria-label="Sign up">
 					<ICheckboxGroup
 						name="emails"
