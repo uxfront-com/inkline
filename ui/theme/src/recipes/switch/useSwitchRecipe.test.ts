@@ -8,6 +8,7 @@ import { useSwitchRecipe } from "./useSwitchRecipe";
 function createInstance() {
 	const s = styleframe();
 	for (const name of [
+		"position",
 		"display",
 		"alignItems",
 		"cursor",
@@ -40,6 +41,7 @@ describe("useSwitchRecipe", () => {
 		const recipe = useSwitchRecipe(s);
 
 		expect(recipe.base).toMatchObject({
+			position: "relative",
 			display: "inline-flex",
 			alignItems: "center",
 			cursor: "pointer",

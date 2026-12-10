@@ -55,14 +55,16 @@ The headless Switch with the recipes' classes. It's the one you use as it comes.
 
 The headless Switch is three parts: the `<label>`, the native `<input>` inside
 it and the text that names it. The Switch has two recipes, one for each element
-it styles: one lays out the `<label>` and its text, and the other draws the
-track and the thumb on the `<input>`.
+it styles: one lays out the `<label>` and its text, and the other lays the
+`<input>` over the track and draws the track and the thumb.
 
 The styled Switch renders the three headless parts and hands them the classes
 the recipes pick for your color and size, along with every prop you pass. It
-adds four things: the `color` and `size` props, with `neutral` and `md` as their
-defaults, the `label` prop, `data-size` on its `<label>` and a rule that hides
-the empty text of a switch with no visible label, so it leaves no gap.
+renders the track and its thumb after the `<input>`, hidden from assistive
+technology. It adds four things: the `color` and `size` props, with `neutral`
+and `md` as their defaults, the `label` prop, `data-size` on its `<label>` and a
+rule that hides the empty text of a switch with no visible label, so it leaves
+no gap.
 
 So what's true of a piece is true of the Switch it's part of:
 

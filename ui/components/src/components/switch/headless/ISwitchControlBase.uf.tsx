@@ -2,9 +2,10 @@ import { defineModel, isDev, onMounted, ref, useTemplateRef, watch } from "@uxfr
 
 import type { SwitchControlBaseProps } from "../types.ts";
 
-// The native toggle: an `<input type="checkbox">` styled as a sliding switch through
-// `.switch-field`. `role="switch"` and `aria-checked` announce it as a switch. The browser toggles it
-// on Space, and the keydown handler clicks it on Enter, to complete the APG switch's keyboard map.
+// The native toggle: an `<input type="checkbox">`, which `.switch-field` lays, invisible, over the
+// styled Switch's track. `role="switch"` and `aria-checked` announce it as a switch. The browser
+// toggles it on Space, and the keydown handler clicks it on Enter, to complete the APG switch's
+// keyboard map.
 //
 // Read-only: a click handler cancels the click while the element carries `aria-readonly`. A pointer
 // click, Space and Enter all toggle through a click, so one guard covers them, and a cancelled

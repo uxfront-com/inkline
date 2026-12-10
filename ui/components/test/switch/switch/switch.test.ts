@@ -160,6 +160,23 @@ describeTargets("switch/switch", () => {
 		expect(root?.querySelector("[data-slot='label']")?.textContent).toBe("Medium");
 	});
 
+	it("switch/decorative-track renders the track after the control, with the thumb inside it, hidden from assistive technologies", async () => {
+		const view = await mountScenario(SwitchCase, "sizes");
+		await view.expectParity("sizes-2");
+		const control = view.getByRole("switch", { name: "Medium" }).element();
+		const root = control.closest("label") as HTMLElement;
+		const parts = [...root.querySelectorAll("[data-slot]")].map((part) =>
+			part.getAttribute("data-slot"),
+		);
+		expect(parts).toEqual(["control", "track", "thumb", "label"]);
+		const track = root.querySelector("[data-slot='track']");
+		expect(track?.localName).toBe("span");
+		expect(track?.getAttribute("aria-hidden")).toBe("true");
+		expect(track?.children).toHaveLength(1);
+		expect(track?.firstElementChild?.getAttribute("data-slot")).toBe("thumb");
+		expect(track?.firstElementChild?.localName).toBe("span");
+	});
+
 	it("switch sizes give each of the five its Open Components track, at 16px text", async () => {
 		const view = await mountScenario(SwitchCase, "sizes");
 		// The test page loads no styles, so the recipe's classes stand in for the track's size.
@@ -175,6 +192,8 @@ describeTargets("switch/switch", () => {
 			expect(control.closest("label")?.getAttribute("data-size"), name).toBe(size);
 			expect(control.classList, name).toContain(`_width:[${width}]`);
 			expect(control.classList, name).toContain(`_height:[${height}]`);
+			// The hook class the recipe draws the track's size from.
+			expect(control.classList, name).toContain(`-size-${size}`);
 		}
 	});
 

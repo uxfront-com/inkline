@@ -1,4 +1,5 @@
 import { styleframe } from "@styleframe/core";
+import type { AtRule, Selector } from "@styleframe/core";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { colorValues, darkModeColorValues } from "@styleframe/theme";
 import { formatHex8, wcagContrast } from "culori";
@@ -14,6 +15,23 @@ type Block = Record<string, unknown>;
  * theme, since `light` and `dark` keep their look in either mode, and
  * `neutral` uses one gray in both.
  */
+// A declaration's value as the recipe writes it: a token reference as `@name`, inside a `calc()` too.
+function written(value: unknown): string {
+	const node = value as { type?: string; name?: string; value?: Array<unknown> };
+	if (node?.type === "reference") {
+		return `@${node.name}`;
+	}
+	if (node?.type === "css") {
+		return (node.value ?? []).map(written).join("");
+	}
+	return String(value);
+}
+
+// A block of declarations as the recipe writes them.
+function writtenBlock(block: Block): Block {
+	return Object.fromEntries(Object.entries(block).map(([key, value]) => [key, written(value)]));
+}
+
 describe("useSwitchFieldRecipe contrast", () => {
 	const s = styleframe();
 	useDesignTokensPreset(s);
@@ -43,39 +61,65 @@ describe("useSwitchFieldRecipe contrast", () => {
 		return variable.value;
 	}
 
-	// The thumb's color token, from inside its gradient.
-	function thumbToken(image: unknown): string {
-		const token = /@color\.[\w-]+/.exec(String(image))?.[0];
-		if (!token) {
-			throw new Error(`No color token in ${String(image)}`);
+	// The declarations the recipe's setup draws for a selector, outside any
+	// media query.
+	function rule(query: string): Block {
+		const found = s.root.children.find(
+			(child): child is Selector =>
+				child.type === "selector" &&
+				child.query === query &&
+				Object.keys(child.declarations).length > 0,
+		);
+		if (!found) {
+			throw new Error(`No rule for ${query}`);
 		}
-		return token;
+		return writtenBlock(found.declarations);
 	}
+	function media(query: string, condition: string): Block | undefined {
+		for (const child of s.root.children) {
+			if (child.type !== "selector" || child.query !== query) {
+				continue;
+			}
+			const atRule = child.children.find(
+				(inner): inner is AtRule => inner.type === "at-rule" && inner.rule === condition,
+			);
+			if (atRule) {
+				return writtenBlock(atRule.declarations);
+			}
+		}
+		return undefined;
+	}
+	const when = (state: string, part: "track" | "thumb") =>
+		`.switch:has(.switch-field${state}) [data-slot="${part}"]`;
+	const colors = Object.keys(recipe.variants!.color);
+	const thumbOf = (state: string) =>
+		s.root.children.some(
+			(child) => child.type === "selector" && child.query === when(state, "thumb"),
+		)
+			? (rule(when(state, "thumb")).backgroundColor as string)
+			: undefined;
+	const baseThumb = rule('.switch [data-slot="thumb"]').backgroundColor as string;
 
-	const base = recipe.base as Block;
-	const checked = base["&:checked"] as Block;
+	const checked = rule(when(":checked", "track"));
 	const pages = (theme: Theme) => [themes[theme].background!, themes[theme].surface!];
 
 	const cases = (["light", "dark"] as const).flatMap((theme) =>
-		recipe.compoundVariants!.flatMap((cv) => {
-			const css = cv.css as Block;
-			const offThumb = css.backgroundImage ?? base.backgroundImage;
-			const onThumb =
-				(css["&:checked"] as Block | undefined)?.backgroundImage ?? base.backgroundImage;
+		colors.flatMap((color) => {
+			const css = rule(when(`.-color-${color}`, "track"));
 			return [
 				{
-					name: `${cv.match.color} off in the ${theme} theme`,
+					name: `${color} off in the ${theme} theme`,
 					theme,
 					border: css.borderColor as string,
 					fill: css.backgroundColor as string,
-					thumb: thumbToken(offThumb),
+					thumb: thumbOf(`.-color-${color}`) ?? baseThumb,
 				},
 				{
-					name: `${cv.match.color} on in the ${theme} theme`,
+					name: `${color} on in the ${theme} theme`,
 					theme,
 					border: checked.borderColor as string,
 					fill: checked.backgroundColor as string,
-					thumb: thumbToken(onThumb),
+					thumb: thumbOf(":checked") ?? baseThumb,
 				},
 			];
 		}),
@@ -110,7 +154,7 @@ describe("useSwitchFieldRecipe contrast", () => {
 	it.each(["light", "dark"] as const)(
 		"switch/contrast: the focus ring has 3:1 against the page in the %s theme",
 		(theme) => {
-			const ring = (base["&:focus-visible"] as Block).outlineColor as string;
+			const ring = rule(when(":focus-visible", "track")).outlineColor as string;
 			for (const page of pages(theme)) {
 				expect(
 					wcagContrast(resolve(ring, theme), page),
@@ -123,7 +167,7 @@ describe("useSwitchFieldRecipe contrast", () => {
 	it.each(["light", "dark"] as const)(
 		"switch/invalid-state: the error border has 3:1 against the page in the %s theme",
 		(theme) => {
-			const border = (base["&:aria-invalid"] as Block).borderColor as string;
+			const border = rule(when('[aria-invalid="true"]', "track")).borderColor as string;
 			for (const page of pages(theme)) {
 				expect(
 					wcagContrast(resolve(border, theme), page),
@@ -135,13 +179,13 @@ describe("useSwitchFieldRecipe contrast", () => {
 	// With more contrast, `neutral` draws its off border in the text color, and
 	// `light` and `dark` keep their own.
 	const moreContrast = (["light", "dark"] as const).flatMap((theme) =>
-		recipe.compoundVariants!.map((cv) => {
-			const css = cv.css as Block;
-			const more = css["&:contrast-more"] as Block | undefined;
+		colors.map((color) => {
+			const query = when(`.-color-${color}`, "track");
 			return {
-				name: `${cv.match.color} in the ${theme} theme`,
+				name: `${color} in the ${theme} theme`,
 				theme,
-				border: (more?.borderColor ?? css.borderColor) as string,
+				border: (media(query, "(prefers-contrast: more)")?.borderColor ??
+					rule(query).borderColor) as string,
 			};
 		}),
 	);
@@ -171,11 +215,20 @@ describe("useSwitchFieldRecipe contrast", () => {
 	}
 
 	it.each(
-		recipe
-			.compoundVariants!.filter((cv) => cv.match.color === "light" || cv.match.color === "dark")
-			.map((cv) => ({ name: cv.match.color, css: cv.css as Block })),
+		["light", "dark"].map((color) => ({
+			name: color,
+			css: {
+				track: rule(when(`.-color-${color}`, "track")),
+				thumb: thumbOf(`.-color-${color}`) ?? baseThumb,
+			},
+		})),
 	)("switch/fixed-colors keeps the $name switch the same in both themes", ({ css }) => {
-		expect(css).not.toHaveProperty("&:dark");
+		// No rule of the recipe reads the theme, so each token's value decides.
+		expect(
+			s.root.children.filter(
+				(child) => child.type === "selector" && /dark-theme|data-theme/.test(child.query),
+			),
+		).toEqual([]);
 		expect(applied(css, "dark")).toEqual(applied(css, "light"));
 	});
 });

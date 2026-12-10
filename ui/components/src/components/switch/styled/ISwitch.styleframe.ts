@@ -4,7 +4,8 @@ import { styleframe } from "virtual:styleframe";
 const s = styleframe();
 
 // Both Switch-family recipes are registered here (the single styled ISwitch is the only consumer),
-// so `virtual:styleframe` exports each recipe and emits its `.switch` / `.switch-field` rules.
+// so `virtual:styleframe` exports each recipe and emits its `.switch` / `.switch-field` rules, and,
+// through the field recipe's setup, the track and thumb rules.
 export const switchRecipe = useSwitchRecipe(s);
 export const switchFieldRecipe = useSwitchFieldRecipe(s);
 
