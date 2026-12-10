@@ -18,7 +18,10 @@ recipe axis changes, but CSS of your own that styles the old markup stops matchi
   `<span data-slot="thumb">` right after its `<input>`, and draws the switch on them. The `<input>`
   lies over the track, invisible. The control no longer sets `aria-checked`, since
   `role="switch"` and `checked` already announce on and off, and `Enter` no longer flips it, as on a
-  native checkbox. `Space` still does.
+  native checkbox. `Space` still does. In `@inkline/solid`, the API report of `ISwitch` and
+  `ISwitchControlBase` no longer lists `onKeyDown` among their events, since the control has no
+  keydown handler of its own any more. An `onKeyDown` you pass still reaches the `<input>`, with
+  your other attributes.
 - `ICheckbox`, and each box of `ICheckboxGroup`, renders an
   `<svg data-slot="indicator" aria-hidden="true">` with a `check` and a `dash` mark after the box,
   and shows one from the box's `:checked` and `:indeterminate`.
