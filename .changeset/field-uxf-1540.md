@@ -28,8 +28,6 @@ bind them onto the control, and set `size` on the Field rather than the control.
 - In development, it warns when it has no `id`, a `label` its control doesn't take, a native
   checkbox or radio, or other than one control.
 
-The types `FieldProps`, `FieldBaseProps`, `FieldControl` and `FieldControlProps` come with them.
-
 `ISwitch` and `ISwitchControlBase` take `required`, which they put on the native `<input>`.
 
 In `@inkline/theme`, `useFieldRecipe()` styles the Field's label, hint and error, and lays them out
