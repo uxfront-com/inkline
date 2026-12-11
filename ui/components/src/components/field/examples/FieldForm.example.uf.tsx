@@ -4,7 +4,6 @@ import "virtual:styleframe.css";
 import IButton from "../../button/styled/IButton.uf.tsx";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /** What an email address looks like: something, an `@`, then a domain with a dot. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,7 +80,7 @@ export default function FieldForm() {
 		>
 			<IField id="form-name" label="Full name" error={nameError.value} required={true}>
 				{{
-					default: (control: FieldControlProps) => (
+					default: (control) => (
 						<IInput
 							id={control.id}
 							ariaDescribedby={control.ariaDescribedby}
@@ -107,7 +106,7 @@ export default function FieldForm() {
 				required={true}
 			>
 				{{
-					default: (control: FieldControlProps) => (
+					default: (control) => (
 						<IInput
 							id={control.id}
 							ariaDescribedby={control.ariaDescribedby}
@@ -127,7 +126,7 @@ export default function FieldForm() {
 			</IField>
 			<IField id="form-company" label="Company (optional)">
 				{{
-					default: (control: FieldControlProps) => (
+					default: (control) => (
 						<IInput
 							id={control.id}
 							ariaDescribedby={control.ariaDescribedby}

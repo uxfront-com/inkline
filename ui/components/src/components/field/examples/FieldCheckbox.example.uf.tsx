@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ICheckbox from "../../checkbox/styled/ICheckbox.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A required Checkbox in a Field. The Checkbox names itself, so the Field gives it no label, and
@@ -24,7 +23,7 @@ export default function FieldCheckbox() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<ICheckbox
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

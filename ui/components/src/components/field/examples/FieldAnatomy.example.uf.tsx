@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 // The diagram pictures the list in the doc comment, so the stage is `inert` and every marker is
 // `aria-hidden`. A large Field's parts stack in a column with a `1rem` gap: the label, the hint and the
@@ -38,7 +37,7 @@ export default function FieldAnatomy() {
 				class="_width:[18rem]"
 			>
 				{{
-					default: (control: FieldControlProps) => (
+					default: (control) => (
 						<IInput
 							id={control.id}
 							ariaDescribedby={control.ariaDescribedby}

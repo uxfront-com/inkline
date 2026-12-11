@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A Field in each state: required, which screen readers announce; optional, said in words in its
@@ -20,7 +19,7 @@ export default function FieldStates() {
 			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<IField id="states-name" label="Full name" required={true}>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -40,7 +39,7 @@ export default function FieldStates() {
 			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<IField id="states-company" label="Company (optional)">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -58,7 +57,7 @@ export default function FieldStates() {
 			<figure class="_margin:0 _display:flex _flex-direction:column _gap:2xs">
 				<IField id="states-username" label="Username" hint="You can't change it" disabled={true}>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -80,7 +79,7 @@ export default function FieldStates() {
 					error="Enter an email address in the correct format, like name@example.com"
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}

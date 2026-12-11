@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ITextarea from "../../textarea/styled/ITextarea.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A Textarea in a Field, with a hint. The Textarea adds its count to its description, after the
@@ -22,7 +21,7 @@ export default function FieldTextarea() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<ITextarea
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

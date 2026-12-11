@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ISwitch from "../../switch/styled/ISwitch.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A Switch in a Field. The Field's label sits before the Switch on the same row, and its hint
@@ -23,7 +22,7 @@ export default function FieldSwitch() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<ISwitch
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

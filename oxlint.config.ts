@@ -34,6 +34,20 @@ export default defineConfig({
 			},
 		},
 		{
+			// A scoped slot's fill reads the props the slot hands it, which arrive untyped: Unframework's
+			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
+			// parameter (UF3040). These are the files that fill the Field's scoped default slot.
+			files: [
+				"ui/components/src/components/field/styled/IField.uf.tsx",
+				"ui/components/src/components/field/examples/**",
+				"ui/components/test/field/**/*.uf.tsx",
+			],
+			rules: {
+				"typescript/no-unsafe-assignment": "off",
+				"typescript/no-unsafe-member-access": "off",
+			},
+		},
+		{
 			// Command-line scripts: what they print to the console is their output.
 			files: ["apps/docs/scripts/**", "ui/components/scripts/**"],
 			rules: {

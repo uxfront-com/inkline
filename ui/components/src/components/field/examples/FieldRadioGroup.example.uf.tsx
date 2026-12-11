@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IRadioGroup from "../../radio/styled/IRadioGroup.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A required Radio Group in a Field. The group renders its own legend, hint and error, so the Field
@@ -24,7 +23,7 @@ export default function FieldRadioGroup() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<IRadioGroup
 						id={control.id}
 						hint={control.hint}

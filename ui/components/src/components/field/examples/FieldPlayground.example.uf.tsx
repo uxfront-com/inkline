@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * An email Input in a Field, labelled, with every other prop left to its default.
@@ -15,7 +14,7 @@ export default function FieldPlayground() {
 	return (
 		<IField id="playground-email" label="Email address" class="_width:full _max-width:[24rem]">
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<IInput
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

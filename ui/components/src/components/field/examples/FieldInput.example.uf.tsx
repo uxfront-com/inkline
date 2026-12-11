@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * An email Input in a Field, required, with a hint above it and an error after it. The Field gives
@@ -24,7 +23,7 @@ export default function FieldInput() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<IInput
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

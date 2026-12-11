@@ -15,7 +15,6 @@ import { ref } from "@uxfront/unframework";
 import ICheckbox from "../../../src/components/checkbox/styled/ICheckbox.uf.tsx";
 import ICheckboxGroup from "../../../src/components/checkbox/styled/ICheckboxGroup.uf.tsx";
 import IField from "../../../src/components/field/styled/IField.uf.tsx";
-import type { FieldControlProps } from "../../../src/components/field/types.ts";
 import IInput from "../../../src/components/input/styled/IInput.uf.tsx";
 import IRadioGroup from "../../../src/components/radio/styled/IRadioGroup.uf.tsx";
 import ISwitch from "../../../src/components/switch/styled/ISwitch.uf.tsx";
@@ -45,7 +44,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -62,7 +61,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 			) : scenario === "plain" ? (
 				<IField id="name" label="Full name">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -77,7 +76,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 			) : scenario === "textarea" ? (
 				<IField id="bio" label="Bio" hint="A sentence or two about you">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<ITextarea
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -99,7 +98,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<ICheckbox
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -122,7 +121,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<ISwitch
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -143,7 +142,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<ICheckboxGroup
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}
@@ -166,7 +165,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IRadioGroup
 								id={control.id}
 								hint={control.hint}
@@ -185,7 +184,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 				<div>
 					<IField id="d-name" label="Full name" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IInput
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -199,7 +198,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="d-bio" label="Bio" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<ITextarea
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -213,7 +212,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="d-terms" control="checkbox" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<ICheckbox
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -228,7 +227,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="d-alerts" control="switch" label="Alerts" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<ISwitch
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -242,7 +241,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="d-contact" control="checkbox-group" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<ICheckboxGroup
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -258,7 +257,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="d-delivery" control="radio-group" disabled={true}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IRadioGroup
 									id={control.id}
 									hint={control.hint}
@@ -278,7 +277,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 				<div>
 					<IField id="toggle-email" label="Email address" hint={hint.value} error={error.value}>
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IInput
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -306,7 +305,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 				<div>
 					<IField id="size-xs" size="xs" label="Extra small">
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IInput
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -320,7 +319,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="size-md" label="Medium">
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IInput
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -334,7 +333,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					</IField>
 					<IField id="size-xl" size="xl" label="Extra large">
 						{{
-							default: (control: FieldControlProps) => (
+							default: (control) => (
 								<IInput
 									id={control.id}
 									ariaDescribedby={control.ariaDescribedby}
@@ -356,7 +355,7 @@ export default function FieldCase({ scenario = "text" }: { scenario?: string }) 
 					required={true}
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<IInput
 								id={control.id}
 								ariaDescribedby={control.ariaDescribedby}

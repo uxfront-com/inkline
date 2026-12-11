@@ -39,7 +39,7 @@ export default function IField({
 			control={control}
 		>
 			{{
-				default: (field: FieldControlProps) => (
+				default: (field) => (
 					<>
 						{slots.default?.({
 							id: field.id,

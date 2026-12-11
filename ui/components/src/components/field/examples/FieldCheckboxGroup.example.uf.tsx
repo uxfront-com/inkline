@@ -3,7 +3,6 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ICheckboxGroup from "../../checkbox/styled/ICheckboxGroup.uf.tsx";
 import IField from "../styled/IField.uf.tsx";
-import type { FieldControlProps } from "../types.ts";
 
 /**
  * A Checkbox Group in a Field. Its legend names it, so the Field gives it no label, and the Field's
@@ -24,7 +23,7 @@ export default function FieldCheckboxGroup() {
 			class="_width:full _max-width:[24rem]"
 		>
 			{{
-				default: (control: FieldControlProps) => (
+				default: (control) => (
 					<ICheckboxGroup
 						id={control.id}
 						ariaDescribedby={control.ariaDescribedby}

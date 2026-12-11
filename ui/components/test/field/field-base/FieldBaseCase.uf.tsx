@@ -9,7 +9,6 @@
 // - `two-controls`: two inputs in one Field, so it warns.
 import ICheckbox from "../../../src/components/checkbox/styled/ICheckbox.uf.tsx";
 import IFieldBase from "../../../src/components/field/headless/IFieldBase.uf.tsx";
-import type { FieldControlProps } from "../../../src/components/field/types.ts";
 
 export default function FieldBaseCase({ scenario = "native" }: { scenario?: string }) {
 	return (
@@ -17,7 +16,7 @@ export default function FieldBaseCase({ scenario = "native" }: { scenario?: stri
 			{scenario === "no-id" ? (
 				<IFieldBase id="" label="Full name">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<input aria-label="Full name" aria-describedby={control.ariaDescribedby} />
 						),
 					}}
@@ -25,15 +24,13 @@ export default function FieldBaseCase({ scenario = "native" }: { scenario?: stri
 			) : scenario === "checkbox-label" ? (
 				<IFieldBase id="terms" control="checkbox" label="Terms">
 					{{
-						default: (control: FieldControlProps) => (
-							<ICheckbox id={control.id} label="I agree to the terms" />
-						),
+						default: (control) => <ICheckbox id={control.id} label="I agree to the terms" />,
 					}}
 				</IFieldBase>
 			) : scenario === "native-checkbox" ? (
 				<IFieldBase id="news" control="checkbox">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<label>
 								<input type="checkbox" id={control.id} />
 								Send me news
@@ -44,7 +41,7 @@ export default function FieldBaseCase({ scenario = "native" }: { scenario?: stri
 			) : scenario === "two-controls" ? (
 				<IFieldBase id="first" label="First name">
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<>
 								<input id={control.id} />
 								<input aria-label="Last name" />
@@ -62,7 +59,7 @@ export default function FieldBaseCase({ scenario = "native" }: { scenario?: stri
 					size="lg"
 				>
 					{{
-						default: (control: FieldControlProps) => (
+						default: (control) => (
 							<input
 								type="email"
 								id={control.id}
