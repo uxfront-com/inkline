@@ -1268,11 +1268,14 @@ export const useButtonRecipe = createUseRecipe(
 		});
 
 		// While loading, the content stays in place, so the size and the name
-		// don't change, and a spinner is centered over it.
-		selector(".button[data-loading] > :not(.spinner)", {
+		// don't change, and a spinner is centered over it. Angular renders the
+		// Spinner inside a host element with `display: contents`, so neither
+		// selector puts a child combinator before the spinner: the content is
+		// every child that neither is nor holds the spinner.
+		selector(".button[data-loading] > :not(.spinner, :has(.spinner))", {
 			opacity: "0",
 		});
-		selector(".button[data-loading] > .spinner", {
+		selector(".button[data-loading] .spinner", {
 			position: "absolute",
 			inset: "0",
 			width: "1em",

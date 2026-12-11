@@ -4,7 +4,7 @@ This page says what Inkline ships today, and what it leaves to the projects it b
 
 ## What ships today
 
-Inkline is a UI library. It ships nine component families in seven frameworks, styled with Styleframe:
+Inkline is a UI library. It ships ten component families in seven frameworks, styled with Styleframe:
 
 | Package                                                | What it holds                                                                                                                                  |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |

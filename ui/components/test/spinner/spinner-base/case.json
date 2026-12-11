@@ -1,0 +1,8 @@
+{
+	"description": "The headless spinner: its decorative `<svg>` root, which takes its parent's class and attributes, its two parts in order, drawn in the text's color, and the same markup on every render.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

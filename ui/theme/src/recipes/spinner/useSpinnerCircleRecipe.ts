@@ -6,6 +6,7 @@ import { createUseRecipe } from "@styleframe/theme";
  * With reduced motion it pulses instead of turning. A lone `<circle>` inside
  * it draws a growing arc. The Open Components Spinner's markup, a track and an
  * indicator, draws itself with its attributes, and turns with the `<svg>`.
+ * Its `inherit` size is `--spinner--size`, `1em` unless a class sets another.
  */
 export const useSpinnerCircleRecipe = createUseRecipe(
 	"spinner-circle",
@@ -46,8 +47,8 @@ export const useSpinnerCircleRecipe = createUseRecipe(
 					height: "@4",
 				},
 				inherit: {
-					width: "1em",
-					height: "1em",
+					width: "@spinner.size",
+					height: "@spinner.size",
 				},
 			},
 		},
@@ -56,6 +57,11 @@ export const useSpinnerCircleRecipe = createUseRecipe(
 		},
 	},
 	(s) => {
+		// The size of the text around it, like an icon, unless a class on the
+		// spinner or around it sets another. A custom property inherits as
+		// written, so `1em` is the spinner's own font size wherever it sits.
+		s.variable("spinner.size", "1em", { default: true });
+
 		s.keyframes("spinner-rotate", {
 			"100%": {
 				transform: "rotate(360deg)",
