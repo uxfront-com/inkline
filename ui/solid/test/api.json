@@ -10,6 +10,7 @@
       "IHamburgerMenu",
       "IInput",
       "IRadioGroup",
+      "ISpinner",
       "ISwitch",
       "ITextarea"
     ],
@@ -28,6 +29,7 @@
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
+      "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -466,6 +468,22 @@
         "legend",
         "name",
         "readonly",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ISpinner": {
+      "props": [
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ISpinnerBase": {
+      "props": [
         "style"
       ],
       "models": [],

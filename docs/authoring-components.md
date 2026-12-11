@@ -83,7 +83,7 @@ export interface BadgeProps
 
 ## Adding a component
 
-1. Create `ui/components/src/components/<name>/` with its `types.ts`, `headless/`, `styled/` and `examples/`. The build ships a component only from a `styled/` or `headless/` directory.
+1. Create `ui/components/src/components/<name>/` with its `types.ts` if it has props, `headless/`, `styled/` and `examples/`. The build ships a component only from a `styled/` or `headless/` directory.
 2. Author the headless parts, then the styled component that composes them, and register its recipes in a `*.styleframe.ts` file. Run `node scripts/recipes.ts`.
 3. Add an example for each variant (below), and a test case for each component (below).
 4. Run `pnpm build`, `pnpm test:targets` and `pnpm visual` in `ui/components`, and `unframework check` to see every diagnostic.

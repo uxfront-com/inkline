@@ -3,6 +3,17 @@ import { expect } from "vitest";
 
 import ButtonCase from "./ButtonCase.uf.tsx";
 
+// The `data-slot` of each of the button's children, in order. Angular renders each component inside
+// a host element with `display: contents` that keeps none of its attributes, so the spinner's part
+// is read through its hosts there.
+function slotsOf(element: Element) {
+	return [...element.children].map(
+		(child) =>
+			child.getAttribute("data-slot") ??
+			child.querySelector("[data-slot]")?.getAttribute("data-slot"),
+	);
+}
+
 describeTargets("button/button", () => {
 	it("renders a labelled button, and its slot over the label", async () => {
 		const view = await mount(ButtonCase);
@@ -201,10 +212,7 @@ describeTargets("button/button", () => {
 			await expect.element(save).not.toHaveAttribute("disabled");
 			await expect.element(view.locator).toHaveNoAxeViolations();
 			// The spinner comes last, and is hidden.
-			expect([...element.children].map((child) => child.getAttribute("data-slot"))).toEqual([
-				"label",
-				"spinner",
-			]);
+			expect(slotsOf(element)).toEqual(["label", "spinner"]);
 			expect(element.querySelector('[data-slot="spinner"]')?.getAttribute("aria-hidden")).toBe(
 				"true",
 			);
@@ -477,10 +485,7 @@ describeTargets("button/button", () => {
 			await expect.element(docs).toHaveAccessibleName("Docs");
 			await expect.element(docs).not.toHaveAttribute("href");
 			await expect.element(view.getByRole("status")).toHaveTextContent("Opening");
-			expect([...element.children].map((child) => child.getAttribute("data-slot"))).toEqual([
-				"label",
-				"spinner",
-			]);
+			expect(slotsOf(element)).toEqual(["label", "spinner"]);
 		},
 	);
 

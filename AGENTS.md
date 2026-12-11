@@ -1,6 +1,6 @@
 # Inkline
 
-A UI library in seven frameworks. Each component is written once as a `.uf.tsx` file in `ui/components`, and [Unframework](https://unframework.dev) compiles it to idiomatic React, Vue 3, Svelte 5, Solid, Angular, Qwik and Astro, styled with Styleframe. It ships nine component families today: badge, button, checkbox, field-group, hamburger-menu, input, radio, switch and textarea. The recipes they use live in `@inkline/theme`, and the website runs on the Open Components site shell, built from the `@uxfront/*` packages.
+A UI library in seven frameworks. Each component is written once as a `.uf.tsx` file in `ui/components`, and [Unframework](https://unframework.dev) compiles it to idiomatic React, Vue 3, Svelte 5, Solid, Angular, Qwik and Astro, styled with Styleframe. It ships ten component families today: badge, button, checkbox, field-group, hamburger-menu, input, radio, spinner, switch and textarea. The recipes they use live in `@inkline/theme`, and the website runs on the Open Components site shell, built from the `@uxfront/*` packages.
 
 Inkline is one project of several in the [UXFront vision](https://raw.githubusercontent.com/uxfront-com/.github/main/VISION.md): Unframework compiles the components, Styleframe styles them, and the components aim at the Open Components standard. Read the vision before you plan, build or write docs, since it says which project owns each rule, recipe and example.
 

@@ -1,0 +1,13 @@
+{
+	"description": "The styled spinner: the recipe's classes on its `<svg>` beside its parent's, its size from the text or from `--spinner--size`, its color from the text, its pulse under reduced motion, and its place in a loading Button.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"button": {
+			"props": {
+				"scenario": "button"
+			}
+		}
+	}
+}

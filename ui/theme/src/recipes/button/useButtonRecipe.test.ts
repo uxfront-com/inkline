@@ -262,9 +262,11 @@ describe("useButtonRecipe", () => {
 		expect(css).toMatch(
 			/\.button\[data-loading\]:is\(:disabled, \[aria-disabled="true"\]\) \{\s*opacity: 1;/,
 		);
-		expect(css).toMatch(/\.button\[data-loading\] > :not\(\.spinner\) \{\s*opacity: 0;/);
 		expect(css).toMatch(
-			/\.button\[data-loading\] > \.spinner \{\s*position: absolute;\s*inset: 0;\s*width: 1em;\s*height: 1em;\s*margin: auto;\s*color: currentColor;/,
+			/\.button\[data-loading\] > :not\(\.spinner, :has\(\.spinner\)\) \{\s*opacity: 0;/,
+		);
+		expect(css).toMatch(
+			/\.button\[data-loading\] \.spinner \{\s*position: absolute;\s*inset: 0;\s*width: 1em;\s*height: 1em;\s*margin: auto;\s*color: currentColor;/,
 		);
 	});
 

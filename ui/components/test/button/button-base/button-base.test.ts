@@ -3,6 +3,17 @@ import { expect } from "vitest";
 
 import ButtonBaseCase from "./ButtonBaseCase.uf.tsx";
 
+// The `data-slot` of each of the button's children, in order. Angular renders each component inside
+// a host element with `display: contents` that keeps none of its attributes, so the spinner's part
+// is read through its hosts there.
+function slotsOf(element: Element) {
+	return [...element.children].map(
+		(child) =>
+			child.getAttribute("data-slot") ??
+			child.querySelector("[data-slot]")?.getAttribute("data-slot"),
+	);
+}
+
 describeTargets("button/button-base", () => {
 	it("renders a native button for each state", async () => {
 		const view = await mountScenario(ButtonBaseCase, "default");
@@ -55,12 +66,7 @@ describeTargets("button/button-base", () => {
 			await expect.element(loading).not.toHaveAttribute("disabled");
 			await expect.element(view.locator).toHaveNoAxeViolations();
 			const element = loading.element();
-			expect([...element.children].map((child) => child.getAttribute("data-slot"))).toEqual([
-				"leading",
-				"label",
-				"trailing",
-				"spinner",
-			]);
+			expect(slotsOf(element)).toEqual(["leading", "label", "trailing", "spinner"]);
 			for (const part of ["leading", "trailing", "spinner"]) {
 				expect(element.querySelector(`[data-slot="${part}"]`)?.getAttribute("aria-hidden")).toBe(
 					"true",

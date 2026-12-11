@@ -1,6 +1,7 @@
 import { styleframe } from "@styleframe/core";
 import type { AtRule, Selector } from "@styleframe/core";
 import { useMotionReduceModifier } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 
 import { expectKeyframesRegistered } from "../../__tests__/expectKeyframesRegistered";
 import { useSpinnerCircleRecipe } from "./useSpinnerCircleRecipe";
@@ -78,7 +79,7 @@ describe("useSpinnerCircleRecipe", () => {
 				sm: { width: "@2", height: "@2" },
 				md: { width: "@3", height: "@3" },
 				lg: { width: "@4", height: "@4" },
-				inherit: { width: "1em", height: "1em" },
+				inherit: { width: "@spinner.size", height: "@spinner.size" },
 			});
 		});
 	});
@@ -109,15 +110,24 @@ describe("useSpinnerCircleRecipe", () => {
 	});
 
 	describe("Open Components rules", () => {
-		it("spinner/em-sized adds an inherit size of 1em, and keeps md as the default", () => {
+		it("spinner/em-sized adds an inherit size of --spinner--size, and keeps md as the default", () => {
 			const s = createInstance();
 			const recipe = useSpinnerCircleRecipe(s);
 
 			expect(recipe.variants!.size.inherit).toEqual({
-				width: "1em",
-				height: "1em",
+				width: "@spinner.size",
+				height: "@spinner.size",
 			});
 			expect(recipe.defaultVariants?.size).toBe("md");
+		});
+
+		it("spinner/em-sized makes --spinner--size 1em by default, so a class can set another", () => {
+			const s = createInstance();
+			useSpinnerCircleRecipe(s);
+
+			const size = s.root.variables.find((variable) => variable.name === "spinner.size");
+			expect(size?.value).toBe("1em");
+			expect(consumeCSS(s.root, s.options)).toMatch(/:root \{[^}]*--spinner--size: 1em;/);
 		});
 
 		it("spinner/current-color draws the circle in the text color", () => {
