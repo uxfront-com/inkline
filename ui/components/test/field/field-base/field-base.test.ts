@@ -34,6 +34,14 @@ describeTargets("field/field-base", () => {
 		await expect.element(input).not.toBeDisabled();
 	});
 
+	it("field/required-native never asks a Checkbox Group for required", async () => {
+		const view = await mountScenario(FieldBaseCase, "group");
+		await view.expectParity("group");
+		const group = view.getByRole("group", { name: "Contact" });
+		await expect.element(group).not.toHaveAttribute("data-required");
+		await expect.element(group).toHaveAttribute("aria-describedby", "contact-hint");
+	});
+
 	it(
 		"field/dev-warnings warns in development when it has no id",
 		{ requires: ["interactivity"] },

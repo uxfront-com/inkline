@@ -7,6 +7,7 @@
 // - `checkbox-label`: a `label` around a Checkbox, which names itself, so it warns.
 // - `native-checkbox`: a native checkbox, rather than an Inkline control, so it warns.
 // - `two-controls`: two inputs in one Field, so it warns.
+// - `group`: a required native group of checkboxes, which shows whether the slot asked for `required`.
 import ICheckbox from "../../../src/components/checkbox/styled/ICheckbox.uf.tsx";
 import IFieldBase from "../../../src/components/field/headless/IFieldBase.uf.tsx";
 
@@ -35,6 +36,26 @@ export default function FieldBaseCase({ scenario = "native" }: { scenario?: stri
 								<input type="checkbox" id={control.id} />
 								Send me news
 							</label>
+						),
+					}}
+				</IFieldBase>
+			) : scenario === "group" ? (
+				<IFieldBase id="contact" control="checkbox-group" hint="Pick at least one" required={true}>
+					{{
+						default: (control) => (
+							<fieldset
+								id={control.id}
+								aria-describedby={control.ariaDescribedby}
+								data-required={
+									control.required === undefined ? undefined : String(control.required)
+								}
+							>
+								<legend>Contact</legend>
+								<label>
+									<input type="checkbox" data-slot="control" name="contact" value="email" />
+									Email
+								</label>
+							</fieldset>
 						),
 					}}
 				</IFieldBase>
