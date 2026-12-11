@@ -1,0 +1,4 @@
+- text: Email address
+- textbox "Email address"
+- button "Toggle the error"
+- button "Add the hint"

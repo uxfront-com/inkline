@@ -22,6 +22,7 @@ export default function ISwitch({
 	name,
 	value,
 	disabled,
+	required,
 	readonly,
 	color,
 	size = "md",
@@ -45,6 +46,7 @@ export default function ISwitch({
 				value={value}
 				v-model:checked={checked.value}
 				disabled={disabled}
+				required={required}
 				readonly={readonly}
 				ariaLabel={ariaLabel}
 				ariaDescribedby={ariaDescribedby}

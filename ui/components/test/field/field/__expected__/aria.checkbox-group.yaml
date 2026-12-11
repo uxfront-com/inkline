@@ -1,0 +1,8 @@
+- group "How can we contact you?":
+  - text: How can we contact you?
+  - checkbox "Email" [invalid]
+  - text: Email
+  - checkbox "Text message" [invalid]
+  - text: Text message
+- paragraph: Pick at least one
+- paragraph: Choose how we can contact you

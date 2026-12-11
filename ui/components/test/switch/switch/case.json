@@ -55,6 +55,11 @@
 			"props": {
 				"contract": true
 			}
+		},
+		"required": {
+			"props": {
+				"required": true
+			}
 		}
 	}
 }

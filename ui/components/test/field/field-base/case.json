@@ -1,0 +1,30 @@
+{
+	"description": "The headless Field around native controls: an input with its label, hint and error, and the four mistakes it warns about in development: no id, a label around a Checkbox, a native checkbox and two controls.",
+	"ssr": {
+		"native": {
+			"props": {
+				"scenario": "native"
+			}
+		},
+		"no-id": {
+			"props": {
+				"scenario": "no-id"
+			}
+		},
+		"checkbox-label": {
+			"props": {
+				"scenario": "checkbox-label"
+			}
+		},
+		"native-checkbox": {
+			"props": {
+				"scenario": "native-checkbox"
+			}
+		},
+		"two-controls": {
+			"props": {
+				"scenario": "two-controls"
+			}
+		}
+	}
+}

@@ -1,0 +1,4 @@
+- checkbox "I agree to the terms" [invalid]
+- text: I agree to the terms
+- paragraph: You can read them first
+- paragraph: Agree to the terms

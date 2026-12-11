@@ -1,0 +1,5 @@
+- text: Email address
+- paragraph: We'll send a receipt
+- textbox "Email address": ada@
+- button "Toggle the error"
+- button "Add the hint"

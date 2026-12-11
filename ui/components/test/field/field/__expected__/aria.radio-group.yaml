@@ -1,0 +1,8 @@
+- radiogroup "Delivery" [invalid]:
+  - text: Delivery
+  - paragraph: Express arrives the next working day
+  - paragraph: Choose a delivery option
+  - radio "Standard"
+  - text: Standard
+  - radio "Express"
+  - text: Express

@@ -1,0 +1,19 @@
+- text: Full name
+- textbox "Full name" [disabled]
+- text: Bio
+- textbox "Bio" [disabled]
+- checkbox "Terms" [disabled]
+- text: Terms Alerts
+- switch "Alerts" [disabled]
+- group "Contact":
+  - text: Contact
+  - checkbox "Email" [disabled]
+  - text: Email
+  - checkbox "Text message" [disabled]
+  - text: Text message
+- radiogroup "Delivery":
+  - text: Delivery
+  - radio "Standard" [disabled]
+  - text: Standard
+  - radio "Express" [disabled]
+  - text: Express

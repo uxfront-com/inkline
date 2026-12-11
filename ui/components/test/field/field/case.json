@@ -1,0 +1,60 @@
+{
+	"description": "The styled Field, its slot filled by a harness parent with each kind of control: an Input with its label, hint and error, a plain Input, a Textarea with its count, a Checkbox, a Switch, a Checkbox Group and a Radio Group, each disabled, an Input whose error and hint come later, at three sizes, and as the Open Components contract's example.",
+	"ssr": {
+		"text": {
+			"props": {
+				"scenario": "text"
+			}
+		},
+		"plain": {
+			"props": {
+				"scenario": "plain"
+			}
+		},
+		"textarea": {
+			"props": {
+				"scenario": "textarea"
+			}
+		},
+		"checkbox": {
+			"props": {
+				"scenario": "checkbox"
+			}
+		},
+		"switch": {
+			"props": {
+				"scenario": "switch"
+			}
+		},
+		"checkbox-group": {
+			"props": {
+				"scenario": "checkbox-group"
+			}
+		},
+		"radio-group": {
+			"props": {
+				"scenario": "radio-group"
+			}
+		},
+		"disabled": {
+			"props": {
+				"scenario": "disabled"
+			}
+		},
+		"toggle": {
+			"props": {
+				"scenario": "toggle"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"contract": {
+			"props": {
+				"scenario": "contract"
+			}
+		}
+	}
+}

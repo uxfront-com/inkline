@@ -6,6 +6,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IField",
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
@@ -20,6 +21,7 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IFieldBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
@@ -259,6 +261,46 @@
       "events": [
         "oncheckedchange"
       ],
+      "attributes": true
+    },
+    "IField": {
+      "props": [
+        "children",
+        "class",
+        "control",
+        "disabled",
+        "error",
+        "hint",
+        "id",
+        "label",
+        "required",
+        "size",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IFieldBase": {
+      "props": [
+        "children",
+        "class",
+        "control",
+        "disabled",
+        "error",
+        "hint",
+        "id",
+        "label",
+        "required",
+        "size",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
       "attributes": true
     },
     "IFieldGroup": {
@@ -529,6 +571,7 @@
         "label",
         "name",
         "readonly",
+        "required",
         "size",
         "style",
         "value"
@@ -562,6 +605,7 @@
         "id",
         "name",
         "readonly",
+        "required",
         "style",
         "value"
       ],

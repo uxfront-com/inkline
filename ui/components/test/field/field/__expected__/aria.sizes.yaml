@@ -1,0 +1,6 @@
+- text: Extra small
+- textbox "Extra small"
+- text: Medium
+- textbox "Medium"
+- text: Extra large
+- textbox "Extra large"

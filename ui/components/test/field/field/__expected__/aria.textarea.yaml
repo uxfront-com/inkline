@@ -1,0 +1,4 @@
+- text: Bio
+- paragraph: A sentence or two about you
+- textbox "Bio"
+- text: 200 characters left
