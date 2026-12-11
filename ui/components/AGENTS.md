@@ -111,7 +111,7 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## When you add a component
 
-1. Create `src/components/<name>/` with its `types.ts`, `headless/`, `styled/` and `examples/`, and a `<Name>Anatomy` example for each styled component, as "Examples and the preview" says. The barrel split ships a component only from a `styled/` or `headless/` directory.
+1. Create `src/components/<name>/` with its `types.ts` if it has props, `headless/`, `styled/` and `examples/`, and a `<Name>Anatomy` example for each styled component, as "Examples and the preview" says. The barrel split ships a component only from a `styled/` or `headless/` directory.
 2. Add a case under `test/<name>/` for each component, with a harness parent where a slot or a model needs one. A harness parent never takes a component's file name.
 3. Add the component to each framework package's `test/api.json` with `pnpm api:update`, after a build, and add a changeset for the seven packages.
 
