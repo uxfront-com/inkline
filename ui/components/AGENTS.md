@@ -18,7 +18,7 @@ ui/components/
 ├── scripts/
 │   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
-│   ├── barrels.ts         # Splits each target's barrel into index.ts and headless.ts
+│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts
 │   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type

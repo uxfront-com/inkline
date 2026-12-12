@@ -9,7 +9,7 @@
  * It reads two things:
  *
  * - **The built entries** (`dist/`, through the package's `exports`), for the names `.` and
- *   `./headless` export.
+ *   `./styled` export.
  * - **The emitted sources** of each exported component, for its props, models and events, and on
  *   Angular its selector. React, Solid, Qwik, Svelte and Astro read the type of the props the
  *   component declares, through TypeScript's checker. Vue reads the `props` and `emits` of the built
@@ -47,7 +47,7 @@ export interface ComponentApi {
 
 export interface ApiReport {
 	/** The names each entry exports, sorted. */
-	entries: Record<"." | "./headless", Array<string>>;
+	entries: Record<"." | "./styled", Array<string>>;
 	/** Each exported component, by its exported name. */
 	components: Record<string, ComponentApi>;
 }
@@ -59,9 +59,9 @@ export async function buildApiReport(framework: Framework, emittedDir: string): 
 	const packageDir = join(UI, framework);
 	const entries = {
 		".": exportNames(entryFile(packageDir, ".")),
-		"./headless": exportNames(entryFile(packageDir, "./headless")),
+		"./styled": exportNames(entryFile(packageDir, "./styled")),
 	};
-	const names = [...new Set([...entries["."], ...entries["./headless"]])].sort();
+	const names = [...new Set([...entries["."], ...entries["./styled"]])].sort();
 	const sources = barrelSources(emittedDir);
 	const components: Record<string, ComponentApi> = {};
 	const reader = framework === "vue" ? undefined : new SourceReader(framework, packageDir);
@@ -88,7 +88,7 @@ export function formatApiReport(report: ApiReport): string {
 // ---------------------------------------------------------------------------------------------------
 // Built entries
 
-function entryFile(packageDir: string, subpath: "." | "./headless"): string {
+function entryFile(packageDir: string, subpath: "." | "./styled"): string {
 	const manifest = JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8"));
 	let target = manifest.exports?.[subpath];
 	while (target && typeof target === "object") {
@@ -155,7 +155,7 @@ interface Source {
 /** Each name the emitted barrels export, with the file and the local name it comes from. */
 function barrelSources(emittedDir: string): Map<string, Source> {
 	const sources = new Map<string, Source>();
-	for (const barrel of ["index.ts", "headless.ts"]) {
+	for (const barrel of ["index.ts", "styled.ts"]) {
 		const file = join(emittedDir, barrel);
 		if (!existsSync(file)) {
 			throw new Error(`${file} doesn't exist: compile the components first`);
@@ -637,7 +637,7 @@ function angularComponentApi(file: string, local: string): ComponentApi {
 /** A Vue component's `props` and `emits`, read from the built package. */
 async function vueComponentApi(packageDir: string, name: string): Promise<ComponentApi> {
 	const modules = await Promise.all(
-		([".", "./headless"] as const).map(
+		([".", "./styled"] as const).map(
 			(subpath) => import(pathToFileURL(entryFile(packageDir, subpath)).href),
 		),
 	);
