@@ -6,8 +6,8 @@ The Qwik package of Inkline's components.
 
 To change a component, edit its `.uf.tsx` source in [`ui/components/src/components/`](../components/src/components/) and build again, as [`ui/components/AGENTS.md`](../components/AGENTS.md) explains. This package builds from Unframework's Qwik output, in three places:
 
-- `ui/components/dist/qwik/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` and `headless.ts` entries. Never hand-edit it.
-- `src/` holds this package's build entries, which re-export those two files. `src/index.ts` also imports `virtual:styleframe.css`, where the package ships a stylesheet, so Vite extracts it to `dist/index.css`.
+- `ui/components/dist/qwik/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` (base) and `styled.ts` entries. Never hand-edit it.
+- `src/` holds this package's build entries, which re-export those two files: `src/index.ts` the base components and `src/styled.ts` the styled ones. `src/styled.ts` also imports `virtual:styleframe.css`, so Vite extracts the stylesheet to `dist/index.css`.
 - `.styleframe/` holds generated Styleframe artefacts. Never hand-edit them.
 
 ## Public surface
@@ -16,8 +16,9 @@ From [`package.json`](./package.json) `exports`:
 
 | Subpath          | Contents                 |
 | ---------------- | ------------------------ |
-| `.`              | The 8 styled components. |
-| `./headless`     | The 17 headless parts.   |
+| `.`              | The base components.     |
+| `./styled`       | The styled components.   |
+| `./css`          | The compiled stylesheet. |
 | `./package.json` | The manifest.            |
 
 Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework generates the components for. Move it with the catalog when Inkline moves to a newer Unframework.
@@ -26,7 +27,7 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 
 ## Build
 
-`vite build --mode lib`. Output goes to `dist/`: `index.qwik.mjs` and `headless.qwik.mjs`. Without `--mode lib`, Qwik's Vite plugin runs an app build, which writes neither entry. Build `@inkline/components` first.
+`vite build --mode lib && tsdown`. Output goes to `dist/`: `index.qwik.mjs`, `styled.qwik.mjs` and `index.css`, and tsdown writes the declarations, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)). Without `--mode lib`, Qwik's Vite plugin runs an app build, which writes neither entry. Qwik's plugin names assets by their hash, so `vite.config.ts` gives the stylesheet its fixed name. Build `@inkline/components` first.
 
 ## Preview
 

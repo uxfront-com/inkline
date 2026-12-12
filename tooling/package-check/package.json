@@ -1,0 +1,19 @@
+{
+	"name": "@inkline/package-check",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Internal: packs each @inkline/<framework> package and checks its entries, its types and its server render in fresh projects.",
+	"type": "module",
+	"scripts": {
+		"check": "node src/cli.ts",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"yaml": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

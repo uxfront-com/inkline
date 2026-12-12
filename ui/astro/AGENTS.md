@@ -6,8 +6,8 @@ The Astro package of Inkline's components.
 
 To change a component, edit its `.uf.tsx` source in [`ui/components/src/components/`](../components/src/components/) and build again, as [`ui/components/AGENTS.md`](../components/AGENTS.md) explains. This package builds from Unframework's Astro output, in three places:
 
-- `ui/components/dist/astro/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` and `headless.ts` entries. Never hand-edit it.
-- `src/` holds this package's build entries. `src/index.ts` re-exports Unframework's `index.ts`, `src/css.ts` imports `virtual:styleframe.css`, so Vite extracts the stylesheet to `dist/index.css`, and `src/styleframe.ts` re-exports `virtual:styleframe`, so Vite emits the recipe functions to `dist/styleframe.js`.
+- `ui/components/dist/astro/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` (base) and `styled.ts` entries. Never hand-edit it.
+- `src/` holds this package's build entries. `src/index.ts` re-exports Unframework's `index.ts`, the base components, `src/css.ts` imports `virtual:styleframe.css`, so Vite extracts the stylesheet to `dist/index.css`, and `src/styleframe.ts` re-exports `virtual:styleframe`, so Vite emits the recipe functions to `dist/styleframe.js`.
 - `.styleframe/` holds generated Styleframe artefacts. Never hand-edit them.
 
 ## Public surface
@@ -16,8 +16,8 @@ From [`package.json`](./package.json) `exports`:
 
 | Subpath          | Contents                 |
 | ---------------- | ------------------------ |
-| `.`              | The 8 styled components. |
-| `./headless`     | The 17 headless parts.   |
+| `.`              | The base components.     |
+| `./styled`       | The styled components.   |
 | `./css`          | The compiled stylesheet. |
 | `./package.json` | The manifest.            |
 
@@ -30,7 +30,7 @@ Peer dependency: `astro` 7.
 `vite build && tsdown && node scripts/recipe-imports.ts`. Build `@inkline/components` first. tsdown never runs Vite plugins, so the build goes in three steps:
 
 1. `vite build` runs Styleframe's plugin over two entries. `src/css.ts` gives the stylesheet, and `src/styleframe.ts` gives the recipe functions the styled components call. Both come from the same plugin run, so the class names the recipes return match the stylesheet's.
-2. tsdown bundles the two entries and copies into `dist/` the `.astro` components, the type modules their frontmatter imports, the Unframework helpers they import from `_unframework/`, the stylesheet and the recipe module.
+2. tsdown bundles the two entries, `.` from Unframework's `index.ts` and `./styled` from its `styled.ts`, with their declarations, and copies into `dist/` the `.astro` components, the type modules their frontmatter imports, the Unframework helpers they import from `_unframework/`, the stylesheet and the recipe module.
 3. [`scripts/recipe-imports.ts`](./scripts/recipe-imports.ts) points each styled component's `virtual:styleframe` import at `dist/styleframe.js`, since only a build with Styleframe's plugin resolves `virtual:styleframe`. It then fails the build on any import in `dist/` that a project installing the package couldn't resolve, like a `virtual:` one or a relative path with no file behind it.
 
 ## Preview

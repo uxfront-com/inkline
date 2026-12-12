@@ -19,13 +19,14 @@ export default defineConfig({
 		lib: {
 			entry: {
 				index: "src/index.ts",
-				headless: "src/headless.ts",
+				styled: "src/styled.ts",
 			},
 			formats: ["es"],
 			fileName: (_format, entryName) => `fesm2022/${entryName}.mjs`,
+			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, /^@angular\//],
+			external: [/^@inkline\//, /^@styleframe\/runtime/, /^@angular\//],
 			output: { chunkFileNames: "fesm2022/[name]-[hash].mjs" },
 		},
 	},

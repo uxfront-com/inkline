@@ -67,9 +67,9 @@ around someone else's.
 
 ## Packages
 
-Install the package for your framework. Each one ships styled components from its root, and the
-same components under `/headless`, with their behavior and accessibility but no styles, for when
-you bring your own.
+Install the package for your framework. Each one ships the base components from its root, with
+their behavior and accessibility but no styles, for when you bring your own. The styled components
+are under `/styled`, and their stylesheet is under `/css`.
 
 | Package                            | For                                               |
 | ---------------------------------- | ------------------------------------------------- |

@@ -1,0 +1,281 @@
+/**
+ * The fresh project each framework's package is installed into: its dependencies, beside the
+ * package's tarball, its files, the commands that type-check it, and the command that renders a base
+ * and a styled Button on a server and prints both, as a JSON array of HTML strings.
+ */
+
+/** A `tsconfig.json`, as the fixtures write it. */
+export interface TsConfig {
+	extends?: string;
+	compilerOptions: Record<string, string | boolean | Array<string>>;
+	include: Array<string>;
+	exclude?: Array<string>;
+}
+
+export interface Fixture {
+	/**
+	 * Each dependency, by the `catalog:` key its version comes from (`ts6` for TypeScript 6). Under
+	 * another name, it's an alias of the key's package.
+	 */
+	dependencies: Record<string, string>;
+	/** `compilerOptions` beside the shared ones, for the type check. */
+	compilerOptions?: TsConfig["compilerOptions"];
+	/** The project's own `tsconfig.json`, in place of the shared one. */
+	tsconfig?: TsConfig;
+	/** Where the file generated from `api.json` goes. */
+	checkFile?: string;
+	/** Files beside `check.ts`, `package.json` and `tsconfig.json`, by path. */
+	files: Record<string, string>;
+	/** Each type-check command, run with `pnpm exec`. */
+	types: Array<Array<string>>;
+	/** The server render, run with `pnpm exec`, which prints the two renders. */
+	server: Array<string>;
+	/** The file the server command writes the renders to, when it doesn't print them. */
+	serverOutput?: string;
+}
+
+const LABEL = "Save";
+
+/** A Node script that imports `render` from `lib` and prints a base and a styled Button. */
+function nodeRender(pkg: string, imports: string, render: string): string {
+	return `${imports}
+import { IButtonBase } from "${pkg}";
+import { IButton } from "${pkg}/styled";
+
+const render = ${render};
+console.log(JSON.stringify([await render(IButtonBase), await render(IButton)]));
+`;
+}
+
+export function fixture(framework: string, pkg: string): Fixture {
+	switch (framework) {
+		case "react":
+			return {
+				dependencies: {
+					react: "react",
+					"react-dom": "react-dom",
+					"@types/react": "@types/react",
+					typescript: "typescript",
+				},
+				compilerOptions: { jsx: "react-jsx" },
+				files: {
+					"server.mjs": nodeRender(
+						pkg,
+						'import { createElement } from "react";\nimport { renderToString } from "react-dom/server";',
+						`(component) => renderToString(createElement(component, { label: "${LABEL}" }))`,
+					),
+				},
+				types: [["tsc", "-p", "."]],
+				server: ["node", "server.mjs"],
+			};
+		case "vue":
+			return {
+				dependencies: { vue: "vue", typescript: "typescript" },
+				files: {
+					"server.mjs": nodeRender(
+						pkg,
+						'import { createSSRApp, h } from "vue";\nimport { renderToString } from "vue/server-renderer";',
+						`(component) => renderToString(createSSRApp({ render: () => h(component, { label: "${LABEL}" }) }))`,
+					),
+				},
+				types: [["tsc", "-p", "."]],
+				server: ["node", "server.mjs"],
+			};
+		case "svelte":
+			return {
+				dependencies: { svelte: "svelte", typescript: "typescript" },
+				files: {
+					"server.mjs": nodeRender(
+						pkg,
+						'import { render as renderSvelte } from "svelte/server";',
+						`(component) => renderSvelte(component, { props: { label: "${LABEL}" } }).body`,
+					),
+				},
+				types: [["tsc", "-p", "."]],
+				server: ["node", "server.mjs"],
+			};
+		case "solid":
+			return {
+				dependencies: { "solid-js": "solid-js", typescript: "typescript" },
+				compilerOptions: { jsx: "preserve", jsxImportSource: "solid-js" },
+				files: {
+					"server.mjs": nodeRender(
+						pkg,
+						'import { createComponent, renderToString } from "solid-js/web";',
+						`(component) => renderToString(() => createComponent(component, { label: "${LABEL}" }))`,
+					),
+				},
+				types: [["tsc", "-p", "."]],
+				server: ["node", "server.mjs"],
+			};
+		case "angular":
+			return angular(pkg);
+		case "qwik":
+			return qwik(pkg);
+		case "astro":
+			return astro(pkg);
+		default:
+			throw new Error(`no fixture for the ${framework} package`);
+	}
+}
+
+/**
+ * Angular: TypeScript 7 checks `check.ts`, and `ngc`, on TypeScript 6 as Angular's compiler needs,
+ * compiles a standalone component whose template uses both Buttons, with `strictTemplates`. The
+ * server render is `ui/angular/test/render.test.ts`'s, with the JIT compiler.
+ */
+function angular(pkg: string): Fixture {
+	const angularPackages = [
+		"@angular/common",
+		"@angular/compiler",
+		"@angular/compiler-cli",
+		"@angular/core",
+		"@angular/platform-browser",
+		"@angular/platform-server",
+	];
+	return {
+		dependencies: {
+			...Object.fromEntries(angularPackages.map((name) => [name, name])),
+			rxjs: "rxjs",
+			tslib: "tslib",
+			// `ngc` loads `typescript`, which has to be 6. TypeScript 7 runs under its own name.
+			typescript: "ts6",
+			typescript7: "typescript",
+		},
+		compilerOptions: { experimentalDecorators: true },
+		files: {
+			"app.ts": `import { Component } from "@angular/core";
+import { IButtonBase } from "${pkg}";
+import { IButton } from "${pkg}/styled";
+
+@Component({
+	selector: "app-root",
+	imports: [IButtonBase, IButton],
+	template: \`<uf-i-button-base label="${LABEL}"></uf-i-button-base><uf-i-button label="${LABEL}"></uf-i-button>\`,
+})
+export class App {}
+`,
+			"tsconfig.ngc.json": JSON.stringify({
+				extends: "./tsconfig.json",
+				files: ["app.ts"],
+				compilerOptions: { noEmit: false, outDir: "out" },
+				angularCompilerOptions: { strictTemplates: true },
+			}),
+			"server.mjs": `import "@angular/compiler";
+import { Component, provideZonelessChangeDetection } from "@angular/core";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideServerRendering, renderApplication } from "@angular/platform-server";
+import { IButtonBase } from "${pkg}";
+import { IButton } from "${pkg}/styled";
+
+async function render(component, selector) {
+	const Host = Component({
+		selector: "test-host",
+		imports: [component],
+		template: \`<\${selector} label="${LABEL}"></\${selector}>\`,
+	})(class {});
+	return renderApplication(
+		(context) =>
+			bootstrapApplication(
+				Host,
+				{ providers: [provideZonelessChangeDetection(), provideServerRendering()] },
+				context,
+			),
+		{ document: "<!DOCTYPE html><html><head></head><body><test-host></test-host></body></html>" },
+	);
+}
+
+console.log(
+	JSON.stringify([
+		await render(IButtonBase, "uf-i-button-base"),
+		await render(IButton, "uf-i-button"),
+	]),
+);
+`,
+		},
+		types: [
+			["node", "node_modules/typescript7/bin/tsc", "-p", "."],
+			["ngc", "-p", "tsconfig.ngc.json"],
+		],
+		server: ["node", "server.mjs"],
+	};
+}
+
+/** Qwik renders on a server only through its optimizer, so the render runs under Vite with `qwikVite()`. */
+function qwik(pkg: string): Fixture {
+	return {
+		dependencies: {
+			"@qwik.dev/core": "@qwik.dev/core",
+			vite: "vite",
+			typescript: "typescript",
+			// Qwik's declarations name Vite's, which name Node's.
+			"@types/node": "@types/node",
+		},
+		compilerOptions: { jsx: "react-jsx", jsxImportSource: "@qwik.dev/core", types: ["node"] },
+		files: {
+			"src/render.tsx": `import { renderToString } from "@qwik.dev/core/server";
+import { IButtonBase } from "${pkg}";
+import { IButton } from "${pkg}/styled";
+
+const render = async (node: unknown) =>
+	(await renderToString(node as never, { containerTagName: "div", qwikLoader: "never" })).html;
+
+export default async (): Promise<Array<string>> => [
+	await render(<IButtonBase label="${LABEL}" />),
+	await render(<IButton label="${LABEL}" />),
+];
+`,
+			"server.mjs": `import { qwikVite } from "@qwik.dev/core/optimizer";
+import { createServer } from "vite";
+
+const server = await createServer({
+	configFile: false,
+	logLevel: "error",
+	appType: "custom",
+	server: { middlewareMode: true, hmr: false, ws: false },
+	plugins: [
+		qwikVite({ client: { input: "./src/render.tsx" }, ssr: { input: "./src/render.tsx" } }),
+	],
+});
+try {
+	const { default: render } = await server.ssrLoadModule("./src/render.tsx");
+	console.log(JSON.stringify(await render()));
+} finally {
+	await server.close();
+}
+// Qwik's optimizer keeps the process alive after the server closes.
+process.exit();
+`,
+		},
+		types: [["tsc", "-p", "."]],
+		server: ["node", "server.mjs"],
+	};
+}
+
+/** Astro: `astro check`, which refuses TypeScript 7, on a page with both Buttons, then `astro build`. */
+function astro(pkg: string): Fixture {
+	return {
+		dependencies: { astro: "astro", "@astrojs/check": "@astrojs/check", typescript: "ts6" },
+		files: {
+			"astro.config.mjs": "export default {};\n",
+			"src/pages/index.astro": `---
+import { IButtonBase } from "${pkg}";
+import { IButton } from "${pkg}/styled";
+---
+
+<IButtonBase label="${LABEL}" />
+<IButton label="${LABEL}" />
+`,
+			"src/env.d.ts": '/// <reference types="astro/client" />\n',
+		},
+		tsconfig: {
+			extends: "astro/tsconfigs/strict",
+			compilerOptions: { skipLibCheck: false },
+			include: ["src"],
+		},
+		checkFile: "src/check.ts",
+		types: [["astro", "check"]],
+		server: ["astro", "build"],
+		serverOutput: "dist/index.html",
+	};
+}

@@ -71,7 +71,9 @@ Run the gate from the repository's root. It's the line in the root [`AGENTS.md`]
 pnpm run ready
 ```
 
-That runs `pnpm run build && pnpm run check && pnpm run test`, then three of the components' checks. `test:recipes` comes first, then `test:targets`, which runs every case on every target, in Chromium and in a server render. Last is `api:check`, which compares each framework package's API with its `test/api.json`.
+That runs `pnpm run build && pnpm run check && pnpm run test`, then three of the components' checks. `test:recipes` comes first, then `test:targets`, which runs every case on every target, in Chromium and in a server render. Then `api:check` compares each framework package's API with its `test/api.json`.
+
+Last is `pnpm run test:packages`, which packs each framework package, installs it into a fresh project and checks its entries, its types and a server render. It needs the npm registry.
 
 The rest of the gate adds the type check, `visual`, the eight previews and the website, which CI also runs. `pnpm run check` covers formatting with Oxfmt and linting with OXLint, which also type-checks through `oxlint-tsgolint`. `test:targets` needs Playwright's Chromium, so install it once with `pnpm --filter @inkline/components exec playwright install chromium`.
 
@@ -98,7 +100,7 @@ Three workflows live in [`.github/workflows/`](../.github/workflows/):
 - [`changesets.yml`](../.github/workflows/changesets.yml) runs on every push to `main`. It uses `changesets/action` to keep a "chore: update versions" PR up to date. See [release-process.md](./release-process.md).
 - [`lighthouse.yml`](../.github/workflows/lighthouse.yml) runs Lighthouse CI on the docs site each night, through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. A PR that changes it runs it once. You can run it by hand from the Actions tab at any time. See [`apps/docs/AGENTS.md`](../apps/docs/AGENTS.md).
 
-In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides, so `build`, `lint` and `test` run, and `build-website`, `api-report`, `typecheck`, `component-tests`, `visual` and `build-preview` skip.
+In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides, so `build`, `lint` and `test` run, and `build-website`, `api-report`, `package-checks`, `typecheck`, `component-tests`, `visual` and `build-preview` skip.
 
 The guides are the Markdown at the root, in `docs/` and in the agents' folders, the issue templates and README logos under `.github/`, and the `AGENTS.md` and `README.md` of each package under `apps/`, `ui/` and `tooling/`. Their globs are listed in `ci.yml`, above the `Changes outside the guides` step. A run you start by hand (`workflow_dispatch`) runs every job.
 
@@ -106,12 +108,13 @@ The rest of `ci.yml` is parallel jobs:
 
 - `build`, `build-website`, `lint` and `test`.
 - `api-report`: the components' `api:check`, once per run.
+- `package-checks`: `pnpm run test:packages`, every framework package packed and checked in a fresh project.
 - `typecheck`.
 - `component-tests`: the components' `test:recipes` and `test:targets`, every case on every target.
 - `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
 - `build-preview`: the components' build, then `preview:build` and each `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. It keeps the sites as an artifact.
 
-`build-website`, `lint`, `api-report` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
+`build-website`, `lint`, `api-report`, `package-checks` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
 
 A final `ci-success` job collects the status of every job. It fails when any of them fails or is canceled, and counts a skipped one as passing. A new push to the same ref cancels a PR's run, and runs on `main` are never canceled. So a PR commit that a newer push replaces shows a red `CI Success`, and that's expected: branch protection reads only the head commit.
 

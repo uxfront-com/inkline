@@ -21,11 +21,11 @@ type Control = Component<{
 	onClick?: (event: Event) => void;
 }>;
 
-// The package's build, as a consumer imports it. It ships no declarations, so the component takes
-// the type of the props this test passes.
+// The package's build, loaded by its file path, so the component takes the type of the props this
+// test passes.
 const load = (entry: string): Promise<Record<string, Control | undefined>> =>
 	import(new URL(`../dist/${entry}.js`, import.meta.url).href);
-const build = await load("index");
+const build = await load("styled");
 const exported = (name: string): Control => {
 	const component = build[name];
 	if (!component) {

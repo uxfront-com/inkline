@@ -30,7 +30,7 @@ const report: ApiReport = JSON.parse(readFileSync(new URL("api.json", import.met
 
 const bundles: Record<string, string> = {
 	".": "../dist/fesm2022/index.mjs",
-	"./headless": "../dist/fesm2022/headless.mjs",
+	"./styled": "../dist/fesm2022/styled.mjs",
 };
 
 for (const [entry, names] of Object.entries(report.entries)) {
