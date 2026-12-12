@@ -1,5 +1,93 @@
 # @inkline/svelte
 
+## 0.3.0
+
+### Minor Changes
+
+- 5124e95: feat(components): add the Field, and `required` on the Switch
+  
+  `IField` and, from `./headless`, `IFieldBase` give one form control its label, its hint and its
+  error message, and tie them to it for assistive technologies, as the Open Components Field does.
+  The Field's default slot hands the control the props to put on it: `id`, `ariaDescribedby`,
+  `ariaInvalid`, `required`, `disabled` and `size`, and a Radio Group's `hint` and `error`. Spread or
+  bind them onto the control, and set `size` on the Field rather than the control.
+  
+  - `id` is required. The label's `for` and the ids of the hint and error come from it.
+  - `control` says what the Field holds: `text` (the default), `checkbox`, `switch`,
+    `checkbox-group` or `radio-group`. It sets where the label, hint and error go, and the root
+    mirrors it as `data-control`, with `size` as `data-size`.
+  - A Checkbox, a Checkbox Group and a Radio Group name themselves, so the Field gives them no
+    label. A Radio Group renders the Field's hint and error itself, and a Checkbox Group never gets
+    `required`.
+  - The error is only in the page while it's set, and the control is `aria-invalid` only then.
+  - In development, it warns when it has no `id`, a `label` its control doesn't take, a native
+    checkbox or radio, or other than one control.
+  
+  `ISwitch` and `ISwitchControlBase` take `required`, which they put on the native `<input>`.
+  
+  In `@inkline/theme`, `useFieldRecipe()` styles the Field's label, hint and error, and lays them out
+  around the control, with a `size` axis from `xs` to `xl`. It never styles the control.
+- ef7c8bc: feat(components): add the Spinner, and render it in the Button's loading state
+  
+  `ISpinner` and, from `./headless`, `ISpinnerBase` render the Open Components Spinner: an
+  `<svg viewBox="0 0 16 16" aria-hidden="true">` with a `circle[data-slot=track]` and a
+  `path[data-slot=indicator]`, drawn in `currentColor`. They take no props. A class or an attribute
+  you pass lands on the `<svg>`. `ISpinner` adds the `spinner` class and the spinner circle recipe,
+  so it turns, pulses instead when someone prefers reduced motion, and is `1em` wide, the size of the
+  text around it.
+  
+  Say what's loading in text beside it, like a status message: the Spinner itself says nothing.
+  
+  `IButton` renders `ISpinner` while it's loading, and `IButtonBase` renders `ISpinnerBase`, in place
+  of a copy of the same markup. The Button's markup is the same, but for the classes on the
+  spinner's `<svg>`.
+  
+  In `@inkline/theme`:
+  
+  - `useSpinnerCircleRecipe()` adds the `--spinner--size` variable, `1em` by default, and its
+    `inherit` size reads it, so a class on the spinner or around it sets another size.
+  - `useButtonRecipe()` hides a loading button's content and centers its spinner without a child
+    combinator before the spinner, so they also match when a host element sits between the button
+    and the spinner, as on Angular.
+
+### Patch Changes
+
+- 6681ac7: fix(components): render the Open Components DOM contract in the switch, checkbox, radio group, button and textarea
+  
+  Five components now render the markup the Open Components standard describes. No prop, export or
+  recipe axis changes, but CSS of your own that styles the old markup stops matching:
+  
+  - `ISwitch` renders a `<span data-slot="track" aria-hidden="true">` holding a
+    `<span data-slot="thumb">` right after its `<input>`, and draws the switch on them. The `<input>`
+    lies over the track, invisible. The control no longer sets `aria-checked`, since
+    `role="switch"` and `checked` already announce on and off, and `Enter` no longer flips it, as on a
+    native checkbox. `Space` still does. In `@inkline/solid`, the API report of `ISwitch` and
+    `ISwitchControlBase` no longer lists `onKeyDown` among their events, since the control has no
+    keydown handler of its own any more. An `onKeyDown` you pass still reaches the `<input>`, with
+    your other attributes.
+  - `ICheckbox`, and each box of `ICheckboxGroup`, renders an
+    `<svg data-slot="indicator" aria-hidden="true">` with a `check` and a `dash` mark after the box,
+    and shows one from the box's `:checked` and `:indeterminate`.
+  - `IRadioGroup` wraps its radios in a `<div data-slot="options">`, which holds the row or column
+    layout, and renders its default slot inside it, after the radios. A disabled group disables its
+    radios through the `<fieldset>`, so the radios no longer carry `disabled` themselves.
+  - `IButton` and `IButtonBase` render the Spinner's markup while loading: an
+    `<svg data-slot="spinner" aria-hidden="true">` with a `circle[data-slot=track]` and a
+    `path[data-slot=indicator]`. A loading or focusable-disabled button uses `aria-disabled` alone,
+    on the server too, so it keeps its focus. Only a button that's `disabled` and neither loading nor
+    focusable-disabled gets the native `disabled`.
+  - `ITextareaControlBase` no longer copies `data-max-rows` onto the `<textarea>`. The root keeps it.
+  
+  In `@inkline/theme`:
+  
+  - `useSwitchFieldRecipe()` sizes its `<input>` to the track and draws the track and thumb on the
+    `[data-slot="track"]` and `[data-slot="thumb"]` elements, so markup of your own needs them.
+  - `useCheckboxFieldRecipe()` draws the check and the dash on the `[data-slot="indicator"]` SVG
+    instead of as a `background-image` on the box.
+  - `useRadioGroupRecipe()` lays the radios out on `[data-slot="options"]`.
+  - `useSpinnerCircleRecipe()` leaves a `circle[data-slot="track"]` out of the spinning arc.
+  - `useTextareaRecipe()` reads `maxRows` from the root's `data-max-rows`.
+
 ## 0.2.0
 
 ### Minor Changes
