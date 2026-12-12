@@ -29,7 +29,8 @@ uniqueness claim only, and then in whole by ADR-012, with every other compiler r
 ADR-012 was superseded **in part** by ADR-013, for the check in its Decision 5 only. The reports it
 describes stay, and a script checks them once per CI run instead of a test in each package. ADR-014
 supersedes it in part too, for the `.` and `./headless` entries in its Decision 1 only: each package
-exports the base components from its root entry, and the prebuilt look from `./styled`.
+exports the base components from its root entry, and the prebuilt styled components from `./styled`,
+with the stylesheet still at `./css`.
 
 If you arrived here from a link to `008-emitted-output-is-typechecked-in-the-unit-suite.md`: that
 draft was never merged, its number was subsequently taken by ADR-008 above, and the decision it
