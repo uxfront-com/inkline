@@ -1,6 +1,6 @@
 # ADR-014: The behavior ships on npm, and the look is copied into the project
 
-Date: 2026-12-12 · Status: Proposed
+Date: 2026-12-12 · Status: Accepted
 Deciders: Project owner · Informed by: [RFC-0002](../rfcs/0002-ship-the-behavior-on-npm-and-copy-the-look.md)
 Supersedes: [ADR-012](./012-components-compile-with-unframework.md) **in part**: the `.` and `./headless` entries in its Decision 1, only · Superseded by: none
 
@@ -10,46 +10,49 @@ Each `@inkline/<framework>` package ships everything today: the base components,
 
 - **Every family is already two layers.** The base component holds the behavior, and the styled one composes it with a recipe's classes. On `a36fca917`, that's 22 base sources and 13 styled ones under `ui/components/src/components/`.
 - **Every problem we measured sits in the styled layer.** You can't change a recipe's options in a packaged component, the stylesheet holds every component whichever ones you use, Angular and Qwik have none, and your build has to keep every token.
-- **The styled layer keeps the packages off Unframework's packager.** No base source imports `virtual:styleframe`, and twelve of the 13 styled sources do.
+- **The styled layer is what needs Styleframe at build time.** No base source imports `virtual:styleframe`, and twelve of the 13 styled sources do.
 - **Nothing has to migrate.** npm holds only `0.0.0` placeholders of the packages, so changing what they export is free today.
 
-The owner ruled on 2026-12-12, on the split, the command, its name and the order of the release. RFC-0002's decision log quotes each ruling.
+The owner ruled on 2026-12-12, on the split, the command, its name, the order of the release and RFC-0002's four open questions. On the second question, the owner kept a prebuilt styled entry for the first release. RFC-0002's decision log records each ruling.
 
 ## Decision
 
-1. **The base components stay on npm.** Each `@inkline/<framework>` package holds the base components only, with types, and loads on a server. No package holds a styled component, a stylesheet or recipe data.
-2. **The look is copied into your project.** A command writes a styled component and its recipe file into the project, where you own them. The recipe file calls its recipe from `@inkline/theme`, so your changes sit on top as options.
-3. **The recipe definitions stay in `@inkline/theme`.** A fix to a recipe reaches every project through semver.
-4. **Inkline's own command is the default.** `npx inkline add button` writes the files, and `inkline diff button` shows what changed after an update. The command is named `inkline`.
-5. **The registry is in shadcn's format.** One registry is built once, shipped inside each package and served on the site, so `shadcn add` installs the same files from the same item.
-6. **The docs show both commands.** Every page that adds a component has two tabs, Inkline first and shadcn second.
-7. **One package per framework.** The seven `@inkline/<framework>` packages stay, as the UXFront vision says.
-8. **A package exports the base components from its root entry.** The `./headless` and `./css` entries go.
-9. **Copied files go to one default folder per framework,** and `--path` puts them somewhere else. The command stores nothing in the project in its first version.
-10. **The command is a published package named `inkline`,** under `tooling/`, at 3.0.0 over the old command's 2.6.1, released through the same changesets flow as the other packages.
+1. **The base components ship on npm.** Each `@inkline/<framework>` package exports its base components from its root entry, `.`. The `./headless` and `./css` entries go.
+2. **The prebuilt look ships beside them, at `./styled`.** It holds today's styled components and their stylesheet, built by Inkline. A project that imports it gets Inkline's look with no Styleframe and no command.
+3. **Every entry has types that work, and loads on a server.** That holds for `.` and `./styled`, in all seven packages.
+4. **To own the look, you copy it into your project.** A command writes a styled component and its recipe file into the project, where you can change them. The recipe file calls its recipe from `@inkline/theme`, so your changes sit on top as options.
+5. **The recipe definitions stay in `@inkline/theme`.** A fix to a recipe reaches every project through semver.
+6. **Inkline's own command is the default way to copy.** `npx inkline add button` writes the files, and `inkline diff button` shows what changed after an update.
+7. **The registry is in shadcn's format.** One registry is built once, shipped inside each package and served on the site, so `shadcn add` installs the same files from the same item.
+8. **The docs show both commands.** Every page that adds a component has two tabs, Inkline first and shadcn second.
+9. **One package per framework.** The seven `@inkline/<framework>` packages stay, as the UXFront vision says.
+10. **Copied files go to one default folder per framework,** and `--path` puts them somewhere else. The command stores nothing in the project in its first version.
+11. **The command is a published package named `inkline`,** under `tooling/`, at 3.0.0 over the old command's 2.6.1. It's released through the same changesets flow as the other packages.
 
 ## Consequences
 
 ### Good
 
-- You can change a styled component's markup, its default props and its recipe's options, and still get every fix to the behavior and to the recipe.
-- Your own Styleframe build compiles the recipes you added, with your tokens, into one stylesheet. There's no `treeshake: false` and no load order to keep.
-- Angular and Qwik can get Inkline's look the same way as the other five, once their recipes build in the project.
-- With no styled source left in the packages, nothing keeps them off Unframework's packager.
+- A styled Button is one install and two imports away, with no Styleframe, from the first release.
+- You can copy a component to change its markup, its default props and its recipe's options, and still get every fix to the behavior and to the recipe.
+- A project that copies compiles the recipes it added, with its tokens, into one stylesheet. There's no `treeshake: false` and no load order to keep.
 - `inkline diff` works with no config, in all seven frameworks.
 
 ### Bad
 
-- Styleframe becomes a requirement for a styled component. Today the default theme needs none.
-- A fix to a styled component's markup reaches a project only when its owner pulls it.
-- Inkline has a command to build and keep, and a registry to generate and test for seven frameworks.
-- Every page that adds a component keeps two commands true, so CI has to run both.
+- A page can't use both lanes yet. Each Styleframe build shortens class names its own way, so the package's `._bg\:cp` and a project's `._bg\:cp` can set different colors. Until Styleframe gives a class name one meaning in every build, a project uses `./styled` or its own copies, and not both on one page.
+- The `./styled` entry keeps Styleframe's plugin in each package's build, and `@styleframe/runtime` in its dependencies. Unframework's packager leaves `virtual:styleframe` as written, so that entry stays on the hand-written Vite builds.
+- The types and the server loading of `./styled` are Inkline's to fix by hand. On `a36fca917`, five packages write no declarations, Angular's point outside the package, and the Svelte and Solid entries throw when a server imports them.
+- A project on `./styled` gets the whole prebuilt stylesheet, 144,472 bytes in React on `a36fca917`, whichever components it uses.
+- Angular and Qwik have no stylesheet today, so `./styled` needs one built for them.
+- Removing `./styled` after a real release is breaking.
+- Inkline has a command to build and keep, and a registry to generate and test for seven frameworks. Every page that adds a component keeps two commands true, so CI has to run both.
 - `npx inkline` runs the old 2023 command until 3.0.0 is published.
 
 ## Revisit when
 
-- An Angular CLI app or a Qwik app can't read its recipes from the project's own Styleframe build.
+- Styleframe gives a class name one meaning in every build. Then `./styled` and copied components can share a page, and the docs can say "start styled, copy what you change".
+- Unframework's packager can write a prebuilt styled entry, so `./styled` can leave the hand-written builds.
+- An Angular CLI app or a Qwik app can't read its recipes from the project's own Styleframe build. Then `./styled` is the only look those two have.
 - The copied files don't build and render in a real app of one of the frameworks.
-- Unframework's packager can't write the seven packages, or writes them only as one package with a subpath per framework.
 - shadcn's command learns to diff with no `components.json`, and to find an item by a short name with no config. Then one of the two tabs isn't worth its upkeep.
-- People rarely change more than token values in their copies, so the copy buys them little.

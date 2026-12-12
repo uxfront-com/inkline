@@ -1,6 +1,6 @@
 # RFC-0002: Ship the behavior on npm, and copy the look into the project
 
-Status: In review · Class: 3 · Comment window: opened 2026-12-12, closes when the project owner rules on open questions 1 to 4
+Status: Decided · Class: 3 · Comment window: opened and closed 2026-12-12
 Author: Inkline maintainers · Reviewers: Project owner · Informed by: three decision records written on 2026-12-11 and 2026-12-12, re-verified against `a36fca917`
 Outcome: [ADR-014](../adrs/014-the-look-is-copied-into-the-project.md)
 
@@ -156,16 +156,18 @@ A framework that can't meet the plan is a stop for the owner, never a quiet exce
 
 ## Open questions
 
-The first four are the owner's to rule on before this RFC is decided. The last two stay open, each owned by the work that settles it.
+The owner ruled on the first four on 2026-12-12, and the decision log has each answer. The owner took the recommendation on 1, 3 and 4, and on 2 added a prebuilt styled entry to it. The other four stay open, each owned by the work that settles it.
 
-| #   | Question                                                               | Recommended                                                                                                                                   | Owner                      | Resolves by                    |
-| --- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------ |
-| 1   | One package per framework, or one for all?                             | Seven, `@inkline/<framework>`, as the vision says. The case for one: Unframework's packager writes that shape, and its ADR-0077 argues for it | Project owner              | Before this RFC is decided     |
-| 2   | What does a package export once the look is gone?                      | The base components from the root entry, with no `./headless` and no `./css`. Only placeholders are on npm, so nothing migrates               | Project owner              | Before this RFC is decided     |
-| 3   | Where do copied files go, and how does the command find one you moved? | One default folder per framework, a `--path` flag, and nothing stored in the project in the first version                                     | Project owner              | Before this RFC is decided     |
-| 4   | Where does the command live, and how is it released?                   | A published package named `inkline` under `tooling/`, at 3.0.0 over the old command's 2.6.1, through the same changesets flow                 | Project owner              | Before this RFC is decided     |
-| 5   | How do an Angular CLI app and a Qwik app read their recipes?           | Open                                                                                                                                          | The registry work          | Before the command work starts |
-| 6   | Does Unframework's packager or today's Vite builds write the packages? | Open                                                                                                                                          | The behavior-only packages | That work's plan               |
+| #   | Question                                                                          | Recommended                                                                                                                                   | Owner                      | Resolves by                           |
+| --- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------- |
+| 1   | One package per framework, or one for all?                                        | Seven, `@inkline/<framework>`, as the vision says. The case for one: Unframework's packager writes that shape, and its ADR-0077 argues for it | Project owner              | Decided 2026-12-12                    |
+| 2   | What does a package export once the look is gone?                                 | The base components from the root entry, with no `./headless` and no `./css`. Only placeholders are on npm, so nothing migrates               | Project owner              | Decided 2026-12-12                    |
+| 3   | Where do copied files go, and how does the command find one you moved?            | One default folder per framework, a `--path` flag, and nothing stored in the project in the first version                                     | Project owner              | Decided 2026-12-12                    |
+| 4   | Where does the command live, and how is it released?                              | A published package named `inkline` under `tooling/`, at 3.0.0 over the old command's 2.6.1, through the same changesets flow                 | Project owner              | Decided 2026-12-12                    |
+| 5   | How do an Angular CLI app and a Qwik app read their recipes?                      | Open                                                                                                                                          | The registry work          | Before the command work starts        |
+| 6   | Does Unframework's packager or today's Vite builds write the packages?            | Open for the base components. The `./styled` entry stays on the Vite builds, since the packager leaves `virtual:styleframe` as written        | The behavior-only packages | That work's plan                      |
+| 7   | Which subpath holds `./styled`'s stylesheet, and how do Angular and Qwik get one? | Open                                                                                                                                          | The behavior-only packages | That work's plan                      |
+| 8   | Can a `./styled` component and a copied one share a page?                         | Not yet. Each Styleframe build shortens class names its own way, so one name can mean two things. Fixing it is a request in Styleframe        | Project owner              | Before the docs show both on one page |
 
 ## Decision log
 
@@ -182,3 +184,17 @@ The first four are the owner's to rule on before this RFC is decided. The last t
 2026-12-12, decided by the project owner: **no throwaway test before the work starts.** The three unproven points above become the first question of the work that meets each one.
 
 2026-12-12, decided by the project owner: **the release waits for the split.** The owner merges the versions pull request, [#789](https://github.com/uxfront-com/inkline/pull/789), once the split is on `main`.
+
+2026-12-12, decided by the project owner: **one package per framework.** The seven `@inkline/<framework>` packages stay, as the UXFront vision says, as open question 1 recommended.
+
+2026-12-12, decided by the project owner: **the base components at the root, and the prebuilt look at `./styled`, in the first release.** Each package exports its base components from `.`, and `./headless` and `./css` go. Beside them, `./styled` keeps today's prebuilt styled components and their stylesheet, so a project gets Inkline's look with no Styleframe and no command.
+
+This adds to open question 2's recommendation, which left `./styled` for a later minor. The owner wants the look in the first release, and every entry, base and styled, ships with types that work.
+
+That ruling comes with a limit, measured on `a36fca917`. Styleframe shortens class names in every production build, and each build picks its own.
+
+In the package's stylesheet, `._bg\:cp` sets `var(--color--primary)`. In a project whose copied Button recipe uses a color named `pink`, the same `._bg\:cp` sets `var(--color--pink)`. So until Styleframe gives a class name one meaning in every build, a page uses the package's stylesheet or the project's own recipes, and not both. That's open question 8.
+
+2026-12-12, decided by the project owner: **copied files go to one default folder per framework,** and `--path` puts them somewhere else. The command stores nothing in the project in its first version, as open question 3 recommended.
+
+2026-12-12, decided by the project owner: **the command is a published package named `inkline`, under `tooling/`,** at 3.0.0 over the old command's 2.6.1, released through the same changesets flow, as open question 4 recommended. [ADR-014](../adrs/014-the-look-is-copied-into-the-project.md) records the outcome.
