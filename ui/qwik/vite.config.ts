@@ -19,13 +19,22 @@ export default defineConfig(() => {
 			lib: {
 				entry: {
 					index: "./src/index.ts",
-					headless: "./src/headless.ts",
+					styled: "./src/styled.ts",
 				},
 				formats: ["es"],
 				fileName: (format, entryName) => `${entryName}.qwik.${format === "es" ? "mjs" : "cjs"}`,
+				cssFileName: "index",
 			},
 			rollupOptions: {
-				external: [/^@inkline\//, /^@qwik\.dev\/core/],
+				external: [/^@inkline\//, /^@styleframe\/runtime/, /^@qwik\.dev\/core/],
+				// Qwik's plugin names assets `assets/<hash>-<name>`, so the stylesheet gets the fixed name
+				// `exports["./css"]` points at here.
+				output: {
+					assetFileNames: (asset: { names: Array<string> }) =>
+						asset.names.some((name) => name.endsWith(".css"))
+							? "index.css"
+							: "assets/[hash]-[name].[ext]",
+				},
 			},
 		},
 	};

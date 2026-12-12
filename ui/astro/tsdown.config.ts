@@ -5,7 +5,7 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
 	entry: {
 		index: "../components/dist/astro/index.ts",
-		headless: "../components/dist/astro/headless.ts",
+		styled: "../components/dist/astro/styled.ts",
 	},
 	deps: { neverBundle: [/\.astro$/, /^@inkline\//] },
 	copy: [

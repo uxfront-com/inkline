@@ -13,8 +13,18 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./dist/index.js",
-		"./headless": "./dist/headless.js",
+		".": {
+			"types": "./dist/index.d.mts",
+			"worker": "./dist/index.server.js",
+			"browser": "./dist/index.js",
+			"default": "./dist/index.server.js"
+		},
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"worker": "./dist/styled.server.js",
+			"browser": "./dist/styled.js",
+			"default": "./dist/styled.server.js"
+		},
 		"./css": "./dist/index.css",
 		"./package.json": "./package.json"
 	},
@@ -22,7 +32,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build"
+		"build": "vite build && vite build --mode server && node scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx"
 	},
 	"dependencies": {
 		"@styleframe/runtime": "catalog:"
@@ -42,11 +52,13 @@
 		"jsdom": "catalog:",
 		"styleframe": "catalog:",
 		"svelte": "catalog:",
+		"svelte2tsx": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:ts6",
 		"vite": "catalog:",
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"svelte": ">=5"
-	},
-	"prepublishOnly": "pnpm run build"
+	}
 }
