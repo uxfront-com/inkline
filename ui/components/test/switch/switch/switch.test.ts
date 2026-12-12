@@ -129,6 +129,12 @@ describeTargets("switch/switch", () => {
 			.not.toHaveAttribute("aria-invalid");
 	});
 
+	it("puts required on the native control", async () => {
+		const view = await mountScenario(SwitchCase, "required");
+		await view.expectParity("required");
+		await expect.element(view.getByRole("switch", { name: "Accept the terms" })).toBeRequired();
+	});
+
 	it("switch/form-control sends its value under its name while it's on", async () => {
 		const view = await mountScenario(SwitchCase, "form");
 		await view.expectParity("form");

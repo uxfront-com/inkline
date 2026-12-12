@@ -9,7 +9,8 @@
 // listener, and emits `native` for each event those listeners hear. React's target can't pass a
 // `change` listener through to a component yet (UF1002), so `ui/react` and `ui/solid` test a
 // consumer's `onChange` on their builds. With `contract`, it renders the Open Components contract's
-// own example, a "wifi" switch that's on, labelled by its slot, and nothing around it.
+// own example, a "wifi" switch that's on, labelled by its slot, and nothing around it. With
+// `required`, it renders a required switch.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import ISwitch from "../../../src/components/switch/styled/ISwitch.uf.tsx";
@@ -25,6 +26,7 @@ export default function SwitchCase({
 	sizes = false,
 	rest = false,
 	contract = false,
+	required = false,
 }: {
 	initial?: boolean;
 	disabled?: boolean;
@@ -36,6 +38,7 @@ export default function SwitchCase({
 	sizes?: boolean;
 	rest?: boolean;
 	contract?: boolean;
+	required?: boolean;
 }) {
 	const emit = defineEmits<{ change: [checked: boolean]; native: [event: string] }>();
 	const checked = ref(initial);
@@ -49,7 +52,9 @@ export default function SwitchCase({
 
 	return (
 		<>
-			{contract ? (
+			{required ? (
+				<ISwitch label="Accept the terms" name="terms" required={true} />
+			) : contract ? (
 				<ISwitch id="wifi" name="wifi" v-model:checked={wifi.value}>
 					Wi-Fi
 				</ISwitch>

@@ -1,0 +1,5 @@
+- group "Contact":
+  - text: Contact
+  - checkbox "Email"
+  - text: Email
+- paragraph: Pick at least one

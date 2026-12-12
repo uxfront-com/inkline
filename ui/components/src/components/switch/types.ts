@@ -9,6 +9,8 @@ export interface SwitchControlBaseProps {
 	value?: string;
 	/** Disables the control. */
 	disabled?: boolean;
+	/** Marks the control as required, so its form can't be sent until it's on. */
+	required?: boolean;
 	/**
 	 * Marks the control read-only: it announces `aria-readonly` and doesn't toggle, while it stays
 	 * focusable and submittable, unlike `disabled`.

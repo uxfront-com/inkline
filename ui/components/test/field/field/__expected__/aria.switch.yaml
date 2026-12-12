@@ -1,0 +1,4 @@
+- text: Price alerts
+- switch "Price alerts" [invalid]
+- paragraph: We'll email you when the price drops
+- paragraph: Couldn't turn on price alerts

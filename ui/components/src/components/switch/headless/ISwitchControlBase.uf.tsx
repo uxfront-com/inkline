@@ -25,6 +25,7 @@ export default function ISwitchControlBase({
 	// A checkbox's own default, which Svelte would otherwise write as "" when it's unset.
 	value = "on",
 	disabled = false,
+	required = false,
 	readonly = false,
 	ariaLabel,
 	ariaDescribedby,
@@ -79,6 +80,7 @@ export default function ISwitchControlBase({
 			aria-describedby={ariaDescribedby}
 			aria-invalid={ariaInvalid ? "true" : undefined}
 			disabled={disabled}
+			required={required}
 			onClick={(event: MouseEvent) => {
 				if ((event.currentTarget as HTMLElement).getAttribute("aria-readonly") === "true") {
 					event.preventDefault();

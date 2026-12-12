@@ -1,0 +1,4 @@
+- text: Email address
+- paragraph: We'll only use it to send your receipt
+- textbox "Email address" [invalid]
+- paragraph: Enter your email address
