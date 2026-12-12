@@ -17,6 +17,7 @@ The workspace globs are `apps/*`, `tooling/*` and `ui/*` in [`pnpm-workspace.yam
 | `ui/theme`                  | `@inkline/theme`                                       | The Styleframe recipes the components use                                                                                                      | Yes       | `ui/theme/dist`                                                     |
 | `apps/docs`                 | `website`                                              | The website at [inkline.io](https://inkline.io), a static Nuxt site                                                                            | No        | `apps/docs/.output/public`                                          |
 | `tooling/agents-check`      | `@inkline/agents-check`                                | The test that checks the relative links in every `AGENTS.md`, `docs/` and `.github/` guide                                                     | No        | Nothing                                                             |
+| `tooling/package-check`     | `@inkline/package-check`                               | `pnpm run test:packages`: packs each framework package and checks its entries, types and server render in a fresh project                      | No        | Nothing                                                             |
 | `tooling/toolchain-angular` | `@inkline/toolchain-angular`                           | Angular's compiler stack, on TypeScript 6, for Unframework's `test`, `visual` and `preview`                                                    | No        | Nothing                                                             |
 
 Outside the workspace:
@@ -38,12 +39,12 @@ pnpm --filter @inkline/components exec playwright install chromium   # once: `te
 rm -rf node_modules/.vitest-cache && pnpm run ready && pnpm run check-types && pnpm --filter @inkline/components visual && pnpm --filter @inkline/components preview:build && (for f in react vue svelte solid angular qwik astro; do pnpm --filter @inkline/components "preview:build:$f" || exit 1; done) && pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the gate
 ```
 
-The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets` and `api:check`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
+The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets` and `api:check`, then `test:packages`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
 - CI shards the unit tests in two and uploads their coverage to Codecov.
 - Cloudflare Workers Builds builds the website (the `inkline` Worker) and the component preview (`inkline-preview`) for every PR, each as a check of its own.
-- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other six jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
+- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other seven jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
 - [`lighthouse.yml`](./.github/workflows/lighthouse.yml) audits the website each night, not on PRs ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "SEO and Lighthouse checks").
 
 While you work, run the part of the gate you need:
@@ -52,6 +53,7 @@ While you work, run the part of the gate you need:
 pnpm run check        # format:check, then lint: oxfmt and oxlint
 pnpm run typecheck    # builds first, then the type-aware `oxlint -A all`
 pnpm run test         # every package's Vitest through Turbo, but not the component cases
+pnpm run test:packages [framework...]   # packs each framework package and checks it in a fresh project, after a build. It needs the npm registry
 pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split, the API report, no inline style in an example and an anatomy example for each styled component
 pnpm --filter @inkline/components build          # Unframework's output for every target, in ui/components/dist/<target>
 pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the website, as CI's Build Website runs it
