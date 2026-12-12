@@ -26,8 +26,8 @@ jobs:
   #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
   #   Tests skip with `build`.
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
-  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website and API
-  #   Report gate on it as well as on `build`. Lint and Unit Tests still run on a guide-only
+  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website, API Report
+  #   and Package Checks gate on it as well as on `build`. Lint and Unit Tests still run on a guide-only
   #   change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
@@ -229,6 +229,33 @@ jobs:
       - name: Check the API reports
         run: pnpm --filter @inkline/components run api:check
 
+  # Packs each framework package from Build Packages' artifacts and installs it into a fresh project
+  # outside the workspace, then checks its entries, its types and a server render of a base and a
+  # styled Button (tooling/package-check/src/cli.ts). The installs need the npm registry.
+  package-checks:
+    name: Package Checks
+    runs-on: ubuntu-latest
+    needs: [changes, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: build-artifacts
+          path: ui
+
+      - name: Check the packed packages
+        run: pnpm run test:packages
+
   # Deliberately does not reuse the `build` artifacts. Package types resolve through each package's
   # `exports` into `dist/`, so a check run against someone else's `dist` is only as trustworthy as
   # the coupling that delivered it — and the same check run locally against a stale `dist` reports
@@ -413,6 +440,7 @@ jobs:
       - build-website
       - lint
       - api-report
+      - package-checks
       - typecheck
       - test
       - component-tests
