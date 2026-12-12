@@ -71,7 +71,7 @@ cover:
 
 | You want                                                   | Use                | You bring              | Page                                                                             |
 | ---------------------------------------------------------- | ------------------ | ---------------------- | -------------------------------------------------------------------------------- |
-| A labelled, described control that looks right as it comes | `IField`           | The control            | [Styled](/docs/components/field/styled)                                          |
+| A labeled, described control that looks right as it comes  | `IField`           | The control            | [Styled](/docs/components/field/styled)                                          |
 | The Field's markup under a look of your own                | `IFieldBase`       | All of the CSS         | [Headless](/docs/components/field/headless)                                      |
 | The Field's look on markup that isn't an Inkline component | `useFieldRecipe()` | The markup and its ids | [Recipe](/docs/components/field/recipe)                                          |
 | The Field's markup with a recipe you've changed            | Both               | The recipe's options   | [Use it with `IFieldBase`](/docs/components/field/recipe#use-it-with-ifieldbase) |
