@@ -22,13 +22,14 @@
 			"default": "./dist/styled.qwik.mjs"
 		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build --mode lib && tsdown"
+		"build": "vite build --mode lib && tsdown && cp -R ../components/dist/registry/qwik dist/registry"
 	},
 	"dependencies": {
 		"@styleframe/runtime": "catalog:"

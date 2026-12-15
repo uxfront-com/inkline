@@ -34,6 +34,7 @@ apps/docs/
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
+├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
 ├── scripts/fetch-history.mjs # before `nuxt generate`: unshallows the clone for the sitemap's dates
 ├── server/
 │   ├── routes/sitemap.xml.ts # the homepage, the landing pages, then getDocsSitemapEntries(),
@@ -320,13 +321,15 @@ pnpm --filter website generate     # static prerender → .output/public
 pnpm --filter website test         # source tests: the brand palette, the embed helpers, the embedded
                                    # example ids, the versions, the landing pages' entries, the sitemap's Git dates
 pnpm --filter website test:build   # after generate: the files the deploy needs, the Version select, no assistant,
-                                   # framework URLs, titles, links, the sitemap, the markdown twins
+                                   # the registry items, framework URLs, titles, links, the sitemap, the markdown twins
                                    # and the landing pages with their share image
 pnpm --filter website check:seo    # after generate: the search and AI search checks on every page in the sitemap
 pnpm --filter website lighthouse   # after generate: Lighthouse CI on the homepage and five docs pages
 ```
 
-`generate` is the build that ships. It runs `scripts/fetch-history.mjs`, then `nuxt generate`, which fails on any page that doesn't prerender (`nitro.prerender.failOnError`). `build` (node-server) is a local convenience only: it emits no `robots.txt`, `200.html` or `404.html`, all of which the deploy needs.
+`generate` is the build that ships. It runs `scripts/fetch-history.mjs`, then the `registry` script, then `nuxt generate`, which fails on any page that doesn't prerender (`nitro.prerender.failOnError`). `build` (node-server) is a local convenience only: it emits no `robots.txt`, `200.html` or `404.html`, all of which the deploy needs.
+
+The site serves each styled component's registry item at `/r/<framework>/<name>.json`, like `/r/vue/button.json`, the same file `@inkline/vue` ships in `dist/registry/`. `registry` builds the items with `@inkline/components`' own `registry` script and copies them to `public/r/`. So `@inkline/components` is a devDependency, and a host that installs with `--filter website...` gets what the build needs. The items name the package versions in the repository, and those reach npm only when the versions PR merges. Until then, an item on the site can name a version npm doesn't have yet.
 
 ## SEO and Lighthouse checks
 

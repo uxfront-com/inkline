@@ -4,6 +4,9 @@
 	"private": true,
 	"description": "Internal: packs each @inkline/<framework> package and checks its entries, its types and its server render in fresh projects.",
 	"type": "module",
+	"exports": {
+		"./project": "./src/project.ts"
+	},
 	"scripts": {
 		"check": "node src/cli.ts",
 		"test": "vitest run"

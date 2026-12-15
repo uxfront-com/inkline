@@ -6,7 +6,8 @@
 	"scripts": {
 		"dev": "nuxt dev",
 		"build": "nuxt build",
-		"generate": "node scripts/fetch-history.mjs && nuxt generate",
+		"generate": "node scripts/fetch-history.mjs && pnpm run registry && nuxt generate",
+		"registry": "pnpm --filter @inkline/components registry && rm -rf public/r && cp -R ../../ui/components/dist/registry public/r",
 		"preview": "nuxt preview",
 		"test": "vitest run",
 		"test:build": "vitest run --config vite.build.config.ts",
@@ -29,6 +30,7 @@
 		"vue-router": "^5.5.3"
 	},
 	"devDependencies": {
+		"@inkline/components": "workspace:*",
 		"@uxfront/site-checks": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"ajv": "catalog:",

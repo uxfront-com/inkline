@@ -53,6 +53,7 @@ export default defineConfig({
 				"apps/docs/scripts/**",
 				"ui/components/scripts/**",
 				"tooling/package-check/src/cli.ts",
+				"tooling/registry-check/src/cli.ts",
 			],
 			rules: {
 				"no-console": "off",

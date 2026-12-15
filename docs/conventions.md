@@ -25,7 +25,7 @@ We don't use ESLint or Prettier. Some framework plugins, for Vue, Svelte, Angula
 ## Workspace layout
 
 ```
-tooling/   docs link check, Angular's toolchain for Unframework's tools
+tooling/   docs link check, the checks of the packages and the registry items, Angular's toolchain for Unframework's tools
 ui/        single-source components + 7 generated framework packages
 apps/      docs website
 ```

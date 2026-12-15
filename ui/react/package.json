@@ -22,13 +22,14 @@
 			"default": "./dist/styled.js"
 		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build && tsdown",
+		"build": "vite build && tsdown && cp -R ../components/dist/registry/react dist/registry",
 		"test": "vitest run"
 	},
 	"dependencies": {

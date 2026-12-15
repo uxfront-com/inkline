@@ -3,8 +3,9 @@
  * way a project that installs it sees it. Run `pnpm run build` first. With no framework named, it
  * checks every `ui/<framework>` that has a `test/api.json`. Each package goes through three stages:
  *
- * 1. **Manifest.** `exports` holds `.`, `./styled` and `./css`, and no `./headless`. Every name
- *    `api.json` lists for `.` is a base component, and none for `./styled` is. Under every condition
+ * 1. **Manifest.** `exports` holds `.`, `./styled`, `./css` and `./registry/*`, and no `./headless`.
+ *    Every name `api.json` lists for `.` is a base component or its slot's directive, and none for
+ *    `./styled` is. Under every condition
  *    set in `exports.ts`, `.`'s import graph reaches no stylesheet, no `virtual:` module and no
  *    `@styleframe/*` package, and only bare imports the manifest lists. No declaration file names a
  *    `virtual:` module or a path outside the package. Where the framework's runtime has a server and
@@ -30,46 +31,35 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, dirname, join, relative, resolve } from "node:path";
-
-import { parse } from "yaml";
+import { dirname, join, relative, resolve } from "node:path";
 
 import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
 import { fixture } from "./fixtures.ts";
+import {
+	catalogVersion,
+	COMMAND_TIMEOUT,
+	commandError,
+	ENV,
+	packageManager,
+	readJson,
+	ROOT,
+	workspace,
+} from "./project.ts";
 
-const ROOT = resolve(import.meta.dirname, "../../..");
-/**
- * The environment the fresh projects run in: without the workspace's folders a workspace script adds
- * to `PATH`, like its `node_modules/.bin`, so a command resolves only from the project it runs in.
- */
-const ENV = {
-	...process.env,
-	PATH: (process.env.PATH ?? "")
-		.split(delimiter)
-		.filter((dir) => dir !== "" && relative(ROOT, resolve(dir)).startsWith(".."))
-		.join(delimiter),
-};
 const ENTRIES = [".", "./styled"];
-const EXPECTED_EXPORTS = [".", "./styled", "./css", "./package.json"];
+const EXPECTED_EXPORTS = [".", "./styled", "./css", "./registry/*", "./package.json"];
+/** The name of a base component, like `IButtonBase`, or of its slot directive, like `IButtonBaseLeading`. */
+const BASE_NAME = /Base(?=[A-Z]|$)/;
 /** The framework runtimes that ship a server and a client build, and the entry that tells them apart. */
 const RUNTIMES: Record<string, { name: string; subpath: string }> = {
 	svelte: { name: "svelte", subpath: "." },
 	solid: { name: "solid-js", subpath: "./web" },
 };
-/** How long one command, like an install or a build, may take before it counts as failed. */
-const COMMAND_TIMEOUT = 5 * 60 * 1000;
 /** Static and side-effect imports, `export … from`, and dynamic `import()`. */
 const SPECIFIER = /(?:\b(?:import|export)\s[^"'`;]*?\bfrom|\bimport\s*\(?)\s*["']([^"']+)["']/g;
 /** The extensions a built entry's relative import may leave out, in Vite's order. */
 const EXTENSIONS = ["", ".mjs", ".js", ".ts"];
-
-interface Workspace {
-	catalog: Record<string, string>;
-	catalogs: { ts6: { typescript: string } };
-	minimumReleaseAgeExclude: Array<string>;
-	allowBuilds: Record<string, boolean>;
-}
 
 interface ApiReport {
 	entries: Record<string, Array<string>>;
@@ -81,9 +71,6 @@ interface Manifest {
 	dependencies?: Record<string, string>;
 	peerDependencies?: Record<string, string>;
 }
-
-const workspace = parse(readFileSync(join(ROOT, "pnpm-workspace.yaml"), "utf8")) as Workspace;
-const { packageManager } = readJson<{ packageManager: string }>(join(ROOT, "package.json"));
 
 const available = readdirSync(join(ROOT, "ui")).filter((dir) =>
 	existsSync(join(ROOT, "ui", dir, "test/api.json")),
@@ -159,10 +146,8 @@ function checkManifest(framework: string, manifest: Manifest, extracted: string)
 	}
 
 	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));
-	const styledInBase = (report.entries["."] ?? []).filter((name: string) => !name.endsWith("Base"));
-	const baseInStyled = (report.entries["./styled"] ?? []).filter((name: string) =>
-		name.endsWith("Base"),
-	);
+	const styledInBase = (report.entries["."] ?? []).filter((name) => !BASE_NAME.test(name));
+	const baseInStyled = (report.entries["./styled"] ?? []).filter((name) => BASE_NAME.test(name));
 	if (styledInBase.length > 0 || baseInStyled.length > 0) {
 		problems.push(
 			`api.json lists ${[...styledInBase, ...baseInStyled].join(", ")} in the wrong entry`,
@@ -384,18 +369,6 @@ ${names.map((name) => `\tNotAny<IsAny<typeof ${name}>>,`).join("\n")}
 `;
 }
 
-function readJson<T>(path: string): T {
-	return JSON.parse(readFileSync(path, "utf8")) as T;
-}
-
-function catalogVersion(key: string): string {
-	const version = key === "ts6" ? workspace.catalogs.ts6.typescript : workspace.catalog[key];
-	if (!version) {
-		throw new Error(`pnpm-workspace.yaml has no catalog entry for ${key}`);
-	}
-	return version;
-}
-
 // ---------------------------------------------------------------------------------------------------
 // Server
 
@@ -428,20 +401,7 @@ function run(command: string, args: Array<string>, cwd: string): string {
 			timeout: COMMAND_TIMEOUT,
 		});
 	} catch (error) {
-		const {
-			status,
-			stdout = "",
-			stderr = "",
-		} = error as {
-			status?: number;
-			stdout?: string;
-			stderr?: string;
-		};
-		const output = `${stdout}\n${stderr}`.trim().slice(-3000);
-		throw new Error(
-			`\`${command} ${args.join(" ")}\` exited with ${status ?? (error as Error).message}:\n${output}`,
-			{ cause: error },
-		);
+		throw commandError(command, args, error);
 	}
 }
 

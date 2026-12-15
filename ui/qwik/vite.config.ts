@@ -27,9 +27,13 @@ export default defineConfig(() => {
 			},
 			rollupOptions: {
 				external: [/^@inkline\//, /^@styleframe\/runtime/, /^@qwik\.dev\/core/],
+				// An app's Qwik optimizer reads only a library's `.qwik.mjs` files. The chunk the two entries
+				// share needs that name too, or the app's server can't resolve the handlers in it (Q14).
+				//
 				// Qwik's plugin names assets `assets/<hash>-<name>`, so the stylesheet gets the fixed name
 				// `exports["./css"]` points at here.
 				output: {
+					chunkFileNames: "build/[name].qwik.mjs",
 					assetFileNames: (asset: { names: Array<string> }) =>
 						asset.names.some((name) => name.endsWith(".css"))
 							? "index.css"

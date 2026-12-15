@@ -8,6 +8,9 @@ dist
 dist-ssr
 *.local
 
+# The components' registry items, which `pnpm run registry` copies here
+public/r
+
 # Lighthouse CI reports (pnpm lighthouse)
 .lighthouseci
 

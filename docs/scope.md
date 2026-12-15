@@ -6,12 +6,12 @@ This page says what Inkline ships today, and what it leaves to the projects it b
 
 Inkline is a UI library. It ships its component families in seven frameworks, styled with Styleframe:
 
-| Package                                                | What it holds                                                                                                                               |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@inkline/{react,vue,svelte,solid,angular,qwik,astro}` | One package per framework, each with a base entry (`.`), a styled entry (`./styled`) and a stylesheet (`./css`), all with type declarations |
-| `@inkline/components` (private)                        | The `.uf.tsx` sources, their Styleframe recipes, tests and examples                                                                         |
-| `@inkline/theme`                                       | The Styleframe recipes the components use, with the names and options they had in `@styleframe/theme` 3.x                                   |
-| `website` ([`apps/docs`](../apps/docs/AGENTS.md))      | The documentation site                                                                                                                      |
+| Package                                                | What it holds                                                                                                                                                                                             |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@inkline/{react,vue,svelte,solid,angular,qwik,astro}` | One package per framework, each with a base entry (`.`), a styled entry (`./styled`) and a stylesheet (`./css`), all with type declarations, and the styled components as registry items (`./registry/*`) |
+| `@inkline/components` (private)                        | The `.uf.tsx` sources, their Styleframe recipes, tests and examples                                                                                                                                       |
+| `@inkline/theme`                                       | The Styleframe recipes the components use, with the names and options they had in `@styleframe/theme` 3.x                                                                                                 |
+| `website` ([`apps/docs`](../apps/docs/AGENTS.md))      | The documentation site                                                                                                                                                                                    |
 
 The families are badge, button, checkbox, field, field group, hamburger menu, input, radio, spinner, switch and textarea, under [`ui/components/src/components/`](../ui/components/src/components/). Each framework package depends only on its framework and `@styleframe/runtime` at runtime, and its base entry only on its framework. [architecture.md](./architecture.md) explains how a component becomes the seven packages.
 

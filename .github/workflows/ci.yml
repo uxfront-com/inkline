@@ -26,9 +26,9 @@ jobs:
   #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
   #   Tests skip with `build`.
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
-  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website, API Report
-  #   and Package Checks gate on it as well as on `build`. Lint and Unit Tests still run on a guide-only
-  #   change, since oxfmt formats guides and agents-check checks their links.
+  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website, API Report,
+  #   Package Checks and Registry Checks gate on it as well as on `build`. Lint and Unit Tests still
+  #   run on a guide-only change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
   # a status function, a job skips whenever any job above it failed, so the jobs after `build` check
@@ -256,6 +256,36 @@ jobs:
       - name: Check the packed packages
         run: pnpm run test:packages
 
+  # Adds the Button's registry item, from Build Packages' artifacts, to each framework's starter app
+  # with shadcn's command, then builds, type-checks and renders the app
+  # (tooling/registry-check/src/cli.ts). The starters and their installs need the npm registry.
+  registry-checks:
+    name: Registry Checks
+    runs-on: ubuntu-latest
+    needs: [changes, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @inkline/registry-check exec playwright install --with-deps chromium
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: build-artifacts
+          path: ui
+
+      - name: Check the registry items in the starter apps
+        run: pnpm run test:registry
+
   # Deliberately does not reuse the `build` artifacts. Package types resolve through each package's
   # `exports` into `dist/`, so a check run against someone else's `dist` is only as trustworthy as
   # the coupling that delivered it — and the same check run locally against a stale `dist` reports
@@ -347,7 +377,11 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
 
-      - name: Check the recipe types and the barrel split
+      # This job has no build artifacts, and `test:recipes` checks the registry items.
+      - name: Write the registry items
+        run: pnpm --filter @inkline/components run registry
+
+      - name: Check the recipe types, the barrel split and the registry items
         run: pnpm --filter @inkline/components run test:recipes
 
       # Every case on every target, in Chromium and in a server render, compared with the
@@ -441,6 +475,7 @@ jobs:
       - lint
       - api-report
       - package-checks
+      - registry-checks
       - typecheck
       - test
       - component-tests

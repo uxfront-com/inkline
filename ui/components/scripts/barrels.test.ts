@@ -1,7 +1,7 @@
 import { deepStrictEqual, throws } from "node:assert";
 import { test } from "node:test";
 
-import { splitBarrel } from "./barrels.ts";
+import { slotDirectives, splitBarrel } from "./barrels.ts";
 
 await test("splits a barrel into its base and styled entries", () => {
 	const barrel = [
@@ -28,4 +28,16 @@ await test("fails on a barrel with no headless component", () => {
 	throws(() =>
 		splitBarrel('export { default as IButton } from "./components/button/styled/IButton";'),
 	);
+});
+
+await test("finds an Angular module's slot directives, and not its component", () => {
+	const source = [
+		'@Directive({ selector: "ng-template[ufIButtonBaseLeading]" })',
+		"export class IButtonBaseLeading {}",
+		'@Directive({ selector: "ng-template[ufIButtonBaseTrailing]" })',
+		"export class IButtonBaseTrailing {}",
+		'@Component({ selector: "uf-i-button-base" })',
+		"export default class IButtonBase {}",
+	].join("\n");
+	deepStrictEqual(slotDirectives(source), ["IButtonBaseLeading", "IButtonBaseTrailing"]);
 });

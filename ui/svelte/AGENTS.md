@@ -14,12 +14,13 @@ To change a component, edit its `.uf.tsx` source in [`ui/components/src/componen
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The base components.     |
-| `./styled`       | The styled components.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `.`              | The base components.                                                    |
+| `./styled`       | The styled components.                                                  |
+| `./css`          | The compiled stylesheet.                                                |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`. |
+| `./package.json` | The manifest.                                                           |
 
 Peer dependency: `svelte` 5 or newer.
 
@@ -34,6 +35,8 @@ Peer dependency: `svelte` 5 or newer.
 3. [`scripts/declarations.ts`](./scripts/declarations.ts) writes each component's declarations with svelte2tsx, on TypeScript 6, and tsdown bundles them into `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)).
 
 `exports` picks the server or the browser build under the same conditions as Svelte's own runtime, in its order: `worker`, `browser`, then `default`, the server build. So a Cloudflare Worker and Node get the server build, and a browser bundle gets the browser build. `pnpm run test:packages svelte` checks each entry against Svelte's `exports`.
+
+Last, the build copies the Svelte registry items from `ui/components/dist/registry/svelte/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 
