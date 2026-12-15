@@ -26,7 +26,14 @@ export default defineConfig({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "react", "react-dom", /^react\//, /^react-dom\//],
+			external: [
+				/^@inkline\//,
+				"@floating-ui/dom",
+				"react",
+				"react-dom",
+				/^react\//,
+				/^react-dom\//,
+			],
 		},
 	},
 });

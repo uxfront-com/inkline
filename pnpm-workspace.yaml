@@ -43,6 +43,7 @@ catalog:
   "@angular/platform-browser-dynamic": ^22.3.0
   "@angular/platform-server": 22.3.0
   "@babel/core": ^7.29.7
+  "@floating-ui/dom": ^1.8.0
   "@qwik.dev/core": 2.0.0-rc.5
   "@styleframe/cli": ^4.2.0
   "@styleframe/core": ^3.7.0

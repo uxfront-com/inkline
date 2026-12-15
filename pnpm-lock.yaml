@@ -42,6 +42,9 @@ catalogs:
     '@babel/core':
       specifier: ^7.29.7
       version: 7.29.7
+    '@floating-ui/dom':
+      specifier: ^1.8.0
+      version: 1.8.0
     '@qwik.dev/core':
       specifier: 2.0.0-rc.5
       version: 2.0.0-rc.5
@@ -366,6 +369,9 @@ importers:
 
   ui/angular:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -518,6 +524,9 @@ importers:
 
   ui/components:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -636,6 +645,9 @@ importers:
 
   ui/qwik:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -685,6 +697,9 @@ importers:
 
   ui/react:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -749,6 +764,9 @@ importers:
 
   ui/solid:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -807,6 +825,9 @@ importers:
 
   ui/svelte:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -886,6 +907,9 @@ importers:
 
   ui/vue:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -1076,6 +1100,7 @@ packages:
   '@angular/animations@22.3.0':
     resolution: {integrity: sha512-Sr+EOGi0/KXZpsEd1j94s+CtzY+5DmoFlVWj0+fmz3D1Ew8UKz102ecFgY94G4OOhLbqe+NS2xpwijYFPLbF+g==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
+    deprecated: '@angular/animations is deprecated. Use `animate.enter` and `animate.leave` instead. For more information see: https://v22.angular.dev/guide/animations.'
     peerDependencies:
       '@angular/core': 22.3.0
 
@@ -9591,6 +9616,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:

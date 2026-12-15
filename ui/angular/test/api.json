@@ -13,7 +13,8 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
-      "ITextarea"
+      "ITextarea",
+      "ITooltip"
     ],
     "./headless": [
       "IBadgeBase",
@@ -37,7 +38,8 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase"
     ]
   },
   "components": {
@@ -797,6 +799,49 @@
         "ufAttributes",
         "ufListeners",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltip": {
+      "selectors": [
+        "uf-i-tooltip"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "selectors": [
+        "uf-i-tooltip-base"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "delay",
+        "label",
+        "placement",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [],
       "events": [],

@@ -25,7 +25,7 @@ export default defineConfig({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "solid-js", /^solid-js\//],
+			external: [/^@inkline\//, "@floating-ui/dom", "solid-js", /^solid-js\//],
 		},
 	},
 	// `test/model-echo.test.ts` renders the build in jsdom, which needs Solid's browser build, not the
