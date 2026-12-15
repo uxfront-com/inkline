@@ -179,6 +179,42 @@ describe("rawPage", () => {
 		);
 	});
 
+	it("writes out an ::add-component for the copy's framework, at any colon depth", () => {
+		const steps = [
+			'::steps{level="3"}',
+			"### Add it",
+			'::add-component{name="field input"}',
+			"::",
+			"Then use it.",
+			"::",
+		].join("\n");
+		const written = (framework: string) =>
+			[
+				'::steps{level="3"}',
+				"### Add it",
+				"Inkline:",
+				"",
+				"```bash",
+				"npx inkline add field input",
+				"```",
+				"",
+				"shadcn:",
+				"",
+				"```bash",
+				`npx shadcn@4 add ./node_modules/@inkline/${framework}/dist/registry/field.json ./node_modules/@inkline/${framework}/dist/registry/input.json`,
+				"```",
+				"Then use it.",
+				"::",
+			].join("\n");
+		expect(body(rawPage(page, steps, copyFor("vue")))).toBe(written("vue"));
+		expect(body(rawPage(page, steps))).toBe(written("<framework>"));
+	});
+
+	it("leaves an ::add-component inside a code block as it is", () => {
+		const fenced = ["```md", '::add-component{name="button"}', "::", "```"].join("\n");
+		expect(body(rawPage(page, fenced, copyFor("vue")))).toBe(fenced);
+	});
+
 	it("reads an empty page", () => {
 		expect(rawPage(page, "", copyFor("react"))).toBe("# Button\n\n> Runs an action.\n\n\n");
 	});

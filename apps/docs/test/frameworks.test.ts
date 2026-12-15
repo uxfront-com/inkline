@@ -37,13 +37,16 @@ describe("the framework landing pages", () => {
 		expect(LANDING_PATHS).toEqual(frameworks.map(({ value }) => `/${value}`));
 	});
 
-	it.each(LANDING_FRAMEWORKS)("installs and imports @inkline/$value only", (framework) => {
-		expect(framework.install).toBe(`npm install @inkline/${framework.value}`);
-		expect(framework.example.code).toContain(`from "@inkline/${framework.value}"`);
-		if (framework.stylesheet) {
-			expect(framework.stylesheet).toBe(`@inkline/${framework.value}/css`);
-		}
-	});
+	it.each(LANDING_FRAMEWORKS)(
+		"installs @inkline/$value and imports the copied Button",
+		(framework) => {
+			expect(framework.install).toBe(`npm install @inkline/${framework.value} @inkline/theme`);
+			expect(framework.example.code).toMatch(
+				/import IButton from "\.{1,2}\/inkline\/components\/button\/styled\/[^"]+";/,
+			);
+			expect(framework.example.code).not.toContain("@inkline/");
+		},
+	);
 
 	// The installation page is the source: a change there shows up here.
 	it.each(LANDING_FRAMEWORKS)("matches the installation page for $label", (framework) => {
@@ -54,11 +57,6 @@ describe("the framework landing pages", () => {
 		expect(installation).toContain(
 			`[${framework.example.title}]\n${framework.example.code}\n\`\`\``,
 		);
-		if (framework.stylesheet) {
-			expect(installation).toContain(`import "${framework.stylesheet}";`);
-		} else {
-			expect(installation).not.toContain(`@inkline/${framework.value}/css`);
-		}
 	});
 
 	it("accepts the seven frameworks and rejects every other segment", () => {

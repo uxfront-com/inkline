@@ -20,7 +20,7 @@ The families are badge, button, checkbox, field, field group, hamburger menu, in
 
 Some requests belong to the projects Inkline builds on, so we route them there:
 
-- **Project setup.** The `inkline` command only copies and compares files, so `npx styleframe init` sets up Styleframe in a project, and the project's package manager installs its packages.
+- **Project setup.** The `inkline` command only copies and compares files, so the reader, or their agent, sets up Styleframe by the [installation page](../apps/docs/content/docs/01.getting-started/01.installation.md), and the project's package manager installs the packages.
 - **The compiler.** [Unframework](https://unframework.dev) compiles every component, so a missing primitive, a new target or a wrong output for one framework is an Unframework change. Inkline's own compiler was removed when the components moved to Unframework, and [ADR-012](./adrs/012-components-compile-with-unframework.md) records why.
 - **The styling engine.** Tokens, utilities, modifiers and themes come from [Styleframe](https://github.com/styleframe-dev/styleframe), so a new kind of token or utility is a Styleframe change. The components' recipes live in `@inkline/theme`, built on Styleframe's tokens, utilities and `createUseRecipe`.
 - **A runtime layer.** No Inkline runtime ships in the output. Each component is plain code for its framework, so a request for shared runtime behavior across frameworks needs a design first.

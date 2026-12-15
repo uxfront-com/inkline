@@ -24,17 +24,17 @@ Here's the styled Checkbox, in each of its states:
 
 ## At a glance
 
-| Aspect   | Checkbox                                                                                                               |
-| -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Styled   | [`ICheckbox`](/docs/components/checkbox/styled), from `@inkline/<framework>`                                           |
-| Headless | [`ICheckboxBase` and `ICheckboxControlBase`](/docs/components/checkbox/headless), from `@inkline/<framework>/headless` |
-| Recipes  | [`useCheckboxRecipe()` and `useCheckboxFieldRecipe()`](/docs/components/checkbox/recipe), from `@inkline/theme`        |
-| Element  | `<input type="checkbox">` inside a `<label>`                                                                           |
-| Keyboard | The `Space` key checks and unchecks it, and `Enter` doesn't                                                            |
-| Colors   | `neutral`, the default, `light` and `dark`                                                                             |
-| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                           |
-| States   | Checked, mixed, disabled, read-only and invalid                                                                        |
-| Standard | [Open Components Checkbox](https://opencomponents.dev/docs/components/checkbox)                                        |
+| Aspect   | Checkbox                                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------------- |
+| Styled   | [`ICheckbox`](/docs/components/checkbox/styled), which you copy into your project                               |
+| Headless | [`ICheckboxBase` and `ICheckboxControlBase`](/docs/components/checkbox/headless), from `@inkline/<framework>`   |
+| Recipes  | [`useCheckboxRecipe()` and `useCheckboxFieldRecipe()`](/docs/components/checkbox/recipe), from `@inkline/theme` |
+| Element  | `<input type="checkbox">` inside a `<label>`                                                                    |
+| Keyboard | The `Space` key checks and unchecks it, and `Enter` doesn't                                                     |
+| Colors   | `neutral`, the default, `light` and `dark`                                                                      |
+| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                    |
+| States   | Checked, mixed, disabled, read-only and invalid                                                                 |
+| Standard | [Open Components Checkbox](https://opencomponents.dev/docs/components/checkbox)                                 |
 
 ## How it fits together
 
@@ -51,7 +51,7 @@ A `<label>` and the native checkbox inside it, with the mixed and read-only stat
 The classes of every color and size, one recipe for the label and one for the box, with each state styled. They have no markup.
 
 #styled
-The headless Checkbox with the recipes' classes and your label's text. It's the one you use as it comes.
+The headless Checkbox with the recipes' classes and your label's text. It's the one you copy into your project.
 ::
 
 The styled Checkbox renders the headless Checkbox's two parts. It hands the
