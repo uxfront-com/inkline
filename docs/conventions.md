@@ -25,7 +25,7 @@ We don't use ESLint or Prettier. Some framework plugins, for Vue, Svelte, Angula
 ## Workspace layout
 
 ```
-tooling/   docs link check, the checks of the packages and the registry items, Angular's toolchain for Unframework's tools
+tooling/   the `inkline` command (tooling/cli), docs link check, the checks of the packages and the registry items, Angular's toolchain for Unframework's tools
 ui/        single-source components + 7 generated framework packages
 apps/      docs website
 ```
@@ -87,7 +87,7 @@ Commits are Conventional Commits, with the name of the package they change as th
 | `chore`    | Tooling, configs, dependencies                    |
 | `ci`       | CI workflow changes                               |
 
-The scopes are `components`, `theme`, `website`, `ci`, `deps`, `release` and `adrs`, or a framework's name (`react`, `vue`, `svelte`, `solid`, `angular`, `qwik` or `astro`) for a change to one framework package. The root [`AGENTS.md`](../AGENTS.md), "Commits and pull requests", holds the same list.
+The scopes are `components`, `theme`, `cli` (the `inkline` command), `website`, `ci`, `deps`, `release` and `adrs`, or a framework's name (`react`, `vue`, `svelte`, `solid`, `angular`, `qwik` or `astro`) for a change to one framework package. The root [`AGENTS.md`](../AGENTS.md), "Commits and pull requests", holds the same list.
 
 Here are a few from the history to follow:
 

@@ -25,32 +25,36 @@ A second Unframework build writes the styled components as code to install. Each
 
 A registry item is self-contained. It holds the styled component, its recipe file and every file they reach by a relative import, and each one lands under `src/inkline/`. The Button's item also holds the Spinner, and `meta.requires` names it. An item pins `@inkline/<framework>` and `@inkline/theme` to the versions in their manifests at build time, so it names what's released with it.
 
+The [`inkline`](../tooling/cli/README.md) command reads these items from the `@inkline/<framework>` a project has installed. `inkline add` writes an item's files, and `inkline diff` compares them with the project's copies. shadcn's command installs the same items.
+
 The components' outputs import `virtual:styleframe` as written. Unframework passes it through for the recipe functions a `class` calls, so a recipe's props are typed from `src/recipes.ts`, which [`scripts/recipes.ts`](../ui/components/scripts/recipes.ts) generates from the `*.styleframe.ts` files.
 
 ## Packages
 
-| Package                                                | Role                                                                               |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `@inkline/components` (private)                        | The `.uf.tsx` sources, their recipes, tests and examples                           |
-| `@inkline/{react,vue,svelte,solid,angular,qwik,astro}` | The published packages, built from Unframework's output                            |
-| `@inkline/theme`                                       | The Styleframe recipes the components' `*.styleframe.ts` files call                |
-| `@inkline/toolchain-angular` (private)                 | Angular's compiler stack on TypeScript 6, where the test and preview tools load it |
-| `@inkline/agents-check` (private)                      | Checks that every relative link in the contributor docs resolves                   |
-| `@inkline/package-check` (private)                     | Packs each framework package and checks it in a fresh project                      |
-| `@inkline/registry-check` (private)                    | Adds the Button's registry item to each framework's starter app and checks it      |
-| `website` (`apps/docs`)                                | The documentation site                                                             |
+| Package                                                | Role                                                                                                                 |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `@inkline/components` (private)                        | The `.uf.tsx` sources, their recipes, tests and examples                                                             |
+| `@inkline/{react,vue,svelte,solid,angular,qwik,astro}` | The published packages, built from Unframework's output                                                              |
+| `@inkline/theme`                                       | The Styleframe recipes the components' `*.styleframe.ts` files call                                                  |
+| `inkline` (`tooling/cli`)                              | The command that copies a styled component into a project, and compares the copy                                     |
+| `@inkline/toolchain-angular` (private)                 | Angular's compiler stack on TypeScript 6, where the test and preview tools load it                                   |
+| `@inkline/agents-check` (private)                      | Checks that every relative link in the contributor docs resolves                                                     |
+| `@inkline/package-check` (private)                     | Packs each framework package and checks it in a fresh project                                                        |
+| `@inkline/registry-check` (private)                    | Runs `inkline add` and shadcn's command in each framework's starter app, and `inkline add` with each package manager |
+| `website` (`apps/docs`)                                | The documentation site                                                                                               |
 
 Inkline's compiler packages were removed once the components moved to Unframework.
 
 ## Testing
 
-Six checks cover the components:
+Seven checks cover the components and the command that copies them:
 
 - **`pnpm --filter @inkline/components test:targets`** runs `unframework test`: every case under [`ui/components/test/`](../ui/components/test/) on every target, in Chromium and in a server render. A case's spec mounts a component, or a harness parent that fills its slots or binds its models, acts through `view.user` and checks the ARIA tree, axe-core and the component's own states. Each `expectParity` compares the target's DOM, ARIA tree, steps, geometry and pixels with what Vue, the reference, wrote under the case's `__expected__/`.
 - **`pnpm --filter @inkline/components visual`** runs `unframework visual`: every `*.example.uf.tsx` on every target, with its geometry and pixels compared with Vue's in the same run.
 - **`pnpm --filter @inkline/components test:recipes`** checks that `src/recipes.ts` is current, that the barrel split and the API report's diff work, that each registry item holds everything its files import, that no example sets an inline style, and that each styled component has a numbered anatomy example.
 - **`pnpm --filter @inkline/components api:check`** builds each framework package's API report from its build, the names each entry exports and each component's props, models and events, with its selector and the slot directives on Angular, and compares it with the committed [`test/api.json`](../ui/react/test/api.json). When one differs, it prints the lines that differ and fails. CI runs it once, in the API Report job, and `api:update` writes the reports again ([ADR-013](./adrs/013-api-reports-are-checked-once.md)).
-- **`pnpm run test:registry`** adds the Button's registry item to each framework's starter app with shadcn's command. The app builds, type-checks and renders, in Chromium and from the server's HTML, and then an override in the copied recipe file has to change the Button. It needs a build and the npm registry ([`tooling/registry-check/src/cli.ts`](../tooling/registry-check/src/cli.ts)).
+- **`pnpm run test:registry`** adds the Button's registry item to each framework's starter app with `inkline add`, then with shadcn's command, and both have to leave the same project. The app builds, type-checks and renders, in Chromium and from the server's HTML, and then an override in the copied recipe file has to change the Button. It needs a build and the npm registry ([`tooling/registry-check/src/cli.ts`](../tooling/registry-check/src/cli.ts)).
+- **`pnpm run test:installs`** runs `inkline add button` from a subfolder of a monorepo that npm, pnpm, Yarn 1, Yarn 4 or Bun installed, since each one puts the package somewhere else ([`tooling/registry-check/src/installs.ts`](../tooling/registry-check/src/installs.ts)).
 - **`pnpm --filter @inkline/angular test`** loads the built `dist/` and checks that every exported component is compiled with all its inputs. It also server-renders a styled and a headless button from it, since a component Analog's plugin skips still builds ([`ui/angular/AGENTS.md`](../ui/angular/AGENTS.md)). React's and Solid's `test` check from their builds that a model's callback reports only the component's own changes.
 
 `pnpm --filter @inkline/components dev` runs `unframework preview`, which shows every example and component on every target side by side. `pnpm --filter @inkline/components preview:build` writes the same preview as a static site, and `preview:build:<framework>` writes one framework's preview. Cloudflare Workers Builds deploys the first to the `inkline-preview` Worker and each framework's to `inkline-preview-<framework>`, so each framework has a URL of its own ([`ui/components/AGENTS.md`](../ui/components/AGENTS.md)).

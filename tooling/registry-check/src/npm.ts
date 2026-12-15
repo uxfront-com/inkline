@@ -9,12 +9,26 @@ import { readFileSync } from "node:fs";
 import type { Server } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { basename } from "node:path";
+import { basename, join } from "node:path";
+
+import { ROOT } from "@inkline/package-check/project";
+
+import { run } from "./run.ts";
 
 /** A package, as `pnpm pack` writes it, and the manifest inside. */
 export interface PackedPackage {
 	tarball: string;
 	manifest: { name: string; version: string };
+}
+
+/** Packs a package of the workspace into a folder, as `changeset publish` does. */
+export async function pack(path: string, destination: string): Promise<PackedPackage> {
+	const args = ["pack", "--json", "--pack-destination", destination];
+	const output = await run("pnpm", args, join(ROOT, path));
+	const { filename } = JSON.parse(output) as { filename: string };
+	const tarball = join(destination, basename(filename));
+	const manifest = await run("tar", ["-xzOf", tarball, "package/package.json"], destination);
+	return { tarball, manifest: JSON.parse(manifest) as PackedPackage["manifest"] };
 }
 
 /** Serves the packages on a free port, and returns the registry's URL and its server. */

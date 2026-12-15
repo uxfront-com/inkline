@@ -11,6 +11,7 @@ Inkline is a UI library. It ships its component families in seven frameworks, st
 | `@inkline/{react,vue,svelte,solid,angular,qwik,astro}` | One package per framework, each with a base entry (`.`), a styled entry (`./styled`) and a stylesheet (`./css`), all with type declarations, and the styled components as registry items (`./registry/*`) |
 | `@inkline/components` (private)                        | The `.uf.tsx` sources, their Styleframe recipes, tests and examples                                                                                                                                       |
 | `@inkline/theme`                                       | The Styleframe recipes the components use, with the names and options they had in `@styleframe/theme` 3.x                                                                                                 |
+| `inkline` ([`tooling/cli`](../tooling/cli/AGENTS.md))  | The command that copies a styled component into a project (`inkline add`) and shows what differs from the installed package (`inkline diff`)                                                              |
 | `website` ([`apps/docs`](../apps/docs/AGENTS.md))      | The documentation site                                                                                                                                                                                    |
 
 The families are badge, button, checkbox, field, field group, hamburger menu, input, radio, spinner, switch and textarea, under [`ui/components/src/components/`](../ui/components/src/components/). Each framework package depends only on its framework and `@styleframe/runtime` at runtime, and its base entry only on its framework. [architecture.md](./architecture.md) explains how a component becomes the seven packages.
@@ -19,6 +20,7 @@ The families are badge, button, checkbox, field, field group, hamburger menu, in
 
 Some requests belong to the projects Inkline builds on, so we route them there:
 
+- **Project setup.** The `inkline` command only copies and compares files, so `npx styleframe init` sets up Styleframe in a project, and the project's package manager installs its packages.
 - **The compiler.** [Unframework](https://unframework.dev) compiles every component, so a missing primitive, a new target or a wrong output for one framework is an Unframework change. Inkline's own compiler was removed when the components moved to Unframework, and [ADR-012](./adrs/012-components-compile-with-unframework.md) records why.
 - **The styling engine.** Tokens, utilities, modifiers and themes come from [Styleframe](https://github.com/styleframe-dev/styleframe), so a new kind of token or utility is a Styleframe change. The components' recipes live in `@inkline/theme`, built on Styleframe's tokens, utilities and `createUseRecipe`.
 - **A runtime layer.** No Inkline runtime ships in the output. Each component is plain code for its framework, so a request for shared runtime behavior across frameworks needs a design first.

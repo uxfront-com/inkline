@@ -4,9 +4,9 @@ A release is how your change reaches the people who install Inkline from npm. In
 
 ## What gets published
 
-The packages in `ui/*` are published to npm under the `@inkline/` scope, with two exceptions:
+The packages in `ui/*` are published to npm under the `@inkline/` scope, and the command in [`tooling/cli`](../tooling/cli/AGENTS.md) as `inkline`. Two kinds of packages aren't published:
 
-- Packages with `"private": true` in their `package.json`, like `@inkline/components`. The `apps/*` and `tooling/*` packages are all private.
+- Packages with `"private": true` in their `package.json`, like `@inkline/components`. The `apps/*` packages are private, and so is every `tooling/*` package but `tooling/cli`.
 - Packages listed in `ignore` in [`.changeset/config.json`](../.changeset/config.json), which today are `website` and `@inkline/components`.
 
 Changesets versions private packages too, and never tags them in Git (`privatePackages` in the same file), as Changesets 2 did. Access is `public`, set in [`.changeset/config.json`](../.changeset/config.json) as well.
@@ -76,6 +76,19 @@ npm trust list @inkline/<name>  # check it
 ```
 
 Keep in mind that npm expires a new trusted publisher that hasn't published within two days. So add it when the release is ready to merge, not weeks before. The first changeset then takes the package past `0.0.0`, and CI publishes it from there.
+
+### The first release of `inkline`
+
+The name `inkline` already exists on npm. It holds the command for the Vue-only Inkline, up to 2.6.1, so it needs no placeholder. The manifest in `tooling/cli` starts at that version, and its first changeset, a `major`, takes it to 3.0.0. Nothing publishes before the versions PR merges, since npm already has 2.6.1.
+
+When the versions PR is ready to merge, the package's owner on npm adds its trusted publisher, two days before the merge at the earliest:
+
+```bash
+npm trust github inkline --repository uxfront-com/inkline --file changesets.yml --allow-publish
+npm trust list inkline  # check it
+```
+
+From 3.0.0 on, `npx inkline` runs the new command. Whoever still needs the old one runs `npx inkline@2`.
 
 ## Versioning policy
 
