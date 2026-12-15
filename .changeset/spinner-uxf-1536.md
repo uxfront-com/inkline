@@ -11,7 +11,7 @@
 
 feat(components): add the Spinner, and render it in the Button's loading state
 
-`ISpinner` and, from `./headless`, `ISpinnerBase` render the Open Components Spinner: an
+`ISpinner`, from `./styled`, and `ISpinnerBase`, from `.`, render the Open Components Spinner: an
 `<svg viewBox="0 0 16 16" aria-hidden="true">` with a `circle[data-slot=track]` and a
 `path[data-slot=indicator]`, drawn in `currentColor`. They take no props. A class or an attribute
 you pass lands on the `<svg>`. `ISpinner` adds the `spinner` class and the spinner circle recipe,
