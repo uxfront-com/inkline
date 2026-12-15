@@ -59,14 +59,14 @@ catalog:
   "@typescript/typescript6": ^6.0.2
   "@unframework.dev/testing": 0.3.8
   "@unframework.dev/visual": 0.7.0
-  "@uxfront/layer-docs": ^0.12.0
+  "@uxfront/layer-docs": ^0.13.0
   "@uxfront/layer-ui": ^0.2.3
   "@uxfront/oxfmt-config": ^0.2.1
   "@uxfront/oxlint-config": ^0.2.0
   "@uxfront/scene": ^0.8.1
   "@uxfront/site-checks": 0.1.2
   "@uxfront/typescript-config": ^0.2.2
-  "@uxfront/ui": ^0.10.3
+  "@uxfront/ui": ^0.10.4
   "@uxfront/unframework": 0.7.3
   "@vitejs/plugin-react": ^6.1.1
   "@vitejs/plugin-vue": ^6.0.11
