@@ -31,26 +31,22 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, dirname, join, relative, resolve } from "node:path";
-
-import { parse } from "yaml";
+import { dirname, join, relative, resolve } from "node:path";
 
 import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
 import { fixture } from "./fixtures.ts";
+import {
+	catalogVersion,
+	COMMAND_TIMEOUT,
+	commandError,
+	ENV,
+	packageManager,
+	readJson,
+	ROOT,
+	workspace,
+} from "./project.ts";
 
-const ROOT = resolve(import.meta.dirname, "../../..");
-/**
- * The environment the fresh projects run in: without the workspace's folders a workspace script adds
- * to `PATH`, like its `node_modules/.bin`, so a command resolves only from the project it runs in.
- */
-const ENV = {
-	...process.env,
-	PATH: (process.env.PATH ?? "")
-		.split(delimiter)
-		.filter((dir) => dir !== "" && relative(ROOT, resolve(dir)).startsWith(".."))
-		.join(delimiter),
-};
 const ENTRIES = [".", "./styled"];
 const EXPECTED_EXPORTS = [".", "./styled", "./css", "./registry/*", "./package.json"];
 /** The name of a base component, like `IButtonBase`, or of its slot directive, like `IButtonBaseLeading`. */
@@ -60,19 +56,10 @@ const RUNTIMES: Record<string, { name: string; subpath: string }> = {
 	svelte: { name: "svelte", subpath: "." },
 	solid: { name: "solid-js", subpath: "./web" },
 };
-/** How long one command, like an install or a build, may take before it counts as failed. */
-const COMMAND_TIMEOUT = 5 * 60 * 1000;
 /** Static and side-effect imports, `export … from`, and dynamic `import()`. */
 const SPECIFIER = /(?:\b(?:import|export)\s[^"'`;]*?\bfrom|\bimport\s*\(?)\s*["']([^"']+)["']/g;
 /** The extensions a built entry's relative import may leave out, in Vite's order. */
 const EXTENSIONS = ["", ".mjs", ".js", ".ts"];
-
-interface Workspace {
-	catalog: Record<string, string>;
-	catalogs: { ts6: { typescript: string } };
-	minimumReleaseAgeExclude: Array<string>;
-	allowBuilds: Record<string, boolean>;
-}
 
 interface ApiReport {
 	entries: Record<string, Array<string>>;
@@ -84,9 +71,6 @@ interface Manifest {
 	dependencies?: Record<string, string>;
 	peerDependencies?: Record<string, string>;
 }
-
-const workspace = parse(readFileSync(join(ROOT, "pnpm-workspace.yaml"), "utf8")) as Workspace;
-const { packageManager } = readJson<{ packageManager: string }>(join(ROOT, "package.json"));
 
 const available = readdirSync(join(ROOT, "ui")).filter((dir) =>
 	existsSync(join(ROOT, "ui", dir, "test/api.json")),
@@ -385,18 +369,6 @@ ${names.map((name) => `\tNotAny<IsAny<typeof ${name}>>,`).join("\n")}
 `;
 }
 
-function readJson<T>(path: string): T {
-	return JSON.parse(readFileSync(path, "utf8")) as T;
-}
-
-function catalogVersion(key: string): string {
-	const version = key === "ts6" ? workspace.catalogs.ts6.typescript : workspace.catalog[key];
-	if (!version) {
-		throw new Error(`pnpm-workspace.yaml has no catalog entry for ${key}`);
-	}
-	return version;
-}
-
 // ---------------------------------------------------------------------------------------------------
 // Server
 
@@ -429,20 +401,7 @@ function run(command: string, args: Array<string>, cwd: string): string {
 			timeout: COMMAND_TIMEOUT,
 		});
 	} catch (error) {
-		const {
-			status,
-			stdout = "",
-			stderr = "",
-		} = error as {
-			status?: number;
-			stdout?: string;
-			stderr?: string;
-		};
-		const output = `${stdout}\n${stderr}`.trim().slice(-3000);
-		throw new Error(
-			`\`${command} ${args.join(" ")}\` exited with ${status ?? (error as Error).message}:\n${output}`,
-			{ cause: error },
-		);
+		throw commandError(command, args, error);
 	}
 }
 
