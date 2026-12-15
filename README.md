@@ -89,9 +89,9 @@ Menu, Input, Radio, Spinner and Switch. You can try each one on all seven framew
 ## Status
 
 Inkline is being rebuilt on Unframework, and its first release is on its way to npm. Until then,
-the `@inkline/*` packages above hold a `0.0.0` placeholder, and `inkline` is the Vue-only command,
-at 2.6.1. The `@inkline/inkline` package on npm is the Vue-only Inkline 4, from before the rebuild. Watch this repository to hear about
-each release, and read the [documentation](https://inkline.io/docs/) as it grows.
+the `@inkline/*` packages above hold a `0.0.0` placeholder, and what npm has as `inkline` 2.6.1 and
+`@inkline/inkline` is the Vue-only Inkline from before the rebuild. Watch this repository to hear
+about each release, and read the [documentation](https://inkline.io/docs/) as it grows.
 
 ## Part of UXFront
 
