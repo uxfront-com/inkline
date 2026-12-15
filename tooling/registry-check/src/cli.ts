@@ -68,10 +68,14 @@ const STYLEFRAME = [
 ];
 /** The major of `@styleframe/theme` that `styleframe init` adds. */
 const STYLEFRAME_THEME = "^4.0.0";
-/** The override the check makes in the copied recipe file, and the style it changes. */
+/**
+ * The override the check makes in the copied recipe file, which is the one the docs' Theming page
+ * teaches, and the style it changes. The recipe sets that style too, so the check fails if its own
+ * value wins. It stays on one line, since `inkline diff` starts each line with a `-`.
+ */
 const RECIPE = "useButtonRecipe(s)";
-const OVERRIDE = { property: "letter-spacing", value: "3px" };
-const OVERRIDDEN_RECIPE = `useButtonRecipe(s, { base: { letterSpacing: "${OVERRIDE.value}" } })`;
+const OVERRIDE = { property: "border-radius", value: "24px" };
+const OVERRIDDEN_RECIPE = `${RECIPE}; s.selector(".button", { borderRadius: "${OVERRIDE.value}" })`;
 /** Where the server's HTML goes, for an app that renders in the browser. */
 const SERVER_PAGE = "server.html";
 const CONTENT_TYPES: Record<string, string> = {
