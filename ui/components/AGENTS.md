@@ -11,6 +11,7 @@ For the walkthrough, see [docs/authoring-components.md](../../docs/authoring-com
 ```
 ui/components/
 ├── unframework.config.ts  # Targets, the Angular toolchain, the test and preview servers' Vite config
+├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
 ├── vitest.config.ts       # `unframework test`'s cases: everything under test/
 ├── styleframe.config.ts   # Styleframe (design tokens) config
 ├── tsconfig.json          # Type-checks the sources with Unframework's JSX types
@@ -18,7 +19,8 @@ ui/components/
 ├── scripts/
 │   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
-│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts
+│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives
+│   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
@@ -31,20 +33,23 @@ ui/components/
 ├── test/<name>/<case>/    # One case per component: its spec, a harness parent, case.json, __expected__/
 ├── .styleframe/           # Generated: Styleframe's declarations, which type virtual:styleframe
 ├── dist/<target>/         # Generated: Unframework's output for each target
+├── dist-registry/<target>/ # Generated: the registry's build, which registry.ts reads
+├── dist/registry/<target>/ # Generated: the registry items, <name>.json, and their index.json
 ├── preview/               # Generated: the static preview that `pnpm preview:build` writes
 └── preview-<framework>/   # Generated: one framework's static preview, from `pnpm preview:build:<framework>`
 ```
 
-`pnpm build` writes each target's tree to `dist/<target>`, and each `ui/<framework>` package builds from it. Never hand-edit `dist/`.
+`pnpm build` writes each target's tree to `dist/<target>`, and each `ui/<framework>` package builds from it. It also writes each styled component as a registry item, in shadcn's format, to `dist/registry/<target>`, and each package ships its target's items. Never hand-edit `dist/`.
 
 ## Commands
 
 ```bash
-pnpm build          # scripts/styleframe-types.ts, then unframework build and scripts/barrels.ts
+pnpm build          # scripts/styleframe-types.ts, then unframework build, scripts/barrels.ts and pnpm registry
+pnpm registry       # the registry items alone: unframework build with unframework.registry.config.ts, then scripts/registry.ts
 pnpm dev            # unframework preview: every example and component on every target
 pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
 pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, and each registry item holds everything its files import. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -129,7 +134,7 @@ Every component clears this:
 
 ## Pitfalls
 
-- **Don't edit `dist/`, `src/recipes.ts` or `.styleframe/`.** They're generated. `pnpm build` writes `.styleframe/` first, because `tsconfig.json` types `virtual:styleframe` only through it, so the sources type-check only after a build.
+- **Don't edit `dist/`, `dist-registry/`, `src/recipes.ts` or `.styleframe/`.** They're generated. `pnpm build` writes `.styleframe/` first, because `tsconfig.json` types `virtual:styleframe` only through it, so the sources type-check only after a build.
 - **A target difference is a failing test, not a flake.** Unframework compares every target with the reference, Vue. Fix the source, or record the difference in Unframework.
 - **Style through the Styleframe recipes and tokens**, with no hardcoded values, so every target and theme gets the same design.
 - **`virtual:styleframe` needs Styleframe's plugin in the consumer's Vite config.** The framework packages and `unframework.config.ts` set it up.

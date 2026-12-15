@@ -14,12 +14,13 @@ To change a component, edit its `.uf.tsx` source in [`ui/components/src/componen
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The base components.     |
-| `./styled`       | The styled components.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `.`              | The base components.                                                    |
+| `./styled`       | The styled components.                                                  |
+| `./css`          | The compiled stylesheet.                                                |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`. |
+| `./package.json` | The manifest.                                                           |
 
 Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework generates the components for. Move it with the catalog when Inkline moves to a newer Unframework.
 
@@ -28,6 +29,10 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 ## Build
 
 `vite build --mode lib && tsdown`. Output goes to `dist/`: `index.qwik.mjs`, `styled.qwik.mjs` and `index.css`, and tsdown writes the declarations, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)). Without `--mode lib`, Qwik's Vite plugin runs an app build, which writes neither entry. Qwik's plugin names assets by their hash, so `vite.config.ts` gives the stylesheet its fixed name. Build `@inkline/components` first.
+
+`vite.config.ts` also names every chunk the two entries share `build/<name>.qwik.mjs`, since an app's Qwik optimizer reads only the `.qwik.mjs` files of a package, and a component in a file with another name throws when the app renders it.
+
+Last, the build copies the Qwik registry items from `ui/components/dist/registry/qwik/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 

@@ -14,12 +14,13 @@ To change a component, edit its `.uf.tsx` source in [`ui/components/src/componen
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The base components.     |
-| `./styled`       | The styled components.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `.`              | The base components.                                                    |
+| `./styled`       | The styled components.                                                  |
+| `./css`          | The compiled stylesheet.                                                |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`. |
+| `./package.json` | The manifest.                                                           |
 
 Peer dependency: `vue` 3 or newer.
 
@@ -28,6 +29,8 @@ Peer dependency: `vue` 3 or newer.
 ## Build
 
 `vite build && tsdown`. Build `@inkline/components` first. `vite build` writes `index.js`, `styled.js` and `index.css` to `dist/`, and tsdown writes their declarations beside them through vue-tsc, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)).
+
+Last, the build copies the Vue registry items from `ui/components/dist/registry/vue/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 

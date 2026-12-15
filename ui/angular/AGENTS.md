@@ -14,20 +14,21 @@ To change a component, edit its `.uf.tsx` source in [`ui/components/src/componen
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The base components.     |
-| `./styled`       | The styled components.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                  |
+| ---------------- | ------------------------------------------------------------------------- |
+| `.`              | The base components and their slot directives, like `IButtonBaseLeading`. |
+| `./styled`       | The styled components and their slot directives, like `IButtonLeading`.   |
+| `./css`          | The compiled stylesheet.                                                  |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`.   |
+| `./package.json` | The manifest.                                                             |
 
 Peer dependencies: `@angular/core` and `@angular/common` 22.
 
-[`test/api.json`](./test/api.json) records this surface: the names each entry exports and each component's props, models and events, and its selector. `pnpm --filter @inkline/components run api:check` builds the report of every framework package and fails when one differs from its `api.json`. CI runs it once, in the API Report job, and `pnpm run ready` runs it too. After an intended change, write the reports again with `pnpm --filter @inkline/components run api:update`, and list each changed line in this package's changeset.
+[`test/api.json`](./test/api.json) records this surface: the names each entry exports and each component's props, models and events, its selector, and each slot directive's selector. `pnpm --filter @inkline/components run api:check` builds the report of every framework package and fails when one differs from its `api.json`. CI runs it once, in the API Report job, and `pnpm run ready` runs it too. After an intended change, write the reports again with `pnpm --filter @inkline/components run api:update`, and list each changed line in this package's changeset.
 
 `pnpm --filter @inkline/angular test` runs three tests. Build the package first, since all of them read `dist/`:
 
-- `test/dist.test.ts` loads `dist/` with Angular's JIT compiler and checks that each component `api.json` lists carries its selector, an input for every prop and model, and an output for every event and model. A component the compiler skipped still gets a definition in JIT, but with no inputs, so the input check is the one that catches it.
+- `test/dist.test.ts` loads `dist/` with Angular's JIT compiler and checks that each component `api.json` lists carries its selector, an input for every prop and model, and an output for every event and model. It also checks each slot directive's selector. A component the compiler skipped still gets a definition in JIT, but with no inputs, so the input check is the one that catches it.
 - `test/render.test.ts` server-renders the built `IButton` and `IButtonBase` with `label="Save"` and `[id]="'save'"`, and checks that each `<button>` has both.
 - `test/dev-checks.test.ts` renders the built `ISwitch` in jsdom and checks that it warns only when nothing names it. It also bundles each entry the way an app does, with `test/bundle-as-app.ts`, and checks that `ngDevMode: "false"` drops every warning.
 
@@ -43,6 +44,8 @@ Two settings keep every component compiled:
 - `vite.config.ts` turns Analog's type checking on (`disableTypeChecking: false`), so an error like that fails the build. With it off, Analog drops the Angular compiler's errors from a build.
 
 One more plugin in `vite.config.ts`, `inkline:keep-ng-dev-mode`, keeps the components' development warnings. Unframework compiles `isDev` to a check of Angular's `ngDevMode`, for the app's build to answer. Analog defines `ngDevMode` as `false` in every production build, so without the plugin our build drops the warnings for every app. The bundle also keeps the checks Angular's compiler adds, which name signals in Angular DevTools. An app's production build drops them all.
+
+Last, the build copies the Angular registry items from `ui/components/dist/registry/angular/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 

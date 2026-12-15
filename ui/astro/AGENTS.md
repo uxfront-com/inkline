@@ -14,12 +14,13 @@ To change a component, edit its `.uf.tsx` source in [`ui/components/src/componen
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The base components.     |
-| `./styled`       | The styled components.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `.`              | The base components.                                                    |
+| `./styled`       | The styled components.                                                  |
+| `./css`          | The compiled stylesheet.                                                |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`. |
+| `./package.json` | The manifest.                                                           |
 
 Peer dependency: `astro` 7.
 
@@ -32,6 +33,8 @@ Peer dependency: `astro` 7.
 1. `vite build` runs Styleframe's plugin over two entries. `src/css.ts` gives the stylesheet, and `src/styleframe.ts` gives the recipe functions the styled components call. Both come from the same plugin run, so the class names the recipes return match the stylesheet's.
 2. tsdown bundles the two entries, `.` from Unframework's `index.ts` and `./styled` from its `styled.ts`, with their declarations, and copies into `dist/` the `.astro` components, the type modules their frontmatter imports, the Unframework helpers they import from `_unframework/`, the stylesheet and the recipe module.
 3. [`scripts/recipe-imports.ts`](./scripts/recipe-imports.ts) points each styled component's `virtual:styleframe` import at `dist/styleframe.js`, since only a build with Styleframe's plugin resolves `virtual:styleframe`. It then fails the build on any import in `dist/` that a project installing the package couldn't resolve, like a `virtual:` one or a relative path with no file behind it.
+
+Last, the build copies the Astro registry items from `ui/components/dist/registry/astro/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 
