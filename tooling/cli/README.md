@@ -1,0 +1,90 @@
+# inkline
+
+`inkline` copies [Inkline](https://inkline.io)'s styled components into your project as code, so you can change how they look, and shows you what changed in them after an update.
+
+You run the same command in React, Vue, Svelte, Solid, Angular, Qwik and Astro. It reads the files from the `@inkline/<framework>` package in your project, so what you copy always matches the version you have, and it works offline.
+
+## Install
+
+There's nothing to install: `npx` runs it. You need Node 22 or later, and a project that has the Inkline package for its framework, the recipes and Styleframe. In a Vue project, that's:
+
+```bash
+npm install @inkline/vue @inkline/theme
+npx styleframe init
+```
+
+The [documentation](https://inkline.io/docs/) has the setup for each framework.
+
+## Usage
+
+Add the Button from any folder of your project:
+
+```bash
+npx inkline add button
+```
+
+The styled Button, its recipe file and the Spinner it shows land in `src/inkline/`. From there they're your code. Their behavior and accessibility stay in `@inkline/<framework>`, so an update still reaches you.
+
+When your project lacks a package the files need, like `@styleframe/runtime`, the command prints the line that installs it, for npm, pnpm, Yarn or Bun. It never runs your package manager, and the component won't build until you run that line.
+
+After you update Inkline, see what changed:
+
+```bash
+npx inkline diff button
+```
+
+Lines with a `-` are yours, and lines with a `+` are the package's. The command keeps no record of what it copied, so it can't tell a change of yours from an older release's line.
+
+## Files you already have
+
+`inkline add` never replaces a file that differs from the package's. It leaves yours as it is, says so and exits with 2. Pass `--overwrite` to take the package's files:
+
+```bash
+npx inkline add button --overwrite
+```
+
+That replaces every file of the component that differs, your changes included, so commit them first. A file that's identical is skipped. Line endings don't count as a difference.
+
+Components share `src/inkline/recipes.ts`, the types of every recipe's options. It can change with an update, so adding a new component can stop on your older copy. `--overwrite` takes the new one.
+
+## API reference
+
+### Commands
+
+| Command                        | What it does                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| `inkline add <component...>`   | Copies each component's files into your project                                 |
+| `inkline diff <component...>`  | Prints the lines that differ from the installed package, and the files you lack |
+| `inkline --help`, `inkline -h` | Prints the commands, the options and the exit codes                             |
+
+A component goes by its name in kebab-case, like `checkbox-group`. A name the package doesn't have prints the ones it does, and nothing is written.
+
+### Options
+
+| Option               | Description                                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `--path <dir>`       | Puts the files in this folder, from the folder you're in, instead of `src/inkline/`. Pass it to `diff` as well |
+| `--framework <name>` | Picks a package, like `vue`, when your `package.json` lists several                                            |
+| `--overwrite`        | Replaces the files that differ. Only for `add`                                                                 |
+
+Your project is the folder of the nearest `package.json`, and the command refuses to write outside it. In a monorepo with a single `package.json` at its root, `--path` says which app the files go to.
+
+### Exit codes
+
+The command never asks a question, so a script, a CI job or an agent can run it and read the exit code:
+
+| Code | `inkline add`                                   | `inkline diff`               |
+| ---- | ----------------------------------------------- | ---------------------------- |
+| 0    | Every file is written, or was already identical | Every file is identical      |
+| 1    | It can't run, or a write failed                 | It can't run                 |
+| 2    | It left at least one file alone                 | A file differs or is missing |
+
+A missing package alone doesn't change the exit code.
+
+## Coming from inkline 2
+
+Version 2 of this package is the command for the Vue-only Inkline, and version 3 replaces it. `inkline init` and `inkline generate` are gone, so run them with version 2:
+
+```bash
+npx inkline@2 init
+```
