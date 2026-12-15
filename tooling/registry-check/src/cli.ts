@@ -1,25 +1,29 @@
 /**
  * `pnpm run test:registry [framework...]`: adds the Button's registry item to each framework's
- * starter app with shadcn's command, the way a reader does, and checks that it works there. Run
- * `pnpm run build` first. With no framework named, it checks all seven. Each app goes through these
- * steps:
+ * starter app, with `inkline add` and with shadcn's command, the two ways a reader does, and checks
+ * that it works there. Run `pnpm run build` first. With no framework named, it checks all seven. Each
+ * app goes through these steps:
  *
  * 1. **Set up.** The framework's starter, at a pinned version, is scaffolded outside the workspace
  *    and gets Styleframe (`apps.ts`). pnpm installs it with the workspace's supply-chain guard, and
  *    takes `@inkline/<framework>` and `@inkline/theme` from a local registry of the packed packages
  *    (`npm.ts`).
- * 2. **Add.** shadcn's `add` installs the Button's item from the installed package. Every file lands
- *    where the item says, byte for byte.
- * 3. **Build.** The app builds and type-checks with the starter's own commands.
- * 4. **Render.** The Button has the recipe's classes and background in Chromium, and again from the
+ * 2. **Add with `inkline`.** The packed command writes the Button's item from the installed package.
+ *    Every file lands where the item says, byte for byte, and no other file changes. `inkline diff`
+ *    then finds no difference, and the install line the command printed runs as it is.
+ * 3. **Add with shadcn.** From the clean app again, shadcn's `add` installs the same item. The whole
+ *    project, its manifest and lockfile included, has to match the one step 2 left.
+ * 4. **Build.** The app builds and type-checks with the starter's own commands.
+ * 5. **Render.** The Button has the recipe's classes and background in Chromium, and again from the
  *    server's HTML, with JavaScript off.
- * 5. **Change.** An override in the copied recipe file changes the Button in both renders, in an app
- *    that keeps Styleframe's tree-shaking on and loads no stylesheet from a package.
+ * 6. **Change.** An override in the copied recipe file shows in `inkline diff`, and changes the
+ *    Button in both renders, in an app that keeps Styleframe's tree-shaking on and loads no
+ *    stylesheet from a package.
  *
  * It needs the npm registry and Playwright's Chromium. It exits with 1 when any step fails, and
  * prints what failed. Set `KEEP_APPS=1` to keep the apps, in the folder it prints.
  */
-import { execFile, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import {
 	existsSync,
 	globSync,
@@ -31,17 +35,13 @@ import {
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { basename, dirname, extname, join } from "node:path";
-import { promisify } from "node:util";
+import { dirname, extname, join } from "node:path";
 
 import {
 	catalogVersion,
-	COMMAND_TIMEOUT,
-	commandError,
 	ENV,
 	packageManager,
 	readJson,
-	ROOT,
 	workspace,
 } from "@inkline/package-check/project";
 import type { Browser } from "playwright";
@@ -49,8 +49,12 @@ import { chromium } from "playwright";
 
 import type { App } from "./apps.ts";
 import { APP_DIR, APPS, RECIPE_FILE } from "./apps.ts";
+import type { RegistryItem } from "./command.ts";
+import { addButton, describe, packCommand } from "./command.ts";
 import type { PackedPackage } from "./npm.ts";
-import { listen, startRegistry } from "./npm.ts";
+import { listen, pack, startRegistry } from "./npm.ts";
+import { run } from "./run.ts";
+import { differences, readTree, restoreTree } from "./tree.ts";
 
 const SHADCN = "shadcn@4.24.1";
 /** The packages `styleframe init` adds, at the `catalog:`'s versions. */
@@ -77,10 +81,6 @@ const CONTENT_TYPES: Record<string, string> = {
 	".svg": "image/svg+xml",
 };
 
-interface RegistryItem {
-	files: Array<{ target: string; content: string }>;
-}
-
 /** The Button, as one page renders it. */
 interface Rendered {
 	classes: Array<string>;
@@ -98,10 +98,11 @@ const starters = (requested.length > 0 ? requested : Object.keys(APPS)).map((fra
 });
 
 const work = mkdtempSync(join(tmpdir(), "inkline-registry-check-"));
-const theme = await pack("theme");
+const inkline = await packCommand(work);
+const theme = await pack("ui/theme", work);
 const packages: Array<PackedPackage> = [];
 for (const { framework } of starters) {
-	packages.push(await pack(framework));
+	packages.push(await pack(`ui/${framework}`, work));
 }
 const registry = await startRegistry([theme, ...packages]);
 /** The version of each packed package, by its name. */
@@ -153,11 +154,32 @@ async function checkApp(
 	await run("pnpm", ["install"], project);
 
 	const item = `./node_modules/@inkline/${framework}/dist/registry/button.json`;
+	const buttonItem = readJson<RegistryItem>(join(project, item));
+	const clean = readTree(project);
+	const { stdout, problems } = await addButton(inkline, buttonItem, { root: project });
+	const installLine = stdout.split("\n").find((line) => line.startsWith("pnpm add "));
+	if (installLine) {
+		// Through a shell, as a reader pastes it.
+		await run("sh", ["-c", installLine], project);
+	}
+	const ours = readTree(project);
+
+	// Back to the clean app, its `node_modules` too, so shadcn's command starts where Inkline's did.
+	restoreTree(project, clean);
+	await run("pnpm", ["install"], project);
 	await run("pnpm", ["dlx", SHADCN, "add", item, "--yes"], project);
-	const problems = [
-		...installProblems(readJson<RegistryItem>(join(project, item)), project),
-		...setupProblems(project),
-	];
+	problems.push(
+		...differences(ours, readTree(project)).map(
+			(path) =>
+				`${path} isn't the same after shadcn's \`add\` as after \`inkline add\` and ${installLine ?? "no install line"}`,
+		),
+	);
+	if (problems.length === 0) {
+		console.log(
+			`${framework}: \`inkline add button\` and shadcn's \`add\` wrote the same ${buttonItem.files.length} files`,
+		);
+	}
+	problems.push(...setupProblems(project));
 
 	for (const command of app.build) {
 		await run("pnpm", ["exec", ...command], project);
@@ -176,6 +198,10 @@ async function checkApp(
 	}
 
 	edit(project, RECIPE_FILE, RECIPE, OVERRIDDEN_RECIPE);
+	const changed = await inkline(["diff", "button"], project);
+	if (changed.status !== 2 || !changed.stdout.includes(OVERRIDDEN_RECIPE)) {
+		problems.push(`\`inkline diff\` didn't show the override. It ${describe(changed)}`);
+	}
 	for (const command of app.build) {
 		await run("pnpm", ["exec", ...command], project);
 	}
@@ -191,16 +217,6 @@ async function checkApp(
 
 // ---------------------------------------------------------------------------------------------------
 // The app
-
-/** Packs a package of the workspace, as `changeset publish` does. */
-async function pack(name: string): Promise<PackedPackage> {
-	const args = ["pack", "--json", "--pack-destination", work];
-	const output = await run("pnpm", args, join(ROOT, "ui", name));
-	const { filename } = JSON.parse(output) as { filename: string };
-	const tarball = join(work, basename(filename));
-	const manifest = await run("tar", ["-xzOf", tarball, "package/package.json"], work);
-	return { tarball, manifest: JSON.parse(manifest) as PackedPackage["manifest"] };
-}
 
 /** What makes a folder a pnpm project of its own, with the workspace's pnpm and its guard. */
 function pnpmFiles(overrides: Record<string, string> = {}): Record<string, string> {
@@ -267,16 +283,6 @@ function edit(project: string, file: string, from: string, to: string): void {
 		throw new Error(`${file} doesn't hold \`${from}\`:\n${content}`);
 	}
 	writeFileSync(join(project, file), content.replace(from, to));
-}
-
-/** The item's files that shadcn left out, or wrote with other contents. */
-function installProblems(item: RegistryItem, project: string): Array<string> {
-	return item.files
-		.filter(({ target, content }) => {
-			const file = join(project, target);
-			return !existsSync(file) || readFileSync(file, "utf8") !== content;
-		})
-		.map(({ target }) => `shadcn didn't write ${target} as the item has it`);
 }
 
 /** What the app's own files hold that the copied recipes make unneeded. */
@@ -429,22 +435,4 @@ async function browserDefault(chrome: Browser): Promise<string> {
 		.evaluate((element) => getComputedStyle(element).backgroundColor);
 	await page.close();
 	return background;
-}
-
-// ---------------------------------------------------------------------------------------------------
-// Processes
-
-/** Runs a command and returns what it printed. It's asynchronous, so the registry can answer it. */
-async function run(command: string, args: Array<string>, cwd: string): Promise<string> {
-	try {
-		const { stdout } = await promisify(execFile)(command, args, {
-			cwd,
-			env: ENV,
-			timeout: COMMAND_TIMEOUT,
-			maxBuffer: 64 * 1024 * 1024,
-		});
-		return stdout;
-	} catch (error) {
-		throw commandError(command, args, error);
-	}
 }
