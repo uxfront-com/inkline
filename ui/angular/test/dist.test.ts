@@ -22,7 +22,7 @@ interface ApiReport {
 }
 
 interface ComponentDef {
-	selectors: Array<Array<unknown>>;
+	selectors: Array<Array<string>>;
 	inputs: Record<string, unknown>;
 	outputs: Record<string, string>;
 }

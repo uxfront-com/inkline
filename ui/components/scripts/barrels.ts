@@ -50,7 +50,7 @@ export function slotDirectives(source: string): Array<string> {
 
 /** An Angular entry, with the slot directives of each component it exports after the component. */
 function withSlotDirectives(entry: string, dir: string): string {
-	return entry.replace(/^.* from "(.+)";$/gm, (line, specifier: string) => {
+	return entry.replaceAll(/^.* from "(.+)";$/gm, (line, specifier: string) => {
 		const names = slotDirectives(readFileSync(join(dir, `${specifier}.ts`), "utf8"));
 		return names.length > 0 ? `${line}\nexport { ${names.join(", ")} } from "${specifier}";` : line;
 	});

@@ -95,7 +95,7 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 function itemName(component: string): string {
 	return component
 		.slice(1)
-		.replace(/(?!^)([A-Z])/g, "-$1")
+		.replaceAll(/(?!^)([A-Z])/g, "-$1")
 		.toLowerCase();
 }
 

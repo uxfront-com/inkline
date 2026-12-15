@@ -33,7 +33,7 @@ function readJson<T>(file: string): T {
 const expected = readdirSync(join(ROOT, "src/components"), { recursive: true, encoding: "utf8" })
 	.map((file) => /\/styled\/I(\w+)\.uf\.tsx$/.exec(file)?.[1])
 	.filter((name) => name !== undefined)
-	.map((name) => name.replace(/(?!^)([A-Z])/g, "-$1").toLowerCase())
+	.map((name) => name.replaceAll(/(?!^)([A-Z])/g, "-$1").toLowerCase())
 	.sort();
 
 const themeVersion = readJson<{ version: string }>(join(ROOT, "../theme/package.json")).version;
