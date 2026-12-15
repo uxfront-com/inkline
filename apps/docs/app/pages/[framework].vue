@@ -15,7 +15,7 @@ definePageMeta({
 // stored pick once mounted, which would change the page on hydration.
 const route = useRoute();
 const framework = landingFramework(route.params.framework)!;
-const { label, value, install, peer, stylesheet, example, alternatives } = framework;
+const { label, value, install, peer, example, alternatives } = framework;
 const pkg = `@inkline/${value}`;
 const app =
 	framework.metaFramework === label
@@ -53,10 +53,6 @@ const nav = [
 const steps = [
 	{ term: "Install", detail: install },
 	{ term: "Peer dependency", detail: `${peer.name} ${peer.version}` },
-	{
-		term: "Styles",
-		detail: stylesheet ? `import "${stylesheet}"` : "Built from your styleframe.config.ts",
-	},
 ];
 
 const coming =
@@ -129,8 +125,8 @@ const traits = [
 			:steps="steps.length"
 		>
 			<template #lead>
-				Install {{ pkg }}, load its styles and render a button. If the button shows up styled,
-				you're done.
+				Install the packages, set up Styleframe and copy the Button into your project. If it shows
+				up in your brand color, you're done.
 			</template>
 			<UxSpec :items="steps" />
 			<template #aside>
