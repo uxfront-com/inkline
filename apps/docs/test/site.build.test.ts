@@ -368,13 +368,14 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 42 Getting started and Components pages
+		// `/`, the seven landing pages, the 46 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
-		// Group's, the Spinner's and the Field's four among them, and the 36 recipe
-		// pages: the index and Chat Message under all seven, and the 34 with Vue and
-		// React examples only under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(384);
+		// Group's, the Spinner's, the Field's and the Tooltip's four among them, and
+		// the 35 recipe pages: the index and Chat Message under all seven, and the 33
+		// with Vue and React examples only under those two, since the other copies
+		// are noindex.
+		expect(locs).toHaveLength(410);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -383,7 +384,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(384);
+		expect(urls).toHaveLength(410);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -515,6 +516,7 @@ describe("the playground's note", () => {
 		"input",
 		"checkbox-group",
 		"field",
+		"tooltip",
 	];
 	const notes = (html: string) =>
 		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
