@@ -88,11 +88,11 @@ catalogs:
       specifier: 0.7.0
       version: 0.7.0
     '@uxfront/layer-docs':
-      specifier: ^0.11.0
-      version: 0.11.0
+      specifier: ^0.12.0
+      version: 0.12.0
     '@uxfront/layer-ui':
-      specifier: ^0.2.2
-      version: 0.2.2
+      specifier: ^0.2.3
+      version: 0.2.3
     '@uxfront/oxfmt-config':
       specifier: ^0.2.1
       version: 0.2.1
@@ -100,17 +100,17 @@ catalogs:
       specifier: ^0.2.0
       version: 0.2.0
     '@uxfront/scene':
-      specifier: ^0.8.0
-      version: 0.8.0
+      specifier: ^0.8.1
+      version: 0.8.1
     '@uxfront/site-checks':
-      specifier: 0.1.1
-      version: 0.1.1
+      specifier: 0.1.2
+      version: 0.1.2
     '@uxfront/typescript-config':
-      specifier: ^0.2.1
-      version: 0.2.1
+      specifier: ^0.2.2
+      version: 0.2.2
     '@uxfront/ui':
-      specifier: ^0.10.2
-      version: 0.10.2
+      specifier: ^0.10.3
+      version: 0.10.3
     '@uxfront/unframework':
       specifier: 0.7.3
       version: 0.7.3
@@ -241,7 +241,7 @@ importers:
         version: 0.2.0(eslint@9.39.4(jiti@2.7.0)(supports-color@10.2.2))(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
       '@uxfront/typescript-config':
         specifier: 'catalog:'
-        version: 0.2.1
+        version: 0.2.2
       oxfmt:
         specifier: 'catalog:'
         version: 0.80.0(@astrojs/compiler-rs@0.5.3)(svelte@5.59.2(@typescript-eslint/types@8.74.0))
@@ -265,16 +265,16 @@ importers:
         version: 3.17.0(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@nuxt/schema@4.7.0)(@oxc-project/types@0.160.0)(@rspack/core@2.0.8(@swc/helpers@0.5.23))(better-sqlite3@12.11.1)(confbox@0.2.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.0)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.2.19)(rollup@4.68.9)(supports-color@10.2.2)(valibot@1.4.1(@typescript/typescript6@6.0.2))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0))
       '@uxfront/layer-docs':
         specifier: 'catalog:'
-        version: 0.11.0(5da9d83057de36aabca528a47db91cef)
+        version: 0.12.0(5da9d83057de36aabca528a47db91cef)
       '@uxfront/layer-ui':
         specifier: 'catalog:'
-        version: 0.2.2(47ef3ee442b45430169e3331889a4abc)
+        version: 0.2.3(47ef3ee442b45430169e3331889a4abc)
       '@uxfront/scene':
         specifier: 'catalog:'
-        version: 0.8.0
+        version: 0.8.1
       '@uxfront/ui':
         specifier: 'catalog:'
-        version: 0.10.2(vue@3.5.46(@typescript/typescript6@6.0.2))
+        version: 0.10.3(vue@3.5.46(@typescript/typescript6@6.0.2))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.5.46(@typescript/typescript6@6.0.2))
@@ -296,7 +296,7 @@ importers:
     devDependencies:
       '@uxfront/site-checks':
         specifier: 'catalog:'
-        version: 0.1.1
+        version: 0.1.2
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
@@ -1125,6 +1125,7 @@ packages:
   '@angular/animations@22.3.0':
     resolution: {integrity: sha512-Sr+EOGi0/KXZpsEd1j94s+CtzY+5DmoFlVWj0+fmz3D1Ew8UKz102ecFgY94G4OOhLbqe+NS2xpwijYFPLbF+g==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
+    deprecated: '@angular/animations is deprecated. Use `animate.enter` and `animate.leave` instead. For more information see: https://v22.angular.dev/guide/animations.'
     peerDependencies:
       '@angular/core': 22.3.0
 
@@ -8086,14 +8087,14 @@ packages:
       webpack:
         optional: true
 
-  '@uxfront/layer-docs@0.11.0':
-    resolution: {integrity: sha512-TPrr4AKMooV0fGFZ2LeiSCScoNOi6B3ykDvohNga40hhOIWs6VHzcQhKA34DRZI5M52e9Sf2rXgS55xMAq2fdw==}
+  '@uxfront/layer-docs@0.12.0':
+    resolution: {integrity: sha512-Xi2kMe5FN+Gn05bpHFzTZM6QY4qWL9dJyZtM8UI6o01JghxajVlfdlA5weZcdX8IN+P7IXZvfUgmgEf7mBEITA==}
     peerDependencies:
       nuxt: ^4.5.0
       vue: ^3.5.0
 
-  '@uxfront/layer-ui@0.2.2':
-    resolution: {integrity: sha512-WOT2Dz5sMaU+NlmefZIKK7b0QozfuT88W2+7q8oC650UaKCF4qvJvMcXDVm3eAlXfeJGT+2s3NVl3YNUK/c5fg==}
+  '@uxfront/layer-ui@0.2.3':
+    resolution: {integrity: sha512-Q+vHG74GTh9kdOzY832vubU9y9WfmxLSvLjSFvMALi6NCVEFFKKgrkr3bMc3ZHYMY29+k6g5+CVozQuvhskbIg==}
     peerDependencies:
       nuxt: ^4.5.0
       vue: ^3.5.0
@@ -8108,19 +8109,19 @@ packages:
     peerDependencies:
       oxlint: ^1.94.0
 
-  '@uxfront/scene@0.8.0':
-    resolution: {integrity: sha512-5OXLqDwXqYfMbFvuglIBZureYBemC8IH3k/pno/cVdQqCE6mV4QTUZUngFksd5rNQUzk1PU3chX+brfE/Cmb8w==}
+  '@uxfront/scene@0.8.1':
+    resolution: {integrity: sha512-uWwlixmhJl2WWKXvBGcLeu4JMMVZVnfs+h8FuCmN4cnM7hZL3PgDxXN1emZnlbQaI21cRb/DYXWQvWBszIxxXg==}
 
-  '@uxfront/site-checks@0.1.1':
-    resolution: {integrity: sha512-o4VhBST5hangF++whY0WDIL22CbbMXzWoBGQVRzgFLRu/7+eK7oycLDSHauVV0cnmPDdDHzN039bNcgzjV17jA==}
+  '@uxfront/site-checks@0.1.2':
+    resolution: {integrity: sha512-OTuQl4TqO7GSj4DKb3G57bMJLN2FkSMnThysxwXM9hxv51tK87SUN80upBqrTpdquJg5mearkJzRfgIL9czXaA==}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@uxfront/typescript-config@0.2.1':
-    resolution: {integrity: sha512-xzUC7ox/96VZjJZtGVFgHHrid+C/BOTqmJsz5/sGbUNmidgXj4xhUWyzvfFMhG4lPx4nY/QsRL6lMoiHz4J9ig==}
+  '@uxfront/typescript-config@0.2.2':
+    resolution: {integrity: sha512-Gw+bFIP+fvy1z3deR+veSiopb43/VDOlfTw3CZRq1sKhYo9vtHQvzLuIj40iB5VMmHyK/aBWO3zKZM4wQzXrlA==}
 
-  '@uxfront/ui@0.10.2':
-    resolution: {integrity: sha512-7y2emJaD0xgl0MJdgZtqVQq4uvnsbUFJrkOKCyNNw2c6QakVRdwU1f1aLkM6Y/8ZP3hoLDgXC5bWyOX7LDT2Pg==}
+  '@uxfront/ui@0.10.3':
+    resolution: {integrity: sha512-BKTvPhAAxQJPY7IWVEZ6oD+Kc2CH0DoeVKuYz+aq2i+VIjLO7dG0pyyxrciooaNi3Sw/Rl5qohvqyMQbaIctiQ==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -9668,6 +9669,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -9743,10 +9745,6 @@ packages:
 
   emoticon@4.1.0:
     resolution: {integrity: sha512-VWZfnxqwNcc51hIy/sbOdEem6D+cVtpPzEEtVAFdaas30+1dgkyaOQ4sQ6Bp0tOMqWO1v+HQfYaoodOkdhK6SQ==}
-
-  empathic@2.0.1:
-    resolution: {integrity: sha512-YGRs8knHhKHVShLkFET/rWAU8kmHbOV5LwN938RHI0pljAJ1Gf6SzXsSmRaEzcXTtOOmVqJ5+WtQPL5uigY50Q==}
-    engines: {node: '>=14'}
 
   empathic@2.1.0:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
@@ -15708,7 +15706,7 @@ snapshots:
       '@babel/types': 8.1.2
       '@types/gensync': 1.0.5
       convert-source-map: 2.0.0
-      empathic: 2.0.1
+      empathic: 2.1.0
       gensync: 1.0.0-beta.2
       import-meta-resolve: 4.2.0
       json5: 2.2.3
@@ -22557,10 +22555,10 @@ snapshots:
       - rollup
       - unloader
 
-  '@uxfront/layer-docs@0.11.0(5da9d83057de36aabca528a47db91cef)':
+  '@uxfront/layer-docs@0.12.0(5da9d83057de36aabca528a47db91cef)':
     dependencies:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@rspack/core@2.0.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.9)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0)))
-      '@uxfront/ui': 0.10.2(vue@3.5.46(@typescript/typescript6@6.0.2))
+      '@uxfront/ui': 0.10.3(vue@3.5.46(@typescript/typescript6@6.0.2))
       '@vueuse/core': 15.1.0(vue@3.5.46(@typescript/typescript6@6.0.2))
       docus: 5.15.1(8878c1af62d0353a42e2ede81a0e33cf)
       jiti: 2.7.0
@@ -22700,12 +22698,12 @@ snapshots:
       - webpack
       - yup
 
-  '@uxfront/layer-ui@0.2.2(47ef3ee442b45430169e3331889a4abc)':
+  '@uxfront/layer-ui@0.2.3(47ef3ee442b45430169e3331889a4abc)':
     dependencies:
       '@nuxt/fonts': 1.2.1(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@nuxt/schema@4.7.0)(@rspack/core@2.0.8(@swc/helpers@0.5.23))(cac@7.1.1)(confbox@0.2.4)(db0@0.3.4(better-sqlite3@12.11.1))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.0)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(postcss@8.5.34)(rolldown@1.2.19)(rollup@4.68.9)(srvx@1.0.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0))
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.2.4)(dotenv@17.4.2)(giget@3.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@26.6.11)(supports-color@10.2.2))(@rspack/core@2.0.8(@swc/helpers@0.5.23))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.9)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))(webpack@5.112.0(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))(svgo@4.1.0)))
-      '@uxfront/scene': 0.8.0
-      '@uxfront/ui': 0.10.2(vue@3.5.46(@typescript/typescript6@6.0.2))
+      '@uxfront/scene': 0.8.1
+      '@uxfront/ui': 0.10.3(vue@3.5.46(@typescript/typescript6@6.0.2))
       nuxt: 4.7.0(101b5c8f0252aeb8ebf301a7ca6a831b)
       vue: 3.5.46(@typescript/typescript6@6.0.2)
     transitivePeerDependencies:
@@ -22769,15 +22767,15 @@ snapshots:
       - tsrs
       - vite-plus
 
-  '@uxfront/scene@0.8.0': {}
+  '@uxfront/scene@0.8.1': {}
 
-  '@uxfront/site-checks@0.1.1': {}
+  '@uxfront/site-checks@0.1.2': {}
 
-  '@uxfront/typescript-config@0.2.1': {}
+  '@uxfront/typescript-config@0.2.2': {}
 
-  '@uxfront/ui@0.10.2(vue@3.5.46(@typescript/typescript6@6.0.2))':
+  '@uxfront/ui@0.10.3(vue@3.5.46(@typescript/typescript6@6.0.2))':
     dependencies:
-      '@uxfront/scene': 0.8.0
+      '@uxfront/scene': 0.8.1
       vue: 3.5.46(@typescript/typescript6@6.0.2)
 
   '@uxfront/unframework@0.7.3(5972a8df243bd8dd929772117c5cc594)':
@@ -24932,8 +24930,6 @@ snapshots:
     optional: true
 
   emoticon@4.1.0: {}
-
-  empathic@2.0.1: {}
 
   empathic@2.1.0: {}
 

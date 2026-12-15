@@ -13,6 +13,16 @@ export default defineConfig({
 			entry: resolve(__dirname, "../components/styleframe.config.ts"),
 			include: [resolve(__dirname, "../components/src/**/*.styleframe.ts")],
 		}),
+		{
+			// Analog defines `ngDevMode` as `false` in a production build, which drops the components'
+			// development warnings before an app can run them. This defines it as itself, so the app's
+			// build decides. It runs after Analog's plugin, so this value wins, and only in a build,
+			// since Vitest can't load a define that names itself.
+			name: "inkline:keep-ng-dev-mode",
+			apply: "build",
+			enforce: "post",
+			config: () => ({ define: { ngDevMode: "ngDevMode" } }),
+		},
 	],
 	build: {
 		target: "es2022",

@@ -25,10 +25,11 @@ Peer dependencies: `@angular/core` and `@angular/common` 22.
 
 [`test/api.json`](./test/api.json) records this surface: the names each entry exports and each component's props, models and events, and its selector. `pnpm --filter @inkline/components run api:check` builds the report of every framework package and fails when one differs from its `api.json`. CI runs it once, in the API Report job, and `pnpm run ready` runs it too. After an intended change, write the reports again with `pnpm --filter @inkline/components run api:update`, and list each changed line in this package's changeset.
 
-`pnpm --filter @inkline/angular test` runs two tests. Build the package first, since both read `dist/`:
+`pnpm --filter @inkline/angular test` runs three tests. Build the package first, since all of them read `dist/`:
 
 - `test/dist.test.ts` loads `dist/` with Angular's JIT compiler and checks that each component `api.json` lists carries its selector, an input for every prop and model, and an output for every event and model. A component the compiler skipped still gets a definition in JIT, but with no inputs, so the input check is the one that catches it.
 - `test/render.test.ts` server-renders the built `IButton` and `IButtonBase` with `label="Save"` and `[id]="'save'"`, and checks that each `<button>` has both.
+- `test/dev-checks.test.ts` renders the built `ISwitch` in jsdom and checks that it warns only when nothing names it. It also bundles each entry the way an app does, with `test/bundle-as-app.ts`, and checks that `ngDevMode: "false"` drops every warning.
 
 ## Build
 
@@ -40,6 +41,8 @@ Two settings keep every component compiled:
 
 - `tsconfig.lib.json` resolves modules the way Vite does (`moduleResolution: "bundler"`). Unframework's output imports its siblings without a file extension, like `../headless/i-button-base`. Under the root's `nodenext`, Analog resolves those as ECMAScript imports and fails, so the Angular compiler skips each styled component and Vite ships it as a plain decorator call with no inputs.
 - `vite.config.ts` turns Analog's type checking on (`disableTypeChecking: false`), so an error like that fails the build. With it off, Analog drops the Angular compiler's errors from a build.
+
+One more plugin in `vite.config.ts`, `inkline:keep-ng-dev-mode`, keeps the components' development warnings. Unframework compiles `isDev` to a check of Angular's `ngDevMode`, for the app's build to answer. Analog defines `ngDevMode` as `false` in every production build, so without the plugin our build drops the warnings for every app. The bundle also keeps the checks Angular's compiler adds, which name signals in Angular DevTools. An app's production build drops them all.
 
 ## Preview
 
