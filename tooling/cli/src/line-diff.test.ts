@@ -39,6 +39,17 @@ describe("lineDiff", () => {
 		]);
 	});
 
+	it("keeps the space at the end of a line, and adds none to an empty one", () => {
+		expect(lineDiff("a  \n\nb", "a\n\nc")).toEqual([
+			"@@ line 1 @@",
+			"- a  ",
+			"+ a",
+			"",
+			"- b",
+			"+ c",
+		]);
+	});
+
 	it("shows every line when a file is empty", () => {
 		expect(lineDiff("", "a\nb")).toEqual(["@@ line 1 @@", "-", "+ a", "+ b"]);
 	});

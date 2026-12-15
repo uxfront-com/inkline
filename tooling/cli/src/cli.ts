@@ -72,6 +72,9 @@ function main(args: Array<string>): number {
 	if (command === "diff" && options.overwrite) {
 		fail("`inkline diff` writes nothing, so it takes no --overwrite. Pass it to `inkline add`.");
 	}
+	if (options.path === "") {
+		fail("--path is empty. Name a folder, like `--path src/ui`.");
+	}
 
 	const project = findProject(process.cwd());
 	const release = readItems(project, findLibrary(project, options.framework), names);
@@ -97,7 +100,7 @@ function readArgs(args: Array<string>) {
 			},
 		});
 		const [command, ...names] = positionals;
-		return { ...values, command, names: [...new Set(names)] };
+		return { ...values, command, names };
 	} catch (error) {
 		return fail(`${(error as Error).message}\n\n${USAGE}`);
 	}

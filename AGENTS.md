@@ -86,15 +86,15 @@ What catches people out:
 - **Edit components only in `ui/components/src/components/`.** Every framework package is generated from there, so an edit anywhere else is lost on the next build.
 - **Never hand-edit generated output**, since the command that writes it overwrites your edit on the next run. Git ignores all of it but `ui/components/src/recipes.ts`, which is committed, and `test:recipes` checks that it's current. Never commit `logs/` either. Each of these comes from one command:
 
-  | Generated                                                               | Written by                                                           |
-  | ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
-  | `ui/components/dist/`, `ui/components/.styleframe/`                     | `pnpm --filter @inkline/components build`                            |
-  | `ui/components/dist-registry/`, `ui/components/dist/registry/`          | `pnpm --filter @inkline/components registry`, which `build` runs too |
-  | `apps/docs/public/r/`                                                   | `pnpm --filter website registry`, which `generate` runs              |
-  | `ui/components/src/recipes.ts`                                          | `node scripts/recipes.ts` in `ui/components`                         |
-  | `ui/components/preview/`, `ui/components/preview-<framework>/`          | `preview:build` and `preview:build:<framework>` there                |
-  | `ui/<framework>/dist/`, `ui/<framework>/.styleframe/`, `ui/theme/dist/` | `pnpm run build`                                                     |
-  | `coverage/`                                                             | `pnpm run test -- --coverage`                                        |
+  | Generated                                                                                    | Written by                                                           |
+  | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+  | `ui/components/dist/`, `ui/components/.styleframe/`                                          | `pnpm --filter @inkline/components build`                            |
+  | `ui/components/dist-registry/`, `ui/components/dist/registry/`                               | `pnpm --filter @inkline/components registry`, which `build` runs too |
+  | `apps/docs/public/r/`                                                                        | `pnpm --filter website registry`, which `generate` runs              |
+  | `ui/components/src/recipes.ts`                                                               | `node scripts/recipes.ts` in `ui/components`                         |
+  | `ui/components/preview/`, `ui/components/preview-<framework>/`                               | `preview:build` and `preview:build:<framework>` there                |
+  | `ui/<framework>/dist/`, `ui/<framework>/.styleframe/`, `ui/theme/dist/`, `tooling/cli/dist/` | `pnpm run build`                                                     |
+  | `coverage/`                                                                                  | `pnpm run test -- --coverage`                                        |
 
 - **Never touch `.old/`**, and leave it out of searches. It's the v0 codebase, kept for reference only.
 - **Shared versions come from the `catalog:`** in `pnpm-workspace.yaml`, so follow the manifest you edit. TypeScript is on 7, with a `catalog:ts6` holdout for `ui/vue`, `ui/angular`, `tooling/toolchain-angular` and `apps/docs`, whose Vue and Angular compilers still need TypeScript 6's API (the comment in `pnpm-workspace.yaml` says why). Styleframe (`styleframe` and `@styleframe/*`) and the `@uxfront/*` packages are ranged in the same `catalog:`.

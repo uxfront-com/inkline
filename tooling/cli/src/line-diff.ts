@@ -26,7 +26,8 @@ export function lineDiff(yours: string, theirs: string): Array<string> {
 		if (!shown.has(index)) {
 			return [];
 		}
-		const line = `${mark} ${text}`.trimEnd();
+		// The space at a line's end can be all that differs, so only an empty line loses the one here.
+		const line = text === "" ? mark.trim() : `${mark} ${text}`;
 		return shown.has(index - 1) && index > 0 ? [line] : [`@@ line ${number} @@`, line];
 	});
 }

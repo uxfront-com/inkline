@@ -163,6 +163,13 @@ describe("inkline add", () => {
 		expect(stdout.split(join("src/inkline", RECIPES))).toHaveLength(2);
 	});
 
+	it("handles a component named twice once", () => {
+		project();
+		const { status, stdout } = inkline(["add", "spinner", "spinner"]);
+		expect(status).toBe(0);
+		expect(stdout.split(join("src/inkline", SPINNER))).toHaveLength(2);
+	});
+
 	it("counts a copy with CRLF line endings as identical, and leaves it as it is", () => {
 		project();
 		const crlf = (CONTENT[BUTTON] ?? "").replaceAll("\n", "\r\n");
@@ -226,6 +233,17 @@ describe("the install line", () => {
 		expect(stdout.split(RUNTIME)).toHaveLength(2);
 	});
 
+	it("covers every component named", () => {
+		project();
+		install("vue", [
+			item("button", [BUTTON]),
+			{ ...item("spinner", [SPINNER]), dependencies: ["@scope/motion@^1.0.0", RUNTIME] },
+		]);
+		expect(inkline(["add", "button", "spinner"]).stdout.split("\n")).toContain(
+			`npm install ${INSTALL_LINE} "@scope/motion@^1.0.0"`,
+		);
+	});
+
 	it("isn't there when nothing is missing", () => {
 		project(["@inkline/vue", "@inkline/theme", "@styleframe/runtime"]);
 		expect(inkline(["add", "button"]).stdout).not.toContain("install");
@@ -237,19 +255,19 @@ describe("the install line", () => {
 		["bun.lock", "bun add"],
 		["bun.lockb", "bun add"],
 		["package-lock.json", "npm install"],
-	])("follows %s", (lockfile, command) => {
-		project();
-		write({ [lockfile]: "" });
-		expect(inkline(["add", "button"]).stdout.split("\n")).toContain(`${command} ${INSTALL_LINE}`);
+		["npm-shrinkwrap.json", "npm install"],
+	])("follows %s, over a lockfile further up", (lockfile, command) => {
+		const app = join(root, "app");
+		write({ "yarn.lock": "", "app/package.json": `{"dependencies":{"@inkline/vue":"*"}}` });
+		write({ [lockfile]: "" }, app);
+		install();
+		expect(inkline(["add", "button"], app).stdout).toContain(`\n${command} "`);
 	});
 
-	it("follows the nearest lockfile", () => {
+	it("follows a lockfile further up when the project has none", () => {
 		write({ "yarn.lock": "", "apps/web/package.json": `{"dependencies":{"@inkline/vue":"*"}}` });
 		install();
-		const web = join(root, "apps/web");
-		expect(inkline(["add", "button"], web).stdout).toContain("yarn add");
-		write({ "apps/web/pnpm-lock.yaml": "" });
-		expect(inkline(["add", "button"], web).stdout).toContain("pnpm add");
+		expect(inkline(["add", "button"], join(root, "apps/web")).stdout).toContain("\nyarn add ");
 	});
 });
 
@@ -275,6 +293,15 @@ describe("inkline diff", () => {
 		expect(stdout).toContain(
 			`    @@ line 1 @@\n      <template>\n    - \t<button class="mine" />\n    + \t<button />\n      </template>\n`,
 		);
+	});
+
+	it("prints the space at the end of a line, when that's all that differs", () => {
+		project();
+		inkline(["add", "button"]);
+		write({ [`src/inkline/${BUTTON}`]: "<template>\n\t<button /> \t \n</template>\n" });
+		const { status, stdout } = inkline(["diff", "button"]);
+		expect(status).toBe(2);
+		expect(stdout).toContain("    - \t<button /> \t \n    + \t<button />\n");
 	});
 
 	it("names a missing file and the command that adds it, and exits 2", () => {
@@ -335,6 +362,19 @@ describe("a project it can't read", () => {
 		const { status, stderr } = inkline(["add", "button"]);
 		expect(status).toBe(1);
 		expect(stderr).toContain("@inkline/vue 0.0.0 has no components to add");
+	});
+
+	it("says the same when its `exports` leaves the registry out", () => {
+		project();
+		write(
+			{ "package.json": `{"version":"0.1.0","exports":{"./package.json":"./package.json"}}` },
+			join(root, "node_modules/@inkline/vue"),
+		);
+		const { status, stderr } = inkline(["add", "button"]);
+		expect(status).toBe(1);
+		expect(stderr).toBe(
+			"inkline: @inkline/vue 0.1.0 has no components to add. Update @inkline/vue to its latest version.\n",
+		);
 	});
 
 	it.each(["", "{", "null", "3"])("names a package.json that holds %j", (content) => {
@@ -474,7 +514,19 @@ describe("the command line", () => {
 	});
 
 	it("refuses --overwrite on diff", () => {
-		expect(inkline(["diff", "button", "--overwrite"]).status).toBe(1);
+		project();
+		inkline(["add", "button"]);
+		const { status, stderr } = inkline(["diff", "button", "--overwrite"]);
+		expect(status).toBe(1);
+		expect(stderr).toContain("`inkline diff` writes nothing, so it takes no --overwrite");
+	});
+
+	it("refuses an empty --path, like a script's unset variable", () => {
+		project();
+		const { status, stderr } = inkline(["add", "button", "--path", ""]);
+		expect(status).toBe(1);
+		expect(stderr).toContain("--path is empty");
+		expect(files()).toEqual({});
 	});
 
 	it.each([
