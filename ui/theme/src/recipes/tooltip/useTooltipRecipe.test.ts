@@ -647,6 +647,22 @@ describe("tooltip Open Components rules", () => {
 		expect(startingStyle?.declarations).toEqual({ scale: "1" });
 	});
 
+	it("tooltip/reduced-motion keeps the fade's duration past the reset that stops transitions", () => {
+		const s = createInstance();
+		useTooltipRecipe(s);
+
+		const media = s.root.children
+			.filter(
+				(child): child is Selector =>
+					child.type === "selector" && child.query === ".tooltip[popover]:popover-open",
+			)
+			.flatMap((child) => child.children)
+			.filter((child): child is AtRule => child.type === "at-rule" && child.identifier === "media")
+			.at(-1);
+		expect(media?.rule).toBe("(prefers-reduced-motion: reduce)");
+		expect(toText(media?.declarations.transitionDuration)).toBe("@duration.fast !important");
+	});
+
 	it("tooltip/forced-colors marks its edge with a border in the system's text colour", () => {
 		const s = createInstance();
 		const recipe = useTooltipRecipe(s);

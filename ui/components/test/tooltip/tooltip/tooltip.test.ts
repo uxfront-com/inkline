@@ -10,6 +10,11 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
+import {
+	connectTooltip,
+	disconnectTooltip,
+	triggerProblem,
+} from "../../../src/components/tooltip/layer";
 import TooltipCase from "./TooltipCase.uf.tsx";
 
 /** What the component does over time, in milliseconds. */
@@ -666,6 +671,36 @@ describeTargets("tooltip/tooltip", () => {
 		}
 	});
 
+	it("tooltip/reduced-motion fades in, without growing or moving", interactive, async () => {
+		// The test browser prefers reduced motion. The theme's reset stops every transition then, so
+		// the recipe's declarations alone don't show that the fade runs.
+		expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true);
+		const view = await mountScenario(TooltipCase, "default");
+		const element = tip(view);
+		// The harness turns every transition off too, with a stylesheet of its own.
+		const still = [...document.querySelectorAll("style")].filter(
+			(style) => style !== sheet && style.textContent.includes("transition: none !important"),
+		);
+		expect(still).toHaveLength(1);
+		still[0]!.disabled = true;
+		try {
+			button(view, "archive").focus();
+			const running = element.getAnimations() as Array<CSSTransition>;
+			expect(
+				running.map(({ transitionProperty, effect }) => ({
+					property: transitionProperty,
+					duration: effect?.getComputedTiming().duration,
+					from: (effect as KeyframeEffect).getKeyframes()[0]?.opacity,
+				})),
+			).toEqual([{ property: "opacity", duration: 150, from: "0" }]);
+			expect(getComputedStyle(element).scale).toBe("none");
+			await Promise.all(running.map((animation) => animation.finished));
+			expect(getComputedStyle(element).opacity).toBe("1");
+		} finally {
+			still[0]!.disabled = false;
+		}
+	});
+
 	it(
 		"tooltip/wraps wraps long text at 32ch, and tooltip/contrast holds its colors",
 		interactive,
@@ -812,6 +847,38 @@ describeTargets("tooltip/tooltip", () => {
 		await view.expectParity("id-retargeted");
 		expect(archive.getAttribute("aria-describedby")).toBe("own");
 		expect(next.getAttribute("aria-describedby")).toBe("hint");
+	});
+
+	it("finds its trigger inside its own shadow root, and never outside it", async () => {
+		// The harness mounts into the document, so this connects an element the way `ITooltipBase` does.
+		// The quote is one the warning's selector has to escape.
+		const id = 'a"b';
+		const outside = add("<button>Outside</button>");
+		const root = add("<div></div>").attachShadow({ mode: "open" });
+		root.innerHTML = '<button>Inside</button><span id="hint" role="tooltip">Hint</span>';
+		const inside = root.querySelector("button")!;
+		const element = root.querySelector("span")!;
+		outside.id = id;
+		inside.id = id;
+		connectTooltip(element, id);
+		try {
+			expect(triggerProblem(element, id)).toBeUndefined();
+			expect(inside.getAttribute("aria-describedby")).toBe("hint");
+			expect(outside.hasAttribute("aria-describedby")).toBe(false);
+			outside.focus();
+			expect(isOpen(element)).toBe(false);
+			inside.focus();
+			expect(isOpen(element)).toBe(true);
+
+			// It watches the shadow root as well.
+			const next = inside.cloneNode(true) as HTMLElement;
+			next.removeAttribute("aria-describedby");
+			inside.replaceWith(next);
+			await expect.poll(() => next.getAttribute("aria-describedby")).toBe("hint");
+			expect(isOpen(element)).toBe(false);
+		} finally {
+			disconnectTooltip(element);
+		}
 	});
 
 	it("lets go of everything once it unmounts, while it's open", interactive, async () => {

@@ -286,6 +286,13 @@ export const useTooltipRecipe = createUseRecipe(
 				},
 			},
 		});
+		// The sanitize preset stops every transition under reduced motion, with an
+		// important duration, so the fade needs an important one to still run.
+		selector(".tooltip[popover]:popover-open", {
+			"@media (prefers-reduced-motion: reduce)": {
+				transitionDuration: "@duration.fast !important",
+			},
+		});
 	},
 );
 
