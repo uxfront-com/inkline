@@ -114,6 +114,20 @@ describe("the generated site", () => {
 		expect(existsSync(join(output, file))).toBe(true);
 	});
 
+	// `generate` copies the items from ui/components, so each is the file the framework's package ships.
+	it.each(FRAMEWORKS)("serves every registry item of %s", (framework) => {
+		const source = fileURLToPath(
+			new URL(`../../../ui/components/dist/registry/${framework}`, import.meta.url),
+		);
+		const items = readdirSync(source).sort();
+
+		expect(items).toContain("button.json");
+		expect(readdirSync(join(output, "r", framework)).sort()).toEqual(items);
+		for (const item of items) {
+			expect(read(`r/${framework}/${item}`)).toBe(readFileSync(join(source, item), "utf8"));
+		}
+	});
+
 	// The compiler pages are parked in content/_compiler/, so nothing about the
 	// compiler reaches the homepage.
 	it("keeps the compiler out of the homepage", () => {
