@@ -3,8 +3,9 @@
  * way a project that installs it sees it. Run `pnpm run build` first. With no framework named, it
  * checks every `ui/<framework>` that has a `test/api.json`. Each package goes through three stages:
  *
- * 1. **Manifest.** `exports` holds `.`, `./styled` and `./css`, and no `./headless`. Every name
- *    `api.json` lists for `.` is a base component, and none for `./styled` is. Under every condition
+ * 1. **Manifest.** `exports` holds `.`, `./styled`, `./css` and `./registry/*`, and no `./headless`.
+ *    Every name `api.json` lists for `.` is a base component or its slot's directive, and none for
+ *    `./styled` is. Under every condition
  *    set in `exports.ts`, `.`'s import graph reaches no stylesheet, no `virtual:` module and no
  *    `@styleframe/*` package, and only bare imports the manifest lists. No declaration file names a
  *    `virtual:` module or a path outside the package. Where the framework's runtime has a server and
@@ -51,7 +52,9 @@ const ENV = {
 		.join(delimiter),
 };
 const ENTRIES = [".", "./styled"];
-const EXPECTED_EXPORTS = [".", "./styled", "./css", "./package.json"];
+const EXPECTED_EXPORTS = [".", "./styled", "./css", "./registry/*", "./package.json"];
+/** The name of a base component, like `IButtonBase`, or of its slot directive, like `IButtonBaseLeading`. */
+const BASE_NAME = /Base(?=[A-Z]|$)/;
 /** The framework runtimes that ship a server and a client build, and the entry that tells them apart. */
 const RUNTIMES: Record<string, { name: string; subpath: string }> = {
 	svelte: { name: "svelte", subpath: "." },
@@ -159,10 +162,8 @@ function checkManifest(framework: string, manifest: Manifest, extracted: string)
 	}
 
 	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));
-	const styledInBase = (report.entries["."] ?? []).filter((name: string) => !name.endsWith("Base"));
-	const baseInStyled = (report.entries["./styled"] ?? []).filter((name: string) =>
-		name.endsWith("Base"),
-	);
+	const styledInBase = (report.entries["."] ?? []).filter((name) => !BASE_NAME.test(name));
+	const baseInStyled = (report.entries["./styled"] ?? []).filter((name) => BASE_NAME.test(name));
 	if (styledInBase.length > 0 || baseInStyled.length > 0) {
 		problems.push(
 			`api.json lists ${[...styledInBase, ...baseInStyled].join(", ")} in the wrong entry`,

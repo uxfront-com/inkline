@@ -658,6 +658,9 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.5.46(typescript@7.0.2)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
 
   ui/qwik:
     dependencies:

@@ -5,7 +5,8 @@
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
-		"build": "node scripts/styleframe-types.ts && unframework build && node scripts/barrels.ts",
+		"build": "node scripts/styleframe-types.ts && unframework build && node scripts/barrels.ts && pnpm run registry",
+		"registry": "unframework build --config unframework.registry.config.ts && node scripts/registry.ts",
 		"api:check": "node scripts/api-report.ts check",
 		"api:update": "node scripts/api-report.ts update",
 		"dev": "unframework preview",
@@ -17,7 +18,7 @@
 		"preview:build:angular": "unframework preview build --target angular --out preview-angular",
 		"preview:build:qwik": "unframework preview build --target qwik --out preview-qwik",
 		"preview:build:astro": "unframework preview build --target astro --out preview-astro",
-		"test:recipes": "node --test scripts/examples.test.ts scripts/recipes.test.ts scripts/barrels.test.ts scripts/styleframe-types.test.ts scripts/api-report.test.ts",
+		"test:recipes": "node --test scripts/examples.test.ts scripts/recipes.test.ts scripts/barrels.test.ts scripts/styleframe-types.test.ts scripts/api-report.test.ts scripts/registry.test.ts",
 		"test:targets": "unframework test",
 		"visual": "unframework visual"
 	},
@@ -61,6 +62,7 @@
 		"vite": "catalog:unframework",
 		"vite-plugin-solid": "catalog:",
 		"vitest": "catalog:unframework",
-		"vue": "catalog:"
+		"vue": "catalog:",
+		"yaml": "catalog:"
 	}
 }

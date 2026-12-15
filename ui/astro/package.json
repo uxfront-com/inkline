@@ -22,13 +22,14 @@
 			"default": "./dist/styled.mjs"
 		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build && tsdown && node scripts/recipe-imports.ts"
+		"build": "vite build && tsdown && node scripts/recipe-imports.ts && cp -R ../components/dist/registry/astro dist/registry"
 	},
 	"dependencies": {
 		"@styleframe/runtime": "catalog:"

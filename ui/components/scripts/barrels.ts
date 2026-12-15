@@ -4,6 +4,10 @@
  * from a `/headless/` directory), and `styled.ts`, the styled ones (from `/styled/`). It fails on a
  * line that is in neither, so a component in another directory can't ship by accident.
  *
+ * Angular fills a component's slot through a directive that Unframework exports beside the component,
+ * like `IButtonBaseLeading`, and leaves out of the barrel. So each entry also exports the slot
+ * directives of its components, under the names Unframework gives them.
+ *
  * `pnpm --filter @inkline/components build` runs it after `unframework build`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -37,6 +41,21 @@ export function splitBarrel(barrel: string, file = "index.ts"): { index: string;
 	return { index: `${index.join("\n")}\n`, styled: `${styled.join("\n")}\n` };
 }
 
+/** The slot directives an Angular component's module exports, like `IButtonBaseLeading`. */
+export function slotDirectives(source: string): Array<string> {
+	return [...source.matchAll(/@Directive\(\{[^}]*\}\)\s*export class (\w+)/g)].map(
+		([, name = ""]) => name,
+	);
+}
+
+/** An Angular entry, with the slot directives of each component it exports after the component. */
+function withSlotDirectives(entry: string, dir: string): string {
+	return entry.replace(/^.* from "(.+)";$/gm, (line, specifier: string) => {
+		const names = slotDirectives(readFileSync(join(dir, `${specifier}.ts`), "utf8"));
+		return names.length > 0 ? `${line}\nexport { ${names.join(", ")} } from "${specifier}";` : line;
+	});
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 	for (const target of config.targets ?? []) {
 		const dir = join(ROOT, config.outDir ?? "dist", target);
@@ -49,7 +68,9 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 			continue;
 		}
 		const { index, styled } = splitBarrel(readFileSync(file, "utf8"), file);
-		writeFileSync(file, index);
-		writeFileSync(join(dir, "styled.ts"), styled);
+		const entries = { [file]: index, [join(dir, "styled.ts")]: styled };
+		for (const [path, entry] of Object.entries(entries)) {
+			writeFileSync(path, target === "angular" ? withSlotDirectives(entry, dir) : entry);
+		}
 	}
 }

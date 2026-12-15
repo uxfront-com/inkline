@@ -26,13 +26,14 @@
 			"default": "./dist/styled.server.js"
 		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build && vite build --mode server && node scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx"
+		"build": "vite build && vite build --mode server && node scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx && cp -R ../components/dist/registry/svelte dist/registry"
 	},
 	"dependencies": {
 		"@styleframe/runtime": "catalog:"

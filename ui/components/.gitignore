@@ -1,6 +1,7 @@
 .styleframe/
-# Unframework: the build, the test run's scratch and failure screenshots, and visual's run directory and specs.
+# Unframework: the build, the registry's build, the test run's scratch and failure screenshots, and visual's run directory and specs.
 dist/
+dist-registry/
 .reports/
 .live/
 .vitest/

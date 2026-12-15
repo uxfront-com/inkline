@@ -22,13 +22,14 @@
 			"default": "./dist/fesm2022/styled.mjs"
 		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build && ngc -p tsconfig.types.json && tsdown && rm -rf dist/.ngc",
+		"build": "vite build && ngc -p tsconfig.types.json && tsdown && rm -rf dist/.ngc && cp -R ../components/dist/registry/angular dist/registry",
 		"test": "vitest run"
 	},
 	"dependencies": {
