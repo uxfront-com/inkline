@@ -34,7 +34,13 @@ export default defineConfig(({ mode }) => ({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, /^@styleframe\/runtime/, "solid-js", /^solid-js\//],
+			external: [
+				/^@inkline\//,
+				/^@styleframe\/runtime/,
+				"@floating-ui/dom",
+				"solid-js",
+				/^solid-js\//,
+			],
 			// An SSR build ignores `lib.fileName`, so both builds name their files here.
 			output:
 				mode === SERVER

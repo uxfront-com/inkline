@@ -78,7 +78,8 @@ export default defineConfig({
 	},
 	// The components import their recipes from `virtual:styleframe`, and the examples the stylesheet
 	// from `virtual:styleframe.css`, which Styleframe's plugin serves to every test, visual and preview
-	// server. `@styleframe/runtime`, which the recipes import, is bundled before a run starts.
+	// server. `@styleframe/runtime`, which the recipes import, and `@floating-ui/dom`, which places an
+	// overlay, are bundled before a run starts.
 	vite: ({ target, mode }) => {
 		const plugin = styleframe({
 			entry: resolve(import.meta.dirname, "styleframe.config.ts"),
@@ -98,7 +99,7 @@ export default defineConfig({
 		});
 		return {
 			plugins: [mode === "preview" ? plugin : freezeAnimations(plugin), themeBody()],
-			optimizeDeps: { include: ["@styleframe/runtime"] },
+			optimizeDeps: { include: ["@styleframe/runtime", "@floating-ui/dom"] },
 			// `tsconfig.json` sets Unframework's JSX import source for the sources, and Vite's transform
 			// would apply it to React's output too.
 			...(target === "react" && { oxc: { jsx: { importSource: "react" } } }),

@@ -36,7 +36,7 @@ export default defineConfig({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, /^@styleframe\/runtime/, /^@angular\//],
+			external: [/^@inkline\//, /^@styleframe\/runtime/, "@floating-ui/dom", /^@angular\//],
 			output: { chunkFileNames: "fesm2022/[name]-[hash].mjs" },
 		},
 	},

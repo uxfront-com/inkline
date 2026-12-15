@@ -29,6 +29,7 @@ export default defineConfig({
 			external: [
 				/^@inkline\//,
 				/^@styleframe\/runtime/,
+				"@floating-ui/dom",
 				"react",
 				"react-dom",
 				/^react\//,

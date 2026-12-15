@@ -1,0 +1,8 @@
+{
+	"description": "The shared positioning module, on a reference and a floating element of fixed sizes that the spec moves around.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

@@ -36,6 +36,7 @@
 		"build": "vite build && vite build --mode server && node scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx && cp -R ../components/dist/registry/svelte dist/registry"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

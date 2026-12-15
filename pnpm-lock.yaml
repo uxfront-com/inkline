@@ -42,6 +42,9 @@ catalogs:
     '@babel/core':
       specifier: ^7.29.7
       version: 7.29.7
+    '@floating-ui/dom':
+      specifier: ^1.8.0
+      version: 1.8.0
     '@qwik.dev/core':
       specifier: 2.0.0-rc.5
       version: 2.0.0-rc.5
@@ -425,6 +428,9 @@ importers:
 
   ui/angular:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -580,6 +586,9 @@ importers:
 
   ui/components:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -701,6 +710,9 @@ importers:
 
   ui/qwik:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -753,6 +765,9 @@ importers:
 
   ui/react:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -820,6 +835,9 @@ importers:
 
   ui/solid:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -881,6 +899,9 @@ importers:
 
   ui/svelte:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))
@@ -969,6 +990,9 @@ importers:
 
   ui/vue:
     dependencies:
+      '@floating-ui/dom':
+        specifier: 'catalog:'
+        version: 1.8.0
       '@styleframe/runtime':
         specifier: 'catalog:'
         version: 3.2.3(@styleframe/core@3.8.0(@styleframe/license@2.0.2))

@@ -1,0 +1,39 @@
+{
+	"description": "The styled tooltip on the styled Button: its markup, its trigger's description, how it opens and closes, and where it's placed.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"label": {
+			"props": {
+				"type": "label",
+				"label": "Archive"
+			}
+		},
+		"options": {
+			"props": {
+				"placement": "end",
+				"delay": 200,
+				"arrow": false,
+				"color": "light",
+				"variant": "subtle",
+				"size": "lg"
+			}
+		},
+		"described": {
+			"props": {
+				"describedby": "own archive-tooltip"
+			}
+		},
+		"id": {
+			"props": {
+				"scenario": "id"
+			}
+		},
+		"toolbar": {
+			"props": {
+				"scenario": "toolbar"
+			}
+		}
+	}
+}

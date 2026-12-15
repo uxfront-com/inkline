@@ -32,6 +32,7 @@
 		"build": "vite build && tsdown && cp -R ../components/dist/registry/vue dist/registry"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

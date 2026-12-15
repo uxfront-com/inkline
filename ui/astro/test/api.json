@@ -22,7 +22,8 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase"
     ],
     "./styled": [
       "IBadge",
@@ -37,7 +38,8 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
-      "ITextarea"
+      "ITextarea",
+      "ITooltip"
     ]
   },
   "components": {
@@ -593,6 +595,39 @@
         "limit",
         "style",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltip": {
+      "props": [
+        "arrow",
+        "class",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "style",
+        "trigger",
+        "type",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "props": [
+        "arrow",
+        "class",
+        "delay",
+        "label",
+        "placement",
+        "style",
+        "trigger",
+        "type"
       ],
       "models": [],
       "events": [],

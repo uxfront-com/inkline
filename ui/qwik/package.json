@@ -32,6 +32,7 @@
 		"build": "vite build --mode lib && tsdown && cp -R ../components/dist/registry/qwik dist/registry"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

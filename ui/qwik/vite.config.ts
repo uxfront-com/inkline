@@ -26,7 +26,7 @@ export default defineConfig(() => {
 				cssFileName: "index",
 			},
 			rollupOptions: {
-				external: [/^@inkline\//, /^@styleframe\/runtime/, /^@qwik\.dev\/core/],
+				external: [/^@inkline\//, /^@styleframe\/runtime/, "@floating-ui/dom", /^@qwik\.dev\/core/],
 				// An app's Qwik optimizer reads only a library's `.qwik.mjs` files. The chunk the two entries
 				// share needs that name too, or the app's server can't resolve the handlers in it (Q14).
 				//

@@ -27,7 +27,9 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase",
+      "ITooltipBasePointer"
     ],
     "./styled": [
       "IBadge",
@@ -48,7 +50,8 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
-      "ITextarea"
+      "ITextarea",
+      "ITooltip"
     ]
   },
   "components": {
@@ -812,6 +815,49 @@
       "models": [],
       "events": [],
       "attributes": true
+    },
+    "ITooltip": {
+      "selectors": [
+        "uf-i-tooltip"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "selectors": [
+        "uf-i-tooltip-base"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "delay",
+        "label",
+        "placement",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
     }
   },
   "directives": {
@@ -868,6 +914,11 @@
     "IInputTrailing": {
       "selectors": [
         "ng-template[ufIInputTrailing]"
+      ]
+    },
+    "ITooltipBasePointer": {
+      "selectors": [
+        "ng-template[ufITooltipBasePointer]"
       ]
     }
   }
