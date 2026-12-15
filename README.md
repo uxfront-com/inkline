@@ -71,16 +71,17 @@ Install the package for your framework. Each one ships the base components from 
 their behavior and accessibility but no styles, for when you bring your own. The styled components
 are under `/styled`, and their stylesheet is under `/css`.
 
-| Package                            | For                                               |
-| ---------------------------------- | ------------------------------------------------- |
-| [`@inkline/react`](./ui/react)     | React 19.2 and later                              |
-| [`@inkline/vue`](./ui/vue)         | Vue 3                                             |
-| [`@inkline/svelte`](./ui/svelte)   | Svelte 5                                          |
-| [`@inkline/solid`](./ui/solid)     | Solid                                             |
-| [`@inkline/angular`](./ui/angular) | Angular 22                                        |
-| [`@inkline/qwik`](./ui/qwik)       | Qwik 2 (release candidate)                        |
-| [`@inkline/astro`](./ui/astro)     | Astro 7                                           |
-| [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components |
+| Package                            | For                                                          |
+| ---------------------------------- | ------------------------------------------------------------ |
+| [`@inkline/react`](./ui/react)     | React 19.2 and later                                         |
+| [`@inkline/vue`](./ui/vue)         | Vue 3                                                        |
+| [`@inkline/svelte`](./ui/svelte)   | Svelte 5                                                     |
+| [`@inkline/solid`](./ui/solid)     | Solid                                                        |
+| [`@inkline/angular`](./ui/angular) | Angular 22                                                   |
+| [`@inkline/qwik`](./ui/qwik)       | Qwik 2 (release candidate)                                   |
+| [`@inkline/astro`](./ui/astro)     | Astro 7                                                      |
+| [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components            |
+| [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
 The components so far are Badge, Button, Checkbox, Checkbox Group, Field, Field Group, Hamburger
 Menu, Input, Radio, Spinner and Switch. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
