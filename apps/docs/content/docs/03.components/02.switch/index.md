@@ -23,17 +23,17 @@ Here's the styled Switch, in each of its states:
 
 ## At a glance
 
-| Aspect   | Switch                                                                                                                               |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Styled   | [`ISwitch`](/docs/components/switch/styled), from `@inkline/<framework>`                                                             |
-| Headless | [`ISwitchBase`, `ISwitchControlBase` and `ISwitchLabelBase`](/docs/components/switch/headless), from `@inkline/<framework>/headless` |
-| Recipes  | [`useSwitchRecipe()` and `useSwitchFieldRecipe()`](/docs/components/switch/recipe), from `@inkline/theme`                            |
-| Element  | `<input type="checkbox" role="switch">` inside a `<label>`                                                                           |
-| Keyboard | The `Space` key flips it, and `Enter` doesn't                                                                                        |
-| Colors   | `neutral`, the default, `light` and `dark`                                                                                           |
-| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                         |
-| States   | Off, on, disabled, read-only and invalid                                                                                             |
-| Standard | [Open Components Switch](https://opencomponents.dev/docs/components/switch)                                                          |
+| Aspect   | Switch                                                                                                                      |
+| -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Styled   | [`ISwitch`](/docs/components/switch/styled), which you copy into your project                                               |
+| Headless | [`ISwitchBase`, `ISwitchControlBase` and `ISwitchLabelBase`](/docs/components/switch/headless), from `@inkline/<framework>` |
+| Recipes  | [`useSwitchRecipe()` and `useSwitchFieldRecipe()`](/docs/components/switch/recipe), from `@inkline/theme`                   |
+| Element  | `<input type="checkbox" role="switch">` inside a `<label>`                                                                  |
+| Keyboard | The `Space` key flips it, and `Enter` doesn't                                                                               |
+| Colors   | `neutral`, the default, `light` and `dark`                                                                                  |
+| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                |
+| States   | Off, on, disabled, read-only and invalid                                                                                    |
+| Standard | [Open Components Switch](https://opencomponents.dev/docs/components/switch)                                                 |
 
 ## How it fits together
 
@@ -50,7 +50,7 @@ A native switch with its states, its ARIA and its keyboard, in a label that name
 The classes of every color and size, with each state styled. It has no markup.
 
 #styled
-The headless Switch with the recipes' classes. It's the one you use as it comes.
+The headless Switch with the recipes' classes. It's the one you copy into your project.
 ::
 
 The headless Switch is three parts: the `<label>`, the native `<input>` inside
