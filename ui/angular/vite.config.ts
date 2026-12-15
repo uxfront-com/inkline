@@ -35,7 +35,7 @@ export default defineConfig({
 			fileName: (_format, entryName) => `fesm2022/${entryName}.mjs`,
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, /^@angular\//],
+			external: [/^@inkline\//, "@floating-ui/dom", /^@angular\//],
 			output: { chunkFileNames: "fesm2022/[name]-[hash].mjs" },
 		},
 	},

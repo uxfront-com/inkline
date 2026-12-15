@@ -31,7 +31,7 @@ Peer dependency: `astro` 7.
 
 1. `vite build` runs Styleframe's plugin over two entries. `src/css.ts` gives the stylesheet, and `src/styleframe.ts` gives the recipe functions the styled components call. Both come from the same plugin run, so the class names the recipes return match the stylesheet's.
 2. tsdown bundles the two entries and copies into `dist/` the `.astro` components, the type modules their frontmatter imports, the Unframework helpers they import from `_unframework/`, the stylesheet and the recipe module.
-3. [`scripts/recipe-imports.ts`](./scripts/recipe-imports.ts) points each styled component's `virtual:styleframe` import at `dist/styleframe.js`, since only a build with Styleframe's plugin resolves `virtual:styleframe`. It then fails the build on any import in `dist/` that a project installing the package couldn't resolve, like a `virtual:` one or a relative path with no file behind it.
+3. [`scripts/recipe-imports.ts`](./scripts/recipe-imports.ts) points each styled component's `virtual:styleframe` import at `dist/styleframe.js`, since only a build with Styleframe's plugin resolves `virtual:styleframe`. It deletes the plain modules in `dist/components/` that nothing there imports: Unframework copies the ones that run in the page, like the Tooltip's `layer.ts`, and no `.astro` file uses them. It then fails the build on any import in `dist/` that a project installing the package couldn't resolve, like a `virtual:` one or a relative path with no file behind it.
 
 ## Preview
 

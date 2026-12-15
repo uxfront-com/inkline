@@ -1,0 +1,25 @@
+{
+	"description": "The headless tooltip: its markup with no recipe, its own arrow, an arrow of yours in the `pointer` slot, and the gap with no CSS.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"label": {
+			"props": {
+				"type": "label",
+				"delay": 0,
+				"placement": "bottom"
+			}
+		},
+		"plain": {
+			"props": {
+				"arrow": false
+			}
+		},
+		"pointer": {
+			"props": {
+				"scenario": "pointer"
+			}
+		}
+	}
+}

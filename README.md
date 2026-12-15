@@ -83,7 +83,7 @@ you bring your own.
 | [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components |
 
 The components so far are Badge, Button, Checkbox, Checkbox Group, Field, Field Group, Hamburger
-Menu, Input, Radio, Spinner and Switch. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
+Menu, Input, Radio, Spinner, Switch, Textarea and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
 
 ## Status
 

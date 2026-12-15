@@ -13,7 +13,8 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
-      "ITextarea"
+      "ITextarea",
+      "ITooltip"
     ],
     "./headless": [
       "IBadgeBase",
@@ -37,7 +38,8 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase"
     ]
   },
   "components": {
@@ -666,6 +668,38 @@
         "limit",
         "style",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltip": {
+      "props": [
+        "arrow",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "style",
+        "trigger",
+        "type",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "props": [
+        "arrow",
+        "delay",
+        "label",
+        "placement",
+        "pointer",
+        "style",
+        "trigger",
+        "type"
       ],
       "models": [],
       "events": [],

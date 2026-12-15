@@ -22,6 +22,7 @@
 		"visual": "unframework visual"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

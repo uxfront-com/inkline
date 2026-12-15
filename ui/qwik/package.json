@@ -24,6 +24,7 @@
 		"build": "vite build --mode lib"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

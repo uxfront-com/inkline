@@ -25,7 +25,7 @@ export default defineConfig(() => {
 				fileName: (format, entryName) => `${entryName}.qwik.${format === "es" ? "mjs" : "cjs"}`,
 			},
 			rollupOptions: {
-				external: [/^@inkline\//, /^@qwik\.dev\/core/],
+				external: [/^@inkline\//, "@floating-ui/dom", /^@qwik\.dev\/core/],
 			},
 		},
 	};

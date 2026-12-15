@@ -23,7 +23,7 @@ export default defineConfig({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "vue"],
+			external: [/^@inkline\//, "@floating-ui/dom", "vue"],
 		},
 	},
 });

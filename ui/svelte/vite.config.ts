@@ -23,7 +23,7 @@ export default defineConfig({
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "svelte", /^svelte\//],
+			external: [/^@inkline\//, "@floating-ui/dom", "svelte", /^svelte\//],
 		},
 	},
 });

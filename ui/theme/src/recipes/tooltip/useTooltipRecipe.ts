@@ -7,6 +7,11 @@ import { createUseRecipe } from "@styleframe/theme";
  * On an element with the `popover` attribute it opens in the top layer,
  * beside its trigger on the side `placement` names, and flips when there's no
  * room. Every other element keeps its own positioning.
+ *
+ * A script can place it instead, by setting `data-side` to the side it's on,
+ * `top`, `bottom`, `left` or `right`, with its own `left` and `top`. With
+ * `data-state="closed"` it stays hidden before it has its `popover` attribute,
+ * as on the server.
  */
 export const useTooltipRecipe = createUseRecipe(
 	"tooltip",
@@ -251,6 +256,21 @@ export const useTooltipRecipe = createUseRecipe(
 		selector(".tooltip[popover].-placement-end", {
 			positionArea: "self-inline-end",
 		});
+		// A script that sets `data-side` has placed it, so the browser doesn't.
+		selector(".tooltip[popover][data-side]", {
+			positionArea: "none",
+			positionTryFallbacks: "none",
+		});
+		// Closed before it has its `popover` attribute, as on the server: hidden,
+		// with everything else as a closed popover has it.
+		selector('.tooltip[data-state="closed"]:not([popover])', {
+			position: "fixed",
+			inset: "auto",
+			margin: "@tooltip.offset",
+			width: "max-content",
+			overflow: "visible",
+			display: "none",
+		});
 
 		// It fades and grows in as it opens, and only fades with reduced motion.
 		selector(".tooltip[popover]:popover-open", {
@@ -266,6 +286,13 @@ export const useTooltipRecipe = createUseRecipe(
 				},
 			},
 		});
+		// The sanitize preset stops every transition under reduced motion, with an
+		// important duration, so the fade needs an important one to still run.
+		selector(".tooltip[popover]:popover-open", {
+			"@media (prefers-reduced-motion: reduce)": {
+				transitionDuration: "@duration.fast !important",
+			},
+		});
 	},
 );
 
@@ -277,7 +304,9 @@ export const useTooltipRecipe = createUseRecipe(
  * tooltip's own axis, so the arrow points back at the trigger. The outer
  * triangle draws in `color` and its `:after` in its own `color`, which the
  * color compounds set. Inside a top-layer tooltip, it sits on the edge that
- * faces the trigger.
+ * faces the trigger. Once a script sets the tooltip's `data-side`, the arrow
+ * follows that instead, so it still points at the trigger after a flip, and the
+ * script sets its offset along the edge, as `left` or `top`.
  */
 export const useTooltipArrowRecipe = createUseRecipe(
 	"tooltip-arrow",
@@ -570,22 +599,73 @@ export const useTooltipArrowRecipe = createUseRecipe(
 		variable("tooltip.arrow.size", "5px", { default: true });
 
 		// Inside a top-layer tooltip, on the edge that faces the trigger and
-		// centred on it, with its base over the tooltip's border.
-		selector(".tooltip[popover] > .tooltip-arrow.-placement-top", {
-			top: "100%",
-			insetInlineStart: "calc(50% - @tooltip.arrow.size - 1px)",
-		});
-		selector(".tooltip[popover] > .tooltip-arrow.-placement-bottom", {
-			bottom: "100%",
-			insetInlineStart: "calc(50% - @tooltip.arrow.size - 1px)",
-		});
-		selector(".tooltip[popover] > .tooltip-arrow.-placement-start", {
-			top: "calc(50% - @tooltip.arrow.size - 1px)",
-			insetInlineStart: "100%",
-		});
-		selector(".tooltip[popover] > .tooltip-arrow.-placement-end", {
-			top: "calc(50% - @tooltip.arrow.size - 1px)",
-			insetInlineEnd: "100%",
-		});
+		// centred on it, with its base over the tooltip's border. A closed tooltip
+		// with no `popover` attribute yet has its arrow in the same place.
+		for (const tooltip of [".tooltip[popover]", '.tooltip[data-state="closed"]:not([popover])']) {
+			selector(`${tooltip} > .tooltip-arrow.-placement-top`, {
+				top: "100%",
+				insetInlineStart: "calc(50% - @tooltip.arrow.size - 1px)",
+			});
+			selector(`${tooltip} > .tooltip-arrow.-placement-bottom`, {
+				bottom: "100%",
+				insetInlineStart: "calc(50% - @tooltip.arrow.size - 1px)",
+			});
+			selector(`${tooltip} > .tooltip-arrow.-placement-start`, {
+				top: "calc(50% - @tooltip.arrow.size - 1px)",
+				insetInlineStart: "100%",
+			});
+			selector(`${tooltip} > .tooltip-arrow.-placement-end`, {
+				top: "calc(50% - @tooltip.arrow.size - 1px)",
+				insetInlineEnd: "100%",
+			});
+		}
+
+		// The sides are physical, so each shorthand also clears the logical sides
+		// that `placement` sets, which a flip or RTL leaves on the wrong edge.
+		const outer = "calc(@tooltip.arrow.size + 1px)";
+		const inner = "@tooltip.arrow.size";
+		const back = "calc(@tooltip.arrow.size * -1)";
+		const backOverBorder = "calc(@tooltip.arrow.size * -1 - 1px)";
+		const sides = {
+			top: {
+				inset: "100% auto auto auto",
+				width: (size: string) => `${size} ${size} 0 ${size}`,
+				color: "currentColor transparent transparent transparent",
+				innerInset: `${backOverBorder} auto auto ${back}`,
+			},
+			bottom: {
+				inset: "auto auto 100% auto",
+				width: (size: string) => `0 ${size} ${size} ${size}`,
+				color: "transparent transparent currentColor transparent",
+				innerInset: `1px auto auto ${back}`,
+			},
+			left: {
+				inset: "auto auto auto 100%",
+				width: (size: string) => `${size} 0 ${size} ${size}`,
+				color: "transparent transparent transparent currentColor",
+				innerInset: `${back} auto auto ${backOverBorder}`,
+			},
+			right: {
+				inset: "auto 100% auto auto",
+				width: (size: string) => `${size} ${size} ${size} 0`,
+				color: "transparent currentColor transparent transparent",
+				innerInset: `${back} auto auto 1px`,
+			},
+		};
+		for (const [side, { inset, width, color, innerInset }] of Object.entries(sides)) {
+			const arrow = `.tooltip[popover][data-side="${side}"] > .tooltip-arrow`;
+			selector(arrow, {
+				inset,
+				borderStyle: "solid",
+				borderWidth: width(outer),
+				borderColor: color,
+			});
+			selector(`${arrow}:after`, {
+				inset: innerInset,
+				borderStyle: "solid",
+				borderWidth: width(inner),
+				borderColor: color,
+			});
+		}
 	},
 );
