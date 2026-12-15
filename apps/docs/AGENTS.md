@@ -25,13 +25,15 @@ apps/docs/
 │   │   ├── app/              # AppHeaderCTA, AppHeaderBody: the layer's header with the
 │   │   │                     # version select; VersionSelect (<AppVersionSelect>)
 │   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview;
-│   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram
+│   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram;
+│   │   │                     # AddComponent: ::add-component, the two commands that copy a component
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
 │   ├── data/moved-pages.ts   # MOVED_PAGES: old docs paths that redirect to their new page
 │   ├── data/site.ts          # DOCS_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
+│   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
 │   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
@@ -44,13 +46,15 @@ apps/docs/
 │   └── lib/                  # headers, docs, raw (rawPage()), git (lastModified())
 ├── test/                     # brand palette, embed helpers, embedded example ids, versions,
 │                             # frameworks, git, mark, raw copies, the Button's contract and
-│                             # its page's snippets; site.build.test.ts after generate
+│                             # its page's snippets, the add commands and the copied imports
+│                             # (new-flow), the Installation page's setup (installation);
+│                             # site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
     └── docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support,
-        │                        # 05.component-pieces
+        │                        # 05.component-pieces, 06.updating
         ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
         │                        # 02.switch/, 03.checkbox/, 04.textarea/, 05.radio-group/,
         │                        # 06.input/, 07.checkbox-group/, 08.spinner/ and 09.field/,
@@ -71,11 +75,12 @@ apps/docs/
 
 Every page here follows the UXFront [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md), the same as the Open Components, Unframework and Styleframe sites. It gives each page type its outline, so it says how a page opens, which sections it has and what they're called. This section adds only what's Inkline's own: a rule every page follows, which type each page is, how the site builds the pages, and the two page types only Inkline has, the component page and the recipe page.
 
-Three rules hold on every page under `content/docs/`, whatever its type:
+Four rules hold on every page under `content/docs/`, whatever its type:
 
 - **Never start a sentence with inline code.** Name what it is first: "The `size` prop sets…" and "The headless Button, `IButtonBase`, is…", and not "`size` sets…". A table cell that holds only a name, and a heading that names a composable, aren't sentences. A table cell that's a sentence follows the rule too, and a cell that lists names or values, like "`sm`, `md`, the default, and `lg`", doesn't.
-- **A reader's theme loads after the package's stylesheet, never in its place.** The package's `/css` holds the components' classes, whose names are fixed when the package is built. The theme Styleframe builds from a reader's `styleframe.config.ts` holds their tokens and their rules, and none of those classes. So a page that sets up a theme imports both, with the reader's second, as [Installation](./content/docs/01.getting-started/01.installation.md) does. Angular and Qwik ship no `/css` yet, so no page tells their readers to build one.
-- **A page that sets up Styleframe follows Styleframe's own steps, and turns the plugin's tree-shaking off.** Styleframe's [installation guide](https://styleframe.dev/docs/getting-started/installation) owns the setup: `styleframe init`, the Vite plugin or the Nuxt module, and the `virtual:styleframe.css` import. Link it, and add only what Inkline needs on top. The plugin writes a token only when the reader's own styles use it, and the components' classes sit in the package's `/css`, where it can't see them. With its defaults, a reader's theme keeps `--color--primary` and loses the shades around it, so a button in their color turns back to the default one on hover. So every page that sets up the plugin passes it `transpiler: { treeshake: false }`, as Installation's `### Set up Styleframe` does. The CLI's `styleframe build` keeps every token, and it's the path for a build tool the plugin doesn't cover.
+- **A page that adds a component copies it.** The reader runs `inkline add`, the files land in `src/inkline/`, and their own Styleframe build writes the CSS, with their tokens. So every snippet imports the copied file, as `import IButton from "./inkline/components/button/styled/IButton"`. The prebuilt look, `/styled` with `/css`, is for a project that can't run Styleframe's build, or wants the look as it comes. [Installation](./content/docs/01.getting-started/01.installation.md) is the page that teaches it, and no page outside Getting started imports it. Don't tell a reader to use both on one page of their app, since the two stylesheets share class names and would style each other's components.
+- **A change to one component goes in its copied recipe file, never in `styleframe.config.ts`.** The config is for tokens. A rule for a component's class there comes before the recipe's own classes in the stylesheet, and loses to them. In the recipe file, like `IButton.styleframe.ts`, it comes after them and wins. [Theming](./content/docs/01.getting-started/03.theming.md) has the steps, and the other pages link to it.
+- **Installation has the one Styleframe setup, and it's the setup `pnpm run test:registry` builds.** The config, the plugin, the types entry and the stylesheet import come from `tooling/registry-check/src/apps.ts`, and `installation.test.ts` fails when a framework's copy differs, so change the two together. The install commands are the ones in Styleframe's [manual guide](https://styleframe.dev/docs/getting-started/installation/manual/vite). The page doesn't use `styleframe init`, which breaks the build of a fresh Vite app today.
 
 ### Page types
 
@@ -88,7 +93,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}` |
 | `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                       |
 | `apps/docs/content/docs/01.getting-started/05.component-pieces.md`  | Concept           | What holds for every component's three pieces                         |
-| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component and Theming                                      |
+| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component, Theming and Updating                            |
 | `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)     |
 | `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model     |
 | `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                       |
@@ -98,7 +103,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 
 Installation's prompt and its steps say the same thing, so change them together. The prompt wraps at 78 columns and keeps each code span on one line, like the prompt on Styleframe's installation page.
 
-Before you change the prompt, run it with a coding agent in a fresh project of each setup the page covers. Those are Vite, Nuxt, Astro and a build tool with no plugin, like webpack. Run it once more with no color in the prompt, and check that the agent asks for one before it changes a file.
+Before you change the prompt, run it with a coding agent in a fresh project of each setup the page covers. Those are Vite, Nuxt, Astro, Angular's CLI and the two build tools that take the prebuilt look, webpack and Next.js. Run it once more with no color in the prompt, and check that the agent asks for one before it changes a file.
 
 Then check the button in a browser, at rest and on hover. An agent reports success once the build passes, and the build also passes with an unstyled button.
 
@@ -112,7 +117,7 @@ Each section folder has a `.navigation.yml` with its sidebar title and icon. The
 
 Give links between pages a path without a framework, like `/docs/getting-started/theming`: the layer puts them under the page's framework, and so does `DOCS_URL` in `docsTheme.headerLinks`. Links outside the docs shell, like the homepage's, take their URL from `docsPath("/getting-started")`, which gives the first framework there. Keep content folders from sharing a name with a framework, and keep every other top-level page off a framework's name, since `/<framework>` is its landing page.
 
-Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, which Docus's "Copy page" fetches. That one keeps only its framework's slot of each `::framework-switcher`, without the switcher's lines. Where a switcher has no slot for it, it keeps the first framework the switcher covers, under the line the HTML page shows, like "Not available for Svelte, showing React." In both, a link to a docs page points at that page's raw copy, with its anchor. `server/middleware/raw-markdown.ts` serves both, ahead of the layer's handler, which serves the whole page at the framework path. The `llms` block in `nuxt.config.ts` adds a note on asking for one framework's copy, and a Contracts section that lists each component's contract, like the Button's in `public/raw/docs/components/button.yaml`. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
+Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, which Docus's "Copy page" fetches. That one keeps only its framework's slot of each `::framework-switcher`, without the switcher's lines. Where a switcher has no slot for it, it keeps the first framework the switcher covers, under the line the HTML page shows, like "Not available for Svelte, showing React." In both, a link to a docs page points at that page's raw copy, with its anchor, and each `::add-component` is written out as its two commands, with `<framework>` in shadcn's path in the first kind. `server/middleware/raw-markdown.ts` serves both, ahead of the layer's handler, which serves the whole page at the framework path. The `llms` block in `nuxt.config.ts` adds a note on asking for one framework's copy, and a Contracts section that lists each component's contract, like the Button's in `public/raw/docs/components/button.yaml`. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
 
 ### Component pages
 
@@ -123,13 +128,13 @@ A component is two things, its behavior and its look, and Inkline ships each one
 | File            | Served at                     | Sidebar  | Its reader wants                                         |
 | --------------- | ----------------------------- | -------- | -------------------------------------------------------- |
 | `index.md`      | `/components/<name>`          | Overview | To see how the three fit together, and to pick one       |
-| `1.styled.md`   | `/components/<name>/styled`   | Styled   | To use the component as it comes                         |
+| `1.styled.md`   | `/components/<name>/styled`   | Styled   | To copy the component into their project and use it      |
 | `2.headless.md` | `/components/<name>/headless` | Headless | The behavior, under CSS of their own                     |
 | `3.recipe.md`   | `/components/<name>/recipe`   | Recipe   | The look, on markup of their own or on the headless part |
 
 The folder's `.navigation.yml` holds the component's name, and each page's `navigation.title` is its Sidebar name. The titles are the component's name, "Styled <Name>", "Headless <Name>" and "<Name> recipe".
 
-Each page answers its reader's question and links to the others for theirs. A fact two pages share lives on the styled page, and the others give it one sentence and a link. No component page has an "Install" section: [Installation](./content/docs/01.getting-started/01.installation.md) covers the framework package once, and the styled page's Usage links to it. The recipe page keeps its "Install the recipe" step, since `@inkline/theme` is a package Installation doesn't add.
+Each page answers its reader's question and links to the others for theirs. A fact two pages share lives on the styled page, and the others give it one sentence and a link. No component page has an "Install" section: [Installation](./content/docs/01.getting-started/01.installation.md) covers the framework package once, and the styled page's Usage links to it. The recipe page keeps its "Install the recipe" step, for a reader who takes the recipe alone.
 
 The overview is an Index page. These are its sections, in order:
 
@@ -144,31 +149,31 @@ It has no `::framework-switcher`, so it covers every framework, and it has no "N
 
 These are the styled page's sections, in order. Usage comes before At a glance, so a working component and its code are on the first screen:
 
-| Section                      | What it holds                                                                                                                                                                                                                                                                                                         |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The opening, with no heading | Two or three sentences: that `I<Name>` is the headless component with the recipe's classes, with a link to each, and the link to its Open Components standard                                                                                                                                                         |
-| `## Usage`                   | A link to Installation, then the smallest example that works, live: an `::inkline-example` whose `::framework-switcher` holds each framework's code, imports included. Then a `###` for each first thing a reader does next, like the Button's `### Run code on a click` and `### Submit a form`                      |
-| `## At a glance`             | An Aspect table of what the API reference doesn't hold: the component, the element, the keyboard, the states, the headless part it renders, the recipe its classes come from and the standard                                                                                                                         |
-| `## Examples`                | The playground, then a `###` for each axis and feature, with its live example and its code under it, and a table where its values need one                                                                                                                                                                            |
-| `## Accessibility`           | `### Keyboard`, a Key table. `### What's built in`, a table of what the component does and the standard's rule it meets, from the headless part and then from the recipe. `### What's left to you`, the rules that change what the reader writes. `### Before the page's code runs`, when the server's render differs |
-| `## Customization`           | A table from the smallest change to the largest: the tokens, the reader's CSS, the headless page, the recipe page and the recipe on the headless part. Then `### Style it from your CSS`. The Button's also starts from the reader's `styleframe.config.ts`, as below                                                 |
-| `## API reference`           | `### Props`, `### Slots`, `### Events`, `### Other attributes` and `### Data attributes`, with the markup the component renders                                                                                                                                                                                       |
-| `## Next steps`              | The overview, the two other pages, Theming and the standard                                                                                                                                                                                                                                                           |
+| Section                      | What it holds                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The opening, with no heading | Two or three sentences: that `I<Name>` is the one you copy into your project, the headless component with the recipe's classes, with a link to each, and the link to its Open Components standard                                                                                                                                                                      |
+| `## Usage`                   | A link to Installation and the `::add-component` that copies the component, then the smallest example that works, live: an `::inkline-example` whose `::framework-switcher` holds each framework's code, with the import of the copied file. Then a `###` for each first thing a reader does next, like the Button's `### Run code on a click` and `### Submit a form` |
+| `## At a glance`             | An Aspect table of what the API reference doesn't hold: the component, the element, the keyboard, the states, the headless part it renders, the recipe its classes come from and the standard                                                                                                                                                                          |
+| `## Examples`                | The playground, then a `###` for each axis and feature, with its live example and its code under it, and a table where its values need one                                                                                                                                                                                                                             |
+| `## Accessibility`           | `### Keyboard`, a Key table. `### What's built in`, a table of what the component does and the standard's rule it meets, from the headless part and then from the recipe. `### What's left to you`, the rules that change what the reader writes. `### Before the page's code runs`, when the server's render differs                                                  |
+| `## Customization`           | A table from the smallest change to the largest, in Theming's order: the tokens, a rule in the copied recipe file, a default in the copied component, the reader's CSS, the headless page and the recipe page. Then `### Style it from your CSS`. The Button's also shows the first two, as below                                                                      |
+| `## API reference`           | `### Props`, `### Slots`, `### Events`, `### Other attributes` and `### Data attributes`, with the markup the component renders                                                                                                                                                                                                                                        |
+| `## Next steps`              | The overview, the two other pages, Theming and the standard                                                                                                                                                                                                                                                                                                            |
 
 Give each example without `controls` its code: a `::framework-switcher` with all seven slots in the example's default slot, as "Multi-framework examples" shows. A snippet holds what the reader writes, without the import Usage already shows, and only props the example's source uses. Where an example repeats one pattern, like a row of buttons for each variant, show one row and say so. With the code there, a sentence that maps the example to its props, like "From left to right", says nothing new, so leave it out.
 
 Each fact has one home on the page, where the reader meets it, and the other sections name it or link to it. The rule a reader follows goes under "What's left to you", and what the component does about it goes in the "What's built in" table, so neither repeats the other.
 
-The Button's Customization starts from the reader's `styleframe.config.ts`, the file Installation creates. After its table come `### Change its tokens`, with a table of the main tokens the Button's classes read, and `### Add a rule in your config`, and then `### Style it from your CSS`. The table's last row, the recipe on the headless part, says that the styled component's classes are fixed when Inkline is built, so a recipe's options don't change it. The other components' styled pages don't have those two sections yet.
+The Button's Customization shows its first two rows in full. After its table come `### Change its tokens`, with a table of the main tokens the Button's classes read, and `### Add a rule to its recipe file`, and then `### Style it from your CSS`. The other components' styled pages don't have those two sections yet, so their tables link to Theming.
 
-A token goes in that table only when the Button's classes read it through `var()` in the built `ui/react/dist/index.css`. The recipe's source doesn't settle it: the Button's font weight and border width are `@font-weight.medium` and `@border-width.thin` there, and its `_fw:me` and `_bw:thi` classes hold the fixed values `500` and `thin`. So `fontWeight.medium` doesn't change the Button, and `borderWidth.thin` reaches only the border a `link` Button gets in forced colors mode.
+A token goes in that table only when the Button's classes read it through `var()` in the built `ui/react/dist/index.css`. The recipe's source doesn't settle it: the Button's font weight and border width are `@font-weight.medium` and `@border-width.thin` there, and its `_fw:me` and `_bw:thi` classes hold the fixed values `500` and `thin`. So `fontWeight.medium` doesn't change the Button, and `borderWidth.thin` reaches only the border a `link` Button gets in forced colors mode. The reader's own build writes the same classes, so this holds for a copied Button too.
 
 The headless page has the same arc, for `I<Name>Base`:
 
 | Section                      | What it holds                                                                                                                                                                                   |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The opening, with no heading | The design it's for, that `I<Name>Base` is what the styled component renders underneath, what it keeps and drops, and where the reader goes when the tokens or the recipe fit better            |
-| `## Usage`                   | The import from `/headless` with a class, in a `::framework-switcher`                                                                                                                           |
+| `## Usage`                   | The import from `@inkline/<framework>` with a class, in a `::framework-switcher`                                                                                                                |
 | `## At a glance`             | An Aspect table: the component, the styled component it's part of, the element, its classes (none), the props, the slots, the events, the states and what's left to the reader                  |
 | `## Anatomy`                 | The markup it renders, and a Part table with each part's selector                                                                                                                               |
 | `## Style its states`        | A State table with each state's selector and the prop that sets it, a stylesheet that covers every state and the rules that go wrong. It ends on the recipe's classes, which go on the same way |
@@ -193,13 +198,23 @@ A native button with its states, its ARIA and its loading message. It has no cla
 The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Button with the recipe's classes. It's the one you use as it comes.
+The headless Button with the recipe's classes. It's the one you copy into your project.
 ::
 ```
 
+The commands that copy a component come from one tag, `::add-component`, with the component's name in the registry, or several with a space between them, like `field input`. It shows Inkline's command in the first tab and shadcn's in the second:
+
+```md
+::add-component{name="button"}
+::
+```
+
+Both commands come from `app/lib/add-component.ts`, which the raw copies read too, so write neither by hand. Inside `::steps`, open it with two colons, like any other component there. `new-flow.test.ts` fails on a styled component that no page of its own adds, on a name the registry doesn't have and on an import of a copied file that doesn't exist.
+
 A few rules hold on the styled, headless and recipe pages:
 
-- **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence, as Angular's does under the Button's Icons.
+- **Give every `::framework-switcher` all seven slots.** A page that misses a framework's slot is `noindex` under that framework ("Coverage and search engines" in the `@uxfront/layer-docs` README). When a framework can't do what the others show, its slot says so in a sentence. Angular can fill every slot, since its package exports a directive for each one, like `ufIButtonLeading`, so its snippets show that.
+- **Bind an `id` in Angular, as `[id]="'email'"`.** A plain `id` on a `<uf-i-…>` tag also stays on the host element, and a `<label for>` then names the host in place of the control.
 - **Put what's true of one framework inside its slot.** Each built page shows one framework, so a sentence about Angular's selector outside the switcher reaches six frameworks' readers for nothing.
 - **Open each section with its fact.** A component page has no "let's" opener, like "Next, let's look at…", and its opening doesn't end on a pointer to the overview. A formula sentence on every component reads as generated, and a reader who lands on one section gets nothing from it. This rule wins over the recipe outline's "How it opens" column for a component's `3.recipe.md`. That column stays as it is for the pages in `04.recipes/`.
 - **Keep the three Accessibility headings.** "What's built in" and "What's left to you" split every rule by who meets it, the component or the reader. The headless and recipe pages link to them on the styled page.
@@ -221,9 +236,13 @@ Once the component ships, the page moves to the component's folder as its Recipe
 | The recipe's own topics      | One `##` for each, like Select's `## Single selection`, `## Multi-selection`, `## Icons` and `## Options`                                                                                      | A first sentence that says what the topic lets people do                                                                                                                               |
 | `## Anatomy`                 | For a recipe of several parts: a Part, Recipe and Role table, the markup that nests them and the helper classes the setup registers                                                            | What the parts are and how they nest                                                                                                                                                   |
 | `## Accessibility`           | Rules with bold lead-ins. Each gives the rule, what goes wrong and for whom, and what to do, with the standard it comes from linked                                                            | "Next, let's look at…"                                                                                                                                                                 |
-| `## Customization`           | `### Change its defaults` and `### Keep only what you use`, plus a section for each change the recipe supports, like the Button page's section on adding a color                               | "Finally, let's look at…"                                                                                                                                                              |
+| `## Customization`           | `### Change its defaults` and `### Keep only what you use`, plus a section for each change the recipe supports, like the Button recipe's section on the icon size                              | "Finally, let's look at…"                                                                                                                                                              |
 | `## API reference`           | One `###` for each composable, named like `` `useSelectRecipe(s, options?)` ``: what it is and what it registers, the parameters table on the first and a variants table with each default     | What the recipes register and return                                                                                                                                                   |
 | `## FAQ`                     | The `::accordion`, one question per item                                                                                                                                                       | Every answer starts with the answer: "Yes, once you define the tokens it reads."                                                                                                       |
+
+Name each registration after its recipe with `Classes` at the end, like `export const buttonClasses = useButtonRecipe(s)`, and never `button`. Styleframe exports a recipe named `button` as `buttonRecipe` too. The copied Button's file already exports that name, and an app with both fails to build. `new-flow.test.ts` checks each name.
+
+Badge, Hamburger Menu and Field Group ship as components with no page in `03.components/` yet. Their recipe pages have an `## Add the component` between At a glance and Usage, with `::add-component` and the copied import in a `::framework-switcher`.
 
 A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes".
 
@@ -237,7 +256,7 @@ The URL decides the framework: `/docs/vue/components/button` shows the Vue slot 
 
 The Framework select above the sidebar (in the header's menu below 768px) goes to the same page under the framework the reader picks. localStorage only remembers the last pick. Each built page carries only its framework's slot. The seven frameworks, in Inkline's order, are `docsTheme.frameworks` in `app/app.config.ts`, and the first one, React, is the one `/docs` and the homepage link to: reorder the list, and change the `/docs` redirect in `nuxt.config.ts` with it.
 
-Each slot holds that framework's code, like the Button page's install command and usage sample:
+Each slot holds that framework's code, like the Button page's usage sample:
 
 ````md
 ::framework-switcher
@@ -280,7 +299,7 @@ The built page holds a placeholder of the frame's height, and the frame loads la
 
 ## Framework landing pages
 
-Each framework has a landing page at its own URL, `/react` to `/astro`, for readers who search for one framework's components. One template, `app/pages/[framework].vue`, renders them all from one entry each in `app/data/frameworks.ts`: the install command, the peer dependency, the stylesheet import and the example come from the installation page, and the meta-framework and the other libraries named in the copy are the entry's own. `frameworks.test.ts` fails when the entries and `docsTheme.frameworks` differ, or when an entry no longer matches the installation page, so a new framework needs an entry there too.
+Each framework has a landing page at its own URL, `/react` to `/astro`, for readers who search for one framework's components. One template, `app/pages/[framework].vue`, renders them all from one entry each in `app/data/frameworks.ts`: the install command, the peer dependency and the example come from the installation page, and the meta-framework and the other libraries named in the copy are the entry's own. `frameworks.test.ts` fails when the entries and `docsTheme.frameworks` differ, or when an entry no longer matches the installation page, so a new framework needs an entry there too.
 
 The page validates its segment against the entries, so every other one-segment path stays a 404. It reads the framework from the URL only, never from `useFramework()`, which follows the reader's stored pick once mounted. Each page shows only its own `@inkline/<framework>`, and every docs link on it is `docsPath(…, framework)`, so it lands on that framework's docs. Nothing links to the landing pages yet, so `nuxt.config.ts` adds them to the prerendered routes, and `server/routes/sitemap.xml.ts` lists them after the homepage.
 
@@ -319,7 +338,8 @@ pnpm --filter website dev   # nuxt dev with HMR
 ```bash
 pnpm --filter website generate     # static prerender → .output/public
 pnpm --filter website test         # source tests: the brand palette, the embed helpers, the embedded
-                                   # example ids, the versions, the landing pages' entries, the sitemap's Git dates
+                                   # example ids, the versions, the landing pages' entries, the sitemap's Git dates,
+                                   # and the add commands, imports and setup the pages show. It needs a build first
 pnpm --filter website test:build   # after generate: the files the deploy needs, the Version select, no assistant,
                                    # the registry items, framework URLs, titles, links, the sitemap, the markdown twins
                                    # and the landing pages with their share image

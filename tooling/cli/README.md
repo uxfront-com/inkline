@@ -6,14 +6,13 @@ You run the same command in React, Vue, Svelte, Solid, Angular, Qwik and Astro. 
 
 ## Install
 
-There's nothing to install: `npx` runs it. You need Node 22 or later, and a project that has the Inkline package for its framework, the recipes and Styleframe. In a Vue project, that's:
+There's nothing to install: `npx` runs it. You need Node 22 or later, and a project that has the Inkline package for its framework, the recipes and Styleframe. In a Vue project, the first two are:
 
 ```bash
 npm install @inkline/vue @inkline/theme
-npx styleframe init
 ```
 
-The [documentation](https://inkline.io/docs/) has the setup for each framework.
+Then set up Styleframe. The [installation guide](https://inkline.io/docs/vue/getting-started/installation#set-up-styleframe) has the steps for each framework.
 
 ## Usage
 
