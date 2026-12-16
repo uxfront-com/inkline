@@ -11,7 +11,7 @@ import { afterEach, expect, it, vi } from "vitest";
 // development build runs the warnings inside them, and its production build drops them.
 
 // The bundle ships no declarations of its own, so it's typed here.
-const { ISwitch }: { ISwitch: Type<unknown> } = await import("../dist/fesm2022/index.mjs");
+const { ISwitch }: { ISwitch: Type<unknown> } = await import("../dist/fesm2022/styled.mjs");
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -50,7 +50,7 @@ function devCodeIn(bundle: string): Array<string> {
 	return [...new Set(bundle.match(/console\.warn|ngDevMode/g))].sort();
 }
 
-it.each(["index", "headless"])("leaves the warnings of %s for an app's build to drop", (entry) => {
+it.each(["index", "styled"])("leaves the warnings of %s for an app's build to drop", (entry) => {
 	expect(devCodeIn(bundleAsApp(entry))).toEqual(["console.warn", "ngDevMode"]);
 
 	const production = bundleAsApp(entry, "false");

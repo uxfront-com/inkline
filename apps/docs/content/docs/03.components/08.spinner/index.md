@@ -25,18 +25,18 @@ Here's the styled Spinner in small text, in large text and on its own:
 
 ## At a glance
 
-| Aspect   | Spinner                                                                                   |
-| -------- | ----------------------------------------------------------------------------------------- |
-| Styled   | [`ISpinner`](/docs/components/spinner/styled), from `@inkline/<framework>`                |
-| Headless | [`ISpinnerBase`](/docs/components/spinner/headless), from `@inkline/<framework>/headless` |
-| Recipe   | [`useSpinnerCircleRecipe()`](/docs/components/spinner/recipe), from `@inkline/theme`      |
-| Element  | `<svg aria-hidden="true">`, with a track and an indicator                                 |
-| Keyboard | None, since it can't be focused                                                           |
-| Size     | `1em`, the size of the text around it, unless `--spinner--size` sets another              |
-| Color    | `currentColor`, the color of the text around it                                           |
-| States   | None. It turns while it's in the page, and pulses when someone prefers reduced motion     |
-| Used by  | [Button](/docs/components/button/styled#states), while it's loading                       |
-| Standard | [Open Components Spinner](https://opencomponents.dev/docs/components/spinner)             |
+| Aspect   | Spinner                                                                               |
+| -------- | ------------------------------------------------------------------------------------- |
+| Styled   | [`ISpinner`](/docs/components/spinner/styled), which you copy into your project       |
+| Headless | [`ISpinnerBase`](/docs/components/spinner/headless), from `@inkline/<framework>`      |
+| Recipe   | [`useSpinnerCircleRecipe()`](/docs/components/spinner/recipe), from `@inkline/theme`  |
+| Element  | `<svg aria-hidden="true">`, with a track and an indicator                             |
+| Keyboard | None, since it can't be focused                                                       |
+| Size     | `1em`, the size of the text around it, unless `--spinner--size` sets another          |
+| Color    | `currentColor`, the color of the text around it                                       |
+| States   | None. It turns while it's in the page, and pulses when someone prefers reduced motion |
+| Used by  | [Button](/docs/components/button/styled#states), while it's loading                   |
+| Standard | [Open Components Spinner](https://opencomponents.dev/docs/components/spinner)         |
 
 ## How it fits together
 
@@ -53,7 +53,7 @@ The Spinner's `<svg>`, with its track and its indicator, hidden from screen read
 The classes that size the circle, turn it and pulse it with reduced motion. It has no markup.
 
 #styled
-The headless Spinner with the recipe's classes. It's the one you use as it comes.
+The headless Spinner with the recipe's classes. It's the one you copy into your project.
 ::
 
 The styled Spinner renders the headless Spinner with two things on its

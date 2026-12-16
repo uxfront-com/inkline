@@ -24,18 +24,18 @@ Here's the styled Checkbox Group, in each of its states:
 
 ## At a glance
 
-| Aspect       | Checkbox Group                                                                                         |
-| ------------ | ------------------------------------------------------------------------------------------------------ |
-| Styled       | [`ICheckboxGroup`](/docs/components/checkbox-group/styled), from `@inkline/<framework>`                |
-| Headless     | [`ICheckboxGroupBase`](/docs/components/checkbox-group/headless), from `@inkline/<framework>/headless` |
-| Recipe       | [`useCheckboxGroupRecipe()`](/docs/components/checkbox-group/recipe), from `@inkline/theme`            |
-| Element      | `<fieldset>` with a `<legend>`, and an `<input type="checkbox">` inside a `<label>` for each option    |
-| Keyboard     | The `Tab` key stops at each box, and `Space` checks or unchecks it                                     |
-| Colors       | `neutral`, the default, `light` and `dark`, on every box                                               |
-| Sizes        | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                           |
-| Orientations | `vertical`, the default, and `horizontal`                                                              |
-| States       | Checked, a mixed select-all box, disabled and invalid                                                  |
-| Standard     | [Open Components Checkbox Group](https://opencomponents.dev/docs/components/checkbox-group)            |
+| Aspect       | Checkbox Group                                                                                      |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| Styled       | [`ICheckboxGroup`](/docs/components/checkbox-group/styled), which you copy into your project        |
+| Headless     | [`ICheckboxGroupBase`](/docs/components/checkbox-group/headless), from `@inkline/<framework>`       |
+| Recipe       | [`useCheckboxGroupRecipe()`](/docs/components/checkbox-group/recipe), from `@inkline/theme`         |
+| Element      | `<fieldset>` with a `<legend>`, and an `<input type="checkbox">` inside a `<label>` for each option |
+| Keyboard     | The `Tab` key stops at each box, and `Space` checks or unchecks it                                  |
+| Colors       | `neutral`, the default, `light` and `dark`, on every box                                            |
+| Sizes        | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                        |
+| Orientations | `vertical`, the default, and `horizontal`                                                           |
+| States       | Checked, a mixed select-all box, disabled and invalid                                               |
+| Standard     | [Open Components Checkbox Group](https://opencomponents.dev/docs/components/checkbox-group)         |
 
 ## How it fits together
 
@@ -52,7 +52,7 @@ A fieldset named by its legend, with its disabled state and its ARIA. You put th
 The group's classes for each size and orientation, with its legend, its select-all indent and its invalid boxes styled. It has no markup.
 
 #styled
-The headless Checkbox Group with the recipe's classes and a Checkbox for each option. It's the one you use as it comes.
+The headless Checkbox Group with the recipe's classes and a Checkbox for each option. It's the one you copy into your project.
 ::
 
 The headless Checkbox Group is the `<fieldset>` and its `<legend>`. It

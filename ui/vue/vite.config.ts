@@ -16,14 +16,14 @@ export default defineConfig({
 		lib: {
 			entry: {
 				index: "./src/index.ts",
-				headless: "../components/dist/vue/headless.ts",
+				styled: "./src/styled.ts",
 			},
 			formats: ["es"],
 			fileName: (_format, entryName) => `${entryName}.js`,
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "@floating-ui/dom", "vue"],
+			external: [/^@inkline\//, /^@styleframe\/runtime/, "@floating-ui/dom", "vue"],
 		},
 	},
 });

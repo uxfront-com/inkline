@@ -26,8 +26,8 @@ Here's the styled Radio Group, in each of its states:
 
 | Aspect       | Radio Group                                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Styled       | [`IRadioGroup`](/docs/components/radio-group/styled), from `@inkline/<framework>`                                                     |
-| Headless     | [`IRadioGroupBase`, `IRadioBase` and `IRadioFieldBase`](/docs/components/radio-group/headless), from `@inkline/<framework>/headless`  |
+| Styled       | [`IRadioGroup`](/docs/components/radio-group/styled), which you copy into your project                                                |
+| Headless     | [`IRadioGroupBase`, `IRadioBase` and `IRadioFieldBase`](/docs/components/radio-group/headless), from `@inkline/<framework>`           |
 | Recipes      | [`useRadioGroupRecipe()`, `useRadioRecipe()` and `useRadioFieldRecipe()`](/docs/components/radio-group/recipe), from `@inkline/theme` |
 | Element      | `<fieldset role="radiogroup">` with a `<legend>`, and an `<input type="radio">` inside a `<label>` for each option                    |
 | Keyboard     | The `Tab` key stops once in the group, and the arrow keys move the answer                                                             |
@@ -52,7 +52,7 @@ A fieldset named by its legend, with its hint, its error and its ARIA. Inside it
 The group's classes for each size and orientation, with its legend, hint and error styled. Two more recipes style each option: `useRadioRecipe()` its label and `useRadioFieldRecipe()` its radio, in every color and state. They have no markup.
 
 #styled
-The headless Radio Group with the recipes' classes. It's the one you use as it comes.
+The headless Radio Group with the recipes' classes. It's the one you copy into your project.
 ::
 
 The headless Radio Group is three parts: the `<fieldset>` with its `<legend>`,

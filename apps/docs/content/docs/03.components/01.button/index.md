@@ -25,8 +25,8 @@ Here's the styled Button, in each of its variants:
 
 | Aspect   | Button                                                                                                    |
 | -------- | --------------------------------------------------------------------------------------------------------- |
-| Styled   | [`IButton`](/docs/components/button/styled), from `@inkline/<framework>`                                  |
-| Headless | [`IButtonBase`](/docs/components/button/headless), from `@inkline/<framework>/headless`                   |
+| Styled   | [`IButton`](/docs/components/button/styled), which you copy into your project                             |
+| Headless | [`IButtonBase`](/docs/components/button/headless), from `@inkline/<framework>`                            |
 | Recipe   | [`useButtonRecipe()`](/docs/components/button/recipe), from `@inkline/theme`                              |
 | Element  | `<button type="button">`, or `<a href>` when it has an `href`                                             |
 | Keyboard | The `Enter` and `Space` keys activate it, and a link follows on `Enter` only                              |
@@ -52,7 +52,7 @@ A native button with its states, its ARIA and its loading message. It has no cla
 The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Button with the recipe's classes. It's the one you use as it comes.
+The headless Button with the recipe's classes. It's the one you copy into your project.
 ::
 
 The styled Button renders the headless Button and hands it the classes the

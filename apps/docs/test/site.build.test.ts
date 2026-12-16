@@ -41,6 +41,7 @@ const files = [
 	"docs/react/getting-started/first-component.html",
 	"docs/react/getting-started/theming.html",
 	"docs/react/getting-started/framework-support.html",
+	"docs/react/getting-started/updating.html",
 	"docs/react/components/button.html",
 	"docs/react/components/button/styled.html",
 	"docs/react/components/button/headless.html",
@@ -112,6 +113,20 @@ const isNoindex = (html: string) => /<meta[^>]*name="robots"[^>]*content="[^"]*n
 describe("the generated site", () => {
 	it.each(files)("has %s", (file) => {
 		expect(existsSync(join(output, file))).toBe(true);
+	});
+
+	// `generate` copies the items from ui/components, so each is the file the framework's package ships.
+	it.each(FRAMEWORKS)("serves every registry item of %s", (framework) => {
+		const source = fileURLToPath(
+			new URL(`../../../ui/components/dist/registry/${framework}`, import.meta.url),
+		);
+		const items = readdirSync(source).sort();
+
+		expect(items).toContain("button.json");
+		expect(readdirSync(join(output, "r", framework)).sort()).toEqual(items);
+		for (const item of items) {
+			expect(read(`r/${framework}/${item}`)).toBe(readFileSync(join(source, item), "utf8"));
+		}
 	});
 
 	// The compiler pages are parked in content/_compiler/, so nothing about the
@@ -189,20 +204,19 @@ describe("framework URLs", () => {
 
 	// The Installation page's switchers sit inside `::steps`. A switcher opened
 	// with more colons than the steps renders nothing and takes every later step
-	// with it, so each copy has to show its own package and all five steps.
+	// with it, so each copy has to show its own package and all four steps.
 	it.each(FRAMEWORKS)(
 		"docs/%s/getting-started/installation.html shows its package in every step",
 		(framework) => {
 			const html = read(`docs/${framework}/getting-started/installation.html`);
 			const text = html.replaceAll(/<[^>]+>/g, "").replaceAll("&quot;", '"');
-			expect(text).toContain(`npm install @inkline/${framework}`);
-			expect(text).toContain(`from "@inkline/${framework}"`);
+			expect(text).toContain(`npm install @inkline/${framework} @inkline/theme`);
+			expect(text).toContain("/inkline/components/button/styled/");
 			for (const step of [
-				"install-the-package",
+				"install-the-packages",
 				"set-up-styleframe",
-				"create-your-theme",
-				"load-the-styles",
-				"check-that-it-works",
+				"add-a-component",
+				"use-it",
 			]) {
 				expect(html).toContain(`<h3 id="${step}"`);
 			}
@@ -368,14 +382,14 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 46 Getting started and Components pages
+		// `/`, the seven landing pages, the 47 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
 		// Group's, the Spinner's, the Field's and the Tooltip's four among them, and
 		// the 35 recipe pages: the index and Chat Message under all seven, and the 33
 		// with Vue and React examples only under those two, since the other copies
 		// are noindex.
-		expect(locs).toHaveLength(410);
+		expect(locs).toHaveLength(417);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -384,7 +398,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(410);
+		expect(urls).toHaveLength(417);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -567,8 +581,35 @@ describe("markdown twins", () => {
 		expect(react).not.toMatch(new RegExp(`^#(${FRAMEWORKS.join("|")})\\s*$`, "m"));
 	});
 
-	it("keeps every framework's examples in the neutral copy", () => {
+	// `::add-component` shows Inkline's command first and shadcn's second, in the
+	// page and in both its raw copies.
+	const shadcnAdd = (framework: string) =>
+		`npx shadcn@4 add ./node_modules/@inkline/${framework}/dist/registry/button.json`;
+
+	it.each(FRAMEWORKS)(
+		"shows both add commands, Inkline's first, on the styled Button for %s",
+		(framework) => {
+			const html = read(`docs/${framework}/components/button/styled.html`)
+				.replaceAll(/<script[\s\S]*?<\/script>/g, "")
+				.replaceAll(/<[^>]+>/g, "");
+			const raw = read(`raw/docs/${framework}/components/button/styled.md`);
+			for (const text of [html, raw]) {
+				const inkline = text.indexOf("npx inkline add button");
+				expect(inkline).toBeGreaterThan(-1);
+				expect(text.indexOf(shadcnAdd(framework))).toBeGreaterThan(inkline);
+			}
+			expect(raw).not.toMatch(/^:+add-component/m);
+		},
+	);
+
+	it("leaves the framework to fill in on the neutral copy's shadcn command", () => {
 		const neutral = read("raw/docs/components/button/styled.md");
+		expect(neutral).toContain("npx inkline add button");
+		expect(neutral).toContain(shadcnAdd("<framework>"));
+	});
+
+	it("keeps every framework's examples in the neutral copy", () => {
+		const neutral = read("raw/docs/components/button/headless.md");
 		for (const framework of FRAMEWORKS) {
 			expect(neutral).toContain(`@inkline/${framework}`);
 		}

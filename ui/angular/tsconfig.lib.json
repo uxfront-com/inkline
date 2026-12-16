@@ -6,7 +6,10 @@
 		// can't resolve them, and the Angular compiler skips every styled component (ui/angular/AGENTS.md).
 		"module": "preserve",
 		"moduleResolution": "bundler",
-		"noEmit": false
+		"noEmit": false,
+		// Analog writes a library's declarations by default, as files that re-export sources outside
+		// the package. `ngc` and tsdown write them instead (`tsconfig.types.json`).
+		"declaration": false
 	},
 	"angularCompilerOptions": {
 		"compilationMode": "partial"

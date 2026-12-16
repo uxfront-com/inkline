@@ -27,8 +27,8 @@ Astro, which runs no client code, it stays closed:
 
 | Aspect     | Tooltip                                                                                                      |
 | ---------- | ------------------------------------------------------------------------------------------------------------ |
-| Styled     | [`ITooltip`](/docs/components/tooltip/styled), from `@inkline/<framework>`                                   |
-| Headless   | [`ITooltipBase`](/docs/components/tooltip/headless), from `@inkline/<framework>/headless`                    |
+| Styled     | [`ITooltip`](/docs/components/tooltip/styled), which you copy into your project                              |
+| Headless   | [`ITooltipBase`](/docs/components/tooltip/headless), from `@inkline/<framework>`                             |
 | Recipe     | [`useTooltipRecipe()` and `useTooltipArrowRecipe()`](/docs/components/tooltip/recipe), from `@inkline/theme` |
 | Element    | `<span role="tooltip">`, right after the element it's about                                                  |
 | Keyboard   | Focus on the trigger opens it, and `Escape` closes it                                                        |
@@ -56,7 +56,7 @@ The text beside its trigger, with when it opens, where it goes and its ARIA. It 
 The classes of every color, variant and size, for the tooltip and its arrow. It has no markup.
 
 #styled
-The headless Tooltip with the recipe's classes. It's the one you use as it comes.
+The headless Tooltip with the recipe's classes. It's the one you copy into your project.
 ::
 
 The styled Tooltip renders the headless Tooltip and hands it the classes the

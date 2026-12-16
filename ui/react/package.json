@@ -13,16 +13,23 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./dist/index.js",
-		"./headless": "./dist/headless.js",
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.js"
+		},
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"default": "./dist/styled.js"
+		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build",
+		"build": "vite build && tsdown && cp -R ../components/dist/registry/react dist/registry",
 		"test": "vitest run"
 	},
 	"dependencies": {
@@ -47,11 +54,11 @@
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"styleframe": "catalog:",
+		"tsdown": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"react": ">=19.2"
-	},
-	"prepublishOnly": "pnpm run build"
+	}
 }

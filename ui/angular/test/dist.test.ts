@@ -18,10 +18,11 @@ interface ComponentReport {
 interface ApiReport {
 	entries: Record<string, Array<string>>;
 	components: Record<string, ComponentReport>;
+	directives: Record<string, { selectors: Array<string> }>;
 }
 
 interface ComponentDef {
-	selectors: Array<Array<unknown>>;
+	selectors: Array<Array<string>>;
 	inputs: Record<string, unknown>;
 	outputs: Record<string, string>;
 }
@@ -30,7 +31,7 @@ const report: ApiReport = JSON.parse(readFileSync(new URL("api.json", import.met
 
 const bundles: Record<string, string> = {
 	".": "../dist/fesm2022/index.mjs",
-	"./headless": "../dist/fesm2022/headless.mjs",
+	"./styled": "../dist/fesm2022/styled.mjs",
 };
 
 for (const [entry, names] of Object.entries(report.entries)) {
@@ -41,7 +42,10 @@ for (const [entry, names] of Object.entries(report.entries)) {
 		}
 		const module: Record<string, unknown> = await import(bundle);
 
-		it.each(names)("compiles %s with every input, model and event", (name) => {
+		const directives = names.filter((name) => name in report.directives);
+		const components = names.filter((name) => !directives.includes(name));
+
+		it.each(components)("compiles %s with every input, model and event", (name) => {
 			const component = report.components[name];
 			if (!component) {
 				throw new Error(`api.json lists ${name} in ${entry} but has no report for it`);
@@ -55,6 +59,15 @@ for (const [entry, names] of Object.entries(report.entries)) {
 			);
 			expect(Object.keys(def!.outputs).sort()).toEqual(
 				[...component.events, ...component.models.map((model) => `${model}Change`)].sort(),
+			);
+		});
+
+		it.each(directives)("compiles the slot directive %s", (name) => {
+			const def = (module[name] as { ɵdir?: Pick<ComponentDef, "selectors"> } | undefined)?.ɵdir;
+
+			expect(def, `${name} has no directive definition`).toBeDefined();
+			expect(def!.selectors.map(([element, attribute]) => `${element}[${attribute}]`)).toEqual(
+				report.directives[name]!.selectors,
 			);
 		});
 	});

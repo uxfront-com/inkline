@@ -3,6 +3,8 @@
  * middleware in server/middleware/raw-markdown.ts serves it on the site.
  */
 
+import { addCommands } from "../../app/lib/add-component.ts";
+
 /** A framework the docs cover, as `docsTheme.frameworks` in app/app.config.ts lists it. */
 export interface DocsFramework {
 	value: string;
@@ -24,6 +26,7 @@ export interface Block {
 }
 
 const SWITCHER = /^:{2,}framework-switcher(?:[\s{]|$)/;
+const ADD_COMPONENT = /^:{2,}add-component\{name="([^"]*)"\}\s*$/;
 const BLOCK_OPEN = /^:{2,}[A-Za-z]/;
 const BLOCK_CLOSE = /^:{2,}\s*$/;
 const SLOT = /^#([A-Za-z][\w-]*)\s*$/;
@@ -137,10 +140,45 @@ function keepFramework(lines: ReadonlyArray<string>, copy: FrameworkCopy): Array
 }
 
 /**
+ * Writes each `::add-component` out as its two commands, each under its tab's
+ * name, as AddComponent.vue shows them. `framework` goes in shadcn's path.
+ */
+function writeCommands(lines: ReadonlyArray<string>, framework: string): Array<string> {
+	const out: Array<string> = [];
+	let fence: string | undefined;
+	let skipTo = -1;
+	for (const [index, line] of lines.entries()) {
+		if (index <= skipTo) {
+			continue;
+		}
+		if (fence) {
+			if (closesFence(line, fence)) {
+				fence = undefined;
+			}
+			out.push(line);
+			continue;
+		}
+		fence = opensFence(line);
+		const names = fence ? undefined : ADD_COMPONENT.exec(line)?.[1];
+		if (names === undefined) {
+			out.push(line);
+			continue;
+		}
+		skipTo = readBlock(lines, index).end;
+		const blocks = addCommands(names, framework).map(
+			({ label, code }) => `${label}:\n\n\`\`\`bash\n${code}\n\`\`\``,
+		);
+		out.push(...blocks.join("\n\n").split("\n"));
+	}
+	return out;
+}
+
+/**
  * `/raw/<path>.md`: the title and description, then the page without its
  * frontmatter. Each link to a docs page points at that page's raw copy, with its
  * anchor. For a framework's copy, that's the framework's raw copy, and the page
- * keeps only that framework's slot of each switcher.
+ * keeps only that framework's slot of each switcher. Each `::add-component` is
+ * written out as its commands, for the copy's framework, or for `<framework>`.
  */
 export function rawPage(
 	page: { title: string; description: string },
@@ -148,13 +186,15 @@ export function rawPage(
 	copy?: FrameworkCopy,
 ): string {
 	const prefix = copy ? `/raw/docs/${copy.framework.value}/` : "/raw/docs/";
-	let body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
+	let lines = source
+		.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
+		.trim()
+		.split(/\r?\n/);
 	if (copy) {
-		body = keepFramework(body.split(/\r?\n/), copy).join("\n");
+		lines = keepFramework(lines, copy);
 	}
-	body = body.replaceAll(
-		DOCS_LINK,
-		(_, path: string, anchor = "") => `](${prefix}${path}.md${anchor})`,
-	);
+	const body = writeCommands(lines, copy?.framework.value ?? "<framework>")
+		.join("\n")
+		.replaceAll(DOCS_LINK, (_, path: string, anchor = "") => `](${prefix}${path}.md${anchor})`);
 	return `# ${page.title}\n\n> ${page.description}\n\n${body}\n`;
 }

@@ -9,9 +9,10 @@ ADR that records its outcome.
 
 ## Index
 
-| #                                                           | Title                                             | Date       | Status  | Decided by                | Outcome                                                      |
-| ----------------------------------------------------------- | ------------------------------------------------- | ---------- | ------- | ------------------------- | ------------------------------------------------------------ |
-| [0001](./0001-compiler-macros-for-the-authoring-surface.md) | Compiler macros for the Inkline authoring surface | 2026-08-31 | Decided | Project owner, 2026-08-31 | [ADR-010](../adrs/010-defineprops-joins-the-macro-family.md) |
+| #                                                            | Title                                                        | Date       | Status  | Decided by                | Outcome                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- | ------- | ------------------------- | ------------------------------------------------------------- |
+| [0001](./0001-compiler-macros-for-the-authoring-surface.md)  | Compiler macros for the Inkline authoring surface            | 2026-08-31 | Decided | Project owner, 2026-08-31 | [ADR-010](../adrs/010-defineprops-joins-the-macro-family.md)  |
+| [0002](./0002-ship-the-behavior-on-npm-and-copy-the-look.md) | Ship the behavior on npm, and copy the look into the project | 2026-12-12 | Decided | Project owner, 2026-12-12 | [ADR-014](../adrs/014-the-look-is-copied-into-the-project.md) |
 
 ## When an RFC is required
 

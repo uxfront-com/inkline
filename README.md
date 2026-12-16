@@ -67,20 +67,21 @@ around someone else's.
 
 ## Packages
 
-Install the package for your framework. Each one ships styled components from its root, and the
-same components under `/headless`, with their behavior and accessibility but no styles, for when
-you bring your own.
+Install the package for your framework. Each one ships the base components from its root, with
+their behavior and accessibility but no styles, for when you bring your own. The styled components
+are under `/styled`, and their stylesheet is under `/css`.
 
-| Package                            | For                                               |
-| ---------------------------------- | ------------------------------------------------- |
-| [`@inkline/react`](./ui/react)     | React 19.2 and later                              |
-| [`@inkline/vue`](./ui/vue)         | Vue 3                                             |
-| [`@inkline/svelte`](./ui/svelte)   | Svelte 5                                          |
-| [`@inkline/solid`](./ui/solid)     | Solid                                             |
-| [`@inkline/angular`](./ui/angular) | Angular 22                                        |
-| [`@inkline/qwik`](./ui/qwik)       | Qwik 2 (release candidate)                        |
-| [`@inkline/astro`](./ui/astro)     | Astro 7                                           |
-| [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components |
+| Package                            | For                                                          |
+| ---------------------------------- | ------------------------------------------------------------ |
+| [`@inkline/react`](./ui/react)     | React 19.2 and later                                         |
+| [`@inkline/vue`](./ui/vue)         | Vue 3                                                        |
+| [`@inkline/svelte`](./ui/svelte)   | Svelte 5                                                     |
+| [`@inkline/solid`](./ui/solid)     | Solid                                                        |
+| [`@inkline/angular`](./ui/angular) | Angular 22                                                   |
+| [`@inkline/qwik`](./ui/qwik)       | Qwik 2 (release candidate)                                   |
+| [`@inkline/astro`](./ui/astro)     | Astro 7                                                      |
+| [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components            |
+| [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
 The components so far are Badge, Button, Checkbox, Checkbox Group, Field, Field Group, Hamburger
 Menu, Input, Radio, Spinner, Switch, Textarea and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
@@ -88,9 +89,9 @@ Menu, Input, Radio, Spinner, Switch, Textarea and Tooltip. You can try each one 
 ## Status
 
 Inkline is being rebuilt on Unframework, and its first release is on its way to npm. Until then,
-the packages above hold a `0.0.0` placeholder, and the `@inkline/inkline` package on npm is the
-Vue-only Inkline 4, from before the rebuild. Watch this repository to hear about
-each release, and read the [documentation](https://inkline.io/docs/) as it grows.
+the `@inkline/*` packages above hold a `0.0.0` placeholder, and what npm has as `inkline` 2.6.1 and
+`@inkline/inkline` is the Vue-only Inkline from before the rebuild. Watch this repository to hear
+about each release, and read the [documentation](https://inkline.io/docs/) as it grows.
 
 ## Part of UXFront
 

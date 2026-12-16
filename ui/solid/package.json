@@ -13,16 +13,31 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./dist/index.js",
-		"./headless": "./dist/headless.js",
+		".": {
+			"types": "./dist/index.d.mts",
+			"worker": "./dist/index.server.js",
+			"browser": "./dist/index.js",
+			"deno": "./dist/index.server.js",
+			"node": "./dist/index.server.js",
+			"default": "./dist/index.js"
+		},
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"worker": "./dist/styled.server.js",
+			"browser": "./dist/styled.js",
+			"deno": "./dist/styled.server.js",
+			"node": "./dist/styled.server.js",
+			"default": "./dist/styled.js"
+		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build",
+		"build": "vite build && vite build --mode server && tsdown && cp -R ../components/dist/registry/solid dist/registry",
 		"test": "vitest run"
 	},
 	"dependencies": {
@@ -44,12 +59,12 @@
 		"jsdom": "catalog:",
 		"solid-js": "catalog:",
 		"styleframe": "catalog:",
+		"tsdown": "catalog:",
 		"vite": "catalog:",
 		"vite-plugin-solid": "catalog:",
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"solid-js": ">=1"
-	},
-	"prepublishOnly": "pnpm run build"
+	}
 }

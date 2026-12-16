@@ -1,22 +1,6 @@
 {
   "entries": {
     ".": [
-      "IBadge",
-      "IButton",
-      "ICheckbox",
-      "ICheckboxGroup",
-      "ICheckboxGroupItem",
-      "IField",
-      "IFieldGroup",
-      "IHamburgerMenu",
-      "IInput",
-      "IRadioGroup",
-      "ISpinner",
-      "ISwitch",
-      "ITextarea",
-      "ITooltip"
-    ],
-    "./headless": [
       "IBadgeBase",
       "IButtonBase",
       "ICheckboxBase",
@@ -40,6 +24,22 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "ITooltipBase"
+    ],
+    "./styled": [
+      "IBadge",
+      "IButton",
+      "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
+      "IField",
+      "IFieldGroup",
+      "IHamburgerMenu",
+      "IInput",
+      "IRadioGroup",
+      "ISpinner",
+      "ISwitch",
+      "ITextarea",
+      "ITooltip"
     ]
   },
   "components": {

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://opencomponents.dev/schemas/contract.json
 component: Button
-summary: Runs an action in place, and renders a link when it has an href. IButton, from @inkline/<framework>, is the styled Button. IButtonBase, from @inkline/<framework>/headless, is the headless Button it renders, with the same props but block.
+summary: Runs an action in place, and renders a link when it has an href. IButton, which npx inkline add button copies into src/inkline/, is the styled Button. IButtonBase, from @inkline/<framework>, is the headless Button it renders, with the same props but block.
 standard: https://opencomponents.dev/docs/components/button
 element: button # a, with href
 role: button # link, with href

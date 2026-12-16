@@ -13,16 +13,23 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./dist/index.js",
-		"./headless": "./dist/headless.js",
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.js"
+		},
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"default": "./dist/styled.js"
+		},
 		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build"
+		"build": "vite build && tsdown && cp -R ../components/dist/registry/vue dist/registry"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "catalog:",
@@ -42,13 +49,14 @@
 		"@vitejs/plugin-vue": "catalog:",
 		"jsdom": "catalog:",
 		"styleframe": "catalog:",
+		"tsdown": "catalog:",
 		"typescript": "catalog:ts6",
 		"vite": "catalog:",
 		"vitest": "catalog:",
-		"vue": "catalog:"
+		"vue": "catalog:",
+		"vue-tsc": "catalog:"
 	},
 	"peerDependencies": {
 		"vue": ">=3"
-	},
-	"prepublishOnly": "pnpm run build"
+	}
 }

@@ -11,7 +11,7 @@
 
 feat(components): add the Field, and `required` on the Switch
 
-`IField` and, from `./headless`, `IFieldBase` give one form control its label, its hint and its
+`IField`, from `./styled`, and `IFieldBase`, from `.`, give one form control its label, its hint and its
 error message, and tie them to it for assistive technologies, as the Open Components Field does.
 The Field's default slot hands the control the props to put on it: `id`, `ariaDescribedby`,
 `ariaInvalid`, `required`, `disabled` and `size`, and a Radio Group's `hint` and `error`. Spread or

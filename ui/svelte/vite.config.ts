@@ -4,7 +4,12 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import styleframe from "styleframe/plugin/vite";
 import { defineConfig } from "vite";
 
-export default defineConfig({
+/** The mode of the second build, `vite build --mode server`, which compiles the components for SSR. */
+const SERVER = "server";
+
+// The package ships each entry twice: a client build (`<entry>.js`) and a server build
+// (`<entry>.server.js`), and `exports` picks one under the conditions Svelte's own runtime uses.
+export default defineConfig(({ mode }) => ({
 	plugins: [
 		svelte(),
 		styleframe({
@@ -13,17 +18,25 @@ export default defineConfig({
 		}),
 	],
 	build: {
+		// The server build compiles for SSR, and writes beside the client one.
+		ssr: mode === SERVER,
+		emptyOutDir: mode !== SERVER,
 		lib: {
 			entry: {
 				index: "./src/index.ts",
-				headless: "../components/dist/svelte/headless.ts",
+				styled: "./src/styled.ts",
 			},
 			formats: ["es"],
 			fileName: (_format, entryName) => `${entryName}.js`,
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "@floating-ui/dom", "svelte", /^svelte\//],
+			external: [/^@inkline\//, /^@styleframe\/runtime/, "@floating-ui/dom", "svelte", /^svelte\//],
+			// An SSR build ignores `lib.fileName`, so both builds name their files here.
+			output:
+				mode === SERVER
+					? { entryFileNames: "[name].server.js", chunkFileNames: "[name]-[hash].server.js" }
+					: { entryFileNames: "[name].js", chunkFileNames: "[name]-[hash].js" },
 		},
 	},
-});
+}));

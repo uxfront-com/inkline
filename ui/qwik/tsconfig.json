@@ -4,5 +4,14 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "@qwik.dev/core"
 	},
-	"include": ["src", "test", "*.styleframe.ts", ".styleframe/**/*.d.ts"]
+	"include": [
+		"src",
+		"test",
+		"*.styleframe.ts",
+		".styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`). It writes the declarations through TypeScript Go,
+		// which builds only files inside a project.
+		"../components/dist/qwik/**/*.ts",
+		"../components/dist/qwik/**/*.tsx"
+	]
 }
