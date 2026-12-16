@@ -1,21 +1,6 @@
 {
   "entries": {
     ".": [
-      "IBadge",
-      "IButton",
-      "ICheckbox",
-      "ICheckboxGroup",
-      "ICheckboxGroupItem",
-      "IField",
-      "IFieldGroup",
-      "IHamburgerMenu",
-      "IInput",
-      "IRadioGroup",
-      "ISpinner",
-      "ISwitch",
-      "ITextarea"
-    ],
-    "./headless": [
       "IBadgeBase",
       "IButtonBase",
       "ICheckboxBase",
@@ -37,7 +22,24 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase"
+    ],
+    "./styled": [
+      "IBadge",
+      "IButton",
+      "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
+      "IField",
+      "IFieldGroup",
+      "IHamburgerMenu",
+      "IInput",
+      "IRadioGroup",
+      "ISpinner",
+      "ISwitch",
+      "ITextarea",
+      "ITooltip"
     ]
   },
   "components": {
@@ -538,6 +540,35 @@
         "id",
         "limit",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltip": {
+      "props": [
+        "arrow",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "trigger",
+        "type",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "props": [
+        "arrow",
+        "delay",
+        "label",
+        "placement",
+        "trigger",
+        "type"
       ],
       "models": [],
       "events": [],

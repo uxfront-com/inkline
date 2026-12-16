@@ -6,20 +6,21 @@ The Vue package of Inkline's components.
 
 To change a component, edit its `.uf.tsx` source in [`ui/components/src/components/`](../components/src/components/) and build again, as [`ui/components/AGENTS.md`](../components/AGENTS.md) explains. This package builds from Unframework's Vue output, in three places:
 
-- `ui/components/dist/vue/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` and `headless.ts` entries. Never hand-edit it.
-- `src/` holds this package's build entries, which re-export those two files. `src/index.ts` also imports `virtual:styleframe.css`, where the package ships a stylesheet, so Vite extracts it to `dist/index.css`.
+- `ui/components/dist/vue/` is the output `pnpm --filter @inkline/components build` writes: the compiled components, and the `index.ts` (base) and `styled.ts` entries. Never hand-edit it.
+- `src/` holds this package's build entries, which re-export those two files: `src/index.ts` the base components and `src/styled.ts` the styled ones. `src/styled.ts` also imports `virtual:styleframe.css`, so Vite extracts the stylesheet to `dist/index.css`.
 - `.styleframe/` holds generated Styleframe artefacts. Never hand-edit them.
 
 ## Public surface
 
 From [`package.json`](./package.json) `exports`:
 
-| Subpath          | Contents                 |
-| ---------------- | ------------------------ |
-| `.`              | The 8 styled components. |
-| `./headless`     | The 17 headless parts.   |
-| `./css`          | The compiled stylesheet. |
-| `./package.json` | The manifest.            |
+| Subpath          | Contents                                                                |
+| ---------------- | ----------------------------------------------------------------------- |
+| `.`              | The base components.                                                    |
+| `./styled`       | The styled components.                                                  |
+| `./css`          | The compiled stylesheet.                                                |
+| `./registry/*`   | The styled components as registry items, like `./registry/button.json`. |
+| `./package.json` | The manifest.                                                           |
 
 Peer dependency: `vue` 3 or newer.
 
@@ -27,7 +28,9 @@ Peer dependency: `vue` 3 or newer.
 
 ## Build
 
-`vite build`. Output goes to `dist/`: `index.js`, `headless.js` and `index.css`. Build `@inkline/components` first.
+`vite build && tsdown`. Build `@inkline/components` first. `vite build` writes `index.js`, `styled.js` and `index.css` to `dist/`, and tsdown writes their declarations beside them through vue-tsc, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)).
+
+Last, the build copies the Vue registry items from `ui/components/dist/registry/vue/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
 

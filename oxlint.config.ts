@@ -49,7 +49,14 @@ export default defineConfig({
 		},
 		{
 			// Command-line scripts: what they print to the console is their output.
-			files: ["apps/docs/scripts/**", "ui/components/scripts/**"],
+			files: [
+				"apps/docs/scripts/**",
+				"ui/components/scripts/**",
+				"tooling/cli/src/cli.ts",
+				"tooling/package-check/src/cli.ts",
+				"tooling/registry-check/src/cli.ts",
+				"tooling/registry-check/src/installs.ts",
+			],
 			rules: {
 				"no-console": "off",
 			},

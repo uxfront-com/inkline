@@ -12,26 +12,28 @@
 	],
 	"type": "module",
 	"sideEffects": false,
-	"typings": "./dist/.inkline/index.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/.inkline/index.d.ts",
+			"types": "./dist/index.d.mts",
 			"default": "./dist/fesm2022/index.mjs"
 		},
-		"./headless": {
-			"types": "./dist/.inkline/headless.d.ts",
-			"default": "./dist/fesm2022/headless.mjs"
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"default": "./dist/fesm2022/styled.mjs"
 		},
+		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build",
+		"build": "vite build && ngc -p tsconfig.types.json && tsdown && rm -rf dist/.ngc && cp -R ../components/dist/registry/angular dist/registry",
 		"test": "vitest run"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {
@@ -60,6 +62,7 @@
 		"jsdom": "catalog:",
 		"rxjs": "catalog:",
 		"styleframe": "catalog:",
+		"tsdown": "catalog:",
 		"tslib": "catalog:",
 		"typescript": "catalog:ts6",
 		"vite": "catalog:",
@@ -67,7 +70,7 @@
 		"zone.js": "catalog:"
 	},
 	"peerDependencies": {
+		"@angular/common": "^22",
 		"@angular/core": "^22"
-	},
-	"prepublishOnly": "pnpm run build"
+	}
 }

@@ -1,0 +1,5 @@
+- paragraph: Moves the project out of the list.
+- group "Formatting":
+  - button "Bold"
+  - button "Italic"
+  - button "Underline"

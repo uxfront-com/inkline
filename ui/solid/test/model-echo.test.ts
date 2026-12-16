@@ -13,12 +13,12 @@ type Control = Component<{
 	onCheckedChange?: (value: boolean) => void;
 }>;
 
-// The package's build, as a consumer imports it. It ships no declarations, so each component takes
+// The package's build, loaded by its file path, so each component takes
 // the type of the props this test passes.
 const load = (entry: string): Promise<Record<string, Control>> =>
 	import(new URL(`../dist/${entry}.js`, import.meta.url).href);
-const headless = await load("headless");
-const styled = await load("index");
+const headless = await load("index");
+const styled = await load("styled");
 
 function exported(module: Record<string, Control>, name: string): [string, Control] {
 	const control = module[name];

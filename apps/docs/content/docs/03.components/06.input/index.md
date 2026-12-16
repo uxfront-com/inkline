@@ -27,19 +27,19 @@ Here's the styled Input with a Show password button at its end:
 
 ## At a glance
 
-| Aspect   | Input                                                                                                                                                 |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Styled   | [`IInput`](/docs/components/input/styled), from `@inkline/<framework>`                                                                                |
-| Headless | [`IInputBase`, `IInputControlBase`, `IInputPrefixBase` and `IInputSuffixBase`](/docs/components/input/headless), from `@inkline/<framework>/headless` |
-| Recipe   | [`useInputRecipe()`](/docs/components/input/recipe), from `@inkline/theme`                                                                            |
-| Element  | A native `<input>` inside a `<div>`, with a part before it, a part after it and the actions, when you fill them                                       |
-| Types    | `text`, the default, `email`, `password`, `search`, `tel` and `url`                                                                                   |
-| Keyboard | The browser's own: `Enter` sends its form, and `Tab` moves focus on, to the actions' buttons first                                                    |
-| Variants | `default`, the default, `soft` and `ghost`                                                                                                            |
-| Colors   | `neutral`, the default, `light` and `dark`                                                                                                            |
-| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                                          |
-| States   | Disabled, read-only and invalid                                                                                                                       |
-| Standard | [Open Components Input](https://opencomponents.dev/docs/components/input)                                                                             |
+| Aspect   | Input                                                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Styled   | [`IInput`](/docs/components/input/styled), which you copy into your project                                                                  |
+| Headless | [`IInputBase`, `IInputControlBase`, `IInputPrefixBase` and `IInputSuffixBase`](/docs/components/input/headless), from `@inkline/<framework>` |
+| Recipe   | [`useInputRecipe()`](/docs/components/input/recipe), from `@inkline/theme`                                                                   |
+| Element  | A native `<input>` inside a `<div>`, with a part before it, a part after it and the actions, when you fill them                              |
+| Types    | `text`, the default, `email`, `password`, `search`, `tel` and `url`                                                                          |
+| Keyboard | The browser's own: `Enter` sends its form, and `Tab` moves focus on, to the actions' buttons first                                           |
+| Variants | `default`, the default, `soft` and `ghost`                                                                                                   |
+| Colors   | `neutral`, the default, `light` and `dark`                                                                                                   |
+| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                                 |
+| States   | Disabled, read-only and invalid                                                                                                              |
+| Standard | [Open Components Input](https://opencomponents.dev/docs/components/input)                                                                    |
 
 ## How it fits together
 
@@ -56,7 +56,7 @@ A native input with its states, its ARIA and its decorative parts. It has no loo
 The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Input with the recipe's classes. It's the one you use as it comes.
+The headless Input with the recipe's classes. It's the one you copy into your project.
 ::
 
 The headless Input is four parts: a `<div>` that holds the others, the native

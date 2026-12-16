@@ -1,6 +1,3 @@
-// Pulls the compiled recipe atomics into the build graph so Vite extracts them to
-// `dist/index.css`, the file `exports["./css"]` points at. Lib mode never injects
-// the stylesheet into the JS, so importing the package stays style-free.
-import "virtual:styleframe.css";
-
+// The base components, the package's root entry. Nothing here imports the look, so `.` ships with no
+// stylesheet and no Styleframe.
 export * from "../../components/dist/react/index.ts";

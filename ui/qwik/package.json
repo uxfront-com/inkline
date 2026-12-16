@@ -13,17 +13,26 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
-		".": "./dist/index.qwik.mjs",
-		"./headless": "./dist/headless.qwik.mjs",
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.qwik.mjs"
+		},
+		"./styled": {
+			"types": "./dist/styled.d.mts",
+			"default": "./dist/styled.qwik.mjs"
+		},
+		"./css": "./dist/index.css",
+		"./registry/*": "./dist/registry/*",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build --mode lib"
+		"build": "vite build --mode lib && tsdown && cp -R ../components/dist/registry/qwik dist/registry"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "catalog:",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {
@@ -39,12 +48,12 @@
 		"@styleframe/transpiler": "catalog:",
 		"jsdom": "catalog:",
 		"styleframe": "catalog:",
+		"tsdown": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"@qwik.dev/core": "2.0.0-rc.5"
 	},
-	"prepublishOnly": "pnpm run build",
 	"qwik": "./dist/index.qwik.mjs"
 }

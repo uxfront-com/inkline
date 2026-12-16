@@ -19,14 +19,22 @@ export default defineConfig({
 		lib: {
 			entry: {
 				index: "./src/index.ts",
-				headless: "../components/dist/react/headless.ts",
+				styled: "./src/styled.ts",
 			},
 			formats: ["es"],
 			fileName: (_format, entryName) => `${entryName}.js`,
 			cssFileName: "index",
 		},
 		rollupOptions: {
-			external: [/^@inkline\//, "react", "react-dom", /^react\//, /^react-dom\//],
+			external: [
+				/^@inkline\//,
+				/^@styleframe\/runtime/,
+				"@floating-ui/dom",
+				"react",
+				"react-dom",
+				/^react\//,
+				/^react-dom\//,
+			],
 		},
 	},
 });

@@ -1,0 +1,36 @@
+{
+	"name": "inkline",
+	"version": "2.6.1",
+	"description": "Adds Inkline's styled components to your project as code, and shows what changed after an update.",
+	"homepage": "https://inkline.io",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "tooling/cli"
+	},
+	"bin": {
+		"inkline": "./dist/cli.mjs"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

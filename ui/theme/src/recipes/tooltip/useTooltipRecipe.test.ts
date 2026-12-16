@@ -598,6 +598,28 @@ describe("tooltip Open Components rules", () => {
 		});
 	});
 
+	it("tooltip/flips leaves the placing to a script that sets data-side", () => {
+		const s = createInstance();
+		useTooltipRecipe(s);
+
+		expect(findSelector(s, ".tooltip[popover][data-side]")?.declarations).toEqual({
+			positionArea: "none",
+			positionTryFallbacks: "none",
+		});
+	});
+
+	it("tooltip/in-the-dom hides a closed tooltip with no popover attribute, styled as a closed popover", () => {
+		const s = createInstance();
+		useTooltipRecipe(s);
+
+		const closed = declarationsOf(findSelector(s, '.tooltip[data-state="closed"]:not([popover])'));
+		const popover = declarationsOf(findSelector(s, ".tooltip[popover]"));
+		expect(closed.display).toBe("none");
+		for (const property of ["position", "inset", "margin", "width", "overflow"]) {
+			expect(closed[property]).toBe(popover[property]);
+		}
+	});
+
 	it("tooltip/reduced-motion fades in without growing under prefers-reduced-motion: reduce", () => {
 		const s = createInstance();
 		useTooltipRecipe(s);
@@ -623,6 +645,22 @@ describe("tooltip Open Components rules", () => {
 			(child): child is AtRule => child.type === "at-rule" && child.identifier === "starting-style",
 		);
 		expect(startingStyle?.declarations).toEqual({ scale: "1" });
+	});
+
+	it("tooltip/reduced-motion keeps the fade's duration past the reset that stops transitions", () => {
+		const s = createInstance();
+		useTooltipRecipe(s);
+
+		const media = s.root.children
+			.filter(
+				(child): child is Selector =>
+					child.type === "selector" && child.query === ".tooltip[popover]:popover-open",
+			)
+			.flatMap((child) => child.children)
+			.filter((child): child is AtRule => child.type === "at-rule" && child.identifier === "media")
+			.at(-1);
+		expect(media?.rule).toBe("(prefers-reduced-motion: reduce)");
+		expect(toText(media?.declarations.transitionDuration)).toBe("@duration.fast !important");
 	});
 
 	it("tooltip/forced-colors marks its edge with a border in the system's text colour", () => {
@@ -771,6 +809,50 @@ describe("tooltip-arrow Open Components rules", () => {
 			declarationsOf(findSelector(s, ".tooltip[popover] > .tooltip-arrow.-placement-end")),
 		).toEqual({ top: centred, insetInlineEnd: "100%" });
 	});
+
+	it.each(["top", "bottom", "start", "end"])(
+		"tooltip/in-the-dom places the arrow of a closed tooltip with no popover attribute as a popover's, %s",
+		(placement) => {
+			const s = createInstance();
+			useTooltipArrowRecipe(s);
+
+			const arrow = `> .tooltip-arrow.-placement-${placement}`;
+			const closed = findSelector(s, `.tooltip[data-state="closed"]:not([popover]) ${arrow}`);
+			expect(declarationsOf(closed)).not.toEqual({});
+			expect(declarationsOf(closed)).toEqual(
+				declarationsOf(findSelector(s, `.tooltip[popover] ${arrow}`)),
+			);
+		},
+	);
+
+	// The triangle's coloured border is on the edge the arrow sits on, so its point faces away.
+	it.each([
+		{ side: "top", edge: "100% auto auto auto", coloured: 0, missing: 2 },
+		{ side: "bottom", edge: "auto auto 100% auto", coloured: 2, missing: 0 },
+		{ side: "left", edge: "auto auto auto 100%", coloured: 3, missing: 1 },
+		{ side: "right", edge: "auto 100% auto auto", coloured: 1, missing: 3 },
+	])(
+		"tooltip/points-at-trigger turns the arrow with data-side, on the $side",
+		({ side, edge, coloured, missing }) => {
+			const s = createInstance();
+			useTooltipArrowRecipe(s);
+
+			const query = `.tooltip[popover][data-side="${side}"] > .tooltip-arrow`;
+			const outer = declarationsOf(findSelector(s, query));
+			const inner = declarationsOf(findSelector(s, `${query}:after`));
+			expect(outer.inset).toBe(edge);
+			for (const { borderColor, borderWidth } of [outer, inner]) {
+				const colours = ["transparent", "transparent", "transparent", "transparent"];
+				colours[coloured] = "currentColor";
+				expect(borderColor).toBe(colours.join(" "));
+				// Split on the spaces outside `calc(…)`.
+				const widths = borderWidth!.split(/ (?![^(]*\))/);
+				expect(widths.map((width) => width === "0")).toEqual(
+					[0, 1, 2, 3].map((index) => index === missing),
+				);
+			}
+		},
+	);
 
 	it("tooltip/forced-colors hides the arrow, whose transparent sides would show", () => {
 		const s = createInstance();

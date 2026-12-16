@@ -1,17 +1,20 @@
 /**
- * Runs after tsdown, over what it writes to `dist/`. Two steps:
+ * Runs after tsdown, over what it writes to `dist/`. Three steps:
  *
  * 1. **Rewrite.** The styled `.astro` components tsdown copies from Unframework's output import their
  *    recipe functions from `virtual:styleframe`, which only a build with Styleframe's Vite plugin
  *    resolves. This points each of those imports at `dist/styleframe.js`, the recipe module
  *    `vite build` emits. It fails when it rewrote no file.
- * 2. **Guard.** It fails, naming the file and the specifier, on any import in `dist/` that a
+ * 2. **Prune.** Unframework copies each plain module a component imports into every target's output,
+ *    and an `.astro` file runs no client code, so it imports only some of them. This deletes the ones
+ *    in `dist/components/` that nothing imports, like the Tooltip's `layer.ts`.
+ * 3. **Guard.** It fails, naming the file and the specifier, on any import in `dist/` that a
  *    project installing the package couldn't resolve: a `virtual:` one, or a relative one with no
  *    file behind it. Bare specifiers, like `astro/types`, are the package's dependencies.
  *
  * `pnpm --filter @inkline/astro build` runs it last.
  */
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 const DIST = resolve(import.meta.dirname, "../dist");
@@ -51,17 +54,37 @@ if (rewritten === 0) {
 }
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
-const resolves = (path: string) =>
-	EXTENSIONS.some((extension) => isFile(path + extension)) ||
-	EXTENSIONS.slice(1).some((extension) => isFile(join(path, `index${extension}`)));
+/** The file a relative import without its extension, or of a folder, leads to. */
+const resolveImport = (path: string) =>
+	[
+		...EXTENSIONS.map((extension) => path + extension),
+		...EXTENSIONS.slice(1).map((extension) => join(path, `index${extension}`)),
+	].find(isFile);
+const importsOf = (file: string) =>
+	[...readFileSync(file, "utf8").matchAll(SPECIFIER)].map(([, specifier = ""]) => specifier);
+const isRelative = (specifier: string) => /^\.\.?\//.test(specifier);
+
+const imported = new Set(
+	files.flatMap((file) =>
+		importsOf(file)
+			.filter(isRelative)
+			.map((specifier) => resolveImport(resolve(dirname(file), specifier))),
+	),
+);
+const unused = files.filter(
+	(file) =>
+		file.startsWith(join(DIST, "components")) && file.endsWith(".ts") && !imported.has(file),
+);
+for (const file of unused) {
+	rmSync(file);
+}
 
 const unresolved: Array<string> = [];
-for (const file of files) {
-	for (const [, specifier = ""] of readFileSync(file, "utf8").matchAll(SPECIFIER)) {
-		const relativeSpecifier = specifier.startsWith("./") || specifier.startsWith("../");
+for (const file of files.filter((file) => !unused.includes(file))) {
+	for (const specifier of importsOf(file)) {
 		if (
 			specifier.startsWith("virtual:") ||
-			(relativeSpecifier && !resolves(resolve(dirname(file), specifier)))
+			(isRelative(specifier) && !resolveImport(resolve(dirname(file), specifier)))
 		) {
 			unresolved.push(`${relative(DIST, file)}: "${specifier}"`);
 		}

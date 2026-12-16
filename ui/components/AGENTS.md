@@ -11,6 +11,7 @@ For the walkthrough, see [docs/authoring-components.md](../../docs/authoring-com
 ```
 ui/components/
 ├── unframework.config.ts  # Targets, the Angular toolchain, the test and preview servers' Vite config
+├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
 ├── vitest.config.ts       # `unframework test`'s cases: everything under test/
 ├── styleframe.config.ts   # Styleframe (design tokens) config
 ├── tsconfig.json          # Type-checks the sources with Unframework's JSX types
@@ -18,10 +19,12 @@ ui/components/
 ├── scripts/
 │   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
-│   ├── barrels.ts         # Splits each target's barrel into index.ts and headless.ts
+│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives
+│   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
+│   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
 │       ├── headless/I<Name>Base.uf.tsx       # Behaviour, no styling
@@ -31,20 +34,23 @@ ui/components/
 ├── test/<name>/<case>/    # One case per component: its spec, a harness parent, case.json, __expected__/
 ├── .styleframe/           # Generated: Styleframe's declarations, which type virtual:styleframe
 ├── dist/<target>/         # Generated: Unframework's output for each target
+├── dist-registry/<target>/ # Generated: the registry's build, which registry.ts reads
+├── dist/registry/<target>/ # Generated: the registry items, <name>.json, and their index.json
 ├── preview/               # Generated: the static preview that `pnpm preview:build` writes
 └── preview-<framework>/   # Generated: one framework's static preview, from `pnpm preview:build:<framework>`
 ```
 
-`pnpm build` writes each target's tree to `dist/<target>`, and each `ui/<framework>` package builds from it. Never hand-edit `dist/`.
+`pnpm build` writes each target's tree to `dist/<target>`, and each `ui/<framework>` package builds from it. It also writes each styled component as a registry item, in shadcn's format, to `dist/registry/<target>`, and each package ships its target's items. Never hand-edit `dist/`.
 
 ## Commands
 
 ```bash
-pnpm build          # scripts/styleframe-types.ts, then unframework build and scripts/barrels.ts
+pnpm build          # scripts/styleframe-types.ts, then unframework build, scripts/barrels.ts and pnpm registry
+pnpm registry       # the registry items alone: unframework build with unframework.registry.config.ts, then scripts/registry.ts
 pnpm dev            # unframework preview: every example and component on every target
 pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
 pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, and the barrel split and the API report diff work
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, and each registry item holds everything its files import. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -102,6 +108,33 @@ One styled component composes all of a family's parts: [`src/components/input/`]
 
 Props types live in each family's `types.ts`, a plain module every output copies, since Vue's compiler can't read a props type from another component's file. A recipe's props are typed from [`src/recipes.ts`](./src/recipes.ts) with `Pick`, like `Pick<ButtonRecipeProps, "color" | "variant" | "size">`: Unframework passes `virtual:styleframe` through only for the recipe functions a `class` calls.
 
+## Shared positioning
+
+[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip uses it, and it's there for every overlay after it. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
+
+| Export                                        | What it does                                                                                                                                                                                                                                                                      |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it |
+| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), and `arrow`, the element that points at the reference                                                                                                                  |
+| `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                             |
+| `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                     |
+
+Call `startPosition` right after you show the element, since a hidden one has no size. The element has to be `position: fixed`, as one with `popover` is.
+
+The function writes the element's `left` and `top`, `data-side` with the side it's on after any flip, and the arrow's own `left` or `top`, so the arrow keeps pointing at the reference as the element slides. Your CSS draws the arrow on the edge `data-side` names, as the Tooltip's recipe does.
+
+Five rules come with it, and a build or a test fails without most of them:
+
+- **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
+- **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
+- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip keeps its own in [`layer.ts`](./src/components/tooltip/layer.ts).
+- **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
+- **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
+
+On Astro, a component's setup runs on the server only, so nothing calls the module there, and [`ui/astro`](../astro/AGENTS.md) leaves it out of its build.
+
+On React, `onBeforetoggle` in a template never fires unless the element renders with `popover`, and Unframework takes no `popover` in a template yet. Add the listener in `onMounted`, as [`ITooltipBase`](./src/components/tooltip/headless/ITooltipBase.uf.tsx) does.
+
 ## When you change a component
 
 1. Edit `src/components/<name>/**/*.uf.tsx`. If you changed a `*.styleframe.ts` file, run `node scripts/recipes.ts`.
@@ -129,7 +162,7 @@ Every component clears this:
 
 ## Pitfalls
 
-- **Don't edit `dist/`, `src/recipes.ts` or `.styleframe/`.** They're generated. `pnpm build` writes `.styleframe/` first, because `tsconfig.json` types `virtual:styleframe` only through it, so the sources type-check only after a build.
+- **Don't edit `dist/`, `dist-registry/`, `src/recipes.ts` or `.styleframe/`.** They're generated. `pnpm build` writes `.styleframe/` first, because `tsconfig.json` types `virtual:styleframe` only through it, so the sources type-check only after a build.
 - **A target difference is a failing test, not a flake.** Unframework compares every target with the reference, Vue. Fix the source, or record the difference in Unframework.
 - **Style through the Styleframe recipes and tokens**, with no hardcoded values, so every target and theme gets the same design.
 - **`virtual:styleframe` needs Styleframe's plugin in the consumer's Vite config.** The framework packages and `unframework.config.ts` set it up.

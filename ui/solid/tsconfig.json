@@ -5,5 +5,14 @@
 		"jsxImportSource": "solid-js",
 		"types": ["node"]
 	},
-	"include": ["src", "test", "*.styleframe.ts", ".styleframe/**/*.d.ts"]
+	"include": [
+		"src",
+		"test",
+		"*.styleframe.ts",
+		".styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`). It writes the declarations through TypeScript Go,
+		// which builds only files inside a project.
+		"../components/dist/solid/**/*.ts",
+		"../components/dist/solid/**/*.tsx"
+	]
 }

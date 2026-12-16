@@ -24,17 +24,17 @@ Here's the styled Field required, optional, disabled and invalid:
 
 ## At a glance
 
-| Aspect   | Field                                                                                 |
-| -------- | ------------------------------------------------------------------------------------- |
-| Styled   | [`IField`](/docs/components/field/styled), from `@inkline/<framework>`                |
-| Headless | [`IFieldBase`](/docs/components/field/headless), from `@inkline/<framework>/headless` |
-| Recipe   | [`useFieldRecipe()`](/docs/components/field/recipe), from `@inkline/theme`            |
-| Element  | `<div>` around a `<label>`, a hint `<p>`, the control and an error `<p>`              |
-| Keyboard | None of its own. The control keeps its keys                                           |
-| Controls | `text`, the default, `checkbox`, `switch`, `checkbox-group` and `radio-group`         |
-| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`, handed to the control too               |
-| States   | Required, disabled and invalid, each set on the control                               |
-| Standard | [Open Components Field](https://opencomponents.dev/docs/components/field)             |
+| Aspect   | Field                                                                         |
+| -------- | ----------------------------------------------------------------------------- |
+| Styled   | [`IField`](/docs/components/field/styled), which you copy into your project   |
+| Headless | [`IFieldBase`](/docs/components/field/headless), from `@inkline/<framework>`  |
+| Recipe   | [`useFieldRecipe()`](/docs/components/field/recipe), from `@inkline/theme`    |
+| Element  | `<div>` around a `<label>`, a hint `<p>`, the control and an error `<p>`      |
+| Keyboard | None of its own. The control keeps its keys                                   |
+| Controls | `text`, the default, `checkbox`, `switch`, `checkbox-group` and `radio-group` |
+| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`, handed to the control too       |
+| States   | Required, disabled and invalid, each set on the control                       |
+| Standard | [Open Components Field](https://opencomponents.dev/docs/components/field)     |
 
 ## How it fits together
 
@@ -52,7 +52,7 @@ The label, the hint and the error, in the order the control needs, with the ids 
 The classes that lay the parts out at each size and color the hint and the error. It has no markup, and it never styles the control.
 
 #styled
-The headless Field with the recipe's classes. It's the one you use as it comes.
+The headless Field with the recipe's classes. It's the one you copy into your project.
 ::
 
 The styled Field renders the headless Field with the recipe's classes for its

@@ -27,19 +27,19 @@ its text:
 
 ## At a glance
 
-| Aspect   | Textarea                                                                                                                                     |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Styled   | [`ITextarea`](/docs/components/textarea/styled), from `@inkline/<framework>`                                                                 |
-| Headless | [`ITextareaBase`, `ITextareaControlBase` and `ITextareaCountBase`](/docs/components/textarea/headless), from `@inkline/<framework>/headless` |
-| Recipe   | [`useTextareaRecipe()`](/docs/components/textarea/recipe), from `@inkline/theme`                                                             |
-| Element  | A native `<textarea>` inside a `<div>`, with a count after it when it has a `limit`                                                          |
-| Keyboard | The browser's own: `Enter` starts a new line, and `Tab` moves focus on                                                                       |
-| Variants | `default`, the default, `soft` and `ghost`                                                                                                   |
-| Colors   | `neutral`, the default, `light` and `dark`                                                                                                   |
-| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                                 |
-| Height   | 3 rows by default. People resize it on the block axis, or it grows with its text up to `maxRows`                                             |
-| States   | Disabled, read-only, invalid and over its limit                                                                                              |
-| Standard | [Open Components Textarea](https://opencomponents.dev/docs/components/textarea)                                                              |
+| Aspect   | Textarea                                                                                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Styled   | [`ITextarea`](/docs/components/textarea/styled), which you copy into your project                                                   |
+| Headless | [`ITextareaBase`, `ITextareaControlBase` and `ITextareaCountBase`](/docs/components/textarea/headless), from `@inkline/<framework>` |
+| Recipe   | [`useTextareaRecipe()`](/docs/components/textarea/recipe), from `@inkline/theme`                                                    |
+| Element  | A native `<textarea>` inside a `<div>`, with a count after it when it has a `limit`                                                 |
+| Keyboard | The browser's own: `Enter` starts a new line, and `Tab` moves focus on                                                              |
+| Variants | `default`, the default, `soft` and `ghost`                                                                                          |
+| Colors   | `neutral`, the default, `light` and `dark`                                                                                          |
+| Sizes    | `xs`, `sm`, `md`, the default, `lg` and `xl`                                                                                        |
+| Height   | 3 rows by default. People resize it on the block axis, or it grows with its text up to `maxRows`                                    |
+| States   | Disabled, read-only, invalid and over its limit                                                                                     |
+| Standard | [Open Components Textarea](https://opencomponents.dev/docs/components/textarea)                                                     |
 
 ## How it fits together
 
@@ -56,7 +56,7 @@ A native textarea with its states, its ARIA, its growing and its count. It has n
 The classes of every color, variant and size, with each state styled. It has no markup.
 
 #styled
-The headless Textarea with the recipe's classes. It's the one you use as it comes.
+The headless Textarea with the recipe's classes. It's the one you copy into your project.
 ::
 
 The headless Textarea is three parts: a `<div>` that holds the others, the

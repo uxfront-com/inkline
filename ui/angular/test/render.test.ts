@@ -5,10 +5,9 @@ import { bootstrapApplication } from "@angular/platform-browser";
 import { provideServerRendering, renderApplication } from "@angular/platform-server";
 import { expect, it } from "vitest";
 
-// The bundles ship no declarations of their own, so they're typed here.
-const { IButton }: { IButton: Type<unknown> } = await import("../dist/fesm2022/index.mjs");
-const { IButtonBase }: { IButtonBase: Type<unknown> } =
-	await import("../dist/fesm2022/headless.mjs");
+// The bundles are loaded by their file paths, so they're typed here.
+const { IButton }: { IButton: Type<unknown> } = await import("../dist/fesm2022/styled.mjs");
+const { IButtonBase }: { IButtonBase: Type<unknown> } = await import("../dist/fesm2022/index.mjs");
 
 // Server-renders a styled and a headless component from the built package, with a static input
 // and a bound one. A component the Angular compiler skipped renders its markup with neither.

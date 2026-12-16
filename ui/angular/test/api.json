@@ -1,27 +1,17 @@
 {
   "entries": {
     ".": [
-      "IBadge",
-      "IButton",
-      "ICheckbox",
-      "ICheckboxGroup",
-      "ICheckboxGroupItem",
-      "IField",
-      "IFieldGroup",
-      "IHamburgerMenu",
-      "IInput",
-      "IRadioGroup",
-      "ISpinner",
-      "ISwitch",
-      "ITextarea"
-    ],
-    "./headless": [
       "IBadgeBase",
       "IButtonBase",
+      "IButtonBaseLeading",
+      "IButtonBaseSpinner",
+      "IButtonBaseTrailing",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "ICheckboxGroupBaseOptions",
       "IFieldBase",
+      "IFieldBaseDefault",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
       "IInputBase",
@@ -37,7 +27,31 @@
       "ISwitchLabelBase",
       "ITextareaBase",
       "ITextareaControlBase",
-      "ITextareaCountBase"
+      "ITextareaCountBase",
+      "ITooltipBase",
+      "ITooltipBasePointer"
+    ],
+    "./styled": [
+      "IBadge",
+      "IButton",
+      "IButtonLeading",
+      "IButtonTrailing",
+      "ICheckbox",
+      "ICheckboxGroup",
+      "ICheckboxGroupItem",
+      "IField",
+      "IFieldDefault",
+      "IFieldGroup",
+      "IHamburgerMenu",
+      "IInput",
+      "IInputActions",
+      "IInputLeading",
+      "IInputTrailing",
+      "IRadioGroup",
+      "ISpinner",
+      "ISwitch",
+      "ITextarea",
+      "ITooltip"
     ]
   },
   "components": {
@@ -801,6 +815,111 @@
       "models": [],
       "events": [],
       "attributes": true
+    },
+    "ITooltip": {
+      "selectors": [
+        "uf-i-tooltip"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "color",
+        "delay",
+        "label",
+        "placement",
+        "size",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITooltipBase": {
+      "selectors": [
+        "uf-i-tooltip-base"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "delay",
+        "label",
+        "placement",
+        "style",
+        "trigger",
+        "type",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    }
+  },
+  "directives": {
+    "IButtonBaseLeading": {
+      "selectors": [
+        "ng-template[ufIButtonBaseLeading]"
+      ]
+    },
+    "IButtonBaseSpinner": {
+      "selectors": [
+        "ng-template[ufIButtonBaseSpinner]"
+      ]
+    },
+    "IButtonBaseTrailing": {
+      "selectors": [
+        "ng-template[ufIButtonBaseTrailing]"
+      ]
+    },
+    "IButtonLeading": {
+      "selectors": [
+        "ng-template[ufIButtonLeading]"
+      ]
+    },
+    "IButtonTrailing": {
+      "selectors": [
+        "ng-template[ufIButtonTrailing]"
+      ]
+    },
+    "ICheckboxGroupBaseOptions": {
+      "selectors": [
+        "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IFieldBaseDefault": {
+      "selectors": [
+        "ng-template[ufIFieldBaseDefault]"
+      ]
+    },
+    "IFieldDefault": {
+      "selectors": [
+        "ng-template[ufIFieldDefault]"
+      ]
+    },
+    "IInputActions": {
+      "selectors": [
+        "ng-template[ufIInputActions]"
+      ]
+    },
+    "IInputLeading": {
+      "selectors": [
+        "ng-template[ufIInputLeading]"
+      ]
+    },
+    "IInputTrailing": {
+      "selectors": [
+        "ng-template[ufIInputTrailing]"
+      ]
+    },
+    "ITooltipBasePointer": {
+      "selectors": [
+        "ng-template[ufITooltipBasePointer]"
+      ]
     }
   }
 }
