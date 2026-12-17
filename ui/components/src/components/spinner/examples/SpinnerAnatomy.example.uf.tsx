@@ -7,7 +7,7 @@ import ISpinner from "../styled/ISpinner.uf.tsx";
 // its top and bottom, so the lines end on its parts: the container's at the outline, `3px` out and
 // `1px` wide, the track's at the bottom of its stroke, `0.1875rem` above the `<svg>`'s bottom, and
 // the indicator's at the outside of its stroke halfway along it, `7.72rem` from the stage's left and
-// `4.51rem` from its top.
+// `4.51rem` from its top. The spinner doesn't mirror in RTL, so the indicator's marker keeps `_left`.
 /**
  * The parts of a large spinner, drawn still.
  *
@@ -28,7 +28,7 @@ export default function SpinnerAnatomy() {
 				<span
 					aria-hidden="true"
 					data-anatomy="1"
-					class="_position:absolute _top:[50%] _left:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+					class="_position:absolute _top:[50%] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 				>
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						1
@@ -38,9 +38,9 @@ export default function SpinnerAnatomy() {
 				<span
 					aria-hidden="true"
 					data-anatomy="2"
-					class="_position:absolute _bottom:[0.5rem] _left:[50%] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
+					class="_position:absolute _bottom:[0.5rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
 				>
-					<span class="_width:[0] _height:[1.9375rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[0] _height:[1.9375rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						2
 					</span>
@@ -53,7 +53,7 @@ export default function SpinnerAnatomy() {
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						3
 					</span>
-					<span class="_width:[0] _height:[2.76rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[0] _height:[2.76rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 				</span>
 			</div>
 		</div>
