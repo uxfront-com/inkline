@@ -2,7 +2,7 @@ import "virtual:styleframe.css";
 import IButton from "../../button/styled/IButton.uf.tsx";
 import IPopover from "../styled/IPopover.uf.tsx";
 
-// Room on every side, so each popover opens on its own in a small frame too.
+// Two by two, with room on every side, so each popover opens on its own in a small frame too.
 /**
  * A popover on each side of its button. `start` and `end` follow the reading direction, and each flips
  * to the opposite side when there's no room, or goes below or above on a narrow screen.
@@ -11,7 +11,7 @@ import IPopover from "../styled/IPopover.uf.tsx";
  */
 export default function PopoverPlacement() {
 	return (
-		<div class="_display:flex _flex-wrap:wrap _justify-content:center _gap:sm _padding-y:[8rem]">
+		<div class="_display:grid _grid-template-columns:[repeat(2,max-content)] _justify-content:center _gap:sm _padding-y:[8rem]">
 			<IButton popovertarget="top" ariaHaspopup="dialog" variant="outline" label="Top" />
 			<IPopover id="top" title="Top" placement="top">
 				<p class="_margin:0">It opens above the button.</p>
