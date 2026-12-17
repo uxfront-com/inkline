@@ -110,30 +110,32 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## Shared positioning
 
-[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip uses it, and it's there for every overlay after it. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
+[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip and the Popover use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
 
 | Export                                        | What it does                                                                                                                                                                                                                                                                      |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it |
-| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), and `arrow`, the element that points at the reference                                                                                                                  |
+| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), `arrow`, the element that points at the reference, and `fitHeight` (`false`), for an overlay whose content scrolls                                                     |
 | `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                             |
 | `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                     |
 
 Call `startPosition` right after you show the element, since a hidden one has no size. The element has to be `position: fixed`, as one with `popover` is.
 
-The function writes the element's `left` and `top`, `data-side` with the side it's on after any flip, and the arrow's own `left` or `top`, so the arrow keeps pointing at the reference as the element slides. Your CSS draws the arrow on the edge `data-side` names, as the Tooltip's recipe does.
+The function writes the element's `left` and `top`, `data-side` with the side it's on after any flip, and the arrow's own `left` or `top`, so the arrow keeps pointing at the reference as the element slides. Your CSS draws the arrow on the edge `data-side` names, as the Tooltip's and the Popover's recipes do.
+
+With `fitHeight`, the element is never taller than the room on its side, and grows back once there's more. When no side fits it, it opens above or below, wherever there's more room. Your CSS scrolls its body, as the Popover's recipe does, and the element keeps what people had scrolled to each time it's placed. The Tooltip leaves it off.
 
 Five rules come with it, and a build or a test fails without most of them:
 
 - **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
 - **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
-- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip keeps its own in [`layer.ts`](./src/components/tooltip/layer.ts).
+- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip and the Popover each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
 - **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
 - **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
 
 On Astro, a component's setup runs on the server only, so nothing calls the module there, and [`ui/astro`](../astro/AGENTS.md) leaves it out of its build.
 
-On React, `onBeforetoggle` in a template never fires unless the element renders with `popover`, and Unframework takes no `popover` in a template yet. Add the listener in `onMounted`, as [`ITooltipBase`](./src/components/tooltip/headless/ITooltipBase.uf.tsx) does.
+On React, `onBeforetoggle` and `onToggle` in a template never fire unless the element renders with `popover`. [`IPopoverBase`](./src/components/popover/headless/IPopoverBase.uf.tsx) renders it, so its `onToggle` is in the template. [`ITooltipBase`](./src/components/tooltip/headless/ITooltipBase.uf.tsx) sets `popover` from a script, so it adds its listener in `onMounted`.
 
 ## When you change a component
 
