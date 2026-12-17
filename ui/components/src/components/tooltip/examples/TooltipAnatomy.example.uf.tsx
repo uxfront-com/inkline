@@ -14,6 +14,10 @@ import ITooltip from "../styled/ITooltip.uf.tsx";
 // padding and its border. It sits 8px above the button. The stage leaves `3rem` over it, for the
 // second marker, so it doesn't flip. A bracket value can't hold a `+`, so a sum is written as a
 // difference, and subtracting a negative length adds it.
+//
+// The arrow's line has the gap to itself. The offset's bracket is 10px tall, the gap and the 1px border
+// on each side of it, so it carries the two edges it measures out to its dot. It's drawn behind the
+// button, in the stage's own `z-index`, and shows only past the boxes.
 /**
  * The parts of a large tooltip that's open above its button.
  *
@@ -50,7 +54,7 @@ export default function TooltipAnatomy() {
 		<div
 			ref={stage}
 			inert
-			class="_position:relative _display:flex _justify-content:center _width:[18rem] _padding-top:[calc(1.5em_-_(-10px_-_4rem))] _padding-bottom:[3rem] _font-size:md"
+			class="_position:relative _z-index:[0] _display:flex _justify-content:center _width:[18rem] _padding-top:[calc(1.5em_-_(-10px_-_4rem))] _padding-bottom:[3rem] _font-size:md"
 		>
 			<IButton
 				id="anatomy"
@@ -83,10 +87,9 @@ export default function TooltipAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="3"
-				class="_position:absolute _top:[calc(1.5em_-_(-6px_-_4rem))] _margin-top:[-0.625rem] _right:[0.5rem] _left:[calc(50%_-_-1rem)] _display:flex _align-items:center"
+				class="_position:absolute _z-index:[-1] _top:[calc(1.5em_-_(-6px_-_4rem))] _margin-top:[-0.625rem] _right:[0.5rem] _left:[calc(50%_-_-2rem)] _display:flex _align-items:center"
 			>
-				<span class="_width:[0] _height:[8px] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
-				<span class="_flex-grow:[1] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_flex-grow:[1] _height:[10px] _border-width:[1px] _border-left-width:[0] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					3
 				</span>
