@@ -1,6 +1,19 @@
 import { createUseRecipe } from "@styleframe/theme";
 
 /**
+ * The card's padding and the gap between its parts at each size, in `@spacing`,
+ * as the header, body and footer recipes have them.
+ */
+const partSpacings = {
+	sm: { padding: 0.75, gap: 0.5 },
+	md: { padding: 1, gap: 0.75 },
+	lg: { padding: 1.25, gap: 1 },
+};
+
+/** The eyebrow and the footer are the text color at 75%, which keeps 4.5:1 on every look. */
+const CARD_QUIET_TEXT = "color-mix(in srgb, currentColor 75%, transparent)";
+
+/**
  * Card container recipe.
  * Supports color (light, dark, neutral), variant, and size axes.
  *
@@ -8,6 +21,12 @@ import { createUseRecipe } from "@styleframe/theme";
  * and the card shows the hover and focus states of that link. Those states
  * read the link through `:has()`, which is a raw CSS selector rather than a
  * registered modifier, so they are declared via the `setup` callback.
+ *
+ * It also styles the parts inside it by their `data-slot`, as `ICard` renders
+ * them: the `header` with its `heading` and `eyebrow`, then the `media`, the
+ * `body`, the `actions` and the `footer`, padded by the card's own `data-size`.
+ * For markup of your own without those attributes, there are the header,
+ * media, body and footer recipes.
  */
 export const useCardRecipe = createUseRecipe(
 	"card",
@@ -180,8 +199,11 @@ export const useCardRecipe = createUseRecipe(
 		const { selector } = s;
 
 		const heading = ":is(h1, h2, h3, h4, h5, h6)";
-		const headerLink = `> .card-header ${heading} a[href]`;
+		const header = ':is(.card-header, [data-slot="header"])';
+		const headerLink = `> ${header} ${heading} a[href]`;
 		const interactive = ":is(a[href], button, input, select, textarea, summary, [tabindex])";
+		const parts =
+			':is(.card-media, .card-body, .card-footer, [data-slot="media"], [data-slot="body"], [data-slot="actions"], [data-slot="footer"])';
 
 		// The link in the heading stretches over the card with a pseudo-element,
 		// so pressing anywhere on the card follows it, while its name stays the
@@ -210,7 +232,7 @@ export const useCardRecipe = createUseRecipe(
 		// `:where()` keeps this at zero specificity, so a recipe or utility class
 		// that positions the element itself, like the slider thumb's, still wins.
 		selector(
-			`:where(.card > :is(.card-media, .card-body, .card-footer) ${interactive}, .card > .card-header ${interactive}:not(${heading} *))`,
+			`:where(.card > ${parts} ${interactive}, .card > ${header} ${interactive}:not(${heading} *))`,
 			{
 				position: "relative",
 				zIndex: "1",
@@ -256,6 +278,83 @@ export const useCardRecipe = createUseRecipe(
 			"@media (forced-colors: active)": {
 				outlineColor: "Highlight",
 			},
+		});
+
+		// The parts `ICard` renders, by their `data-slot`. None has a line of its
+		// own, and no height is fixed, so the card grows with its text.
+		const slot = (name: string) => `.card > [data-slot="${name}"]`;
+		for (const [size, { padding, gap }] of Object.entries(partSpacings)) {
+			// `md` is the default, for a card with no `data-size`.
+			const card = size === "md" ? ".card" : `.card[data-size="${size}"]`;
+			selector(`${card}:has(> [data-slot="header"])`, {
+				gap: `calc(@spacing * ${gap})`,
+				padding: `calc(@spacing * ${padding})`,
+			});
+			// The media runs edge to edge at the top, with its corners inside the
+			// card's border.
+			selector(`${card} > [data-slot="media"]`, {
+				marginBlockStart: `calc(@spacing * -${padding})`,
+				marginInline: `calc(@spacing * -${padding})`,
+				borderStartStartRadius: `calc(@border-radius.${size} - 1px)`,
+				borderStartEndRadius: `calc(@border-radius.${size} - 1px)`,
+			});
+		}
+		selector(slot("header"), {
+			display: "flex",
+			flexDirection: "column",
+			gap: "calc(@spacing * 0.25)",
+		});
+		// The body takes the spare height, so actions and footers line up across a
+		// row of cards of one height. A card without a body gives it to its header.
+		selector(`${slot("body")}, .card:not(:has(> [data-slot="body"])) > [data-slot="header"]`, {
+			flexGrow: "1",
+		});
+		selector(`${slot("header")} > [data-slot="heading"]`, {
+			margin: "0",
+			color: "inherit",
+			fontSize: "@font-size.md",
+			fontWeight: "@font-weight.semibold",
+			lineHeight: "@line-height.snug",
+		});
+		// Shown above the heading, while screen readers read it after the heading.
+		selector(`${slot("header")} > [data-slot="eyebrow"]`, {
+			order: "-1",
+			margin: "0",
+			color: CARD_QUIET_TEXT,
+			fontSize: "@font-size.xs",
+			fontWeight: "@font-weight.medium",
+		});
+		// Shown at the top, while it comes after the heading in the DOM. Its
+		// aspect ratio holds its space while the image loads.
+		selector(slot("media"), {
+			order: "-1",
+			overflow: "hidden",
+			aspectRatio: "16 / 9",
+			background: "color-mix(in srgb, currentColor 8%, transparent)",
+		});
+		selector(`${slot("media")} > :is(img, picture, video, svg)`, {
+			display: "block",
+			width: "100%",
+			height: "100%",
+			objectFit: "cover",
+		});
+		selector(slot("body"), {
+			display: "flex",
+			flexDirection: "column",
+			gap: "calc(@spacing * 0.5)",
+		});
+		selector(`${slot("body")} > *`, {
+			margin: "0",
+		});
+		selector(slot("actions"), {
+			display: "flex",
+			flexWrap: "wrap",
+			alignItems: "center",
+			gap: "calc(@spacing * 0.5)",
+		});
+		selector(slot("footer"), {
+			color: CARD_QUIET_TEXT,
+			fontSize: "@font-size.xs",
 		});
 	},
 );

@@ -6,6 +6,20 @@ import { useCardRecipe } from "./index";
 function createInstance({ focus = true } = {}) {
 	const s = styleframe();
 	s.variable("color.primary", "#007a99");
+	// What the parts' rules read.
+	for (const [name, value] of [
+		["spacing", "1rem"],
+		["font-size.xs", "0.75rem"],
+		["font-size.md", "1rem"],
+		["font-weight.medium", "500"],
+		["font-weight.semibold", "600"],
+		["line-height.snug", "1.375"],
+		["border-radius.sm", "0.25rem"],
+		["border-radius.md", "0.5rem"],
+		["border-radius.lg", "0.75rem"],
+	]) {
+		s.variable(name!, value!);
+	}
 	if (focus) {
 		s.variable("color.focus", "@color.primary");
 	}
@@ -55,7 +69,8 @@ type Rule = {
 };
 
 const heading = ":is(h1, h2, h3, h4, h5, h6)";
-const headerLink = `> .card-header ${heading} a[href]`;
+const header = ':is(.card-header, [data-slot="header"])';
+const headerLink = `> ${header} ${heading} a[href]`;
 
 function findSelector(s: ReturnType<typeof createInstance>, query: string) {
 	const rule = s.root.children.find(
@@ -153,7 +168,7 @@ describe("useCardRecipe", () => {
 			// element itself, like the slider thumb's, still wins.
 			const actions = findSelector(
 				s,
-				`:where(.card > :is(.card-media, .card-body, .card-footer) ${interactive}, .card > .card-header ${interactive}:not(${heading} *))`,
+				`:where(.card > :is(.card-media, .card-body, .card-footer, [data-slot="media"], [data-slot="body"], [data-slot="actions"], [data-slot="footer"]) ${interactive}, .card > ${header} ${interactive}:not(${heading} *))`,
 			);
 			expect(actions.declarations).toEqual({
 				position: "relative",
@@ -271,6 +286,127 @@ describe("useCardRecipe", () => {
 			expect(
 				findChild(hover, "at-rule", "(hover: hover) and (prefers-contrast: more)")?.declarations,
 			).toEqual({ borderColor: "currentColor" });
+		});
+	});
+
+	describe("the parts ICard renders, by data-slot", () => {
+		const slot = (name: string) => `.card > [data-slot="${name}"]`;
+		/** A declaration's value as written, with its token references. */
+		const text = (value: unknown): string => {
+			if (typeof value === "string") return value;
+			if (Array.isArray(value)) return value.map(text).join("");
+			const node = value as { type: string; name?: string; value?: unknown };
+			return node.type === "reference" ? `@${node.name}` : text(node.value);
+		};
+		/** Every declaration the rules with this exact selector make, as written. */
+		const declarations = (s: ReturnType<typeof createInstance>, query: string) => {
+			const rules = s.root.children.filter(
+				(child) => child.type === "selector" && (child as Rule).query === query,
+			) as Array<Rule>;
+			expect(rules.length, query).toBeGreaterThan(0);
+			return Object.fromEntries(
+				rules.flatMap((rule) =>
+					Object.entries(rule.declarations).map(([key, value]) => [key, text(value)]),
+				),
+			);
+		};
+
+		it("card/stretched-link and card/actions-above match the data-slot parts as well as the classes", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			findSelector(s, `.card > :is(.card-header, [data-slot="header"]) ${heading} a[href]`);
+			const lift = s.root.children.find(
+				(child) =>
+					child.type === "selector" && (child as Rule).query?.startsWith(":where(.card > "),
+			) as Rule;
+			for (const part of ["media", "body", "actions", "footer"]) {
+				expect(lift.query).toContain(`[data-slot="${part}"]`);
+			}
+			// The eyebrow is in the header, outside the heading.
+			expect(lift.query).toContain(`.card > ${header} `);
+		});
+
+		it("card/heading-first shows the media and the eyebrow above the heading with order alone", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			expect(declarations(s, slot("media")).order).toBe("-1");
+			expect(declarations(s, `${slot("header")} > [data-slot="eyebrow"]`).order).toBe("-1");
+		});
+
+		it("card/media-ratio keeps the media's space with a 16 / 9 aspect ratio", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			expect(declarations(s, slot("media")).aspectRatio).toBe("16 / 9");
+		});
+
+		it("card/resizable gives no part a fixed height, and the body the spare one", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			const rules = s.root.children.filter(
+				(child) => child.type === "selector" && (child as Rule).query?.includes("[data-slot="),
+			) as Array<Rule>;
+			for (const rule of rules) {
+				// Only the media's picture fills the box its aspect ratio holds.
+				for (const property of ["height", "maxHeight", "minHeight"]) {
+					expect(text(rule.declarations[property] ?? ""), rule.query).toMatch(/^(100%)?$/);
+				}
+			}
+			expect(
+				declarations(
+					s,
+					`${slot("body")}, .card:not(:has(> [data-slot="body"])) > [data-slot="header"]`,
+				),
+			).toEqual({ flexGrow: "1" });
+		});
+
+		it("draws no line on any part, as the standard asks", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			const rules = s.root.children.filter(
+				(child) => child.type === "selector" && (child as Rule).query?.includes("[data-slot="),
+			) as Array<Rule>;
+			for (const rule of rules) {
+				for (const property of Object.keys(rule.declarations)) {
+					expect(property, rule.query).not.toMatch(/^border(?!.*Radius)/);
+				}
+			}
+		});
+
+		it("pads the card and spaces its parts by data-size, md with none", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			expect(declarations(s, '.card:has(> [data-slot="header"])')).toEqual({
+				gap: "calc(@spacing * 0.75)",
+				padding: "calc(@spacing * 1)",
+			});
+			expect(declarations(s, '.card[data-size="sm"]:has(> [data-slot="header"])')).toEqual({
+				gap: "calc(@spacing * 0.5)",
+				padding: "calc(@spacing * 0.75)",
+			});
+			expect(declarations(s, '.card[data-size="lg"] > [data-slot="media"]')).toMatchObject({
+				marginBlockStart: "calc(@spacing * -1.25)",
+				marginInline: "calc(@spacing * -1.25)",
+			});
+		});
+
+		it("card/mirrors-in-rtl uses logical properties only", () => {
+			const s = createInstance();
+			useCardRecipe(s);
+
+			const rules = s.root.children.filter(
+				(child) => child.type === "selector" && (child as Rule).query?.includes("[data-slot="),
+			) as Array<Rule>;
+			for (const rule of rules) {
+				for (const property of Object.keys(rule.declarations)) {
+					expect(property, rule.query).not.toMatch(/Left|Right|Top|Bottom/);
+				}
+			}
 		});
 	});
 

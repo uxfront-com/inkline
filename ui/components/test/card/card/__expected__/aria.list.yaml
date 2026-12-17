@@ -1,0 +1,20 @@
+- button "Before"
+- list:
+  - listitem:
+    - article:
+      - heading "Analytical Engine" [level=3]:
+        - link "Analytical Engine":
+          - /url: "#analytical-engine"
+      - paragraph: A general-purpose mechanical computer.
+  - listitem:
+    - article:
+      - heading "Difference Engine" [level=3]:
+        - link "Difference Engine":
+          - /url: "#difference-engine"
+      - paragraph: A machine for working out tables of numbers.
+  - listitem:
+    - article:
+      - heading "Note G" [level=3]:
+        - link "Note G":
+          - /url: "#note-g"
+      - paragraph: Ada Lovelace's program.
