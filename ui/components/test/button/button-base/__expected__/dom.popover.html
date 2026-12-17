@@ -1,0 +1,19 @@
+<div>
+  <button aria-haspopup="dialog" popovertarget="panel" type="button">
+    <span data-slot="label">
+      "Open"
+    </span>
+  </button>
+  <a href="/docs">
+    <span data-slot="label">
+      "Docs"
+    </span>
+  </a>
+  <div id="panel" popover="auto">
+    <button popovertarget="panel" popovertargetaction="hide" type="button">
+      <span data-slot="label">
+        "Close"
+      </span>
+    </button>
+  </div>
+</div>

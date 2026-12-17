@@ -42,6 +42,14 @@ export interface ButtonBaseProps extends Pick<ButtonRecipeProps, "color" | "vari
 	ariaHaspopup?: "true" | "menu" | "listbox" | "tree" | "grid" | "dialog";
 	/** Id of the element the button controls, exposed as `aria-controls`. */
 	ariaControls?: string;
+	/**
+	 * Id of the element with a `popover` attribute, like a Popover, that a press on the button opens or
+	 * closes. The browser does it, so it works before any script loads. A link opens none, so it renders
+	 * none.
+	 */
+	popovertarget?: string;
+	/** What a press does to the `popovertarget` element. Unset, it toggles it. A link renders none. */
+	popovertargetaction?: "toggle" | "show" | "hide";
 }
 
 export interface ButtonProps extends ButtonBaseProps {

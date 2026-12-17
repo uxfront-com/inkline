@@ -318,5 +318,54 @@ export const usePopoverArrowRecipe = createUseRecipe(
 			top: "calc(50% - @popover.arrow.size - 1px)",
 			insetInlineEnd: "100%",
 		});
+
+		// On the side a script gives it with `data-side`, after any flip. The sides
+		// are physical, so each shorthand also clears the logical sides that
+		// `placement` sets, which a flip or RTL leaves on the wrong edge.
+		const outer = "calc(@popover.arrow.size + 1px)";
+		const inner = "@popover.arrow.size";
+		const back = "calc(@popover.arrow.size * -1)";
+		const backOverBorder = "calc(@popover.arrow.size * -1 - 1px)";
+		const sides = {
+			top: {
+				inset: "100% auto auto auto",
+				width: (size: string) => `${size} ${size} 0 ${size}`,
+				color: "currentColor transparent transparent transparent",
+				innerInset: `${backOverBorder} auto auto ${back}`,
+			},
+			bottom: {
+				inset: "auto auto 100% auto",
+				width: (size: string) => `0 ${size} ${size} ${size}`,
+				color: "transparent transparent currentColor transparent",
+				innerInset: `1px auto auto ${back}`,
+			},
+			left: {
+				inset: "auto auto auto 100%",
+				width: (size: string) => `${size} 0 ${size} ${size}`,
+				color: "transparent transparent transparent currentColor",
+				innerInset: `${back} auto auto ${backOverBorder}`,
+			},
+			right: {
+				inset: "auto 100% auto auto",
+				width: (size: string) => `${size} ${size} ${size} 0`,
+				color: "transparent currentColor transparent transparent",
+				innerInset: `${back} auto auto 1px`,
+			},
+		};
+		for (const [side, { inset, width, color, innerInset }] of Object.entries(sides)) {
+			const arrow = `.popover[popover][data-side="${side}"] > .popover-arrow`;
+			selector(arrow, {
+				inset,
+				borderStyle: "solid",
+				borderWidth: width(outer),
+				borderColor: color,
+			});
+			selector(`${arrow}:after`, {
+				inset: innerInset,
+				borderStyle: "solid",
+				borderWidth: width(inner),
+				borderColor: color,
+			});
+		}
 	},
 );

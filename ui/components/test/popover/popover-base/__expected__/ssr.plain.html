@@ -1,0 +1,27 @@
+<div style="padding: 200px 400px;">
+  <button aria-haspopup="dialog" id="trigger" popovertarget="filters" type="button">
+    "Filters"
+  </button>
+  <div aria-labelledby="filters-title" data-placement="top" data-state="closed" id="filters" popover="auto" role="dialog">
+    <div data-slot="header">
+      <p data-slot="title" id="filters-title">
+        "Filters"
+      </p>
+      <button data-icon-only="" data-slot="close" popovertarget="filters" popovertargetaction="hide" type="button">
+        <span aria-hidden="true" data-slot="leading">
+          <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </span>
+        <span data-slot="label">
+          "Done"
+        </span>
+      </button>
+    </div>
+    <div data-slot="body">
+      <p>
+        "Only text."
+      </p>
+    </div>
+  </div>
+</div>

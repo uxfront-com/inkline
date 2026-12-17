@@ -40,6 +40,7 @@ export default defineConfig({
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/field/examples/**",
+				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 			],
 			rules: {

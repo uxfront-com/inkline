@@ -1,0 +1,53 @@
+{
+	"description": "The styled popover beside its Button, with each option, a second trigger, a popover inside it, and a Tooltip in it inside a dialog.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"options": {
+			"props": {
+				"placement": "end",
+				"arrow": false,
+				"closeLabel": "Done",
+				"color": "dark",
+				"variant": "soft",
+				"size": "lg"
+			}
+		},
+		"text": {
+			"props": {
+				"scenario": "text"
+			}
+		},
+		"marked": {
+			"props": {
+				"scenario": "marked"
+			}
+		},
+		"attributes": {
+			"props": {
+				"scenario": "attributes"
+			}
+		},
+		"pair": {
+			"props": {
+				"scenario": "pair"
+			}
+		},
+		"nested": {
+			"props": {
+				"scenario": "nested"
+			}
+		},
+		"dialog": {
+			"props": {
+				"scenario": "dialog"
+			}
+		},
+		"tall": {
+			"props": {
+				"scenario": "tall"
+			}
+		}
+	}
+}

@@ -177,6 +177,24 @@ export const usePopoverHeaderRecipe = createUseRecipe(
 		s.selector(".popover-arrow:first-child + .popover-header", {
 			borderTopColor: "transparent",
 		});
+		// The dark theme's border utilities are as specific as the rules above and
+		// come later, so inside a popover each rule is one class stronger.
+		for (const first of [
+			".popover-header:first-child",
+			".popover-arrow:first-child + .popover-header",
+		]) {
+			s.selector(`.popover > ${first}`, { borderTopColor: "transparent" });
+		}
+		s.selector(".popover > .popover-header:last-child", {
+			borderBottomColor: "transparent",
+		});
+		// The title wraps in the space the close button leaves, at the header's end.
+		s.selector('.popover-header > [data-slot="title"]', {
+			flexGrow: "1",
+			minWidth: "0",
+			margin: "0",
+			fontWeight: "@font-weight.semibold",
+		});
 		s.selector(".popover-header:last-child", {
 			borderBottomColor: "transparent",
 		});
