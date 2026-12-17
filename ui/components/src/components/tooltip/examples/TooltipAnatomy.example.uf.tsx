@@ -65,9 +65,9 @@ export default function TooltipAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="1"
-				class="_position:absolute _bottom:[0.5rem] _left:[50%] _margin-left:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
+				class="_position:absolute _bottom:[0.5rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
 			>
-				<span class="_width:[0] _height:[1.25rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[0] _height:[1.25rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					1
 				</span>
@@ -75,17 +75,17 @@ export default function TooltipAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="2"
-				class="_position:absolute _top:[0.5rem] _left:[50%] _margin-left:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
+				class="_position:absolute _top:[0.5rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					2
 				</span>
-				<span class="_width:[0] _height:[1.25rem] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[0] _height:[1.25rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 			</span>
 			<span
 				aria-hidden="true"
 				data-anatomy="3"
-				class="_position:absolute _top:[calc(1.5em_-_(-6px_-_4rem))] _margin-top:[-0.625rem] _left:[calc(50%_-_3.5em_-_21px_-_1.25rem)] _right:[calc(50%_-_-2px)] _display:flex _align-items:center"
+				class="_position:absolute _top:[calc(1.5em_-_(-6px_-_4rem))] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_3.5em_-_21px_-_1.25rem)] _inset-inline-end:[calc(50%_-_-2px)] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					3

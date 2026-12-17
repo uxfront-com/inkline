@@ -128,7 +128,17 @@ Focusing the control on load would take focus from the page. Draw the focus ring
 
 The doc comment lists the parts one per line, as ` * 1. **Name** — description`, numbered as the markers and before `@category`. Open Components copies that list, so the names and the order live here. `pnpm test:recipes` checks that every styled component has an anatomy example, or a reason in `NO_ANATOMY` in `ui/components/scripts/examples.test.ts`. It also checks that the list and the markers both count from 1 to n.
 
-Font sizes grow with the viewport, and a part's place moves with its lines of text. Set the stage's font size to the component's, and place a marker by a line of text in `em`: a line is `1.5em` tall. Two Styleframe gaps catch people out here:
+Font sizes grow with the viewport, and a part's place moves with its lines of text. Set the stage's font size to the component's, and place a marker by a line of text in `em`: a line is `1.5em` tall.
+
+A component mirrors in a right-to-left language, so place everything you draw over it by its start and its end:
+
+- Use `_inset-inline-start`, `_inset-inline-end`, `_margin-inline-start` and `_margin-inline-end`, never `_left`, `_right`, `_margin-left` or `_margin-right`. That goes for the markers, the drawn focus ring and the dashed outlines.
+- Draw a vertical line with `_border-inline-start-width`, and leave a bracket's open side to `_border-inline-end-width`.
+- A physical side is right only where the part, or the drawing inside it, doesn't mirror. The Spinner's indicator starts at the top right in both directions, so its marker keeps `_left`. The check in a Checkbox doesn't mirror either, but its box does. Put that marker over the box with `_inset-inline-start`, then move it to the check with `_margin-left` and the opposite `_margin-right`. Only one of the two margins applies in each direction.
+
+`pnpm test:recipes` fails on any class in an anatomy example that names a left or a right side, and lists the file and the classes. A marker that needs one goes in `PHYSICAL_MARKERS` in `ui/components/scripts/examples.test.ts`, with its reason. The check reads the source, so it can't tell whether a line ends on its part. Open the example with `dir="rtl"` on the page, at 700px and 320px wide, and compare each marker with the list.
+
+Two Styleframe gaps catch people out here:
 
 - A `+` in a bracket value isn't escaped in the class's selector, and `_top:[calc(1rem_+_2px)]` never matches. Write the sum out, as a difference, or as a margin added to the offset.
 - The `_translate-x` and `_translate-y` utilities set a `transform` that reads variables nothing defines. They do nothing, so center a marker with a negative margin of half its dot.

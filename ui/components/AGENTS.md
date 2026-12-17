@@ -82,7 +82,7 @@ The parts are the root, each `data-slot` the component renders in that state, an
 
 The doc comment lists the parts one per line, as ` * 1. **Name** — description`, numbered as the markers and before `@category`. Open Components copies that list, so the names and the order live here.
 
-`pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), or when the list and the markers don't both count from 1 to n. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
+`pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), when the list and the markers don't both count from 1 to n, or when a class names a left or a right side and its marker isn't in `PHYSICAL_MARKERS` there, since the diagram would break in RTL. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
 
 `pnpm preview:build` writes the preview as a static site to `preview/`, and `pnpm preview:build:<framework>` writes one framework's preview, built with `--target <framework>`, to `preview-<framework>/`. Git ignores both. Cloudflare Workers Builds deploys each to a Worker of its own, from the Git repository, and gives each pull request a preview URL on every Worker:
 

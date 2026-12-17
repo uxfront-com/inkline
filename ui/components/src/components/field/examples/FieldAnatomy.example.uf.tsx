@@ -6,8 +6,8 @@ import IField from "../styled/IField.uf.tsx";
 
 // The diagram pictures the list in the doc comment, so the stage is `inert` and every marker is
 // `aria-hidden`. A large Field's parts stack in a column with a `1rem` gap: the label, the hint and the
-// error are small text on a `21.5px` line, and the large Input is `47.5px` tall. Each marker on the
-// left is centered on its part, measured from the stage's top, `3rem` above the Field, and the
+// error are small text on a `21.5px` line, and the large Input is `47.5px` tall. Each marker at the
+// side is centered on its part, measured from the stage's top, `3rem` above the Field, and the
 // container's marker comes from above.
 /**
  * The parts of a large Field around an Input, with a hint and an error.
@@ -54,22 +54,22 @@ export default function FieldAnatomy() {
 			{/* The root's box, which draws no border of its own. */}
 			<span
 				aria-hidden="true"
-				class="_position:absolute _top:[3rem] _right:[2.5rem] _bottom:[3rem] _left:[2.5rem] _border-radius:md _outline-width:[1px] _outline-style:dashed _outline-color:text-weak _outline-offset:[8px]"
+				class="_position:absolute _top:[3rem] _inset-inline-end:[2.5rem] _bottom:[3rem] _inset-inline-start:[2.5rem] _border-radius:md _outline-width:[1px] _outline-style:dashed _outline-color:text-weak _outline-offset:[8px]"
 			/>
 			<span
 				aria-hidden="true"
 				data-anatomy="1"
-				class="_position:absolute _top:[0.5rem] _left:[50%] _margin-left:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
+				class="_position:absolute _top:[0.5rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _display:flex _flex-direction:column _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					1
 				</span>
-				<span class="_width:[0] _height:[calc(1.25rem_-_8px)] _border-width:[0] _border-left-width:[1px] _border-style:solid _border-color:text" />
+				<span class="_width:[0] _height:[calc(1.25rem_-_8px)] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 			</span>
 			<span
 				aria-hidden="true"
 				data-anatomy="2"
-				class="_position:absolute _top:[48.75px] _left:[0.25rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[48.75px] _inset-inline-start:[0.25rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					2
@@ -79,7 +79,7 @@ export default function FieldAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="3"
-				class="_position:absolute _top:[86.25px] _left:[0.25rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[86.25px] _inset-inline-start:[0.25rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					3
@@ -89,7 +89,7 @@ export default function FieldAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="4"
-				class="_position:absolute _top:[136.75px] _left:[0.25rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[136.75px] _inset-inline-start:[0.25rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					4
@@ -99,7 +99,7 @@ export default function FieldAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="5"
-				class="_position:absolute _top:[187.25px] _left:[0.25rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[187.25px] _inset-inline-start:[0.25rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					5

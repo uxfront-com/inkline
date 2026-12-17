@@ -81,3 +81,60 @@ await test("an anatomy example numbers its list and its markers 1 to n", async (
 	}
 	deepStrictEqual(mismatched, [], "Number the parts and their `data-anatomy` markers 1 to n");
 });
+
+// The markers that keep a physical side, by their number, and why. Each one points at a part, or
+// a drawing inside one, that doesn't mirror in RTL.
+const PHYSICAL_MARKERS: Record<string, Record<number, string>> = {
+	CheckboxAnatomy: { 3: "the check in the box doesn't mirror, so its tip stays on the right" },
+	CheckboxGroupAnatomy: {
+		5: "the check in the box doesn't mirror, so its low point stays on the left",
+	},
+	SpinnerAnatomy: { 3: "the Spinner's indicator starts at the top right in both directions" },
+};
+
+/** The utility classes in `source` that name a physical side, like `_left:[50%]`. */
+function physicalSides(source: string): Array<string> {
+	return (
+		source.match(/_(?:[a-z-]+-)?(?:left|right)(?:-[a-z-]+)?:[^\s"]*|_[a-z-]+:(?:left|right)\b/g) ??
+		[]
+	);
+}
+
+/** The opening tag of marker `number`, without the dot and the line it holds. */
+function markerTag(number: string): RegExp {
+	return new RegExp(`<span[^>]*\\sdata-anatomy="${number}"[^>]*>`);
+}
+
+// A component mirrors in RTL, so a marker or a drawn outline set by a physical side ends up on the
+// wrong part. This reads the classes only: whether a line ends on its part takes a look in RTL.
+await test("an anatomy example places its markers by logical sides", async () => {
+	const physical: Array<string> = [];
+	for await (const file of glob("src/components/*/examples/*Anatomy.example.uf.tsx")) {
+		const exempt = Object.keys(PHYSICAL_MARKERS[basename(file, ".example.uf.tsx")] ?? {});
+		const source = exempt.reduce(
+			(rest, number) => rest.replace(markerTag(number), ""),
+			readFileSync(file, "utf8"),
+		);
+		const sides = new Set(physicalSides(source));
+		if (sides.size > 0) {
+			physical.push(`${file}: ${[...sides].join(" ")}`);
+		}
+	}
+	deepStrictEqual(
+		physical.sort(),
+		[],
+		"Use `_inset-inline-start`, `_margin-inline-start` and the like in these examples, or list a marker whose part doesn't mirror in PHYSICAL_MARKERS",
+	);
+});
+
+// An entry in PHYSICAL_MARKERS stays only while its marker exists and has a physical side.
+await test("PHYSICAL_MARKERS lists only markers with a physical side", () => {
+	const stale = Object.entries(PHYSICAL_MARKERS).flatMap(([example, markers]) => {
+		const [file] = globSync(`src/components/*/examples/${example}.example.uf.tsx`);
+		const source = file ? readFileSync(file, "utf8") : "";
+		return Object.keys(markers)
+			.filter((number) => physicalSides(source.match(markerTag(number))?.[0] ?? "").length === 0)
+			.map((number) => `${example} ${number}`);
+	});
+	deepStrictEqual(stale, [], "Remove these entries from PHYSICAL_MARKERS");
+});
