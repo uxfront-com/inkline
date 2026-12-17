@@ -57,9 +57,9 @@ apps/docs/
         │                        # 05.component-pieces, 06.updating
         ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
         │                        # 02.switch/, 03.checkbox/, 04.textarea/, 05.radio-group/,
-        │                        # 06.input/, 07.checkbox-group/, 08.spinner/, 09.field/ and
-        │                        # 10.tooltip/, each a folder with its overview and its styled,
-        │                        # headless and recipe pages
+        │                        # 06.input/, 07.checkbox-group/, 08.spinner/, 09.field/,
+        │                        # 10.tooltip/ and 11.popover/, each a folder with its overview
+        │                        # and its styled, headless and recipe pages
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
                                  # 02.hamburger-menu to 44.chat-message

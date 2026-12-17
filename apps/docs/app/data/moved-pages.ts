@@ -19,4 +19,5 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/spinner": "/components/spinner/recipe",
 	"/recipes/tooltip": "/components/tooltip/recipe",
 	"/recipes/modal": "/recipes/dialog",
+	"/recipes/popover": "/components/popover/recipe",
 };
