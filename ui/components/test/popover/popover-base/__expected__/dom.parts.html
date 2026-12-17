@@ -1,0 +1,21 @@
+<div style="padding: 200px 400px;">
+  <button aria-expanded="false" aria-haspopup="dialog" id="trigger" popovertarget="filters" type="button">
+    "Filters"
+  </button>
+  <div aria-labelledby="filters-title" class="mine" data-placement="bottom" data-state="closed" id="filters" popover="auto" role="dialog">
+    <header data-slot="header">
+      <h2 id="filters-title">
+        "All filters"
+      </h2>
+      <button data-slot="close" type="button">
+        "Dismiss"
+      </button>
+    </header>
+    <section aria-labelledby="filters-title" data-slot="body">
+      <button id="first" type="button">
+        "First"
+      </button>
+    </section>
+    <i aria-hidden="true" class="mine-arrow" data-slot="arrow"></i>
+  </div>
+</div>

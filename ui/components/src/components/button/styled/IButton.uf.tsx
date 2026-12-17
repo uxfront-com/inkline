@@ -32,6 +32,8 @@ export default function IButton({
 	ariaExpanded,
 	ariaHaspopup,
 	ariaControls,
+	popovertarget,
+	popovertargetaction,
 }: ButtonProps) {
 	const emit = defineEmits<{ click: [] }>();
 	const slots = defineSlots<{ default?(): Element; leading?(): Element; trailing?(): Element }>();
@@ -53,6 +55,8 @@ export default function IButton({
 			ariaExpanded={ariaExpanded}
 			ariaHaspopup={ariaHaspopup}
 			ariaControls={ariaControls}
+			popovertarget={popovertarget}
+			popovertargetaction={popovertargetaction}
 			variant={variant}
 			color={color}
 			size={size}

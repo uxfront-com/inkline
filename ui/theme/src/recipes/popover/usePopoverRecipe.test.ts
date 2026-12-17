@@ -406,6 +406,27 @@ describe("usePopoverRecipe", () => {
 			});
 		});
 
+		it("popover/flips leaves the placing to a script that sets data-side", () => {
+			const s = createInstance();
+			usePopoverRecipe(s);
+
+			expect(findSelector(s, ".popover[popover][data-side]")?.declarations).toEqual({
+				positionArea: "none",
+				positionTryFallbacks: "none",
+			});
+		});
+
+		it("popover/resizable is 15rem wide in the top layer, and never wider than the screen less 2rem", () => {
+			const s = createInstance();
+			usePopoverRecipe(s);
+
+			expect(s.root.variables.find((v) => v.name === "popover.width")?.value).toBe("15rem");
+			const { boxSizing, width } = findSelector(s, ".popover[popover]")!.declarations;
+			expect(boxSizing).toBe("border-box");
+			expect(JSON.stringify(width)).toContain("popover.width");
+			expect(JSON.stringify(width)).toContain("spacing.xl");
+		});
+
 		it("popover/flips declares the @position-try fallbacks", () => {
 			const s = createInstance();
 			usePopoverRecipe(s);

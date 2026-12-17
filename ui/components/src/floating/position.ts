@@ -1,4 +1,14 @@
-import { arrow, autoUpdate, computePosition, flip, offset, shift } from "@floating-ui/dom";
+import {
+	arrow,
+	autoUpdate,
+	computePosition,
+	detectOverflow,
+	flip,
+	offset,
+	shift,
+	size,
+} from "@floating-ui/dom";
+import type { Middleware } from "@floating-ui/dom";
 
 /** The side of its reference an overlay opens on, in the reference's own direction. */
 export type Placement = "top" | "bottom" | "start" | "end";
@@ -13,7 +23,14 @@ export interface PositionOptions {
 	padding?: number;
 	/** The element that points at the reference, positioned inside the floating one. */
 	arrow?: HTMLElement | null;
+	/**
+	 * Also keeps the floating element no taller than the room on its side, for one whose content
+	 * scrolls. When no side fits it, it takes the one with more room, above or below. Off by default.
+	 */
+	fitHeight?: boolean;
 }
+
+const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
 
 /** Logical to physical: `start` and `end` are mirrored in RTL. */
 export function physicalSide(placement: Placement, direction: string): Side {
@@ -24,9 +41,52 @@ export function physicalSide(placement: Placement, direction: string): Side {
 }
 
 /**
+ * Floating UI's `flip` for an element that can shrink. It takes the side that was asked for, or else
+ * the opposite one, or else below or above. When none of them fits it, `flip` would take the side it
+ * sticks out of the least, which may have no room at all, and this takes the one above or below with
+ * more room.
+ */
+function fitSide(asked: Side, gap: number, padding: number): Middleware {
+	return {
+		name: "fitSide",
+		async fn(state) {
+			const { placement, rects } = state;
+			// How far the reference is past each edge, so its negative is the room on that side. It's
+			// measured in the box the floating element is kept in, and not in the reference's own.
+			const past = await detectOverflow(state, {
+				elementContext: "reference",
+				altBoundary: true,
+				padding,
+			});
+			const room = (side: Side) => -past[side] - gap;
+			const fits = (side: Side) =>
+				room(side) >=
+				(side === "left" || side === "right" ? rects.floating.width : rects.floating.height);
+			const sides: Array<Side> = [asked, OPPOSITE[asked], "bottom", "top"];
+			const roomier = room("top") > room("bottom") ? "top" : "bottom";
+			const side = sides.find(fits) ?? roomier;
+			return side === placement ? {} : { reset: { placement: side } };
+		},
+	};
+}
+
+/** Runs `change`, then puts back what people had scrolled to inside `element`. */
+async function keepScroll(element: HTMLElement, change: () => Promise<void>): Promise<void> {
+	const scrolled = Array.from(
+		element.querySelectorAll("*"),
+		(part) => [part, part.scrollTop] as const,
+	);
+	await change();
+	for (const [part, top] of scrolled) {
+		if (top > 0) part.scrollTop = top;
+	}
+}
+
+/**
  * Places `floating` beside `reference` and keeps it there as the page scrolls, resizes or shifts. It
  * flips to the opposite side when its own has no room, or to another one when neither has, and slides
- * along that side to stay inside the viewport. It's never wider than the viewport either.
+ * along that side to stay inside the viewport. It's never wider than the viewport either, and with
+ * `fitHeight` never taller than the room it has.
  *
  * Call it once `floating` is shown, since a hidden element has no size, and `floating` has to be
  * `position: fixed`, as an element with `popover` is. It writes `left`, `top` and `data-side`, the
@@ -39,7 +99,7 @@ export function physicalSide(placement: Placement, direction: string): Side {
 export function startPosition(
 	reference: Element,
 	floating: HTMLElement,
-	{ placement, offset: gap = 0, padding = 0, arrow: pointer }: PositionOptions,
+	{ placement, offset: gap = 0, padding = 0, arrow: pointer, fitHeight = false }: PositionOptions,
 ): () => void {
 	const side = physicalSide(placement, getComputedStyle(reference).direction);
 	// The arrow stops where the rounded corners start.
@@ -52,11 +112,42 @@ export function startPosition(
 	// Never wider than the viewport, where no side has room for it. The narrower of this and the limit
 	// its own CSS sets wins.
 	const ownMaxWidth = floating.style.maxWidth;
-	const limit = getComputedStyle(floating).maxWidth;
-	const room = `calc(100% - ${padding * 2}px)`;
-	floating.style.maxWidth = limit === "none" ? room : `min(${limit}, ${room})`;
+	const ownMaxHeight = floating.style.maxHeight;
+	let heightLimit = "none";
+	const narrower = (limit: string, room: string) =>
+		limit === "none" ? room : `min(${limit}, ${room})`;
+	floating.style.maxWidth = narrower(
+		getComputedStyle(floating).maxWidth,
+		`calc(100% - ${padding * 2}px)`,
+	);
+
+	const fit = size({
+		padding,
+		apply({ availableHeight }) {
+			if (stopped) return;
+			const room = Math.max(0, Math.floor(availableHeight));
+			floating.style.maxHeight = narrower(heightLimit, `${room}px`);
+		},
+	});
 
 	async function update() {
+		if (stopped) {
+			return;
+		}
+		if (!fitHeight) {
+			await place();
+			return;
+		}
+		await keepScroll(floating, async () => {
+			// Measured at its own height first, so it grows back once there's room again.
+			floating.style.maxHeight = ownMaxHeight;
+			// Read each time, since a limit in `dvh` changes with the viewport.
+			heightLimit = getComputedStyle(floating).maxHeight;
+			await place();
+		});
+	}
+
+	async function place() {
 		const { x, y, placement, middlewareData } = await computePosition(reference, floating, {
 			placement: side,
 			strategy: "fixed",
@@ -64,8 +155,11 @@ export function startPosition(
 				offset(gap),
 				// `shift` deals with the other axis, where the opposite side has no more room. When
 				// neither of the two sides has room, like `start` on a phone, it goes above or below.
-				flip({ padding, crossAxis: false, fallbackAxisSideDirection: "start" }),
+				fitHeight
+					? fitSide(side, gap, padding)
+					: flip({ padding, crossAxis: false, fallbackAxisSideDirection: "start" }),
 				shift({ padding }),
+				fitHeight && fit,
 				pointer && arrow({ element: pointer, padding: corner }),
 			],
 		});
@@ -82,10 +176,29 @@ export function startPosition(
 		}
 	}
 
-	const stopUpdates = autoUpdate(reference, floating, () => void update());
+	// One at a time, since each one measures what the last one changed.
+	let updates = Promise.resolve();
+	const request = () => {
+		updates = updates.then(update);
+	};
+	const stopUpdates = autoUpdate(reference, floating, request, { elementResize: !fitHeight });
+	// An update that sets the height resizes what's observed. Done in the observer's own callback, the
+	// browser reports a loop as an error on the page, so it waits for the next frame.
+	let frame = 0;
+	const resized = fitHeight
+		? new ResizeObserver(() => {
+				cancelAnimationFrame(frame);
+				frame = requestAnimationFrame(request);
+			})
+		: undefined;
+	resized?.observe(reference);
+	resized?.observe(floating);
 	return () => {
 		stopped = true;
 		stopUpdates();
+		resized?.disconnect();
+		cancelAnimationFrame(frame);
 		floating.style.maxWidth = ownMaxWidth;
+		floating.style.maxHeight = ownMaxHeight;
 	};
 }

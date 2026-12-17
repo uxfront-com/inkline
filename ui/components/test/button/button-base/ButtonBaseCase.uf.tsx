@@ -3,6 +3,7 @@
 // emits `click` with the button's id whenever one of them does. With `loading`, it renders a loading
 // button with a leading and a trailing part beside an idle one. With `link`, it renders a link with an
 // `href` in each state: active, disabled, disabled but focusable, and loading.
+// With `popover`, it renders buttons that open and close a popover, and a link that can't.
 import { defineEmits } from "@uxfront/unframework";
 
 import IButtonBase from "../../../src/components/button/headless/IButtonBase.uf.tsx";
@@ -11,10 +12,12 @@ export default function ButtonBaseCase({
 	attributes = false,
 	loading = false,
 	link = false,
+	popover = false,
 }: {
 	attributes?: boolean;
 	loading?: boolean;
 	link?: boolean;
+	popover?: boolean;
 }) {
 	const emit = defineEmits<{ click: [button: string] }>();
 
@@ -55,6 +58,14 @@ export default function ButtonBaseCase({
 						loading={true}
 						onClick={() => emit("click", "wait")}
 					/>
+				</div>
+			) : popover ? (
+				<div>
+					<IButtonBase label="Open" popovertarget="panel" ariaHaspopup="dialog" />
+					<IButtonBase label="Docs" href="/docs" popovertarget="panel" popovertargetaction="show" />
+					<div id="panel" popover="auto">
+						<IButtonBase label="Close" popovertarget="panel" popovertargetaction="hide" />
+					</div>
 				</div>
 			) : loading ? (
 				<div>

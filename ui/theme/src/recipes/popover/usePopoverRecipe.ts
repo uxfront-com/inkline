@@ -211,12 +211,17 @@ export const usePopoverRecipe = createUseRecipe(
 
 		// The gap between the anchor and the popover.
 		variable("popover.offset", "@spacing.xs", { default: true });
+		// Wide enough for a few options or a short form, so every popover in the
+		// top layer is the same size.
+		variable("popover.width", "15rem", { default: true });
 
 		// Only an element with the `popover` attribute is positioned here, in the
 		// top layer, so the recipe keeps `position: relative` everywhere else.
 		selector(".popover[popover]", {
 			position: "fixed",
 			inset: "auto",
+			boxSizing: "border-box",
+			width: "min(@popover.width, calc(100vw - @spacing.xl))",
 			// The browser's own `[popover]` padding would inset the header and footer.
 			padding: "0",
 			margin: "@popover.offset",
@@ -243,6 +248,12 @@ export const usePopoverRecipe = createUseRecipe(
 		selector(".popover[popover].-placement-end", {
 			positionArea: "self-inline-end",
 			positionTryFallbacks: "flip-inline, bottom, top, --popover-fit-below, --popover-fit-above",
+		});
+
+		// A script that sets `data-side` has placed it, so the browser doesn't.
+		selector(".popover[popover][data-side]", {
+			positionArea: "none",
+			positionTryFallbacks: "none",
 		});
 
 		// It fades and grows in, unless people have asked for less motion.

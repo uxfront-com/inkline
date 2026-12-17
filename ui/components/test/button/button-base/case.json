@@ -18,6 +18,11 @@
 			"props": {
 				"link": true
 			}
+		},
+		"popover": {
+			"props": {
+				"popover": true
+			}
 		}
 	}
 }

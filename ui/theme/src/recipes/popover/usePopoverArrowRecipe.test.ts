@@ -28,6 +28,15 @@ function createInstance() {
 	return s;
 }
 
+/** A declaration's value as text, with each token by its name. */
+function textOf(value: unknown): string {
+	if (typeof value !== "object" || value === null) {
+		return String(value);
+	}
+	const token = value as { type: string; name?: string; value?: Array<unknown> };
+	return token.type === "css" ? token.value!.map(textOf).join("") : `@${token.name}`;
+}
+
 function findSelector(s: ReturnType<typeof createInstance>, query: string): Selector | undefined {
 	return s.root.children.find(
 		(child): child is Selector => child.type === "selector" && child.query === query,
@@ -288,6 +297,35 @@ describe("usePopoverArrowRecipe", () => {
 				findSelector(s, ".popover[popover] > .popover-arrow.-placement-end")?.declarations,
 			).toEqual({ top: centred, insetInlineEnd: "100%" });
 		});
+
+		// Each side of an inset or a border is written out, in order: top, right, bottom, left.
+		it.each([
+			{ side: "top", edge: "100% auto auto auto", coloured: 0, missing: 2 },
+			{ side: "bottom", edge: "auto auto 100% auto", coloured: 2, missing: 0 },
+			{ side: "left", edge: "auto auto auto 100%", coloured: 3, missing: 1 },
+			{ side: "right", edge: "auto 100% auto auto", coloured: 1, missing: 3 },
+		])(
+			"popover/points-at-trigger turns the arrow with data-side, on the $side",
+			({ side, edge, coloured, missing }) => {
+				const s = createInstance();
+				usePopoverArrowRecipe(s);
+
+				const query = `.popover[popover][data-side="${side}"] > .popover-arrow`;
+				const outer = findSelector(s, query)!.declarations;
+				const inner = findSelector(s, `${query}:after`)!.declarations;
+				expect(outer.inset).toBe(edge);
+				for (const { borderColor, borderWidth } of [outer, inner]) {
+					const colours = ["transparent", "transparent", "transparent", "transparent"];
+					colours[coloured] = "currentColor";
+					expect(borderColor).toBe(colours.join(" "));
+					// Split on the spaces outside `calc(…)`.
+					const widths = textOf(borderWidth).split(/ (?![^(]*\))/);
+					expect(widths.map((width) => width === "0")).toEqual(
+						[0, 1, 2, 3].map((index) => index === missing),
+					);
+				}
+			},
+		);
 
 		it("popover/follows-direction places the arrow with logical properties only", () => {
 			const s = createInstance();

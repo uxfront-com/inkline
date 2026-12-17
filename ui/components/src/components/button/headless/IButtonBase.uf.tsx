@@ -20,7 +20,8 @@ import type { ButtonBaseProps } from "../types.ts";
 // A link that's disabled or loading drops its `href`, so it can't navigate even before it mounts,
 // and stays `role="link"` with `aria-disabled`, since an `<a>` without `href` has no role. It keeps
 // its focus with `tabindex="0"` while loading or focusable when disabled, and otherwise leaves the
-// tab order, as a disabled button does. A link takes no `type`, `disabled` or `aria-pressed`.
+// tab order, as a disabled button does. A link takes no `type`, `disabled`, `aria-pressed`
+// or `popovertarget`.
 //
 // When loading starts, the button announces its `loadingLabel` in a polite live region outside it,
 // since a region inside the button would change its name. Screen readers announce only changes to
@@ -43,6 +44,8 @@ export default function IButtonBase({
 	ariaExpanded,
 	ariaHaspopup,
 	ariaControls,
+	popovertarget,
+	popovertargetaction,
 	variant,
 	color,
 	size,
@@ -116,6 +119,8 @@ export default function IButtonBase({
 			aria-expanded={ariaExpanded}
 			aria-haspopup={ariaHaspopup}
 			aria-controls={ariaControls}
+			popovertarget={href ? undefined : popovertarget}
+			popovertargetaction={href ? undefined : popovertargetaction}
 			aria-label={ariaLabel}
 			aria-describedby={ariaDescribedby}
 			data-variant={variant}
