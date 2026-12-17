@@ -14,6 +14,7 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "IPopoverBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -37,6 +38,7 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "IPopover",
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
@@ -87,6 +89,8 @@
         "label",
         "loading",
         "loadingLabel",
+        "popovertarget",
+        "popovertargetaction",
         "size",
         "style",
         "type",
@@ -114,6 +118,8 @@
         "label",
         "loading",
         "loadingLabel",
+        "popovertarget",
+        "popovertargetaction",
         "size",
         "style",
         "type",
@@ -416,6 +422,39 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPopover": {
+      "props": [
+        "arrow",
+        "class",
+        "closeLabel",
+        "color",
+        "id",
+        "open",
+        "placement",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPopoverBase": {
+      "props": [
+        "arrow",
+        "class",
+        "closeLabel",
+        "id",
+        "open",
+        "placement",
+        "style",
+        "title"
       ],
       "models": [],
       "events": [],

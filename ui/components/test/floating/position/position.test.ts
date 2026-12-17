@@ -1,5 +1,5 @@
 import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
-import { afterEach, expect } from "vitest";
+import { afterEach, describe, expect } from "vitest";
 
 import { physicalSide, startPosition } from "../../../src/floating/position";
 import type { PositionOptions } from "../../../src/floating/position";
@@ -171,5 +171,133 @@ describeTargets("floating/position", () => {
 		expect(placed.floating.getBoundingClientRect().y).toBe(280);
 		expect(placed.side()).toBe("bottom");
 		expect(measured).toBe(0);
+	});
+
+	// The reference is 40px tall and 200px from the top.
+	describe("fitHeight", () => {
+		/** Places a floating element `height` pixels tall, with the reference's `top` at `top`. */
+		async function fit(options: Partial<PositionOptions>, height: number, style = "") {
+			const placed = await place({ placement: "top", offset: 8, padding: 16 }, style);
+			stops.pop()!();
+			const { floating, reference } = placed;
+			floating.style.height = `${height}px`;
+			floating.removeAttribute("data-side");
+			stops.push(
+				startPosition(reference, floating, {
+					placement: "bottom",
+					offset: 8,
+					padding: 16,
+					fitHeight: true,
+					...options,
+				}),
+			);
+			await expect.poll(() => floating.hasAttribute("data-side")).toBe(true);
+			return placed;
+		}
+		const { clientHeight, clientWidth } = document.documentElement;
+
+		it("leaves one that fits at its own height, on its side", async () => {
+			const { floating, side } = await fit({}, 30);
+			expect(side()).toBe("bottom");
+			expect(floating.offsetHeight).toBe(30);
+		});
+
+		it("flips to the opposite side when that one fits it", async () => {
+			const { floating, side } = await fit({}, 100, `; top: ${clientHeight - 60}px`);
+			expect(side()).toBe("top");
+			expect(floating.offsetHeight).toBe(100);
+		});
+
+		it("shrinks one that fits neither side on the one with more room", async () => {
+			const low = await fit({}, 5000, `; top: ${clientHeight - 140}px`);
+			expect(low.side()).toBe("top");
+			expect(low.floating.getBoundingClientRect().top).toBe(16);
+			expect(low.floating.getBoundingClientRect().bottom).toBe(clientHeight - 148);
+
+			const high = await fit({ placement: "top" }, 5000, "; top: 100px");
+			expect(high.side()).toBe("bottom");
+			expect(high.floating.getBoundingClientRect().top).toBe(148);
+			expect(high.floating.getBoundingClientRect().bottom).toBe(clientHeight - 16);
+		});
+
+		it("is never taller than the viewport beside its reference", async () => {
+			const { floating, side } = await fit({ placement: "end" }, 5000);
+			expect(side()).toBe("right");
+			expect(floating.getBoundingClientRect().top).toBe(16);
+			expect(floating.getBoundingClientRect().bottom).toBe(clientHeight - 16);
+		});
+
+		it("goes below or above when neither side has its width", async () => {
+			const { floating, side } = await fit(
+				{ placement: "start" },
+				5000,
+				`; left: 100px; width: ${clientWidth - 200}px; top: 100px`,
+			);
+			expect(side()).toBe("bottom");
+			expect(floating.getBoundingClientRect().top).toBe(148);
+		});
+
+		it("grows back as it gets room, and keeps its own limit", async () => {
+			const { floating, reference } = await fit({}, 5000, "; top: 200px");
+			expect(floating.offsetHeight).toBe(clientHeight - 264);
+			reference.style.top = "100px";
+			await expect.poll(() => floating.offsetHeight).toBe(clientHeight - 164);
+			floating.style.height = "40px";
+			await expect.poll(() => floating.offsetHeight).toBe(40);
+			stops.pop()!();
+			expect(floating.style.maxHeight).toBe("");
+		});
+
+		it("reads a limit of its own again as the viewport changes it", async () => {
+			const style = document.createElement("style");
+			style.textContent = '[data-testid="floating"] { max-height: var(--limit, 60px) }';
+			document.head.append(style);
+			try {
+				const { floating, reference } = await fit({}, 5000);
+				expect(floating.offsetHeight).toBe(60);
+				style.textContent = '[data-testid="floating"] { max-height: 90px }';
+				reference.style.top = "190px";
+				await expect.poll(() => floating.offsetHeight).toBe(90);
+			} finally {
+				style.remove();
+			}
+		});
+
+		it("grows with its content and no resize loop, which the browser reports as an error", async () => {
+			const errors: Array<string> = [];
+			const onError = (event: ErrorEvent) => {
+				errors.push(event.message);
+				event.preventDefault();
+			};
+			window.addEventListener("error", onError);
+			try {
+				const { floating, reference } = await fit({}, 30);
+				for (const top of [180, 160, 140]) {
+					reference.style.top = `${top}px`;
+					floating.style.height = `${5000 + top}px`;
+					await expect.poll(() => floating.offsetHeight).toBe(clientHeight - top - 64);
+					floating.style.height = "30px";
+					await expect.poll(() => floating.offsetHeight).toBe(30);
+				}
+			} finally {
+				window.removeEventListener("error", onError);
+			}
+			expect(errors).toEqual([]);
+		});
+
+		it("keeps what people scrolled to as it's placed again", async () => {
+			const { floating, reference } = await fit({}, 5000);
+			const body = document.createElement("div");
+			body.style.cssText = "height: 100%; overflow: auto";
+			body.innerHTML = '<div style="height: 6000px"></div>';
+			floating.prepend(body);
+			floating.style.cssText += "; height: auto; display: flex; flex-direction: column";
+			reference.style.top = "190px";
+			await expect.poll(() => floating.getBoundingClientRect().top).toBe(238);
+			body.scrollTop = 300;
+			reference.style.top = "180px";
+			await expect.poll(() => floating.getBoundingClientRect().top).toBe(228);
+			expect(body.scrollTop).toBe(300);
+		});
 	});
 });

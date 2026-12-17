@@ -1,5 +1,6 @@
 import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
+import { userEvent } from "vitest/browser";
 
 import ButtonBaseCase from "./ButtonBaseCase.uf.tsx";
 
@@ -123,6 +124,24 @@ describeTargets("button/button-base", () => {
 			expect(view.emitted("click")).toEqual([["save"], ["save"], ["save"], ["close"]]);
 		},
 	);
+
+	it("opens and closes a popover with no script, from a button and never from a link", async () => {
+		const view = await mountScenario(ButtonBaseCase, "popover");
+		await view.expectParity("popover");
+		const panel = view.container.querySelector<HTMLElement>("#panel")!;
+		const open = view.getByRole("button", { name: "Open" });
+		await expect.element(open).toHaveAttribute("popovertarget", "panel");
+		await expect.element(open).not.toHaveAttribute("popovertargetaction");
+		await userEvent.click(open);
+		expect(panel.matches(":popover-open")).toBe(true);
+		const close = view.getByRole("button", { name: "Close" });
+		await expect.element(close).toHaveAttribute("popovertargetaction", "hide");
+		await userEvent.click(close);
+		expect(panel.matches(":popover-open")).toBe(false);
+		const link = view.getByRole("link", { name: "Docs" });
+		await expect.element(link).not.toHaveAttribute("popovertarget");
+		await expect.element(link).not.toHaveAttribute("popovertargetaction");
+	});
 
 	it("renders a link for each state, with an href only while it's active", async () => {
 		const view = await mountScenario(ButtonBaseCase, "link");

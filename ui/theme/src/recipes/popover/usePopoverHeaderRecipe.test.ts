@@ -35,6 +35,7 @@ function createInstance() {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
 	useDarkModifier(s);
+	s.variable("font-weight.semibold", "600");
 	return s;
 }
 
@@ -151,5 +152,37 @@ describe("usePopoverHeaderRecipe", () => {
 				borderTopColor: "transparent",
 			});
 		}
+	});
+
+	it("popover/edge drops the outer separators in the dark theme too, one class stronger than its utilities", () => {
+		const s = createInstance();
+		usePopoverHeaderRecipe(s);
+
+		const queries = s.root.children.filter((child) => child.type === "selector");
+		const declarationsOf = (query: string) =>
+			queries.find((child) => child.query === query)?.declarations;
+		for (const first of [
+			".popover-header:first-child",
+			".popover-arrow:first-child + .popover-header",
+		]) {
+			expect(declarationsOf(`.popover > ${first}`)).toEqual({ borderTopColor: "transparent" });
+		}
+		expect(declarationsOf(".popover > .popover-header:last-child")).toEqual({
+			borderBottomColor: "transparent",
+		});
+	});
+
+	it("popover/resizable wraps the title in the space the close button leaves", () => {
+		const s = createInstance();
+		usePopoverHeaderRecipe(s);
+
+		const queries = s.root.children.filter((child) => child.type === "selector");
+		const title = queries.find((child) => child.query === '.popover-header > [data-slot="title"]');
+		expect(title?.declarations).toEqual({
+			flexGrow: "1",
+			minWidth: "0",
+			margin: "0",
+			fontWeight: { type: "reference", name: "font-weight.semibold" },
+		});
 	});
 });

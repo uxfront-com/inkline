@@ -1,0 +1,20 @@
+{
+	"description": "The headless popover: its markup with no recipe, each part replaced by one of yours, and the gap with no CSS.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"plain": {
+			"props": {
+				"arrow": false,
+				"closeLabel": "Done",
+				"placement": "top"
+			}
+		},
+		"parts": {
+			"props": {
+				"scenario": "parts"
+			}
+		}
+	}
+}

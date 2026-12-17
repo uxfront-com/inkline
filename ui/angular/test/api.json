@@ -22,6 +22,10 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "IPopoverBase",
+      "IPopoverBaseBody",
+      "IPopoverBaseHeader",
+      "IPopoverBasePointer",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -54,6 +58,7 @@
       "IInputActions",
       "IInputLeading",
       "IInputTrailing",
+      "IPopover",
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
@@ -117,6 +122,8 @@
         "label",
         "loading",
         "loadingLabel",
+        "popovertarget",
+        "popovertargetaction",
         "size",
         "style",
         "type",
@@ -151,6 +158,8 @@
         "label",
         "loading",
         "loadingLabel",
+        "popovertarget",
+        "popovertargetaction",
         "size",
         "style",
         "type",
@@ -580,6 +589,55 @@
       "events": [],
       "attributes": true
     },
+    "IPopover": {
+      "selectors": [
+        "uf-i-popover"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "closeLabel",
+        "color",
+        "id",
+        "placement",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IPopoverBase": {
+      "selectors": [
+        "uf-i-popover-base"
+      ],
+      "props": [
+        "arrow",
+        "class",
+        "closeLabel",
+        "id",
+        "placement",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
     "IRadioBase": {
       "selectors": [
         "uf-i-radio-base"
@@ -994,6 +1052,21 @@
     "IInputTrailing": {
       "selectors": [
         "ng-template[ufIInputTrailing]"
+      ]
+    },
+    "IPopoverBaseBody": {
+      "selectors": [
+        "ng-template[ufIPopoverBaseBody]"
+      ]
+    },
+    "IPopoverBaseHeader": {
+      "selectors": [
+        "ng-template[ufIPopoverBaseHeader]"
+      ]
+    },
+    "IPopoverBasePointer": {
+      "selectors": [
+        "ng-template[ufIPopoverBasePointer]"
       ]
     },
     "ITooltipBasePointer": {
