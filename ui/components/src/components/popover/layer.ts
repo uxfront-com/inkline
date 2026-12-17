@@ -147,10 +147,9 @@ function expand(trigger: HTMLElement, open: boolean): void {
 function opening(popover: Popover, event: ToggleEvent): void {
 	const { element } = popover;
 	// TypeScript doesn't know `source`, the button that opened it, and Safari has none yet.
-	const { source } = event as ToggleEvent & { source?: Element | null };
-	popover.trigger = source instanceof HTMLElement ? source : triggersOf(element)[0];
-	const active = activeElement(element);
-	popover.opener = active instanceof HTMLElement ? active : undefined;
+	const { source } = event as ToggleEvent & { source?: HTMLElement | null };
+	popover.trigger = source ?? triggersOf(element)[0];
+	popover.opener = (activeElement(element) as HTMLElement | null) ?? undefined;
 	// Read while it's closed: once a popover is open, `auto` computes to the margin the browser uses.
 	// It's read without the margin `startPosition` cleared the last time.
 	element.style.margin = "";
@@ -305,9 +304,8 @@ function listen(popover: Popover): void {
 
 /** Whether a press on `target` is one on a trigger of the popover. */
 function targetsPopover(element: HTMLElement, target: EventTarget | null): boolean {
-	const button =
-		target instanceof Element ? target.closest<HTMLButtonElement>("button[popovertarget]") : null;
-	return button !== null && isTrigger(element, button);
+	const button = (target as Element | null)?.closest<HTMLButtonElement>("button[popovertarget]");
+	return button ? isTrigger(element, button) : false;
 }
 
 function onKeydown(popover: Popover, event: KeyboardEvent): void {

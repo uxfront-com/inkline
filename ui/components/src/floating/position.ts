@@ -70,6 +70,10 @@ function fitSide(asked: Side, gap: number, padding: number): Middleware {
 	};
 }
 
+/** The smaller of a limit its CSS sets and the room it has. */
+const narrower = (limit: string, room: string) =>
+	limit === "none" ? room : `min(${limit}, ${room})`;
+
 /** Runs `change`, then puts back what people had scrolled to inside `element`. */
 async function keepScroll(element: HTMLElement, change: () => Promise<void>): Promise<void> {
 	const scrolled = Array.from(
@@ -78,7 +82,9 @@ async function keepScroll(element: HTMLElement, change: () => Promise<void>): Pr
 	);
 	await change();
 	for (const [part, top] of scrolled) {
-		if (top > 0) part.scrollTop = top;
+		if (top > 0) {
+			part.scrollTop = top;
+		}
 	}
 }
 
@@ -114,8 +120,6 @@ export function startPosition(
 	const ownMaxWidth = floating.style.maxWidth;
 	const ownMaxHeight = floating.style.maxHeight;
 	let heightLimit = "none";
-	const narrower = (limit: string, room: string) =>
-		limit === "none" ? room : `min(${limit}, ${room})`;
 	floating.style.maxWidth = narrower(
 		getComputedStyle(floating).maxWidth,
 		`calc(100% - ${padding * 2}px)`,
@@ -124,7 +128,9 @@ export function startPosition(
 	const fit = size({
 		padding,
 		apply({ availableHeight }) {
-			if (stopped) return;
+			if (stopped) {
+				return;
+			}
 			const room = Math.max(0, Math.floor(availableHeight));
 			floating.style.maxHeight = narrower(heightLimit, `${room}px`);
 		},

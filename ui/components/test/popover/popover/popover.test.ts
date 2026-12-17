@@ -69,9 +69,13 @@ const closed = (element: HTMLElement) =>
 async function expectPlacedParity(view: View, name: string) {
 	const placed = [panel(view), part(panel(view), "arrow")].filter(Boolean);
 	const styles = placed.map((element) => element.style.cssText);
-	for (const element of placed) element.removeAttribute("style");
+	for (const element of placed) {
+		element.removeAttribute("style");
+	}
 	await view.expectParity(name);
-	for (const [index, element] of placed.entries()) element.style.cssText = styles[index]!;
+	for (const [index, element] of placed.entries()) {
+		element.style.cssText = styles[index]!;
+	}
 }
 
 /** Two frames, enough for anything that was going to happen to have happened. */
@@ -327,7 +331,9 @@ describeTargets("popover/popover", () => {
 			const dialog = byId(view, "dialog") as HTMLDialogElement;
 			// A dialog that takes `Escape` itself, as one that asks before it closes does.
 			dialog.addEventListener("keydown", (event) => {
-				if (event.key !== "Escape") return;
+				if (event.key !== "Escape") {
+					return;
+				}
 				event.preventDefault();
 				dialog.close();
 			});
@@ -364,7 +370,9 @@ describeTargets("popover/popover", () => {
 			const line = byId(view, "line");
 			line.tabIndex = -1;
 			dialog.addEventListener("keydown", (event) => {
-				if (event.key === "Escape") dialog.close();
+				if (event.key === "Escape") {
+					dialog.close();
+				}
 			});
 			dialog.showModal();
 			const element = panel(view);
@@ -457,7 +465,7 @@ describeTargets("popover/popover", () => {
 	it("popover/controllable fires close with each reason", interactive, async () => {
 		const view = await mountScenario(PopoverCase, "default");
 		const element = await open(view);
-		const reasons: Array<[string, () => Promise<unknown> | void]> = [
+		const reasons: Array<[string, () => Promise<void> | void]> = [
 			["escape", () => userEvent.keyboard("{Escape}")],
 			["outside", () => userEvent.click(byId(view, "after"))],
 			["close-button", () => userEvent.click(part(element, "close"))],
@@ -470,7 +478,9 @@ describeTargets("popover/popover", () => {
 			element.hidePopover();
 		});
 		for (const [index, [reason, close]] of reasons.entries()) {
-			if (index > 0) await open(view);
+			if (index > 0) {
+				await open(view);
+			}
 			await close();
 			await closed(element);
 			await expect.poll(() => view.emitted("close").at(-1)).toEqual([reason]);

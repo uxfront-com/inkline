@@ -69,7 +69,7 @@ export default function PopoverCase({
 							variant={variant}
 							size={size}
 							v-model:open={model.value}
-							onClose={(reason) => emit("close", reason)}
+							onClose={(reason: string) => emit("close", reason)}
 						>
 							<button type="button" id="first">
 								First
@@ -120,7 +120,7 @@ export default function PopoverCase({
 				<>
 					<IButton id="trigger" popovertarget="filters" ariaHaspopup="dialog" label="Filters" />
 					<IButton id="again" popovertarget="filters" ariaHaspopup="dialog" label="More filters" />
-					<IPopover id="filters" title={title} onClose={(reason) => emit("close", reason)}>
+					<IPopover id="filters" title={title} onClose={(reason: string) => emit("close", reason)}>
 						<button type="button" id="first">
 							First
 						</button>
@@ -134,7 +134,7 @@ export default function PopoverCase({
 			{scenario === "nested" ? (
 				<>
 					<IButton id="trigger" popovertarget="filters" ariaHaspopup="dialog" label="Filters" />
-					<IPopover id="filters" title={title} onClose={(reason) => emit("close", reason)}>
+					<IPopover id="filters" title={title} onClose={(reason: string) => emit("close", reason)}>
 						<IButton id="inner" popovertarget="people" ariaHaspopup="dialog" label="People" />
 						<IPopover id="people" title="People">
 							<button type="button" id="person">
@@ -148,7 +148,7 @@ export default function PopoverCase({
 				<dialog id="dialog" aria-label="Share project">
 					<p id="line">Anyone with the link can view it.</p>
 					<IButton id="trigger" popovertarget="filters" ariaHaspopup="dialog" label="Permissions" />
-					<IPopover id="filters" title={title} onClose={(reason) => emit("close", reason)}>
+					<IPopover id="filters" title={title} onClose={(reason: string) => emit("close", reason)}>
 						<IButton id="guests" ariaDescribedby="guests-tooltip" label="Guests" />
 						<ITooltip trigger="guests" label="Guests can only comment" />
 					</IPopover>

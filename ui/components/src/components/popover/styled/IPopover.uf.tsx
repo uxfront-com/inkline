@@ -9,7 +9,7 @@ import {
 
 import IButton from "../../button/styled/IButton.uf.tsx";
 import IPopoverBase from "../headless/IPopoverBase.uf.tsx";
-import type { PopoverProps } from "../types.ts";
+import type { PopoverCloseReason, PopoverProps } from "../types.ts";
 
 /**
  * The styled Popover: the headless popover with the theme's recipes on each part, and an `IButton` that
@@ -39,7 +39,7 @@ export default function IPopover({
 			placement={placement}
 			arrow={arrow}
 			v-model:open={open.value}
-			onClose={(reason) => emit("close", reason)}
+			onClose={(reason: PopoverCloseReason) => emit("close", reason)}
 		>
 			{{
 				header: () => (

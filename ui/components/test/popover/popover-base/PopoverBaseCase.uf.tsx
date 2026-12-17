@@ -31,7 +31,7 @@ export default function PopoverBaseCase({
 					placement={placement}
 					arrow={arrow}
 					closeLabel={closeLabel}
-					onClose={(reason) => emit("close", reason)}
+					onClose={(reason: string) => emit("close", reason)}
 				>
 					<p>Only text.</p>
 				</IPopoverBase>
@@ -40,7 +40,7 @@ export default function PopoverBaseCase({
 					id={id}
 					title={title}
 					class="mine"
-					onClose={(reason) => emit("close", reason)}
+					onClose={(reason: string) => emit("close", reason)}
 				>
 					{{
 						header: () => (

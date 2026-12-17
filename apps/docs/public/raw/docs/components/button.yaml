@@ -28,6 +28,8 @@ props:
   ariaExpanded: { type: boolean }
   ariaHaspopup: { type: ["true", menu, listbox, tree, grid, dialog] }
   ariaControls: { type: string }
+  popovertarget: { type: string } # the id of the popover a press opens or closes, not with href
+  popovertargetaction: { type: [toggle, show, hide] } # toggle when unset
 slots:
   default: The label, in place of label.
   leading: An icon before the label, and the icon of an icon-only button. Hidden from assistive technology.
