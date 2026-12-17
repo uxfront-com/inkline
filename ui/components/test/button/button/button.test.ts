@@ -322,6 +322,57 @@ describeTargets("button/button", () => {
 	});
 
 	it(
+		"counts once in the live region when it becomes a link, and leaves with it",
+		{ requires: ["interactivity"] },
+		async () => {
+			const region = () => document.querySelector("[data-inkline-announcer]");
+			const users = () => region()?.getAttribute("data-inkline-announcer");
+			const view = await mount(ButtonCase, { props: { scenario: "link" } });
+			view.container.querySelector("button")!.focus();
+			const before = region();
+			expect(users()).toBe("1");
+			await view.rerender({ scenario: "link", href: "#docs" });
+			await view.expectParity("becomes-link");
+			view.container.querySelector("a")!.focus();
+			expect(users()).toBe("1");
+			expect(region()).toBe(before);
+			// Loading starts as it turns back into a button, with no focus in between.
+			await view.rerender({ scenario: "link", loading: true, loadingLabel: "Saving" });
+			await view.expectParity("becomes-button");
+			expect(users()).toBe("1");
+			expect(region()?.textContent).toBe("Saving");
+			await view.unmount();
+			expect(region()).toBeNull();
+		},
+	);
+
+	it(
+		"announces in the dialog around the focused control, or else the one around it",
+		{ requires: ["interactivity"] },
+		async () => {
+			const outside = document.createElement("button");
+			const dialog = document.createElement("dialog");
+			const inside = document.createElement("button");
+			dialog.append(inside);
+			document.body.append(outside, dialog);
+			try {
+				dialog.showModal();
+				expect(document.activeElement).toBe(inside);
+				expect(prepareAnnouncer(outside).parentElement).toBe(dialog);
+				inside.blur();
+				expect(document.activeElement).toBe(document.body);
+				expect(prepareAnnouncer(outside).parentElement).toBe(document.body);
+				expect(prepareAnnouncer(inside).parentElement).toBe(dialog);
+			} finally {
+				releaseAnnouncer(outside);
+				releaseAnnouncer(inside);
+				outside.remove();
+				dialog.remove();
+			}
+		},
+	);
+
+	it(
 		"keeps its live region, and who uses it, when a dialog leaves with it inside",
 		{ requires: ["interactivity"] },
 		async () => {

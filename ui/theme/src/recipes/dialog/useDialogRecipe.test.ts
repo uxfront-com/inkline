@@ -61,6 +61,13 @@ function findSelector(s: Styleframe, query: string) {
 	};
 }
 
+/** Expects this selector to have exactly these declarations, written as the recipe writes them. */
+function expectStyles(s: Styleframe, query: string, declarations: Record<string, string>) {
+	const expected = createInstance();
+	expected.selector(query, declarations);
+	expect(findSelector(s, query).declarations).toEqual(findSelector(expected, query).declarations);
+}
+
 describe("useDialogRecipe", () => {
 	it("should create a recipe with correct metadata", () => {
 		const s = createInstance();
@@ -369,6 +376,88 @@ describe("useDialogRecipe", () => {
 			expect(part("actions")).toMatchObject({ flexShrink: "0", flexWrap: "wrap" });
 		});
 
+		it.each([
+			[".dialog", "calc(@spacing * 0.75)", "@spacing"],
+			['.dialog[data-size="sm"]', "calc(@spacing * 0.5)", "calc(@spacing * 0.75)"],
+			['.dialog[data-size="lg"]', "@spacing", "calc(@spacing * 1.25)"],
+		])("pads the parts of %s for its size", (dialog, paddingBlock, paddingInline) => {
+			const s = createInstance();
+			useDialogRecipe(s);
+
+			const query = ["header", "body", "actions"]
+				.map((part) => `${dialog} > [data-slot="${part}"]`)
+				.join(", ");
+			expectStyles(s, query, { paddingBlock, paddingInline });
+		});
+
+		it("centers the panel, and drops the browser's own width and padding", () => {
+			const s = createInstance();
+			useDialogRecipe(s);
+
+			expectStyles(s, ".dialog", {
+				boxSizing: "border-box",
+				width: "100%",
+				margin: "auto",
+				padding: "0",
+			});
+		});
+
+		it("puts the title and the close button on one row, above the description", () => {
+			const s = createInstance();
+			useDialogRecipe(s);
+
+			const header = '.dialog > [data-slot="header"]';
+			expectStyles(s, header, {
+				display: "grid",
+				gridTemplateColumns: "minmax(0, 1fr) auto",
+				alignItems: "start",
+				columnGap: "calc(@spacing * 0.75)",
+				rowGap: "calc(@spacing * 0.25)",
+				flexShrink: "0",
+			});
+			expectStyles(s, `${header} > [data-slot="title"]`, {
+				margin: "0",
+				fontSize: "@font-size.lg",
+				fontWeight: "@font-weight.semibold",
+				lineHeight: "@line-height.normal",
+			});
+			expectStyles(s, `${header} [data-slot="close"]`, {
+				marginBlock: "calc(@spacing * -0.1875)",
+				marginInlineEnd: "calc(@spacing * -0.5)",
+			});
+			expectStyles(s, `${header} > [data-slot="description"]`, {
+				gridColumn: "1 / -1",
+				margin: "0",
+				fontSize: "@font-size.sm",
+			});
+		});
+
+		it("draws a line above the body and the actions, in the panel's own border color", () => {
+			const s = createInstance();
+			useDialogRecipe(s);
+
+			const line = {
+				borderBlockStart: "@border-width.thin @border-style.solid",
+				borderBlockStartColor: "inherit",
+			};
+			expectStyles(s, '.dialog > [data-slot="body"]', {
+				flex: "1 1 auto",
+				minHeight: "0",
+				overflowY: "auto",
+				...line,
+			});
+			expectStyles(s, '.dialog > [data-slot="actions"]', {
+				display: "flex",
+				flexWrap: "wrap",
+				alignItems: "center",
+				justifyContent: "flex-end",
+				gap: "calc(@spacing * 0.75)",
+				flexShrink: "0",
+				...line,
+			});
+			expectStyles(s, '.dialog > [data-slot="actions"] > form', { display: "contents" });
+		});
+
 		it("dialog/backdrop dims the page behind it", () => {
 			const s = createInstance();
 			useDialogRecipe(s);
@@ -399,9 +488,12 @@ describe("useDialogRecipe", () => {
 			expect(keys.filter((key) => /left|right/i.test(key))).toEqual([]);
 		});
 
-		it.each([".dialog[open]", ".dialog[open]::backdrop"])(
+		it.each([
+			[".dialog[open]", { opacity: "0", scale: "0.96" }],
+			[".dialog[open]::backdrop", { opacity: "0" }],
+		])(
 			"dialog/reduced-motion only animates %s as it opens, without a reduced-motion preference",
-			(query) => {
+			(query, from) => {
 				const s = createInstance();
 				const recipe = useDialogRecipe(s);
 
@@ -410,9 +502,9 @@ describe("useDialogRecipe", () => {
 					"(prefers-reduced-motion: no-preference)",
 				]);
 				expect(children[0]!.declarations).toHaveProperty("transition");
-				expect(atRules(children[0]!.children).map((child) => child.identifier)).toEqual([
-					"starting-style",
-				]);
+				const starting = atRules(children[0]!.children);
+				expect(starting.map((child) => child.identifier)).toEqual(["starting-style"]);
+				expect(starting[0]!.declarations).toEqual(from);
 				const still = JSON.stringify([recipe.base, recipe.variants, declarations]);
 				expect(still).not.toMatch(/animation|transition/i);
 			},

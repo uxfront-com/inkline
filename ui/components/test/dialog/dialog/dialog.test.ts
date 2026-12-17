@@ -12,6 +12,7 @@ import { userEvent } from "vitest/browser";
 
 import {
 	CLOSE_REQUEST,
+	closeRequest,
 	connectDialog,
 	disconnectDialog,
 	openDialog,
@@ -75,6 +76,24 @@ const BACKDROP: [number, number] = [4, 4];
 function panel(view: Page): [number, number] {
 	const { left, top } = slot(view, "title")!.getBoundingClientRect();
 	return [left + 2, top + 2];
+}
+
+/** A native dialog connected with no component around it, and what it asks. */
+function connect(html: string) {
+	const element = document.createElement("dialog");
+	element.innerHTML = html;
+	document.body.append(element);
+	connectDialog(element);
+	const asked: Array<string> = [];
+	element.addEventListener(CLOSE_REQUEST, (event) => {
+		const { reason, value } = closeRequest(event);
+		asked.push(`${reason}:${value}`);
+	});
+	added.push(() => {
+		disconnectDialog(element);
+		element.remove();
+	});
+	return { element, asked };
 }
 
 describeTargets("dialog/dialog", () => {
@@ -206,6 +225,14 @@ describeTargets("dialog/dialog", () => {
 		const view = await mountScenario(DialogCase, "bare");
 		await open(view);
 		expect(focused()).toBe(slot(view, "close"));
+	});
+
+	it("dialog/initial-focus skips a control that's hidden", interactive, async () => {
+		const { element } = connect(
+			'<button>Close</button><div data-slot="body"><button hidden>A</button><button>B</button></div>',
+		);
+		openDialog(element);
+		expect(focused()?.textContent).toBe("B");
 	});
 
 	it("dialog/safe-focus moves to an alert dialog's first action", interactive, async () => {
@@ -350,6 +377,23 @@ describeTargets("dialog/dialog", () => {
 		await open(view);
 	});
 
+	it(
+		"dialog/controllable asks once when a close request can't be refused",
+		interactive,
+		async () => {
+			const opener = document.createElement("button");
+			document.body.append(opener);
+			added.push(() => opener.remove());
+			opener.focus();
+			const { element, asked } = connect("<button>Save</button>");
+			openDialog(element);
+			element.dispatchEvent(new Event("cancel", { cancelable: false }));
+			element.close();
+			await expect.poll(() => asked).toEqual(["closed:"]);
+			expect(focused()).toBe(opener);
+		},
+	);
+
 	it("dialog/controllable opens once it's in the page", interactive, async () => {
 		const view = await mountScenario(DialogCase, "opened");
 		await expect.poll(() => dialog(view).matches(":modal")).toBe(true);
@@ -421,6 +465,18 @@ describeTargets("dialog/dialog", () => {
 		},
 	);
 
+	it("dialog/backdrop-dismiss forgets a press once it's over", interactive, async () => {
+		const view = await mount(DialogCase, { props: { refuses: true } });
+		await open(view);
+		press(BACKDROP);
+		await expect.poll(() => view.emitted("close")).toHaveLength(1);
+		// A control that keeps its own press to itself, like a slider dragged out of the panel.
+		slot(view, "title")!.addEventListener("mousedown", (event) => event.stopPropagation());
+		press(panel(view), BACKDROP);
+		await settle();
+		expect(view.emitted("close")).toHaveLength(1);
+	});
+
 	it("dialog/backdrop-dismiss leaves an alert dialog open", interactive, async () => {
 		const view = await mountScenario(DialogCase, "alert");
 		await open(view);
@@ -467,6 +523,18 @@ describeTargets("dialog/dialog", () => {
 			expect(kept.at(-1)).toBe(false);
 		},
 	);
+
+	it("dialog/form-actions asks only the dialog the form is in", interactive, async () => {
+		const outer = connect("<button>Edit</button>");
+		const inner = connect('<form method="DIALOG"><button value="discard">Discard</button></form>');
+		outer.element.append(inner.element);
+		openDialog(outer.element);
+		openDialog(inner.element);
+		inner.element.querySelector("button")!.click();
+		await settle();
+		expect(inner.asked).toEqual(["action:discard"]);
+		expect(outer.asked).toEqual([]);
+	});
 
 	it("dialog/scroll-lock holds the page still while it's open", interactive, async () => {
 		const view = await mountScenario(DialogCase, "default");

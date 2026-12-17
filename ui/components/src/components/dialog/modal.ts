@@ -156,10 +156,8 @@ function onCancel(element: HTMLDialogElement, event: Event): void {
 // by now, and one that's open again is theirs too.
 function onClose(element: HTMLDialogElement): void {
 	if (element.open) return;
-	const closed = forget(element);
-	if (!closed) return;
-	closed.opener?.focus();
-	ask(element, "closed");
+	// The browser has given focus back by now.
+	if (forget(element)) ask(element, "closed");
 }
 
 // A `<form method="dialog">` would close the dialog itself, so it asks instead, with the value of the

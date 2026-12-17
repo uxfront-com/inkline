@@ -140,11 +140,11 @@ On React, `onBeforetoggle` in a template never fires unless the element renders 
 
 **The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading and a Textarea's count both speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. A component hands it one of its own elements:
 
-| Export                      | When to call it                                                                                               |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `prepareAnnouncer(element)` | Before there's something to say, like on focus, since screen readers miss a region that arrives with its text |
-| `announce(element, text)`   | When there's something to say                                                                                 |
-| `releaseAnnouncer(element)` | In `onUnmounted`. The last component to leave removes the region                                              |
+| Export                      | When to call it                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prepareAnnouncer(element)` | Before there's something to say, like on focus, since screen readers miss a region that arrives with its text                                                            |
+| `announce(element, text)`   | When there's something to say                                                                                                                                            |
+| `releaseAnnouncer(element)` | In `onUnmounted`, and for the old element after registering a new one in its place, like the Button's label when it becomes a link. The last to leave removes the region |
 
 **The Dialog.** [`modal.ts`](./src/components/dialog/modal.ts) holds everything a modal dialog does in the page, with no framework in it, and only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
 

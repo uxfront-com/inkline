@@ -65,11 +65,18 @@ export default function IButtonBase({
 	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
 	let element: HTMLElement | undefined;
 
+	// An `href` that's added or removed renders a new label, so the button lets go of the old one. It
+	// does so once the new one is registered, since the last to leave takes the region with it.
+	function keep(el: HTMLElement) {
+		if (element && element !== el) releaseAnnouncer(element);
+		element = el;
+	}
+
 	function prepare() {
 		const el = text.value;
 		if (!el) return;
-		element = el;
 		prepareAnnouncer(el);
+		keep(el);
 	}
 
 	onUnmounted(() => {
@@ -81,8 +88,8 @@ export default function IButtonBase({
 		(value) => {
 			const el = text.value;
 			if (!value || !el) return;
-			element = el;
 			announce(el, loadingLabel);
+			keep(el);
 		},
 		{ flush: "post" },
 	);

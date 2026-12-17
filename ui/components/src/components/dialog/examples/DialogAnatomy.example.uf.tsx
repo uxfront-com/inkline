@@ -12,9 +12,9 @@ import IDialog from "../styled/IDialog.uf.tsx";
 //
 // The panel keeps `1rem` free on each side of the stage's padding, so it starts `2.5rem` in. Each line
 // is white over the backdrop, then takes the text's color over the panel. The header's markers are
-// placed from the top, by their lines of text in the title's size, and the body's and the actions' from the bottom, so a
-// description that wraps moves none of them. A bracket value can't hold a `+`, and subtracting a
-// negative length adds it.
+// placed from the top, by their lines of text in the title's size, and the body's and the actions'
+// from the bottom, so a description that wraps moves none of them. A bracket value can't hold a `+`,
+// and subtracting a negative length adds it.
 /**
  * The parts of a large dialog, with a form in its body.
  *
