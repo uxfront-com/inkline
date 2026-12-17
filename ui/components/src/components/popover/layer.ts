@@ -255,16 +255,12 @@ function listen(popover: Popover): void {
 	const capture = { signal, capture: true };
 	const document = element.ownerDocument;
 
-	// The browser closes it on a press that starts and ends outside it and its triggers.
-	let outside = false;
-	const isOutside = ({ target }: Event) =>
-		!element.contains(target as Node) && !targetsPopover(element, target);
-	document.addEventListener("pointerdown", (event) => (outside = isOutside(event)), capture);
+	// The browser closes it on a press outside it and its triggers.
 	document.addEventListener(
 		"pointerup",
-		(event) => {
-			if (outside && isOutside(event)) note(popover, "outside");
-			outside = false;
+		({ target }) => {
+			if (!element.contains(target as Node) && !targetsPopover(element, target))
+				note(popover, "outside");
 		},
 		capture,
 	);

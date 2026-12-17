@@ -386,6 +386,26 @@ describeTargets("popover/popover", () => {
 	);
 
 	it(
+		"popover/contain-escape keeps the key from the page around it, with focus in it or on its trigger",
+		interactive,
+		async () => {
+			const view = await mountScenario(PopoverCase, "default");
+			const heard: Array<string> = [];
+			view.container.addEventListener("keydown", (event) => heard.push(event.key));
+			for (const id of ["first", "trigger"]) {
+				const element = await open(view);
+				byId(view, id).focus();
+				await userEvent.keyboard("{Escape}");
+				await closed(element);
+				expect(heard).not.toContain("Escape");
+			}
+			// Closed, it leaves the key alone.
+			await userEvent.keyboard("{Escape}");
+			expect(heard).toContain("Escape");
+		},
+	);
+
+	it(
 		"popover/light-dismiss closes it on a press outside, and not on one that starts inside",
 		interactive,
 		async () => {
@@ -443,7 +463,12 @@ describeTargets("popover/popover", () => {
 			["close-button", () => userEvent.click(part(element, "close"))],
 			["trigger", () => userEvent.click(byId(view, "trigger"))],
 			["closed", () => element.hidePopover()],
+			// From a button of yours in it, which isn't a press outside.
+			["closed", () => userEvent.click(byId(view, "first"))],
 		];
+		byId(view, "first").addEventListener("pointerup", () => {
+			element.hidePopover();
+		});
 		for (const [index, [reason, close]] of reasons.entries()) {
 			if (index > 0) await open(view);
 			await close();

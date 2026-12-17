@@ -263,6 +263,28 @@ describeTargets("floating/position", () => {
 			}
 		});
 
+		it("grows with its content and no resize loop, which the browser reports as an error", async () => {
+			const errors: Array<string> = [];
+			const onError = (event: ErrorEvent) => {
+				errors.push(event.message);
+				event.preventDefault();
+			};
+			window.addEventListener("error", onError);
+			try {
+				const { floating, reference } = await fit({}, 30);
+				for (const top of [180, 160, 140]) {
+					reference.style.top = `${top}px`;
+					floating.style.height = `${5000 + top}px`;
+					await expect.poll(() => floating.offsetHeight).toBe(clientHeight - top - 64);
+					floating.style.height = "30px";
+					await expect.poll(() => floating.offsetHeight).toBe(30);
+				}
+			} finally {
+				window.removeEventListener("error", onError);
+			}
+			expect(errors).toEqual([]);
+		});
+
 		it("keeps what people scrolled to as it's placed again", async () => {
 			const { floating, reference } = await fit({}, 5000);
 			const body = document.createElement("div");
