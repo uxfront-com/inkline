@@ -1,6 +1,7 @@
-import { defineEmits, defineSlots, onUnmounted, ref, watch } from "@uxfront/unframework";
+import { defineEmits, defineSlots, onUnmounted, useTemplateRef, watch } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
+import { announce, prepareAnnouncer, releaseAnnouncer } from "../../../announcer/announcer";
 import ISpinnerBase from "../../spinner/headless/ISpinnerBase.uf.tsx";
 import type { ButtonBaseProps } from "../types.ts";
 
@@ -27,6 +28,7 @@ import type { ButtonBaseProps } from "../types.ts";
 // a region that's already in the page, and loading usually starts from a click, so the button
 // prepares the region when it gets focus or a pointer press, in a task before the click. A button
 // that starts loading with neither prepares it then, and that first message may go unannounced.
+// `announcer.ts` keeps the page's one region, inside the open dialog people are in, if any.
 export default function IButtonBase({
 	label,
 	type = "button",
@@ -57,47 +59,30 @@ export default function IButtonBase({
 		trailing?(): Element;
 		spinner?(): Element;
 	}>();
-	// Whether this button counts in the shared live region's `data-inkline-announcer`.
-	const counted = ref(false);
+	// Stands for this button in the live region. It's the label's `<span>` rather than the root, since a
+	// ref on `<component is>` isn't the element on Angular.
+	const text = useTemplateRef<HTMLSpanElement>();
+	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
+	let element: HTMLElement | undefined;
 
-	// The page's one polite live region, shared by every button. Each button that uses it counts
-	// itself in, and the last one to unmount removes it.
-	function announcer(): HTMLElement {
-		let region = document.querySelector<HTMLElement>("[data-inkline-announcer]");
-		if (!region) {
-			region = document.createElement("div");
-			region.setAttribute("role", "status");
-			region.setAttribute("data-inkline-announcer", "0");
-			// Visually hidden, but not with display: none, which would take it out of the accessibility
-			// tree.
-			region.style.cssText =
-				"position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
-			document.body.append(region);
-		}
-		if (!counted.value) {
-			counted.value = true;
-			const count = Number(region.getAttribute("data-inkline-announcer")) + 1;
-			region.setAttribute("data-inkline-announcer", String(count));
-		}
-		return region;
+	function prepare() {
+		const el = text.value;
+		if (!el) return;
+		element = el;
+		prepareAnnouncer(el);
 	}
 
 	onUnmounted(() => {
-		const region = document.querySelector<HTMLElement>("[data-inkline-announcer]");
-		if (!counted.value || !region) return;
-		const count = Number(region.getAttribute("data-inkline-announcer")) - 1;
-		if (count > 0) region.setAttribute("data-inkline-announcer", String(count));
-		else region.remove();
+		if (element) releaseAnnouncer(element);
 	});
 
 	watch(
 		() => loading,
 		(value) => {
-			if (!value) return;
-			// A new node each time, so the same message is announced again.
-			const message = document.createElement("div");
-			message.textContent = loadingLabel;
-			announcer().replaceChildren(message);
+			const el = text.value;
+			if (!value || !el) return;
+			element = el;
+			announce(el, loadingLabel);
 		},
 		{ flush: "post" },
 	);
@@ -123,8 +108,8 @@ export default function IButtonBase({
 			data-size={size}
 			data-icon-only={iconOnly ? "" : undefined}
 			data-loading={loading ? "" : undefined}
-			onFocus={() => announcer()}
-			onPointerdown={() => announcer()}
+			onFocus={() => prepare()}
+			onPointerdown={() => prepare()}
 			onClick={(event: MouseEvent) => {
 				if ((event.currentTarget as HTMLElement).getAttribute("aria-disabled") === "true")
 					event.preventDefault();
@@ -137,7 +122,9 @@ export default function IButtonBase({
 					{slots.leading?.()}
 				</span>
 			) : null}
-			<span data-slot="label">{slots.default?.() ?? label}</span>
+			<span ref={text} data-slot="label">
+				{slots.default?.() ?? label}
+			</span>
 			{slots.trailing && !iconOnly ? (
 				<span data-slot="trailing" aria-hidden="true">
 					{slots.trailing?.()}

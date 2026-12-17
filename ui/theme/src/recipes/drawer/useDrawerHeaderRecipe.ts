@@ -1,4 +1,4 @@
-import { createOverlayHeaderRecipe } from "../modal/createOverlayRecipes";
+import { createOverlayHeaderRecipe } from "../dialog/createOverlayRecipes";
 
 /**
  * Drawer header recipe with bottom separator.

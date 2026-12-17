@@ -1,0 +1,14 @@
+- button "Open"
+- link "Behind":
+  - /url: "#behind"
+- dialog "Edit profile":
+  - heading "Edit profile" [level=2]
+  - button "Close"
+  - paragraph: Your name and email address, as other people see them.
+  - text: Full name
+  - textbox "Full name"
+  - text: Email address
+  - textbox "Email address"
+  - button "Cancel"
+  - button "Save changes"
+  - status

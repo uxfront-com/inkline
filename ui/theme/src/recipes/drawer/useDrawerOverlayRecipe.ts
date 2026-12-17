@@ -1,4 +1,4 @@
-import { createBackdropRecipe } from "../modal/createOverlayRecipes";
+import { createBackdropRecipe } from "../dialog/createOverlayRecipes";
 
 /**
  * Drawer overlay recipe for the backdrop behind the drawer.

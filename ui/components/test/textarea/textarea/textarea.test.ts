@@ -3,6 +3,7 @@ import {
 	capturedConsole,
 	describeTargets,
 	it,
+	mount,
 	mountScenario,
 } from "@unframework.dev/testing";
 import { expect, vi } from "vitest";
@@ -302,6 +303,23 @@ describeTargets("textarea/textarea", () => {
 				.poll(() => announcer()?.textContent, { timeout: 3000 })
 				.toBe("2 characters left");
 			expect(announcer()?.childElementCount).toBe(1);
+		},
+	);
+
+	it(
+		"textarea/announce-count announces in an open dialog",
+		{ requires: ["interactivity"] },
+		async () => {
+			const view = await mount(TextareaCase, { props: { scenario: "dialog" } });
+			const dialog = view.container.querySelector("dialog")!;
+			dialog.showModal();
+			await view.user.type(view.getByRole("textbox", { name: "Bio" }), "12345678");
+			await view.expectParity("dialog-typed");
+			expect(dialog.contains(announcer())).toBe(true);
+			await expect
+				.poll(() => announcer()?.textContent, { timeout: 3000 })
+				.toBe("2 characters left");
+			expect(dialog.contains(announcer())).toBe(true);
 		},
 	);
 

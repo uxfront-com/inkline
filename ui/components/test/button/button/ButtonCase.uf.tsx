@@ -8,6 +8,7 @@
 // - `form`: a submit button in a form with one text field. The form emits `submit` and cancels it.
 // - `inert`: two submit buttons that can't be activated, one loading and one focusable disabled.
 // - `saving`: a button whose own click starts loading, as a Save button's does.
+// - `dialog`: a button, and a closed `<dialog>` with the same saving button in it.
 // - `link`: a button with an `href`, which renders a link, and takes the state props, before a
 //   search field that takes the focus a link gives up.
 // - `link-icons`: an icon-only link, and one with a leading and a trailing icon.
@@ -46,6 +47,7 @@ export default function ButtonCase({
 		| "form"
 		| "inert"
 		| "saving"
+		| "dialog"
 		| "link"
 		| "link-icons"
 		| "contract";
@@ -162,6 +164,21 @@ export default function ButtonCase({
 							emit("click", "save");
 						}}
 					/>
+				</div>
+			) : scenario === "dialog" ? (
+				<div>
+					<IButton label="Edit" onClick={() => emit("click", "edit")} />
+					<dialog aria-label="Edit profile">
+						<IButton
+							label="Save"
+							loading={saving.value}
+							loadingLabel="Saving"
+							onClick={() => {
+								saving.value = true;
+								emit("click", "save");
+							}}
+						/>
+					</dialog>
 				</div>
 			) : scenario === "link" ? (
 				<div>

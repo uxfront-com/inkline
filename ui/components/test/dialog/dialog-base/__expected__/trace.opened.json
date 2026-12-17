@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "click getByRole('button', { name: 'Open' })",
+      "dom": [
+        "<div>",
+        "  <button id=\"opener\" type=\"button\">",
+        "    \"Open\"",
+        "  </button>",
+        "  <dialog aria-describedby=\"share-description\" aria-labelledby=\"share-title\" class=\"mine\" data-size=\"md\" id=\"share\" open=\"\">",
+        "    <div data-slot=\"header\">",
+        "      <h2 data-slot=\"title\" id=\"share-title\">",
+        "        \"Share project\"",
+        "      </h2>",
+        "      <button data-icon-only=\"\" data-slot=\"close\" type=\"button\">",
+        "        <span aria-hidden=\"true\" data-slot=\"leading\">",
+        "          <svg fill=\"none\" height=\"1em\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewBox=\"0 0 24 24\" width=\"1em\">",
+        "            <path d=\"M18 6 6 18\"></path>",
+        "            <path d=\"m6 6 12 12\"></path>",
+        "          </svg>",
+        "        </span>",
+        "        <span data-slot=\"label\">",
+        "          \"Close\"",
+        "        </span>",
+        "      </button>",
+        "      <p data-slot=\"description\" id=\"share-description\">",
+        "        \"Anyone with the link can read it.\"",
+        "      </p>",
+        "    </div>",
+        "    <div data-slot=\"body\">",
+        "      <input aria-label=\"Link\" id=\"link\" uf:focused=\"\" uf:value=\"\">",
+        "    </div>",
+        "    <div data-slot=\"actions\">",
+        "      <button type=\"button\">",
+        "        \"Copy link\"",
+        "      </button>",
+        "    </div>",
+        "    <div data-inkline-announcer=\"1\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\"></div>",
+        "  </dialog>",
+        "</div>"
+      ],
+      "aria": [
+        "- button \"Open\"",
+        "- dialog \"Share project\":",
+        "  - heading \"Share project\" [level=2]",
+        "  - button \"Close\"",
+        "  - paragraph: Anyone with the link can read it.",
+        "  - textbox \"Link\"",
+        "  - button \"Copy link\"",
+        "  - status"
+      ],
+      "events": {}
+    }
+  ]
+}

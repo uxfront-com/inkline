@@ -6,6 +6,7 @@ export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | 
 export type CheckboxFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type CheckboxGroupRecipeProps = { orientation?: "vertical" | "horizontal"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type CheckboxRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type DialogRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; fullscreen?: "true" | "false" | boolean };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical"; block?: "true" | "false" | boolean };
 export type FieldRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };

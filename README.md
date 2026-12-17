@@ -83,8 +83,8 @@ are under `/styled`, and their stylesheet is under `/css`.
 | [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components            |
 | [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
-The components so far are Badge, Button, Checkbox, Checkbox Group, Field, Field Group, Hamburger
-Menu, Input, Radio, Spinner, Switch, Textarea and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
+The components so far are Badge, Button, Checkbox, Checkbox Group, Dialog, Field, Field Group,
+Hamburger Menu, Input, Radio, Spinner, Switch, Textarea and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
 
 ## Status
 

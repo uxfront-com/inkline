@@ -6,6 +6,7 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IDialogBase",
       "IFieldBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
@@ -31,6 +32,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IDialog",
       "IField",
       "IFieldGroup",
       "IHamburgerMenu",
@@ -255,6 +257,51 @@
       ],
       "events": [
         "onCheckedChange$"
+      ],
+      "attributes": true
+    },
+    "IDialog": {
+      "props": [
+        "actions$",
+        "class",
+        "closeLabel",
+        "color",
+        "default$",
+        "description",
+        "id",
+        "open",
+        "ref",
+        "role",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "onClose$"
+      ],
+      "attributes": true
+    },
+    "IDialogBase": {
+      "props": [
+        "actions$",
+        "class",
+        "close$",
+        "closeLabel",
+        "default$",
+        "description",
+        "id",
+        "open",
+        "ref",
+        "role",
+        "size",
+        "style",
+        "title"
+      ],
+      "models": [],
+      "events": [
+        "onClose$"
       ],
       "attributes": true
     },
@@ -674,6 +721,7 @@
         "class",
         "id",
         "limit",
+        "ref",
         "style",
         "value"
       ],

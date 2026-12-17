@@ -1,0 +1,8 @@
+{
+	"description": "The headless dialog: its markup with no recipe, a close button of your own in the `close` slot, and opening and closing with no CSS.",
+	"ssr": {
+		"default": { "props": {} },
+		"close": { "props": { "scenario": "close" } },
+		"bare": { "props": { "scenario": "bare" } }
+	}
+}

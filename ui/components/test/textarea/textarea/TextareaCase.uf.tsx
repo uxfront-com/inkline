@@ -18,6 +18,7 @@
 //   button.
 // - `reset-cancelled`: a form with a bound "Bio" with a limit of 10, and a reset button, which
 //   cancels every reset, as a page that asks before it discards changes does when people say no.
+// - `dialog`: a closed `<dialog>` with a bound "Bio" with a limit of 10.
 // - `contract`: the Open Components contract's own example, a "bio" with a limit of 160, described
 //   by a hint, and nothing around it.
 import { defineEmits, ref, useTemplateRef, watch } from "@uxfront/unframework";
@@ -52,6 +53,7 @@ export default function TextareaCase({
 		| "limit-no-id"
 		| "reset"
 		| "reset-cancelled"
+		| "dialog"
 		| "contract";
 }) {
 	const emit = defineEmits<{ input: [value: string]; native: [event: string]; submit: [] }>();
@@ -176,6 +178,11 @@ export default function TextareaCase({
 					<output>{value.value}</output>
 					<button type="reset">Clear</button>
 				</form>
+			) : scenario === "dialog" ? (
+				<dialog aria-label="Edit profile">
+					<label for="dialog-bio">Bio</label>
+					<ITextarea id="dialog-bio" limit={10} v-model:value={value.value} />
+				</dialog>
 			) : scenario === "contract" ? (
 				<ITextarea id="bio" limit={160} ariaDescribedby="bio-hint" />
 			) : (

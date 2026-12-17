@@ -1,4 +1,4 @@
-import { createOverlayBodyRecipe } from "../modal/createOverlayRecipes";
+import { createOverlayBodyRecipe } from "../dialog/createOverlayRecipes";
 
 /**
  * Drawer body recipe for the main content area.

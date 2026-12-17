@@ -1,0 +1,10 @@
+{
+	"description": "The styled dialog: its markup, opening and closing, focus in and back out, and everything that asks it to close.",
+	"ssr": {
+		"default": { "props": {} },
+		"opened": { "props": { "opened": true } },
+		"alert": { "props": { "scenario": "alert" } },
+		"bare": { "props": { "scenario": "bare" } },
+		"options": { "props": { "size": "lg", "color": "dark", "variant": "soft" } }
+	}
+}

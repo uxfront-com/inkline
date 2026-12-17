@@ -1,6 +1,7 @@
 import { describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 
+import { announce, prepareAnnouncer, releaseAnnouncer } from "../../../src/announcer/announcer";
 import ButtonCase from "./ButtonCase.uf.tsx";
 
 // The `data-slot` of each of the button's children, in order. Angular renders each component inside
@@ -290,6 +291,61 @@ describeTargets("button/button", () => {
 				await expect.element(save).toHaveAttribute("data-loading", "");
 				expect(view.emitted("click")).toEqual([["save"]]);
 				await view.unmount();
+			}
+		},
+	);
+
+	it("announces in an open dialog", { requires: ["interactivity"] }, async () => {
+		const view = await mount(ButtonCase, { props: { scenario: "dialog" } });
+		const region = () => document.querySelector<HTMLElement>("[data-inkline-announcer]");
+		await view.user.click(view.getByRole("button", { name: "Edit" }));
+		expect(region()?.parentElement).toBe(document.body);
+
+		const dialog = view.container.querySelector("dialog")!;
+		dialog.showModal();
+		const save = dialog.querySelector("button")!;
+		// The dialog gives it focus as it opens, which is when the button prepares the region.
+		expect(document.activeElement).toBe(save);
+		await expect.poll(() => region()?.parentElement).toBe(dialog);
+		expect(region()?.textContent).toBe("");
+		await view.user.keyboard("{Enter}");
+		await expect.poll(() => region()?.textContent).toBe("Saving");
+		expect(dialog.contains(region())).toBe(true);
+		expect(document.querySelectorAll('[role="status"]')).toHaveLength(1);
+		await view.expectParity("dialog-announced");
+
+		dialog.close();
+		await view.user.click(view.getByRole("button", { name: "Edit" }));
+		await view.expectParity("dialog-closed");
+		expect(region()?.parentElement).toBe(document.body);
+		expect(region()?.textContent).toBe("");
+	});
+
+	it(
+		"keeps its live region, and who uses it, when a dialog leaves with it inside",
+		{ requires: ["interactivity"] },
+		async () => {
+			const outside = document.createElement("button");
+			const dialog = document.createElement("dialog");
+			const inside = document.createElement("button");
+			dialog.append(inside);
+			document.body.append(outside, dialog);
+			try {
+				prepareAnnouncer(outside);
+				dialog.showModal();
+				const region = prepareAnnouncer(inside);
+				expect(region.parentElement).toBe(dialog);
+				dialog.remove();
+				releaseAnnouncer(inside);
+				announce(outside, "Saving");
+				expect(region.parentElement).toBe(document.body);
+				expect(region.textContent).toBe("Saving");
+				expect(region.getAttribute("data-inkline-announcer")).toBe("1");
+				releaseAnnouncer(outside);
+				expect(region.isConnected).toBe(false);
+			} finally {
+				outside.remove();
+				dialog.remove();
 			}
 		},
 	);

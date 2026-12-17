@@ -1,0 +1,9 @@
+- button "Open"
+- link "Behind":
+  - /url: "#behind"
+- alertdialog "Delete project?":
+  - heading "Delete project?" [level=2]
+  - paragraph: You can't undo it.
+  - button "Keep project"
+  - button "Delete project"
+  - status
