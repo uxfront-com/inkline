@@ -1,7 +1,7 @@
 import { createUseRecipe } from "@styleframe/theme";
 import type { RecipeConfig } from "@styleframe/theme";
 
-import { overlaySurfaceCompoundVariants } from "../modal/createOverlayRecipes";
+import { overlaySurfaceCompoundVariants } from "../dialog/createOverlayRecipes";
 
 /** Panel width per size for the horizontal (left/right) drawers. */
 const sideWidths = { sm: "16rem", md: "20rem", lg: "28rem" } as const;

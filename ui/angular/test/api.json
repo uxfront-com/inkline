@@ -10,6 +10,10 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "ICheckboxGroupBaseOptions",
+      "IDialogBase",
+      "IDialogBaseActions",
+      "IDialogBaseClose",
+      "IDialogBaseDefault",
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
@@ -43,6 +47,9 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IDialog",
+      "IDialogActions",
+      "IDialogDefault",
       "IField",
       "IFieldDefault",
       "IFieldGroup",
@@ -308,6 +315,54 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "IDialog": {
+      "selectors": [
+        "uf-i-dialog"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDialogBase": {
+      "selectors": [
+        "uf-i-dialog-base"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
       ],
       "attributes": true
     },
@@ -947,6 +1002,31 @@
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IDialogActions": {
+      "selectors": [
+        "ng-template[ufIDialogActions]"
+      ]
+    },
+    "IDialogBaseActions": {
+      "selectors": [
+        "ng-template[ufIDialogBaseActions]"
+      ]
+    },
+    "IDialogBaseClose": {
+      "selectors": [
+        "ng-template[ufIDialogBaseClose]"
+      ]
+    },
+    "IDialogBaseDefault": {
+      "selectors": [
+        "ng-template[ufIDialogBaseDefault]"
+      ]
+    },
+    "IDialogDefault": {
+      "selectors": [
+        "ng-template[ufIDialogDefault]"
       ]
     },
     "IFieldBaseDefault": {

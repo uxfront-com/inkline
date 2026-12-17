@@ -1,4 +1,4 @@
-import { createOverlayFooterRecipe } from "../modal/createOverlayRecipes";
+import { createOverlayFooterRecipe } from "../dialog/createOverlayRecipes";
 
 /**
  * Drawer footer recipe with top separator and right-aligned actions.

@@ -2,7 +2,7 @@ import { createUseRecipe } from "@styleframe/theme";
 
 /**
  * Shared recipe-definition builder for dismiss buttons, imported by consumers
- * (e.g. `callout`) via relative path — mirroring `modal/createOverlayRecipes.ts`.
+ * (e.g. `callout`) via relative path — mirroring `dialog/createOverlayRecipes.ts`.
  *
  * The `${name}` parameter prefixes the recipe name so each consumer gets its
  * own class namespace while sharing identical CSS. The button inherits the

@@ -24,6 +24,7 @@ ui/components/
 │   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
+│   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
@@ -136,6 +137,20 @@ Five rules come with it, and a build or a test fails without most of them:
 On Astro, a component's setup runs on the server only, so nothing calls the module there, and [`ui/astro`](../astro/AGENTS.md) leaves it out of its build.
 
 On React, `onBeforetoggle` and `onToggle` in a template never fire unless the element renders with `popover`. [`IPopoverBase`](./src/components/popover/headless/IPopoverBase.uf.tsx) renders it, so its `onToggle` is in the template. [`ITooltipBase`](./src/components/tooltip/headless/ITooltipBase.uf.tsx) sets `popover` from a script, so it adds its listener in `onMounted`.
+
+## What overlays and live regions share
+
+**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading and a Textarea's count both speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. A component hands it one of its own elements:
+
+| Export                      | When to call it                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prepareAnnouncer(element)` | Before there's something to say, like on focus, since screen readers miss a region that arrives with its text                                                            |
+| `announce(element, text)`   | When there's something to say                                                                                                                                            |
+| `releaseAnnouncer(element)` | In `onUnmounted`, and for the old element after registering a new one in its place, like the Button's label when it becomes a link. The last to leave removes the region |
+
+**The Dialog.** [`modal.ts`](./src/components/dialog/modal.ts) holds everything a modal dialog does in the page, with no framework in it, and only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
+
+**`Escape` inside a Dialog.** The Dialog listens on `window`, after every other listener. An overlay that can open inside one, like a Popover or a Select, calls `preventDefault()` on the `Escape` that closes it. Otherwise that one press closes the Dialog too.
 
 ## When you change a component
 

@@ -1,0 +1,4 @@
+- button "Edit"
+- dialog "Edit profile":
+  - button "Save" [disabled]
+  - status: Saving

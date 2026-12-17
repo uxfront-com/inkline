@@ -1,6 +1,6 @@
 # @inkline/theme
 
-The Styleframe recipes that style Inkline's components: the button, input, checkbox, modal and 37 more families, each a `use…Recipe` composable that registers its classes on your Styleframe instance.
+The Styleframe recipes that style Inkline's components: the button, input, checkbox, dialog and 37 more families, each a `use…Recipe` composable that registers its classes on your Styleframe instance.
 
 The recipes used to ship in `@styleframe/theme` 3.x. They keep the same names, options and defaults here, so moving to this package only changes the import.
 

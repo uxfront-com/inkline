@@ -1,0 +1,5 @@
+- dialog "Edit profile":
+  - text: Bio
+  - textbox "Bio": "12345678"
+  - text: 2 characters left
+  - status

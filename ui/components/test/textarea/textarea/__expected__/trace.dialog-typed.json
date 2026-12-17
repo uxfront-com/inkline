@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "type getByRole('textbox', { name: 'Bio' }) \"12345678\"",
+      "dom": [
+        "<dialog aria-label=\"Edit profile\" open=\"\">",
+        "  <label for=\"dialog-bio\">",
+        "    \"Bio\"",
+        "  </label>",
+        "  <div class=\"-resize-vertical _align-items:[flex-start] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out textarea\" data-limit=\"10\" data-rows=\"3\" data-size=\"md\">",
+        "    <textarea aria-describedby=\"dialog-bio-count\" class=\"textarea-field\" data-slot=\"control\" id=\"dialog-bio\" rows=\"3\" uf:focused=\"\" uf:value=\"12345678\"></textarea>",
+        "    <span class=\"textarea-count\" data-slot=\"count\" id=\"dialog-bio-count\">",
+        "      \"2 characters left\"",
+        "    </span>",
+        "  </div>",
+        "  <div data-inkline-announcer=\"1\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\"></div>",
+        "</dialog>"
+      ],
+      "aria": [
+        "- dialog \"Edit profile\":",
+        "  - text: Bio",
+        "  - textbox \"Bio\": \"12345678\"",
+        "  - text: 2 characters left",
+        "  - status"
+      ],
+      "events": {
+        "input": [
+          [
+            "1"
+          ],
+          [
+            "12"
+          ],
+          [
+            "123"
+          ],
+          [
+            "1234"
+          ],
+          [
+            "12345"
+          ],
+          [
+            "123456"
+          ],
+          [
+            "1234567"
+          ],
+          [
+            "12345678"
+          ]
+        ]
+      }
+    }
+  ]
+}

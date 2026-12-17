@@ -6,7 +6,7 @@ import ICheckbox from "../../checkbox/styled/ICheckbox.uf.tsx";
 import ITooltip from "../../tooltip/styled/ITooltip.uf.tsx";
 import IPopover from "../styled/IPopover.uf.tsx";
 
-// Inkline has no Dialog yet, so this is a native `<dialog>`. The popover is rendered inside it, or the
+// This is a native `<dialog>`. The popover is rendered inside it, or the
 // dialog would make it inert. Room around the button, so the dialog and its popover fit in a small
 // frame too.
 /**
