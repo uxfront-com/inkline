@@ -62,22 +62,6 @@ async function open(view: Page, { trigger = "trigger", id = "filters" } = {}) {
 const closed = (element: HTMLElement) =>
 	expect.poll(() => element.getAttribute("data-state")).toBe("closed");
 
-/**
- * Compares an open popover's markup with every target's, less where it's placed, since that depends on
- * the platform's font.
- */
-async function expectPlacedParity(view: View, name: string) {
-	const placed = [panel(view), part(panel(view), "arrow")].filter(Boolean);
-	const styles = placed.map((element) => element.style.cssText);
-	for (const element of placed) {
-		element.removeAttribute("style");
-	}
-	await view.expectParity(name);
-	for (const [index, element] of placed.entries()) {
-		element.style.cssText = styles[index]!;
-	}
-}
-
 /** Two frames, enough for anything that was going to happen to have happened. */
 const frames = () =>
 	new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -308,6 +292,16 @@ describeTargets("popover/popover", () => {
 		},
 	);
 
+	it("popover/return-focus leaves focus your code moved as it closed", interactive, async () => {
+		const view = await mountScenario(PopoverCase, "default");
+		const element = await open(view);
+		element.hidePopover();
+		byId(view, "after").focus();
+		await closed(element);
+		await frames();
+		expect(focused()).toBe("after");
+	});
+
 	it(
 		"popover/escape closes it, with focus in it, on its trigger or elsewhere on the page",
 		interactive,
@@ -501,17 +495,17 @@ describeTargets("popover/popover", () => {
 		"popover/controllable opens and closes with open, which fires no close",
 		interactive,
 		async () => {
-			const view = await mount(PopoverCase, { props: { open: true } });
+			const view = await mount(PopoverCase, { props: { scenario: "driven", open: true } });
 			const element = panel(view);
 			await settled(element);
 			expect(expanded(view)).toBe("true");
-			await view.rerender({ open: false });
+			byId(view, "set-closed").click();
 			await closed(element);
-			await expectPlacedParity(view, "closed-by-code");
 			expect(isOpen(element)).toBe(false);
-			await view.rerender({ open: true });
+			expect(expanded(view)).toBe("false");
+			byId(view, "set-open").click();
 			await settled(element);
-			await expectPlacedParity(view, "opened-by-code");
+			expect(expanded(view)).toBe("true");
 			await userEvent.keyboard("{Escape}");
 			await closed(element);
 			expect(view.emitted("close")).toEqual([["escape"]]);
@@ -628,17 +622,16 @@ describeTargets("popover/popover", () => {
 	);
 
 	it("follows its placement and its arrow while it's open", interactive, async () => {
-		const view = await mount(PopoverCase, {
-			props: { placement: "bottom", arrow: true },
-		});
+		const view = await mount(PopoverCase, { props: { scenario: "driven" } });
 		const element = await open(view);
 		expect(element.dataset.side).toBe("bottom");
-		await view.rerender({ placement: "end", arrow: true });
+		byId(view, "set-end").click();
 		await expect.poll(() => element.dataset.side).toBe("right");
-		await expectPlacedParity(view, "placed-at-end");
-		await view.rerender({ placement: "top", arrow: false });
+		expect(element.dataset.placement).toBe("end");
+		expect(part(element, "arrow")).not.toBeNull();
+		byId(view, "set-top").click();
 		await expect.poll(() => element.dataset.side).toBe("top");
-		await expectPlacedParity(view, "placed-on-top");
+		expect(element.dataset.placement).toBe("top");
 		expect(part(element, "arrow")).toBeNull();
 	});
 
@@ -655,6 +648,36 @@ describeTargets("popover/popover", () => {
 		await settled(element);
 		expect(expanded(view)).toBe("true");
 		expect(focused()).toBe("first");
+	});
+
+	it("keeps focus already inside when the script takes over", interactive, async () => {
+		const view = await mountScenario(PopoverCase, "default");
+		const element = panel(view);
+		disconnectPopover(element);
+		await userEvent.click(byId(view, "trigger"));
+		byId(view, "second").focus();
+		connectPopover(element);
+		await frames();
+		expect(focused()).toBe("second");
+	});
+
+	it("stays open on an Escape that cancels a word being composed", interactive, async () => {
+		const view = await mountScenario(PopoverCase, "default");
+		const element = await open(view);
+		const press = (isComposing: boolean) =>
+			byId(view, "first").dispatchEvent(
+				new KeyboardEvent("keydown", {
+					key: "Escape",
+					bubbles: true,
+					cancelable: true,
+					isComposing,
+				}),
+			);
+		press(true);
+		await frames();
+		expect(isOpen(element)).toBe(true);
+		press(false);
+		await closed(element);
 	});
 
 	it("popover/dev-warnings warns when it has no title", interactive, async () => {

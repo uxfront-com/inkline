@@ -9,6 +9,9 @@
 // - `nested`: a popover inside the first one.
 // - `dialog`: the popover in a `<dialog>`, with a Tooltip on a button in it.
 // - `tall`: content taller than any test's screen.
+// - `driven`: the default one, with buttons of the page's own that set `open`, `placement` and `arrow`.
+//   A test presses these in place of a `rerender`, whose recorded step would hold the place of an open
+//   popover in pixels, and that depends on the platform's font.
 //
 // `open` drives the popover's `open` model, and it emits `openChange` as that changes and
 // `close` as the popover does.
@@ -20,7 +23,16 @@ import type { PopoverProps } from "../../../src/components/popover/types.ts";
 import ITooltip from "../../../src/components/tooltip/styled/ITooltip.uf.tsx";
 
 export interface PopoverCaseProps extends Partial<Omit<PopoverProps, "id">> {
-	scenario?: "default" | "text" | "marked" | "attributes" | "pair" | "nested" | "dialog" | "tall";
+	scenario?:
+		| "default"
+		| "text"
+		| "marked"
+		| "attributes"
+		| "pair"
+		| "nested"
+		| "dialog"
+		| "tall"
+		| "driven";
 	open?: boolean;
 	/** Whether the popover is in the page. */
 	shown?: boolean;
@@ -40,6 +52,8 @@ export default function PopoverCase({
 }: PopoverCaseProps) {
 	const emit = defineEmits<{ close: [reason: string]; openChange: [open: boolean]; heard: [] }>();
 	const model = ref(open);
+	const side = ref<"top" | "bottom" | "end">("bottom");
+	const pointer = ref(true);
 
 	watch(
 		() => open,
@@ -164,6 +178,60 @@ export default function PopoverCase({
 							</button>
 						</div>
 					</IPopover>
+				</>
+			) : null}
+			{scenario === "driven" ? (
+				<>
+					<IButton id="trigger" popovertarget="filters" ariaHaspopup="dialog" label="Filters" />
+					<IPopover
+						id="filters"
+						title={title}
+						placement={side.value}
+						arrow={pointer.value}
+						v-model:open={model.value}
+						onClose={(reason: string) => emit("close", reason)}
+					>
+						<button type="button" id="first">
+							First
+						</button>
+					</IPopover>
+					<button
+						type="button"
+						id="set-open"
+						onClick={() => {
+							model.value = true;
+						}}
+					>
+						Open
+					</button>
+					<button
+						type="button"
+						id="set-closed"
+						onClick={() => {
+							model.value = false;
+						}}
+					>
+						Close
+					</button>
+					<button
+						type="button"
+						id="set-end"
+						onClick={() => {
+							side.value = "end";
+						}}
+					>
+						Place at the end
+					</button>
+					<button
+						type="button"
+						id="set-top"
+						onClick={() => {
+							side.value = "top";
+							pointer.value = false;
+						}}
+					>
+						Place on top, with no arrow
+					</button>
 				</>
 			) : null}
 			<IButton id="after" label="After" />

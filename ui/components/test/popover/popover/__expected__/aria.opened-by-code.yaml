@@ -1,9 +1,0 @@
-- button "Before"
-- button "Filters" [expanded]
-- dialog "Filters":
-  - paragraph: Filters
-  - button "Close"
-  - button "First"
-  - button "Second"
-- button "After"
-- status

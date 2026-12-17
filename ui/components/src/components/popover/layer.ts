@@ -311,6 +311,8 @@ function targetsPopover(element: HTMLElement, target: EventTarget | null): boole
 function onKeydown(popover: Popover, event: KeyboardEvent): void {
 	const { element } = popover;
 	if (event.key !== "Escape" || event.defaultPrevented || !isPopoverOpen(element)) return;
+	// This one cancels the word an input method is composing, as for Japanese.
+	if (event.isComposing) return;
 	// With another popover open inside it, the key is that one's.
 	if (element.querySelector(":popover-open")) return;
 	// It goes no further, so a dialog around it stays open, and the browser closes nothing else.
