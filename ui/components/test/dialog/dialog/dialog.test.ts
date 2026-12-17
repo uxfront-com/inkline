@@ -12,6 +12,7 @@ import { userEvent } from "vitest/browser";
 
 import {
 	CLOSE_REQUEST,
+	closeDialog,
 	closeRequest,
 	connectDialog,
 	disconnectDialog,
@@ -393,6 +394,25 @@ describeTargets("dialog/dialog", () => {
 			expect(focused()).toBe(opener);
 		},
 	);
+
+	it("dialog/controllable follows a script that opens or closes it too", interactive, async () => {
+		// Opened by a script first, it's left as it is, where `showModal()` would throw.
+		const { element } = connect("<button>Save</button>");
+		element.show();
+		expect(() => openDialog(element)).not.toThrow();
+		element.close();
+
+		// Closed by a script and opened again before the browser says it closed, it's on top once.
+		const outer = connect("<button>Edit</button>");
+		const inner = connect("<button>Discard</button>");
+		openDialog(outer.element);
+		openDialog(inner.element);
+		inner.element.close();
+		openDialog(inner.element);
+		closeDialog(inner.element);
+		await userEvent.keyboard("{Escape}");
+		await expect.poll(() => outer.asked).toEqual(["escape:"]);
+	});
 
 	it("dialog/controllable opens once it's in the page", interactive, async () => {
 		const view = await mountScenario(DialogCase, "opened");

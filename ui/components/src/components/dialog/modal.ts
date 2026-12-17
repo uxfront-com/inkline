@@ -35,7 +35,7 @@ interface OpenDialog {
 /** The open dialogs, in the order they opened, so the last one is on top. */
 const stack: Array<OpenDialog> = [];
 /** Ends every listener of a connected dialog. */
-const controllers = new Map<HTMLDialogElement, AbortController>();
+const controllers = new WeakMap<HTMLDialogElement, AbortController>();
 
 /** What a dialog that asks to close says: why, and the value of the button that answered it. */
 export interface CloseRequest {
@@ -85,7 +85,6 @@ export function connectDialog(element: HTMLDialogElement): AbortSignal {
 export function disconnectDialog(element: HTMLDialogElement): void {
 	closeDialog(element);
 	controllers.get(element)?.abort();
-	controllers.delete(element);
 }
 
 /** Opens the dialog over the page, and moves focus inside it. */
