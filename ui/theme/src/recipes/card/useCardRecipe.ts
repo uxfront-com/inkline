@@ -10,6 +10,11 @@ const partSpacings = {
 	lg: { padding: 1.25, gap: 1 },
 };
 
+/** The selector of one of the parts `ICard` renders, from the card's own. */
+function slot(name: string): string {
+	return `.card > [data-slot="${name}"]`;
+}
+
 /** The eyebrow and the footer are the text color at 75%, which keeps 4.5:1 on every look. */
 const CARD_QUIET_TEXT = "color-mix(in srgb, currentColor 75%, transparent)";
 
@@ -282,7 +287,6 @@ export const useCardRecipe = createUseRecipe(
 
 		// The parts `ICard` renders, by their `data-slot`. None has a line of its
 		// own, and no height is fixed, so the card grows with its text.
-		const slot = (name: string) => `.card > [data-slot="${name}"]`;
 		for (const [size, { padding, gap }] of Object.entries(partSpacings)) {
 			// `md` is the default, for a card with no `data-size`.
 			const card = size === "md" ? ".card" : `.card[data-size="${size}"]`;

@@ -17,4 +17,11 @@ declare module "culori" {
 	export const wcagContrast: (a: string, b: string) => number;
 
 	export const formatHex8: (color: string) => string;
+
+	export const interpolate: (
+		colors: Array<string>,
+		mode: "rgb",
+	) => (t: number) => { mode: "rgb"; r: number; g: number; b: number };
+
+	export const formatHex: (color: { mode: "rgb"; r: number; g: number; b: number }) => string;
 }

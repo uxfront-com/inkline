@@ -17,8 +17,8 @@ function createInstance({ focus = true } = {}) {
 		["border-radius.sm", "0.25rem"],
 		["border-radius.md", "0.5rem"],
 		["border-radius.lg", "0.75rem"],
-	]) {
-		s.variable(name!, value!);
+	] as const) {
+		s.variable(name, value);
 	}
 	if (focus) {
 		s.variable("color.focus", "@color.primary");
@@ -293,8 +293,12 @@ describe("useCardRecipe", () => {
 		const slot = (name: string) => `.card > [data-slot="${name}"]`;
 		/** A declaration's value as written, with its token references. */
 		const text = (value: unknown): string => {
-			if (typeof value === "string") return value;
-			if (Array.isArray(value)) return value.map(text).join("");
+			if (typeof value === "string") {
+				return value;
+			}
+			if (Array.isArray(value)) {
+				return value.map(text).join("");
+			}
 			const node = value as { type: string; name?: string; value?: unknown };
 			return node.type === "reference" ? `@${node.name}` : text(node.value);
 		};

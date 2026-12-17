@@ -1,7 +1,7 @@
 import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { colorValues, darkModeColorValues } from "@styleframe/theme";
-import { interpolate, wcagContrast } from "culori";
+import { formatHex, interpolate, wcagContrast } from "culori";
 
 import { useCardRecipe } from "./useCardRecipe";
 
@@ -87,7 +87,7 @@ describe("card contrast", () => {
 					: '.card > [data-slot="footer"]';
 			const text = resolve(declarations.color, values);
 			const background = resolve(declarations.background, values);
-			const mixed = interpolate([background, text], "rgb")(strength(query));
+			const mixed = formatHex(interpolate([background, text], "rgb")(strength(query)));
 			expect(
 				wcagContrast(mixed, background),
 				`${part} on ${String(declarations.background)}`,
