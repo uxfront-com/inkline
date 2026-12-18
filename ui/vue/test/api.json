@@ -674,7 +674,6 @@
         "hotkey",
         "label",
         "max",
-        "toastClass",
         "typeLabels"
       ],
       "models": [],

@@ -821,7 +821,6 @@
         "label",
         "max",
         "style",
-        "toastClass",
         "typeLabels"
       ],
       "models": [],
@@ -839,7 +838,6 @@
         "label",
         "max",
         "style",
-        "toastClass",
         "typeLabels"
       ],
       "models": [],

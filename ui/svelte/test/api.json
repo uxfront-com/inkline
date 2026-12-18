@@ -892,7 +892,6 @@
         "label",
         "max",
         "style",
-        "toastClass",
         "typeLabels"
       ],
       "models": [

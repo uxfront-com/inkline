@@ -1000,11 +1000,9 @@
         "label",
         "max",
         "style",
-        "toastClass",
         "typeLabels",
         "ufAttributes",
-        "ufListeners",
-        "ufPassed"
+        "ufListeners"
       ],
       "models": [],
       "events": [],
@@ -1023,7 +1021,6 @@
         "label",
         "max",
         "style",
-        "toastClass",
         "typeLabels",
         "ufAttributes",
         "ufListeners"

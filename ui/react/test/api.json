@@ -757,7 +757,6 @@
         "label",
         "max",
         "ref",
-        "toastClass",
         "typeLabels"
       ],
       "models": [],
@@ -775,7 +774,6 @@
         "ref",
         "renderAction",
         "renderClose",
-        "toastClass",
         "typeLabels"
       ],
       "models": [],
