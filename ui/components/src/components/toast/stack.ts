@@ -208,7 +208,12 @@ export function disconnectToaster(section: HTMLElement): void {
 	releaseAnnouncer(section);
 	stacks.delete(section);
 	section.ownerDocument.documentElement.style.scrollPaddingBlockEnd = "";
-	if (section.parentElement !== stack.home && stack.home.isConnected) stack.home.append(section);
+	// A section in a dialog goes back with the component's root, or, once the root has left the page,
+	// leaves the dialog too.
+	if (section.parentElement !== stack.home) {
+		if (stack.home.isConnected) stack.home.append(section);
+		else section.remove();
+	}
 }
 
 /** Works out what shows, tells the component, then places, times and announces it. */

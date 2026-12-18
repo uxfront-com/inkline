@@ -31,7 +31,7 @@
         "  </button>",
         "</form>",
         "<uf:teleported>",
-        "  <div data-inkline-announcer=\"2\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\">",
+        "  <div aria-atomic=\"false\" data-inkline-announcer=\"2\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\">",
         "    <div>",
         "      \"4 characters too many\"",
         "    </div>",

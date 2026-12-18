@@ -1,0 +1,7 @@
+{
+	"description": "The styled Toaster: its markup with the recipes and Inkline's Buttons, and the stack and the live region inside the modal dialog on top.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": { "props": { "label": "Benachrichtigungen", "closeLabel": "Schließen" } }
+	}
+}

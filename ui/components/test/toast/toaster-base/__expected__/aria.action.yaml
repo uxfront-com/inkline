@@ -1,0 +1,8 @@
+- button "Save"
+- region "Notifications (F8)":
+  - list:
+    - listitem:
+      - paragraph: "Success: Message archived"
+      - button "Undo"
+      - button "Close"
+- status: "Success: Message archived. Undo available"

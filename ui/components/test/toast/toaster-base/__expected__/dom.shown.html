@@ -1,0 +1,39 @@
+<div>
+  <button id="save" type="button">
+    "Save"
+  </button>
+  <div data-toaster="">
+    <section aria-label="Notifications (F8)" class="mine" data-testid="toasts" popover="manual" style="--toast--keyboard-inset: 0px;">
+      <ol data-slot="list">
+        <li data-id="saved" data-slot="toast" data-type="success" tabindex="-1">
+          <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8 12l3 3 5-6"></path>
+          </svg>
+          <p data-slot="message">
+            <span data-slot="type">
+              "Success: "
+            </span>
+            "Changes saved"
+          </p>
+          <button data-icon-only="" data-slot="close" type="button">
+            <span aria-hidden="true" data-slot="leading">
+              <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </span>
+            <span data-slot="label">
+              "Close"
+            </span>
+          </button>
+        </li>
+      </ol>
+    </section>
+  </div>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;">
+    <div>
+      "Success: Changes saved"
+    </div>
+  </div>
+</uf:teleported>

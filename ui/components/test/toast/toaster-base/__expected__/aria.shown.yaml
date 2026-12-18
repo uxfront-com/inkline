@@ -1,0 +1,7 @@
+- button "Save"
+- region "Notifications (F8)":
+  - list:
+    - listitem:
+      - paragraph: "Success: Changes saved"
+      - button "Close"
+- status: "Success: Changes saved"

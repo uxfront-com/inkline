@@ -6,9 +6,15 @@ import {
 	mount,
 	mountScenario,
 } from "@unframework.dev/testing";
-import { expect, vi } from "vitest";
+import { afterEach, expect, vi } from "vitest";
 
 import TextareaCase from "./TextareaCase.uf.tsx";
+
+// Each message stays in the page's live region for 5 seconds, so one a test leaves behind would show
+// in the next test's snapshot. Every test starts with the region empty.
+afterEach(() => {
+	document.querySelector("[data-inkline-announcer]")?.replaceChildren();
+});
 
 const announcer = () => document.querySelector<HTMLElement>("[data-inkline-announcer]");
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
