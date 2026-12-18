@@ -68,13 +68,16 @@ const items = entries.get("react")!["./styled"]!.map((name) =>
 );
 // The Checkbox Group's item carries its own items, so they have no page.
 const ownItems = items.filter((item) => item !== "checkbox-group-item");
+// An item whose page has another name: the Toaster is added on the Toast's page.
+const PAGE_NAMES: Record<string, string> = { toaster: "toast" };
 
 /** The page a component is added on: its styled page, or its recipe page when it has no other. */
 function ownPage(item: string) {
+	const name = PAGE_NAMES[item] ?? item;
 	return (
 		pages.find(({ path }) =>
-			new RegExp(`^03\\.components/\\d+\\.${item}/1\\.styled\\.md$`).test(path),
-		) ?? pages.find(({ path }) => new RegExp(`^04\\.recipes/\\d+\\.${item}\\.md$`).test(path))
+			new RegExp(`^03\\.components/\\d+\\.${name}/1\\.styled\\.md$`).test(path),
+		) ?? pages.find(({ path }) => new RegExp(`^04\\.recipes/\\d+\\.${name}\\.md$`).test(path))
 	);
 }
 
@@ -171,8 +174,25 @@ describe("the pages that add a component", () => {
 	});
 
 	it.each(ownItems)("shows the copied import of %s in every framework", (item) => {
-		const shown = new Set(copiedImports(ownPage(item)!.text).map(({ framework }) => framework));
-		expect([...shown].sort()).toEqual([...FRAMEWORKS].sort());
+		const text = ownPage(item)!.text;
+		const shown = new Set(copiedImports(text).map(({ framework }) => framework));
+		if (item !== "toaster") {
+			expect([...shown].sort()).toEqual([...FRAMEWORKS].sort());
+			return;
+		}
+		// The Toaster is the one exception. The Astro Toaster runs no script, so it shows no
+		// toast, and Astro's slot copies the Toaster for React and renders it with `client:load`.
+		expect([...shown].sort()).toEqual(FRAMEWORKS.filter((f) => f !== "astro").sort());
+		const astro = code(text, "astro");
+		expect(
+			astro.some(
+				(block) =>
+					/import IToaster from "(?:\.{1,2}\/)+inkline\/components\/toast\/styled\/IToaster";/.test(
+						block,
+					) && block.includes("<IToaster client:load"),
+			),
+			"an Astro block with the React Toaster and client:load",
+		).toBe(true);
 	});
 
 	it("names only components the registry has", () => {
