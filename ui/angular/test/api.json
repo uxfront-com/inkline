@@ -40,6 +40,9 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITagBase",
+      "ITagBaseLeading",
+      "ITagBaseRemove",
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
@@ -76,6 +79,9 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
+      "ITag",
+      "ITagLeading",
+      "ITagRemove",
       "ITextarea",
       "ITooltip"
     ]
@@ -888,6 +894,52 @@
       "events": [],
       "attributes": true
     },
+    "ITag": {
+      "selectors": [
+        "uf-i-tag"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "href",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
+      "attributes": true
+    },
+    "ITagBase": {
+      "selectors": [
+        "uf-i-tag-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "href",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
+      "attributes": true
+    },
     "ITextarea": {
       "selectors": [
         "uf-i-textarea"
@@ -1180,6 +1232,26 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "ITagBaseLeading": {
+      "selectors": [
+        "ng-template[ufITagBaseLeading]"
+      ]
+    },
+    "ITagBaseRemove": {
+      "selectors": [
+        "ng-template[ufITagBaseRemove]"
+      ]
+    },
+    "ITagLeading": {
+      "selectors": [
+        "ng-template[ufITagLeading]"
+      ]
+    },
+    "ITagRemove": {
+      "selectors": [
+        "ng-template[ufITagRemove]"
       ]
     },
     "ITooltipBasePointer": {

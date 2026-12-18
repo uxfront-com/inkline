@@ -1,0 +1,14 @@
+{
+	"description": "The styled tag: plain, a link, a router's link in its slot, removable, disabled, read-only, with its icons slotted, with a remove button named in another language, a label too long for its box and the five sizes.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"link": { "props": { "scenario": "link" } },
+		"router": { "props": { "scenario": "router" } },
+		"removable": { "props": { "scenario": "removable" } },
+		"disabled": { "props": { "scenario": "disabled" } },
+		"readonly": { "props": { "scenario": "readonly" } },
+		"slots": { "props": { "scenario": "slots" } },
+		"named": { "props": { "scenario": "named" } },
+		"sizes": { "props": { "scenario": "sizes" } }
+	}
+}

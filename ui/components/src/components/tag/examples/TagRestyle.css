@@ -1,0 +1,17 @@
+/* The restyle examples' classes. Each sets the tokens of one part of the Tag, and wins over the
+   recipe's, which it sets at zero specificity. A plain stylesheet, since a *.styleframe.ts file
+   here would ship in every package's CSS. */
+.restyle-root {
+	--tag--radius: 1rem;
+	--tag--background: var(--color--primary);
+	--tag--color: var(--color--white);
+}
+
+.restyle-leading {
+	--tag--icon--size: 0.875rem;
+	--tag--gap: 0.375rem;
+}
+
+.restyle-remove {
+	--tag--hover--background: color-mix(in srgb, var(--color--error) 20%, transparent);
+}
