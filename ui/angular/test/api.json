@@ -80,7 +80,6 @@
       "ISpinner",
       "ISwitch",
       "ITag",
-      "ITagDefault",
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
@@ -1243,11 +1242,6 @@
     "ITagBaseRemove": {
       "selectors": [
         "ng-template[ufITagBaseRemove]"
-      ]
-    },
-    "ITagDefault": {
-      "selectors": [
-        "ng-template[ufITagDefault]"
       ]
     },
     "ITagLeading": {
