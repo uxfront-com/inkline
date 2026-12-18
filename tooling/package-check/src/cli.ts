@@ -4,22 +4,26 @@
  * checks every `ui/<framework>` that has a `test/api.json`. Each package goes through three stages:
  *
  * 1. **Manifest.** `exports` holds `.`, `./styled`, `./css` and `./registry/*`, and no `./headless`.
- *    Every name `api.json` lists for `.` is a base component or its slot's directive, and none for
- *    `./styled` is. Under every condition
+ *    Every name `api.json` lists for `.` is a base component, its slot's directive or a function it
+ *    lists under `functions`, like `toast`, and none for `./styled` is. Under every condition
  *    set in `exports.ts`, `.`'s import graph reaches no stylesheet, no `virtual:` module and no
  *    `@styleframe/*` package, and only bare imports the manifest lists. No declaration file names a
  *    `virtual:` module or a path outside the package. Where the framework's runtime has a server and
- *    a client build, each entry resolves to the runtime's side under every condition set.
+ *    a client build, each entry resolves to the runtime's side under every condition set. Where the
+ *    package exports `toast()`, `.` and `./styled` reach one copy of its store (`store.ts`).
  * 2. **Types.** The tarball and its peers, at the `catalog:` versions, go into a fresh project
  *    outside the workspace, installed by pnpm with the workspace's supply-chain guard. A file
  *    generated from `api.json` imports every name from `.` and `./styled`, and fails to type-check
  *    when one is `any`. The fixture (`fixtures.ts`) adds the framework's own check.
  * 3. **Server.** The project renders a base and a styled Button on a server, and each render holds a
- *    `<button`.
+ *    `<button`. Then, where the package exports `toast()`, it raises a toast with a secret text on the
+ *    server and renders the Toaster twice, as two requests: neither holds the text or a toast, and
+ *    `toast()` stored nothing, so its handle's ID is empty. On Astro, the two give the same stack.
  *
  * It exits with 1 when any stage fails, and prints what failed.
  */
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import {
 	existsSync,
 	mkdirSync,
@@ -35,6 +39,7 @@ import { dirname, join, relative, resolve } from "node:path";
 
 import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
+import type { Renders } from "./fixtures.ts";
 import { fixture } from "./fixtures.ts";
 import {
 	catalogVersion,
@@ -46,6 +51,7 @@ import {
 	ROOT,
 	workspace,
 } from "./project.ts";
+import { SPECIFIER, storeMarker, storeProblems } from "./store.ts";
 
 const ENTRIES = [".", "./styled"];
 const EXPECTED_EXPORTS = [".", "./styled", "./css", "./registry/*", "./package.json"];
@@ -56,13 +62,19 @@ const RUNTIMES: Record<string, { name: string; subpath: string }> = {
 	svelte: { name: "svelte", subpath: "." },
 	solid: { name: "solid-js", subpath: "./web" },
 };
-/** Static and side-effect imports, `export … from`, and dynamic `import()`. */
-const SPECIFIER = /(?:\b(?:import|export)\s[^"'`;]*?\bfrom|\bimport\s*\(?)\s*["']([^"']+)["']/g;
+/** The text the server raises a toast with, which no server render may hold. */
+const SECRET = `inkline-secret-${randomUUID()}`;
+/** What only `toast()`'s code holds, to find the files its store is in. */
+const STORE_MARKER = storeMarker(
+	readFileSync(join(ROOT, "ui/components/src/components/toast/toast.ts"), "utf8"),
+);
 /** The extensions a built entry's relative import may leave out, in Vite's order. */
 const EXTENSIONS = ["", ".mjs", ".js", ".ts"];
 
 interface ApiReport {
 	entries: Record<string, Array<string>>;
+	/** The functions the package exports, like `toast`, which go in the `.` entry. */
+	functions?: Array<string>;
 }
 
 interface Manifest {
@@ -113,9 +125,14 @@ function checkPackage(framework: string, dir: string): Array<string> {
 	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
 	const manifest = readJson<Manifest>(join(extracted, "package.json"));
 
-	const problems = checkManifest(framework, manifest, extracted);
+	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));
+	const toasts = report.functions?.includes("toast") ?? false;
+	const problems = checkManifest(report, manifest, extracted);
+	if (toasts) {
+		problems.push(...storeProblems(extracted, manifest, STORE_MARKER));
+	}
 
-	const setup = fixture(framework, manifest.name);
+	const setup = fixture(framework, manifest.name, SECRET);
 	writeProject(project, manifest.name, tarball, setup);
 	const install = attempt("pnpm", ["install"], project);
 	if (install) {
@@ -131,23 +148,24 @@ function checkPackage(framework: string, dir: string): Array<string> {
 			problems.push(`types (${command.join(" ")}): ${failure}`);
 		}
 	}
-	problems.push(...checkServer(setup, project));
+	problems.push(...checkServer(setup, project, toasts));
 	return problems;
 }
 
 // ---------------------------------------------------------------------------------------------------
 // Manifest
 
-function checkManifest(framework: string, manifest: Manifest, extracted: string): Array<string> {
+function checkManifest(report: ApiReport, manifest: Manifest, extracted: string): Array<string> {
 	const problems: Array<string> = [];
 	const keys = Object.keys(manifest.exports ?? {});
 	if (keys.join() !== EXPECTED_EXPORTS.join()) {
 		problems.push(`exports has ${keys.join(", ")}, not ${EXPECTED_EXPORTS.join(", ")}`);
 	}
 
-	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));
-	const styledInBase = (report.entries["."] ?? []).filter((name) => !BASE_NAME.test(name));
-	const baseInStyled = (report.entries["./styled"] ?? []).filter((name) => BASE_NAME.test(name));
+	const functions = new Set(report.functions ?? []);
+	const inBase = (name: string) => BASE_NAME.test(name) || functions.has(name);
+	const styledInBase = (report.entries["."] ?? []).filter((name) => !inBase(name));
+	const baseInStyled = (report.entries["./styled"] ?? []).filter(inBase);
 	if (styledInBase.length > 0 || baseInStyled.length > 0) {
 		problems.push(
 			`api.json lists ${[...styledInBase, ...baseInStyled].join(", ")} in the wrong entry`,
@@ -372,20 +390,62 @@ ${names.map((name) => `\tNotAny<IsAny<typeof ${name}>>,`).join("\n")}
 // ---------------------------------------------------------------------------------------------------
 // Server
 
-function checkServer(setup: ReturnType<typeof fixture>, project: string): Array<string> {
+function checkServer(
+	setup: ReturnType<typeof fixture>,
+	project: string,
+	toasts: boolean,
+): Array<string> {
 	let output: string;
 	try {
 		output = run("pnpm", ["exec", ...setup.server], project);
 	} catch (error) {
 		return [`server (${setup.server.join(" ")}): ${(error as Error).message}`];
 	}
-	const renders: Array<string> = setup.serverOutput
-		? [readFileSync(join(project, setup.serverOutput), "utf8")]
-		: (JSON.parse(output.trim().split("\n").at(-1) ?? "[]") as Array<string>);
-	const buttons = renders.join("").match(/<button\b/g)?.length ?? 0;
-	return buttons >= 2
-		? []
-		: [`server: ${buttons} <button> in ${renders.join(" | ").slice(0, 600)}`];
+	const read = (files: Array<string>) =>
+		files.map((file) => readFileSync(join(project, file), "utf8"));
+	const renders: Renders = setup.serverOutput
+		? {
+				buttons: read(setup.serverOutput.buttons),
+				toasters: read(setup.serverOutput.toasters),
+			}
+		: (JSON.parse(output.trim().split("\n").at(-1) ?? "{}") as Renders);
+	const problems: Array<string> = [];
+	const buttons = renders.buttons.join("").match(/<button\b/g)?.length ?? 0;
+	if (buttons < 2) {
+		problems.push(`server: ${buttons} <button> in ${renders.buttons.join(" | ").slice(0, 600)}`);
+	}
+	problems.push(...toasterProblems(renders, toasts));
+	return problems;
+}
+
+/** What the two requests' Toasters show that they mustn't: a toast the server raised in the first. */
+function toasterProblems({ toasters, id }: Renders, toasts: boolean): Array<string> {
+	if (toasters.length !== 2) {
+		return [`server: ${toasters.length} Toaster renders, not 2`];
+	}
+	const problems: Array<string> = [];
+	const stacks = toasters.map((html) => /<section\b[\s\S]*?<\/section>/.exec(html)?.[0]);
+	toasters.forEach((html, index) => {
+		const request = index === 0 ? "the first request" : "the second request";
+		const stack = stacks[index];
+		if (!stack) {
+			problems.push(`server: ${request} renders no Toaster <section> in ${html.slice(0, 300)}`);
+		} else if (stack.includes('data-slot="toast"')) {
+			problems.push(`server: ${request}'s Toaster shows a toast: ${stack.slice(0, 300)}`);
+		}
+		if (html.includes(SECRET)) {
+			problems.push(`server: ${request}'s HTML holds the toast the first request raised`);
+		}
+	});
+	if (toasts && id !== "") {
+		problems.push(
+			`server: toast() stored a toast on the server, as ${JSON.stringify(id)}, which the next request would share`,
+		);
+	}
+	if (!toasts && stacks[0] !== stacks[1]) {
+		problems.push(`server: the two requests render different stacks: ${stacks.join(" | ")}`);
+	}
+	return problems;
 }
 
 // ---------------------------------------------------------------------------------------------------
