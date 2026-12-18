@@ -1,0 +1,10 @@
+{
+	"description": "The styled card: its markup, what a press on each part follows, the keyboard path, a router's link in `headingContent`, a card with only a heading and a list of cards.",
+	"ssr": {
+		"default": { "props": {} },
+		"router": { "props": { "scenario": "router" } },
+		"bare": { "props": { "scenario": "bare" } },
+		"list": { "props": { "scenario": "list" } },
+		"options": { "props": { "size": "lg", "color": "dark", "variant": "soft" } }
+	}
+}

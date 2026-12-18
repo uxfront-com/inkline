@@ -1,0 +1,13 @@
+{
+	"description": "The headless card: its markup with no recipe, a card with only a heading, a router's link in `headingContent`, each element and heading level, and a list of cards, each in an `<li>` of the page's own.",
+	"ssr": {
+		"full": { "props": {} },
+		"heading": { "props": { "scenario": "heading" } },
+		"section": { "props": { "scenario": "heading", "element": "section", "headingLevel": 2 } },
+		"div": { "props": { "scenario": "heading", "element": "div", "headingLevel": 4 } },
+		"level5": { "props": { "scenario": "heading", "headingLevel": 5 } },
+		"level6": { "props": { "scenario": "heading", "headingLevel": 6 } },
+		"router": { "props": { "scenario": "router" } },
+		"list": { "props": { "scenario": "list" } }
+	}
+}

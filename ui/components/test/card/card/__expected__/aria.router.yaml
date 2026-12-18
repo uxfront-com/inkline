@@ -1,0 +1,6 @@
+- button "Before"
+- article:
+  - heading "Note G" [level=3]:
+    - link "Note G":
+      - /url: "#note-g"
+  - paragraph: Ada Lovelace's program for working out Bernoulli numbers.

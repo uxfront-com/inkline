@@ -6,6 +6,13 @@
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
       "IButtonBaseTrailing",
+      "ICardBase",
+      "ICardBaseActions",
+      "ICardBaseDefault",
+      "ICardBaseEyebrow",
+      "ICardBaseFooter",
+      "ICardBaseHeadingContent",
+      "ICardBaseMedia",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -44,6 +51,13 @@
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
+      "ICard",
+      "ICardActions",
+      "ICardDefault",
+      "ICardEyebrow",
+      "ICardFooter",
+      "ICardHeadingContent",
+      "ICardMedia",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -171,6 +185,45 @@
       "events": [
         "ufClick"
       ],
+      "attributes": true
+    },
+    "ICard": {
+      "selectors": [
+        "uf-i-card"
+      ],
+      "props": [
+        "class",
+        "color",
+        "element",
+        "heading",
+        "headingLevel",
+        "href",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICardBase": {
+      "selectors": [
+        "uf-i-card-base"
+      ],
+      "props": [
+        "class",
+        "element",
+        "heading",
+        "headingLevel",
+        "href",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ICheckbox": {
@@ -997,6 +1050,66 @@
     "IButtonTrailing": {
       "selectors": [
         "ng-template[ufIButtonTrailing]"
+      ]
+    },
+    "ICardActions": {
+      "selectors": [
+        "ng-template[ufICardActions]"
+      ]
+    },
+    "ICardBaseActions": {
+      "selectors": [
+        "ng-template[ufICardBaseActions]"
+      ]
+    },
+    "ICardBaseDefault": {
+      "selectors": [
+        "ng-template[ufICardBaseDefault]"
+      ]
+    },
+    "ICardBaseEyebrow": {
+      "selectors": [
+        "ng-template[ufICardBaseEyebrow]"
+      ]
+    },
+    "ICardBaseFooter": {
+      "selectors": [
+        "ng-template[ufICardBaseFooter]"
+      ]
+    },
+    "ICardBaseHeadingContent": {
+      "selectors": [
+        "ng-template[ufICardBaseHeadingContent]"
+      ]
+    },
+    "ICardBaseMedia": {
+      "selectors": [
+        "ng-template[ufICardBaseMedia]"
+      ]
+    },
+    "ICardDefault": {
+      "selectors": [
+        "ng-template[ufICardDefault]"
+      ]
+    },
+    "ICardEyebrow": {
+      "selectors": [
+        "ng-template[ufICardEyebrow]"
+      ]
+    },
+    "ICardFooter": {
+      "selectors": [
+        "ng-template[ufICardFooter]"
+      ]
+    },
+    "ICardHeadingContent": {
+      "selectors": [
+        "ng-template[ufICardHeadingContent]"
+      ]
+    },
+    "ICardMedia": {
+      "selectors": [
+        "ng-template[ufICardMedia]"
       ]
     },
     "ICheckboxGroupBaseOptions": {

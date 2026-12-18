@@ -3,6 +3,7 @@
     ".": [
       "IBadgeBase",
       "IButtonBase",
+      "ICardBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -30,6 +31,7 @@
     "./styled": [
       "IBadge",
       "IButton",
+      "ICard",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -123,6 +125,31 @@
       "events": [
         "click"
       ],
+      "attributes": true
+    },
+    "ICard": {
+      "props": [
+        "color",
+        "element",
+        "heading",
+        "headingLevel",
+        "href",
+        "size",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICardBase": {
+      "props": [
+        "element",
+        "heading",
+        "headingLevel",
+        "href"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ICheckbox": {

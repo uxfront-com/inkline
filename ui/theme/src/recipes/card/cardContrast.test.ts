@@ -1,7 +1,7 @@
 import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { colorValues, darkModeColorValues } from "@styleframe/theme";
-import { wcagContrast } from "culori";
+import { formatHex, interpolate, wcagContrast } from "culori";
 
 import { useCardRecipe } from "./useCardRecipe";
 
@@ -12,7 +12,8 @@ type Slot = Record<string, unknown>;
  * 3:1 between the focus ring and what it sits on. The card's text, the body
  * and the footer included, inherits the color compound's text color, so each
  * compound's text is checked against its own background in the light and dark
- * themes. The ring is drawn outside the card, so it's checked against the
+ * themes. The eyebrow and the footer mix that text color with the card's
+ * background, so they're checked at the strength the recipe gives them. The ring is drawn outside the card, so it's checked against the
  * light and dark page backgrounds.
  */
 describe("card contrast", () => {
@@ -66,6 +67,33 @@ describe("card contrast", () => {
 			`${String(declarations.color)} on ${String(declarations.background)}`,
 		).toBeGreaterThanOrEqual(4.5);
 	});
+
+	/** How much of the text color the eyebrow's and the footer's `color-mix()` keeps, from 0 to 1. */
+	function strength(query: string): number {
+		const rule = s.root.children.find(
+			(child) => child.type === "selector" && (child as { query?: string }).query === query,
+		) as { declarations: Slot } | undefined;
+		const match = /currentColor (\d+)%, transparent/.exec(String(rule?.declarations.color));
+		expect(match, query).not.toBeNull();
+		return Number(match![1]) / 100;
+	}
+
+	it.each(cases.flatMap((entry) => ["eyebrow", "footer"].map((part) => ({ ...entry, part }))))(
+		"card/contrast gives $name the $part's text of at least 4.5:1",
+		({ declarations, values, part }) => {
+			const query =
+				part === "eyebrow"
+					? '.card > [data-slot="header"] > [data-slot="eyebrow"]'
+					: '.card > [data-slot="footer"]';
+			const text = resolve(declarations.color, values);
+			const background = resolve(declarations.background, values);
+			const mixed = formatHex(interpolate([background, text], "rgb")(strength(query)));
+			expect(
+				wcagContrast(mixed, background),
+				`${part} on ${String(declarations.background)}`,
+			).toBeGreaterThanOrEqual(4.5);
+		},
+	);
 
 	it.each([
 		{ theme: "light", values: colorValues },

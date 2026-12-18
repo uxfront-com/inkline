@@ -1,0 +1,8 @@
+- article:
+  - heading "Analytical Engine" [level=3]:
+    - link "Analytical Engine":
+      - /url: "#analytical-engine"
+  - paragraph: Project
+  - paragraph: A general-purpose mechanical computer.
+  - button "Save"
+  - text: By Charles Babbage

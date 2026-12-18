@@ -1,0 +1,16 @@
+- button "Before"
+- article:
+  - heading "Analytical Engine" [level=3]:
+    - link "Analytical Engine":
+      - /url: "#analytical-engine"
+  - paragraph:
+    - link "Project":
+      - /url: "#projects"
+  - paragraph:
+    - text: A general-purpose mechanical computer, designed by
+    - link "Charles Babbage":
+      - /url: "#babbage"
+    - text: .
+  - button "Save"
+  - link "History":
+    - /url: "#history"
