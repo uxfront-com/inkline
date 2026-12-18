@@ -95,7 +95,9 @@ export function toast(
 	if (typeof document === "undefined") {
 		return { id: id ?? "", dismiss: () => {} };
 	}
-	if (inDevelopment()) {
+	// Bundlers write `process.env.NODE_ENV` in, as Unframework's React output reads it for `isDev`, and a
+	// production build drops the warnings with it. A module can't read `isDev` itself.
+	if (process.env.NODE_ENV !== "production") {
 		if (!toasters) {
 			console.warn(
 				"[toast] no Toaster is in the page, so nothing shows or is announced: add one to your app's layout.",
@@ -115,17 +117,4 @@ export function toast(
 		: { id: id ?? `toast-${(count += 1)}`, message, type, action, shown: 0 };
 	update(previous ? toasts.map((item) => (item === previous ? next : item)) : [...toasts, next]);
 	return { id: next.id, dismiss: () => dismissToast(next.id) };
-}
-
-/**
- * Whether the app runs in development. A module can't read Unframework's `isDev`, so it reads
- * `process.env.NODE_ENV`, which bundlers write in, and production builds drop the warnings with it.
- * Where nothing writes it, like in an Angular app, `process` doesn't exist, and it gives no warnings.
- */
-function inDevelopment(): boolean {
-	try {
-		return process.env.NODE_ENV !== "production";
-	} catch {
-		return false;
-	}
 }
