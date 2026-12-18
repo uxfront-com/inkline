@@ -48,8 +48,10 @@ export interface Toast {
 let toasts: ReadonlyArray<Toast> = [];
 /** How many toasts were made, for the next ID. */
 let count = 0;
-/** How many Toasters are in the page, so `toast()` can warn when nothing would show. */
-let toasters = 0;
+/**
+ * One listener for each Toaster in the page, so `toast()` can warn when nothing would show. A count kept in a
+ * `let` breaks Qwik apps: their optimizer moves `subscribe()` into the Toaster's task, which can't assign an import.
+ */
 const listeners = new Set<() => void>();
 
 export const allToasts = (): ReadonlyArray<Toast> => toasts;
@@ -57,10 +59,8 @@ export const allToasts = (): ReadonlyArray<Toast> => toasts;
 /** Calls `listener` after every change to the list, until the function it returns is called. */
 export function subscribe(listener: () => void): () => void {
 	listeners.add(listener);
-	toasters += 1;
 	return () => {
 		listeners.delete(listener);
-		toasters -= 1;
 	};
 }
 
@@ -98,7 +98,7 @@ export function toast(
 	// Bundlers write `process.env.NODE_ENV` in, as Unframework's React output reads it for `isDev`, and a
 	// production build drops the warnings with it. A module can't read `isDev` itself.
 	if (process.env.NODE_ENV !== "production") {
-		if (!toasters) {
+		if (!listeners.size) {
 			console.warn(
 				"[toast] no Toaster is in the page, so nothing shows or is announced: add one to your app's layout.",
 			);
