@@ -1,6 +1,6 @@
 {
 	"name": "inkline",
-	"version": "2.6.1",
+	"version": "3.0.0",
 	"description": "Adds Inkline's styled components to your project as code, and shows what changed after an update.",
 	"homepage": "https://inkline.io",
 	"license": "MIT",

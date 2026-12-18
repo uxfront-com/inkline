@@ -1,5 +1,97 @@
 # @inkline/theme
 
+## 0.3.0
+
+### Minor Changes
+
+- 337faea: Add `ICard`, from `./styled`, which `npx inkline add card` copies into your project, and `ICardBase`, from `.`, as the Open Components Card does. It groups what people need to know about one thing under a heading, set by `heading` or, for your router's link, the `headingContent` slot, at the `headingLevel` you pick, `3` by default. The `eyebrow`, `media`, default, `actions` and `footer` slots are optional, and only those you give render. `element` renders an `article`, the default, a `section` or a `div`, and in a list you put each card in an `<li>` of your own. Give it an `href`, and pressing anywhere on the card follows its link while the Buttons in `actions` still do their own job. It needs no script, so it works the same on Astro. `useCardRecipe` in `@inkline/theme` now also styles the parts the Card renders, by their `data-slot`, and nobody's card changes unless it already has children with those `data-slot` values.
+- 51afb47: Add `IDialog`, from `./styled`, and `IDialogBase`, from `.`, which take people's full attention for one task, as the Open Components Dialog does. It's a native `<dialog>` with a fixed order of parts: `title`, the close button and `description`, then the default slot and the `actions` slot. `id` and `title` are required. It opens while `open` is `true`, moves focus inside, keeps the page behind it inert and still, and gives focus back when it closes. It never closes on its own: `close` fires with a reason, `escape`, `close-button`, `backdrop`, `action` or `closed`, and the value of the `<form method="dialog">` button that answered it, and you set `open` to `false`. `role="alertdialog"` is for a confirmation that needs an answer, so it has no close button and ignores a press on the backdrop. `size` is `sm`, `md` or `lg`. On Angular, the event is `ufClose`, and you bind the title as `[title]`. On Astro, which runs no client code, it renders closed, and a script of your own opens it. A Button that starts loading and a Textarea's character count are now announced inside an open dialog, where screen readers heard nothing before. In `@inkline/theme`, the Modal recipes are now the Dialog recipes, made for a native `<dialog>`: `useModalRecipe()` is `useDialogRecipe()`, `useModalHeaderRecipe()` is `useDialogHeaderRecipe()`, `useModalBodyRecipe()` is `useDialogBodyRecipe()` and `useModalFooterRecipe()` is `useDialogFooterRecipe()`, and their classes start with `dialog` in place of `modal`. `useModalOverlayRecipe()` is gone, since `useDialogRecipe()` styles the dialog's own `::backdrop`.
+- 5124e95: feat(components): add the Field, and `required` on the Switch
+  
+  `IField`, from `./styled`, and `IFieldBase`, from `.`, give one form control its label, its hint and its
+  error message, and tie them to it for assistive technologies, as the Open Components Field does.
+  The Field's default slot hands the control the props to put on it: `id`, `ariaDescribedby`,
+  `ariaInvalid`, `required`, `disabled` and `size`, and a Radio Group's `hint` and `error`. Spread or
+  bind them onto the control, and set `size` on the Field rather than the control.
+  
+  - `id` is required. The label's `for` and the ids of the hint and error come from it.
+  - `control` says what the Field holds: `text` (the default), `checkbox`, `switch`,
+    `checkbox-group` or `radio-group`. It sets where the label, hint and error go, and the root
+    mirrors it as `data-control`, with `size` as `data-size`.
+  - A Checkbox, a Checkbox Group and a Radio Group name themselves, so the Field gives them no
+    label. A Radio Group renders the Field's hint and error itself, and a Checkbox Group never gets
+    `required`.
+  - The error is only in the page while it's set, and the control is `aria-invalid` only then.
+  - In development, it warns when it has no `id`, a `label` its control doesn't take, a native
+    checkbox or radio, or other than one control.
+  
+  `ISwitch` and `ISwitchControlBase` take `required`, which they put on the native `<input>`.
+  
+  In `@inkline/theme`, `useFieldRecipe()` styles the Field's label, hint and error, and lays them out
+  around the control, with a `size` axis from `xs` to `xl`. It never styles the control.
+- 81174b7: Add `IPopover`, from `./styled`, and `IPopoverBase`, from `.`, which open a small panel of controls beside the button that opens it, as the Open Components Popover does, while the page around it stays in use. A button opens it through `popovertarget`, which takes the Popover's required `id`, so it opens and closes before any script loads, and on Astro, which runs no client code. Its required `title` names it, `placement` is `top`, `bottom`, `start` or `end`, `arrow={false}` takes the arrow off and `closeLabel` names its close button. It moves focus in as it opens and gives it back to the button, flips and scrolls when there's no room, and closes on `Escape`, one layer at a time inside a dialog. `open` is a model, and `close` fires with the reason: `escape`, `outside`, `close-button`, `trigger` or `closed`. `IButton` and `IButtonBase` take `popovertarget` and `popovertargetaction`, which a link leaves out. In `@inkline/theme`, `usePopoverRecipe()` sets a new `popover.width` variable, `15rem`, on an element with the `popover` attribute, which was as wide as its content until now, so set the variable to change it. `usePopoverArrowRecipe()` puts the arrow on the edge that faces the trigger when a script sets `data-side` on the popover. `usePopoverHeaderRecipe()` lays out a title with `data-slot="title"`, and no longer draws a line above the header of a popover in the dark theme.
+- ef7c8bc: feat(components): add the Spinner, and render it in the Button's loading state
+  
+  `ISpinner`, from `./styled`, and `ISpinnerBase`, from `.`, render the Open Components Spinner: an
+  `<svg viewBox="0 0 16 16" aria-hidden="true">` with a `circle[data-slot=track]` and a
+  `path[data-slot=indicator]`, drawn in `currentColor`. They take no props. A class or an attribute
+  you pass lands on the `<svg>`. `ISpinner` adds the `spinner` class and the spinner circle recipe,
+  so it turns, pulses instead when someone prefers reduced motion, and is `1em` wide, the size of the
+  text around it.
+  
+  Say what's loading in text beside it, like a status message: the Spinner itself says nothing.
+  
+  `IButton` renders `ISpinner` while it's loading, and `IButtonBase` renders `ISpinnerBase`, in place
+  of a copy of the same markup. The Button's markup is the same, but for the classes on the
+  spinner's `<svg>`.
+  
+  In `@inkline/theme`:
+  
+  - `useSpinnerCircleRecipe()` adds the `--spinner--size` variable, `1em` by default, and its
+    `inherit` size reads it, so a class on the spinner or around it sets another size.
+  - `useButtonRecipe()` hides a loading button's content and centers its spinner without a child
+    combinator before the spinner, so they also match when a host element sits between the button
+    and the spinner, as on Angular.
+- 6aad1bb: Add `ITooltip`, from `./styled`, and `ITooltipBase`, from `.`, which show a short text beside a control when it has focus or the pointer rests on it, as the Open Components Tooltip does. The Tooltip renders next to its trigger and finds it by the `id` in its required `trigger` prop, so there's no wrapper around your control. It adds its own `id` to the trigger's `aria-describedby`, or stays hidden from screen readers with `type="label"`, when it only repeats the control's name. `label` is its text, `placement` is `top`, `bottom`, `start` or `end`, `delay` is how long the pointer rests before it opens, 500ms by default, and `arrow={false}` takes the arrow off. It opens in the top layer, flips when there's no room, closes on `Escape` and never opens on a tap. Every package but `@inkline/astro` now depends on `@floating-ui/dom`, which places it. On Astro, which runs no client code, the Tooltip renders closed and never opens. In `@inkline/theme`, `useTooltipRecipe()` also hides a tooltip with `data-state="closed"` before it has its `popover` attribute. With reduced motion, a top-layer tooltip now fades in, where it used to show at once. `useTooltipArrowRecipe()` puts the arrow on the edge that faces the trigger when a script sets `data-side` on the tooltip.
+
+### Patch Changes
+
+- 6681ac7: fix(components): render the Open Components DOM contract in the switch, checkbox, radio group, button and textarea
+  
+  Five components now render the markup the Open Components standard describes. No prop, export or
+  recipe axis changes, but CSS of your own that styles the old markup stops matching:
+  
+  - `ISwitch` renders a `<span data-slot="track" aria-hidden="true">` holding a
+    `<span data-slot="thumb">` right after its `<input>`, and draws the switch on them. The `<input>`
+    lies over the track, invisible. The control no longer sets `aria-checked`, since
+    `role="switch"` and `checked` already announce on and off, and `Enter` no longer flips it, as on a
+    native checkbox. `Space` still does. In `@inkline/solid`, the API report of `ISwitch` and
+    `ISwitchControlBase` no longer lists `onKeyDown` among their events, since the control has no
+    keydown handler of its own any more. An `onKeyDown` you pass still reaches the `<input>`, with
+    your other attributes.
+  - `ICheckbox`, and each box of `ICheckboxGroup`, renders an
+    `<svg data-slot="indicator" aria-hidden="true">` with a `check` and a `dash` mark after the box,
+    and shows one from the box's `:checked` and `:indeterminate`.
+  - `IRadioGroup` wraps its radios in a `<div data-slot="options">`, which holds the row or column
+    layout, and renders its default slot inside it, after the radios. A disabled group disables its
+    radios through the `<fieldset>`, so the radios no longer carry `disabled` themselves.
+  - `IButton` and `IButtonBase` render the Spinner's markup while loading: an
+    `<svg data-slot="spinner" aria-hidden="true">` with a `circle[data-slot=track]` and a
+    `path[data-slot=indicator]`. A loading or focusable-disabled button uses `aria-disabled` alone,
+    on the server too, so it keeps its focus. Only a button that's `disabled` and neither loading nor
+    focusable-disabled gets the native `disabled`.
+  - `ITextareaControlBase` no longer copies `data-max-rows` onto the `<textarea>`. The root keeps it.
+  
+  In `@inkline/theme`:
+  
+  - `useSwitchFieldRecipe()` sizes its `<input>` to the track and draws the track and thumb on the
+    `[data-slot="track"]` and `[data-slot="thumb"]` elements, so markup of your own needs them.
+  - `useCheckboxFieldRecipe()` draws the check and the dash on the `[data-slot="indicator"]` SVG
+    instead of as a `background-image` on the box.
+  - `useRadioGroupRecipe()` lays the radios out on `[data-slot="options"]`.
+  - `useSpinnerCircleRecipe()` leaves a `circle[data-slot="track"]` out of the spinning arc.
+  - `useTextareaRecipe()` reads `maxRows` from the root's `data-max-rows`.
+
 ## 0.2.0
 
 ### Minor Changes
