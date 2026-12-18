@@ -14,11 +14,7 @@ export default function TagLink() {
 		<p class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:xs _margin:[0] _font-size:sm">
 			<span class="_color:text-weak">Topics:</span>
 			{topics.map((topic) => (
-				<ITag
-					key={topic}
-					label={topic}
-					href={`#topics-${topic.toLowerCase().replace(" ", "-")}`}
-				/>
+				<ITag key={topic} label={topic} href={`#topics-${topic.toLowerCase().replace(" ", "-")}`} />
 			))}
 		</p>
 	);

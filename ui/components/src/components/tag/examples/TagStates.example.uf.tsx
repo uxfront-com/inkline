@@ -16,7 +16,9 @@ export default function TagStates() {
 			</figure>
 			<figure class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:2xs _margin:[0]">
 				<ITag label="Bug" href="#labels-bug" />
-				<figcaption class="_font-size:xs _color:text-weak">A link (try hovering or tabbing to it)</figcaption>
+				<figcaption class="_font-size:xs _color:text-weak">
+					A link (try hovering or tabbing to it)
+				</figcaption>
 			</figure>
 			<figure class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:2xs _margin:[0]">
 				<ITag label="Bug" removable={true} />

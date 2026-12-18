@@ -30,13 +30,21 @@ describe("tag contrast", () => {
 			return resolve(`@${(value as { name: string }).name}`, theme);
 		}
 		const token = String(value);
-		if (token === "currentColor") return resolve("@color.text", theme);
-		if (!token.startsWith("@")) return token;
+		if (token === "currentColor") {
+			return resolve("@color.text", theme);
+		}
+		if (!token.startsWith("@")) {
+			return token;
+		}
 		const name = token.slice(1);
 		const themed = name.startsWith("color.") ? theme[name.slice("color.".length)] : undefined;
-		if (themed !== undefined) return resolve(themed, theme);
+		if (themed !== undefined) {
+			return resolve(themed, theme);
+		}
 		const variable = s.root.variables.find((v) => v.name === name);
-		if (!variable) throw new Error(`Unknown token ${token}`);
+		if (!variable) {
+			throw new Error(`Unknown token ${token}`);
+		}
 		return resolve(variable.value, theme);
 	}
 
@@ -48,7 +56,7 @@ describe("tag contrast", () => {
 		if (typeof value === "object" && value !== null && "name" in value) {
 			return `@${(value as { name: string }).name}`;
 		}
-		return String(value);
+		return value as string;
 	}
 
 	/** How much of the text color a `color-mix(in srgb, currentColor N%, transparent)` token keeps. */
@@ -60,7 +68,7 @@ describe("tag contrast", () => {
 
 	/** The text color at that strength, over the page. */
 	function blend(page: string, text: string, amount: number): string {
-		return formatHex(interpolate([page, text], "rgb")(amount))!;
+		return formatHex(interpolate([page, text], "rgb")(amount));
 	}
 
 	/** The color of the ring a rule draws on `:focus-visible`, nested under `selector`. */
@@ -90,28 +98,44 @@ describe("tag contrast", () => {
 		expect(cases).toHaveLength(4);
 	});
 
-	it.each(cases)("tag/contrast gives the label at least 4.5:1 at rest $name", ({ values, page }) => {
-		const text = resolve(token("tag.color"), values);
-		const background = blend(page, text, strength("tag.background"));
-		expect(wcagContrast(text, background), `${text} on ${background}`).toBeGreaterThanOrEqual(4.5);
-	});
+	it.each(cases)(
+		"tag/contrast gives the label at least 4.5:1 at rest $name",
+		({ values, page }) => {
+			const text = resolve(token("tag.color"), values);
+			const background = blend(page, text, strength("tag.background"));
+			expect(wcagContrast(text, background), `${text} on ${background}`).toBeGreaterThanOrEqual(
+				4.5,
+			);
+		},
+	);
 
-	it.each(cases)("tag/contrast gives the label at least 4.5:1 on hover $name", ({ values, page }) => {
-		const text = resolve(token("tag.color"), values);
-		const background = blend(page, text, strength("tag.hover.background"));
-		expect(wcagContrast(text, background), `${text} on ${background}`).toBeGreaterThanOrEqual(4.5);
-	});
+	it.each(cases)(
+		"tag/contrast gives the label at least 4.5:1 on hover $name",
+		({ values, page }) => {
+			const text = resolve(token("tag.color"), values);
+			const background = blend(page, text, strength("tag.hover.background"));
+			expect(wcagContrast(text, background), `${text} on ${background}`).toBeGreaterThanOrEqual(
+				4.5,
+			);
+		},
+	);
 
-	it.each(cases)("tag/link-distinct gives a link's border at least 3:1 $name", ({ values, page }) => {
-		const text = resolve(token("tag.color"), values);
-		const border = blend(page, text, strength("tag.link.border-color"));
-		expect(wcagContrast(border, page), `${border} on ${page}`).toBeGreaterThanOrEqual(3);
-	});
+	it.each(cases)(
+		"tag/link-distinct gives a link's border at least 3:1 $name",
+		({ values, page }) => {
+			const text = resolve(token("tag.color"), values);
+			const border = blend(page, text, strength("tag.link.border-color"));
+			expect(wcagContrast(border, page), `${border} on ${page}`).toBeGreaterThanOrEqual(3);
+		},
+	);
 
-	it.each(cases)("tag/contrast gives the link's focus ring at least 3:1 $name", ({ values, page }) => {
-		const color = resolve(ring('.tag > [data-slot="label"] a'), values);
-		expect(wcagContrast(color, page), `${color} on ${page}`).toBeGreaterThanOrEqual(3);
-	});
+	it.each(cases)(
+		"tag/contrast gives the link's focus ring at least 3:1 $name",
+		({ values, page }) => {
+			const color = resolve(ring('.tag > [data-slot="label"] a'), values);
+			expect(wcagContrast(color, page), `${color} on ${page}`).toBeGreaterThanOrEqual(3);
+		},
+	);
 
 	it.each(cases)(
 		"tag/contrast gives the remove button's focus ring at least 3:1 on the tag's hover background $name",

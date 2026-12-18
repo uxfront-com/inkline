@@ -25,7 +25,9 @@ const slot = (view: Page, name: string) =>
 /** Cancels every click on a link, since the harness fails a test whose link navigates. */
 function stayOnPage(view: Page) {
 	view.container.addEventListener("click", (event) => {
-		if ((event.target as Element).closest("a[href]")) event.preventDefault();
+		if ((event.target as Element).closest("a[href]")) {
+			event.preventDefault();
+		}
 	});
 }
 
@@ -80,20 +82,24 @@ describeTargets("tag/tag", () => {
 		expect(Number.parseFloat(before.minWidth)).toBeGreaterThanOrEqual(24);
 	});
 
-	it('"tag/remove-button": removal is a native <button type="button">, which Enter and Space press', interactive, async () => {
-		const view = await mountScenario(TagCase, "removable");
-		const button = slot(view, "remove")!;
-		expect(button.localName).toBe("button");
-		expect(button.getAttribute("type")).toBe("button");
-		view.container.querySelector<HTMLElement>("#before")!.focus();
-		await userEvent.tab();
-		expect(document.activeElement).toBe(button);
-		await userEvent.keyboard("{Enter}");
-		await userEvent.keyboard(" ");
-		expect(view.emitted("remove")).toHaveLength(2);
-	});
+	it(
+		'"tag/remove-button": removal is a native <button type="button">, which Enter and Space press',
+		interactive,
+		async () => {
+			const view = await mountScenario(TagCase, "removable");
+			const button = slot(view, "remove")!;
+			expect(button.localName).toBe("button");
+			expect(button.getAttribute("type")).toBe("button");
+			view.container.querySelector<HTMLElement>("#before")!.focus();
+			await userEvent.tab();
+			expect(document.activeElement).toBe(button);
+			await userEvent.keyboard("{Enter}");
+			await userEvent.keyboard(" ");
+			expect(view.emitted("remove")).toHaveLength(2);
+		},
+	);
 
-	it('"tag/remove-name": the remove button\'s name includes the tag\'s text, or is the name you write', async () => {
+	it("\"tag/remove-name\": the remove button's name includes the tag's text, or is the name you write", async () => {
 		const view = await mountScenario(TagCase, "removable");
 		await expect.element(view.getByRole("button", { name: "Remove Bug" })).toBeVisible();
 		await view.unmount();
@@ -132,13 +138,17 @@ describeTargets("tag/tag", () => {
 		expect(getComputedStyle(tag(view)).opacity).toBe("1");
 	});
 
-	it('"tag/stateless": remove fires, and the tag stays until its owner takes it away', interactive, async () => {
-		const view = await mountScenario(TagCase, "removable");
-		await userEvent.click(slot(view, "remove")!);
-		expect(view.emitted("remove")).toHaveLength(1);
-		expect(tag(view).isConnected).toBe(true);
-		expect(slot(view, "remove")).not.toBeNull();
-	});
+	it(
+		'"tag/stateless": remove fires, and the tag stays until its owner takes it away',
+		interactive,
+		async () => {
+			const view = await mountScenario(TagCase, "removable");
+			await userEvent.click(slot(view, "remove")!);
+			expect(view.emitted("remove")).toHaveLength(1);
+			expect(tag(view).isConnected).toBe(true);
+			expect(slot(view, "remove")).not.toBeNull();
+		},
+	);
 
 	it('"tag/root-element": the root is the tag itself, where attributes and classes land', async () => {
 		const view = await mountScenario(TagCase, "removable");

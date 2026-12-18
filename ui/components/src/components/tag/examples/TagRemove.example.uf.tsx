@@ -47,7 +47,10 @@ export default function TagRemove() {
 	}
 
 	return (
-		<div ref={box} class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:xs">
+		<div
+			ref={box}
+			class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:xs"
+		>
 			<ul
 				aria-label="Filters"
 				class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs _margin:[0] _padding:[0] _list-style:none"

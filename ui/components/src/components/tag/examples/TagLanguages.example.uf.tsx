@@ -9,7 +9,11 @@ import ITag from "../styled/ITag.uf.tsx";
  */
 export default function TagLanguages() {
 	return (
-		<div dir="rtl" lang="ar" class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:xs">
+		<div
+			dir="rtl"
+			lang="ar"
+			class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:xs"
+		>
 			<ITag label="خطأ" removable={true} removeLabel="إزالة خطأ">
 				{{
 					leading: () => (

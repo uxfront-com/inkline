@@ -21,4 +21,4 @@ export interface TagBaseProps extends Pick<TagRecipeProps, "size"> {
 	readonly?: boolean;
 }
 
-export interface TagProps extends TagBaseProps {}
+export type TagProps = TagBaseProps;

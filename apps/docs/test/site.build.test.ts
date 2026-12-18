@@ -389,7 +389,7 @@ describe("the sitemap", () => {
 		// Dialog's and the Card's four among them, and the 32 recipe pages: the index
 		// and Chat Message under all seven, and the 30 with Vue and React examples only
 		// under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(495);
+		expect(locs).toHaveLength(502);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -398,7 +398,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(495);
+		expect(urls).toHaveLength(502);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}

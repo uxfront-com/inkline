@@ -148,7 +148,9 @@ describe("useTagRecipe", () => {
 
 	it("tag/forced-colors draws the border, the ring and the disabled state in system colors", () => {
 		const { css } = render();
-		expect(css).toMatch(/\.tag \{\s*@media \(forced-colors: active\) \{\s*border: 1px solid CanvasText;/);
+		expect(css).toMatch(
+			/\.tag \{\s*@media \(forced-colors: active\) \{\s*border: 1px solid CanvasText;/,
+		);
 		expect(css).toContain("outline-color: Highlight;");
 		expect(css).toMatch(
 			/\.tag\[data-disabled\] \{\s*@media \(forced-colors: active\) \{\s*border-color: GrayText;\s*color: GrayText;\s*opacity: 1;/,

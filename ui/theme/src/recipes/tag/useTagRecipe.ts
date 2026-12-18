@@ -80,11 +80,9 @@ export const useTagRecipe = createUseRecipe(
 			gap: variable("tag.gap", "0.25rem", { default: true }),
 			radius: variable("tag.radius", "0.25rem", { default: true }),
 			fontSize: variable("tag.font-size", md.fontSize, { default: true }),
-			background: variable(
-				"tag.background",
-				"color-mix(in srgb, currentColor 10%, transparent)",
-				{ default: true },
-			),
+			background: variable("tag.background", "color-mix(in srgb, currentColor 10%, transparent)", {
+				default: true,
+			}),
 			color: variable("tag.color", "@color.text", { default: true }),
 			borderColor: variable("tag.border-color", "transparent", { default: true }),
 			iconSize: variable("tag.icon.size", "1em", { default: true }),
