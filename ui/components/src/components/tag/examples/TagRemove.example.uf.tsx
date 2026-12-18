@@ -21,9 +21,10 @@ export default function TagRemove() {
 	let element: HTMLElement | undefined;
 
 	onMounted(() => {
-		if (!box.value) return;
-		element = box.value;
-		prepareAnnouncer(element);
+		const el = box.value;
+		if (!el) return;
+		element = el;
+		prepareAnnouncer(el);
 	});
 
 	onUnmounted(() => {
