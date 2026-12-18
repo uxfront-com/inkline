@@ -8,8 +8,7 @@ import { createUseRecipe } from "@styleframe/theme";
  * both size and weight, so it holds across every colour and variant.
  *
  * Font size follows the `size` axis on the literal token — sm → sm, md → md,
- * lg → lg — mirroring `useToastTitleRecipe` exactly so the two siblings can't
- * drift. The description carries the same axis one token below at every step,
+ * lg → lg. The description carries the same axis one token below at every step,
  * keeping the title dominant by size and weight together. Defaults to `md` to
  * match the callout.
  */

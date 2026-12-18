@@ -8,6 +8,10 @@
  * like `IButtonBaseLeading`, and leaves out of the barrel. So each entry also exports the slot
  * directives of its components, under the names Unframework gives them.
  *
+ * The base entry also exports the functions a family keeps outside its components, like `toast()`,
+ * with their types, on every target that runs code in the page. Astro runs none, so it has none of
+ * them.
+ *
  * `pnpm --filter @inkline/components build` runs it after `unframework build`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,6 +20,26 @@ import { join, resolve } from "node:path";
 import config from "../unframework.config.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
+
+/** The functions the base entry exports beside the components, with their types, by module. */
+export const FUNCTIONS = [
+	{
+		module: "./components/toast/toast",
+		values: ["toast"],
+		types: ["ToastAction", "ToastHandle", "ToastOptions", "ToastType"],
+	},
+];
+
+/** The lines that export `FUNCTIONS` from a target's base entry, or none on a target with no client. */
+export function functionExports(target: string): string {
+	if (target === "astro") {
+		return "";
+	}
+	return FUNCTIONS.map(
+		({ module, values, types }) =>
+			`export { ${values.join(", ")} } from "${module}";\nexport type { ${types.join(", ")} } from "${module}";\n`,
+	).join("");
+}
 
 /** The two entries of one target's barrel. Throws on a line that is in neither. */
 export function splitBarrel(barrel: string, file = "index.ts"): { index: string; styled: string } {
@@ -68,7 +92,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 			continue;
 		}
 		const { index, styled } = splitBarrel(readFileSync(file, "utf8"), file);
-		const entries = { [file]: index, [join(dir, "styled.ts")]: styled };
+		const entries = { [file]: index + functionExports(target), [join(dir, "styled.ts")]: styled };
 		for (const [path, entry] of Object.entries(entries)) {
 			writeFileSync(path, target === "angular" ? withSlotDirectives(entry, dir) : entry);
 		}

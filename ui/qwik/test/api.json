@@ -26,7 +26,9 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
-      "ITooltipBase"
+      "IToasterBase",
+      "ITooltipBase",
+      "toast"
     ],
     "./styled": [
       "IBadge",
@@ -45,6 +47,7 @@
       "ISpinner",
       "ISwitch",
       "ITextarea",
+      "IToaster",
       "ITooltip"
     ]
   },
@@ -825,6 +828,44 @@
       "events": [],
       "attributes": true
     },
+    "IToaster": {
+      "props": [
+        "actionHint",
+        "class",
+        "closeLabel",
+        "duration",
+        "hotkey",
+        "label",
+        "max",
+        "ref",
+        "style",
+        "toastClass",
+        "typeLabels"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToasterBase": {
+      "props": [
+        "action$",
+        "actionHint",
+        "class",
+        "close$",
+        "closeLabel",
+        "duration",
+        "hotkey",
+        "label",
+        "max",
+        "ref",
+        "style",
+        "toastClass",
+        "typeLabels"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "props": [
         "arrow",
@@ -861,5 +902,8 @@
       "events": [],
       "attributes": true
     }
-  }
+  },
+  "functions": [
+    "toast"
+  ]
 }
