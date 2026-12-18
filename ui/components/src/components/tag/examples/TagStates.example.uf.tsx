@@ -9,7 +9,7 @@ import ITag from "../styled/ITag.uf.tsx";
  */
 export default function TagStates() {
 	return (
-		<div class="_display:grid _grid-template-columns:[repeat(auto-fit,minmax(10rem,1fr))] _gap:md _max-width:[36rem] _margin-inline:[auto]">
+		<div class="_display:grid _grid-template-columns:[repeat(auto-fit,minmax(10rem,1fr))] _gap:md _width:[100%] _max-width:[36rem] _margin-inline:[auto]">
 			<figure class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:2xs _margin:[0]">
 				<ITag label="Bug" />
 				<figcaption class="_font-size:xs _color:text-weak">Plain</figcaption>
