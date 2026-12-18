@@ -39,7 +39,7 @@ export default function ITag({
 			onRemove={() => emit("remove")}
 		>
 			{{
-				default: slots.default,
+				default: () => <>{slots.default?.() ?? label}</>,
 				leading: slots.leading,
 				remove: slots.remove,
 			}}
