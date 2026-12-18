@@ -1,9 +1,10 @@
 import "virtual:styleframe.css";
+import "./TagAnatomy.css";
 import ITag from "../styled/ITag.uf.tsx";
 
 // The diagram pictures the list in the doc comment, so the stage is `inert` and every marker is
-// `aria-hidden`. The tag is `xl`: 2rem tall, with 0.5rem of padding, a 0.875rem font and icon, and a
-// 0.25rem gap after the icon, from `useTagRecipe.ts`. The markers sit in a box exactly the tag's size.
+// `aria-hidden`. The tag is `xl`, enlarged by `TagAnatomy.css`: 3rem tall, with 0.75rem of padding, a
+// 1.25rem font and icon, and a 0.5rem gap after the icon. The markers sit in a box exactly the tag's size.
 // Markers 2 to 4 sit in a row above it that repeats the tag's widths, with the label's text written
 // in it in a transparent color, so each number lands over its part whatever the font. Their lines end
 // on the icon, on the label's text and on the remove button's icon, measured from the tag's top.
@@ -21,9 +22,9 @@ import ITag from "../styled/ITag.uf.tsx";
 export default function TagAnatomy() {
 	return (
 		<div class="_display:flex _justify-content:center">
-			<div inert class="_display:flex _padding-y:[3rem] _padding-x:[2.75rem]">
+			<div inert class="_display:flex _padding-y:[3rem] _padding-x:[3rem]">
 				<span class="_position:relative _display:inline-flex">
-					<ITag size="xl" label="Bug" href="#labels-bug" removable={true}>
+					<ITag class="tag-anatomy" size="xl" label="Bug" href="#labels-bug" removable={true}>
 						{{
 							leading: () => (
 								<svg
@@ -69,17 +70,17 @@ export default function TagAnatomy() {
 					</span>
 					<span
 						aria-hidden="true"
-						class="_position:absolute _top:[-2.5rem] _inset-inline-start:[0] _display:flex _align-items:[flex-start] _padding-inline-start:[0.5rem] _font-size:[0.875rem] _line-height:[1.25]"
+						class="_position:absolute _top:[-2.5rem] _inset-inline-start:[0] _display:flex _align-items:[flex-start] _padding-inline-start:[0.75rem] _font-size:[1.25rem] _line-height:[1.25]"
 					>
 						<span
 							aria-hidden="true"
 							data-anatomy="2"
-							class="_display:flex _flex-direction:column _align-items:center _flex-shrink:[0] _width:[0.875rem] _margin-inline-end:[0.25rem]"
+							class="_display:flex _flex-direction:column _align-items:center _flex-shrink:[0] _width:[1.25rem] _margin-inline-end:[0.5rem]"
 						>
 							<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 								2
 							</span>
-							<span class="_width:[0] _height:[1.8125rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
+							<span class="_width:[0] _height:[2.125rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 						</span>
 						<span
 							aria-hidden="true"
@@ -89,18 +90,18 @@ export default function TagAnatomy() {
 							<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 								3
 							</span>
-							<span class="_width:[0] _height:[1.7031rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
+							<span class="_width:[0] _height:[1.9688rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 							<span class="_color:[transparent] _white-space:nowrap">Bug</span>
 						</span>
 						<span
 							aria-hidden="true"
 							data-anatomy="4"
-							class="_display:flex _flex-direction:column _align-items:center _flex-shrink:[0] _width:[2rem]"
+							class="_display:flex _flex-direction:column _align-items:center _flex-shrink:[0] _width:[3rem]"
 						>
 							<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 								4
 							</span>
-							<span class="_width:[0] _height:[1.9219rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
+							<span class="_width:[0] _height:[2.2813rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 						</span>
 					</span>
 					<span
