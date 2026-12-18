@@ -54,7 +54,7 @@ export default function TagRemove() {
 		>
 			<ul
 				aria-label="Filters"
-				class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs _margin:[0] _padding:[0] _list-style:none"
+				class="_display:flex _flex-wrap:wrap _align-items:center _gap:xs _margin:[0] _padding:[0] _list-style-type:none"
 			>
 				{filters.value.map((filter) => (
 					<li key={filter}>
