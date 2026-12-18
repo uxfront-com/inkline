@@ -23,6 +23,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITagBase",
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
@@ -44,6 +45,7 @@
       "IRadioGroup",
       "ISpinner",
       "ISwitch",
+      "ITag",
       "ITextarea",
       "ITooltip"
     ]
@@ -582,6 +584,38 @@
       "props": [],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ITag": {
+      "props": [
+        "disabled",
+        "href",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "size"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
+      "attributes": true
+    },
+    "ITagBase": {
+      "props": [
+        "disabled",
+        "href",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "size"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
       "attributes": true
     },
     "ITextarea": {
