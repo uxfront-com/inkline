@@ -42,7 +42,7 @@ export default function DropdownMenuAnatomy() {
 	return (
 		<div
 			inert
-			class="_position:relative _box-sizing:[border-box] _width:full _max-width:[22rem] _height:[20.5rem] _margin-inline:[auto] _padding-top:[0.5rem] _font-size:md"
+			class="_position:relative _box-sizing:[border-box] _width:full _max-width:[22rem] _height:[20rem] _margin-inline:[auto] _padding-top:[0.5rem] _font-size:md"
 		>
 			<div class="_width:[12rem] _margin-inline:[auto]">
 				<IButton popovertarget="anatomy" ariaHaspopup="menu" variant="outline" label="Options" />
@@ -110,7 +110,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="2"
-				class="_position:absolute _top:[17.5449rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
+				class="_position:absolute _top:[17.1289rem] _inset-inline-start:[50%] _margin-inline-start:[-0.625rem] _flex-direction:column _display:flex _align-items:center"
 			>
 				<span class="_width:[0] _height:[1rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
@@ -120,7 +120,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="3"
-				class="_position:absolute _top:[7.1616rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
+				class="_position:absolute _top:[6.8496rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
 			>
 				<span class="_flex-grow:[1] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
@@ -130,7 +130,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="4"
-				class="_position:absolute _top:[10.043rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
+				class="_position:absolute _top:[9.627rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					4
@@ -140,7 +140,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="5"
-				class="_position:absolute _top:[4.7388rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
+				class="_position:absolute _top:[4.6348rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					5
@@ -150,7 +150,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="6"
-				class="_position:absolute _top:[15.875rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
+				class="_position:absolute _top:[15.459rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					6
@@ -160,7 +160,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="7"
-				class="_position:absolute _top:[4.7388rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
+				class="_position:absolute _top:[4.6348rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
 			>
 				<span class="_flex-grow:[1] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
@@ -170,7 +170,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="8"
-				class="_position:absolute _top:[11.8516rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
+				class="_position:absolute _top:[11.4355rem] _margin-top:[-0.625rem] _inset-inline-start:[0] _inset-inline-end:[calc(50%_-_-6rem)] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					8
@@ -180,7 +180,7 @@ export default function DropdownMenuAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="9"
-				class="_position:absolute _top:[8.6543rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
+				class="_position:absolute _top:[8.2383rem] _margin-top:[-0.625rem] _inset-inline-start:[calc(50%_-_-6rem)] _inset-inline-end:[0] _display:flex _align-items:center"
 			>
 				<span class="_flex-grow:[1] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
