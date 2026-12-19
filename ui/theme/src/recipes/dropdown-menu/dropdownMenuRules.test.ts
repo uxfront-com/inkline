@@ -202,9 +202,17 @@ describe("the Dropdown Menu's items", () => {
 		useDropdownMenuItemRecipe(s);
 		const rule = findSelector(s, `${item}[data-destructive]`);
 		expect(rule.declarations.color).toBe("var(--color--error)");
-		expect(findMedia(rule, "(prefers-color-scheme: dark)").declarations.color).toBe(
-			"var(--color--error-400)",
-		);
+		// The dark theme is the class or the attribute Styleframe's dark modifier reads, which a page
+		// sets whatever the system's own preference.
+		const dark = (of: Selector) =>
+			of.children.find(
+				(child): child is Selector =>
+					child.type === "selector" && child.query === ':is(.dark-theme, [data-theme="dark"]) &',
+			);
+		expect(dark(rule)?.declarations.color).toBe("var(--color--error-400)");
+		const active = findSelector(s, `${item}[data-destructive]:is(:focus, :hover)`);
+		expect(active.declarations.background).toBe("var(--color--error-100)");
+		expect(dark(active)?.declarations.background).toBe("var(--color--error-900)");
 	});
 
 	it("keeps a disabled item focusable, and dims it", () => {

@@ -19,6 +19,8 @@ export const useDropdownMenuItemRecipe = createMenuItemRecipe("dropdown-menu-ite
 	// replaces the default colors may not define `color.focus`.
 	const focusColor = "var(--color--focus, var(--color--primary))";
 	const item = ".dropdown-menu .dropdown-menu-item";
+	// The dark theme, nested in a selector, as Styleframe's dark modifier writes it.
+	const dark = ':is(.dark-theme, [data-theme="dark"]) &';
 	const checkable = '.dropdown-menu:has([role="menuitemcheckbox"], [role="menuitemradio"])';
 
 	// 2rem tall, past the 24px WCAG 2.5.8 asks for, and 2.75rem with a coarse pointer. A long
@@ -45,13 +47,13 @@ export const useDropdownMenuItemRecipe = createMenuItemRecipe("dropdown-menu-ite
 	// An action that deletes or overwrites, in the error color, as the Context Menu draws one.
 	selector(`${item}[data-destructive]`, {
 		color: "var(--color--error)",
-		"@media (prefers-color-scheme: dark)": {
+		[dark]: {
 			color: "var(--color--error-400)",
 		},
 	});
 	selector(`${item}[data-destructive]:is(:focus, :hover)`, {
 		background: "var(--color--error-100)",
-		"@media (prefers-color-scheme: dark)": {
+		[dark]: {
 			background: "var(--color--error-900)",
 		},
 	});
