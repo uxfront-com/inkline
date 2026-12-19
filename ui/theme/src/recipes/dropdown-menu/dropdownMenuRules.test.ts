@@ -251,6 +251,18 @@ describe("the Dropdown Menu's items", () => {
 		});
 	});
 
+	it("draws the shortcut as text, without a theme's key cap behind it", () => {
+		const s = createInstance();
+		useDropdownMenuItemRecipe(s);
+		expect(findSelector(s, `${item} > [data-slot="shortcut"]`).declarations).toMatchObject({
+			padding: "0",
+			paddingInlineStart: "1rem",
+			border: "0",
+			borderRadius: "0",
+			background: "transparent",
+		});
+	});
+
 	it("dropdown-menu/forced-colors gives the item with focus a system color pair", () => {
 		const s = createInstance();
 		useDropdownMenuItemRecipe(s);

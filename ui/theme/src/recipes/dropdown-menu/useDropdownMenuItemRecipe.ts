@@ -72,12 +72,17 @@ export const useDropdownMenuItemRecipe = createMenuItemRecipe("dropdown-menu-ite
 		width: "1rem",
 		height: "1rem",
 	});
-	// Set here, since a bare `<kbd>` takes the browser's monospace font, and a server render with
-	// no reset shows it at another size.
+	// Set here, since a bare `<kbd>` takes the browser's monospace font, a server render with no
+	// reset shows it at another size, and a theme's `kbd` styles draw it as a key cap, in a fill of
+	// its own.
 	selector(`${item} > [data-slot="shortcut"]`, {
 		flex: "none",
 		marginInlineStart: "auto",
+		padding: "0",
 		paddingInlineStart: "1rem",
+		border: "0",
+		borderRadius: "0",
+		background: "transparent",
 		fontFamily: "inherit",
 		fontSize: "0.875em",
 		// The text color at 70%, which has 4.5:1 against the panel.
