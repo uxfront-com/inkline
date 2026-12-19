@@ -1,0 +1,7 @@
+- button "Before"
+- combobox "Labels": Bug, Docs
+- text: Bug
+- button "Remove Bug"
+- text: Docs
+- button "Remove Docs"
+- button "After"

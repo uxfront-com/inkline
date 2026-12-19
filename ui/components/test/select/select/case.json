@@ -1,0 +1,25 @@
+{
+	"description": "The styled Select: single and multiple, picked and blank, with groups and a disabled option, in a form, in a Field, in a Dialog, disabled, read-only, at five sizes, with icons, long, in German, with attributes, nameless and driven.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": {
+			"props": { "color": "dark", "variant": "soft", "size": "lg" }
+		},
+		"picked": { "props": { "scenario": "picked" } },
+		"grouped": { "props": { "scenario": "grouped" } },
+		"multiple": { "props": { "scenario": "multiple" } },
+		"form": { "props": { "scenario": "form" } },
+		"field": { "props": { "scenario": "field" } },
+		"field-disabled": { "props": { "scenario": "field-disabled" } },
+		"disabled": { "props": { "scenario": "disabled" } },
+		"readonly": { "props": { "scenario": "readonly" } },
+		"sizes": { "props": { "scenario": "sizes" } },
+		"icons": { "props": { "scenario": "icons" } },
+		"named": { "props": { "scenario": "named" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"dialog": { "props": { "scenario": "dialog" } },
+		"long": { "props": { "scenario": "long" } },
+		"nameless": { "props": { "scenario": "nameless" } },
+		"driven": { "props": { "scenario": "driven" } }
+	}
+}

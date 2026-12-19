@@ -1,0 +1,7 @@
+{
+	"description": "The headless Select, with no styles: single and multiple, and, in the page only, with its slots filled: Solid's server render doesn't mark a picked option of a multiple select inside an `<optgroup>`.",
+	"ssr": {
+		"default": { "props": {} },
+		"multiple": { "props": { "scenario": "multiple" } }
+	}
+}

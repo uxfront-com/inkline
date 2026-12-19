@@ -1,0 +1,9 @@
+- button "Before"
+- form "Order":
+  - combobox "Country": Pick a country
+  - combobox "Countries": Spain
+  - text: Spain
+  - button "Remove Spain"
+  - button "Send"
+  - button "Reset"
+- button "After"
