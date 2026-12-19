@@ -111,14 +111,14 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## Shared positioning
 
-[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip and the Popover use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
+[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip, the Popover and the Dropdown Menu use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
 
-| Export                                        | What it does                                                                                                                                                                                                                                                                      |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it |
-| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), `arrow`, the element that points at the reference, and `fitHeight` (`false`), for an overlay whose content scrolls                                                     |
-| `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                             |
-| `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                     |
+| Export                                        | What it does                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it                                                                                                 |
+| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), `arrow`, the element that points at the reference, `fitHeight` (`false`), for an overlay whose content scrolls, and `align`, `"start"` to line the element up with the reference's start edge in its text direction, kept after a flip, where it's centered without it |
+| `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                                                                                                                             |
+| `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                                                                                                                     |
 
 Call `startPosition` right after you show the element, since a hidden one has no size. The element has to be `position: fixed`, as one with `popover` is.
 
@@ -130,13 +130,26 @@ Five rules come with it, and a build or a test fails without most of them:
 
 - **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
 - **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
-- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip and the Popover each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
+- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover and the Dropdown Menu each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
 - **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
 - **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
 
 On Astro, a component's setup runs on the server only, so nothing calls the module there, and [`ui/astro`](../astro/AGENTS.md) leaves it out of its build.
 
 On React, `onBeforetoggle` and `onToggle` in a template never fire unless the element renders with `popover`. [`IPopoverBase`](./src/components/popover/headless/IPopoverBase.uf.tsx) renders it, so its `onToggle` is in the template. [`ITooltipBase`](./src/components/tooltip/headless/ITooltipBase.uf.tsx) sets `popover` from a script, so it adds its listener in `onMounted`.
+
+## Typing to move through a list
+
+[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu uses it, and it's there for the Select and the Combobox. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
+
+| Export                                | What it does                                                                                                                                                                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createTypeahead()`                   | Returns a `Typeahead` for one list. Keep it in a setup `let` or a `layer.ts`, as the Dropdown Menu does                                                                                                                                  |
+| `find(key, labels, from, reachable?)` | The index the letter `key` moves to from `from`, or `undefined`. Letters within `TYPEAHEAD_PAUSE` of each other add up, one letter again and again moves through the labels that start with it, and it wraps. `reachable` skips an index |
+| `typing()`, `reset()`                 | Whether text is being typed, so a `Space` belongs to it and doesn't run an item, and forgetting it, like on close                                                                                                                        |
+| `TYPEAHEAD_PAUSE`                     | `500`, the pause in milliseconds that starts a new search                                                                                                                                                                                |
+
+Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
 
 ## What overlays and live regions share
 
