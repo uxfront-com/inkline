@@ -1,0 +1,8 @@
+{
+	"description": "The shared listbox rows, on lists the spec gives it.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}
