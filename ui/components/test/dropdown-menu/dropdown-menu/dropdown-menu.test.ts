@@ -508,17 +508,23 @@ describeTargets("dropdown-menu/dropdown-menu", () => {
 			expect(item(menu, "Show archived").getAttribute("aria-checked")).toBe("true");
 			expect(view.emitted("checkedChange")).toEqual([[true]]);
 
+			// A key held from before runs nothing: it repeats, and only a new press runs an item.
 			await open(view);
-			item(menu, "Date modified").focus();
+			item(menu, "Show archived").focus();
 			const held = new KeyboardEvent("keydown", {
 				key: "Enter",
 				repeat: true,
 				bubbles: true,
 				cancelable: true,
 			});
+			item(menu, "Show archived").dispatchEvent(held);
+			await frames();
+			expect(isOpen(menu)).toBe(true);
+			expect(item(menu, "Show archived").getAttribute("aria-checked")).toBe("true");
+
+			item(menu, "Date modified").focus();
 			await userEvent.keyboard("{Enter}");
 			await closed(menu);
-			item(menu, "Date modified").dispatchEvent(held);
 			expect(item(menu, "Date modified").getAttribute("aria-checked")).toBe("true");
 			expect(item(menu, "Name").getAttribute("aria-checked")).toBe("false");
 			expect(view.emitted("valueChange")).toEqual([["date"]]);

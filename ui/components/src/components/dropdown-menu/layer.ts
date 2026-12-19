@@ -252,15 +252,7 @@ function expand(trigger: HTMLElement, open: boolean): void {
 function focusItem(menu: Menu, index: number): void {
 	const list = items(menu.element);
 	const item = list[(index + list.length) % list.length];
-	if (!item) return;
-	// Scrolled into view in the menu alone: the browser's own scroll would move the page too, and the
-	// menu, placed again against its moved trigger, would get shorter than what it just scrolled to.
-	item.focus({ preventScroll: true });
-	const { element } = menu;
-	const top = item.offsetTop;
-	if (top < element.scrollTop) element.scrollTop = top;
-	else if (top + item.offsetHeight > element.scrollTop + element.clientHeight)
-		element.scrollTop = top + item.offsetHeight - element.clientHeight;
+	item?.focus();
 }
 
 /** However it opened, focus moves to an item, so the keys work at once. */
