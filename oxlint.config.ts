@@ -36,9 +36,11 @@ export default defineConfig({
 		{
 			// A scoped slot's fill reads the props the slot hands it, which arrive untyped: Unframework's
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
-			// parameter (UF3040). These are the files that fill the Field's scoped default slot.
+			// parameter (UF3040). These are the files that fill the Field's scoped default slot, and the
+			// Toaster's `action` and `close`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
+				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
@@ -64,7 +66,11 @@ export default defineConfig({
 		},
 		{
 			// A component warns its author in development, under `isDev`, which a production build drops.
-			files: ["ui/components/src/components/**/*.uf.tsx"],
+			// `toast()` does too, under `process.env.NODE_ENV`, since a module can't read `isDev`.
+			files: [
+				"ui/components/src/components/**/*.uf.tsx",
+				"ui/components/src/components/toast/toast.ts",
+			],
 			rules: {
 				"no-console": ["error", { allow: ["warn"] }],
 			},

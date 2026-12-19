@@ -27,5 +27,7 @@ export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; siz
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TagRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TextareaRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean; resize?: "none" | "vertical" | "horizontal" | "both"; autogrow?: "true" | "false" | boolean };
+export type ToastRecipeProps = Record<string, never>;
+export type ToasterRecipeProps = Record<string, never>;
 export type TooltipArrowRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; placement?: "top" | "bottom" | "start" | "end" };
 export type TooltipRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; placement?: "top" | "bottom" | "start" | "end" };

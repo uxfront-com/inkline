@@ -46,8 +46,12 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "IToasterBase",
+      "IToasterBaseAction",
+      "IToasterBaseClose",
       "ITooltipBase",
-      "ITooltipBasePointer"
+      "ITooltipBasePointer",
+      "toast"
     ],
     "./styled": [
       "IBadge",
@@ -83,6 +87,7 @@
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
+      "IToaster",
       "ITooltip"
     ]
   },
@@ -1034,6 +1039,48 @@
       "events": [],
       "attributes": true
     },
+    "IToaster": {
+      "selectors": [
+        "uf-i-toaster"
+      ],
+      "props": [
+        "actionHint",
+        "class",
+        "closeLabel",
+        "duration",
+        "hotkey",
+        "label",
+        "max",
+        "style",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToasterBase": {
+      "selectors": [
+        "uf-i-toaster-base"
+      ],
+      "props": [
+        "actionHint",
+        "class",
+        "closeLabel",
+        "duration",
+        "hotkey",
+        "label",
+        "max",
+        "style",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -1254,10 +1301,23 @@
         "ng-template[ufITagRemove]"
       ]
     },
+    "IToasterBaseAction": {
+      "selectors": [
+        "ng-template[ufIToasterBaseAction]"
+      ]
+    },
+    "IToasterBaseClose": {
+      "selectors": [
+        "ng-template[ufIToasterBaseClose]"
+      ]
+    },
     "ITooltipBasePointer": {
       "selectors": [
         "ng-template[ufITooltipBasePointer]"
       ]
     }
-  }
+  },
+  "functions": [
+    "toast"
+  ]
 }

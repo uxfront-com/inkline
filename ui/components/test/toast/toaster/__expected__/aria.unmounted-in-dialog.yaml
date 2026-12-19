@@ -1,0 +1,7 @@
+- button "Open"
+- dialog "Edit profile":
+  - heading "Edit profile" [level=2]
+  - button "Close"
+  - button "Copy link"
+  - button "Discard"
+  - status

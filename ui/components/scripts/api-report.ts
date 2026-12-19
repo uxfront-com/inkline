@@ -52,6 +52,8 @@ export interface ApiReport {
 	components: Record<string, ComponentApi>;
 	/** Angular only: each exported slot directive's selectors, by its exported name. */
 	directives?: Record<string, { selectors: Array<string> }>;
+	/** The functions the package exports beside its components, like `toast`, when it has any. */
+	functions?: Array<string>;
 }
 
 const UI = resolve(import.meta.dirname, "../..");
@@ -67,11 +69,16 @@ export async function buildApiReport(framework: Framework, emittedDir: string): 
 	const sources = barrelSources(emittedDir);
 	const components: Record<string, ComponentApi> = {};
 	const directives: Record<string, { selectors: Array<string> }> = {};
+	const functions: Array<string> = [];
 	const reader = framework === "vue" ? undefined : new SourceReader(framework, packageDir);
 	for (const name of names) {
 		const source = sources.get(name);
 		if (!source) {
 			throw new Error(`${framework}: no emitted source exports ${name} in ${emittedDir}`);
+		}
+		if (!isComponentFile(source.file)) {
+			functions.push(name);
+			continue;
 		}
 		if (framework === "angular") {
 			const { kind, api } = angularApi(source.file, source.local);
@@ -87,7 +94,20 @@ export async function buildApiReport(framework: Framework, emittedDir: string): 
 					: reader!.componentApi(source.file, source.local);
 		}
 	}
-	return framework === "angular" ? { entries, components, directives } : { entries, components };
+	const report: ApiReport =
+		framework === "angular" ? { entries, components, directives } : { entries, components };
+	if (functions.length > 0) {
+		report.functions = functions;
+	}
+	return report;
+}
+
+/**
+ * Whether an emitted file holds a component: one in a `headless/` or `styled/` directory. Anything
+ * else a barrel exports, like `toast`, is a function.
+ */
+export function isComponentFile(file: string): boolean {
+	return /[/\\](headless|styled)[/\\]/.test(file);
 }
 
 /** The report as the committed file holds it: one name to a line, so each changed line is a change. */

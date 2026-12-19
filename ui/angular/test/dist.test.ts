@@ -19,6 +19,7 @@ interface ApiReport {
 	entries: Record<string, Array<string>>;
 	components: Record<string, ComponentReport>;
 	directives: Record<string, { selectors: Array<string> }>;
+	functions?: Array<string>;
 }
 
 interface ComponentDef {
@@ -43,7 +44,14 @@ for (const [entry, names] of Object.entries(report.entries)) {
 		const module: Record<string, unknown> = await import(bundle);
 
 		const directives = names.filter((name) => name in report.directives);
-		const components = names.filter((name) => !directives.includes(name));
+		const functions = names.filter((name) => report.functions?.includes(name));
+		const components = names.filter(
+			(name) => !directives.includes(name) && !functions.includes(name),
+		);
+
+		it.each(functions)("exports the function %s", (name) => {
+			expect(typeof module[name]).toBe("function");
+		});
 
 		it.each(components)("compiles %s with every input, model and event", (name) => {
 			const component = report.components[name];

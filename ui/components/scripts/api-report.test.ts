@@ -1,7 +1,7 @@
 import { strictEqual } from "node:assert";
 import { test } from "node:test";
 
-import { diffReports, vueTakesAttributes } from "./api-report.ts";
+import { diffReports, isComponentFile, vueTakesAttributes } from "./api-report.ts";
 
 const report = (...lines: Array<string>) => `${lines.join("\n")}\n`;
 
@@ -57,4 +57,10 @@ await test("counts a Vue component that places $attrs itself as taking attribute
 		}),
 		true,
 	);
+});
+
+await test("counts a module outside headless/ and styled/, like toast's, as a function", () => {
+	strictEqual(isComponentFile("dist/react/components/toast/headless/IToasterBase.tsx"), true);
+	strictEqual(isComponentFile("dist/vue/components/toast/styled/IToaster.vue"), true);
+	strictEqual(isComponentFile("dist/react/components/toast/toast.ts"), false);
 });

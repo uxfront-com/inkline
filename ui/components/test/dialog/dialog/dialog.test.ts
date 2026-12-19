@@ -38,6 +38,9 @@ afterEach(() => {
 	for (const remove of added.splice(0)) {
 		remove();
 	}
+	// Each message stays in the page's live region for 5 seconds, so one a test leaves behind would
+	// show in the next test's snapshot.
+	document.querySelector("[data-inkline-announcer]")?.replaceChildren();
 });
 
 type Page = Pick<View, "container">;

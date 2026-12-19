@@ -1,7 +1,7 @@
 import { deepStrictEqual, throws } from "node:assert";
 import { test } from "node:test";
 
-import { slotDirectives, splitBarrel } from "./barrels.ts";
+import { functionExports, slotDirectives, splitBarrel } from "./barrels.ts";
 
 await test("splits a barrel into its base and styled entries", () => {
 	const barrel = [
@@ -40,4 +40,13 @@ await test("finds an Angular module's slot directives, and not its component", (
 		"export default class IButtonBase {}",
 	].join("\n");
 	deepStrictEqual(slotDirectives(source), ["IButtonBaseLeading", "IButtonBaseTrailing"]);
+});
+
+await test("exports toast() and its types from the base entry, but not on Astro", () => {
+	deepStrictEqual(
+		functionExports("react"),
+		'export { toast } from "./components/toast/toast";\n' +
+			'export type { ToastAction, ToastHandle, ToastOptions, ToastType } from "./components/toast/toast";\n',
+	);
+	deepStrictEqual(functionExports("astro"), "");
 });

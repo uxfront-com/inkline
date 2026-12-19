@@ -42,9 +42,8 @@ describe("useCalloutTitleRecipe", () => {
 			const s = createInstance();
 			const recipe = useCalloutTitleRecipe(s);
 
-			// Mirrors useToastTitleRecipe exactly — sm → sm, md → md, lg → lg —
-			// so the two siblings can't drift; the description sits one token
-			// below at every step.
+			// sm → sm, md → md, lg → lg; the description sits one token below at
+			// every step.
 			expect(recipe.variants!.size).toEqual({
 				sm: { fontSize: "@font-size.sm" },
 				md: { fontSize: "@font-size.md" },
