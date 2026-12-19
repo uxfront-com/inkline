@@ -154,10 +154,12 @@ for (const framework of FRAMEWORKS) {
 			"dropdown-menu-separator",
 		];
 		deepStrictEqual(item.meta.requires, parts);
-		const stems = item.files.map(({ path }) => posix.basename(path).split(".")[0]!.toLowerCase());
+		const stems = new Set(
+			item.files.map(({ path }) => posix.basename(path).split(".")[0]!.toLowerCase()),
+		);
 		for (const name of ["dropdown-menu", ...parts]) {
 			const stem = framework === "angular" ? `i-${name}` : `i${name.replaceAll("-", "")}`;
-			ok(stems.includes(stem), `dropdown-menu doesn't hold ${stem}`);
+			ok(stems.has(stem), `dropdown-menu doesn't hold ${stem}`);
 		}
 		// A part carries the menu it goes in, for its look, but not the other parts.
 		const own = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu-item.json"));

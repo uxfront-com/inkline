@@ -22,6 +22,12 @@ await test("no example sets an inline style", async () => {
 const NO_ANATOMY: Record<string, string> = {
 	ICheckboxGroupItem: "drawn in CheckboxGroupAnatomy",
 	IToaster: "drawn in ToastAnatomy, named after the Toast page on Open Components",
+	IDropdownMenuItem: "drawn in DropdownMenuAnatomy",
+	IDropdownMenuCheckboxItem: "drawn in DropdownMenuAnatomy",
+	IDropdownMenuRadioGroup: "drawn in DropdownMenuAnatomy",
+	IDropdownMenuRadioItem: "drawn in DropdownMenuAnatomy",
+	IDropdownMenuGroup: "drawn in DropdownMenuAnatomy, as the radio group's heading",
+	IDropdownMenuSeparator: "drawn in DropdownMenuAnatomy",
 	IBadge: "no Open Components page yet",
 	IFieldGroup: "no Open Components page yet",
 	IHamburgerMenu: "no Open Components page yet",

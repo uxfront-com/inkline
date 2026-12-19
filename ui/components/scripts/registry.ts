@@ -105,8 +105,7 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 				],
 				meta: {
 					requires: components
-						.filter((name) => name !== component)
-						.map(itemName)
+						.flatMap((name) => (name === component ? [] : [itemName(name)]))
 						.sort(),
 				},
 			};
