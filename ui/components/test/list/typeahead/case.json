@@ -1,0 +1,8 @@
+{
+	"description": "The shared typeahead, on labels the spec gives it.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}
