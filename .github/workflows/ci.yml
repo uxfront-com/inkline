@@ -470,13 +470,27 @@ jobs:
   # Builds every preview the way Workers Builds does for its Worker: the full preview for
   # `inkline-preview` (ui/components/wrangler.json), and one framework's preview for each
   # `inkline-preview-<framework>` (ui/<framework>/wrangler.json). So a change that breaks
-  # any of them can't merge.
+  # any of them can't merge. One leg per site, so the eight builds run side by side.
   build-preview:
-    name: Build Preview
+    name: Build Preview (${{ matrix.site }})
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Every example and component on every target, in ui/components/preview.
+          - { site: preview, script: "preview:build" }
+          # One target's examples and components each, in ui/components/preview-<framework>.
+          - { site: preview-react, script: "preview:build:react" }
+          - { site: preview-vue, script: "preview:build:vue" }
+          - { site: preview-svelte, script: "preview:build:svelte" }
+          - { site: preview-solid, script: "preview:build:solid" }
+          - { site: preview-angular, script: "preview:build:angular" }
+          - { site: preview-qwik, script: "preview:build:qwik" }
+          - { site: preview-astro, script: "preview:build:astro" }
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -489,24 +503,14 @@ jobs:
       - name: Build the components
         run: pnpm --filter "@inkline/components..." build
 
-      # Every example and component on every target, as a static site in ui/components/preview.
       - name: Build the preview
-        run: pnpm --filter @inkline/components run preview:build
+        run: pnpm --filter @inkline/components run "${{ matrix.script }}"
 
-      # One target's examples and components each, in ui/components/preview-<framework>.
-      - name: Build the per-framework previews
-        run: |
-          for framework in react vue svelte solid angular qwik astro; do
-            pnpm --filter @inkline/components run "preview:build:$framework"
-          done
-
-      - name: Upload the previews
+      - name: Upload the preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: preview
-          path: |
-            ui/components/preview
-            ui/components/preview-*
+          name: ${{ matrix.site }}
+          path: ui/components/${{ matrix.site }}
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

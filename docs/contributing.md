@@ -114,7 +114,7 @@ The rest of `ci.yml` is parallel jobs:
 - `typecheck`.
 - `component-tests`: the components' `test:recipes` and `test:targets`, every case on every target.
 - `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
-- `build-preview`: the components' build, then `preview:build` and each `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. It keeps the sites as an artifact.
+- `build-preview`: one leg per site, side by side. Each leg runs the components' build, then its one script, `preview:build` or a `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. Each leg keeps its site as its own artifact, named after the site.
 
 `build-website`, `lint`, `api-report`, `package-checks`, `registry-checks`, `command-windows` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
 
