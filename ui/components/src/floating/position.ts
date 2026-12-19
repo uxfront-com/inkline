@@ -204,7 +204,8 @@ export function startPosition(
 		}
 		floating.style.left = `${x}px`;
 		floating.style.top = `${y}px`;
-		floating.setAttribute("data-side", placement.split("-")[0]!);
+		// The side it ended on, after any flip, with the alignment after its dash left out.
+		floating.setAttribute("data-side", placement.replace(/-.*/, ""));
 		if (pointer) {
 			const at = middlewareData.arrow;
 			pointer.style.left = at?.x === undefined ? "" : `${at.x}px`;

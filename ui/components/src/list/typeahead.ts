@@ -37,7 +37,7 @@ export function createTypeahead(): Typeahead {
 		clearTimeout(timer);
 		timer = setTimeout(() => (typed = ""), TYPEAHEAD_PAUSE);
 		const letter = key.toLowerCase();
-		const repeating = typed.length > 0 && [...typed].every((character) => character === letter);
+		const repeating = typed.length > 0 && typed === letter.repeat(typed.length);
 		typed += letter;
 		const search = repeating ? letter : typed;
 		// One letter starts after where it is, so typing it again moves on. More letters can stay.

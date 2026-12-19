@@ -255,9 +255,9 @@ describe("the Dropdown Menu's items", () => {
 		const s = createInstance();
 		useDropdownMenuItemRecipe(s);
 		const forced = findMedia(
-			s.root.children.findLast(
-				(child): child is Selector => child.type === "selector" && child.query === item,
-			)!,
+			s.root.children
+				.filter((child): child is Selector => child.type === "selector" && child.query === item)
+				.at(-1)!,
 			"(forced-colors: active)",
 		);
 		const focus = forced.children.find(
