@@ -21,7 +21,8 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/modal": "/components/dialog/recipe",
 	"/recipes/dialog": "/components/dialog/recipe",
 	"/recipes/popover": "/components/popover/recipe",
-	"/recipes/dropdown": "/recipes/dropdown-menu",
+	"/recipes/dropdown": "/components/dropdown-menu/recipe",
+	"/recipes/dropdown-menu": "/components/dropdown-menu/recipe",
 	"/recipes/card": "/components/card/recipe",
 	"/recipes/toast": "/components/toast/recipe",
 };
