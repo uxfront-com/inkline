@@ -140,8 +140,8 @@ describe("useFieldGroupRecipe", () => {
 	});
 
 	describe("seam selectors", () => {
-		const C = `:where(.input, .textarea, .select, .button, .dropdown)`;
-		const K = `:is(.input, .textarea, .select, .button, .dropdown)`;
+		const C = `:where(.input, .textarea, .select, .button)`;
+		const K = `:is(.input, .textarea, .select, .button)`;
 
 		it("flattens horizontal seams and grows fields", () => {
 			const s = createInstance();

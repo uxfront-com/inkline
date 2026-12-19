@@ -21,6 +21,16 @@
       "IDialogBaseActions",
       "IDialogBaseClose",
       "IDialogBaseDefault",
+      "IDropdownMenuBase",
+      "IDropdownMenuCheckboxItemBase",
+      "IDropdownMenuGroupBase",
+      "IDropdownMenuGroupBaseHeading",
+      "IDropdownMenuItemBase",
+      "IDropdownMenuItemBaseLeading",
+      "IDropdownMenuRadioGroupBase",
+      "IDropdownMenuRadioGroupBaseHeading",
+      "IDropdownMenuRadioItemBase",
+      "IDropdownMenuSeparatorBase",
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
@@ -76,6 +86,16 @@
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
+      "IDropdownMenu",
+      "IDropdownMenuCheckboxItem",
+      "IDropdownMenuDefault",
+      "IDropdownMenuGroup",
+      "IDropdownMenuItem",
+      "IDropdownMenuItemLeading",
+      "IDropdownMenuRadioGroup",
+      "IDropdownMenuRadioGroupDefault",
+      "IDropdownMenuRadioItem",
+      "IDropdownMenuSeparator",
       "IField",
       "IFieldDefault",
       "IFieldGroup",
@@ -437,6 +457,255 @@
       "events": [
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IDropdownMenu": {
+      "selectors": [
+        "uf-i-dropdown-menu"
+      ],
+      "props": [
+        "class",
+        "color",
+        "id",
+        "placement",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-base"
+      ],
+      "props": [
+        "class",
+        "id",
+        "placement",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItem": {
+      "selectors": [
+        "uf-i-dropdown-menu-checkbox-item"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "shortcut",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "checked"
+      ],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItemBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-checkbox-item-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "shortcut",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "checked"
+      ],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuGroup": {
+      "selectors": [
+        "uf-i-dropdown-menu-group"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuGroupBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-group-base"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuItem": {
+      "selectors": [
+        "uf-i-dropdown-menu-item"
+      ],
+      "props": [
+        "class",
+        "destructive",
+        "disabled",
+        "shortcut",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuItemBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-item-base"
+      ],
+      "props": [
+        "class",
+        "destructive",
+        "disabled",
+        "shortcut",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroup": {
+      "selectors": [
+        "uf-i-dropdown-menu-radio-group"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroupBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-radio-group-base"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItem": {
+      "selectors": [
+        "uf-i-dropdown-menu-radio-item"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItemBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-radio-item-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "ufSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuSeparator": {
+      "selectors": [
+        "uf-i-dropdown-menu-separator"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuSeparatorBase": {
+      "selectors": [
+        "uf-i-dropdown-menu-separator-base"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IField": {
@@ -1304,6 +1573,36 @@
     "IDialogDefault": {
       "selectors": [
         "ng-template[ufIDialogDefault]"
+      ]
+    },
+    "IDropdownMenuDefault": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuDefault]"
+      ]
+    },
+    "IDropdownMenuGroupBaseHeading": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuGroupBaseHeading]"
+      ]
+    },
+    "IDropdownMenuItemBaseLeading": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuItemBaseLeading]"
+      ]
+    },
+    "IDropdownMenuItemLeading": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuItemLeading]"
+      ]
+    },
+    "IDropdownMenuRadioGroupBaseHeading": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuRadioGroupBaseHeading]"
+      ]
+    },
+    "IDropdownMenuRadioGroupDefault": {
+      "selectors": [
+        "ng-template[ufIDropdownMenuRadioGroupDefault]"
       ]
     },
     "IFieldBaseDefault": {

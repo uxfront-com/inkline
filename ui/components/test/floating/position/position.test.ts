@@ -91,6 +91,60 @@ describeTargets("floating/position", () => {
 		}
 	});
 
+	describe("align", () => {
+		// The reference is 100 by 40, and the floating element 160 by 30.
+		for (const [placement, side, at] of [
+			["top", "top", { x: 0, y: -38 }],
+			["bottom", "bottom", { x: 0, y: 48 }],
+			["start", "left", { x: -168, y: 0 }],
+			["end", "right", { x: 108, y: 0 }],
+		] as const) {
+			it(`lines ${placement} up with the reference's start edge, or its top`, async () => {
+				const placed = await place({ placement, offset: 8, align: "start" });
+				expect(placed.side()).toBe(side);
+				expect(placed.at()).toEqual(at);
+			});
+		}
+
+		it("lines it up with the right edge in RTL, whatever direction the floating element has", async () => {
+			const placed = await place(
+				{ placement: "bottom", offset: 8, align: "start" },
+				"; direction: rtl",
+			);
+			// The right edges meet: 100 - 160.
+			expect(placed.at()).toEqual({ x: -60, y: 48 });
+
+			placed.stop();
+			placed.floating.style.direction = "rtl";
+			stops.push(
+				startPosition(placed.reference, placed.floating, {
+					placement: "bottom",
+					offset: 8,
+					align: "start",
+				}),
+			);
+			await expect.poll(placed.at).toEqual({ x: -60, y: 48 });
+		});
+
+		it("keeps its edge after a flip", async () => {
+			const placed = await place(
+				{ placement: "top", offset: 8, padding: 8, align: "start" },
+				"; top: 40px",
+			);
+			expect(placed.side()).toBe("bottom");
+			expect(placed.at()).toEqual({ x: 0, y: 48 });
+		});
+
+		it("keeps its edge with fitHeight, after a flip too", async () => {
+			const placed = await place(
+				{ placement: "bottom", offset: 8, padding: 16, fitHeight: true, align: "start" },
+				`; top: ${document.documentElement.clientHeight - 60}px`,
+			);
+			expect(placed.side()).toBe("top");
+			expect(placed.at()).toEqual({ x: 0, y: -38 });
+		});
+	});
+
 	it("flips to the opposite side while its own has no room, and back", async () => {
 		const placed = await place({ placement: "top", offset: 8, padding: 8 }, "; top: 40px");
 		// 40px over the reference, and it takes 46: itself, the offset and the padding.

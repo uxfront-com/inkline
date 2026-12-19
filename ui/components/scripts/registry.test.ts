@@ -142,6 +142,29 @@ for (const framework of FRAMEWORKS) {
 		deepStrictEqual(requires("checkbox-group-item"), ["checkbox"]);
 		deepStrictEqual(requires("spinner"), []);
 	});
+
+	await test(`${framework}: the dropdown-menu item holds the menu and its six parts`, () => {
+		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu.json"));
+		const parts = [
+			"dropdown-menu-checkbox-item",
+			"dropdown-menu-group",
+			"dropdown-menu-item",
+			"dropdown-menu-radio-group",
+			"dropdown-menu-radio-item",
+			"dropdown-menu-separator",
+		];
+		deepStrictEqual(item.meta.requires, parts);
+		const stems = new Set(
+			item.files.map(({ path }) => posix.basename(path).split(".")[0]!.toLowerCase()),
+		);
+		for (const name of ["dropdown-menu", ...parts]) {
+			const stem = framework === "angular" ? `i-${name}` : `i${name.replaceAll("-", "")}`;
+			ok(stems.has(stem), `dropdown-menu doesn't hold ${stem}`);
+		}
+		// A part carries the menu it goes in, for its look, but not the other parts.
+		const own = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu-item.json"));
+		deepStrictEqual(own.meta.requires, ["dropdown-menu"]);
+	});
 }
 
 await test("fails on an import that isn't in the build", () => {

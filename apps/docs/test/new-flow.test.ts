@@ -66,8 +66,18 @@ const items = entries.get("react")!["./styled"]!.map((name) =>
 		.replaceAll(/(?<!^)([A-Z])/g, "-$1")
 		.toLowerCase(),
 );
-// The Checkbox Group's item carries its own items, so they have no page.
-const ownItems = items.filter((item) => item !== "checkbox-group-item");
+// The Checkbox Group's item and the Dropdown Menu's parts come with the component they go in, so
+// they have no page of their own.
+const PARTS = new Set([
+	"checkbox-group-item",
+	"dropdown-menu-checkbox-item",
+	"dropdown-menu-group",
+	"dropdown-menu-item",
+	"dropdown-menu-radio-group",
+	"dropdown-menu-radio-item",
+	"dropdown-menu-separator",
+]);
+const ownItems = items.filter((item) => !PARTS.has(item));
 // An item whose page has another name: the Toaster is added on the Toast's page.
 const PAGE_NAMES: Record<string, string> = { toaster: "toast" };
 

@@ -1,4 +1,4 @@
-import { createMenuPanelRecipe } from "../dropdown/createMenuRecipe";
+import { createMenuPanelRecipe } from "../dropdown-menu/createMenuRecipe";
 
 /**
  * Context menu panel recipe for the floating surface opened on right-click.
@@ -10,7 +10,7 @@ import { createMenuPanelRecipe } from "../dropdown/createMenuRecipe";
  * label wraps instead of stretching the menu across the viewport. Pairs with the
  * wrapping rows in `useContextMenuItemRecipe` / `useContextMenuSubTriggerRecipe`.
  *
- * Built on the shared menu-surface builder (see `../dropdown/createMenuRecipe.ts`).
+ * Built on the shared menu-surface builder (see `../dropdown-menu/createMenuRecipe.ts`).
  */
 export const useContextMenuRecipe = createMenuPanelRecipe("context-menu", {
 	base: {

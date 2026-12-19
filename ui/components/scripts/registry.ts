@@ -51,15 +51,38 @@ export interface RegistryItem {
 	};
 }
 
+/**
+ * The parts that go with a component, which it doesn't import. People compose a menu from its items,
+ * so `inkline add dropdown-menu` copies them too.
+ */
+const PARTS: Record<string, Array<string>> = {
+	IDropdownMenu: [
+		"IDropdownMenuItem",
+		"IDropdownMenuCheckboxItem",
+		"IDropdownMenuRadioGroup",
+		"IDropdownMenuRadioItem",
+		"IDropdownMenuGroup",
+		"IDropdownMenuSeparator",
+	],
+};
+
 /** The items of one target's build, in name order. */
 export function buildItems(buildDir: string, dependencies: Array<string>): Array<RegistryItem> {
 	/** Each styled component, by its file. */
 	const styled = new Map(
 		[...barrelSources(buildDir, ["index.ts"])].map(([name, { file }]) => [file, name]),
 	);
+	const fileOf = new Map([...styled].map(([file, name]) => [name, file]));
 	return [...styled]
 		.map(([file, component]): RegistryItem => {
-			const files = closure(file);
+			const parts = (PARTS[component] ?? []).map((part) => {
+				const path = fileOf.get(part);
+				if (!path) {
+					throw new Error(`${component}'s part ${part} isn't in ${buildDir}'s barrel`);
+				}
+				return path;
+			});
+			const files = [...new Set([file, ...parts].flatMap(closure))];
 			const components = files.flatMap((path) => styled.get(path) ?? []);
 			const recipes = files.flatMap((path) => {
 				const name = styled.get(path);
@@ -82,8 +105,7 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 				],
 				meta: {
 					requires: components
-						.filter((name) => name !== component)
-						.map(itemName)
+						.flatMap((name) => (name === component ? [] : [itemName(name)]))
 						.sort(),
 				},
 			};

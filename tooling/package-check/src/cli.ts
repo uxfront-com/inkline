@@ -77,6 +77,12 @@ interface ApiReport {
 	functions?: Array<string>;
 }
 
+/**
+ * The package whose components render only on a server, in Node. Unframework's Astro output keeps a
+ * provider's context in `node:async_hooks`, which a browser doesn't have.
+ */
+const SERVER_ONLY = "@inkline/astro";
+
 interface Manifest {
 	name: string;
 	exports?: Record<string, Exports>;
@@ -182,7 +188,8 @@ function checkManifest(report: ApiReport, manifest: Manifest, extracted: string)
 			.filter((target): target is string => target !== undefined)
 			.map((target) => join(extracted, target)),
 	);
-	for (const problem of baseGraphProblems([...starts], extracted, listed)) {
+	const serverOnly = manifest.name === SERVER_ONLY;
+	for (const problem of baseGraphProblems([...starts], extracted, listed, serverOnly)) {
 		problems.push(`".": ${problem}`);
 	}
 	problems.push(...declarationProblems(extracted));
@@ -194,6 +201,7 @@ function baseGraphProblems(
 	starts: Array<string>,
 	root: string,
 	listed: Set<string>,
+	serverOnly: boolean,
 ): Array<string> {
 	const problems = new Set<string>();
 	const seen = new Set<string>();
@@ -217,6 +225,10 @@ function baseGraphProblems(
 					problems.add(`${where}, which isn't in the package`);
 				} else {
 					queue.push(target);
+				}
+			} else if (specifier.startsWith("node:")) {
+				if (!serverOnly) {
+					problems.add(`${where}, a Node builtin, which a browser doesn't have`);
 				}
 			} else {
 				const name = packageName(specifier);

@@ -1,0 +1,18 @@
+{
+	"description": "The styled Dropdown Menu beside its Button: plain, destructive and disabled items with shortcuts, checkbox and radio items, groups, a Tooltip on an icon-only trigger, a menu in a dialog, a long menu and a driven one.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": {
+			"props": { "placement": "end", "color": "dark", "variant": "soft", "size": "lg" }
+		},
+		"checkable": { "props": { "scenario": "checkable" } },
+		"unbound": { "props": { "scenario": "unbound" } },
+		"grouped": { "props": { "scenario": "grouped" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"tooltip": { "props": { "scenario": "tooltip" } },
+		"dialog": { "props": { "scenario": "dialog" } },
+		"long": { "props": { "scenario": "long" } },
+		"named": { "props": { "scenario": "named" } },
+		"driven": { "props": { "scenario": "driven" } }
+	}
+}

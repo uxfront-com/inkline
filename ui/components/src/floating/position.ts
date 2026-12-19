@@ -8,7 +8,7 @@ import {
 	shift,
 	size,
 } from "@floating-ui/dom";
-import type { Middleware } from "@floating-ui/dom";
+import type { Alignment, Middleware } from "@floating-ui/dom";
 
 /** The side of its reference an overlay opens on, in the reference's own direction. */
 export type Placement = "top" | "bottom" | "start" | "end";
@@ -28,6 +28,12 @@ export interface PositionOptions {
 	 * scrolls. When no side fits it, it takes the one with more room, above or below. Off by default.
 	 */
 	fitHeight?: boolean;
+	/**
+	 * Lines it up with an edge of its reference, where it's centered by default: `start` is the
+	 * reference's start edge on `top` and `bottom`, in its own direction, and its top on `start` and
+	 * `end`. It keeps that edge after a flip.
+	 */
+	align?: "start";
 }
 
 const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
@@ -46,7 +52,12 @@ export function physicalSide(placement: Placement, direction: string): Side {
  * sticks out of the least, which may have no room at all, and this takes the one above or below with
  * more room.
  */
-function fitSide(asked: Side, gap: number, padding: number): Middleware {
+function fitSide(
+	asked: Side,
+	alignment: Alignment | undefined,
+	gap: number,
+	padding: number,
+): Middleware {
 	return {
 		name: "fitSide",
 		async fn(state) {
@@ -65,7 +76,8 @@ function fitSide(asked: Side, gap: number, padding: number): Middleware {
 			const sides: Array<Side> = [asked, OPPOSITE[asked], "bottom", "top"];
 			const roomier = room("top") > room("bottom") ? "top" : "bottom";
 			const side = sides.find(fits) ?? roomier;
-			return side === placement ? {} : { reset: { placement: side } };
+			const next = alignment ? (`${side}-${alignment}` as const) : side;
+			return next === placement ? {} : { reset: { placement: next } };
 		},
 	};
 }
@@ -105,9 +117,22 @@ async function keepScroll(element: HTMLElement, change: () => Promise<void>): Pr
 export function startPosition(
 	reference: Element,
 	floating: HTMLElement,
-	{ placement, offset: gap = 0, padding = 0, arrow: pointer, fitHeight = false }: PositionOptions,
+	{
+		placement,
+		offset: gap = 0,
+		padding = 0,
+		arrow: pointer,
+		fitHeight = false,
+		align,
+	}: PositionOptions,
 ): () => void {
-	const side = physicalSide(placement, getComputedStyle(reference).direction);
+	const direction = getComputedStyle(reference).direction;
+	const side = physicalSide(placement, direction);
+	// Floating UI reads `start` in the floating element's direction, and the reference's is the one
+	// that counts.
+	const alignment: Alignment | undefined =
+		align &&
+		((direction === "rtl") === (getComputedStyle(floating).direction === "rtl") ? "start" : "end");
 	// The arrow stops where the rounded corners start.
 	const corner = Number.parseFloat(getComputedStyle(floating).borderTopLeftRadius) || 0;
 	let stopped = false;
@@ -155,15 +180,20 @@ export function startPosition(
 
 	async function place() {
 		const { x, y, placement, middlewareData } = await computePosition(reference, floating, {
-			placement: side,
+			placement: alignment ? `${side}-${alignment}` : side,
 			strategy: "fixed",
 			middleware: [
 				offset(gap),
 				// `shift` deals with the other axis, where the opposite side has no more room. When
 				// neither of the two sides has room, like `start` on a phone, it goes above or below.
 				fitHeight
-					? fitSide(side, gap, padding)
-					: flip({ padding, crossAxis: false, fallbackAxisSideDirection: "start" }),
+					? fitSide(side, alignment, gap, padding)
+					: flip({
+							padding,
+							crossAxis: false,
+							fallbackAxisSideDirection: "start",
+							flipAlignment: false,
+						}),
 				shift({ padding }),
 				fitHeight && fit,
 				pointer && arrow({ element: pointer, padding: corner }),
@@ -174,7 +204,8 @@ export function startPosition(
 		}
 		floating.style.left = `${x}px`;
 		floating.style.top = `${y}px`;
-		floating.setAttribute("data-side", placement);
+		// The side it ended on, after any flip, with the alignment after its dash left out.
+		floating.setAttribute("data-side", placement.replace(/-.*/, ""));
 		if (pointer) {
 			const at = middlewareData.arrow;
 			pointer.style.left = at?.x === undefined ? "" : `${at.x}px`;

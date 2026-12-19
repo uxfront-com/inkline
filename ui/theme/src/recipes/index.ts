@@ -14,7 +14,7 @@ export * from "./context-menu";
 export * from "./dialog";
 export * from "./dismiss";
 export * from "./drawer";
-export * from "./dropdown";
+export * from "./dropdown-menu";
 export * from "./field";
 export * from "./field-group";
 export * from "./hamburger-menu";
