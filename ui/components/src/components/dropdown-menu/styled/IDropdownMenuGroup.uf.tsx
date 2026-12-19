@@ -2,10 +2,9 @@ import { defineSlots, inject, ref } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 import { dropdownMenuLabelRecipe } from "virtual:styleframe";
 
-import { DropdownMenuIdKey } from "../headless/IDropdownMenuBase.uf.tsx";
 import IDropdownMenuGroupBase from "../headless/IDropdownMenuGroupBase.uf.tsx";
 import type { DropdownMenuGroupProps, DropdownMenuLook } from "../types.ts";
-import { DropdownMenuLookKey } from "./IDropdownMenu.uf.tsx";
+import { DropdownMenuLookKey, StyledDropdownMenuIdKey } from "./IDropdownMenu.uf.tsx";
 
 /**
  * The styled group: the headless one, with the theme's label recipe on its heading, in the look of
@@ -16,7 +15,7 @@ export default function IDropdownMenuGroup({ label }: DropdownMenuGroupProps) {
 	const fallbackLook = ref<DropdownMenuLook>({ color: "neutral", variant: "solid", size: "md" });
 	const look = inject(DropdownMenuLookKey, fallbackLook);
 	const fallbackId = ref("");
-	const menuId = inject(DropdownMenuIdKey, fallbackId);
+	const menuId = inject(StyledDropdownMenuIdKey, fallbackId);
 
 	return (
 		<IDropdownMenuGroupBase label={label}>

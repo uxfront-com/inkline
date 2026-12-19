@@ -2,10 +2,9 @@ import { defineModel, defineSlots, inject, ref } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 import { dropdownMenuLabelRecipe } from "virtual:styleframe";
 
-import { DropdownMenuIdKey } from "../headless/IDropdownMenuBase.uf.tsx";
 import IDropdownMenuRadioGroupBase from "../headless/IDropdownMenuRadioGroupBase.uf.tsx";
 import type { DropdownMenuLook, DropdownMenuRadioGroupProps } from "../types.ts";
-import { DropdownMenuLookKey } from "./IDropdownMenu.uf.tsx";
+import { DropdownMenuLookKey, StyledDropdownMenuIdKey } from "./IDropdownMenu.uf.tsx";
 
 /**
  * The styled radio group: the headless one, with the theme's label recipe on its heading, in the look
@@ -17,7 +16,7 @@ export default function IDropdownMenuRadioGroup({ label }: DropdownMenuRadioGrou
 	const fallbackLook = ref<DropdownMenuLook>({ color: "neutral", variant: "solid", size: "md" });
 	const look = inject(DropdownMenuLookKey, fallbackLook);
 	const fallbackId = ref("");
-	const menuId = inject(DropdownMenuIdKey, fallbackId);
+	const menuId = inject(StyledDropdownMenuIdKey, fallbackId);
 
 	return (
 		<IDropdownMenuRadioGroupBase label={label} v-model:value={value.value}>

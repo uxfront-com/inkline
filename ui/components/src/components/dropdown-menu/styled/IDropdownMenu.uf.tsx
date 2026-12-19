@@ -18,6 +18,12 @@ export const DropdownMenuLookKey: InjectionKey<
 > = Symbol("dropdown-menu.look");
 
 /**
+ * The menu's `id`, which its group labels build theirs from. It's the headless key's twin, since
+ * `inkline add` copies the styled files, which import nothing from the package but its components.
+ */
+export const StyledDropdownMenuIdKey: InjectionKey<Ref<string>> = Symbol("dropdown-menu.styled-id");
+
+/**
  * The styled Dropdown Menu: the headless menu with the theme's recipe, whose `color`, `variant` and
  * `size` its items, group labels and separators follow. Render it right after its trigger, a Button
  * whose `popovertarget` is the menu's `id`, with `ariaHaspopup="menu"`.
@@ -36,6 +42,8 @@ export default function IDropdownMenu({
 	const slots = defineSlots<{ default?(): Element }>();
 	const look = computed(() => ({ color, variant, size }));
 	provide(DropdownMenuLookKey, look);
+	const menuId = computed(() => id);
+	provide(StyledDropdownMenuIdKey, menuId);
 
 	return (
 		<IDropdownMenuBase
