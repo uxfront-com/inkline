@@ -8,6 +8,13 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IDialogBase",
+      "IDropdownMenuBase",
+      "IDropdownMenuCheckboxItemBase",
+      "IDropdownMenuGroupBase",
+      "IDropdownMenuItemBase",
+      "IDropdownMenuRadioGroupBase",
+      "IDropdownMenuRadioItemBase",
+      "IDropdownMenuSeparatorBase",
       "IFieldBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
@@ -39,6 +46,13 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "IDialog",
+      "IDropdownMenu",
+      "IDropdownMenuCheckboxItem",
+      "IDropdownMenuGroup",
+      "IDropdownMenuItem",
+      "IDropdownMenuRadioGroup",
+      "IDropdownMenuRadioItem",
+      "IDropdownMenuSeparator",
       "IField",
       "IFieldGroup",
       "IHamburgerMenu",
@@ -334,6 +348,179 @@
       "events": [
         "onClose"
       ],
+      "attributes": true
+    },
+    "IDropdownMenu": {
+      "props": [
+        "children",
+        "color",
+        "id",
+        "placement",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onClose",
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuBase": {
+      "props": [
+        "children",
+        "id",
+        "placement"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onClose",
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItem": {
+      "props": [
+        "children",
+        "disabled",
+        "shortcut"
+      ],
+      "models": [
+        "checked"
+      ],
+      "events": [
+        "onCheckedChange",
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItemBase": {
+      "props": [
+        "children",
+        "disabled",
+        "shortcut"
+      ],
+      "models": [
+        "checked"
+      ],
+      "events": [
+        "onCheckedChange",
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuGroup": {
+      "props": [
+        "children",
+        "label"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuGroupBase": {
+      "props": [
+        "children",
+        "heading",
+        "label"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuItem": {
+      "props": [
+        "children",
+        "destructive",
+        "disabled",
+        "leading",
+        "shortcut"
+      ],
+      "models": [],
+      "events": [
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuItemBase": {
+      "props": [
+        "children",
+        "destructive",
+        "disabled",
+        "leading",
+        "shortcut"
+      ],
+      "models": [],
+      "events": [
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroup": {
+      "props": [
+        "children",
+        "label"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroupBase": {
+      "props": [
+        "children",
+        "heading",
+        "label"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItem": {
+      "props": [
+        "children",
+        "disabled",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItemBase": {
+      "props": [
+        "children",
+        "disabled",
+        "value"
+      ],
+      "models": [],
+      "events": [
+        "onSelect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuSeparator": {
+      "props": [],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuSeparatorBase": {
+      "props": [],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IField": {

@@ -8,6 +8,13 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IDialogBase",
+      "IDropdownMenuBase",
+      "IDropdownMenuCheckboxItemBase",
+      "IDropdownMenuGroupBase",
+      "IDropdownMenuItemBase",
+      "IDropdownMenuRadioGroupBase",
+      "IDropdownMenuRadioItemBase",
+      "IDropdownMenuSeparatorBase",
       "IFieldBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
@@ -39,6 +46,13 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "IDialog",
+      "IDropdownMenu",
+      "IDropdownMenuCheckboxItem",
+      "IDropdownMenuGroup",
+      "IDropdownMenuItem",
+      "IDropdownMenuRadioGroup",
+      "IDropdownMenuRadioItem",
+      "IDropdownMenuSeparator",
       "IField",
       "IFieldGroup",
       "IHamburgerMenu",
@@ -370,6 +384,223 @@
       "events": [
         "onclose"
       ],
+      "attributes": true
+    },
+    "IDropdownMenu": {
+      "props": [
+        "children",
+        "class",
+        "color",
+        "id",
+        "placement",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuBase": {
+      "props": [
+        "children",
+        "class",
+        "id",
+        "placement",
+        "style"
+      ],
+      "models": [
+        "open",
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItem": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "shortcut",
+        "style"
+      ],
+      "models": [
+        "checked",
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuCheckboxItemBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "shortcut",
+        "style"
+      ],
+      "models": [
+        "checked",
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuGroup": {
+      "props": [
+        "children",
+        "class",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuGroupBase": {
+      "props": [
+        "children",
+        "class",
+        "heading",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuItem": {
+      "props": [
+        "children",
+        "class",
+        "destructive",
+        "disabled",
+        "leading",
+        "shortcut",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuItemBase": {
+      "props": [
+        "children",
+        "class",
+        "destructive",
+        "disabled",
+        "leading",
+        "shortcut",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroup": {
+      "props": [
+        "children",
+        "class",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuRadioGroupBase": {
+      "props": [
+        "children",
+        "class",
+        "heading",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItem": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "style",
+        "value"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuRadioItemBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "style",
+        "value"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onselect"
+      ],
+      "attributes": true
+    },
+    "IDropdownMenuSeparator": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDropdownMenuSeparatorBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
       "attributes": true
     },
     "IField": {
