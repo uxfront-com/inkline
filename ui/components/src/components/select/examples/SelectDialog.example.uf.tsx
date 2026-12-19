@@ -14,6 +14,7 @@ import { countries } from "./options";
  * A Select in a Dialog. Its panel opens on top of the Dialog, and the first `Escape` closes only the
  * panel, and the next one the Dialog.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectDialog() {

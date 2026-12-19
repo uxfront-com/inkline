@@ -10,6 +10,7 @@ import { countries } from "./options";
  * The arrow restyled by a class that sets its tokens, larger and in the primary color, with an up-
  * and-down chevron in the `arrow` slot.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestyleArrow() {

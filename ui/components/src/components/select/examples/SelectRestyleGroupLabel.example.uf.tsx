@@ -10,6 +10,7 @@ import { destinations } from "./options";
  * The group labels restyled by a class that sets their tokens, bolder and in the primary color,
  * and the `groupLabel` slot reading "Europe shipping".
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestyleGroupLabel() {

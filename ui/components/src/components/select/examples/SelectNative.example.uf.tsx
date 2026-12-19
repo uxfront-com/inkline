@@ -9,6 +9,7 @@ import { countries } from "./options";
  * A Country Select with `nativeOnTouch` left on: on a phone or a tablet, it opens the device's own
  * picker, with the same value, form and Field. With a mouse, it opens its panel.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectNative() {

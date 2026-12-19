@@ -8,6 +8,7 @@ import { countries } from "./options";
  * The five sizes, from `xs` to `xl`, each as tall as the Input and the Button of the same size, with
  * France picked.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectSizes() {

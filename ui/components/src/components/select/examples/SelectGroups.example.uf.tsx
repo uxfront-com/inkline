@@ -9,6 +9,7 @@ import { destinations } from "./options";
  * Destinations in two groups, Europe and Oceania, with a separator between them and a disabled
  * Australia, which the highlight skips. The native picker draws each group as an `<optgroup>`.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectGroups() {

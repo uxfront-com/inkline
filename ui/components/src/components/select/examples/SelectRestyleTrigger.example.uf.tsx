@@ -10,6 +10,7 @@ import { countries } from "./options";
  * The field restyled by a class that sets its tokens, a rounder field in the primary color, with a
  * globe in the `leading` slot and the `selected` slot reading "Ship to" before the country.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestyleTrigger() {

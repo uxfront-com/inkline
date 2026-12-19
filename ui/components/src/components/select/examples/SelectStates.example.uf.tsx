@@ -9,6 +9,7 @@ import { countries } from "./options";
  * Disabled in a disabled Field, read-only, and invalid in a Field with an error. A read-only one
  * opens nothing and keeps its value in its form.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectStates() {

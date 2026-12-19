@@ -10,6 +10,7 @@ import { countries } from "./options";
  * The options restyled by a class that sets their tokens, rounder with a tint of the primary
  * color, and the `option` slot adding " (yours)" after the picked one. The check mark stays.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestyleOption() {

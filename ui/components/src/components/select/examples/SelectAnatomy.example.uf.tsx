@@ -3,6 +3,7 @@ import { nextTick, onMounted, ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ISelect from "../styled/ISelect.uf.tsx";
 import type { SelectItem } from "../types.ts";
+import { labelIcons } from "./options";
 
 /** What the open Select picks from: a group, a separator, and two options in no group. */
 const kinds: Array<SelectItem> = [
@@ -77,7 +78,7 @@ export default function SelectAnatomy() {
 					v-model:value={labels.value}
 				>
 					{{
-						icon: () => (
+						icon: (scope) => (
 							<svg
 								viewBox="0 0 24 24"
 								width="1em"
@@ -88,7 +89,7 @@ export default function SelectAnatomy() {
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" />
+								<path d={labelIcons[scope.option.value]} />
 							</svg>
 						),
 					}}
@@ -118,7 +119,7 @@ export default function SelectAnatomy() {
 								<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42zM7.5 7.5h.01" />
 							</svg>
 						),
-						icon: () => (
+						icon: (scope) => (
 							<svg
 								viewBox="0 0 24 24"
 								width="1em"
@@ -129,7 +130,7 @@ export default function SelectAnatomy() {
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" />
+								<path d={labelIcons[scope.option.value]} />
 							</svg>
 						),
 					}}

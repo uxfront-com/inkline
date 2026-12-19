@@ -9,6 +9,7 @@ import { countries } from "./options";
 /**
  * A Country Select in a Field, with every prop but its options and placeholder left to its default.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectPlayground() {

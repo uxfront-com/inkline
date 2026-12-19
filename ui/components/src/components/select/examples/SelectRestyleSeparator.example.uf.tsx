@@ -10,6 +10,7 @@ import { destinations } from "./options";
  * The separator restyled by a class that sets its tokens, in the primary color with more room
  * around it, and a rule of its own in the `separator` slot.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestyleSeparator() {

@@ -10,6 +10,7 @@ import { countries } from "./options";
  * The panel restyled by a class that sets its tokens: rounder, with more room around its options
  * and a border in the primary color.
  *
+ * @requires interactivity
  * @category Components/Forms/Select
  */
 export default function SelectRestylePanel() {
