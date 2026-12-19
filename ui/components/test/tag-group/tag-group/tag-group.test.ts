@@ -230,6 +230,20 @@ describeTargets("tag-group/tag-group", () => {
 	);
 
 	it(
+		'"tag-group/focus-after-remove": a pressed tag the app drops later, with focus gone elsewhere, leaves focus where it is',
+		interactive,
+		async () => {
+			const view = await mount(TagGroupCase, { props: { scenario: "removable", keep: true } });
+			await userEvent.click(removeButton(view, "Bug"));
+			expect(items(view)).toHaveLength(3);
+			await userEvent.click(button(view, "drop"));
+			await expect.poll(() => items(view)).toHaveLength(2);
+			await new Promise((resolve) => setTimeout(resolve, 50));
+			expect(document.activeElement).toBe(button(view, "drop"));
+		},
+	);
+
+	it(
 		'"tag-group/announce-removal": once a pressed tag has gone, the live region says so, and only for a press',
 		interactive,
 		async () => {
@@ -369,6 +383,17 @@ describeTargets("tag-group/tag-group", () => {
 		expect(await parts("disabled")).toEqual({ names: ["list"], removes: 0 });
 		expect(await parts("readonly")).toEqual({ names: ["list"], removes: 0 });
 		expect(await parts("links")).toEqual({ names: ["list"], removes: 0 });
+	});
+
+	it('"tag-group/deterministic-dom": a tag\'s own disabled takes its remove button away and turns its link off', async () => {
+		const view = await mount(TagGroupCase, { props: { scenario: "own" } });
+		expect(removeButton(view, "Bug")).not.toBeNull();
+		expect(group(view).querySelector('button[aria-label="Remove Docs"]')).toBeNull();
+		const docs = items(view)[1]!.querySelector<HTMLElement>(".tag")!;
+		expect(docs.hasAttribute("data-disabled")).toBe(true);
+		const link = docs.querySelector<HTMLElement>('[role="link"]')!;
+		expect(link.hasAttribute("href")).toBe(false);
+		expect(link.getAttribute("aria-disabled")).toBe("true");
 	});
 
 	it('"tag-group/data-attributes": size is data-size, and the parts carry data-slot', async () => {

@@ -3,7 +3,7 @@
 // set. It emits `remove` with the value of each tag the group hands over. Its Drop button drops the
 // first tag without a press, as an app might. `scenario` picks the group: `removable`, `fallback`,
 // which names Reset as `fallbackFocus`, `links`, `disabled`, `readonly`, `mixed`, where only the first
-// tag can be removed, `empty`, `labelledby`, named by a visible heading and described by a hint,
+// tag can be removed, `own`, where the second tag is disabled on its own, `empty`, `labelledby`, named by a visible heading and described by a hint,
 // `named`, with German labels, `slots`, which fills `tag`, `leading` and `empty`, `unnamed`, with no
 // name, `rest`, with attributes for the root, and `sizes`, a group of each size.
 import { defineEmits, ref } from "@uxfront/unframework";
@@ -24,6 +24,7 @@ export default function TagGroupCase({
 		| "disabled"
 		| "readonly"
 		| "mixed"
+		| "own"
 		| "empty"
 		| "labelledby"
 		| "named"
@@ -51,16 +52,21 @@ export default function TagGroupCase({
 							{ value: "bug", label: "Bug" },
 							{ value: "docs", label: "Docs", readonly: true },
 						]
-					: scenario === "slots"
+					: scenario === "own"
 						? [
 								{ value: "bug", label: "Bug" },
-								{ value: "docs", label: "Docs", href: "#labels-docs" },
+								{ value: "docs", label: "Docs", href: "#labels-docs", disabled: true },
 							]
-						: [
-								{ value: "bug", label: "Bug" },
-								{ value: "docs", label: "Docs" },
-								{ value: "accessibility", label: "Accessibility" },
-							];
+						: scenario === "slots"
+							? [
+									{ value: "bug", label: "Bug" },
+									{ value: "docs", label: "Docs", href: "#labels-docs" },
+								]
+							: [
+									{ value: "bug", label: "Bug" },
+									{ value: "docs", label: "Docs" },
+									{ value: "accessibility", label: "Accessibility" },
+								];
 	const tags = ref(first);
 
 	function onRemove(value: string) {

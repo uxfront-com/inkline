@@ -1,4 +1,4 @@
-import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
+import { describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
 import type { View } from "@unframework.dev/testing";
 import { afterEach, expect } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -68,6 +68,18 @@ describeTargets("tag-group/tag-group-base", () => {
 			await expect.poll(heard).toBe("Bug removed");
 		},
 	);
+
+	it('"tag-group/deterministic-dom": a tag\'s own disabled takes its remove button away, with leading filled or not', async () => {
+		const view = await mount(TagGroupBaseCase, { props: { scenario: "own" } });
+		const lists = [...view.container.querySelectorAll<HTMLElement>('[data-slot="list"]')];
+		expect(lists).toHaveLength(2);
+		for (const list of lists) {
+			const [bug, docs] = [...list.querySelectorAll<HTMLElement>('[data-slot="item"]')];
+			expect(bug!.querySelector('button[aria-label="Remove Bug"]')).not.toBeNull();
+			expect(docs!.querySelector("button")).toBeNull();
+			expect(docs!.querySelector("[data-disabled]")).not.toBeNull();
+		}
+	});
 
 	it('"tag-group/empty-state": with no tags, it says "No tags"', async () => {
 		const view = await mountScenario(TagGroupBaseCase, "empty");
