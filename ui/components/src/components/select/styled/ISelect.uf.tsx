@@ -4,7 +4,7 @@ import { selectRecipe } from "virtual:styleframe";
 
 import ITag from "../../tag/styled/ITag.uf.tsx";
 import ISelectBase from "../headless/ISelectBase.uf.tsx";
-import type { SelectOption, SelectProps, SelectTagItem } from "../types.ts";
+import type { SelectOption, SelectProps } from "../types.ts";
 
 /**
  * The styled Select: the headless Select with the theme's select recipe, and a styled `ITag` for
@@ -105,33 +105,28 @@ export default function ISelect({
 				groupLabel: (scope) => <>{slots.groupLabel?.({ label: scope.label }) ?? scope.label}</>,
 				separator: slots.separator,
 				icon: (scope) => <>{slots.icon?.({ option: scope.option })}</>,
-				tags: (scope: { items: Array<SelectTagItem> }) => (
-					<>
-						{scope.items.map((item) => (
-							<ITag
-								key={item.option.value}
-								data-slot="tag"
-								label={item.option.label}
-								size={size}
-								removable={item.removable}
-								removeLabel={item.removeLabel}
-								disabled={disabled}
-							>
-								{{
-									default: () => (
-										<>
-											{slots.icon ? (
-												<span data-slot="icon" aria-hidden="true">
-													{slots.icon?.({ option: item.option })}
-												</span>
-											) : null}
-											{slots.tag?.({ option: item.option }) ?? item.option.label}
-										</>
-									),
-								}}
-							</ITag>
-						))}
-					</>
+				tagItem: (item) => (
+					<ITag
+						data-slot="tag"
+						label={item.option.label}
+						size={size}
+						removable={item.removable}
+						removeLabel={item.removeLabel}
+						disabled={item.disabled}
+					>
+						{{
+							default: () => (
+								<>
+									{slots.icon ? (
+										<span data-slot="icon" aria-hidden="true">
+											{slots.icon?.({ option: item.option })}
+										</span>
+									) : null}
+									{slots.tag?.({ option: item.option }) ?? item.option.label}
+								</>
+							),
+						}}
+					</ITag>
 				),
 			}}
 		</ISelectBase>

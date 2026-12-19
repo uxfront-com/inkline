@@ -26,11 +26,7 @@ import IButton from "../../../src/components/button/styled/IButton.uf.tsx";
 import IDialog from "../../../src/components/dialog/styled/IDialog.uf.tsx";
 import IField from "../../../src/components/field/styled/IField.uf.tsx";
 import ISelect from "../../../src/components/select/styled/ISelect.uf.tsx";
-import type {
-	SelectItem,
-	SelectOption,
-	SelectProps,
-} from "../../../src/components/select/types.ts";
+import type { SelectItem, SelectProps } from "../../../src/components/select/types.ts";
 
 export interface SelectCaseProps extends Pick<SelectProps, "color" | "variant" | "size"> {
 	scenario?:
@@ -278,7 +274,7 @@ export default function SelectCase({
 								<path d="M2 2h6l6 6-6 6-6-6z" />
 							</svg>
 						),
-						icon: (scope: { option: SelectOption }) => (
+						icon: (scope) => (
 							<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
 								<circle cx="8" cy="8" r={scope.option.value === "bug" ? "6" : "4"} />
 							</svg>

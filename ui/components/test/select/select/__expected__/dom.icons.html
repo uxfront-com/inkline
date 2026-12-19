@@ -25,35 +25,39 @@
       </span>
     </button>
     <span data-slot="tags">
-      <span class="-size-md tag" data-size="md" data-slot="tag">
-        <span data-slot="label">
-          <span aria-hidden="true" data-slot="icon">
-            <svg fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
-              <circle cx="8" cy="8" r="6"></circle>
-            </svg>
+      <span data-slot="tag-item">
+        <span class="-size-md tag" data-size="md" data-slot="tag">
+          <span data-slot="label">
+            <span aria-hidden="true" data-slot="icon">
+              <svg fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+                <circle cx="8" cy="8" r="6"></circle>
+              </svg>
+            </span>
+            "Bug"
           </span>
-          "Bug"
+          <button aria-label="Remove Bug" data-slot="remove" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
         </span>
-        <button aria-label="Remove Bug" data-slot="remove" type="button">
-          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
       </span>
-      <span class="-size-md tag" data-size="md" data-slot="tag">
-        <span data-slot="label">
-          <span aria-hidden="true" data-slot="icon">
-            <svg fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
-              <circle cx="8" cy="8" r="4"></circle>
-            </svg>
+      <span data-slot="tag-item">
+        <span class="-size-md tag" data-size="md" data-slot="tag">
+          <span data-slot="label">
+            <span aria-hidden="true" data-slot="icon">
+              <svg fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+                <circle cx="8" cy="8" r="4"></circle>
+              </svg>
+            </span>
+            "Docs"
           </span>
-          "Docs"
+          <button aria-label="Remove Docs" data-slot="remove" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
         </span>
-        <button aria-label="Remove Docs" data-slot="remove" type="button">
-          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
       </span>
     </span>
     <span aria-hidden="true" data-slot="leading">

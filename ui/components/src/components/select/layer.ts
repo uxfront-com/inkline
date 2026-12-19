@@ -113,7 +113,7 @@ export function connectSelect(root: HTMLElement): void {
 	panel.addEventListener(
 		"toggle",
 		(event) => {
-			if ((event as ToggleEvent).newState === "closed") closed(state);
+			if (event.newState === "closed") closed(state);
 		},
 		{ signal },
 	);

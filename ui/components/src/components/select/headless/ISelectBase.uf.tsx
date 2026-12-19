@@ -95,10 +95,10 @@ export default function ISelectBase({
 		 */
 		icon?(props: { option: SelectOption }): Element;
 		/**
-		 * Replaces the tags, for a styled Select: one per item, each with `data-slot="tag"` and its
-		 * remove button's `data-slot="remove"`, in the order given.
+		 * Replaces each tag, for a styled Select. Keep the tag's `data-slot="tag"` and its remove
+		 * button's `data-slot="remove"`.
 		 */
-		tags?(props: { items: Array<SelectTagItem> }): Element;
+		tagItem?(props: SelectTagItem & { disabled: boolean }): Element;
 	}>();
 	const root = useTemplateRef<HTMLDivElement>();
 	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
@@ -358,36 +358,45 @@ export default function ISelectBase({
 			{/* Beside the button, since a <button> can't hold other buttons, and after it, so Tab
 			    reaches the remove buttons after the control. */}
 			{multiple && picked.value.length ? (
-				slots.tags ? (
-					<span data-slot="tags">{slots.tags?.({ items: tagItems.value })}</span>
-				) : (
-					<span data-slot="tags">
-						{tagItems.value.map((item) => (
-							<ITagBase
-								key={item.option.value}
-								data-slot="tag"
-								label={item.option.label}
-								size={size}
-								removable={item.removable}
-								removeLabel={item.removeLabel}
-								disabled={disabled}
-							>
-								{{
-									default: () => (
-										<>
-											{slots.icon ? (
-												<span data-slot="icon" aria-hidden="true">
-													{slots.icon?.({ option: item.option })}
-												</span>
-											) : null}
-											{slots.tag?.({ option: item.option }) ?? item.option.label}
-										</>
-									),
-								}}
-							</ITagBase>
-						))}
-					</span>
-				)
+				<span data-slot="tags">
+					{tagItems.value.map((item) => (
+						// A holder for each tag, so a styled Select can draw its own in the `tagItem` slot.
+						<span key={item.option.value} data-slot="tag-item">
+							{slots.tagItem ? (
+								<>
+									{slots.tagItem?.({
+										option: item.option,
+										removable: item.removable,
+										removeLabel: item.removeLabel,
+										disabled,
+									})}
+								</>
+							) : (
+								<ITagBase
+									data-slot="tag"
+									label={item.option.label}
+									size={size}
+									removable={item.removable}
+									removeLabel={item.removeLabel}
+									disabled={disabled}
+								>
+									{{
+										default: () => (
+											<>
+												{slots.icon ? (
+													<span data-slot="icon" aria-hidden="true">
+														{slots.icon?.({ option: item.option })}
+													</span>
+												) : null}
+												{slots.tag?.({ option: item.option }) ?? item.option.label}
+											</>
+										),
+									}}
+								</ITagBase>
+							)}
+						</span>
+					))}
+				</span>
 			) : null}
 			{slots.leading ? (
 				<span data-slot="leading" aria-hidden="true">

@@ -92,22 +92,26 @@ interface Slot {
 /** A declaration's value, where it's a string, or else `fallback`. */
 const text = (value: unknown, fallback = "") => (typeof value === "string" ? value : fallback);
 
+/** A surface's fill, border and text, from one of the Input's declarations. */
+const readSurface = (slot: Slot | undefined) => ({
+	background: text(slot?.background, "transparent"),
+	border: text(
+		slot?.borderColor && slot.borderColor !== "transparent"
+			? slot.borderColor
+			: slot?.borderBottomColor,
+	),
+	color: text(slot?.color),
+});
+
+/** A surface's border on hover, from one of the Input's declarations. */
+const readHover = (slot: Slot | undefined) => text(slot?.borderColor ?? slot?.borderBottomColor);
+
 /**
  * The Input's surface for each color and variant: its fill, its border, its text and its border on
  * hover, in the light theme and in the dark one, so a Select looks like the Input beside it and keeps
  * the contrast `fieldSurfaceContrast.test.ts` checks.
  */
 export function selectSurfaces() {
-	const read = (slot: Slot | undefined) => ({
-		background: text(slot?.background, "transparent"),
-		border: text(
-			slot?.borderColor && slot.borderColor !== "transparent"
-				? slot.borderColor
-				: slot?.borderBottomColor,
-		),
-		color: text(slot?.color),
-	});
-	const hover = (slot: Slot | undefined) => text(slot?.borderColor ?? slot?.borderBottomColor);
 	return fieldSurfaceCompoundVariants()
 		.filter((cv) => cv.match.color && cv.match.variant)
 		.map((cv) => {
@@ -115,10 +119,10 @@ export function selectSurfaces() {
 			return {
 				color: String(cv.match.color),
 				variant: String(cv.match.variant),
-				light: { ...read(css), hover: hover(css["&:hover-capable:hover"]) },
+				light: { ...readSurface(css), hover: readHover(css["&:hover-capable:hover"]) },
 				dark: {
-					...read(css["&:dark"]),
-					hover: hover(css["&:dark:hover-capable:hover"]),
+					...readSurface(css["&:dark"]),
+					hover: readHover(css["&:dark:hover-capable:hover"]),
 				},
 			};
 		});
@@ -189,7 +193,10 @@ export const useSelectRecipe = createUseRecipe(
 		const md = sizeTokens.md;
 		const neutral = selectSurfaces().find(
 			(surface) => surface.color === "neutral" && surface.variant === "default",
-		)!;
+		);
+		if (!neutral) {
+			throw new Error("useSelectRecipe: the Input has no neutral default surface to match.");
+		}
 		const defaults: Record<string, string> = {
 			// The field.
 			"select.height": md.height,
@@ -248,7 +255,11 @@ export const useSelectRecipe = createUseRecipe(
 		const set = (target: string, values: Record<string, string>) =>
 			selector(target, ({ variable }) => {
 				for (const [name, value] of Object.entries(values)) {
-					variable(tokens[`select.${name}`]!, value);
+					const token = tokens[`select.${name}`];
+					if (!token) {
+						throw new Error(`useSelectRecipe: no \`select.${name}\` token to set.`);
+					}
+					variable(token, value);
 				}
 			});
 
@@ -501,7 +512,9 @@ export const useSelectRecipe = createUseRecipe(
 		selector('.select:has(> [data-slot="leading"]:not(:empty)) > [data-slot="tags"]', {
 			paddingInlineStart: "@select.padding-start",
 		});
-		selector('.select > [data-slot="tags"] > *', {
+		// Each tag's holder, which leaves the tag a flex item of its own.
+		selector('.select > [data-slot="tags"] > [data-slot="tag-item"]', {
+			display: "contents",
 			pointerEvents: "auto",
 		});
 		// A value's icon, before its label in its tag.

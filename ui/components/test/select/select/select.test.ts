@@ -34,7 +34,9 @@ afterEach(async () => {
 /** Makes the primary pointer coarse, like a phone's, for what mounts next. */
 function coarsePointer() {
 	window.matchMedia = (query: string) => {
-		if (query !== "(pointer: coarse)") return realMatchMedia.call(window, query);
+		if (query !== "(pointer: coarse)") {
+			return realMatchMedia.call(window, query);
+		}
 		const list = new EventTarget() as MediaQueryList;
 		return Object.assign(list, { matches: true, media: query, onchange: null });
 	};
@@ -479,7 +481,9 @@ describeTargets("select/select", () => {
 			const view = await mount("picked");
 			let reached = false;
 			const listener = (event: KeyboardEvent) => {
-				if (event.key === "Escape") reached = true;
+				if (event.key === "Escape") {
+					reached = true;
+				}
 			};
 			window.addEventListener("keydown", listener);
 			await open(view);
@@ -578,7 +582,9 @@ describeTargets("select/select", () => {
 			const button = buttonOf(view);
 			const describedby = button.getAttribute("aria-describedby")!.split(" ");
 			expect(describedby.length).toBeGreaterThan(0);
-			for (const id of describedby) expect(document.getElementById(id)).not.toBeNull();
+			for (const id of describedby) {
+				expect(document.getElementById(id)).not.toBeNull();
+			}
 			expect(button.getAttribute("aria-invalid")).toBe("true");
 			expect(button.getAttribute("aria-required")).toBe("true");
 			expect(selectOf(view).required).toBe(true);
@@ -792,7 +798,9 @@ describeTargets("select/select", () => {
 			const view = await mount("disabled");
 			expect(buttonOf(view).disabled).toBe(true);
 			expect(selectOf(view).disabled).toBe(true);
-			for (const button of removeButtons(view)) expect(button.disabled).toBe(true);
+			for (const button of removeButtons(view)) {
+				expect(button.disabled).toBe(true);
+			}
 			buttonOf(view).click();
 			await frames();
 			expect(isOpen(view)).toBe(false);
