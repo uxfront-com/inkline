@@ -1,0 +1,39 @@
+<div>
+  <button id="before" type="button">
+    "Before"
+  </button>
+  <h3 id="topics">
+    "Topics"
+  </h3>
+  <p id="topics-hint">
+    "Each topic opens its page."
+  </p>
+  <div class="-size-md tag-group" data-size="md">
+    <ul aria-describedby="topics-hint" aria-labelledby="topics" data-slot="list" role="list">
+      <li data-slot="item">
+        <span class="-size-md tag" data-size="md">
+          <span data-slot="label">
+            <a href="#labels-bug">
+              "Bug"
+            </a>
+          </span>
+        </span>
+      </li>
+      <li data-slot="item">
+        <span class="-size-md tag" data-size="md">
+          <span data-slot="label">
+            <a href="#labels-docs">
+              "Docs"
+            </a>
+          </span>
+        </span>
+      </li>
+    </ul>
+  </div>
+  <button id="reset" type="button">
+    "Reset"
+  </button>
+  <button id="drop" type="button">
+    "Drop"
+  </button>
+</div>

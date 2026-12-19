@@ -1,0 +1,13 @@
+- button "Before"
+- list "Etiketten":
+  - listitem:
+    - text: Bug
+    - button "Bug entfernen"
+  - listitem:
+    - text: Docs
+    - button "Docs entfernen"
+  - listitem:
+    - text: Accessibility
+    - button "Accessibility entfernen"
+- button "Reset"
+- button "Drop"

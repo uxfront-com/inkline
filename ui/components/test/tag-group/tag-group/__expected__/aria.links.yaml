@@ -1,0 +1,10 @@
+- button "Before"
+- list "Labels":
+  - listitem:
+    - link "Bug":
+      - /url: "#labels-bug"
+  - listitem:
+    - link "Docs":
+      - /url: "#labels-docs"
+- button "Reset"
+- button "Drop"

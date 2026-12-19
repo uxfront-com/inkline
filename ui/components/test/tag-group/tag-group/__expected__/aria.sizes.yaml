@@ -1,0 +1,23 @@
+- button "Before"
+- list "Labels, size xs":
+  - listitem: Bug
+  - listitem: Docs
+  - listitem: Accessibility
+- list "Labels, size sm":
+  - listitem: Bug
+  - listitem: Docs
+  - listitem: Accessibility
+- list "Labels, size md":
+  - listitem: Bug
+  - listitem: Docs
+  - listitem: Accessibility
+- list "Labels, size lg":
+  - listitem: Bug
+  - listitem: Docs
+  - listitem: Accessibility
+- list "Labels, size xl":
+  - listitem: Bug
+  - listitem: Docs
+  - listitem: Accessibility
+- button "Reset"
+- button "Drop"

@@ -1,0 +1,8 @@
+- button "Before"
+- list "Labels":
+  - listitem:
+    - text: Bug
+    - button "Remove Bug"
+  - listitem: Docs
+- button "Reset"
+- button "Drop"
