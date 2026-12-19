@@ -1,7 +1,7 @@
 import { styleframe } from "@styleframe/core";
 import { useDarkModifier } from "@styleframe/theme";
 
-import { useDropdownRecipe } from "./index";
+import { useDropdownMenuRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
@@ -30,18 +30,18 @@ function createInstance() {
 	return s;
 }
 
-describe("useDropdownRecipe", () => {
+describe("useDropdownMenuRecipe", () => {
 	it("should create a recipe with correct metadata", () => {
 		const s = createInstance();
-		const recipe = useDropdownRecipe(s);
+		const recipe = useDropdownMenuRecipe(s);
 
 		expect(recipe.type).toBe("recipe");
-		expect(recipe.name).toBe("dropdown");
+		expect(recipe.name).toBe("dropdown-menu");
 	});
 
 	it("should have correct base styles", () => {
 		const s = createInstance();
-		const recipe = useDropdownRecipe(s);
+		const recipe = useDropdownMenuRecipe(s);
 
 		expect(recipe.base).toEqual({
 			display: "flex",
@@ -61,21 +61,21 @@ describe("useDropdownRecipe", () => {
 	describe("variants", () => {
 		it("should have all color variants", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
 		});
 
 		it("should have all style variants", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			expect(Object.keys(recipe.variants!.variant)).toEqual(["solid", "soft", "subtle"]);
 		});
 
 		it("should have size variants with correct styles", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			expect(recipe.variants!.size).toEqual({
 				sm: {
@@ -105,7 +105,7 @@ describe("useDropdownRecipe", () => {
 
 	it("should have correct default variants", () => {
 		const s = createInstance();
-		const recipe = useDropdownRecipe(s);
+		const recipe = useDropdownMenuRecipe(s);
 
 		expect(recipe.defaultVariants).toEqual({
 			color: "neutral",
@@ -117,7 +117,7 @@ describe("useDropdownRecipe", () => {
 	describe("compound variants", () => {
 		it("should have 9 compound variants total", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			// 3 colors × 3 variants = 9
 			expect(recipe.compoundVariants).toHaveLength(9);
@@ -125,7 +125,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should have correct light solid compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			const lightSolid = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "light" && cv.match.variant === "solid",
@@ -148,7 +148,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should have correct dark solid compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			const darkSolid = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "dark" && cv.match.variant === "solid",
@@ -171,7 +171,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should have correct neutral solid compound variant with adaptive dark mode", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			const neutralSolid = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "neutral" && cv.match.variant === "solid",
@@ -194,7 +194,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should have correct neutral subtle compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s);
+			const recipe = useDropdownMenuRecipe(s);
 
 			const neutralSubtle = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "neutral" && cv.match.variant === "subtle",
@@ -219,7 +219,7 @@ describe("useDropdownRecipe", () => {
 	describe("config overrides", () => {
 		it("should allow overriding base styles", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s, {
+			const recipe = useDropdownMenuRecipe(s, {
 				base: { display: "inline-flex" },
 			});
 
@@ -231,7 +231,7 @@ describe("useDropdownRecipe", () => {
 	describe("filter", () => {
 		it("should filter color variants", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s, {
+			const recipe = useDropdownMenuRecipe(s, {
 				filter: { color: ["neutral"] },
 			});
 
@@ -240,7 +240,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should prune compound variants when filtering colors", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s, {
+			const recipe = useDropdownMenuRecipe(s, {
 				filter: { color: ["neutral"] },
 			});
 
@@ -250,7 +250,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should filter variant axis", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s, {
+			const recipe = useDropdownMenuRecipe(s, {
 				filter: { variant: ["solid", "soft"] },
 			});
 
@@ -264,7 +264,7 @@ describe("useDropdownRecipe", () => {
 
 		it("should adjust default variants when filtered out", () => {
 			const s = createInstance();
-			const recipe = useDropdownRecipe(s, {
+			const recipe = useDropdownMenuRecipe(s, {
 				filter: { color: ["light"] },
 			});
 

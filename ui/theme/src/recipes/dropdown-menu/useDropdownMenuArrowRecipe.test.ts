@@ -2,7 +2,7 @@ import { styleframe } from "@styleframe/core";
 import { useDarkModifier } from "@styleframe/theme";
 import { useAfterModifier } from "@styleframe/theme";
 
-import { useDropdownArrowRecipe } from "./index";
+import { useDropdownMenuArrowRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
@@ -30,45 +30,45 @@ function createInstance() {
 	return s;
 }
 
-describe("useDropdownArrowRecipe", () => {
+describe("useDropdownMenuArrowRecipe", () => {
 	it("should create a recipe with correct metadata", () => {
 		const s = createInstance();
-		const recipe = useDropdownArrowRecipe(s);
+		const recipe = useDropdownMenuArrowRecipe(s);
 
 		expect(recipe.type).toBe("recipe");
-		expect(recipe.name).toBe("dropdown-arrow");
+		expect(recipe.name).toBe("dropdown-menu-arrow");
 	});
 
 	it("should have correct base styles", () => {
 		const s = createInstance();
-		const recipe = useDropdownArrowRecipe(s);
+		const recipe = useDropdownMenuArrowRecipe(s);
 
 		expect(recipe.base).toEqual({
 			width: "0",
 			height: "0",
-			borderLeftWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderLeftWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderLeftStyle: "@border-style.solid",
 			borderLeftColor: "transparent",
-			borderRightWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderRightWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderRightStyle: "@border-style.solid",
 			borderRightColor: "transparent",
-			borderBottomWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderBottomWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderBottomStyle: "@border-style.solid",
 			borderBottomColor: "transparent",
 			position: "absolute",
 			zIndex: "@z-index.dropdown",
 			"&:after": {
-				borderLeftWidth: "@dropdown.arrow.size",
+				borderLeftWidth: "@dropdown-menu.arrow.size",
 				borderLeftStyle: "@border-style.solid",
 				borderLeftColor: "transparent",
-				borderRightWidth: "@dropdown.arrow.size",
+				borderRightWidth: "@dropdown-menu.arrow.size",
 				borderRightStyle: "@border-style.solid",
 				borderRightColor: "transparent",
-				borderBottomWidth: "@dropdown.arrow.size",
+				borderBottomWidth: "@dropdown-menu.arrow.size",
 				borderBottomStyle: "@border-style.solid",
 				borderBottomColor: "transparent",
 				position: "absolute",
-				left: "calc(@dropdown.arrow.size * -1)",
+				left: "calc(@dropdown-menu.arrow.size * -1)",
 				top: "1px",
 				zIndex: "0",
 			},
@@ -78,14 +78,14 @@ describe("useDropdownArrowRecipe", () => {
 	describe("variants", () => {
 		it("should have all color variants", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
 		});
 
 		it("should have all style variants", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			expect(Object.keys(recipe.variants!.variant)).toEqual(["solid", "soft", "subtle"]);
 		});
@@ -93,7 +93,7 @@ describe("useDropdownArrowRecipe", () => {
 
 	it("should have correct default variants", () => {
 		const s = createInstance();
-		const recipe = useDropdownArrowRecipe(s);
+		const recipe = useDropdownMenuArrowRecipe(s);
 
 		expect(recipe.defaultVariants).toEqual({
 			color: "neutral",
@@ -104,7 +104,7 @@ describe("useDropdownArrowRecipe", () => {
 	describe("compound variants", () => {
 		it("should have 9 compound variants total", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			// 3 colors × 3 variants = 9
 			expect(recipe.compoundVariants).toHaveLength(9);
@@ -112,7 +112,7 @@ describe("useDropdownArrowRecipe", () => {
 
 		it("should have correct neutral solid compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			const neutralSolid = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "neutral" && cv.match.variant === "solid",
@@ -137,7 +137,7 @@ describe("useDropdownArrowRecipe", () => {
 
 		it("should have correct light soft compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			const lightSoft = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "light" && cv.match.variant === "soft",
@@ -162,7 +162,7 @@ describe("useDropdownArrowRecipe", () => {
 
 		it("should have correct dark subtle compound variant", () => {
 			const s = createInstance();
-			const recipe = useDropdownArrowRecipe(s);
+			const recipe = useDropdownMenuArrowRecipe(s);
 
 			const darkSubtle = recipe.compoundVariants!.find(
 				(cv) => cv.match.color === "dark" && cv.match.variant === "subtle",

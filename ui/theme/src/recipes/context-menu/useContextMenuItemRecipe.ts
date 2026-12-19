@@ -1,4 +1,4 @@
-import { createMenuItemRecipe } from "../dropdown/createMenuRecipe";
+import { createMenuItemRecipe } from "../dropdown-menu/createMenuRecipe";
 
 /**
  * Context menu item recipe for clickable rows inside a `.context-menu` panel.
@@ -14,7 +14,7 @@ import { createMenuItemRecipe } from "../dropdown/createMenuRecipe";
  * positioned leading slot that holds the check/dot for checkbox & radio items
  * (pair it with `inset`). Color and variant should match the parent panel.
  *
- * Built on the shared menu-surface builder (see `../dropdown/createMenuRecipe.ts`).
+ * Built on the shared menu-surface builder (see `../dropdown-menu/createMenuRecipe.ts`).
  */
 export const useContextMenuItemRecipe = createMenuItemRecipe(
 	"context-menu-item",

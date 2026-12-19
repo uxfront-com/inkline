@@ -1,4 +1,4 @@
-import { createMenuItemRecipe } from "../dropdown/createMenuRecipe";
+import { createMenuItemRecipe } from "../dropdown-menu/createMenuRecipe";
 
 /**
  * Per color × variant background for the open state, mirroring the menu item's
@@ -33,7 +33,7 @@ const variants = ["solid", "soft", "subtle"] as const;
  * `.context-menu-sub-trigger-icon`, the trailing chevron pushed to the row's far
  * edge with `margin-left: auto`. Color and variant should match the parent panel.
  *
- * Built on the shared menu-surface builder (see `../dropdown/createMenuRecipe.ts`).
+ * Built on the shared menu-surface builder (see `../dropdown-menu/createMenuRecipe.ts`).
  */
 export const useContextMenuSubTriggerRecipe = createMenuItemRecipe(
 	"context-menu-sub-trigger",

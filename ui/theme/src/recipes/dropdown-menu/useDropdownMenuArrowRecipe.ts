@@ -1,40 +1,40 @@
 import { createUseRecipe } from "@styleframe/theme";
 
 /**
- * Dropdown arrow recipe using CSS border-triangle technique.
+ * Dropdown Menu arrow recipe using CSS border-triangle technique.
  * Points upward by default so the arrow sits above the panel, mirroring
  * the common dropdown layout where the menu opens below its trigger.
  * Arrow border and background match the dropdown container.
  */
-export const useDropdownArrowRecipe = createUseRecipe(
-	"dropdown-arrow",
+export const useDropdownMenuArrowRecipe = createUseRecipe(
+	"dropdown-menu-arrow",
 	{
 		base: {
 			width: "0",
 			height: "0",
-			borderLeftWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderLeftWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderLeftStyle: "@border-style.solid",
 			borderLeftColor: "transparent",
-			borderRightWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderRightWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderRightStyle: "@border-style.solid",
 			borderRightColor: "transparent",
-			borderBottomWidth: "calc(@dropdown.arrow.size + 1px)",
+			borderBottomWidth: "calc(@dropdown-menu.arrow.size + 1px)",
 			borderBottomStyle: "@border-style.solid",
 			borderBottomColor: "transparent",
 			position: "absolute",
 			zIndex: "@z-index.dropdown",
 			"&:after": {
-				borderLeftWidth: "@dropdown.arrow.size",
+				borderLeftWidth: "@dropdown-menu.arrow.size",
 				borderLeftStyle: "@border-style.solid",
 				borderLeftColor: "transparent",
-				borderRightWidth: "@dropdown.arrow.size",
+				borderRightWidth: "@dropdown-menu.arrow.size",
 				borderRightStyle: "@border-style.solid",
 				borderRightColor: "transparent",
-				borderBottomWidth: "@dropdown.arrow.size",
+				borderBottomWidth: "@dropdown-menu.arrow.size",
 				borderBottomStyle: "@border-style.solid",
 				borderBottomColor: "transparent",
 				position: "absolute",
-				left: "calc(@dropdown.arrow.size * -1)",
+				left: "calc(@dropdown-menu.arrow.size * -1)",
 				top: "1px",
 				zIndex: "0",
 			},
@@ -199,6 +199,6 @@ export const useDropdownArrowRecipe = createUseRecipe(
 		},
 	},
 	(s) => {
-		s.variable("dropdown.arrow.size", "6px", { default: true });
+		s.variable("dropdown-menu.arrow.size", "6px", { default: true });
 	},
 );

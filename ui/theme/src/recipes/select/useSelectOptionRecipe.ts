@@ -1,4 +1,4 @@
-import { createMenuItemRecipe } from "../dropdown/createMenuRecipe";
+import { createMenuItemRecipe } from "../dropdown-menu/createMenuRecipe";
 
 /**
  * Select option recipe for `<li role="option">` rows inside a `.select-panel`.
@@ -9,7 +9,7 @@ import { createMenuItemRecipe } from "../dropdown/createMenuRecipe";
  * and the `aria-disabled` modifiers so it works on buttons and listbox items.
  * Color and variant should match the parent panel.
  *
- * Built on the shared menu-surface builder (see `../dropdown/createMenuRecipe.ts`).
+ * Built on the shared menu-surface builder (see `../dropdown-menu/createMenuRecipe.ts`).
  */
 export const useSelectOptionRecipe = createMenuItemRecipe(
 	"select-option",

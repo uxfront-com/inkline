@@ -3,14 +3,14 @@ import { createUseRecipe } from "@styleframe/theme";
 import type { RecipeConfig } from "@styleframe/theme";
 
 /**
- * Shared menu-surface recipe builders for the Dropdown, Select, and Context Menu
+ * Shared menu-surface recipe builders for the Dropdown Menu, Select, and Context Menu
  * families. All three render the same floating panel with interactive rows,
  * dividers, and group headings, so the color/variant/size system and the
  * hover/focus/active states live here in a single place. Each builder bakes the
  * canonical surface and merges per-consumer `extras` (e.g. Select's
  * scroll-bound panel, or Context Menu's `inset`/`destructive` item axes).
  *
- * Dropdown is the canonical home; Select and Context Menu import these builders.
+ * Dropdown Menu is the canonical home; Select and Context Menu import these builders.
  * They are intentionally not re-exported from the package barrel &mdash; they are
  * internal to the menu recipes (mirrors `input/createFieldRecipe.ts`).
  *
@@ -27,7 +27,7 @@ type MenuExtras<ExtraVariants extends Record<string, Record<string, VariantDecla
 };
 
 /**
- * Builds a menu panel recipe (`.dropdown` / `.select-panel` / `.context-menu`):
+ * Builds a menu panel recipe (`.dropdown-menu` / `.select-panel` / `.context-menu`):
  * a flex-column floating surface with elevation and the 9 color×variant
  * background combinations. Select passes `maxHeight`/`overflowY` via `extras`.
  */
@@ -225,7 +225,7 @@ export function createMenuPanelRecipe<
 }
 
 /**
- * Builds a menu item recipe (`.dropdown-item` / `.select-option` /
+ * Builds a menu item recipe (`.dropdown-menu-item` / `.select-option` /
  * `.context-menu-item`): a full-width interactive row with hover/focus/active
  * backgrounds per color×variant. Consumers layer on state via `extras` &mdash;
  * Select adds `aria-selected`/`aria-disabled`, Context Menu adds
@@ -463,7 +463,7 @@ export function createMenuItemRecipe<
 }
 
 /**
- * Builds a menu separator recipe (`.dropdown-separator` / `.select-separator` /
+ * Builds a menu separator recipe (`.dropdown-menu-separator` / `.select-separator` /
  * `.context-menu-separator`): a 1px rule with a color axis only.
  */
 export function createMenuSeparatorRecipe<
@@ -536,7 +536,7 @@ export function createMenuSeparatorRecipe<
 }
 
 /**
- * Builds a menu label recipe (`.dropdown-label` / `.select-label` /
+ * Builds a menu label recipe (`.dropdown-menu-label` / `.select-label` /
  * `.context-menu-label`): an uppercase, muted group heading with color and size
  * axes. Context Menu adds an `inset` axis via `extras`.
  */
