@@ -22,7 +22,7 @@ const items: Array<ListboxItem> = [
 
 /** Rows with only `disabled` set where it's `true`, as many as the pattern's letters: `d` is disabled. */
 const rowsOf = (pattern: string) =>
-	[...pattern].map((letter, index) => ({
+	pattern.split("").map((letter, index) => ({
 		option: { value: `${index}`, label: `${index}`, disabled: letter === "d" },
 	}));
 
