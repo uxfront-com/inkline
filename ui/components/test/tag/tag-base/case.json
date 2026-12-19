@@ -1,0 +1,9 @@
+{
+	"description": "The headless tag: a removable link with no recipe, a sized tag, a disabled and a read-only link, and a removable tag with no label, which warns in development.",
+	"ssr": {
+		"link": { "props": { "scenario": "link" } },
+		"sized": { "props": { "scenario": "sized" } },
+		"disabled": { "props": { "scenario": "disabled" } },
+		"readonly": { "props": { "scenario": "readonly" } }
+	}
+}
