@@ -21,6 +21,7 @@ await test("no example sets an inline style", async () => {
 // each anatomy example on its page, so a component gets one once it has a page there.
 const NO_ANATOMY: Record<string, string> = {
 	ICheckboxGroupItem: "drawn in CheckboxGroupAnatomy",
+	IToaster: "drawn in ToastAnatomy, named after the Toast page on Open Components",
 	IBadge: "no Open Components page yet",
 	IFieldGroup: "no Open Components page yet",
 	IHamburgerMenu: "no Open Components page yet",

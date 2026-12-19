@@ -6,9 +6,15 @@ import {
 	mount,
 	mountScenario,
 } from "@unframework.dev/testing";
-import { expect, vi } from "vitest";
+import { afterEach, expect, vi } from "vitest";
 
 import TextareaCase from "./TextareaCase.uf.tsx";
+
+// Each message stays in the page's live region for 5 seconds, so one a test leaves behind would show
+// in the next test's snapshot. Every test starts with the region empty.
+afterEach(() => {
+	document.querySelector("[data-inkline-announcer]")?.replaceChildren();
+});
 
 const announcer = () => document.querySelector<HTMLElement>("[data-inkline-announcer]");
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -187,6 +193,9 @@ describeTargets("textarea/textarea", () => {
 			const notes = view.getByRole("textbox", { name: "Notes" });
 			await view.user.type(bio, " Ada, hi!");
 			await view.user.type(notes, "Hello Ada, hi!");
+			// Both counts are over the limit, so each is announced a pause after its last keystroke, as a node
+			// of its own. Waiting for both keeps the captures from racing the second timer.
+			await expect.poll(() => announcer()?.children.length, { timeout: 3000 }).toBe(2);
 			await view.expectParity("reset-over");
 			await expect.element(bio).toHaveAttribute("aria-invalid", "true");
 			await expect.element(notes).toHaveAttribute("aria-invalid", "true");

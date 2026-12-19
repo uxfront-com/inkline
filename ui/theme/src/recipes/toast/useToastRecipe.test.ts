@@ -1,258 +1,136 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
+import type { AtRule, Selector } from "@styleframe/core";
+import { useDarkModifier, useDesignTokensPreset, useForcedColorsModifier } from "@styleframe/theme";
 
-import { useToastRecipe } from "./useToastRecipe";
+import { useToastRecipe, useToasterRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
+	useDesignTokensPreset(s);
 	for (const name of [
-		"position",
-		"overflow",
 		"display",
+		"gridTemplateColumns",
 		"alignItems",
+		"gap",
 		"borderWidth",
 		"borderStyle",
-		"borderColor",
 		"boxShadow",
-		"fontWeight",
 		"fontSize",
 		"lineHeight",
-		"paddingTop",
-		"paddingBottom",
-		"paddingLeft",
-		"paddingRight",
-		"gap",
-		"borderRadius",
-		"flexDirection",
-		"background",
-		"color",
+		"overflowWrap",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
 	useDarkModifier(s);
+	useForcedColorsModifier(s);
 	return s;
 }
 
+type Styleframe = ReturnType<typeof styleframe>;
+
+const rules = (s: Styleframe, query: string) =>
+	s.root.children.filter(
+		(child): child is Selector => child.type === "selector" && child.query === query,
+	);
+const declarations = (s: Styleframe, query: string) =>
+	Object.fromEntries(rules(s, query).flatMap((rule) => Object.entries(rule.declarations)));
+const atRules = (s: Styleframe, query: string) =>
+	rules(s, query)
+		.flatMap((rule) => rule.children)
+		.filter((child): child is AtRule => child.type === "at-rule");
+
+/** Each toast, as the recipe reaches it from the stack. */
+const T = '.toaster [data-slot="toast"]';
+
 describe("useToastRecipe", () => {
-	it("should create a recipe with correct metadata", () => {
-		const s = createInstance();
-		const recipe = useToastRecipe(s);
+	it("is the toast recipe, with no axes", () => {
+		const recipe = useToastRecipe(createInstance());
 
 		expect(recipe.type).toBe("recipe");
 		expect(recipe.name).toBe("toast");
+		expect(recipe.variants).toEqual({});
 	});
 
-	it("should have correct base styles", () => {
+	it("lays the parts out on one row, the message taking the room", () => {
 		const s = createInstance();
-		const recipe = useToastRecipe(s);
+		useToastRecipe(s);
 
-		expect(recipe.base).toEqual({
-			position: "relative",
-			overflow: "hidden",
-			display: "flex",
-			alignItems: "flex-start",
-			borderWidth: "@border-width.thin",
-			borderStyle: "@border-style.solid",
-			borderColor: "transparent",
-			boxShadow: "@box-shadow.lg",
-			fontWeight: "@font-weight.medium",
-			fontSize: "@font-size.sm",
-			lineHeight: "@line-height.normal",
-			paddingTop: "@1",
-			paddingBottom: "@1",
-			paddingLeft: "@1.25",
-			paddingRight: "@1.25",
-			gap: "@1",
-			borderRadius: "@border-radius.lg",
+		expect(s.root.children.some((child) => child.type === "selector")).toBe(true);
+		expect(declarations(s, T)).toMatchObject({
+			padding: "var(--toast--padding)",
+			borderRadius: "var(--toast--radius)",
 		});
 	});
 
-	describe("variants", () => {
-		it("should not key off a color axis — color lives on the icon and progress bar", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants).not.toHaveProperty("color");
-		});
-
-		it("should carry the neutral surface on the variant axis", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(Object.keys(recipe.variants!.variant)).toEqual(["solid", "soft", "subtle"]);
-		});
-
-		it("should render solid as an opaque neutral card in both modes", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants!.variant.solid).toEqual({
-				background: "@color.white",
-				color: "@color.text",
-				borderColor: "@color.gray-200",
-				"&:dark": {
-					background: "@color.gray-900",
-					color: "@color.white",
-					borderColor: "@color.gray-800",
-				},
-			});
-		});
-
-		it("should render soft as a faint borderless fill in both modes", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants!.variant.soft).toEqual({
-				background: "@color.gray-50",
-				color: "@color.gray-700",
-				"&:dark": {
-					background: "@color.gray-800",
-					color: "@color.gray-300",
-				},
-			});
-		});
-
-		it("should render subtle as a faint fill with a hairline border", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants!.variant.subtle).toEqual({
-				background: "@color.gray-50",
-				color: "@color.gray-700",
-				borderColor: "@color.gray-300",
-				"&:dark": {
-					background: "@color.gray-800",
-					color: "@color.gray-300",
-					borderColor: "@color.gray-600",
-				},
-			});
-		});
-
-		it("should keep every variant surface neutral — no semantic color token in any variant", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			const serialized = JSON.stringify(recipe.variants!.variant);
-			for (const color of ["primary", "secondary", "success", "info", "warning", "error"]) {
-				expect(serialized).not.toContain(`@color.${color}`);
-			}
-		});
-
-		it("should have size variants with correct styles", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants!.size).toEqual({
-				sm: {
-					fontSize: "@font-size.xs",
-					paddingTop: "@0.5",
-					paddingBottom: "@0.5",
-					paddingLeft: "@0.75",
-					paddingRight: "@0.75",
-					gap: "@0.5",
-				},
-				md: {
-					fontSize: "@font-size.sm",
-					paddingTop: "@1",
-					paddingBottom: "@1",
-					paddingLeft: "@1.25",
-					paddingRight: "@1.25",
-					gap: "@1",
-				},
-				lg: {
-					fontSize: "@font-size.md",
-					paddingTop: "@1.25",
-					paddingBottom: "@1.25",
-					paddingLeft: "@1.5",
-					paddingRight: "@1.5",
-					gap: "@1.25",
-				},
-			});
-		});
-
-		it("should have orientation variants", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s);
-
-			expect(recipe.variants!.orientation).toEqual({
-				horizontal: { flexDirection: "row", alignItems: "center" },
-				vertical: { flexDirection: "column" },
-			});
-		});
-	});
-
-	it("should have correct default variants", () => {
-		const s = createInstance();
-		const recipe = useToastRecipe(s);
-
-		expect(recipe.defaultVariants).toEqual({
-			variant: "solid",
-			size: "md",
-			orientation: "horizontal",
-		});
-	});
-
-	it("should not declare any compound variants", () => {
-		const s = createInstance();
-		const recipe = useToastRecipe(s);
-
-		// The color axis moved to the icon and progress bar, so the surface has
-		// no color × variant interactions left to compound.
-		expect(recipe.compoundVariants ?? []).toHaveLength(0);
-	});
-
-	it("should not have an outline variant", () => {
-		const s = createInstance();
-		const recipe = useToastRecipe(s);
-
-		expect(recipe.variants!.variant).not.toHaveProperty("outline");
-	});
-
-	describe("setup callback", () => {
-		it("should collapse the toast when hidden", () => {
+	it.each(["success", "warning", "error"])(
+		"toast/type-not-color colors the border and the icon of a %s toast",
+		(type) => {
 			const s = createInstance();
 			useToastRecipe(s);
 
-			const hiddenSelector = s.root.children.find(
-				(child) =>
-					child.type === "selector" && (child as { query: string }).query === ".toast[hidden]",
+			expect(declarations(s, `${T}[data-type="${type}"]`)).toHaveProperty("borderColor");
+			expect(declarations(s, `${T}[data-type="${type}"] > [data-slot="icon"]`)).toHaveProperty(
+				"color",
 			);
+		},
+	);
 
-			expect(hiddenSelector).toBeDefined();
+	it("toast/type-not-color says the type, but doesn't show it", () => {
+		const s = createInstance();
+		useToastRecipe(s);
+
+		expect(declarations(s, `${T} [data-slot="type"]`)).toMatchObject({
+			position: "absolute",
+			clipPath: "inset(50%)",
 		});
 	});
 
-	describe("config overrides", () => {
-		it("should allow overriding base styles", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s, {
-				base: { display: "inline-flex" },
-			});
+	it("toast/reduced-motion slides only with no preference, and only fades with less motion", () => {
+		const s = createInstance();
+		useToastRecipe(s);
+		const queries = atRules(s, T).map((rule) => rule.identifier === "media" && rule.rule);
 
-			expect(recipe.base!.display).toBe("inline-flex");
-			expect(recipe.base!.alignItems).toBe("flex-start");
-		});
+		expect(queries).toEqual(
+			expect.arrayContaining([
+				"(prefers-reduced-motion: no-preference)",
+				"(prefers-reduced-motion: reduce)",
+				"(prefers-contrast: more)",
+			]),
+		);
+		const reduced = atRules(s, T).find((rule) => rule.rule === "(prefers-reduced-motion: reduce)");
+		expect(JSON.stringify(reduced)).not.toContain("translate");
+	});
+});
+
+describe("useToasterRecipe", () => {
+	it("is the toaster recipe, with no axes", () => {
+		const recipe = useToasterRecipe(createInstance());
+
+		expect(recipe.name).toBe("toaster");
+		expect(recipe.variants).toEqual({});
 	});
 
-	describe("filter", () => {
-		it("should filter the variant axis", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s, {
-				filter: { variant: ["solid", "soft"] },
-			});
+	it("toast/placement puts the stack in the bottom inline-end corner, 24rem wide at most", () => {
+		const s = createInstance();
+		useToasterRecipe(s);
 
-			expect(Object.keys(recipe.variants!.variant)).toEqual(["solid", "soft"]);
+		expect(declarations(s, ".toaster")).toMatchObject({ "--toast--width": "24rem" });
+		expect(declarations(s, ".toaster[popover]")).toMatchObject({
+			position: "fixed",
+			insetInlineEnd: "max(var(--toast--offset--inline-end), env(safe-area-inset-right))",
+			width: "min(var(--toast--width), 100vw - 2 * var(--toast--offset--inline-end))",
 		});
+		expect(declarations(s, ".toaster[popover]").insetBlockEnd).toContain("--toast--keyboard-inset");
+	});
 
-		it("should clear the default variant when it is filtered out", () => {
-			const s = createInstance();
-			const recipe = useToastRecipe(s, {
-				filter: { variant: ["subtle"] },
-			});
+	it("lays the toasts out in a column, with no list markers", () => {
+		const s = createInstance();
+		useToasterRecipe(s);
 
-			expect(recipe.defaultVariants?.variant).toBeUndefined();
-			expect(recipe.defaultVariants?.size).toBe("md");
-			expect(recipe.defaultVariants?.orientation).toBe("horizontal");
+		expect(declarations(s, '.toaster > [data-slot="list"]')).toMatchObject({
+			display: "flex",
+			flexDirection: "column",
+			listStyle: "none",
 		});
 	});
 });

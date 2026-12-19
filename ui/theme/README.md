@@ -2,7 +2,7 @@
 
 The Styleframe recipes that style Inkline's components: the button, input, checkbox, dialog and 37 more families, each a `use…Recipe` composable that registers its classes on your Styleframe instance.
 
-The recipes used to ship in `@styleframe/theme` 3.x. They keep the same names, options and defaults here, so moving to this package only changes the import.
+The recipes used to ship in `@styleframe/theme` 3.x. They keep the same names, options and defaults here, so moving to this package only changes the import. The Toast's are the exception: they're now `useToasterRecipe()` for the stack and `useToastRecipe()` for each toast, made for Inkline's Toaster.
 
 ## Install
 

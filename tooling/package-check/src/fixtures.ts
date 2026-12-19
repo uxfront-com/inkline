@@ -1,7 +1,7 @@
 /**
  * The fresh project each framework's package is installed into: its dependencies, beside the
- * package's tarball, its files, the commands that type-check it, and the command that renders a base
- * and a styled Button on a server and prints both, as a JSON array of HTML strings.
+ * package's tarball, its files, the commands that type-check it, and the command that renders on a
+ * server and prints what it rendered, as `Renders` in JSON.
  */
 
 /** A `tsconfig.json`, as the fixtures write it. */
@@ -28,26 +28,44 @@ export interface Fixture {
 	files: Record<string, string>;
 	/** Each type-check command, run with `pnpm exec`. */
 	types: Array<Array<string>>;
-	/** The server render, run with `pnpm exec`, which prints the two renders. */
+	/** The server render, run with `pnpm exec`, which prints `Renders` as JSON on its last line. */
 	server: Array<string>;
-	/** The file the server command writes the renders to, when it doesn't print them. */
-	serverOutput?: string;
+	/** The files the server command writes each render to, when it doesn't print them. */
+	serverOutput?: { buttons: Array<string>; toasters: Array<string> };
+}
+
+/**
+ * What the server command renders: a base and a styled Button, then the base Toaster twice, as two
+ * requests. Where the package exports `toast()`, the first request calls it with the secret text
+ * first, and `id` is the ID of the handle it returned.
+ */
+export interface Renders {
+	buttons: Array<string>;
+	toasters: Array<string>;
+	id?: string;
 }
 
 const LABEL = "Save";
 
-/** A Node script that imports `render` from `lib` and prints a base and a styled Button. */
-function nodeRender(pkg: string, imports: string, render: string): string {
+/**
+ * A Node script that imports `render` from `lib`, renders a base and a styled Button, then raises a
+ * toast with the secret and renders the Toaster twice, as two requests, and prints them as `Renders`.
+ */
+function nodeRender(pkg: string, secret: string, imports: string, render: string): string {
 	return `${imports}
-import { IButtonBase } from "${pkg}";
+import { IButtonBase, IToasterBase, toast } from "${pkg}";
 import { IButton } from "${pkg}/styled";
 
 const render = ${render};
-console.log(JSON.stringify([await render(IButtonBase), await render(IButton)]));
+const buttons = [await render(IButtonBase), await render(IButton)];
+const { id } = toast(${JSON.stringify(secret)});
+const toasters = [await render(IToasterBase), await render(IToasterBase)];
+console.log(JSON.stringify({ buttons, toasters, id }));
 `;
 }
 
-export function fixture(framework: string, pkg: string): Fixture {
+/** `secret` is the text the server raises a toast with, which no render may hold. */
+export function fixture(framework: string, pkg: string, secret: string): Fixture {
 	switch (framework) {
 		case "react":
 			return {
@@ -61,6 +79,7 @@ export function fixture(framework: string, pkg: string): Fixture {
 				files: {
 					"server.mjs": nodeRender(
 						pkg,
+						secret,
 						'import { createElement } from "react";\nimport { renderToString } from "react-dom/server";',
 						`(component) => renderToString(createElement(component, { label: "${LABEL}" }))`,
 					),
@@ -74,6 +93,7 @@ export function fixture(framework: string, pkg: string): Fixture {
 				files: {
 					"server.mjs": nodeRender(
 						pkg,
+						secret,
 						'import { createSSRApp, h } from "vue";\nimport { renderToString } from "vue/server-renderer";',
 						`(component) => renderToString(createSSRApp({ render: () => h(component, { label: "${LABEL}" }) }))`,
 					),
@@ -87,6 +107,7 @@ export function fixture(framework: string, pkg: string): Fixture {
 				files: {
 					"server.mjs": nodeRender(
 						pkg,
+						secret,
 						'import { render as renderSvelte } from "svelte/server";',
 						`(component) => renderSvelte(component, { props: { label: "${LABEL}" } }).body`,
 					),
@@ -101,6 +122,7 @@ export function fixture(framework: string, pkg: string): Fixture {
 				files: {
 					"server.mjs": nodeRender(
 						pkg,
+						secret,
 						'import { createComponent, renderToString } from "solid-js/web";',
 						`(component) => renderToString(() => createComponent(component, { label: "${LABEL}" }))`,
 					),
@@ -109,9 +131,9 @@ export function fixture(framework: string, pkg: string): Fixture {
 				server: ["node", "server.mjs"],
 			};
 		case "angular":
-			return angular(pkg);
+			return angular(pkg, secret);
 		case "qwik":
-			return qwik(pkg);
+			return qwik(pkg, secret);
 		case "astro":
 			return astro(pkg);
 		default:
@@ -122,9 +144,10 @@ export function fixture(framework: string, pkg: string): Fixture {
 /**
  * Angular: TypeScript 7 checks `check.ts`, and `ngc`, on TypeScript 6 as Angular's compiler needs,
  * compiles a standalone component whose template uses both Buttons, with `strictTemplates`. The
- * server render is `ui/angular/test/render.test.ts`'s, with the JIT compiler.
+ * server render is `ui/angular/test/render.test.ts`'s, with the JIT compiler, and renders each
+ * component as an app of its own, so each is a request of its own.
  */
-function angular(pkg: string): Fixture {
+function angular(pkg: string, secret: string): Fixture {
 	const angularPackages = [
 		"@angular/common",
 		"@angular/compiler",
@@ -165,7 +188,7 @@ export class App {}
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideServerRendering, renderApplication } from "@angular/platform-server";
-import { IButtonBase } from "${pkg}";
+import { IButtonBase, IToasterBase, toast } from "${pkg}";
 import { IButton } from "${pkg}/styled";
 
 async function render(component, selector) {
@@ -185,12 +208,16 @@ async function render(component, selector) {
 	);
 }
 
-console.log(
-	JSON.stringify([
-		await render(IButtonBase, "uf-i-button-base"),
-		await render(IButton, "uf-i-button"),
-	]),
-);
+const buttons = [
+	await render(IButtonBase, "uf-i-button-base"),
+	await render(IButton, "uf-i-button"),
+];
+const { id } = toast(${JSON.stringify(secret)});
+const toasters = [
+	await render(IToasterBase, "uf-i-toaster-base"),
+	await render(IToasterBase, "uf-i-toaster-base"),
+];
+console.log(JSON.stringify({ buttons, toasters, id }));
 `,
 		},
 		types: [
@@ -202,7 +229,7 @@ console.log(
 }
 
 /** Qwik renders on a server only through its optimizer, so the render runs under Vite with `qwikVite()`. */
-function qwik(pkg: string): Fixture {
+function qwik(pkg: string, secret: string): Fixture {
 	return {
 		dependencies: {
 			"@qwik.dev/core": "@qwik.dev/core",
@@ -214,16 +241,21 @@ function qwik(pkg: string): Fixture {
 		compilerOptions: { jsx: "react-jsx", jsxImportSource: "@qwik.dev/core", types: ["node"] },
 		files: {
 			"src/render.tsx": `import { renderToString } from "@qwik.dev/core/server";
-import { IButtonBase } from "${pkg}";
+import { IButtonBase, IToasterBase, toast } from "${pkg}";
 import { IButton } from "${pkg}/styled";
 
 const render = async (node: unknown) =>
 	(await renderToString(node as never, { containerTagName: "div", qwikLoader: "never" })).html;
 
-export default async (): Promise<Array<string>> => [
-	await render(<IButtonBase label="${LABEL}" />),
-	await render(<IButton label="${LABEL}" />),
-];
+export default async () => {
+	const buttons = [
+		await render(<IButtonBase label="${LABEL}" />),
+		await render(<IButton label="${LABEL}" />),
+	];
+	const { id } = toast(${JSON.stringify(secret)});
+	const toasters = [await render(<IToasterBase />), await render(<IToasterBase />)];
+	return { buttons, toasters, id };
+};
 `,
 			"server.mjs": `import { qwikVite } from "@qwik.dev/core/optimizer";
 import { createServer } from "vite";
@@ -252,19 +284,30 @@ process.exit();
 	};
 }
 
-/** Astro: `astro check`, which refuses TypeScript 7, on a page with both Buttons, then `astro build`. */
+/**
+ * Astro: `astro check`, which refuses TypeScript 7, on a page with both Buttons and the Toaster, then
+ * `astro build`, which renders each page once, so a second page with the Toaster is a second request.
+ * Astro has no `toast()`.
+ */
 function astro(pkg: string): Fixture {
 	return {
 		dependencies: { astro: "astro", "@astrojs/check": "@astrojs/check", typescript: "ts6" },
 		files: {
 			"astro.config.mjs": "export default {};\n",
 			"src/pages/index.astro": `---
-import { IButtonBase } from "${pkg}";
+import { IButtonBase, IToasterBase } from "${pkg}";
 import { IButton } from "${pkg}/styled";
 ---
 
 <IButtonBase label="${LABEL}" />
 <IButton label="${LABEL}" />
+<IToasterBase />
+`,
+			"src/pages/again.astro": `---
+import { IToasterBase } from "${pkg}";
+---
+
+<IToasterBase />
 `,
 			"src/env.d.ts": '/// <reference types="astro/client" />\n',
 		},
@@ -276,6 +319,9 @@ import { IButton } from "${pkg}/styled";
 		checkFile: "src/check.ts",
 		types: [["astro", "check"]],
 		server: ["astro", "build"],
-		serverOutput: "dist/index.html",
+		serverOutput: {
+			buttons: ["dist/index.html"],
+			toasters: ["dist/index.html", "dist/again/index.html"],
+		},
 	};
 }

@@ -1,8 +1,14 @@
 import { describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
-import { expect } from "vitest";
+import { afterEach, expect } from "vitest";
 
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../../src/announcer/announcer";
 import ButtonCase from "./ButtonCase.uf.tsx";
+
+// Each message stays in the page's live region for 5 seconds, so one a test leaves behind would show
+// in the next test's snapshot. Every test starts with the region empty.
+afterEach(() => {
+	document.querySelector("[data-inkline-announcer]")?.replaceChildren();
+});
 
 // The `data-slot` of each of the button's children, in order. Angular renders each component inside
 // a host element with `display: contents` that keeps none of its attributes, so the spinner's part
@@ -340,7 +346,8 @@ describeTargets("button/button", () => {
 			await view.rerender({ scenario: "link", loading: true, loadingLabel: "Saving" });
 			await view.expectParity("becomes-button");
 			expect(users()).toBe("1");
-			expect(region()?.textContent).toBe("Saving");
+			// The region was added as the button took focus, a moment ago, so the message waits for it.
+			await expect.poll(() => region()?.textContent).toBe("Saving");
 			await view.unmount();
 			expect(region()).toBeNull();
 		},
@@ -390,7 +397,8 @@ describeTargets("button/button", () => {
 				releaseAnnouncer(inside);
 				announce(outside, "Saving");
 				expect(region.parentElement).toBe(document.body);
-				expect(region.textContent).toBe("Saving");
+				// It moved back out just now, so the message waits for it to settle.
+				await expect.poll(() => region.textContent).toBe("Saving");
 				expect(region.getAttribute("data-inkline-announcer")).toBe("1");
 				releaseAnnouncer(outside);
 				expect(region.isConnected).toBe(false);

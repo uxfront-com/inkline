@@ -10,8 +10,7 @@ import { createUseRecipe } from "@styleframe/theme";
  * Font size follows the `size` axis one token below `useCalloutTitleRecipe` at
  * every step — the title is sm → sm, md → md, lg → lg, so the description is
  * sm → xs, md → sm, lg → md — keeping the description one step under the title
- * at each size. Mirrors `useToastDescriptionRecipe` exactly so the two siblings
- * can't drift. Defaults to `md` to match the callout.
+ * at each size. Defaults to `md` to match the callout.
  */
 export const useCalloutDescriptionRecipe = createUseRecipe("callout-description", {
 	base: {

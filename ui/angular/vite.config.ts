@@ -17,11 +17,19 @@ export default defineConfig({
 			// Analog defines `ngDevMode` as `false` in a production build, which drops the components'
 			// development warnings before an app can run them. This defines it as itself, so the app's
 			// build decides. It runs after Analog's plugin, so this value wins, and only in a build,
-			// since Vitest can't load a define that names itself.
+			// since Vitest can't load a define that names itself. A module can't read `isDev`, so
+			// `toast()` reads `process.env.NODE_ENV`, which Angular's builds don't write: it's written here
+			// as the answer to `ngDevMode`, which the app's build gives.
 			name: "inkline:keep-ng-dev-mode",
 			apply: "build",
 			enforce: "post",
-			config: () => ({ define: { ngDevMode: "ngDevMode" } }),
+			config: () => ({
+				define: {
+					ngDevMode: "ngDevMode",
+					"process.env.NODE_ENV":
+						'(typeof ngDevMode === "undefined" || ngDevMode ? "development" : "production")',
+				},
+			}),
 		},
 	],
 	build: {

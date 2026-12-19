@@ -44,8 +44,7 @@ describe("useCalloutDescriptionRecipe", () => {
 			const recipe = useCalloutDescriptionRecipe(s);
 
 			// The title is sm → sm, md → md, lg → lg; the description sits one
-			// token below at each size. Mirrors useToastDescriptionRecipe
-			// exactly so the two siblings can't drift.
+			// token below at each size.
 			expect(recipe.variants!.size).toEqual({
 				sm: { fontSize: "@font-size.xs" },
 				md: { fontSize: "@font-size.sm" },

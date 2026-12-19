@@ -1,0 +1,9 @@
+{
+	"description": "The headless Toaster: the closed, empty stack a server renders, and every toast `toast()` raises, with its timers, keys, focus and announcements.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": {
+			"props": { "label": "Benachrichtigungen", "hotkey": null, "closeLabel": "Schließen" }
+		}
+	}
+}
