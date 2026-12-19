@@ -53,6 +53,11 @@
       "ITagBase",
       "ITagBaseLeading",
       "ITagBaseRemove",
+      "ITagGroupBase",
+      "ITagGroupBaseEmpty",
+      "ITagGroupBaseItem",
+      "ITagGroupBaseLeading",
+      "ITagGroupBaseTag",
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
@@ -104,6 +109,10 @@
       "ISpinner",
       "ISwitch",
       "ITag",
+      "ITagGroup",
+      "ITagGroupEmpty",
+      "ITagGroupLeading",
+      "ITagGroupTag",
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
@@ -1214,6 +1223,62 @@
       ],
       "attributes": true
     },
+    "ITagGroup": {
+      "selectors": [
+        "uf-i-tag-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "disabled",
+        "emptyLabel",
+        "fallbackFocus",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "removedLabel",
+        "size",
+        "style",
+        "tags",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
+      "attributes": true
+    },
+    "ITagGroupBase": {
+      "selectors": [
+        "uf-i-tag-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "disabled",
+        "emptyLabel",
+        "fallbackFocus",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "removedLabel",
+        "size",
+        "style",
+        "tags",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "remove"
+      ],
+      "attributes": true
+    },
     "ITextarea": {
       "selectors": [
         "uf-i-textarea"
@@ -1588,6 +1653,41 @@
     "ITagBaseRemove": {
       "selectors": [
         "ng-template[ufITagBaseRemove]"
+      ]
+    },
+    "ITagGroupBaseEmpty": {
+      "selectors": [
+        "ng-template[ufITagGroupBaseEmpty]"
+      ]
+    },
+    "ITagGroupBaseItem": {
+      "selectors": [
+        "ng-template[ufITagGroupBaseItem]"
+      ]
+    },
+    "ITagGroupBaseLeading": {
+      "selectors": [
+        "ng-template[ufITagGroupBaseLeading]"
+      ]
+    },
+    "ITagGroupBaseTag": {
+      "selectors": [
+        "ng-template[ufITagGroupBaseTag]"
+      ]
+    },
+    "ITagGroupEmpty": {
+      "selectors": [
+        "ng-template[ufITagGroupEmpty]"
+      ]
+    },
+    "ITagGroupLeading": {
+      "selectors": [
+        "ng-template[ufITagGroupLeading]"
+      ]
+    },
+    "ITagGroupTag": {
+      "selectors": [
+        "ng-template[ufITagGroupTag]"
       ]
     },
     "ITagLeading": {

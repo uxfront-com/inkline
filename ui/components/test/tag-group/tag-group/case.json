@@ -1,0 +1,16 @@
+{
+	"description": "The styled tag group, its tags owned by a parent that drops one on remove: removable, links, disabled, read-only, with only one tag removable, empty, named by a heading, in German, with its slots filled, with attributes for its root and in the five sizes.",
+	"ssr": {
+		"removable": { "props": { "scenario": "removable" } },
+		"links": { "props": { "scenario": "links" } },
+		"disabled": { "props": { "scenario": "disabled" } },
+		"readonly": { "props": { "scenario": "readonly" } },
+		"mixed": { "props": { "scenario": "mixed" } },
+		"empty": { "props": { "scenario": "empty" } },
+		"labelledby": { "props": { "scenario": "labelledby" } },
+		"named": { "props": { "scenario": "named" } },
+		"slots": { "props": { "scenario": "slots" } },
+		"rest": { "props": { "scenario": "rest" } },
+		"sizes": { "props": { "scenario": "sizes" } }
+	}
+}

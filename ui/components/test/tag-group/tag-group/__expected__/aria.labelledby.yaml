@@ -1,0 +1,12 @@
+- button "Before"
+- heading "Topics" [level=3]
+- paragraph: Each topic opens its page.
+- list "Topics":
+  - listitem:
+    - link "Bug":
+      - /url: "#labels-bug"
+  - listitem:
+    - link "Docs":
+      - /url: "#labels-docs"
+- button "Reset"
+- button "Drop"

@@ -31,6 +31,7 @@
       "ISwitchControlBase",
       "ISwitchLabelBase",
       "ITagBase",
+      "ITagGroupBase",
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
@@ -62,6 +63,7 @@
       "ISpinner",
       "ISwitch",
       "ITag",
+      "ITagGroup",
       "ITextarea",
       "IToaster",
       "ITooltip"
@@ -897,6 +899,55 @@
         "remove",
         "removeLabel",
         "size"
+      ],
+      "models": [],
+      "events": [
+        "onRemove"
+      ],
+      "attributes": true
+    },
+    "ITagGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "disabled",
+        "empty",
+        "emptyLabel",
+        "fallbackFocus",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "removedLabel",
+        "renderLeading",
+        "renderTag",
+        "size",
+        "tags"
+      ],
+      "models": [],
+      "events": [
+        "onRemove"
+      ],
+      "attributes": true
+    },
+    "ITagGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "disabled",
+        "empty",
+        "emptyLabel",
+        "fallbackFocus",
+        "label",
+        "readonly",
+        "removable",
+        "removeLabel",
+        "removedLabel",
+        "renderItem",
+        "renderLeading",
+        "renderTag",
+        "size",
+        "tags"
       ],
       "models": [],
       "events": [
