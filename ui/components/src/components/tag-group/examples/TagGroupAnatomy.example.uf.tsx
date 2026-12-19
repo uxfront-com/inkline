@@ -12,7 +12,7 @@ const labels = [
 // The diagram pictures the list in the doc comment, so the stage is `inert` and every marker is
 // `aria-hidden`. Both groups are `lg`, so each tag is 1.75rem tall, with 0.5rem of padding before a
 // 0.875rem label and a remove button as wide as the tag is tall. `TagGroupAnatomy.css` widens the gap
-// to 0.75rem. The removable group sits in a column narrow enough to wrap it onto more rows. Marker 3
+// to 0.75rem, and a dashed line 0.5rem out marks the list's and the empty state's edges. The removable group sits in a column narrow enough to wrap it onto more rows. Marker 3
 // sits in a row above it that repeats the first tag's width, with its label written in a transparent
 // color, so the number lands over the gap whatever the font.
 /**
@@ -42,8 +42,12 @@ export default function TagGroupAnatomy() {
 					/>
 					<span
 						aria-hidden="true"
+						class="_position:absolute _inset:[-0.5rem] _border-width:[1px] _border-style:dashed _border-color:text _border-radius:[0.25rem]"
+					/>
+					<span
+						aria-hidden="true"
 						data-anatomy="1"
-						class="_position:absolute _top:[0] _inset-inline-end:[100%] _margin-top:[0.25rem] _margin-inline-end:[0.25rem] _display:flex _align-items:center"
+						class="_position:absolute _top:[0] _inset-inline-end:[100%] _margin-top:[0.25rem] _margin-inline-end:[0.5rem] _display:flex _align-items:center"
 					>
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 							1
@@ -83,8 +87,12 @@ export default function TagGroupAnatomy() {
 					<ITagGroup class="tag-group-anatomy" size="lg" label="Labels" tags={[]} />
 					<span
 						aria-hidden="true"
+						class="_position:absolute _inset:[-0.5rem] _border-width:[1px] _border-style:dashed _border-color:text _border-radius:[0.25rem]"
+					/>
+					<span
+						aria-hidden="true"
 						data-anatomy="4"
-						class="_position:absolute _top:[50%] _inset-inline-end:[100%] _margin-top:[-0.625rem] _margin-inline-end:[0.25rem] _display:flex _align-items:center"
+						class="_position:absolute _top:[50%] _inset-inline-end:[100%] _margin-top:[-0.625rem] _margin-inline-end:[0.5rem] _display:flex _align-items:center"
 					>
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 							4

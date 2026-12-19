@@ -12,12 +12,6 @@ import ITagGroup from "../../../src/components/tag-group/styled/ITagGroup.uf.tsx
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
-interface Tag {
-	value: string;
-	label: string;
-	href?: string;
-}
-
 export default function TagGroupCase({
 	scenario = "removable",
 	size = "md",
@@ -105,7 +99,7 @@ export default function TagGroupCase({
 					onRemove={(tag: { value: string }) => onRemove(tag.value)}
 				>
 					{{
-						tag: ({ tag }: { tag: Tag }) =>
+						tag: ({ tag }) =>
 							tag.href ? (
 								<>{tag.label}</>
 							) : (
@@ -113,7 +107,7 @@ export default function TagGroupCase({
 									{tag.label}
 								</a>
 							),
-						leading: ({ tag }: { tag: Tag }) => (
+						leading: ({ tag }) => (
 							<svg viewBox="0 0 24 24" data-icon={tag.value}>
 								<circle cx="12" cy="12" r="8" />
 							</svg>

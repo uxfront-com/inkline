@@ -64,13 +64,7 @@ export default function ITagGroup({
 			onRemove={(tag: RemovedTag) => emit("remove", tag)}
 		>
 			{{
-				item: (item: {
-					tag: TagGroupItem;
-					removable: boolean;
-					removeLabel: string;
-					disabled: boolean;
-					readonly: boolean;
-				}) =>
+				item: (item) =>
 					slots.leading ? (
 						<ITag
 							label={item.tag.label}

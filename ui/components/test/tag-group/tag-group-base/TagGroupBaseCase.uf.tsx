@@ -36,7 +36,7 @@ export default function TagGroupBaseCase({
 					onRemove={(tag: { value: string }) => onRemove(tag.value)}
 				>
 					{{
-						item: (item: { tag: { label: string }; removable: boolean; removeLabel: string }) => (
+						item: (item) => (
 							<span class="my-tag">
 								{item.tag.label}
 								{item.removable ? (
