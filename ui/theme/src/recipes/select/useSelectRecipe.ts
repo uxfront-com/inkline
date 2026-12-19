@@ -78,7 +78,19 @@ const MIN_TOUCH_TARGET = "2.75rem";
 /** A dark theme around the Select, as Styleframe's `dark` modifier reads it. */
 const DARK = ':is(.dark-theme, [data-theme="dark"])';
 
-type Slot = Record<string, unknown>;
+/** The declarations of one surface in the Input's recipe that the Select reads. */
+interface Slot {
+	background?: unknown;
+	borderColor?: unknown;
+	borderBottomColor?: unknown;
+	color?: unknown;
+	"&:hover-capable:hover"?: Slot;
+	"&:dark"?: Slot;
+	"&:dark:hover-capable:hover"?: Slot;
+}
+
+/** A declaration's value, where it's a string, or else `fallback`. */
+const text = (value: unknown, fallback = "") => (typeof value === "string" ? value : fallback);
 
 /**
  * The Input's surface for each color and variant: its fill, its border, its text and its border on
@@ -87,16 +99,15 @@ type Slot = Record<string, unknown>;
  */
 export function selectSurfaces() {
 	const read = (slot: Slot | undefined) => ({
-		background: String(slot?.background ?? "transparent"),
-		border: String(
+		background: text(slot?.background, "transparent"),
+		border: text(
 			slot?.borderColor && slot.borderColor !== "transparent"
 				? slot.borderColor
 				: slot?.borderBottomColor,
 		),
-		color: String(slot?.color),
+		color: text(slot?.color),
 	});
-	const hover = (slot: Slot | undefined) =>
-		String(slot?.borderColor ?? slot?.borderBottomColor ?? "");
+	const hover = (slot: Slot | undefined) => text(slot?.borderColor ?? slot?.borderBottomColor);
 	return fieldSurfaceCompoundVariants()
 		.filter((cv) => cv.match.color && cv.match.variant)
 		.map((cv) => {
@@ -104,10 +115,10 @@ export function selectSurfaces() {
 			return {
 				color: String(cv.match.color),
 				variant: String(cv.match.variant),
-				light: { ...read(css), hover: hover(css["&:hover-capable:hover"] as Slot) },
+				light: { ...read(css), hover: hover(css["&:hover-capable:hover"]) },
 				dark: {
-					...read(css["&:dark"] as Slot),
-					hover: hover(css["&:dark:hover-capable:hover"] as Slot),
+					...read(css["&:dark"]),
+					hover: hover(css["&:dark:hover-capable:hover"]),
 				},
 			};
 		});
@@ -493,8 +504,14 @@ export const useSelectRecipe = createUseRecipe(
 		selector('.select > [data-slot="tags"] > *', {
 			pointerEvents: "auto",
 		});
+		// A value's icon, before its label in its tag.
+		selector('.select > [data-slot="tags"] .tag [data-slot="icon"]', {
+			display: "inline-flex",
+			marginInlineEnd: "0.25em",
+			verticalAlign: "middle",
+		});
 		// Each tag is a Tag, whose tokens take the Select's.
-		selector('.select > [data-slot="tags"] > .tag', {
+		selector('.select > [data-slot="tags"] .tag', {
 			"--tag--height": "@select.tag.height",
 			"--tag--padding": "@select.tag.padding",
 			"--tag--radius": "@select.tag.radius",
@@ -521,6 +538,10 @@ export const useSelectRecipe = createUseRecipe(
 		selector('.select:has(> [data-slot="control"]:disabled)', {
 			opacity: "0.5",
 			cursor: "not-allowed",
+		});
+		// The field already dims its tags, so a disabled tag doesn't dim again.
+		selector('.select > [data-slot="tags"] .tag[data-disabled]', {
+			opacity: "1",
 		});
 
 		// The panel: as wide as the field, beside it, flipped when there's no room and shrunk when no

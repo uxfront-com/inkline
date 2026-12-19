@@ -201,7 +201,7 @@ describe("useSelectRecipe", () => {
 
 	it("gives the tags the Select's tag tokens, and scopes the leading icon to the field", () => {
 		const { css } = render();
-		expect(block(css, '.select > [data-slot="tags"] > .tag')).toContain(
+		expect(block(css, '.select > [data-slot="tags"] .tag')).toContain(
 			"--tag--height: var(--select--tag--height);",
 		);
 		expect(css).not.toMatch(/\.select \[data-slot="leading"\]/);

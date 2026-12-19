@@ -39,7 +39,7 @@ export interface ListboxRow {
  * between them that are in no group.
  */
 export type ListboxSection =
-	| { separator: true }
+	| { separator: true; label?: undefined; id?: undefined }
 	| { separator?: undefined; label: string; id: string; rows: Array<ListboxRow> }
 	| { separator?: undefined; label?: undefined; id?: undefined; rows: Array<ListboxRow> };
 
