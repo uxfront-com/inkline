@@ -1,0 +1,8 @@
+{
+	"description": "The headless dropdown menu: its parts with no recipe, a trigger with no id of its own, and the warnings in development.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

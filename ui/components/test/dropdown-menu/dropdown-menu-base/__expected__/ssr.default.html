@@ -1,0 +1,51 @@
+<div style="padding: 200px 320px;">
+  <button aria-haspopup="menu" popovertarget="file-actions" type="button">
+    "Actions"
+  </button>
+  <div aria-labelledby="file-actions-trigger" data-placement="bottom" data-state="closed" id="file-actions" popover="auto" role="menu">
+    <button aria-describedby="file-actions-shortcut-⌘E" data-slot="item" role="menuitem" tabindex="-1" type="button">
+      <span aria-hidden="true" data-slot="mark"></span>
+      <span data-slot="label">
+        "Edit"
+      </span>
+      <kbd aria-hidden="true" data-slot="shortcut" id="file-actions-shortcut-⌘E">
+        "⌘E"
+      </kbd>
+    </button>
+    <button aria-checked="false" data-slot="item" role="menuitemcheckbox" tabindex="-1" type="button">
+      <span aria-hidden="true" data-slot="mark"></span>
+      <span data-slot="label">
+        "Show archived"
+      </span>
+    </button>
+    <div data-slot="separator" role="separator"></div>
+    <div aria-labelledby="file-actions-group-Share-with" data-slot="group" role="group">
+      <div aria-hidden="true" data-slot="group-label" id="file-actions-group-Share-with">
+        "Share with"
+      </div>
+      <button data-slot="item" role="menuitem" tabindex="-1" type="button">
+        <span aria-hidden="true" data-slot="mark"></span>
+        <span data-slot="label">
+          "Copy link"
+        </span>
+      </button>
+    </div>
+    <div aria-labelledby="file-actions-group-Sort-by" data-slot="group" role="group">
+      <div aria-hidden="true" data-slot="group-label" id="file-actions-group-Sort-by">
+        "Sort by"
+      </div>
+      <button aria-checked="false" data-slot="item" data-value="name" role="menuitemradio" tabindex="-1" type="button">
+        <span aria-hidden="true" data-slot="mark"></span>
+        <span data-slot="label">
+          "Name"
+        </span>
+      </button>
+      <button aria-checked="false" data-slot="item" data-value="date" role="menuitemradio" tabindex="-1" type="button">
+        <span aria-hidden="true" data-slot="mark"></span>
+        <span data-slot="label">
+          "Date modified"
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
