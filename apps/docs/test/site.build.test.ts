@@ -382,14 +382,14 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 67 Getting started and Components pages
+		// `/`, the seven landing pages, the 68 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
 		// Group's, the Spinner's, the Field's, the Tooltip's, the Popover's, the
-		// Dialog's, the Card's, the Tag's and the Toast's four among them, the Tag
-Group's first one, and the 31
-		// recipe pages: the index and Chat Message under all seven, and the 29 with Vue
-		// and React examples only under those two, since the other copies are noindex.
+		// Dialog's, the Card's, the Tag's and the Toast's four among them and the Tag
+		// Group's first one, and the 31 recipe pages: the index and Chat Message under
+		// all seven, and the 29 with Vue and React examples only under those two, since
+		// the other copies are noindex.
 		expect(locs).toHaveLength(556);
 	});
 

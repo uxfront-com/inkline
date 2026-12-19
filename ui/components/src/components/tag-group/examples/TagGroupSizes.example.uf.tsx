@@ -25,9 +25,7 @@ export default function TagGroupSizes() {
 					class="_display:flex _flex-direction:column _gap:2xs _max-width:[15rem] _margin:[0]"
 				>
 					<ITagGroup size={size} label={`Labels, size ${size}`} tags={labels} removable={true} />
-					<figcaption class="_font-size:xs _color:text-weak">
-						<code>{size}</code>
-					</figcaption>
+					<figcaption class="_font-size:xs _color:text-weak">{size}</figcaption>
 				</figure>
 			))}
 		</div>
