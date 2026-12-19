@@ -1,0 +1,7 @@
+- list "Labels":
+  - listitem:
+    - text: Bug
+    - button "Remove Bug": x
+  - listitem:
+    - text: Docs
+    - button "Remove Docs": x

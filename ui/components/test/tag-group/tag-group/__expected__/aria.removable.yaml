@@ -1,0 +1,13 @@
+- button "Before"
+- list "Labels":
+  - listitem:
+    - text: Bug
+    - button "Remove Bug"
+  - listitem:
+    - text: Docs
+    - button "Remove Docs"
+  - listitem:
+    - text: Accessibility
+    - button "Remove Accessibility"
+- button "Reset"
+- button "Drop"

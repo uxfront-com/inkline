@@ -1,0 +1,18 @@
+/* The anatomy's group, with a wider gap than usual so the gap's number has room, set through its
+   token as a class of yours would. Dashed lines show the list's and the empty state's edges, and
+   dotted ones each item's. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. */
+.tag-group.tag-group-anatomy {
+	--tag-group--gap: 0.75rem;
+}
+
+.tag-group.tag-group-anatomy > [data-slot="list"],
+.tag-group.tag-group-anatomy > [data-slot="empty"] {
+	outline: 1px dashed var(--color--text);
+	outline-offset: 4px;
+}
+
+.tag-group.tag-group-anatomy [data-slot="item"] {
+	outline: 1px dotted var(--color--text-weak);
+	outline-offset: 2px;
+}

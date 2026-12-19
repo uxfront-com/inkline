@@ -1,0 +1,11 @@
+/* The restyle examples' classes. Each sets the tokens of one part of the Tag Group, and wins over the
+   recipe's, which it sets at zero specificity. A plain stylesheet, since a *.styleframe.ts file here
+   would ship in every package's CSS. */
+.restyle-list {
+	--tag-group--gap: 0.5rem;
+}
+
+.restyle-empty {
+	--tag-group--empty--color: var(--color--text);
+	--tag-group--empty--font-size: 0.875rem;
+}

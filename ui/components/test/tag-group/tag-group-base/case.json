@@ -1,0 +1,9 @@
+{
+	"description": "The headless tag group, with no recipe: a removable group with a class of the page's own, a sized one, an empty one and one whose `item` slot renders a tag of the page's own.",
+	"ssr": {
+		"removable": { "props": { "scenario": "removable" } },
+		"sized": { "props": { "scenario": "sized" } },
+		"empty": { "props": { "scenario": "empty" } },
+		"item": { "props": { "scenario": "item" } }
+	}
+}
