@@ -1,325 +1,215 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
-import { useFocusWithinModifier, useHoverModifier } from "@styleframe/theme";
+import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
 
-import { useSelectRecipe } from "./useSelectRecipe";
+import { useSelectRecipe } from "./index";
 
-function createInstance() {
+function render() {
 	const s = styleframe();
-	for (const name of [
-		"display",
-		"alignItems",
-		"flexWrap",
-		"gap",
-		"fontFamily",
-		"fontSize",
-		"fontWeight",
-		"lineHeight",
-		"borderWidth",
-		"borderStyle",
-		"borderColor",
-		"borderBottomColor",
-		"borderRadius",
-		"borderBottomLeftRadius",
-		"borderBottomRightRadius",
-		"paddingTop",
-		"paddingBottom",
-		"paddingLeft",
-		"paddingRight",
-		"background",
-		"color",
-		"cursor",
-		"outline",
-		"outlineWidth",
-		"outlineStyle",
-		"outlineColor",
-		"outlineOffset",
-		"opacity",
-		"pointerEvents",
-		"transitionProperty",
-		"transitionTimingFunction",
-		"transitionDuration",
-	]) {
-		s.utility(name, ({ value }) => ({ [name]: value }));
-	}
-	s.variable("color.text-weakest", "#64748B", { default: true });
-	s.variable("color.primary", "#006cff", { default: true });
-	useDarkModifier(s);
-	useHoverModifier(s);
-	useFocusWithinModifier(s);
-	return s;
+	useDesignTokensPreset(s);
+	useModifiersPreset(s);
+	useUtilitiesPreset(s);
+	const recipe = useSelectRecipe(s);
+	return { recipe, css: consumeCSS(s.root, s.options) };
 }
 
+/** The block of one top-level rule, up to its closing brace. */
+function block(css: string, selector: string): string {
+	const start = css.indexOf(`\n${selector} {`);
+	expect(start, selector).toBeGreaterThan(-1);
+	return css.slice(start, css.indexOf("\n}", start));
+}
+
+/** The standard's 41 tokens, from the Select's contract. */
+const TOKENS = [
+	"height",
+	"padding",
+	"gap",
+	"font-size",
+	"radius",
+	"border-color",
+	"background",
+	"icon--size",
+	"leading--color",
+	"value--placeholder-color",
+	"arrow--size",
+	"arrow--color",
+	"panel--offset",
+	"panel--padding",
+	"panel--max-height",
+	"panel--radius",
+	"panel--border-color",
+	"panel--background",
+	"panel--box-shadow",
+	"option--padding-block",
+	"option--padding-inline",
+	"option--radius",
+	"option--color",
+	"option--hover--background",
+	"option--selected--background",
+	"option--selected--font-weight",
+	"option--disabled--opacity",
+	"tag--height",
+	"tag--padding",
+	"tag--radius",
+	"tag--font-size",
+	"tag--background",
+	"tag--color",
+	"tag--icon--size",
+	"group-label--padding-block",
+	"group-label--padding-inline",
+	"group-label--font-size",
+	"group-label--font-weight",
+	"group-label--color",
+	"separator--color",
+	"separator--margin",
+];
+
 describe("useSelectRecipe", () => {
-	it("should create a recipe with correct metadata", () => {
-		const s = createInstance();
-		const recipe = useSelectRecipe(s);
-
-		expect(recipe.type).toBe("recipe");
-		expect(recipe.name).toBe("select");
+	it("select/same-names has the Input's axes and names, neutral, default and md by default", () => {
+		const { recipe } = render();
+		expect(Object.keys(recipe.variants!)).toEqual(["color", "variant", "size"]);
+		expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
+		expect(Object.keys(recipe.variants!.variant)).toEqual(["default", "soft", "ghost"]);
+		expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+		expect(recipe.defaultVariants).toEqual({ color: "neutral", variant: "default", size: "md" });
 	});
 
-	it("should have wrapping, clickable base styles with a focus-within ring", () => {
-		const s = createInstance();
-		const recipe = useSelectRecipe(s);
-
-		expect(recipe.base).toMatchObject({
-			display: "inline-flex",
-			alignItems: "center",
-			flexWrap: "wrap",
-			gap: "@0.375",
-			cursor: "pointer",
-			"&:focus-within": {
-				outlineWidth: "2px",
-				outlineStyle: "solid",
-				outlineColor: "@color.primary",
-				outlineOffset: "2px",
-			},
-		});
+	it("gives each color, variant and size a class its tokens read", () => {
+		const { recipe } = render();
+		expect(recipe.compoundVariants!.map((cv) => cv.className)).toEqual([
+			"-color-light",
+			"-color-dark",
+			"-color-neutral",
+			"-variant-default",
+			"-variant-soft",
+			"-variant-ghost",
+			"-size-xs",
+			"-size-sm",
+			"-size-md",
+			"-size-lg",
+			"-size-xl",
+		]);
 	});
 
-	describe("variants", () => {
-		it("should have all color variants", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
-		});
-
-		it("should have the input-style variant axis (solid, soft, ghost)", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			expect(Object.keys(recipe.variants!.variant)).toEqual(["solid", "soft", "ghost"]);
-		});
-
-		it("should have size variants", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
-		});
-
-		it("should have invalid, disabled, and readonly boolean variants", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			expect(recipe.variants!.invalid).toEqual({ true: {}, false: {} });
-			expect(recipe.variants!.disabled).toEqual({ true: {}, false: {} });
-			expect(recipe.variants!.readonly).toEqual({ true: {}, false: {} });
-		});
+	it("select/tokens sets the standard's 41 tokens at zero specificity", () => {
+		const { css } = render();
+		expect(TOKENS).toHaveLength(41);
+		const defaults = block(css, ":where(.select)");
+		for (const name of TOKENS) {
+			expect(defaults).toContain(`--select--${name}:`);
+		}
 	});
 
-	it("should have correct default variants", () => {
-		const s = createInstance();
-		const recipe = useSelectRecipe(s);
-
-		expect(recipe.defaultVariants).toEqual({
-			color: "neutral",
-			variant: "solid",
-			size: "md",
-			invalid: "false",
-			disabled: "false",
-			readonly: "false",
-		});
+	it("select/sizes gives each size the Input's height, as a min-height in rem", () => {
+		const { css } = render();
+		expect(block(css, ":where(.select)")).toContain("--select--height: 2.25rem;");
+		for (const [size, height] of [
+			["xs", "1.5rem"],
+			["sm", "2rem"],
+			["lg", "2.5rem"],
+			["xl", "3rem"],
+		]) {
+			expect(block(css, `:where(.select.-size-${size})`)).toContain(`--select--height: ${height};`);
+		}
+		expect(block(css, ".select")).toContain("min-height: var(--select--height);");
+		expect(block(css, ".select")).not.toMatch(/\n\theight:/);
 	});
 
-	describe("compound variants", () => {
-		it("should have 12 compound variants total", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
+	it("select/no-hydration-mismatch paints the <select> only while it's the control, and the button keeps its place", () => {
+		const { css } = render();
+		const native = block(css, ".select > select");
+		expect(native).toContain("position: absolute;");
+		expect(native).toContain("opacity: 0;");
+		expect(native).toContain("appearance: none;");
+		expect(native).not.toContain("display: none");
+		expect(block(css, '.select > select[data-slot="control"]')).toContain("opacity: 1;");
+		expect(
+			block(css, '.select:has(> select[data-slot="control"]) > button[role="combobox"]'),
+		).toContain("visibility: hidden;");
+	});
 
-			// 3 colors × 3 variants = 9, plus 3 standalone (invalid, readonly, disabled)
-			expect(recipe.compoundVariants).toHaveLength(12);
-		});
-
-		it("should have a neutral solid compound with adaptive dark mode", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			const cv = recipe.compoundVariants!.find(
-				(v) => v.match.color === "neutral" && v.match.variant === "solid",
-			);
-
-			expect(cv).toEqual({
-				match: { color: "neutral", variant: "solid" },
-				css: {
-					background: "@color.white",
-					borderColor: "@color.gray-450",
-					color: "@color.text",
-					"&:hover": { borderColor: "@color.gray-500" },
-					"&:dark": {
-						background: "@color.gray-900",
-						borderColor: "@color.gray-500",
-						color: "@color.white",
-					},
-					"&:dark:hover": { borderColor: "@color.gray-450" },
-				},
-			});
-		});
-
-		it.each([
-			["light", "solid", "gray-450", "gray-500", "gray-450", "gray-500"],
-			["light", "soft", "gray-450", "gray-500", "gray-450", "gray-500"],
-			["dark", "solid", "gray-500", "gray-450", "gray-500", "gray-450"],
-			["dark", "soft", "gray-500", "gray-450", "gray-500", "gray-450"],
-			["neutral", "solid", "gray-450", "gray-500", "gray-500", "gray-450"],
-			["neutral", "soft", "gray-450", "gray-500", "gray-500", "gray-450"],
-		])(
-			"should give the %s %s compound its rest and hover border tokens",
-			(color, variant, rest, hover, darkRest, darkHover) => {
-				const s = createInstance();
-				const recipe = useSelectRecipe(s);
-
-				const cv = recipe.compoundVariants!.find(
-					(v) => v.match.color === color && v.match.variant === variant,
-				);
-
-				expect(cv?.css).toMatchObject({
-					borderColor: `@color.${rest}`,
-					"&:hover": { borderColor: `@color.${hover}` },
-					"&:dark": { borderColor: `@color.${darkRest}` },
-					"&:dark:hover": { borderColor: `@color.${darkHover}` },
-				});
-			},
+	it("select/focus-visible rings the field, and outlines the highlighted option", () => {
+		const { css } = render();
+		expect(block(css, '.select:has(> [data-slot="control"]:focus-visible)')).toContain(
+			"outline: 2px solid var(--color--focus);",
 		);
-
-		it.each([
-			["light", "gray-450", "gray-500", "gray-450", "gray-500"],
-			["dark", "gray-500", "gray-450", "gray-500", "gray-450"],
-			["neutral", "gray-450", "gray-500", "gray-500", "gray-450"],
-		])(
-			"should give the %s ghost compound a bottom border and square bottom corners",
-			(color, rest, hover, darkRest, darkHover) => {
-				const s = createInstance();
-				const recipe = useSelectRecipe(s);
-
-				const cv = recipe.compoundVariants!.find(
-					(v) => v.match.color === color && v.match.variant === "ghost",
-				);
-
-				expect(cv?.css).toMatchObject({
-					background: "transparent",
-					borderColor: "transparent",
-					borderBottomColor: `@color.${rest}`,
-					borderBottomLeftRadius: "0",
-					borderBottomRightRadius: "0",
-					"&:hover": { borderBottomColor: `@color.${hover}` },
-					"&:dark": {
-						background: "transparent",
-						borderColor: "transparent",
-						borderBottomColor: `@color.${darkRest}`,
-					},
-					"&:dark:hover": { borderBottomColor: `@color.${darkHover}` },
-				});
-			},
+		expect(block(css, '.select [data-slot="option"][data-active="true"]')).toContain(
+			"outline: 2px solid var(--color--focus);",
 		);
-
-		it("should have an invalid compound overriding the focus ring color", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			const cv = recipe.compoundVariants!.find((v) => v.match.invalid === "true");
-
-			expect(cv?.css).toEqual({
-				borderColor: "@color.error",
-				borderBottomColor: "@color.error",
-				"&:hover": {
-					borderColor: "@color.error",
-					borderBottomColor: "@color.error",
-				},
-				"&:focus-within": { outlineColor: "@color.error" },
-				"&:dark": {
-					borderColor: "@color.error",
-					borderBottomColor: "@color.error",
-				},
-				"&:dark:hover": {
-					borderColor: "@color.error",
-					borderBottomColor: "@color.error",
-				},
-			});
-		});
-
-		it("should have a read-only compound with a dashed border and a tinted fill", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			const cv = recipe.compoundVariants!.find((v) => v.match.readonly === "true");
-
-			expect(cv).toEqual({
-				match: { readonly: "true" },
-				css: {
-					background: "@color.gray-50",
-					borderStyle: "@border-style.dashed",
-					cursor: "default",
-					"&:dark": {
-						background: "@color.gray-800",
-					},
-				},
-			});
-		});
-
-		it("should have a disabled compound that blocks interaction", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s);
-
-			const cv = recipe.compoundVariants!.find((v) => v.match.disabled === "true");
-
-			expect(cv).toEqual({
-				match: { disabled: "true" },
-				css: {
-					opacity: "0.5",
-					cursor: "not-allowed",
-					pointerEvents: "none",
-				},
-			});
-		});
 	});
 
-	describe("setup callback", () => {
-		it("should register .select-value, .select-icon, and .select.-open selectors", () => {
-			const s = createInstance();
-			useSelectRecipe(s);
-
-			const queries = s.root.children
-				.filter((child) => child.type === "selector")
-				.map((child) => (child as { query: string }).query);
-
-			expect(queries).toContain(".select-value");
-			expect(queries).toContain(".select-icon");
-			expect(queries).toContain(".select.-open");
-		});
+	it("select/not-colour-alone shows a selected option with a check mark and a heavier weight", () => {
+		const { css } = render();
+		expect(block(css, '.select [data-slot="option"][aria-selected="true"]')).toContain(
+			"font-weight: var(--select--option--selected--font-weight);",
+		);
+		expect(
+			block(css, '.select [data-slot="option"][aria-selected="true"] > [data-slot="check"]'),
+		).toContain("visibility: visible;");
 	});
 
-	describe("config overrides", () => {
-		it("should allow overriding base styles", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s, { base: { display: "flex" } });
-
-			expect(recipe.base!.display).toBe("flex");
-		});
+	it("select/target-size gives each option 24px, and the field and options 44px on a touch screen", () => {
+		const { css } = render();
+		expect(block(css, '.select [data-slot="option"]')).toContain("min-height: 1.5rem;");
+		expect(css).toMatch(
+			/\.select \[data-slot="option"\] \{\s*@media \(any-pointer: coarse\) \{\s*min-height: 2\.75rem;/,
+		);
+		expect(css).toMatch(
+			/\.select > button\[role="combobox"\]::after \{\s*@media \(any-pointer: coarse\) \{[^}]*inset-block: min\(0px, \(var\(--select--height\) - 2\.75rem\) \/ 2 - 1px\);/,
+		);
 	});
 
-	describe("filter", () => {
-		it("should filter color variants and prune color-scoped compounds", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s, { filter: { color: ["neutral"] } });
+	it("select/touch-text-size keeps the text at 16px or more on a touch screen", () => {
+		const { css } = render();
+		expect(css).toMatch(
+			/\.select \{\s*@media \(any-pointer: coarse\) \{\s*font-size: max\(var\(--select--font-size\), 1rem\);/,
+		);
+	});
 
-			expect(Object.keys(recipe.variants!.color)).toEqual(["neutral"]);
-			expect(
-				recipe.compoundVariants!.every(
-					(cv) => cv.match.color === undefined || cv.match.color === "neutral",
-				),
-			).toBe(true);
-			expect(recipe.compoundVariants!.length).toBeLessThan(12);
-		});
+	it("select/reduced-motion animates the arrow and the panel only with no preference", () => {
+		const { css } = render();
+		expect(block(css, '.select > [data-slot="arrow"]')).not.toContain("transition");
+		expect(css).toMatch(
+			/\.select > \[data-slot="arrow"\] \{\s*@media \(prefers-reduced-motion: no-preference\) \{\s*transition: rotate/,
+		);
+		expect(css).toMatch(
+			/\[data-slot="panel"\]:popover-open \{\s*@media \(prefers-reduced-motion: no-preference\) \{\s*transition: opacity/,
+		);
+	});
 
-		it("should adjust default variants when filtered out", () => {
-			const s = createInstance();
-			const recipe = useSelectRecipe(s, { filter: { color: ["light"] } });
+	it("select/forced-colors keeps focus, the highlight and disabled options visible", () => {
+		const { css } = render();
+		expect(css).toMatch(
+			/\[data-slot="option"\]\[data-active="true"\] \{\s*@media \(forced-colors: active\) \{\s*outline-color: Highlight;/,
+		);
+		expect(css).toMatch(
+			/\[data-slot="option"\]\[aria-disabled="true"\] \{\s*@media \(forced-colors: active\) \{\s*color: GrayText;/,
+		);
+		expect(css).toMatch(
+			/\.select > \[data-slot="panel"\] \{\s*@media \(forced-colors: active\) \{\s*border-color: CanvasText;/,
+		);
+	});
 
-			expect(recipe.defaultVariants?.color).toBeUndefined();
-			expect(recipe.defaultVariants?.variant).toBe("solid");
-		});
+	it("select/stable-size draws the invalid border inside, and changes no size on hover or focus", () => {
+		const { css } = render();
+		expect(block(css, '.select:has(> [data-slot="control"][aria-invalid="true"])')).toContain(
+			"box-shadow: inset 0 0 0 1px var(--select--border-color);",
+		);
+		expect(css).not.toMatch(/:(hover|focus-visible)[^{]*\{[^}]*(border-width|padding|height):/);
+	});
+
+	it("gives the tags the Select's tag tokens, and scopes the leading icon to the field", () => {
+		const { css } = render();
+		expect(block(css, '.select > [data-slot="tags"] > .tag')).toContain(
+			"--tag--height: var(--select--tag--height);",
+		);
+		expect(css).not.toMatch(/\.select \[data-slot="leading"\]/);
+	});
+
+	it("mirrors in RTL with logical properties only", () => {
+		const { css } = render();
+		const select = css.slice(css.indexOf(":where(.select)"));
+		expect(select).not.toMatch(/(padding|margin)-(left|right)|\b(left|right):/);
 	});
 });
