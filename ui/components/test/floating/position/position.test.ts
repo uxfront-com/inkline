@@ -354,4 +354,39 @@ describeTargets("floating/position", () => {
 			expect(body.scrollTop).toBe(300);
 		});
 	});
+
+	describe("matchWidth", () => {
+		it("leaves the width alone without it", async () => {
+			const { floating } = await place({ placement: "bottom" }, "; width: 240px");
+			expect(floating.getBoundingClientRect().width).toBe(160);
+		});
+
+		it("makes it as wide as a wider reference, and keeps a wider one as it is", async () => {
+			const wide = await place({ placement: "bottom", matchWidth: true }, "; width: 240px");
+			expect(wide.floating.getBoundingClientRect().width).toBe(240);
+			wide.stop();
+			const narrow = await place({ placement: "bottom", matchWidth: true });
+			expect(narrow.floating.getBoundingClientRect().width).toBe(160);
+		});
+
+		it("follows the reference as it grows, and lets go once it's stopped", async () => {
+			const { floating, reference, stop } = await place(
+				{ placement: "bottom", matchWidth: true },
+				"; width: 240px",
+			);
+			reference.style.width = "300px";
+			await expect.poll(() => floating.getBoundingClientRect().width).toBe(300);
+			stop();
+			expect(floating.getBoundingClientRect().width).toBe(160);
+		});
+
+		it("is never wider than the viewport allows", async () => {
+			const { clientWidth } = document.documentElement;
+			const { floating } = await place(
+				{ placement: "bottom", padding: 16, matchWidth: true },
+				`; left: 0px; width: ${clientWidth + 400}px`,
+			);
+			expect(floating.getBoundingClientRect().width).toBe(clientWidth - 32);
+		});
+	});
 });
