@@ -46,6 +46,16 @@
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
+      "ISelectBase",
+      "ISelectBaseArrow",
+      "ISelectBaseGroupLabel",
+      "ISelectBaseIcon",
+      "ISelectBaseLeading",
+      "ISelectBaseOption",
+      "ISelectBaseSelected",
+      "ISelectBaseSeparator",
+      "ISelectBaseTag",
+      "ISelectBaseTagItem",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -106,6 +116,15 @@
       "IInputTrailing",
       "IPopover",
       "IRadioGroup",
+      "ISelect",
+      "ISelectArrow",
+      "ISelectGroupLabel",
+      "ISelectIcon",
+      "ISelectLeading",
+      "ISelectOption",
+      "ISelectSelected",
+      "ISelectSeparator",
+      "ISelectTag",
       "ISpinner",
       "ISwitch",
       "ITag",
@@ -1068,6 +1087,76 @@
       "events": [],
       "attributes": true
     },
+    "ISelect": {
+      "selectors": [
+        "uf-i-select"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "class",
+        "color",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISelectBase": {
+      "selectors": [
+        "uf-i-select-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "class",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ISpinner": {
       "selectors": [
         "uf-i-spinner"
@@ -1643,6 +1732,91 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "ISelectArrow": {
+      "selectors": [
+        "ng-template[ufISelectArrow]"
+      ]
+    },
+    "ISelectBaseArrow": {
+      "selectors": [
+        "ng-template[ufISelectBaseArrow]"
+      ]
+    },
+    "ISelectBaseGroupLabel": {
+      "selectors": [
+        "ng-template[ufISelectBaseGroupLabel]"
+      ]
+    },
+    "ISelectBaseIcon": {
+      "selectors": [
+        "ng-template[ufISelectBaseIcon]"
+      ]
+    },
+    "ISelectBaseLeading": {
+      "selectors": [
+        "ng-template[ufISelectBaseLeading]"
+      ]
+    },
+    "ISelectBaseOption": {
+      "selectors": [
+        "ng-template[ufISelectBaseOption]"
+      ]
+    },
+    "ISelectBaseSelected": {
+      "selectors": [
+        "ng-template[ufISelectBaseSelected]"
+      ]
+    },
+    "ISelectBaseSeparator": {
+      "selectors": [
+        "ng-template[ufISelectBaseSeparator]"
+      ]
+    },
+    "ISelectBaseTag": {
+      "selectors": [
+        "ng-template[ufISelectBaseTag]"
+      ]
+    },
+    "ISelectBaseTagItem": {
+      "selectors": [
+        "ng-template[ufISelectBaseTagItem]"
+      ]
+    },
+    "ISelectGroupLabel": {
+      "selectors": [
+        "ng-template[ufISelectGroupLabel]"
+      ]
+    },
+    "ISelectIcon": {
+      "selectors": [
+        "ng-template[ufISelectIcon]"
+      ]
+    },
+    "ISelectLeading": {
+      "selectors": [
+        "ng-template[ufISelectLeading]"
+      ]
+    },
+    "ISelectOption": {
+      "selectors": [
+        "ng-template[ufISelectOption]"
+      ]
+    },
+    "ISelectSelected": {
+      "selectors": [
+        "ng-template[ufISelectSelected]"
+      ]
+    },
+    "ISelectSeparator": {
+      "selectors": [
+        "ng-template[ufISelectSeparator]"
+      ]
+    },
+    "ISelectTag": {
+      "selectors": [
+        "ng-template[ufISelectTag]"
       ]
     },
     "ITagBaseLeading": {
