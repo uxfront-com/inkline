@@ -21,8 +21,8 @@ export interface Typeahead {
 
 /**
  * Typing to move through a list: people type the start of a label and land on it. It holds what's
- * been typed and nothing about the list, so a menu, a listbox and a combobox each call it with
- * their own labels.
+ * been typed and nothing about the list, so each list that moves by typing calls it with its own
+ * labels.
  */
 export function createTypeahead(): Typeahead {
 	let typed = "";
