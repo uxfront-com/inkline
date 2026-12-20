@@ -249,11 +249,6 @@ const rows = (state: Select): Array<{ option: ListboxOption }> =>
 const pickedIndex = (state: Select) => nativeOptions(state).findIndex((option) => option.selected);
 
 /**
- * A form's reset goes back to each option's default selectedness, its `selected` attribute, which a
- * framework that renders in the page doesn't write. It's set from the value the Select mounted with,
- * and what's picked is put back after it, since setting it can select an option.
- */
-/**
  * Disables the native options marked `data-disabled`, so a native picker can't choose them. The
  * component can't bind `disabled` on an `<option>` in every framework, so the script sets it.
  */
@@ -269,6 +264,11 @@ export function refreshSelect(root: HTMLElement): void {
 	if (state) disableOptions(state.select);
 }
 
+/**
+ * A form's reset goes back to each option's default selectedness, its `selected` attribute, which a
+ * framework that renders in the page doesn't write. It's set from the value the Select mounted with,
+ * and what's picked is put back after it, since setting it can select an option.
+ */
 function rememberDefaults(select: HTMLSelectElement): void {
 	const picked = Array.from(select.options, (option) => [option, option.selected] as const);
 	const none = !picked.some(([option, selected]) => selected && !option.hidden);
