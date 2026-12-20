@@ -22,7 +22,7 @@ describeTargets("toast/queue-timers", () => {
 			const view = await mount(QueueTimersCase, {});
 			const messages = () =>
 				[...view.container.querySelectorAll('[data-slot="toast"] [data-slot="message"]')].map(
-					(element) => element.textContent!.trim(),
+					(element) => element.textContent.trim(),
 				);
 			view.container.querySelector<HTMLElement>("button#four")!.click();
 			await expect.poll(messages).toEqual(["Link copied", "3 files uploaded", "Changes saved"]);
