@@ -26,6 +26,7 @@ export type PopoverRecipeProps = { color?: "light" | "dark" | "neutral"; variant
 export type RadioFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type RadioGroupRecipeProps = { orientation?: "vertical" | "horizontal"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type RadioRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type SelectRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

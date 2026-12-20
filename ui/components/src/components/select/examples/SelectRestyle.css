@@ -1,0 +1,52 @@
+/* The restyle examples' classes. Each sets the tokens of one part of the Select, and wins over the
+   recipe's, which it sets at zero specificity. A plain stylesheet, since a *.styleframe.ts file
+   here would ship in every package's CSS. */
+.restyle-trigger {
+	--select--radius: 1.25rem;
+	--select--border-color: var(--color--primary);
+	--select--background: color-mix(in srgb, var(--color--primary) 8%, transparent);
+}
+
+.restyle-panel {
+	--select--panel--radius: 1rem;
+	--select--panel--padding: 0.5rem;
+	--select--panel--border-color: var(--color--primary);
+}
+
+.restyle-option {
+	--select--option--radius: 1rem;
+	--select--option--hover--background: color-mix(in srgb, var(--color--primary) 15%, transparent);
+	--select--option--selected--background: color-mix(
+		in srgb,
+		var(--color--primary) 15%,
+		transparent
+	);
+}
+
+.restyle-tag {
+	--select--tag--radius: 1rem;
+	--select--tag--background: var(--color--primary);
+	--select--tag--color: var(--color--white);
+}
+
+.restyle-arrow {
+	--select--arrow--color: var(--color--primary);
+	--select--arrow--size: 1.25rem;
+}
+
+.restyle-group-label {
+	--select--group-label--color: var(--color--primary);
+	--select--group-label--font-weight: 700;
+}
+
+.restyle-separator {
+	--select--separator--color: var(--color--primary);
+	--select--separator--margin: 0.5rem;
+}
+
+/* The separator slot's own rule, in place of the default one. */
+.restyle-rule {
+	display: block;
+	height: 1px;
+	background-color: var(--color--primary);
+}

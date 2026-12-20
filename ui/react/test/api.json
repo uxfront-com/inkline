@@ -26,6 +26,7 @@
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
+      "ISelectBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -60,6 +61,7 @@
       "IInput",
       "IPopover",
       "IRadioGroup",
+      "ISelect",
       "ISpinner",
       "ISwitch",
       "ITag",
@@ -794,6 +796,83 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ISelect": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "arrow",
+        "autocomplete",
+        "color",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "leading",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "renderGroupLabel",
+        "renderIcon",
+        "renderOption",
+        "renderSelected",
+        "renderTag",
+        "required",
+        "separator",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ISelectBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "arrow",
+        "autocomplete",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "leading",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "renderGroupLabel",
+        "renderIcon",
+        "renderOption",
+        "renderSelected",
+        "renderTag",
+        "renderTagItem",
+        "required",
+        "separator",
+        "size"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
       "attributes": true
     },
     "ISpinner": {

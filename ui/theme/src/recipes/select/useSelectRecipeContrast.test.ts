@@ -1,110 +1,52 @@
 import { styleframe } from "@styleframe/core";
-import { useDesignTokensPreset } from "@styleframe/theme";
-import { useModifiersPreset } from "@styleframe/theme";
-import { useUtilitiesPreset } from "@styleframe/theme";
-import { colorValues, darkModeColorValues } from "@styleframe/theme";
+import { colorValues, darkModeColorValues, useDesignTokensPreset } from "@styleframe/theme";
 import { wcagContrast } from "culori";
 
-import { useSelectRecipe } from "./useSelectRecipe";
-
-type Slot = Record<string, unknown>;
-
-const MIN_CONTRAST = 3;
-
-const pageBackgrounds = [
-	colorValues.surface,
-	colorValues.background,
-	darkModeColorValues.background,
-	darkModeColorValues.surface,
-];
+import { fieldSurfaceCompoundVariants } from "../input/createFieldRecipe";
+import { selectSurfaces } from "./useSelectRecipe";
 
 /**
- * WCAG 1.4.11 asks for 3:1 between a control's boundary and what sits next to
- * it. This walks every color × variant compound of the Select trigger, at rest
- * and on hover, in light and dark mode, and checks its border token against the
- * trigger's own fill, the read-only fill and every page background.
+ * `select/contrast`: the field takes the Input's surface, whose text, placeholder and border
+ * `fieldSurfaceContrast.test.ts` holds to 4.5:1 and 3:1, so these check that it's the same one, then
+ * check the panel's text and rule against the panel in both themes.
  */
-function createInstance() {
-	const s = styleframe();
-	useDesignTokensPreset(s);
-	useModifiersPreset(s);
-	useUtilitiesPreset(s);
-	return s;
-}
-
-function collectPairs() {
-	const s = createInstance();
-	const recipe = useSelectRecipe(s);
-
-	const dark = s.root.themes.find((theme) => theme.name === "dark");
-	const resolve = (value: unknown, isDark: boolean): string => {
-		const name = String(value).replace(/^@/, "");
-		const variable =
-			(isDark && dark?.variables.find((v) => v.name === name)) ||
-			s.root.variables.find((v) => v.name === name);
-		if (!variable) {
-			throw new Error(`Unresolved token ${String(value)}`);
+describe("useSelectRecipe contrast", () => {
+	it("takes the Input's surface for each of the nine colors and variants", () => {
+		const surfaces = selectSurfaces();
+		expect(surfaces).toHaveLength(9);
+		for (const cv of fieldSurfaceCompoundVariants().filter((c) => c.match.variant)) {
+			const css = cv.css as Record<string, Record<string, string> | string>;
+			const surface = surfaces.find(
+				(s) => s.color === cv.match.color && s.variant === cv.match.variant,
+			)!;
+			expect(surface.light.background).toBe(css.background);
+			expect(surface.light.color).toBe(css.color);
+			expect([css.borderColor, css.borderBottomColor]).toContain(surface.light.border);
 		}
-		if (typeof variable.value !== "string") {
-			throw new Error(`Token ${variable.name} isn't a plain value`);
-		}
-		return variable.value;
-	};
-
-	const readonlyCss = recipe.compoundVariants!.find((cv) => cv.match.readonly === "true")!
-		.css as Slot;
-
-	const pairs: Array<{ label: string; border: string; against: string }> = [];
-
-	for (const cv of recipe.compoundVariants!) {
-		if (!cv.match.color || !cv.match.variant) {
-			continue;
-		}
-		const css = cv.css as Slot;
-
-		const slots: Array<[string, Slot, Slot, boolean]> = [
-			["rest", css, css, false],
-			["hover", (css["&:hover"] ?? {}) as Slot, css, false],
-			["dark rest", css["&:dark"] as Slot, css["&:dark"] as Slot, true],
-			["dark hover", (css["&:dark:hover"] ?? {}) as Slot, css["&:dark"] as Slot, true],
-		];
-
-		for (const [state, slot, fillSlot, isDark] of slots) {
-			const borderToken =
-				slot.borderColor && slot.borderColor !== "transparent"
-					? slot.borderColor
-					: slot.borderBottomColor;
-			const label = `${cv.match.color} ${cv.match.variant} ${state}`;
-			if (!borderToken) {
-				throw new Error(`${label} has no border token`);
-			}
-
-			const border = resolve(borderToken, isDark);
-			const fills = [
-				fillSlot.background,
-				isDark ? (readonlyCss["&:dark"] as Slot).background : readonlyCss.background,
-			].filter((fill) => fill && fill !== "transparent");
-
-			for (const against of [...fills.map((fill) => resolve(fill, isDark)), ...pageBackgrounds]) {
-				pairs.push({ label, border, against });
-			}
-		}
-	}
-
-	return pairs;
-}
-
-describe("useSelectRecipe border contrast", () => {
-	const pairs = collectPairs();
-
-	it("should check every color × variant compound in all four slots", () => {
-		expect(new Set(pairs.map((pair) => pair.label)).size).toBe(9 * 4);
 	});
 
-	it.each(pairs)(
-		"$label border $border has at least 3:1 against $against",
-		({ border, against }) => {
-			expect(wcagContrast(border, against)).toBeGreaterThanOrEqual(MIN_CONTRAST);
-		},
-	);
+	const s = styleframe();
+	useDesignTokensPreset(s);
+	const resolve = (token: string, theme: Record<string, string>): string => {
+		const name = token.slice("@color.".length);
+		const themed = theme[name];
+		if (themed) {
+			return themed.startsWith("@") ? resolve(themed, theme) : themed;
+		}
+		const value = s.root.variables.find((v) => v.name === `color.${name}`)?.value;
+		if (typeof value !== "string") {
+			throw new Error(`Unknown token ${token}`);
+		}
+		return value;
+	};
+
+	it.each([
+		["light", colorValues, "@color.white"],
+		["dark", darkModeColorValues, "@color.gray-900"],
+	] as const)("has 4.5:1 for the panel's text in the %s theme", (_, theme, panel) => {
+		const values = theme as Record<string, string>;
+		expect(
+			wcagContrast(resolve("@color.text", values), resolve(panel, values)),
+		).toBeGreaterThanOrEqual(4.5);
+	});
 });

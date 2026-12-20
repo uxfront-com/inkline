@@ -26,6 +26,7 @@ ui/components/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
+│   ├── list/              # What a list of options shares: the typeahead, and the listbox's rows and highlight
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
 │       ├── headless/I<Name>Base.uf.tsx       # Behaviour, no styling
@@ -111,14 +112,14 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## Shared positioning
 
-[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip, the Popover and the Dropdown Menu use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
+[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip, the Popover, the Dropdown Menu and the Select use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
 
-| Export                                        | What it does                                                                                                                                                                                                                                                                                                                                                                      |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it                                                                                                 |
-| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), `arrow`, the element that points at the reference, `fitHeight` (`false`), for an overlay whose content scrolls, and `align`, `"start"` to line the element up with the reference's start edge in its text direction, kept after a flip, where it's centered without it |
-| `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                                                                                                                             |
-| `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                                                                                                                     |
+| Export                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `startPosition(reference, floating, options)` | Places `floating` beside `reference`, follows it as the page scrolls and resizes, flips to the opposite side when there's no room, or above or below when neither side has any, slides to stay inside the viewport and is never wider than it. Returns the function that stops it                                                                                                                                                                                                                         |
+| `PositionOptions`                             | `placement`, then `offset`, the gap in pixels (0), `padding`, the space kept from the viewport's edge (0), `arrow`, the element that points at the reference, `fitHeight` (`false`), for an overlay whose content scrolls, `align`, `"start"` to line the element up with the reference's start edge in its text direction, kept after a flip, where it's centered without it, and `matchWidth` (`false`), to keep the element at least as wide as the reference, like the Select's panel under its field |
+| `physicalSide(placement, direction)`          | The side a placement means in a text direction: `start` and `end` are mirrored in RTL                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `Placement`, `Side`                           | `"top"`, `"bottom"`, `"start"` or `"end"`, which is what a component's prop takes, and `"top"`, `"bottom"`, `"left"` or `"right"`, which is where it ended up                                                                                                                                                                                                                                                                                                                                             |
 
 Call `startPosition` right after you show the element, since a hidden one has no size. The element has to be `position: fixed`, as one with `popover` is.
 
@@ -130,7 +131,7 @@ Five rules come with it, and a build or a test fails without most of them:
 
 - **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
 - **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
-- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover and the Dropdown Menu each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
+- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover, the Dropdown Menu and the Select each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
 - **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
 - **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
 
@@ -140,7 +141,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 ## Typing to move through a list
 
-[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu uses it, and it's there for the Select and the Combobox. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
+[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu and the Select use it, and it's there for the Combobox. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
 
 | Export                                | What it does                                                                                                                                                                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -150,6 +151,17 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 | `TYPEAHEAD_PAUSE`                     | `500`, the pause in milliseconds that starts a new search                                                                                                                                                                                |
 
 Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
+
+[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select now and the Combobox next. It knows nothing about the markup or focus either:
+
+| Export                            | What it does                                                                                                                                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ListboxItem`                     | An option, a group of options with its label, or a separator, in the order the list draws them                                                                                                  |
+| `listboxSections(items, base)`    | The list as the sections its markup draws, each option with its id. The ids come from `base`, the control's `id` or `name`, and the positions, so the server and the browser give the same ones |
+| `listboxRows(items, base)`        | Each option in order, with its id, `<base>-option-<n>`, and its section's index                                                                                                                 |
+| `moveHighlight(rows, from, step)` | The enabled row `step` rows from `from`, skipping disabled ones and stopping at the ends. With no `from`, `1` is the first enabled row and `-1` the last                                        |
+
+A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
 
 ## What overlays and live regions share
 

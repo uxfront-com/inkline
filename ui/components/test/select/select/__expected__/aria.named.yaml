@@ -1,0 +1,7 @@
+- button "Before"
+- combobox "Länder": France, Germany
+- text: France
+- button "France entfernen"
+- text: Germany
+- button "Germany entfernen"
+- button "After"

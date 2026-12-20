@@ -26,6 +26,7 @@
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
+      "ISelectBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -60,6 +61,7 @@
       "IInput",
       "IPopover",
       "IRadioGroup",
+      "ISelect",
       "ISpinner",
       "ISwitch",
       "ITag",
@@ -688,6 +690,62 @@
         "readonly"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ISelect": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "color",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISelectBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "countLabel",
+        "disabled",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "size"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },

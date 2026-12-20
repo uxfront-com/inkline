@@ -1,0 +1,7 @@
+- button "Before"
+- combobox "Extra small"
+- combobox "Small"
+- combobox "Medium"
+- combobox "Large"
+- combobox "Extra large"
+- button "After"

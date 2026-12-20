@@ -34,6 +34,11 @@ export interface PositionOptions {
 	 * `end`. It keeps that edge after a flip.
 	 */
 	align?: "start";
+	/**
+	 * Keeps the floating element at least as wide as its reference, like a Select's panel under its
+	 * field, and never wider than the viewport allows. Off by default.
+	 */
+	matchWidth?: boolean;
 }
 
 const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
@@ -124,6 +129,7 @@ export function startPosition(
 		arrow: pointer,
 		fitHeight = false,
 		align,
+		matchWidth = false,
 	}: PositionOptions,
 ): () => void {
 	const direction = getComputedStyle(reference).direction;
@@ -144,6 +150,7 @@ export function startPosition(
 	// its own CSS sets wins.
 	const ownMaxWidth = floating.style.maxWidth;
 	const ownMaxHeight = floating.style.maxHeight;
+	const ownMinWidth = floating.style.minWidth;
 	let heightLimit = "none";
 	floating.style.maxWidth = narrower(
 		getComputedStyle(floating).maxWidth,
@@ -179,6 +186,11 @@ export function startPosition(
 	}
 
 	async function place() {
+		if (matchWidth) {
+			// Measured each time, since the reference can grow. The viewport's limit wins over it.
+			const { width } = reference.getBoundingClientRect();
+			floating.style.minWidth = narrower(`${width}px`, `calc(100% - ${padding * 2}px)`);
+		}
 		const { x, y, placement, middlewareData } = await computePosition(reference, floating, {
 			placement: alignment ? `${side}-${alignment}` : side,
 			strategy: "fixed",
@@ -237,5 +249,6 @@ export function startPosition(
 		cancelAnimationFrame(frame);
 		floating.style.maxWidth = ownMaxWidth;
 		floating.style.maxHeight = ownMaxHeight;
+		floating.style.minWidth = ownMinWidth;
 	};
 }

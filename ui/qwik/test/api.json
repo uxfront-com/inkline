@@ -26,6 +26,7 @@
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
+      "ISelectBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -60,6 +61,7 @@
       "IInput",
       "IPopover",
       "IRadioGroup",
+      "ISelect",
       "ISpinner",
       "ISwitch",
       "ITag",
@@ -873,6 +875,89 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ISelect": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "arrow$",
+        "autocomplete",
+        "class",
+        "color",
+        "countLabel",
+        "disabled",
+        "form",
+        "groupLabel$",
+        "icon$",
+        "id",
+        "leading$",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "option$",
+        "options",
+        "placeholder",
+        "readonly",
+        "ref",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "selected$",
+        "separator$",
+        "size",
+        "style",
+        "tag$",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ISelectBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "arrow$",
+        "autocomplete",
+        "class",
+        "countLabel",
+        "disabled",
+        "form",
+        "groupLabel$",
+        "icon$",
+        "id",
+        "leading$",
+        "multiple",
+        "name",
+        "nativeOnTouch",
+        "option$",
+        "options",
+        "placeholder",
+        "readonly",
+        "ref",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "selected$",
+        "separator$",
+        "size",
+        "style",
+        "tag$",
+        "tagItem$"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
       "attributes": true
     },
     "ISpinner": {
