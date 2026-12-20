@@ -372,11 +372,11 @@ describeTargets("select/select", () => {
 			await userEvent.keyboard("{Home}");
 			await expect.poll(() => isOpen(view)).toBe(true);
 			await userEvent.keyboard("{PageDown}");
-			expect(highlighted(view)).toBe("Italy");
+			expect(highlighted(view)).toBe("Ireland");
 			await userEvent.keyboard("{PageDown}{PageDown}");
 			expect(highlighted(view)).toBe("United Kingdom");
 			await userEvent.keyboard("{PageUp}");
-			expect(highlighted(view)).toBe("Netherlands");
+			expect(highlighted(view)).toBe("New Caledonia");
 		},
 	);
 
@@ -466,6 +466,33 @@ describeTargets("select/select", () => {
 		},
 	);
 
+	it(
+		"select/typeahead: a space typed in a row decides between two labels that share a word",
+		interactive,
+		async () => {
+			const view = await mount("long");
+			buttonOf(view).focus();
+			await userEvent.keyboard("new ");
+			await expect.poll(() => highlighted(view)).toBe("New Caledonia");
+			expect(isOpen(view)).toBe(true);
+			expect(selectOf(view).value).toBe("");
+			await userEvent.keyboard("z");
+			expect(highlighted(view)).toBe("New Zealand");
+		},
+	);
+
+	it(
+		"select/typeahead: with nothing picked, the first option's letter lands on the first option",
+		interactive,
+		async () => {
+			const view = await mount("long");
+			buttonOf(view).focus();
+			await userEvent.keyboard("a");
+			await expect.poll(() => highlighted(view)).toBe("Albania");
+			expect(isOpen(view)).toBe(true);
+		},
+	);
+
 	it("select/typeahead: a disabled option is skipped", interactive, async () => {
 		const view = await mount("grouped");
 		buttonOf(view).focus();
@@ -531,6 +558,18 @@ describeTargets("select/select", () => {
 			await press(buttonOf(view));
 			await frames();
 			expect(isOpen(view)).toBe(false);
+		},
+	);
+
+	it(
+		"select/light-dismiss: focus that leaves the field by script closes the panel too",
+		interactive,
+		async () => {
+			const view = await mount("picked");
+			await open(view);
+			byId(view, "before").focus();
+			await expect.poll(() => isOpen(view)).toBe(false);
+			expect(selectOf(view).value).toBe("es");
 		},
 	);
 

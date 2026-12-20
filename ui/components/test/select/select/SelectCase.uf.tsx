@@ -13,7 +13,7 @@
 // - `disabled` and `readonly`: a multiple Select with two values, disabled or read-only.
 // - `sizes`: a Select at each of the five sizes.
 // - `icons`: Labels, with an icon slot, a leading icon and two values.
-// - `long`: twenty-two countries, more than fit a small screen.
+// - `long`: twenty-four countries, more than fit a small screen.
 // - `named`: a multiple Select in German, with its strings through props.
 // - `attributes`: a class, a style, a test id and a `title` on the Select, and `form`.
 // - `nameless`: a Select with no name, no `id` and no `name`, which warns in development.
@@ -87,6 +87,7 @@ export default function SelectCase({
 		{ value: "question", label: "Question" },
 	];
 	const nations: Array<SelectItem> = [
+		{ value: "al", label: "Albania" },
 		{ value: "at", label: "Austria" },
 		{ value: "be", label: "Belgium" },
 		{ value: "ci", label: "Côte d'Ivoire" },
@@ -99,6 +100,7 @@ export default function SelectCase({
 		{ value: "ie", label: "Ireland" },
 		{ value: "it", label: "Italy" },
 		{ value: "nl", label: "Netherlands" },
+		{ value: "nc", label: "New Caledonia" },
 		{ value: "nz", label: "New Zealand" },
 		{ value: "no", label: "Norway" },
 		{ value: "pt", label: "Portugal" },
