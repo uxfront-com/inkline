@@ -73,6 +73,7 @@ pnpm visual --target react                         # one target's examples, comp
 
 - `--update` refuses to run while `CI` is set ("CI never writes artefacts"), so unset it for an update.
 - A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
+- `test:targets` sets `UF_FRAMES=real`, so the pages run the browser's own animation frames. `@unframework.dev/testing` 0.4.0 runs them on a frame clock by default, and under it the cases that check the live region after a Button starts loading or a Textarea's form resets capture an empty region on every target. A bare `unframework test` runs the clock.
 
 ## Examples and the preview
 

@@ -1242,8 +1242,8 @@
     },
     "IToasterBase": {
       "props": [
-        "action$",
         "actionHint",
+        "actionSlot$",
         "class",
         "close$",
         "closeLabel",
