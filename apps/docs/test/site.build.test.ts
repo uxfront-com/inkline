@@ -177,7 +177,8 @@ describe("the generated site", () => {
 describe("framework URLs", () => {
 	// B1: each page carries only its framework's examples. The Button's, the
 	// Textarea's and the Input's styled, headless and recipe pages each have a
-	// `::framework-switcher`.
+	// `::framework-switcher`. A styled page names its framework in shadcn's URL,
+	// since its examples import the copied file, and the others import the package.
 	const switcherPages = FRAMEWORKS.flatMap((framework) =>
 		[
 			"button/styled",
@@ -195,9 +196,12 @@ describe("framework URLs", () => {
 		"docs/%s/components/%s.html shows only its framework",
 		(framework, page) => {
 			const html = read(`docs/${framework}/components/${page}.html`);
-			expect(html).toContain(`@inkline/${framework}`);
+			expect(html).toContain(
+				page.endsWith("/styled") ? `${SITE_URL}/r/${framework}/` : `@inkline/${framework}`,
+			);
 			for (const other of FRAMEWORKS.filter((value) => value !== framework)) {
 				expect(html).not.toMatch(new RegExp(`@inkline/${other}(?![a-z])`));
+				expect(html).not.toContain(`${SITE_URL}/r/${other}/`);
 			}
 		},
 	);
@@ -577,9 +581,10 @@ describe("markdown twins", () => {
 
 	it("keeps only React's examples in React's copy, without the switchers' lines", () => {
 		const react = read("raw/docs/react/components/button/styled.md");
-		expect(react).toContain("@inkline/react");
+		expect(react).toContain(`${SITE_URL}/r/react/`);
 		for (const framework of FRAMEWORKS.filter((framework) => framework !== "react")) {
 			expect(react).not.toContain(`@inkline/${framework}`);
+			expect(react).not.toContain(`${SITE_URL}/r/${framework}/`);
 		}
 		expect(react).not.toMatch(/^:+framework-switcher/m);
 		expect(react).not.toMatch(new RegExp(`^#(${FRAMEWORKS.join("|")})\\s*$`, "m"));
@@ -588,7 +593,7 @@ describe("markdown twins", () => {
 	// `::add-component` shows Inkline's command first and shadcn's second, in the
 	// page and in both its raw copies.
 	const shadcnAdd = (framework: string) =>
-		`npx shadcn@4 add ./node_modules/@inkline/${framework}/dist/registry/button.json`;
+		`npx shadcn@4 add ${SITE_URL}/r/${framework}/button.json`;
 
 	it.each(FRAMEWORKS)(
 		"shows both add commands, Inkline's first, on the styled Button for %s",
@@ -610,6 +615,48 @@ describe("markdown twins", () => {
 		const neutral = read("raw/docs/components/button/styled.md");
 		expect(neutral).toContain("npx inkline add button");
 		expect(neutral).toContain(shadcnAdd("<framework>"));
+	});
+
+	/** Every page a reader sees: the HTML pages and the raw copies. */
+	const readerPages = () =>
+		[...walk(output)]
+			.filter((file) => /\.(?:html|md)$/.test(file))
+			.map((file) => relative(output, file).split(sep).join("/"));
+
+	// A page's own URLs name its framework, and the neutral copies' stand for all seven.
+	it("serves a registry item at every URL the shadcn commands show", () => {
+		const shown = new Set<string>();
+		const broken: Array<string> = [];
+		for (const file of readerPages()) {
+			const text = read(file)
+				.replaceAll(/<script[\s\S]*?<\/script>/g, "")
+				.replaceAll(/<\/?(?!framework>)[^>]+>/g, "\n");
+			for (const [, args] of text.matchAll(/npx shadcn@4 add (.+)/g)) {
+				for (const url of args!.trim().split(/\s+/)) {
+					shown.add(url);
+					const items = url.includes("<framework>")
+						? FRAMEWORKS.map((framework) => url.replace("<framework>", framework))
+						: [url];
+					const served = items.every(
+						(item) =>
+							item.startsWith(`${SITE_URL}/r/`) &&
+							existsSync(join(output, item.slice(SITE_URL.length))),
+					);
+					if (!served) {
+						broken.push(`${file}: ${url}`);
+					}
+				}
+			}
+		}
+		for (const framework of [...FRAMEWORKS, "<framework>"]) {
+			expect([...shown]).toContain(`${SITE_URL}/r/${framework}/button.json`);
+		}
+		expect(broken).toEqual([]);
+	});
+
+	it("sends no reader into node_modules for an Inkline package", () => {
+		const hits = readerPages().filter((file) => read(file).includes("node_modules/@inkline"));
+		expect(hits).toEqual([]);
 	});
 
 	it("keeps every framework's examples in the neutral copy", () => {

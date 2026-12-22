@@ -201,7 +201,7 @@ describe("rawPage", () => {
 				"shadcn:",
 				"",
 				"```bash",
-				`npx shadcn@4 add ./node_modules/@inkline/${framework}/dist/registry/field.json ./node_modules/@inkline/${framework}/dist/registry/input.json`,
+				`npx shadcn@4 add https://inkline.io/r/${framework}/field.json https://inkline.io/r/${framework}/input.json`,
 				"```",
 				"Then use it.",
 				"::",

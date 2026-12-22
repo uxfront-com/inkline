@@ -4,10 +4,8 @@ import { join } from "node:path";
 
 import { LANDING_FRAMEWORKS, LANDING_PATHS } from "./app/data/frameworks";
 import { MOVED_PAGES } from "./app/data/moved-pages";
-import { SITE_DESCRIPTION } from "./app/data/site";
+import { SITE_DESCRIPTION, SITE_URL } from "./app/data/site";
 import { SECURITY_HEADERS } from "./server/lib/headers";
-
-const SITE_URL = "https://inkline.io";
 
 // The frameworks' URL segments, in the order of `docsTheme.frameworks`.
 const FRAMEWORK_VALUES = LANDING_FRAMEWORKS.map(({ value }) => value);

@@ -5,7 +5,7 @@ import { addCommands } from "~/lib/add-component";
 
 /**
  * The two commands that copy a styled component into the reader's project, in
- * tabs, with Inkline's first. shadcn's takes the page's framework in its path.
+ * tabs, with Inkline's first. shadcn's takes the page's framework in its URL.
  * The tabs remember the reader's pick on every page:
  *
  * ```md

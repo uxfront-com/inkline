@@ -4,6 +4,10 @@
 // use docsPath("/getting-started") instead.
 export const DOCS_URL = "/docs/getting-started";
 
+// Where the site is published, with no trailing slash: its canonical URLs
+// (nuxt.config.ts) and the registry URLs in shadcn's command (lib/add-component.ts).
+export const SITE_URL = "https://inkline.io";
+
 export const GITHUB_URL = "https://github.com/inkline/inkline";
 
 // What the site is, in one sentence: the homepage's meta description, and the
