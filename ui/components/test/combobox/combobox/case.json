@@ -1,0 +1,135 @@
+{
+	"description": "The styled Combobox: single and multiple, picked and blank, with groups and a disabled option, with values of people's own, in a form, in a Field, in a Dialog, disabled, read-only, at five sizes, with icons, long, filtered by the page, in German, with attributes, nameless, in another form, with typed text and driven.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"options": {
+			"props": {
+				"color": "dark",
+				"variant": "soft",
+				"size": "lg"
+			}
+		},
+		"picked": {
+			"props": {
+				"scenario": "picked"
+			}
+		},
+		"unbound": {
+			"props": {
+				"scenario": "unbound"
+			}
+		},
+		"grouped": {
+			"props": {
+				"scenario": "grouped"
+			}
+		},
+		"multiple": {
+			"props": {
+				"scenario": "multiple"
+			}
+		},
+		"custom": {
+			"props": {
+				"scenario": "custom"
+			}
+		},
+		"creatable": {
+			"props": {
+				"scenario": "creatable"
+			}
+		},
+		"creatable-multiple": {
+			"props": {
+				"scenario": "creatable-multiple"
+			}
+		},
+		"form": {
+			"props": {
+				"scenario": "form"
+			}
+		},
+		"field": {
+			"props": {
+				"scenario": "field"
+			}
+		},
+		"field-disabled": {
+			"props": {
+				"scenario": "field-disabled"
+			}
+		},
+		"dialog": {
+			"props": {
+				"scenario": "dialog"
+			}
+		},
+		"disabled": {
+			"props": {
+				"scenario": "disabled"
+			}
+		},
+		"readonly": {
+			"props": {
+				"scenario": "readonly"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"icons": {
+			"props": {
+				"scenario": "icons"
+			}
+		},
+		"long": {
+			"props": {
+				"scenario": "long"
+			}
+		},
+		"remote": {
+			"props": {
+				"scenario": "remote"
+			}
+		},
+		"named": {
+			"props": {
+				"scenario": "named"
+			}
+		},
+		"attributes": {
+			"props": {
+				"scenario": "attributes"
+			}
+		},
+		"nameless": {
+			"props": {
+				"scenario": "nameless"
+			}
+		},
+		"conflict": {
+			"props": {
+				"scenario": "conflict"
+			}
+		},
+		"other-form": {
+			"props": {
+				"scenario": "other-form"
+			}
+		},
+		"own-text": {
+			"props": {
+				"scenario": "own-text"
+			}
+		},
+		"driven": {
+			"props": {
+				"scenario": "driven"
+			}
+		}
+	}
+}

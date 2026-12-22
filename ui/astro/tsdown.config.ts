@@ -12,7 +12,8 @@ export default defineConfig({
 		// The `.astro` components, with the type modules their frontmatter imports.
 		{ from: "../components/dist/astro/components", to: "dist" },
 		{ from: "../components/dist/astro/recipes.ts", to: "dist" },
-		// The listbox's rows, which the Select draws its options and groups from on the server too.
+		// The listbox's rows, which the Select and the Combobox draw their options and groups from on
+		// the server too.
 		{ from: "../components/dist/astro/list/listbox.ts", to: "dist/list" },
 		// The Unframework helpers the components import, like `_unframework/scopeAttributes`.
 		{ from: "../components/dist/astro/_unframework", to: "dist" },

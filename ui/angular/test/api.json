@@ -17,6 +17,15 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "ICheckboxGroupBaseOptions",
+      "IComboboxBase",
+      "IComboboxBaseArrow",
+      "IComboboxBaseGroupLabel",
+      "IComboboxBaseIcon",
+      "IComboboxBaseLeading",
+      "IComboboxBaseOption",
+      "IComboboxBaseSeparator",
+      "IComboboxBaseTag",
+      "IComboboxBaseTagItem",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -93,6 +102,14 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "ICombobox",
+      "IComboboxArrow",
+      "IComboboxGroupLabel",
+      "IComboboxIcon",
+      "IComboboxLeading",
+      "IComboboxOption",
+      "IComboboxSeparator",
+      "IComboboxTag",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -427,6 +444,94 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "ICombobox": {
+      "selectors": [
+        "uf-i-combobox"
+      ],
+      "props": [
+        "allowCustomValue",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "class",
+        "color",
+        "creatable",
+        "createLabel",
+        "disabled",
+        "emptyLabel",
+        "filter",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "resultLabel",
+        "resultsLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "text",
+        "value"
+      ],
+      "events": [
+        "create"
+      ],
+      "attributes": true
+    },
+    "IComboboxBase": {
+      "selectors": [
+        "uf-i-combobox-base"
+      ],
+      "props": [
+        "allowCustomValue",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "class",
+        "creatable",
+        "createLabel",
+        "disabled",
+        "emptyLabel",
+        "filter",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "resultLabel",
+        "resultsLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "text",
+        "value"
+      ],
+      "events": [
+        "create"
       ],
       "attributes": true
     },
@@ -1637,6 +1742,81 @@
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IComboboxArrow": {
+      "selectors": [
+        "ng-template[ufIComboboxArrow]"
+      ]
+    },
+    "IComboboxBaseArrow": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseArrow]"
+      ]
+    },
+    "IComboboxBaseGroupLabel": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseGroupLabel]"
+      ]
+    },
+    "IComboboxBaseIcon": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseIcon]"
+      ]
+    },
+    "IComboboxBaseLeading": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseLeading]"
+      ]
+    },
+    "IComboboxBaseOption": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseOption]"
+      ]
+    },
+    "IComboboxBaseSeparator": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseSeparator]"
+      ]
+    },
+    "IComboboxBaseTag": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseTag]"
+      ]
+    },
+    "IComboboxBaseTagItem": {
+      "selectors": [
+        "ng-template[ufIComboboxBaseTagItem]"
+      ]
+    },
+    "IComboboxGroupLabel": {
+      "selectors": [
+        "ng-template[ufIComboboxGroupLabel]"
+      ]
+    },
+    "IComboboxIcon": {
+      "selectors": [
+        "ng-template[ufIComboboxIcon]"
+      ]
+    },
+    "IComboboxLeading": {
+      "selectors": [
+        "ng-template[ufIComboboxLeading]"
+      ]
+    },
+    "IComboboxOption": {
+      "selectors": [
+        "ng-template[ufIComboboxOption]"
+      ]
+    },
+    "IComboboxSeparator": {
+      "selectors": [
+        "ng-template[ufIComboboxSeparator]"
+      ]
+    },
+    "IComboboxTag": {
+      "selectors": [
+        "ng-template[ufIComboboxTag]"
       ]
     },
     "IDialogActions": {

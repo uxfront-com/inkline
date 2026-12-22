@@ -45,7 +45,13 @@ export default defineConfig({
 		},
 		rollupOptions: {
 			external: [/^@inkline\//, /^@styleframe\/runtime/, "@floating-ui/dom", /^@angular\//],
-			output: { chunkFileNames: "fesm2022/[name]-[hash].mjs" },
+			output: {
+				chunkFileNames: "fesm2022/[name]-[hash].mjs",
+				// Without `compress`, which writes a long list of strings as `"a.b.c".split(".")`. An
+				// app's Angular build reads a component's inputs from this file, and fails on one that
+				// isn't an array literal.
+				minify: { compress: false, mangle: true, codegen: false },
+			},
 		},
 	},
 });

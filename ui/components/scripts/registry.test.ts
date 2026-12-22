@@ -143,6 +143,14 @@ for (const framework of FRAMEWORKS) {
 		deepStrictEqual(requires("spinner"), []);
 	});
 
+	await test(`${framework}: the combobox item holds the Select's recipe, which it wears`, () => {
+		const { files } = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "combobox.json"));
+		ok(
+			files.some(({ path }) => path === "components/select/styled/ISelect.styleframe.ts"),
+			"ISelect.styleframe.ts is missing",
+		);
+	});
+
 	await test(`${framework}: the dropdown-menu item holds the menu and its six parts`, () => {
 		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu.json"));
 		const parts = [

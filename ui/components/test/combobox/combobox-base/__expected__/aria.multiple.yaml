@@ -1,0 +1,6 @@
+- combobox "Countries"
+- text: France
+- button "Remove France"
+- text: Germany
+- button "Remove Germany"
+- button "Suggestions"

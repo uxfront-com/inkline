@@ -1,0 +1,7 @@
+- button "Before"
+- text: Country
+- paragraph: Where we ship your order
+- combobox "Country" [disabled] [invalid]
+- button "Suggestions" [disabled]
+- paragraph: Pick a country
+- button "After"

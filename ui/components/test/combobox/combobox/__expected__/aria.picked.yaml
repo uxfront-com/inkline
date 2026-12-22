@@ -1,0 +1,4 @@
+- button "Before"
+- combobox "Country": Spain
+- button "Suggestions"
+- button "After"

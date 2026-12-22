@@ -66,6 +66,14 @@ const PARTS: Record<string, Array<string>> = {
 	],
 };
 
+/**
+ * The styled components whose recipe a component wears without rendering them. The Combobox's root
+ * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too.
+ */
+const RECIPES: Record<string, Array<string>> = {
+	ICombobox: ["ISelect"],
+};
+
 /** The items of one target's build, in name order. */
 export function buildItems(buildDir: string, dependencies: Array<string>): Array<RegistryItem> {
 	/** Each styled component, by its file. */
@@ -73,18 +81,21 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 		[...barrelSources(buildDir, ["index.ts"])].map(([name, { file }]) => [file, name]),
 	);
 	const fileOf = new Map([...styled].map(([file, name]) => [name, file]));
+	/** The file of a component that `component` names in a table above. */
+	const named = (component: string, name: string) => {
+		const path = fileOf.get(name);
+		if (!path) {
+			throw new Error(`${name}, which goes with ${component}, isn't in ${buildDir}'s barrel`);
+		}
+		return path;
+	};
 	return [...styled]
 		.map(([file, component]): RegistryItem => {
-			const parts = (PARTS[component] ?? []).map((part) => {
-				const path = fileOf.get(part);
-				if (!path) {
-					throw new Error(`${component}'s part ${part} isn't in ${buildDir}'s barrel`);
-				}
-				return path;
-			});
+			const parts = (PARTS[component] ?? []).map((part) => named(component, part));
 			const files = [...new Set([file, ...parts].flatMap(closure))];
 			const components = files.flatMap((path) => styled.get(path) ?? []);
-			const recipes = files.flatMap((path) => {
+			const worn = (RECIPES[component] ?? []).map((name) => named(component, name));
+			const recipes = [...files, ...worn].flatMap((path) => {
 				const name = styled.get(path);
 				const recipe = join(
 					ROOT,

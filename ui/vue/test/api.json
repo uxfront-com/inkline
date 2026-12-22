@@ -7,6 +7,7 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IComboboxBase",
       "IDialogBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
@@ -47,6 +48,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "ICombobox",
       "IDialog",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
@@ -268,6 +270,80 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "ICombobox": {
+      "props": [
+        "allowCustomValue",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "color",
+        "creatable",
+        "createLabel",
+        "disabled",
+        "emptyLabel",
+        "filter",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "resultLabel",
+        "resultsLabel",
+        "size",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "text",
+        "value"
+      ],
+      "events": [
+        "create"
+      ],
+      "attributes": true
+    },
+    "IComboboxBase": {
+      "props": [
+        "allowCustomValue",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "creatable",
+        "createLabel",
+        "disabled",
+        "emptyLabel",
+        "filter",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "resultLabel",
+        "resultsLabel",
+        "size",
+        "toggleLabel"
+      ],
+      "models": [
+        "text",
+        "value"
+      ],
+      "events": [
+        "create"
       ],
       "attributes": true
     },

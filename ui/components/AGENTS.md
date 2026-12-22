@@ -113,7 +113,7 @@ Props types live in each family's `types.ts`, a plain module every output copies
 
 ## Shared positioning
 
-[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip, the Popover, the Dropdown Menu and the Select use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
+[`src/floating/position.ts`](./src/floating/position.ts) places an overlay beside another element and keeps it there, with [Floating UI](https://floating-ui.com). The Tooltip, the Popover, the Dropdown Menu, the Select and the Combobox use it, and it's there for every overlay after them. It only positions, so opening, closing, focus and `Escape` stay in each family, where the standard says something different for each one.
 
 | Export                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ Five rules come with it, and a build or a test fails without most of them:
 
 - **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
 - **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
-- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover, the Dropdown Menu and the Select each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
+- **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover, the Dropdown Menu, the Select and the Combobox each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
 - **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
 - **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
 
@@ -142,7 +142,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 ## Typing to move through a list
 
-[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu and the Select use it, and it's there for the Combobox. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
+[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu and the Select use it. The Combobox doesn't, since letters are its text field's own. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
 
 | Export                                | What it does                                                                                                                                                                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -153,7 +153,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
 
-[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select now and the Combobox next. It knows nothing about the markup or focus either:
+[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select and the Combobox. It knows nothing about the markup or focus either:
 
 | Export                            | What it does                                                                                                                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -162,11 +162,11 @@ Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta
 | `listboxRows(items, base)`        | Each option in order, with its id, `<base>-option-<n>`, and its section's index                                                                                                                 |
 | `moveHighlight(rows, from, step)` | The enabled row `step` rows from `from`, skipping disabled ones and stopping at the ends. With no `from`, `1` is the first enabled row and `-1` the last                                        |
 
-A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
+A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
 
 ## What overlays and live regions share
 
-**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster and a Tag Group that loses a tag all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
+**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results and a Tag Group that loses a tag all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
 
 | Export                      | When to call it                                                                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -178,9 +178,11 @@ A listbox and a menu move differently, so keep them apart. The Select's highligh
 
 **The Tag Group.** [`tag-group/removal.ts`](./src/components/tag-group/removal.ts) does what a Tag Group does in the page when a tag goes, with no framework in it: which remove button was pressed, where focus goes once the tag has left the list, and what the live region says. Only [`ITagGroupBase`](./src/components/tag-group/headless/ITagGroupBase.uf.tsx) imports it, and only from its hooks, since Astro's package leaves the announcer out. The label templates the markup fills on every target sit apart, in `tag-group/label.ts`.
 
+**The Combobox.** [`combobox/layer.ts`](./src/components/combobox/layer.ts) does what a Combobox does in the page, with no framework in it: the keys, the highlight, settling the text, the form's reset and the messages. Only [`IComboboxBase`](./src/components/combobox/headless/IComboboxBase.uf.tsx) imports it. It changes nothing the component draws, and tells it with an event on the root for the value, the text, the highlight and a new value. [`combobox/match.ts`](./src/components/combobox/match.ts) says which options match, for the markup and the keys alike, so it goes to every target, Astro included. Its data, its options' markup and its look are the Select's, from `select/value.ts` and the Select's recipe, which its root wears with its own. So `RECIPES` in [`scripts/registry.ts`](./scripts/registry.ts) sends the Select's recipe file along with it.
+
 **The Dialog.** [`modal.ts`](./src/components/dialog/modal.ts) holds everything a modal dialog does in the page, with no framework in it, and only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
 
-**`Escape` inside a Dialog.** The Dialog listens on `window`, after every other listener. An overlay that can open inside one, like a Popover or a Select, calls `preventDefault()` on the `Escape` that closes it. Otherwise that one press closes the Dialog too.
+**`Escape` inside a Dialog.** The Dialog listens on `window`, after every other listener. An overlay that can open inside one, like a Popover, a Select or a Combobox, calls `preventDefault()` on the `Escape` that closes it. Otherwise that one press closes the Dialog too.
 
 ## When you change a component
 

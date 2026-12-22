@@ -1,0 +1,106 @@
+<div style="padding: 24px 24px 240px;">
+  <div data-size="md" data-state="closed">
+    <select aria-hidden="true" data-slot="native" multiple="" name="labels" tabindex="-1">
+      <option uf:selected="true" value="bug">
+        "Bug"
+      </option>
+      <option uf:selected="false" value="feature">
+        "Feature"
+      </option>
+      <option uf:selected="false" value="docs">
+        "Docs"
+      </option>
+    </select>
+    <input aria-autocomplete="list" aria-controls="labels-panel" aria-expanded="false" aria-label="Labels" autocapitalize="off" autocomplete="off" data-slot="control" id="labels" role="combobox" spellcheck="false" type="text" uf:value="">
+    <span data-slot="tags">
+      <span data-slot="tag-item">
+        <span data-size="md" data-slot="tag">
+          <span data-slot="label">
+            <span aria-hidden="true" data-slot="icon">
+              <i class="option-icon">
+                "b"
+              </i>
+            </span>
+            <span class="tag-text">
+              "BUG"
+            </span>
+          </span>
+          <button aria-label="Remove Bug" data-slot="remove" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </span>
+      </span>
+    </span>
+    <span aria-hidden="true" data-slot="leading">
+      <i class="leading-icon">
+        "#"
+      </i>
+    </span>
+    <button aria-controls="labels-panel" aria-expanded="false" aria-label="Suggestions" data-slot="arrow" tabindex="-1" type="button">
+      <i class="arrow-icon">
+        "v"
+      </i>
+    </button>
+    <div aria-multiselectable="true" data-slot="panel" id="labels-panel" popover="manual" role="listbox">
+      <div aria-labelledby="labels-group-0" data-slot="group" role="group">
+        <div data-slot="group-label" id="labels-group-0" role="presentation">
+          <span class="group-text">
+            "Kind labels"
+          </span>
+        </div>
+        <div aria-selected="true" data-slot="option" id="labels-option-0" role="option">
+          <span aria-hidden="true" data-slot="icon">
+            <i class="option-icon">
+              "b"
+            </i>
+          </span>
+          <span data-slot="option-label">
+            <span class="option-text">
+              "Bug (picked)"
+            </span>
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <div aria-selected="false" data-slot="option" id="labels-option-1" role="option">
+          <span aria-hidden="true" data-slot="icon">
+            <i class="option-icon">
+              "f"
+            </i>
+          </span>
+          <span data-slot="option-label">
+            <span class="option-text">
+              "Feature"
+            </span>
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+      </div>
+      <div data-slot="separator" role="none">
+        <hr class="rule">
+      </div>
+      <div role="none">
+        <div aria-selected="false" data-slot="option" id="labels-option-2" role="option">
+          <span aria-hidden="true" data-slot="icon">
+            <i class="option-icon">
+              "d"
+            </i>
+          </span>
+          <span data-slot="option-label">
+            <span class="option-text">
+              "Docs"
+            </span>
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
