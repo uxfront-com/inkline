@@ -88,11 +88,6 @@ export function isOptionValue(items: Array<SelectItem>, text: string): boolean {
 	return flatOptions(items).some((option) => option.value === text);
 }
 
-/** Whether a picked value is text of people's own, which is its own label and in no list. */
-export function isOwnText(items: Array<SelectItem>, picked: SelectOption | undefined): boolean {
-	return !!picked && picked.label === picked.value && !isOptionValue(items, picked.value);
-}
-
 /**
  * The text the create option adds, or `""` for no create option: `query`, unless it already names an
  * option, is an option's value or is picked.

@@ -22,7 +22,6 @@ import {
 	displayText,
 	fold,
 	isOptionValue,
-	isOwnText,
 	matches,
 	optionNamed,
 	queryOf,
@@ -245,7 +244,6 @@ export function disconnectCombobox(root: HTMLElement): void {
 	if (!state) return;
 	close(state);
 	state.stopPosition?.();
-	clearTimeout(state.countTimer);
 	state.controller.abort();
 	if (state.speaks) releaseAnnouncer(root);
 	comboboxes.delete(root);
@@ -414,7 +412,7 @@ function move(state: Combobox, step: number): void {
 
 function open(state: Combobox): void {
 	const { input, panel, root } = state;
-	if (isOpen(state) || input.disabled || input.readOnly) return;
+	if (isOpen(state)) return;
 	// The panel carries the text field's name: its own `aria-label`, or its label's text.
 	const name = input.getAttribute("aria-label") ?? input.labels?.[0]?.textContent?.trim();
 	if (name) panel.setAttribute("aria-label", name);
@@ -465,7 +463,7 @@ function pick(state: Combobox, { option, index }: Row): void {
 	);
 	// The text clears for the next search, and the highlight stays on the option people toggled.
 	showValue(state, "");
-	highlight(state, index === CREATE_INDEX ? -1 : index);
+	highlight(state, index);
 }
 
 /**
@@ -489,9 +487,10 @@ function settleText(state: Combobox, pending: Pending = {}): boolean {
 	}
 	// Text people didn't change keeps its value, even when another option has the same label.
 	if (state.input.value === shown) return false;
-	// Nor does an option's label in another case or without its accents. Text of people's own goes on,
-	// since its case and accents are part of the value.
-	if (fold(typed) === fold(shown) && !isOwnText(options, picked[0])) {
+	// So does an option's label typed in another case or without its accents. Text of people's own is
+	// its own label, and its case and accents are part of the value, so a correction goes on.
+	const own = picked[0]?.label === picked[0]?.value;
+	if (!own && fold(typed) === fold(shown)) {
 		showValue(state, shown);
 		return false;
 	}

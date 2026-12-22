@@ -5,7 +5,8 @@
 // - `picked`: the same, with Spain picked.
 // - `unbound`: the same, with no binding.
 // - `grouped`: Destinations, two groups with a separator between them, and a disabled Australia.
-// - `multiple`: a Countries Combobox with France and Germany picked, bound.
+// - `multiple`: a Countries Combobox with France and Germany picked, bound, and a button of the
+//   page's own that drops France.
 // - `custom`: `allowCustomValue`, in a form of its own.
 // - `creatable`: `creatable`, in a form of its own.
 // - `creatable-multiple`: the same, for several values.
@@ -26,6 +27,7 @@
 // - `other-form`: a Combobox inside one form that belongs to another, through `form`.
 // - `driven`: the default Combobox, with buttons of the page's own that set its value, its text and
 //   its options.
+// - `own-text`: the same with `allowCustomValue`, and "france" typed as a value of its own.
 //
 // It emits `valueChange` with the value as JSON as it changes, `textChange`, `create` and
 // `dialogClose`.
@@ -63,6 +65,7 @@ export interface ComboboxCaseProps extends Pick<ComboboxProps, "color" | "varian
 		| "nameless"
 		| "conflict"
 		| "other-form"
+		| "own-text"
 		| "driven";
 }
 
@@ -132,7 +135,9 @@ export default function ComboboxCase({
 		{ value: "ch", label: "Switzerland" },
 		{ value: "gb", label: "United Kingdom" },
 	];
-	const one = ref<string>(scenario === "picked" || scenario === "driven" ? "es" : "");
+	const one = ref<string>(
+		scenario === "own-text" ? "france" : scenario === "picked" || scenario === "driven" ? "es" : "",
+	);
 	const many = ref<Array<string>>(
 		scenario === "icons"
 			? ["bug", "docs"]
@@ -207,6 +212,17 @@ export default function ComboboxCase({
 					v-model:value={many.value}
 					v-model:text={text.value}
 				/>
+			) : null}
+			{scenario === "multiple" ? (
+				<button
+					type="button"
+					id="drop-france"
+					onClick={() => {
+						many.value = many.value.filter((each) => each !== "fr");
+					}}
+				>
+					Drop France
+				</button>
 			) : null}
 			{scenario === "custom" ? (
 				<form id="order" aria-label="Order">
@@ -454,13 +470,14 @@ export default function ComboboxCase({
 					<form id="address" aria-label="Address"></form>
 				</>
 			) : null}
-			{scenario === "driven" ? (
+			{scenario === "driven" || scenario === "own-text" ? (
 				<>
 					<ICombobox
 						id="country"
 						name="country"
 						ariaLabel="Country"
 						options={changing.value}
+						allowCustomValue={scenario === "own-text"}
 						v-model:value={one.value}
 						v-model:text={text.value}
 					/>
