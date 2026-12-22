@@ -67,6 +67,14 @@ const mount = (scenario: string) => mountScenario(ComboboxCase, scenario);
 /** Two frames, enough for anything that was going to happen to have happened. */
 const frames = () =>
 	new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+/** The next task, with none of the delay a timer adds. */
+const nextTask = () =>
+	new Promise<void>((resolve) => {
+		const { port1, port2 } = new MessageChannel();
+		port1.addEventListener("message", () => resolve(), { once: true });
+		port1.start();
+		port2.postMessage(undefined);
+	});
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** The last message in the live region the components share, which keeps each one a few seconds. */
@@ -1203,6 +1211,28 @@ describeTargets("combobox/combobox", () => {
 		expect(input.value).toBe("Frances");
 		expect(values(view)).toEqual(["fr"]);
 	});
+
+	it(
+		"combobox/value: text people type as the page's own value is being drawn stays",
+		interactive,
+		async () => {
+			const view = await mount("driven");
+			const input = inputOf(view);
+			input.focus();
+			// React runs effects a task or two after it draws, and people can type in between.
+			for (const tasks of [1, 2, 3, 4]) {
+				byId(view, tasks % 2 ? "set-pt" : "set-none").click();
+				for (let task = 0; task < tasks; task++) {
+					await nextTask();
+				}
+				input.value = `typed ${tasks}`;
+				input.dispatchEvent(new Event("input", { bubbles: true }));
+				await frames();
+				await frames();
+				expect(input.value).toBe(`typed ${tasks}`);
+			}
+		},
+	);
 
 	it(
 		"combobox/value: with multiple, a value the page changes leaves what people are typing",
