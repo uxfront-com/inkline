@@ -343,14 +343,16 @@ function rows(state: Combobox): Array<Row> {
 		: matching(state);
 }
 
+/** Whether an option stands for one of `values`, or, for the blank one, for none. */
+const holds = (option: HTMLOptionElement, values: Array<string>) =>
+	option.hidden ? values.length === 0 : values.includes(option.value);
+
 /**
  * Selects what's picked in the `<select>`, and marks what it mounted with as each option's default,
  * so a form's reset lands on it. Not every framework writes either once an option comes or goes.
  */
 function syncSelect({ select, settings, first }: Combobox): void {
 	const values = settings.picked.map((option) => option.value);
-	const holds = (option: HTMLOptionElement, list: Array<string>) =>
-		option.hidden ? list.length === 0 : list.includes(option.value);
 	const list = Array.from(select.options);
 	for (const option of list) {
 		option.defaultSelected = holds(option, first);
@@ -539,7 +541,8 @@ function submit({ select }: Combobox): void {
 	if (submitter?.disabled) return;
 	// With no submit button, `Enter` only submits a form with one text field.
 	const fields = controls.filter(
-		(control) => control instanceof HTMLInputElement && BLOCKS_SUBMIT.has(control.type),
+		(control) =>
+			control.localName === "input" && BLOCKS_SUBMIT.has((control as HTMLInputElement).type),
 	);
 	if (!submitter && fields.length > 1) return;
 	form.requestSubmit(submitter);

@@ -564,7 +564,9 @@ describeTargets("combobox/combobox", () => {
 			const heard: Array<string> = [];
 			const observer = new MutationObserver((records) => {
 				for (const record of records) {
-					for (const node of record.addedNodes) heard.push(node.textContent ?? "");
+					for (const node of record.addedNodes) {
+						heard.push(node.textContent ?? "");
+					}
 				}
 			});
 			observer.observe(region, { childList: true });
@@ -591,7 +593,9 @@ describeTargets("combobox/combobox", () => {
 			const view = await mount("picked");
 			let reached = 0;
 			const listener = (event: KeyboardEvent) => {
-				if (event.key === "Escape") reached++;
+				if (event.key === "Escape") {
+					reached++;
+				}
 			};
 			window.addEventListener("keydown", listener);
 			await type(view, "x");

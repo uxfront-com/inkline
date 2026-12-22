@@ -439,6 +439,7 @@ export default function IComboboxBase({
 				aria-describedby={ariaDescribedby}
 				aria-invalid={ariaInvalid ? "true" : undefined}
 				aria-required={required ? "true" : undefined}
+				aria-readonly={readonly ? "true" : undefined}
 				placeholder={placeholder}
 				disabled={disabled}
 				readonly={readonly}

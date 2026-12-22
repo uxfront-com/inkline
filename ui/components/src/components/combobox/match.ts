@@ -12,7 +12,7 @@ export const CREATE_INDEX = -2;
  * The marks NFD splits off a letter in the Latin, Greek and Cyrillic alphabets. Other marks stay,
  * since they're vowels in scripts like Devanagari and Thai, where dropping one makes another word.
  */
-const ACCENTS = /[̀-ͯ᪰-᫿᷀-᷿⃐-⃿︠-︯]/g;
+const ACCENTS = /[̀-ͯ]|[᪰-᫿]|[᷀-᷿]|[⃐-⃿]|[︠-︯]/g;
 
 /** Text without its case and accents, so "zur" finds "Zürich". */
 export function fold(text: string): string {

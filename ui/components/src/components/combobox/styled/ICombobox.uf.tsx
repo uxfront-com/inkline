@@ -100,7 +100,7 @@ export default function ICombobox({
 			removedLabel={removedLabel}
 			v-model:value={value.value}
 			v-model:text={text.value}
-			onCreate={(created) => emit("create", created)}
+			onCreate={(created: string) => emit("create", created)}
 		>
 			{{
 				leading: slots.leading,
