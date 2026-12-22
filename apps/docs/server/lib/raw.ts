@@ -141,7 +141,7 @@ function keepFramework(lines: ReadonlyArray<string>, copy: FrameworkCopy): Array
 
 /**
  * Writes each `::add-component` out as its two commands, each under its tab's
- * name, as AddComponent.vue shows them. `framework` goes in shadcn's path.
+ * name, as AddComponent.vue shows them. `framework` goes in shadcn's URL.
  */
 function writeCommands(lines: ReadonlyArray<string>, framework: string): Array<string> {
 	const out: Array<string> = [];
