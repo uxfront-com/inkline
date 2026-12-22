@@ -148,12 +148,12 @@ function find(sources: ReadonlyArray<{ path: string; text: string }>, pattern: R
 }
 
 describe("addCommands", () => {
-	it("gives Inkline's command first, then shadcn's, which reads the item from the package", () => {
+	it("gives Inkline's command first, then shadcn's, which reads the item from the site", () => {
 		expect(addCommands("button", "vue")).toEqual([
 			{ label: "Inkline", code: "npx inkline add button" },
 			{
 				label: "shadcn",
-				code: "npx shadcn@4 add ./node_modules/@inkline/vue/dist/registry/button.json",
+				code: "npx shadcn@4 add https://inkline.io/r/vue/button.json",
 			},
 		]);
 	});
@@ -161,7 +161,7 @@ describe("addCommands", () => {
 	it("adds several components with one command", () => {
 		expect(addCommands("field input", "react").map((command) => command.code)).toEqual([
 			"npx inkline add field input",
-			"npx shadcn@4 add ./node_modules/@inkline/react/dist/registry/field.json ./node_modules/@inkline/react/dist/registry/input.json",
+			"npx shadcn@4 add https://inkline.io/r/react/field.json https://inkline.io/r/react/input.json",
 		]);
 	});
 

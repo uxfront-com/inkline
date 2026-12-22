@@ -11,8 +11,10 @@
  * 2. **Add with `inkline`.** The packed command writes the Button's item from the installed package.
  *    Every file lands where the item says, byte for byte, and no other file changes. `inkline diff`
  *    then finds no difference, and the install line the command printed runs as it is.
- * 3. **Add with shadcn.** From the clean app again, shadcn's `add` installs the same item. The whole
- *    project, its manifest and lockfile included, has to match the one step 2 left.
+ * 3. **Add with shadcn.** From the clean app again, shadcn's `add` installs the same item by its URL,
+ *    as the docs show it. A local server stands in for the website, with the files it serves at
+ *    `/r/<framework>/`. The whole project, its manifest and lockfile included, has to match the one
+ *    step 2 left.
  * 4. **Build.** The app builds and type-checks with the starter's own commands.
  * 5. **Render.** The Button has the recipe's classes and background in Chromium, and again from the
  *    server's HTML, with JavaScript off.
@@ -33,6 +35,7 @@ import {
 	rmSync,
 	writeFileSync,
 } from "node:fs";
+import type { Server } from "node:http";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
@@ -42,6 +45,7 @@ import {
 	ENV,
 	packageManager,
 	readJson,
+	ROOT,
 	workspace,
 } from "@inkline/package-check/project";
 import type { Browser } from "playwright";
@@ -83,6 +87,7 @@ const CONTENT_TYPES: Record<string, string> = {
 	".js": "text/javascript",
 	".css": "text/css",
 	".svg": "image/svg+xml",
+	".json": "application/json",
 };
 
 /** The Button, as one page renders it. */
@@ -113,6 +118,9 @@ const registry = await startRegistry([theme, ...packages]);
 const packedVersions = Object.fromEntries(
 	[theme, ...packages].map(({ manifest }) => [manifest.name, manifest.version]),
 );
+/** Stands in for the website: the items `pnpm --filter website registry` copies to its `/r/`. */
+const items = serveFiles(join(ROOT, "ui/components/dist/registry"));
+const itemsUrl = await listen(items);
 const browser = await chromium.launch();
 const failures: Array<string> = [];
 try {
@@ -133,6 +141,7 @@ try {
 } finally {
 	await browser.close();
 	registry.server.close();
+	items.close();
 	if (process.env.KEEP_APPS) {
 		console.log(`The apps are in ${work}`);
 	} else {
@@ -157,8 +166,9 @@ async function checkApp(
 	setUp(`@inkline/${framework}`, app, project);
 	await run("pnpm", ["install"], project);
 
-	const item = `./node_modules/@inkline/${framework}/dist/registry/button.json`;
-	const buttonItem = readJson<RegistryItem>(join(project, item));
+	const buttonItem = readJson<RegistryItem>(
+		join(project, `node_modules/@inkline/${framework}/dist/registry/button.json`),
+	);
 	const clean = readTree(project);
 	const { stdout, problems } = await addButton(inkline, buttonItem, { root: project });
 	const installLine = stdout.split("\n").find((line) => line.startsWith("pnpm add "));
@@ -171,7 +181,11 @@ async function checkApp(
 	// Back to the clean app, its `node_modules` too, so shadcn's command starts where Inkline's did.
 	restoreTree(project, clean);
 	await run("pnpm", ["install"], project);
-	await run("pnpm", ["dlx", SHADCN, "add", item, "--yes"], project);
+	await run(
+		"pnpm",
+		["dlx", SHADCN, "add", `${itemsUrl}/${framework}/button.json`, "--yes"],
+		project,
+	);
 	problems.push(
 		...differences(ours, readTree(project)).map(
 			(path) =>
@@ -356,7 +370,19 @@ async function serve(
 			page.replace(mount, () => mount + html),
 		);
 	}
-	const server = createServer((request, response) => {
+	const server = serveFiles(dir);
+	return {
+		url: await listen(server),
+		serverPage: site.server ? SERVER_PAGE : "",
+		stop: () => {
+			server.close();
+		},
+	};
+}
+
+/** A server of a folder's files, not started yet. */
+function serveFiles(dir: string): Server {
+	return createServer((request, response) => {
 		const path = new URL(request.url ?? "/", "http://localhost").pathname;
 		const file = join(dir, path === "/" ? "index.html" : path);
 		if (!existsSync(file)) {
@@ -366,13 +392,6 @@ async function serve(
 		const type = CONTENT_TYPES[extname(file)] ?? "application/octet-stream";
 		response.writeHead(200, { "content-type": type }).end(readFileSync(file));
 	});
-	return {
-		url: await listen(server),
-		serverPage: site.server ? SERVER_PAGE : "",
-		stop: () => {
-			server.close();
-		},
-	};
 }
 
 async function freePort(): Promise<number> {
