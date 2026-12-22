@@ -18,9 +18,12 @@ export const COMBOBOX_EMPTY = {
  * class restyles a Select and a Combobox alike. It has no axes of its own, since `useSelectRecipe`
  * has them.
  *
- * Its own tokens are the Open Components Combobox's three, `--combobox--empty--padding-block`,
- * `--combobox--empty--padding-inline` and `--combobox--empty--color`, set at zero specificity on
- * `:where(.combobox)`, so one class of yours that sets one wins.
+ * Its own tokens are the Open Components Combobox's three, set at zero specificity on
+ * `:where(.combobox)`, so one class of yours that sets one wins:
+ *
+ * - `--combobox--empty--padding-block`: the space above and below the text shown when nothing matches.
+ * - `--combobox--empty--padding-inline`: the space at its sides.
+ * - `--combobox--empty--color`: its color.
  *
  * The Select's tokens are read as plain `var()`s, since its recipe may be registered after this one.
  * A part the Select's recipe places elsewhere is selected through both classes, `.select.combobox`, so
