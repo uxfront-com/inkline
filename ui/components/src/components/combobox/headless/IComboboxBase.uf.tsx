@@ -307,13 +307,13 @@ export default function IComboboxBase({
 			{ signal },
 		);
 		// The text field's own event, since React draws what one changes before the next key.
-		const input = el.querySelector<HTMLInputElement>(':scope > input[role="combobox"]');
-		input?.addEventListener(
+		const control = el.querySelector<HTMLInputElement>(':scope > input[role="combobox"]');
+		control?.addEventListener(
 			"input",
 			() => {
 				typing = true;
-				field.value = input.value;
-				draft.value = input.value;
+				field.value = control.value;
+				draft.value = control.value;
 			},
 			{ signal },
 		);

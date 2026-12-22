@@ -496,7 +496,36 @@
       "selectors": [
         "uf-i-combobox-base"
       ],
-      "props": [],
+      "props": [
+        "allowCustomValue",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "class",
+        "creatable",
+        "createLabel",
+        "disabled",
+        "emptyLabel",
+        "filter",
+        "form",
+        "id",
+        "multiple",
+        "name",
+        "options",
+        "placeholder",
+        "readonly",
+        "removeLabel",
+        "removedLabel",
+        "required",
+        "resultLabel",
+        "resultsLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners"
+      ],
       "models": [
         "text",
         "value"

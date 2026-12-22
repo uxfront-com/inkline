@@ -41,8 +41,14 @@ it("doesn't warn about a switch with a label", async () => {
 	expect(await warningsFrom('<uf-i-switch label="Wi-Fi"></uf-i-switch>')).toEqual([]);
 });
 
+/** Room for the whole styled bundle, which is over Node's default of 1 MB. */
+const BUNDLE_BUFFER = 16 * 1024 * 1024;
+
 function bundleAsApp(...args: Array<string>): string {
-	return execFileSync(process.execPath, ["test/bundle-as-app.ts", ...args], { encoding: "utf8" });
+	return execFileSync(process.execPath, ["test/bundle-as-app.ts", ...args], {
+		encoding: "utf8",
+		maxBuffer: BUNDLE_BUFFER,
+	});
 }
 
 // The names left in a bundle, not the bundle, so a failure doesn't print all of it.

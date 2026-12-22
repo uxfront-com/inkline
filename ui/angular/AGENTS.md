@@ -45,6 +45,8 @@ Two settings keep every component compiled:
 
 One more plugin in `vite.config.ts`, `inkline:keep-ng-dev-mode`, keeps the components' development warnings. Unframework compiles `isDev` to a check of Angular's `ngDevMode`, for the app's build to answer. Analog defines `ngDevMode` as `false` in every production build, so without the plugin our build drops the warnings for every app. The plugin also writes `process.env.NODE_ENV`, which `toast()` reads for its warnings since a module can't read `isDev`, as the same answer to `ngDevMode`. The bundle also keeps the checks Angular's compiler adds, which name signals in Angular DevTools. An app's production build drops them all.
 
+The output is minified without `compress`. With it, Oxc writes a long list of strings, like the Combobox's inputs, as `"a.b.c".split(".")`, and an app's Angular build fails on inputs that aren't an array literal.
+
 Last, the build copies the Angular registry items from `ui/components/dist/registry/angular/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
 ## Preview
