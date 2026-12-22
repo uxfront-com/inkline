@@ -1,0 +1,13 @@
+- button "Before"
+- form "Order":
+  - combobox "Country"
+  - button "Suggestions"
+  - combobox "Countries"
+  - text: Spain
+  - button "Remove Spain"
+  - button "Suggestions"
+  - combobox "City": Lyon
+  - button "Suggestions"
+  - button "Send"
+  - button "Reset"
+- button "After"

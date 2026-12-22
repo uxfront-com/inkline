@@ -1,0 +1,18 @@
+{
+	"description": "The headless Combobox, with no styles: single and multiple, and with its slots filled.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"multiple": {
+			"props": {
+				"scenario": "multiple"
+			}
+		},
+		"slots": {
+			"props": {
+				"scenario": "slots"
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+- button "Before"
+- combobox "Countries"
+- text: France Germany
+- button "Suggestions" [disabled]
+- button "After"

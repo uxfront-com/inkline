@@ -1,0 +1,75 @@
+<div style="padding: 24px 24px 240px;">
+  <div data-size="md" data-state="closed">
+    <select aria-hidden="true" data-slot="native" multiple="" name="countries" tabindex="-1">
+      <option selected="" value="fr">
+        "France"
+      </option>
+      <option selected="" value="de">
+        "Germany"
+      </option>
+      <option value="es">
+        "Spain"
+      </option>
+    </select>
+    <input aria-autocomplete="list" aria-controls="countries-panel" aria-expanded="false" aria-label="Countries" autocapitalize="off" autocomplete="off" data-slot="control" id="countries" role="combobox" spellcheck="false" type="text" value="">
+    <span data-slot="tags">
+      <span data-slot="tag-item">
+        <span data-size="md" data-slot="tag">
+          <span data-slot="label">
+            "France"
+          </span>
+          <button aria-label="Remove France" data-slot="remove" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </span>
+      </span>
+      <span data-slot="tag-item">
+        <span data-size="md" data-slot="tag">
+          <span data-slot="label">
+            "Germany"
+          </span>
+          <button aria-label="Remove Germany" data-slot="remove" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </span>
+      </span>
+    </span>
+    <button aria-controls="countries-panel" aria-expanded="false" aria-label="Suggestions" data-slot="arrow" tabindex="-1" type="button">
+      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </button>
+    <div aria-multiselectable="true" data-slot="panel" id="countries-panel" popover="manual" role="listbox">
+      <div role="none">
+        <div aria-selected="true" data-slot="option" id="countries-option-0" role="option">
+          <span data-slot="option-label">
+            "France"
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <div aria-selected="true" data-slot="option" id="countries-option-1" role="option">
+          <span data-slot="option-label">
+            "Germany"
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+        <div aria-selected="false" data-slot="option" id="countries-option-2" role="option">
+          <span data-slot="option-label">
+            "Spain"
+          </span>
+          <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
