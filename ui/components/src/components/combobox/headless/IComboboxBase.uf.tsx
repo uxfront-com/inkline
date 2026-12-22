@@ -58,9 +58,9 @@ import type { ComboboxBaseProps } from "../types.ts";
 //
 // The ids come from `id`, or else `name`: `<base>-panel`, `<base>-option-<n>` and `<base>-group-<n>`,
 // with `n` from the place in `options`, so the server and the browser agree and an option keeps its id
-// as the list narrows. `id`, the ARIA and `autocomplete` go on the text field, `name` and `form` on
-// the `<select>`, and every attribute the Combobox doesn't declare, classes and styles included, on
-// the root.
+// as the list narrows. `id`, the ARIA and `autocomplete` go on the text field, and `name` on the
+// `<select>`. `form` goes on both, so `Enter` in the text submits the form the value is in. Every
+// attribute the Combobox doesn't declare, classes and styles included, goes on the root.
 export default function IComboboxBase({
 	id,
 	name,
@@ -426,6 +426,7 @@ export default function IComboboxBase({
 			<input
 				id={id}
 				type="text"
+				form={form}
 				data-slot="control"
 				role="combobox"
 				autocomplete={autocomplete}

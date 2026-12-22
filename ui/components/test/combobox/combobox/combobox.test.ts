@@ -9,6 +9,7 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
+import { matches } from "../../../src/components/combobox/match";
 import ComboboxCase from "./ComboboxCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
@@ -298,6 +299,55 @@ describeTargets("combobox/combobox", () => {
 	);
 
 	it(
+		"combobox/keyboard: Enter that ends an input method's word picks and submits nothing",
+		interactive,
+		async () => {
+			const view = await mount("custom");
+			let submits = 0;
+			formOf(view).addEventListener("submit", (event) => {
+				event.preventDefault();
+				submits++;
+			});
+			await type(view, "ger{ArrowDown}");
+			await expect.poll(() => highlighted(view)).toBe("Germany");
+			// Safari ends the word first, and says so with the key's old code alone.
+			for (const composing of [{ isComposing: true }, { keyCode: 229 }]) {
+				inputOf(view).dispatchEvent(
+					new KeyboardEvent("keydown", {
+						key: "Enter",
+						bubbles: true,
+						cancelable: true,
+						...composing,
+					}),
+				);
+				await frames();
+				expect(isOpen(view)).toBe(true);
+				expect(highlighted(view)).toBe("Germany");
+			}
+			expect(values(view)).toEqual([]);
+			expect(submits).toBe(0);
+		},
+	);
+
+	it(
+		"combobox/keyboard: the highlight follows its option as the page changes the list, and goes with it",
+		interactive,
+		async () => {
+			const view = await mount("driven");
+			await userEvent.click(toggleOf(view));
+			await opened(view);
+			await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+			await expect.poll(() => highlighted(view)).toBe("Germany");
+			byId(view, "add-austria").click();
+			await expect.poll(() => labelsOf(view)[0]).toBe("Austria");
+			await expect.poll(() => highlighted(view)).toBe("Germany");
+			byId(view, "drop-germany").click();
+			await expect.poll(() => labelsOf(view)).not.toContain("Germany");
+			await expect.poll(() => highlighted(view)).toBeUndefined();
+		},
+	);
+
+	it(
 		"combobox/typing-edits: letters, Space, Home, End and the side arrows edit the text and move no highlight",
 		interactive,
 		async () => {
@@ -424,6 +474,37 @@ describeTargets("combobox/combobox", () => {
 	);
 
 	it(
+		"combobox/opt-in-values: allowCustomValue takes a correction of only case or accents as typed",
+		interactive,
+		async () => {
+			const view = await mount("custom");
+			const sent = () => new FormData(formOf(view)).getAll("country");
+			for (const text of ["cafe", "Cafe", "Caf\u00e9"]) {
+				await replace(view, `${text}{Tab}`);
+				await expect.poll(sent).toEqual([text]);
+				expect(inputOf(view).value).toBe(text);
+			}
+			// An option keeps its own label, however people type it.
+			await replace(view, "france{Tab}");
+			await expect.poll(sent).toEqual(["fr"]);
+			await replace(view, "FRANCE{Tab}");
+			await expect.poll(() => inputOf(view).value).toBe("France");
+			expect(sent()).toEqual(["fr"]);
+		},
+	);
+
+	it(
+		"combobox/opt-in-values: allowCustomValue doesn't keep text that's an option's value",
+		interactive,
+		async () => {
+			const view = await mount("custom");
+			await type(view, "es{Tab}");
+			await expect.poll(() => inputOf(view).value).toBe("");
+			expect(values(view)).toEqual([]);
+		},
+	);
+
+	it(
 		"combobox/create-event: the create option comes last, fires create and picks what people typed",
 		interactive,
 		async () => {
@@ -473,6 +554,12 @@ describeTargets("combobox/combobox", () => {
 				.toEqual(["Finland", "Iceland", "Ireland", "New Zealand", "Switzerland"]);
 		},
 	);
+
+	it("combobox/filter: vowel signs count, since dropping one makes another word", () => {
+		expect(matches("\u0915\u0940", "\u0915\u093e")).toBe(false);
+		expect(matches("\u0e01\u0e34", "\u0e01\u0e35")).toBe(false);
+		expect(matches("\u0419\u043e\u0434", "\u0438\u043e\u0434")).toBe(true);
+	});
 
 	it(
 		"combobox/filter: groups with no match go, and separators with nothing on one side",
@@ -634,6 +721,14 @@ describeTargets("combobox/combobox", () => {
 		},
 	);
 
+	it("combobox/escape: a Dialog that closes takes the open panel with it", interactive, async () => {
+		const view = await mount("dialog");
+		await type(view, "fra");
+		await opened(view);
+		view.container.querySelector("dialog")!.close();
+		await closed(view);
+	});
+
 	it(
 		"combobox/press-outside: a press outside closes it, and one in its text doesn't",
 		interactive,
@@ -662,6 +757,27 @@ describeTargets("combobox/combobox", () => {
 			expect(values(view)).toEqual(["fr"]);
 		},
 	);
+
+	it(
+		"combobox/press-outside: a press on the field around the text focuses the text",
+		interactive,
+		async () => {
+			const view = await mount("multiple");
+			await userEvent.click(rootOf(view).querySelector('[data-slot="tag"]')!);
+			expect(document.activeElement).toBe(inputOf(view));
+			expect(isOpen(view)).toBe(false);
+		},
+	);
+
+	it("combobox/press-outside: a press on a disabled option picks nothing", interactive, async () => {
+		const view = await mount("grouped");
+		await userEvent.click(toggleOf(view));
+		await opened(view);
+		option(view, "Australia").click();
+		await frames();
+		expect(isOpen(view)).toBe(true);
+		expect(values(view)).toEqual([]);
+	});
 
 	it(
 		"combobox/removable-tags: a tag's button removes it, focus moves to the next, and then to the text",
@@ -804,6 +920,73 @@ describeTargets("combobox/combobox", () => {
 	);
 
 	it(
+		"combobox/native-form: a reset has the first values in the form at once",
+		interactive,
+		async () => {
+			const view = await mount("form");
+			await type(view, "fra{ArrowDown}{Enter}{Escape}", 1);
+			const data = () => new FormData(formOf(view)).getAll("countries");
+			await expect.poll(data).toEqual(["fr", "es"]);
+			// Not `form.reset()`, since the Reset button's id takes that name.
+			HTMLFormElement.prototype.reset.call(formOf(view));
+			expect(data()).toEqual(["es"]);
+		},
+	);
+
+	it(
+		"combobox/native-form: Enter submits the form that form names, and not the one around it",
+		interactive,
+		async () => {
+			const view = await mount("other-form");
+			const sent: Array<string> = [];
+			for (const id of ["order", "address"]) {
+				byId(view, id).addEventListener("submit", (event) => {
+					event.preventDefault();
+					const data = new FormData(event.target as HTMLFormElement);
+					sent.push(`${id}:${data.getAll("country").join()}`);
+				});
+			}
+			inputOf(view).focus();
+			await userEvent.keyboard("{Enter}");
+			await expect.poll(() => sent).toEqual(["address:"]);
+			await type(view, "spain{Escape}{Enter}");
+			await expect.poll(() => sent).toEqual(["address:", "address:es"]);
+			await userEvent.keyboard("{Enter}");
+			await expect.poll(() => sent).toEqual(["address:", "address:es", "address:es"]);
+		},
+	);
+
+	it(
+		"combobox/native-form: Enter with a new value submits only where Enter in a text field would",
+		interactive,
+		async () => {
+			const view = await mount("custom");
+			const form = formOf(view);
+			let submits = 0;
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				submits++;
+			});
+			const enter = async (text: string) => {
+				await replace(view, `${text}{Escape}{Enter}`);
+				await expect.poll(() => values(view)).toEqual([text]);
+				await frames();
+			};
+			const second = form.appendChild(document.createElement("input"));
+			await enter("Atlantis");
+			expect(submits, "two text fields and no submit button").toBe(0);
+			const send = form.appendChild(document.createElement("button"));
+			await enter("Avalon");
+			expect(submits, "a submit button").toBe(1);
+			send.disabled = true;
+			await enter("Eldorado");
+			expect(submits, "a disabled submit button").toBe(1);
+			second.remove();
+			send.remove();
+		},
+	);
+
+	it(
 		"combobox/native-events: a pick fires one input and one change from the select, and typing fires none",
 		interactive,
 		async () => {
@@ -937,6 +1120,7 @@ describeTargets("combobox/combobox", () => {
 			expect(root.classList.contains("combobox")).toBe(true);
 			expect(root.style.maxWidth).toBe("20rem");
 			expect(selectOf(view).getAttribute("form")).toBe("elsewhere");
+			expect(inputOf(view).getAttribute("form")).toBe("elsewhere");
 			expect(selectOf(view).name).toBe("country");
 			const input = inputOf(view);
 			expect(input.id).toBe("country");

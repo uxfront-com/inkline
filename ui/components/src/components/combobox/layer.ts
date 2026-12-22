@@ -22,6 +22,7 @@ import {
 	displayText,
 	fold,
 	isOptionValue,
+	isOwnText,
 	matches,
 	optionNamed,
 	queryOf,
@@ -487,8 +488,11 @@ function settleText(state: Combobox, pending: Pending = {}): boolean {
 		return changed;
 	}
 	// Text people didn't change keeps its value, even when another option has the same label.
-	if (fold(typed) === fold(shown)) {
-		if (state.input.value !== shown) showValue(state, shown);
+	if (state.input.value === shown) return false;
+	// Nor does an option's label in another case or without its accents. Text of people's own goes on,
+	// since its case and accents are part of the value.
+	if (fold(typed) === fold(shown) && !isOwnText(options, picked[0])) {
+		showValue(state, shown);
 		return false;
 	}
 	let next = picked.map((each) => each.value);

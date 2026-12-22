@@ -15,9 +15,9 @@ import type { ComboboxProps } from "../types.ts";
  *
  * `value` binds a string, or an array with `multiple`, and `text` what people typed. `create` fires
  * with the text of a value people add, with `creatable`. `id`, the ARIA props and `autocomplete` go on
- * the text field, `name` and `form` on a hidden native `<select>`, and every attribute the Combobox
- * doesn't declare, its `class` and `style` included, on the root. The root mirrors `size` and the
- * panel's state as `data-size` and `data-state`. In a Field, bind its slot props: `id`,
+ * the text field, `name` on a hidden native `<select>`, `form` on both, and every attribute the
+ * Combobox doesn't declare, its `class` and `style` included, on the root. The root mirrors `size` and
+ * the panel's state as `data-size` and `data-state`. In a Field, bind its slot props: `id`,
  * `ariaDescribedby`, `ariaInvalid`, `required`, `disabled` and `size`.
  */
 export default function ICombobox({

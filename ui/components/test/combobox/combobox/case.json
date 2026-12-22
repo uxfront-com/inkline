@@ -1,5 +1,5 @@
 {
-	"description": "The styled Combobox: single and multiple, picked and blank, with groups and a disabled option, with values of people's own, in a form, in a Field, in a Dialog, disabled, read-only, at five sizes, with icons, long, filtered by the page, in German, with attributes, nameless and driven.",
+	"description": "The styled Combobox: single and multiple, picked and blank, with groups and a disabled option, with values of people's own, in a form, in a Field, in a Dialog, disabled, read-only, at five sizes, with icons, long, filtered by the page, in German, with attributes, nameless, in another form and driven.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -114,6 +114,11 @@
 		"conflict": {
 			"props": {
 				"scenario": "conflict"
+			}
+		},
+		"other-form": {
+			"props": {
+				"scenario": "other-form"
 			}
 		},
 		"driven": {

@@ -23,7 +23,9 @@
 // - `attributes`: a class, a style, a test id and a `title` on the Combobox, and `form`.
 // - `nameless`: a Combobox with no name, no `id` and no `name`, which warns in development.
 // - `conflict`: `allowCustomValue` with `multiple`, which warns in development.
-// - `driven`: the default Combobox, with buttons of the page's own that set its value and its text.
+// - `other-form`: a Combobox inside one form that belongs to another, through `form`.
+// - `driven`: the default Combobox, with buttons of the page's own that set its value, its text and
+//   its options.
 //
 // It emits `valueChange` with the value as JSON as it changes, `textChange`, `create` and
 // `dialogClose`.
@@ -60,6 +62,7 @@ export interface ComboboxCaseProps extends Pick<ComboboxProps, "color" | "varian
 		| "attributes"
 		| "nameless"
 		| "conflict"
+		| "other-form"
 		| "driven";
 }
 
@@ -140,6 +143,7 @@ export default function ComboboxCase({
 	const sent = ref(["es"]);
 	const city = ref("Lyon");
 	const text = ref("");
+	const changing = ref([...countries]);
 	const dialogOpen = ref(scenario === "dialog");
 	/** What a server would send back for `text`: labels that start with it, and never what's picked. */
 	const remote = computed(() =>
@@ -435,13 +439,28 @@ export default function ComboboxCase({
 					allowCustomValue={true}
 				/>
 			) : null}
+			{scenario === "other-form" ? (
+				<>
+					<form id="order" aria-label="Order">
+						<ICombobox
+							id="country"
+							name="country"
+							ariaLabel="Country"
+							options={countries}
+							form="address"
+							v-model:value={one.value}
+						/>
+					</form>
+					<form id="address" aria-label="Address"></form>
+				</>
+			) : null}
 			{scenario === "driven" ? (
 				<>
 					<ICombobox
 						id="country"
 						name="country"
 						ariaLabel="Country"
-						options={countries}
+						options={changing.value}
 						v-model:value={one.value}
 						v-model:text={text.value}
 					/>
@@ -471,6 +490,26 @@ export default function ComboboxCase({
 						}}
 					>
 						Search land
+					</button>
+					<button
+						type="button"
+						id="add-austria"
+						onClick={() => {
+							changing.value = [{ value: "at", label: "Austria" }, ...changing.value];
+						}}
+					>
+						Add Austria
+					</button>
+					<button
+						type="button"
+						id="drop-germany"
+						onClick={() => {
+							changing.value = changing.value.filter(
+								(item) => !("value" in item) || item.value !== "de",
+							);
+						}}
+					>
+						Drop Germany
 					</button>
 				</>
 			) : null}
