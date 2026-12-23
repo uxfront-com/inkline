@@ -29,7 +29,7 @@ import {
 	tableProblems,
 	tableState,
 } from "../data";
-import { followFocus, measureRegion } from "../focus";
+import { followFocus, ignoreEmptySelectAll, measureRegion } from "../focus";
 import type { TableBaseProps, TableCellRow, TableColumn, TableRow, TableSort } from "../types.ts";
 
 // A native `<table>` in a region of its own that scrolls, so the page never does. The rows and cells
@@ -151,6 +151,7 @@ export default function ITableBase<Row extends TableRow>({
 		// The live region has to be in the page before the first message, and people get here first.
 		el.addEventListener("focusin", () => prepareAnnouncer(el), { once: true });
 		unfollow = followFocus(el);
+		ignoreEmptySelectAll(el);
 		const measure = () => {
 			scrolls.value = measureRegion(el);
 		};

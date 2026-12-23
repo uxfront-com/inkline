@@ -1,4 +1,5 @@
 - button "Turn the page"
+- button "Empty the page"
 - region "Styled":
   - table "Styled":
     - caption: Styled

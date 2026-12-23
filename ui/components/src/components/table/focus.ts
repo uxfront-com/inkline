@@ -1,6 +1,7 @@
-// Where people are in a Table, and keeping them in view, with no framework in it. When the control
-// they were on goes, like "Try again" or a deleted row's button, focus would drop to the top of the
-// page. The table takes it instead, and says its name.
+// What a Table does in the page, with no framework in it: where people are, keeping them in view,
+// and a press with nothing to select. When the control they were on goes, like "Try again" or a
+// deleted row's button, focus would drop to the top of the page. The table takes it instead, and
+// says its name.
 
 /** Follows focus in a table's scroll region until the function it returns is called. */
 export function followFocus(region: HTMLElement): () => void {
@@ -73,5 +74,24 @@ export function measureRegion(region: HTMLElement): boolean {
 		region.scrollWidth > region.clientWidth + 1 ||
 		region.scrollHeight > region.clientHeight + 1 ||
 		document.activeElement === region
+	);
+}
+
+/**
+ * Leaves the header's checkbox as it was when it's pressed with no rows in the table. There's
+ * nothing to select, so no state changes, and the box would stay checked over the rows that come.
+ */
+export function ignoreEmptySelectAll(region: HTMLElement): void {
+	region.addEventListener(
+		"click",
+		(event) => {
+			const box = (event.target as Element).closest('[data-slot="head"] [data-slot="check"] input');
+			if (box && !region.querySelector('[data-slot="row"]')) {
+				// The browser puts the box back. React would hear the press before it does.
+				event.preventDefault();
+				event.stopPropagation();
+			}
+		},
+		{ capture: true },
 	);
 }

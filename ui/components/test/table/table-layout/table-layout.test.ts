@@ -3,7 +3,7 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, afterEach, beforeAll, expect, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { narrow } from "../narrow";
+import { dropMeasured, narrow } from "../narrow";
 import TableLayoutCase from "./TableLayoutCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
@@ -103,6 +103,7 @@ describeTargets("table/table-layout", () => {
 		await userEvent.hover(document.documentElement, { position: { x: PHONE * 2, y: 1 } });
 		const view = await mountScenario(TableLayoutCase, scenario);
 		await narrow(view, PHONE);
+		await dropMeasured(view);
 		await view.expectParity(scenario);
 		await expect(view.container).toHaveNoAxeViolations();
 	};

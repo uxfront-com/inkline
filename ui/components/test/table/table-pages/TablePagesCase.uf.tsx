@@ -1,4 +1,6 @@
 // Two pages of rows in a styled Table and in a headless one, each with its own selection bound.
+// `Empty the page` takes the rows away, as a table that loads has none yet, and a second press brings
+// them back.
 
 import { computed, ref } from "@uxfront/unframework";
 
@@ -19,9 +21,10 @@ const PAGES = [
 
 export default function TablePagesCase() {
 	const page = ref(0);
+	const empty = ref(false);
 	const styled = ref<Array<string>>([]);
 	const headless = ref<Array<string>>([]);
-	const rows = computed(() => PAGES[page.value] ?? []);
+	const rows = computed(() => (empty.value ? [] : (PAGES[page.value] ?? [])));
 
 	return (
 		<div>
@@ -32,6 +35,14 @@ export default function TablePagesCase() {
 				}}
 			>
 				Turn the page
+			</button>
+			<button
+				type="button"
+				onClick={() => {
+					empty.value = !empty.value;
+				}}
+			>
+				Empty the page
 			</button>
 			<ITable
 				id="styled"

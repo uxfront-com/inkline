@@ -3,7 +3,7 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
-import { narrow } from "../narrow";
+import { dropMeasured, narrow } from "../narrow";
 import TableCase from "./TableCase.uf.tsx";
 import type { TableCaseProps } from "./TableCase.uf.tsx";
 
@@ -105,6 +105,7 @@ describeTargets("table/table", () => {
 	it("table/deterministic-dom: and with every option on", interactive, async () => {
 		const view = await mount("options");
 		await narrow(view);
+		await dropMeasured(view);
 		await view.expectParity("options");
 		await expect(view.container).toHaveNoAxeViolations();
 	});
