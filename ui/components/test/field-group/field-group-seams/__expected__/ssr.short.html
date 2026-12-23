@@ -1,0 +1,112 @@
+<div>
+  <div>
+    <div data-case="select">
+      <div class="-horizontal _display:[inline-flex] _flex-direction:[row] _position:[relative] _vertical-align:[middle] field-group" data-orientation="horizontal">
+        <div class="-color-neutral -size-md -variant-default select" data-native="" data-size="md" data-state="closed">
+          <select aria-label="Currency" data-slot="control" name="currency">
+            <option disabled="" hidden="" value=""></option>
+            <option selected="" value="eur">
+              "EUR"
+            </option>
+            <option value="usd">
+              "USD"
+            </option>
+          </select>
+          <button aria-controls="currency-panel" aria-expanded="false" aria-haspopup="listbox" aria-hidden="true" role="combobox" tabindex="-1" type="button">
+            <span aria-hidden="true" data-slot="icon"></span>
+            <span data-slot="value">
+              "EUR"
+            </span>
+          </button>
+          <span aria-hidden="true" data-slot="arrow">
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </span>
+          <div data-slot="panel" id="currency-panel" popover="auto" role="listbox">
+            <div role="none">
+              <div aria-selected="true" data-slot="option" id="currency-option-0" role="option">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="option-label">
+                  "EUR"
+                </span>
+                <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+              <div aria-selected="false" data-slot="option" id="currency-option-1" role="option">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="option-label">
+                  "USD"
+                </span>
+                <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+          <input aria-label="Amount" class="input-field" data-slot="control" name="amount" type="text" value="">
+        </div>
+        <button class="_active:background:color.primary-shade-100 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:color.primary _aria-disabled:active:color:white _aria-disabled:background:color.primary _aria-disabled:color:white _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.primary-shade-100 _aria-pressed:background:color.primary-shade-100 _background:color.primary _border-color:primary-shade-50 _border-radius:md _border-style:border-style.solid _border-width:thin _color:white _cursor:[pointer] _dark:aria-disabled:active:background:color.primary _dark:aria-disabled:active:color:white _dark:aria-disabled:background:color.primary _dark:aria-disabled:color:white _dark:border-color:primary-tint-50 _dark:disabled:background:color.primary _dark:disabled:color:white _data-loading:cursor:[progress] _disabled:background:color.primary _disabled:color:white _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.primary-shade-50 _hover-capable:hover:color:white _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="primary" data-size="md" data-variant="solid" type="button">
+          <span data-slot="label">
+            "Convert now"
+          </span>
+        </button>
+      </div>
+    </div>
+    <div data-case="combobox">
+      <div class="-horizontal _display:[inline-flex] _flex-direction:[row] _position:[relative] _vertical-align:[middle] field-group" data-orientation="horizontal">
+        <div class="-color-neutral -size-md -variant-default combobox select" data-size="md" data-state="closed">
+          <select aria-hidden="true" data-slot="native" tabindex="-1">
+            <option disabled="" hidden="" value=""></option>
+            <option selected="" value="eur">
+              "EUR"
+            </option>
+            <option value="usd">
+              "USD"
+            </option>
+          </select>
+          <input aria-autocomplete="list" aria-controls="to-panel" aria-expanded="false" aria-label="To" autocapitalize="off" autocomplete="off" data-slot="control" id="to" role="combobox" spellcheck="false" type="text" value="EUR">
+          <span aria-hidden="true" data-slot="icon"></span>
+          <button aria-controls="to-panel" aria-expanded="false" aria-label="Suggestions" data-slot="arrow" tabindex="-1" type="button">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div data-slot="panel" id="to-panel" popover="manual" role="listbox">
+            <div role="none">
+              <div aria-selected="true" data-slot="option" id="to-option-0" role="option">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="option-label">
+                  "EUR"
+                </span>
+                <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+              <div aria-selected="false" data-slot="option" id="to-option-1" role="option">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="option-label">
+                  "USD"
+                </span>
+                <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+          <input aria-label="Amount" class="input-field" data-slot="control" name="to-amount" type="text" value="">
+        </div>
+        <button class="_active:background:color.primary-shade-100 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:color.primary _aria-disabled:active:color:white _aria-disabled:background:color.primary _aria-disabled:color:white _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.primary-shade-100 _aria-pressed:background:color.primary-shade-100 _background:color.primary _border-color:primary-shade-50 _border-radius:md _border-style:border-style.solid _border-width:thin _color:white _cursor:[pointer] _dark:aria-disabled:active:background:color.primary _dark:aria-disabled:active:color:white _dark:aria-disabled:background:color.primary _dark:aria-disabled:color:white _dark:border-color:primary-tint-50 _dark:disabled:background:color.primary _dark:disabled:color:white _data-loading:cursor:[progress] _disabled:background:color.primary _disabled:color:white _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.primary-shade-50 _hover-capable:hover:color:white _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="primary" data-size="md" data-variant="solid" type="button">
+          <span data-slot="label">
+            "Convert now"
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

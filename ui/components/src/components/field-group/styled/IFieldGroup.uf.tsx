@@ -6,15 +6,30 @@ import IFieldGroupBase from "../headless/IFieldGroupBase.uf.tsx";
 import type { FieldGroupProps } from "../types.ts";
 
 /**
- * The styled FieldGroup: joins the bordered controls placed as its direct children, like inputs,
- * buttons and badges, into one unit, merging their border radii and collapsing the inner seams.
+ * The styled FieldGroup: joins the controls inside it, like inputs, selects, buttons, badges and
+ * text in a `<span data-slot="text">`, into one unit. `label` names it for screen readers, and
  * `orientation` and `block` map to the recipe's axes.
  */
-export default function IFieldGroup({ id, orientation, block }: FieldGroupProps) {
+export default function IFieldGroup({
+	id,
+	label,
+	ariaLabelledby,
+	ariaDescribedby,
+	orientation = "horizontal",
+	block,
+}: FieldGroupProps) {
 	const slots = defineSlots<{ default?(): Element }>();
 
 	return (
-		<IFieldGroupBase id={id} class={fieldGroupRecipe({ orientation, block })}>
+		<IFieldGroupBase
+			id={id}
+			class={fieldGroupRecipe({ orientation, block })}
+			label={label}
+			ariaLabelledby={ariaLabelledby}
+			ariaDescribedby={ariaDescribedby}
+			data-orientation={orientation}
+			data-block={block === true || block === "true" ? "" : undefined}
+		>
 			{slots.default?.() ?? null}
 		</IFieldGroupBase>
 	);

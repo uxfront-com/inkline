@@ -1,0 +1,105 @@
+{
+	"description": "The styled Field Group's seams, with its controls in each place, orientation and direction, and with panels, text, wrappers and errors.",
+	"ssr": {
+		"horizontal-ltr": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "horizontal",
+				"dir": "ltr"
+			}
+		},
+		"horizontal-ltr-invalid": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "horizontal",
+				"dir": "ltr",
+				"invalid": true
+			}
+		},
+		"horizontal-rtl": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "horizontal",
+				"dir": "rtl"
+			}
+		},
+		"horizontal-rtl-invalid": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "horizontal",
+				"dir": "rtl",
+				"invalid": true
+			}
+		},
+		"vertical-ltr": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "vertical",
+				"dir": "ltr"
+			}
+		},
+		"vertical-ltr-invalid": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "vertical",
+				"dir": "ltr",
+				"invalid": true
+			}
+		},
+		"vertical-rtl": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "vertical",
+				"dir": "rtl"
+			}
+		},
+		"vertical-rtl-invalid": {
+			"props": {
+				"scenario": "mixed",
+				"orientation": "vertical",
+				"dir": "rtl",
+				"invalid": true
+			}
+		},
+		"others": {
+			"props": {
+				"scenario": "others"
+			}
+		},
+		"direction": {
+			"props": {
+				"scenario": "direction"
+			}
+		},
+		"solids": {
+			"props": {
+				"scenario": "solids"
+			}
+		},
+		"overlays": {
+			"props": {
+				"scenario": "overlays"
+			}
+		},
+		"narrow": {
+			"props": {
+				"scenario": "narrow"
+			}
+		},
+		"short": {
+			"props": {
+				"scenario": "short"
+			}
+		},
+		"small": {
+			"props": {
+				"scenario": "small"
+			}
+		},
+		"names": {
+			"props": {
+				"scenario": "names"
+			}
+		}
+	}
+}

@@ -755,8 +755,11 @@
     },
     "IFieldGroup": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "id",
+        "label",
         "orientation"
       ],
       "models": [],
@@ -765,7 +768,10 @@
     },
     "IFieldGroupBase": {
       "props": [
-        "id"
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "id",
+        "label"
       ],
       "models": [],
       "events": [],

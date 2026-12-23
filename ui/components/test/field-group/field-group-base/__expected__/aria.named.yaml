@@ -1,0 +1,3 @@
+- group "Convert money":
+  - textbox "Query"
+  - button "Search"
