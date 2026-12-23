@@ -45,6 +45,8 @@ export default defineConfig({
 				"ui/components/src/components/field/examples/**",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
+				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
+				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",
 				"ui/components/test/tag-group/**/*.uf.tsx",
 				"ui/components/src/components/select/styled/ISelect.uf.tsx",

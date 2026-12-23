@@ -1,0 +1,17 @@
+{
+	"description": "The styled Slider: a value, a range with a gap and marks, and an unbound one, in a form, in both directions, vertical, disabled, invalid, at each size, and with both thumbs on one spot.",
+	"ssr": {
+		"default": { "props": {} },
+		"rtl": { "props": { "dir": "rtl" } },
+		"vertical": { "props": { "orientation": "vertical" } },
+		"disabled": { "props": { "disabled": true } },
+		"invalid": { "props": { "invalid": true } },
+		"xs": { "props": { "size": "xs" } },
+		"sm": { "props": { "size": "sm" } },
+		"lg": { "props": { "size": "lg" } },
+		"xl": { "props": { "size": "xl" } },
+		"together": { "props": { "low": 50, "high": 50, "minGap": 0 } },
+		"together-low": { "props": { "low": 0, "high": 0, "minGap": 0 } },
+		"together-high": { "props": { "low": 100, "high": 100, "minGap": 0 } }
+	}
+}
