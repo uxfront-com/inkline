@@ -77,7 +77,7 @@ export default function ITableBase<Row extends TableRow>({
 	const region = useTemplateRef<HTMLDivElement>();
 	// A tab stop until the script knows better, so a wide table can be scrolled before it runs, and on Astro.
 	const scrolls = ref(true);
-	const first = computed(() => columns[0] ?? { key: "", label: "" });
+	const first = computed<TableColumn>(() => columns[0] ?? { key: "", label: "" });
 	// None until there are columns, since a cell slot is given one.
 	const drawn = computed(() => (columns.length > 0 ? rows : []));
 	const others = computed(() => columns.slice(1));
