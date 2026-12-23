@@ -1,0 +1,17 @@
+- button "Before"
+- tablist "Organization":
+  - tab "General" [selected]
+  - tab "Members"
+  - tab "Roles"
+  - tab "Billing"
+  - tab "Invoices"
+  - tab "Security and single sign-on for everyone in the organization"
+  - tab "Domains"
+  - tab "Webhooks"
+  - tab "API keys"
+  - tab "Audit log"
+  - tab "Exports"
+  - tab "Danger zone"
+- tabpanel "General":
+  - paragraph: General settings
+- button "After"

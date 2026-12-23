@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -34,6 +35,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
       "ITextareaBase",
@@ -46,6 +48,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAvatar",
       "IBadge",
       "IButton",
       "ICard",
@@ -70,6 +73,7 @@
       "ISelect",
       "ISpinner",
       "ISwitch",
+      "ITabs",
       "ITag",
       "ITagGroup",
       "ITextarea",
@@ -119,9 +123,45 @@
       "events": [],
       "attributes": true
     },
+    "IAvatar": {
+      "props": [
+        "alt",
+        "color",
+        "initials",
+        "loading",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "props": [
+        "alt",
+        "initials",
+        "loading",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
+        "accessibleLabel",
         "color",
+        "iconOnly",
         "label",
         "size",
         "variant"
@@ -132,7 +172,12 @@
     },
     "IBadgeBase": {
       "props": [
-        "label"
+        "accessibleLabel",
+        "color",
+        "iconOnly",
+        "label",
+        "size",
+        "variant"
       ],
       "models": [],
       "events": [],
@@ -930,6 +975,42 @@
     "ISwitchLabelBase": {
       "props": [],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITabs": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "tabs",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITabsBase": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "tabs"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },

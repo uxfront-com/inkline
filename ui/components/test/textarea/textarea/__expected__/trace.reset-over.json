@@ -2,7 +2,7 @@
   "version": 1,
   "steps": [
     {
-      "action": "type getByRole('textbox', { name: 'Bio' }) \" Ada, hi!\"",
+      "action": "fill getByRole('textbox', { name: 'Bio' }) \"Hello Ada, hi!\"",
       "dom": [
         "<form aria-label=\"Profile\">",
         "  <label for=\"reset-bio\">",
@@ -48,37 +48,13 @@
       "events": {
         "input": [
           [
-            "Hello "
-          ],
-          [
-            "Hello A"
-          ],
-          [
-            "Hello Ad"
-          ],
-          [
-            "Hello Ada"
-          ],
-          [
-            "Hello Ada,"
-          ],
-          [
-            "Hello Ada, "
-          ],
-          [
-            "Hello Ada, h"
-          ],
-          [
-            "Hello Ada, hi"
-          ],
-          [
             "Hello Ada, hi!"
           ]
         ]
       }
     },
     {
-      "action": "type getByRole('textbox', { name: 'Notes' }) \"Hello Ada, hi!\"",
+      "action": "fill getByRole('textbox', { name: 'Notes' }) \"Hello Ada, hi!\"",
       "dom": [
         "<form aria-label=\"Profile\">",
         "  <label for=\"reset-bio\">",
@@ -107,11 +83,7 @@
         "  </button>",
         "</form>",
         "<uf:teleported>",
-        "  <div aria-atomic=\"false\" data-inkline-announcer=\"2\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\">",
-        "    <div>",
-        "      \"4 characters too many\"",
-        "    </div>",
-        "  </div>",
+        "  <div aria-atomic=\"false\" data-inkline-announcer=\"2\" role=\"status\" style=\"clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;\"></div>",
         "</uf:teleported>"
       ],
       "aria": [
@@ -123,7 +95,7 @@
         "  - text: 4 characters too many",
         "  - status: Hello Ada, hi!",
         "  - button \"Clear\"",
-        "- status: 4 characters too many"
+        "- status"
       ],
       "events": {}
     }

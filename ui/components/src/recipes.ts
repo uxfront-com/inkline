@@ -3,6 +3,7 @@
 
 export type AccordionItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
+export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type CardRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
@@ -33,6 +34,7 @@ export type SelectRecipeProps = { color?: "light" | "dark" | "neutral"; variant?
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type TabsRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "pill" | "soft"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
 export type TagGroupRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TagRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TextareaRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean; resize?: "none" | "vertical" | "horizontal" | "both"; autogrow?: "true" | "false" | boolean };

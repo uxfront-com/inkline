@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -34,6 +35,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
       "ITextareaBase",
@@ -46,6 +48,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAvatar",
       "IBadge",
       "IButton",
       "ICard",
@@ -70,6 +73,7 @@
       "ISelect",
       "ISpinner",
       "ISwitch",
+      "ITabs",
       "ITag",
       "ITagGroup",
       "ITextarea",
@@ -135,11 +139,59 @@
       ],
       "attributes": true
     },
-    "IBadge": {
+    "IAvatar": {
       "props": [
+        "alt",
         "class",
         "color",
+        "icon$",
+        "image$",
+        "initials",
+        "loading",
+        "ref",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "props": [
+        "alt",
+        "class",
+        "icon$",
+        "image$",
+        "initials",
+        "loading",
+        "ref",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBadge": {
+      "props": [
+        "accessibleLabel",
+        "class",
+        "color",
+        "iconOnly",
         "label",
+        "leading$",
+        "ref",
         "size",
         "style",
         "variant"
@@ -150,9 +202,16 @@
     },
     "IBadgeBase": {
       "props": [
+        "accessibleLabel",
         "class",
+        "color",
+        "iconOnly",
         "label",
-        "style"
+        "leading$",
+        "ref",
+        "size",
+        "style",
+        "variant"
       ],
       "models": [],
       "events": [],
@@ -1205,6 +1264,58 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ITabs": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "id",
+        "label",
+        "leading$",
+        "orientation",
+        "panel$",
+        "ref",
+        "size",
+        "style",
+        "tab$",
+        "tabs",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ITabsBase": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "id",
+        "label",
+        "leading$",
+        "orientation",
+        "panel$",
+        "ref",
+        "size",
+        "style",
+        "tab$",
+        "tabs"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
       "attributes": true
     },
     "ITag": {
