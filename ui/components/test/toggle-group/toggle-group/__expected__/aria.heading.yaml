@@ -1,0 +1,14 @@
+- button "Before"
+- heading "Project view" [level=2]
+- paragraph: Only you see this.
+- radiogroup "Project view":
+  - radio "List" [checked]
+  - text: List
+  - radio "Board" [disabled]
+  - text: Board
+  - radio "Table"
+  - text: Table
+  - radio "Map"
+  - text: Map
+- button "After"
+- status: list|bold

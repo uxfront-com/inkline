@@ -1,0 +1,31 @@
+<form>
+  <div aria-label="View" role="radiogroup">
+    <label data-slot="item">
+      <input checked="" data-slot="control" name="view" type="radio" value="list">
+      <b>
+        "List"
+      </b>
+    </label>
+    <label data-slot="item">
+      <input data-slot="control" disabled="" name="view" type="radio" value="board">
+      "Board"
+    </label>
+    <label data-slot="item">
+      <input data-slot="control" name="view" type="radio" value="map">
+      "Map"
+    </label>
+  </div>
+  <div aria-label="Text style" role="group">
+    <button aria-pressed="true" data-slot="item" type="button">
+      <b>
+        "Bold"
+      </b>
+    </button>
+    <button aria-pressed="false" data-slot="item" type="button">
+      "Italic"
+    </button>
+  </div>
+  <button type="reset">
+    "Reset"
+  </button>
+</form>
