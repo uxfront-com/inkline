@@ -193,9 +193,9 @@ export const useTableRecipe = createUseRecipe(
 		});
 
 		// The region. A shadow shows on the side there's more to see: two shadows stay at its edges,
-		// and two covers move with the table, over each shadow once people reach that end. The shadows are
-		// 1px short at the top and the bottom, so none shows past its cover at a height with a fraction.
-		// They're the same on both sides, so they need no mirroring.
+		// and two covers move with the table, over each shadow once people reach that end. The shadows
+		// start 1px inside every edge, so none shows past its cover at a size with a fraction. They're
+		// the same on both sides, so they need no mirroring.
 		selector(region, {
 			position: "relative",
 			boxSizing: "border-box",
@@ -205,8 +205,8 @@ export const useTableRecipe = createUseRecipe(
 			background: [
 				"linear-gradient(to right, @table.background 40%, transparent) left / 2rem 100% no-repeat local",
 				"linear-gradient(to left, @table.background 40%, transparent) right / 2rem 100% no-repeat local",
-				"linear-gradient(to right, @table.shadow.color, transparent) left / 0.75rem calc(100% - 2px) no-repeat scroll",
-				"linear-gradient(to left, @table.shadow.color, transparent) right / 0.75rem calc(100% - 2px) no-repeat scroll",
+				"linear-gradient(to right, @table.shadow.color, transparent) left 1px center / 0.75rem calc(100% - 2px) no-repeat scroll",
+				"linear-gradient(to left, @table.shadow.color, transparent) right 1px center / 0.75rem calc(100% - 2px) no-repeat scroll",
 				"@table.background",
 			].join(", "),
 		});

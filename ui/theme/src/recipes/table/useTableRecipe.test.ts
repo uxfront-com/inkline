@@ -113,6 +113,15 @@ describe("useTableRecipe", () => {
 		expect(forced).toContain("outline-color: Highlight");
 	});
 
+	it("table/shows-more: the shadows start a pixel inside, so a table that fits shows no line", () => {
+		// At a fraction of a pixel, the browser rounds a shadow and its cover to different edges.
+		const shadows = [...css.matchAll(/(left|right) ([^/,]*)\/ 0\.75rem calc\(100% - 2px\)/g)];
+		expect(shadows.map(([, side, offset]) => `${side} ${offset}`)).toEqual([
+			"left 1px center ",
+			"right 1px center ",
+		]);
+	});
+
 	it("table/follows-direction: names no physical side, but in the shadows, which are symmetric", () => {
 		for (const [selector, body] of rules) {
 			if (selector.includes(".table")) {
