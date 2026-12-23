@@ -108,6 +108,18 @@ export default defineConfig({
 	// Inkline's typeface is the system font stack, so the family Chromium draws with depends on the
 	// platform: San Francisco on macOS, and DejaVu Sans or Liberation Sans on Linux, CI included.
 	// Arabic text, like the Button's languages example, falls back to SF Arabic on macOS, and DejaVu
-	// Sans has Arabic letters on Linux.
-	liveFonts: [".SF NS", ".SF Arabic", "DejaVu Sans", "Liberation Sans"],
+	// Sans has Arabic letters on Linux. Chinese text, like the Avatar's initials, falls back to PingFang
+	// on macOS, which Chromium also names in Chinese, and on Linux to one of the fonts Playwright
+	// installs with Chromium.
+	liveFonts: [
+		".SF NS",
+		".SF Arabic",
+		"PingFang SC",
+		"蘋方-簡",
+		"DejaVu Sans",
+		"Liberation Sans",
+		"WenQuanYi Zen Hei",
+		"IPAGothic",
+		"Unifont",
+	],
 });
