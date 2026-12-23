@@ -42,3 +42,4 @@ export type ToastRecipeProps = Record<string, never>;
 export type ToasterRecipeProps = Record<string, never>;
 export type TooltipArrowRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; placement?: "top" | "bottom" | "start" | "end" };
 export type TooltipRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; placement?: "top" | "bottom" | "start" | "end" };
+export type TreeViewRecipeProps = { size?: "sm" | "md" | "lg" };

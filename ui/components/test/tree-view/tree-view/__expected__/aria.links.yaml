@@ -1,0 +1,6 @@
+- tree "Files":
+  - treeitem "Guide" [expanded] [level=1]
+  - treeitem "Start" [level=2]
+  - treeitem "Old" [disabled] [level=2]
+  - treeitem "Plain" [level=1]
+- button "Outside"

@@ -96,6 +96,9 @@
       "IToasterBaseClose",
       "ITooltipBase",
       "ITooltipBasePointer",
+      "ITreeViewBase",
+      "ITreeViewBaseIcon",
+      "ITreeViewBaseItem",
       "toast"
     ],
     "./styled": [
@@ -176,7 +179,10 @@
       "ITagRemove",
       "ITextarea",
       "IToaster",
-      "ITooltip"
+      "ITooltip",
+      "ITreeView",
+      "ITreeViewIcon",
+      "ITreeViewItem"
     ]
   },
   "components": {
@@ -1848,6 +1854,56 @@
       "models": [],
       "events": [],
       "attributes": true
+    },
+    "ITreeView": {
+      "selectors": [
+        "uf-i-tree-view"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "items",
+        "label",
+        "labels",
+        "selection",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "expanded",
+        "selected"
+      ],
+      "events": [
+        "ufLoad"
+      ],
+      "attributes": true
+    },
+    "ITreeViewBase": {
+      "selectors": [
+        "uf-i-tree-view-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "items",
+        "label",
+        "labels",
+        "selection",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "expanded",
+        "selected"
+      ],
+      "events": [
+        "ufLoad"
+      ],
+      "attributes": true
     }
   },
   "directives": {
@@ -2339,6 +2395,26 @@
     "ITooltipBasePointer": {
       "selectors": [
         "ng-template[ufITooltipBasePointer]"
+      ]
+    },
+    "ITreeViewBaseIcon": {
+      "selectors": [
+        "ng-template[ufITreeViewBaseIcon]"
+      ]
+    },
+    "ITreeViewBaseItem": {
+      "selectors": [
+        "ng-template[ufITreeViewBaseItem]"
+      ]
+    },
+    "ITreeViewIcon": {
+      "selectors": [
+        "ng-template[ufITreeViewIcon]"
+      ]
+    },
+    "ITreeViewItem": {
+      "selectors": [
+        "ng-template[ufITreeViewItem]"
       ]
     }
   },

@@ -43,6 +43,7 @@
       "ITextareaCountBase",
       "IToasterBase",
       "ITooltipBase",
+      "ITreeViewBase",
       "toast"
     ],
     "./styled": [
@@ -78,7 +79,8 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
-      "ITooltip"
+      "ITooltip",
+      "ITreeView"
     ]
   },
   "components": {
@@ -1624,6 +1626,52 @@
         "ref"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ITreeView": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "icon",
+        "item",
+        "items",
+        "label",
+        "labels",
+        "selection",
+        "size",
+        "style"
+      ],
+      "models": [
+        "expanded",
+        "ref",
+        "selected"
+      ],
+      "events": [
+        "onload"
+      ],
+      "attributes": true
+    },
+    "ITreeViewBase": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "icon",
+        "item",
+        "items",
+        "label",
+        "labels",
+        "selection",
+        "size",
+        "style"
+      ],
+      "models": [
+        "expanded",
+        "ref",
+        "selected"
+      ],
+      "events": [
+        "onload"
+      ],
       "attributes": true
     }
   },
