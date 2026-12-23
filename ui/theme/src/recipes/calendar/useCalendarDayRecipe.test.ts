@@ -1,52 +1,13 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
-import { useHoverModifier, useFocusVisibleModifier } from "@styleframe/theme";
+import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 
 import { useCalendarDayRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
-	for (const name of [
-		"display",
-		"flexDirection",
-		"alignItems",
-		"justifyContent",
-		"gap",
-		"aspectRatio",
-		"minWidth",
-		"minHeight",
-		"padding",
-		"paddingLeft",
-		"paddingRight",
-		"fontSize",
-		"fontWeight",
-		"lineHeight",
-		"color",
-		"background",
-		"borderStyle",
-		"borderRadius",
-		"borderRadiusLeft",
-		"borderRadiusRight",
-		"cursor",
-		"userSelect",
-		"outline",
-		"outlineWidth",
-		"outlineStyle",
-		"outlineColor",
-		"outlineOffset",
-		"transitionProperty",
-		"transitionTimingFunction",
-		"transitionDuration",
-		"pointerEvents",
-		"opacity",
-		"textDecoration",
-		"boxShadow",
-	]) {
-		s.utility(name, ({ value }) => ({ [name]: value }));
-	}
-	useDarkModifier(s);
-	useHoverModifier(s);
-	useFocusVisibleModifier(s);
+	useDesignTokensPreset(s);
+	useModifiersPreset(s);
+	useUtilitiesPreset(s);
 	return s;
 }
 
@@ -146,7 +107,7 @@ describe("useCalendarDayRecipe", () => {
 			});
 			expect(fillFor("subtle")).toMatchObject({
 				background: "@color.primary-200",
-				boxShadow: "inset 0 0 0 1px var(--color--primary-300)",
+				boxShadow: "inset 0 0 0 1px var(--color--primary)",
 			});
 		});
 
@@ -178,8 +139,8 @@ describe("useCalendarDayRecipe", () => {
 			const s = createInstance();
 			const recipe = useCalendarDayRecipe(s);
 
-			expect(recipe.variants!.range.start.borderRadiusRight).toBe("0");
-			expect(recipe.variants!.range.end.borderRadiusLeft).toBe("0");
+			expect(recipe.variants!.range.start.borderRadiusEnd).toBe("0");
+			expect(recipe.variants!.range.end.borderRadiusStart).toBe("0");
 			expect(recipe.variants!.range.middle.borderRadius).toBe("0");
 		});
 	});
@@ -201,12 +162,12 @@ describe("useCalendarDayRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 5 compound variants per selection variant", () => {
+		it("should have 5 compound variants per selection variant, and a marker class per state", () => {
 			const s = createInstance();
 			const recipe = useCalendarDayRecipe(s);
 
-			// 4 variants × (selected fill, range start, range end, +2 legibility)
-			expect(recipe.compoundVariants).toHaveLength(20);
+			// 4 variants × (selected fill, range start, range end, +2 legibility) + 5 marker classes
+			expect(recipe.compoundVariants).toHaveLength(25);
 		});
 
 		it("should keep selected text legible over today and outside", () => {
@@ -217,7 +178,10 @@ describe("useCalendarDayRecipe", () => {
 				(v) =>
 					v.match.variant === "solid" && v.match.selected === "true" && v.match.today === "true",
 			);
-			expect(selectedToday?.css).toEqual({ color: "@color.white" });
+			expect(selectedToday?.css).toEqual({
+				color: "@color.white",
+				"&:dark": { color: "@color.white" },
+			});
 		});
 	});
 
