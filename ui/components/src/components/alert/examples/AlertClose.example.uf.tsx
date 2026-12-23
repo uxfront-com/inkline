@@ -6,7 +6,8 @@ import IAlert from "../styled/IAlert.uf.tsx";
 
 /**
  * Closing the alert removes it, and the example moves focus to what comes next, the heading of the
- * section under it. A button brings the alert back, to try it again.
+ * section under it. A button brings the alert back, to try it
+ * again, and hands focus to that heading too, since it leaves the page itself.
  *
  * @category Components/Feedback/Alert
  */
@@ -44,6 +45,7 @@ export default function AlertClose() {
 						label="Show the alert again"
 						onClick={() => {
 							open.value = true;
+							document.getElementById("alert-close-files")?.focus();
 						}}
 					/>
 				)}
