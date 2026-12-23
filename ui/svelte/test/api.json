@@ -6,6 +6,7 @@
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
+      "ICalendarBase",
       "ICardBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
@@ -57,6 +58,7 @@
       "IAvatar",
       "IBadge",
       "IButton",
+      "ICalendar",
       "ICard",
       "ICheckbox",
       "ICheckboxGroup",
@@ -309,6 +311,69 @@
       "events": [
         "onclick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
