@@ -53,17 +53,19 @@ export interface RegistryItem {
 
 /**
  * The parts that go with a component, which it doesn't import. People compose a menu from its items,
- * so `inkline add dropdown-menu` copies them too.
+ * so `inkline add dropdown-menu` copies them too. A Context Menu holds the same items.
  */
+const MENU_PARTS = [
+	"IDropdownMenuItem",
+	"IDropdownMenuCheckboxItem",
+	"IDropdownMenuRadioGroup",
+	"IDropdownMenuRadioItem",
+	"IDropdownMenuGroup",
+	"IDropdownMenuSeparator",
+];
 const PARTS: Record<string, Array<string>> = {
-	IDropdownMenu: [
-		"IDropdownMenuItem",
-		"IDropdownMenuCheckboxItem",
-		"IDropdownMenuRadioGroup",
-		"IDropdownMenuRadioItem",
-		"IDropdownMenuGroup",
-		"IDropdownMenuSeparator",
-	],
+	IContextMenu: MENU_PARTS,
+	IDropdownMenu: MENU_PARTS,
 };
 
 /**

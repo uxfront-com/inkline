@@ -30,6 +30,7 @@
       "IComboboxBaseSeparator",
       "IComboboxBaseTag",
       "IComboboxBaseTagItem",
+      "IContextMenuBase",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -122,6 +123,8 @@
       "IComboboxOption",
       "IComboboxSeparator",
       "IComboboxTag",
+      "IContextMenu",
+      "IContextMenuDefault",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -603,6 +606,49 @@
       ],
       "events": [
         "create"
+      ],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "selectors": [
+        "uf-i-context-menu"
+      ],
+      "props": [
+        "area",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "selectors": [
+        "uf-i-context-menu-base"
+      ],
+      "props": [
+        "area",
+        "class",
+        "id",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
       ],
       "attributes": true
     },
@@ -1968,6 +2014,11 @@
     "IComboboxTag": {
       "selectors": [
         "ng-template[ufIComboboxTag]"
+      ]
+    },
+    "IContextMenuDefault": {
+      "selectors": [
+        "ng-template[ufIContextMenuDefault]"
       ]
     },
     "IDialogActions": {

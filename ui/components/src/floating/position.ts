@@ -47,6 +47,12 @@ export interface PositionOptions {
 	 * field, and never wider than the viewport allows. Off by default.
 	 */
 	matchWidth?: boolean;
+	/**
+	 * Lets it cover its reference, for a menu at the point people pressed. It flips its corner over
+	 * the point, on either axis, where only that side has room, and slides back into view on both axes
+	 * where neither has. Off by default, and not for use with `fitHeight`.
+	 */
+	cover?: boolean;
 }
 
 const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
@@ -138,6 +144,7 @@ export function startPosition(
 		fitHeight = false,
 		align,
 		matchWidth = false,
+		cover = false,
 	}: PositionOptions,
 ): () => void {
 	const context = "contextElement" in reference ? reference.contextElement : reference;
@@ -209,13 +216,17 @@ export function startPosition(
 				// neither of the two sides has room, like `start` on a phone, it goes above or below.
 				fitHeight
 					? fitSide(side, alignment, gap, padding)
-					: flip({
-							padding,
-							crossAxis: false,
-							fallbackAxisSideDirection: "start",
-							flipAlignment: false,
-						}),
-				shift({ padding }),
+					: flip(
+							cover
+								? { padding }
+								: {
+										padding,
+										crossAxis: false,
+										fallbackAxisSideDirection: "start",
+										flipAlignment: false,
+									},
+						),
+				shift({ padding, crossAxis: cover }),
 				fitHeight && fit,
 				pointer && arrow({ element: pointer, padding: corner }),
 			],

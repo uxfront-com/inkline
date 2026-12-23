@@ -9,6 +9,7 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IComboboxBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
@@ -51,6 +52,7 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "ICombobox",
+      "IContextMenu",
       "IDialog",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
@@ -413,6 +415,33 @@
         "text",
         "toggleLabel",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "props": [
+        "area",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "props": [
+        "area",
+        "class",
+        "id",
+        "label",
+        "style"
       ],
       "models": [],
       "events": [],
