@@ -1,0 +1,4 @@
+- button "Before"
+- link "Receipts":
+  - /url: "#receipts"
+  - strong: Receipts
