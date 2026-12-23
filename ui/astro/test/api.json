@@ -26,7 +26,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -43,6 +45,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase"
     ],
     "./styled": [
@@ -68,7 +73,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -79,6 +86,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -822,6 +830,36 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -850,6 +888,40 @@
         "placement",
         "style",
         "title"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
       ],
       "models": [],
       "events": [],
@@ -1357,6 +1429,69 @@
         "max",
         "style",
         "typeLabels"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "leading",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "value",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "multiple",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style",
+        "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "selected",
+        "style"
       ],
       "models": [],
       "events": [],

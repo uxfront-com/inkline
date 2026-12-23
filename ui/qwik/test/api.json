@@ -26,7 +26,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -43,6 +45,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "toast"
     ],
@@ -69,7 +74,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -80,6 +87,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -979,6 +987,40 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -1024,6 +1066,43 @@
         "onClose$",
         "onOpenChange$"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "ref",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "indicator$",
+        "label",
+        "max",
+        "ref",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {
@@ -1608,6 +1687,83 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "leading$",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "ref",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onFormReset$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "multiple",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [
+        "onFormReset$"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style"
+      ],
+      "models": [
+        "selected"
+      ],
+      "events": [
+        "onSelectedChange$"
+      ],
       "attributes": true
     },
     "ITooltip": {

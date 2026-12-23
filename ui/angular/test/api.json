@@ -55,10 +55,15 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
+      "ILinkBaseLeading",
+      "ILinkBaseTrailing",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
       "IPopoverBasePointer",
+      "IProgressBase",
+      "IProgressBaseIndicator",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -100,6 +105,9 @@
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITooltipBasePointer",
       "toast"
@@ -156,7 +164,11 @@
       "IInputActions",
       "IInputLeading",
       "IInputTrailing",
+      "ILink",
+      "ILinkLeading",
+      "ILinkTrailing",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISelectArrow",
@@ -187,6 +199,8 @@
       "ITagRemove",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
+      "IToggleGroupLeading",
       "ITooltip"
     ]
   },
@@ -1213,6 +1227,46 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "selectors": [
+        "uf-i-link"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "selectors": [
+        "uf-i-link-base"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "selectors": [
         "uf-i-popover"
@@ -1260,6 +1314,50 @@
       "events": [
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "selectors": [
+        "uf-i-progress"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "selectors": [
+        "uf-i-progress-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {
@@ -1888,6 +1986,95 @@
       "events": [],
       "attributes": true
     },
+    "IToggleGroup": {
+      "selectors": [
+        "uf-i-toggle-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "selectors": [
+        "uf-i-toggle-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "multiple",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "selectors": [
+        "uf-i-toggle-group-button-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "selectors": [
+        "uf-i-toggle-group-radio-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "selected"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -2223,6 +2410,26 @@
         "ng-template[ufIInputTrailing]"
       ]
     },
+    "ILinkBaseLeading": {
+      "selectors": [
+        "ng-template[ufILinkBaseLeading]"
+      ]
+    },
+    "ILinkBaseTrailing": {
+      "selectors": [
+        "ng-template[ufILinkBaseTrailing]"
+      ]
+    },
+    "ILinkLeading": {
+      "selectors": [
+        "ng-template[ufILinkLeading]"
+      ]
+    },
+    "ILinkTrailing": {
+      "selectors": [
+        "ng-template[ufILinkTrailing]"
+      ]
+    },
     "IPopoverBaseBody": {
       "selectors": [
         "ng-template[ufIPopoverBaseBody]"
@@ -2236,6 +2443,11 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "IProgressBaseIndicator": {
+      "selectors": [
+        "ng-template[ufIProgressBaseIndicator]"
       ]
     },
     "ISelectArrow": {
@@ -2461,6 +2673,11 @@
     "IToasterBaseClose": {
       "selectors": [
         "ng-template[ufIToasterBaseClose]"
+      ]
+    },
+    "IToggleGroupLeading": {
+      "selectors": [
+        "ng-template[ufIToggleGroupLeading]"
       ]
     },
     "ITooltipBasePointer": {

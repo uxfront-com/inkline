@@ -1,0 +1,11 @@
+- radiogroup "View":
+  - radio "List"
+  - text: List
+  - radio "Board" [disabled]
+  - text: Board
+  - radio "Map" [checked]
+  - text: Map
+- group "Text style":
+  - button "Bold"
+  - button "Italic" [pressed]
+- button "Reset"

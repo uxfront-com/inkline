@@ -1,0 +1,16 @@
+- button "Before"
+- radiogroup "View":
+  - radio "List" [checked] [disabled]
+  - text: List
+  - radio "Board" [disabled]
+  - text: Board
+  - radio "Table" [disabled]
+  - text: Table
+  - radio "Map" [disabled]
+  - text: Map
+- group "Text style":
+  - button "Bold" [disabled] [pressed]
+  - button "Italic" [disabled]
+  - button "Underline" [disabled]
+- button "After"
+- status: list|bold
