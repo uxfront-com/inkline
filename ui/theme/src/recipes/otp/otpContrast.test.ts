@@ -79,15 +79,26 @@ describe("useOtpInputRecipe contrast", () => {
 		expect(Object.keys(recipe.variants!.variant)).toEqual(["default", "soft", "ghost"]);
 	});
 
+	/** The rule with this selector, which has to be there, since the checks below measure what it draws. */
+	const rule = (selector: string) => {
+		const start = css.indexOf(`\n${selector} {`);
+		expect(start, selector).toBeGreaterThan(-1);
+		return css.slice(start, css.indexOf("\n}", start));
+	};
+	const CONTROL = '[data-slot="control"]';
+	const CELL = '.otp-cell[data-slot="cell"]';
+
 	const DARK = ':is(.dark-theme, [data-theme="dark"]) ';
 	const asVariable = (token: string) => `var(--${token.slice(1).replaceAll(".", "--")})`;
 
 	it.each(cases)("draws the surface it checks on $name", ({ theme, look, selector }) => {
-		const start = css.indexOf(`:where(${theme === "dark" ? DARK : ""}${selector}) {`);
-		expect(start).toBeGreaterThan(-1);
-		const block = css.slice(start, css.indexOf("}", start));
+		const surface = `:where(${theme === "dark" ? DARK : ""}${selector})`;
+		const block = rule(surface);
 		expect(block).toContain(`--otp-input--color: ${asVariable(look.color)};`);
 		expect(block).toContain(`--otp-input--cell--border-color: ${asVariable(look.border)};`);
+		expect(rule(`${surface}:hover:not(:has(${CONTROL}:is(:disabled, [readonly])))`)).toContain(
+			`--otp-input--cell--border-color: ${asVariable(look.hover)};`,
+		);
 	});
 
 	it.each(cases)(
@@ -102,9 +113,27 @@ describe("useOtpInputRecipe contrast", () => {
 	// Read-only only dashes the border, and a group's dash takes the border's color, so both have the
 	// contrast of the border at rest.
 	it("draws the read-only border and the dash in the border's color", () => {
-		expect(css).toContain("--otp-input--dash--color: var(--otp-input--cell--border-color);");
-		const readonly = css.slice(css.indexOf('[data-slot="control"][readonly]) .otp-cell'));
-		expect(readonly.slice(0, readonly.indexOf("}"))).not.toContain("color");
+		const border = "var(--otp-input--cell--border-color)";
+		expect(rule(`.otp-input ${CELL}`)).toContain(`border-color: ${border};`);
+		expect(rule(`.otp-input.-variant-ghost ${CELL}`)).toContain(`border-bottom-color: ${border};`);
+
+		const readonly = rule(`.otp-input:has(${CONTROL}[readonly]) ${CELL}`);
+		expect(readonly).toContain("border-style: dashed;");
+		expect(readonly).not.toContain("color");
+
+		expect(rule(":where(.otp-input)")).toContain(`--otp-input--dash--color: ${border};`);
+		expect(rule(".otp-input [data-group-end]::after")).toContain(
+			"border-top: 2px solid var(--otp-input--dash--color);",
+		);
+	});
+
+	it("draws the invalid border and the focus ring in the colors it checks", () => {
+		expect(rule(`.otp-input:has(${CONTROL}[aria-invalid="true"])`)).toContain(
+			`--otp-input--cell--border-color: ${asVariable("@color.error")};`,
+		);
+		expect(rule(`.otp-input:has(${CONTROL}:focus-visible)`)).toContain(
+			`outline: 2px solid ${asVariable("@color.focus")};`,
+		);
 	});
 
 	it.each(cases)(
