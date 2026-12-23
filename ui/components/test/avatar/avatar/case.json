@@ -1,0 +1,15 @@
+{
+	"description": "The styled avatar: named with a status, hidden with no name, with only a status's word in another language, with the icon and an icon of its own, with photos that load and fail from src and from the image slot, with photos and a status that change, inside a link and a button, side by side, and in its five sizes.",
+	"ssr": {
+		"named": { "props": { "scenario": "named" } },
+		"nameless": { "props": { "scenario": "nameless" } },
+		"word": { "props": { "scenario": "word" } },
+		"icon": { "props": { "scenario": "icon" } },
+		"own-icon": { "props": { "scenario": "own-icon" } },
+		"photos": { "props": { "scenario": "photos" } },
+		"changes": { "props": { "scenario": "changes" } },
+		"controls": { "props": { "scenario": "controls" } },
+		"group": { "props": { "scenario": "group" } },
+		"sizes": { "props": { "scenario": "sizes" } }
+	}
+}

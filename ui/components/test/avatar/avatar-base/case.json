@@ -1,0 +1,8 @@
+{
+	"description": "The headless avatar: with initials and a status, and with nothing but the icon.",
+	"main": "../../../src/components/avatar/headless/IAvatarBase.uf.tsx",
+	"ssr": {
+		"named": { "props": { "alt": "Ada Lovelace", "initials": "AL", "status": "offline" } },
+		"empty": { "props": {} }
+	}
+}
