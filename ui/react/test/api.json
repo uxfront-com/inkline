@@ -7,6 +7,7 @@
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
+      "ICalendarBase",
       "ICardBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
@@ -45,6 +46,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "toast"
     ],
@@ -55,6 +59,7 @@
       "IAvatar",
       "IBadge",
       "IButton",
+      "ICalendar",
       "ICard",
       "ICheckbox",
       "ICheckboxGroup",
@@ -84,6 +89,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -311,6 +317,69 @@
       "models": [],
       "events": [
         "onClick"
+      ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [
+        "onMonthChange",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [
+        "onMonthChange",
+        "onValueChange"
       ],
       "attributes": true
     },
@@ -1490,6 +1559,76 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "renderLeading",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onFormReset",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "children",
+        "label",
+        "multiple"
+      ],
+      "models": [],
+      "events": [
+        "onFormReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "children",
+        "disabled",
+        "label",
+        "option"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "children",
+        "disabled",
+        "label",
+        "name",
+        "option"
+      ],
+      "models": [
+        "selected"
+      ],
+      "events": [
+        "onSelectedChange"
+      ],
       "attributes": true
     },
     "ITooltip": {

@@ -17,6 +17,9 @@
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
       "IButtonBaseTrailing",
+      "ICalendarBase",
+      "ICalendarBaseNext",
+      "ICalendarBasePrevious",
       "ICardBase",
       "ICardBaseActions",
       "ICardBaseDefault",
@@ -103,6 +106,9 @@
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITooltipBasePointer",
       "toast"
@@ -123,6 +129,9 @@
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
+      "ICalendar",
+      "ICalendarNext",
+      "ICalendarPrevious",
       "ICard",
       "ICardActions",
       "ICardDefault",
@@ -192,6 +201,8 @@
       "ITagRemove",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
+      "IToggleGroupLeading",
       "ITooltip"
     ]
   },
@@ -472,6 +483,73 @@
       "events": [
         "ufClick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "selectors": [
+        "uf-i-calendar"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "selectors": [
+        "uf-i-calendar-base"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
@@ -1954,6 +2032,95 @@
       "events": [],
       "attributes": true
     },
+    "IToggleGroup": {
+      "selectors": [
+        "uf-i-toggle-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "selectors": [
+        "uf-i-toggle-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "multiple",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "selectors": [
+        "uf-i-toggle-group-button-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "selectors": [
+        "uf-i-toggle-group-radio-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "selected"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -2092,6 +2259,26 @@
     "IButtonTrailing": {
       "selectors": [
         "ng-template[ufIButtonTrailing]"
+      ]
+    },
+    "ICalendarBaseNext": {
+      "selectors": [
+        "ng-template[ufICalendarBaseNext]"
+      ]
+    },
+    "ICalendarBasePrevious": {
+      "selectors": [
+        "ng-template[ufICalendarBasePrevious]"
+      ]
+    },
+    "ICalendarNext": {
+      "selectors": [
+        "ng-template[ufICalendarNext]"
+      ]
+    },
+    "ICalendarPrevious": {
+      "selectors": [
+        "ng-template[ufICalendarPrevious]"
       ]
     },
     "ICardActions": {
@@ -2532,6 +2719,11 @@
     "IToasterBaseClose": {
       "selectors": [
         "ng-template[ufIToasterBaseClose]"
+      ]
+    },
+    "IToggleGroupLeading": {
+      "selectors": [
+        "ng-template[ufIToggleGroupLeading]"
       ]
     },
     "ITooltipBasePointer": {

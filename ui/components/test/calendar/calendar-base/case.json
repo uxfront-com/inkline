@@ -1,0 +1,13 @@
+{
+	"description": "The headless Calendar, with a picked date, at its default size and a large one.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"large": {
+			"props": {
+				"size": "lg"
+			}
+		}
+	}
+}

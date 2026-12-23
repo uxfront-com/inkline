@@ -1,0 +1,14 @@
+- button "Before"
+- radiogroup "Mitteilungen":
+  - radio "Nur Erwähnungen und direkte Antworten" [checked]
+  - text: Nur Erwähnungen und direkte Antworten
+  - radio "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen"
+  - text: Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen
+  - radio "Keine"
+  - text: Keine
+- group "Mitteilungen, senkrecht":
+  - button "Nur Erwähnungen und direkte Antworten"
+  - button "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen"
+  - button "Keine" [pressed]
+- button "After"
+- status: list|bold
