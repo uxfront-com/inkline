@@ -237,9 +237,14 @@ export const useCommandPaletteRecipe = createUseRecipe("command-palette", { base
 		flex: "1 1 auto",
 		minWidth: "0",
 	});
+	// It's a `<kbd>`, which a theme draws as a key cap in a fill of its own, too dark for this color.
 	selector('.command-palette [data-slot="shortcut"]', {
 		flexShrink: "0",
 		maxWidth: "50%",
+		padding: "0",
+		borderWidth: "0",
+		borderRadius: "0",
+		background: "transparent",
 		color: "@command-palette.shortcut.color",
 		fontFamily: "inherit",
 		fontSize: "@command-palette.shortcut.font-size",

@@ -5,21 +5,14 @@ import { listboxSections } from "../../list/listbox";
 import type { ListboxItem, ListboxRow } from "../../list/listbox";
 import { fillLabel } from "../select/value";
 import { search, tidy } from "./rank";
-import type { Command, CommandGroup, CommandItem, PalettePage, PaletteState } from "./types.ts";
-
-/** The props that say what the palette shows. */
-export interface PaletteSettings {
-	id: string;
-	commands: Array<CommandItem>;
-	title: string;
-	filter: boolean;
-	resultsFor: string | undefined;
-	loading: boolean;
-	emptyLabel: string;
-	loadingLabel: string;
-	resultLabel: string;
-	resultsLabel: string;
-}
+import type {
+	Command,
+	CommandGroup,
+	CommandItem,
+	PalettePage,
+	PaletteSettings,
+	PaletteState,
+} from "./types.ts";
 
 /** A command as the list shows it. */
 export interface PaletteRow extends ListboxRow {

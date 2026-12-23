@@ -78,7 +78,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="2"
-				class="_position:absolute _top:[4.0rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[4.25rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:white _border-radius:full _background-color:white _color:black _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					2
@@ -89,7 +89,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="3"
-				class="_position:absolute _top:[4.0rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[4.25rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:white" />
@@ -100,7 +100,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="4"
-				class="_position:absolute _top:[6.25rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[8rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:white _border-radius:full _background-color:white _color:black _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					4
@@ -111,7 +111,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="5"
-				class="_position:absolute _top:[8.25rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[10.5rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:white" />
@@ -122,7 +122,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="6"
-				class="_position:absolute _top:[8.25rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[10.5rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:white _border-radius:full _background-color:white _color:black _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					6
@@ -133,7 +133,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="7"
-				class="_position:absolute _top:[12.25rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[14.75rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:white" />
@@ -144,7 +144,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="8"
-				class="_position:absolute _top:[10rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[12.5rem] _inset-inline-start:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:white _border-radius:full _background-color:white _color:black _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 					8
@@ -155,7 +155,7 @@ export default function CommandPaletteAnatomy() {
 			<span
 				aria-hidden="true"
 				data-anatomy="9"
-				class="_position:absolute _top:[10rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
+				class="_position:absolute _top:[12.5rem] _inset-inline-end:[0.25rem] _margin-top:[-0.625rem] _display:flex _align-items:center"
 			>
 				<span class="_width:[1.5rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:white" />

@@ -10,7 +10,7 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import type { CommandItem } from "../../../src/components/command-palette/types.ts";
+import type { Command, CommandItem } from "../../../src/components/command-palette/types.ts";
 import CommandPaletteCase from "./CommandPaletteCase.uf.tsx";
 import type { CommandPaletteCaseProps } from "./CommandPaletteCase.uf.tsx";
 
@@ -127,7 +127,7 @@ function send(target: EventTarget, init: KeyboardEventInit & { keyCode?: number 
 	return event;
 }
 
-const commands = (...names: Array<string>): Array<CommandItem> =>
+const commands = (...names: Array<string>): Array<Command> =>
 	names.map((label) => ({ value: label.toLowerCase().replaceAll(" ", "-"), label }));
 
 describeTargets("command-palette/command-palette", () => {
@@ -488,14 +488,19 @@ describeTargets("command-palette/command-palette", () => {
 		async () => {
 			const view = await mount();
 			for (const from of [null, byId(view, "opener"), byId(view, "note")]) {
-				if (from) from.focus();
-				else (document.activeElement as HTMLElement | null)?.blur();
+				if (from) {
+					from.focus();
+				} else {
+					(document.activeElement as HTMLElement | null)?.blur();
+				}
 				await userEvent.keyboard(SHORTCUT);
 				await opened(view);
 				await expect.poll(() => document.activeElement).toBe(field(view));
 				await userEvent.keyboard(SHORTCUT);
 				await closed(view);
-				if (from) await expect.poll(() => document.activeElement).toBe(from);
+				if (from) {
+					await expect.poll(() => document.activeElement).toBe(from);
+				}
 			}
 			expect(field(view).value).toBe("");
 			expect((byId(view, "note") as HTMLInputElement).value).toBe("");

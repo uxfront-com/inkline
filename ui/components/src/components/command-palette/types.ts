@@ -1,5 +1,4 @@
 import type { DialogRecipeProps } from "../../recipes.ts";
-import type { LayerSettings } from "./layer.ts";
 
 /** Something people can run. */
 export interface Command {
@@ -75,6 +74,26 @@ export interface CommandPaletteBaseProps {
 
 export interface CommandPaletteProps
 	extends CommandPaletteBaseProps, Pick<DialogRecipeProps, "color" | "variant"> {}
+
+/** The props that say what the palette shows. */
+export interface PaletteSettings {
+	id: string;
+	commands: Array<CommandItem>;
+	title: string;
+	filter: boolean;
+	resultsFor: string | undefined;
+	loading: boolean;
+	emptyLabel: string;
+	loadingLabel: string;
+	resultLabel: string;
+	resultsLabel: string;
+}
+
+/** What the component hands over: its props, and whether it's open. */
+export interface LayerSettings extends PaletteSettings {
+	open: boolean;
+	openShortcut: string;
+}
 
 /** The props `ICommandPaletteBase` gives the part of it that works with the page. */
 export interface CommandPaletteControlBaseProps {

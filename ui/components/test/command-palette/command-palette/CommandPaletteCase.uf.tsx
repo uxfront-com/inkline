@@ -136,8 +136,12 @@ export default function CommandPaletteCase({
 		const step = steps[taken.value] ?? {};
 		taken.value += 1;
 		now.value = { ...now.value, ...step };
-		if (step.open !== undefined) open.value = step.open;
-		if (step.text !== undefined) text.value = step.text;
+		if (step.open !== undefined) {
+			open.value = step.open;
+		}
+		if (step.text !== undefined) {
+			text.value = step.text;
+		}
 	}
 
 	function run(value: string) {

@@ -16,9 +16,9 @@ import { moveHighlight } from "../../list/listbox";
 import { CLOSE_REQUEST, closeDialog, closeRequest } from "../dialog/modal";
 import { tidy } from "./rank";
 import { parseShortcut, pressesShortcut } from "./shortcut";
-import type { CommandItem, PaletteState } from "./types.ts";
+import type { CommandItem, LayerSettings, PaletteState } from "./types.ts";
 import { initialState, isGroup, pageOf, paletteView } from "./view";
-import type { PaletteRow, PaletteSettings } from "./view.ts";
+import type { PaletteRow } from "./view.ts";
 
 /** What people have done is now `detail`, a `PaletteState`. */
 export const STATE_EVENT = "command-palette-state";
@@ -33,12 +33,6 @@ const HEAR_PAUSE = 500;
 const EDITS = /^(?:delete|history|insertFrom)/;
 /** The keys that move the caret. */
 const CARET_KEYS = new Set(["ArrowLeft", "ArrowRight", "Home", "End"]);
-
-/** What the component hands over: its props, and whether it's open. */
-export interface LayerSettings extends PaletteSettings {
-	open: boolean;
-	openShortcut: string;
-}
 
 interface Palette {
 	root: HTMLElement;

@@ -19,14 +19,14 @@ ui/components/
 ├── scripts/
 │   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
-│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives
+│   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
-│   ├── list/              # What a list of options shares: the typeahead, and the listbox's rows and highlight
+│   ├── list/              # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
 │       ├── headless/I<Name>Base.uf.tsx       # Behaviour, no styling
@@ -153,7 +153,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
 
-[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select and the Combobox. It knows nothing about the markup or focus either:
+[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select, the Combobox and the Command Palette. It knows nothing about the markup or focus either:
 
 | Export                            | What it does                                                                                                                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -164,9 +164,18 @@ Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta
 
 A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
 
+[`src/list/filtering.ts`](./src/list/filtering.ts) holds what a text field that narrows a list does in the page, for the Combobox and the Command Palette. Their own suites test it:
+
+| Export                        | What it does                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `isComposing(event)`          | Whether an input method took the key, like the `Enter` that ends a word                                                           |
+| `stepOf(event)`               | How many rows the key moves the highlight: `1` for `ArrowDown`, `10` for `PageDown`, below zero for up, and `0` for any other key |
+| `countSoon(element, message)` | Announces `message()` once typing pauses, and returns what calls it off. Call that for the next key, and in `onUnmounted`         |
+| `showOption(option)`          | Scrolls the list just enough to show the highlighted option                                                                       |
+
 ## What overlays and live regions share
 
-**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results and a Tag Group that loses a tag all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
+**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results, a Command Palette's results and pages, and a Tag Group that loses a tag all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
 
 | Export                      | When to call it                                                                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -179,6 +188,8 @@ A listbox and a menu move differently, so keep them apart. The Select's highligh
 **The Tag Group.** [`tag-group/removal.ts`](./src/components/tag-group/removal.ts) does what a Tag Group does in the page when a tag goes, with no framework in it: which remove button was pressed, where focus goes once the tag has left the list, and what the live region says. Only [`ITagGroupBase`](./src/components/tag-group/headless/ITagGroupBase.uf.tsx) imports it, and only from its hooks, since Astro's package leaves the announcer out. The label templates the markup fills on every target sit apart, in `tag-group/label.ts`.
 
 **The Combobox.** [`combobox/layer.ts`](./src/components/combobox/layer.ts) does what a Combobox does in the page, with no framework in it: the keys, the highlight, settling the text, the form's reset and the messages. Only [`IComboboxBase`](./src/components/combobox/headless/IComboboxBase.uf.tsx) imports it. It changes nothing the component draws, and tells it with an event on the root for the value, the text, the highlight and a new value. [`combobox/match.ts`](./src/components/combobox/match.ts) says which options match, for the markup and the keys alike, so it goes to every target, Astro included. Its data, its options' markup and its look are the Select's, from `select/value.ts` and the Select's recipe, which its root wears with its own. So `RECIPES` in [`scripts/registry.ts`](./scripts/registry.ts) sends the Select's recipe file along with it.
+
+**The Command Palette.** [`command-palette/layer.ts`](./src/components/command-palette/layer.ts) does what a palette does in the page, with no framework in it: the shortcut, the keys, the pages, the messages, and running a command once the Dialog has closed and given focus back. It holds what people have done, so an `Enter` right after the last letter runs what matches all of the text, drawn or not. [`view.ts`](./src/components/command-palette/view.ts) works out the list from that, for the markup and the keys alike, and [`rank.ts`](./src/components/command-palette/rank.ts) says which commands match and in what order. Both go to every target, Astro included. Only [`ICommandPaletteControlBase`](./src/components/command-palette/headless/ICommandPaletteControlBase.uf.tsx) imports the layer. It's apart from `ICommandPaletteBase`, whose root is the Dialog, since Qwik adds a hidden `<script>` beside a component that runs code once mounted and has no element of its own.
 
 **The Tabs.** [`tabs/panels.ts`](./src/components/tabs/panels.ts) does what the Tabs do in the page, with no framework in it: the keys, the presses, the links, the text find in page lands on, and hiding the closed panels. Only [`ITabsBase`](./src/components/tabs/headless/ITabsBase.uf.tsx) imports it. It alone writes `hidden`, after the script runs, so the server's markup hides nothing and each tab's link works on Astro. Its recipe styles every part by `data-slot` from the root, so the other three Tabs recipes are only for markup of people's own. A slot that takes a `tab` has to name it, like `leading: (scope) => …`, even where it doesn't read it: Unframework compiles `leading: () => …` to an element on Solid, and calling it throws.
 

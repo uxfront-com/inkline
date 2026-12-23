@@ -33,6 +33,12 @@
       "IComboboxBaseSeparator",
       "IComboboxBaseTag",
       "IComboboxBaseTagItem",
+      "ICommandPaletteBase",
+      "ICommandPaletteBaseBack",
+      "ICommandPaletteBaseClose",
+      "ICommandPaletteBaseCommand",
+      "ICommandPaletteBaseIcon",
+      "ICommandPaletteControlBase",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -129,6 +135,9 @@
       "IComboboxOption",
       "IComboboxSeparator",
       "IComboboxTag",
+      "ICommandPalette",
+      "ICommandPaletteCommand",
+      "ICommandPaletteIcon",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -679,6 +688,107 @@
       ],
       "events": [
         "create"
+      ],
+      "attributes": true
+    },
+    "ICommandPalette": {
+      "selectors": [
+        "uf-i-command-palette"
+      ],
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "color",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "selectors": [
+        "uf-i-command-palette-base"
+      ],
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "selectors": [
+        "uf-i-command-palette-control-base"
+      ],
+      "props": [
+        "class",
+        "place",
+        "settings",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "progress",
+        "text"
+      ],
+      "events": [
+        "fieldChange",
+        "openChange",
+        "run"
       ],
       "attributes": true
     },
@@ -2059,6 +2169,36 @@
     "IComboboxTag": {
       "selectors": [
         "ng-template[ufIComboboxTag]"
+      ]
+    },
+    "ICommandPaletteBaseBack": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseBack]"
+      ]
+    },
+    "ICommandPaletteBaseClose": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseClose]"
+      ]
+    },
+    "ICommandPaletteBaseCommand": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseCommand]"
+      ]
+    },
+    "ICommandPaletteBaseIcon": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseIcon]"
+      ]
+    },
+    "ICommandPaletteCommand": {
+      "selectors": [
+        "ng-template[ufICommandPaletteCommand]"
+      ]
+    },
+    "ICommandPaletteIcon": {
+      "selectors": [
+        "ng-template[ufICommandPaletteIcon]"
       ]
     },
     "IDialogActions": {

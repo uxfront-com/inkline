@@ -11,6 +11,8 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IComboboxBase",
+      "ICommandPaletteBase",
+      "ICommandPaletteControlBase",
       "IDialogBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
@@ -56,6 +58,7 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "ICombobox",
+      "ICommandPalette",
       "IDialog",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
@@ -513,6 +516,101 @@
         "onCreate",
         "onTextChange",
         "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ICommandPalette": {
+      "props": [
+        "actions",
+        "backLabel",
+        "closeLabel",
+        "color",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "renderCommand",
+        "renderIcon",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "title",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "onClose",
+        "onOpenChange",
+        "onRun",
+        "onTextChange"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "props": [
+        "actions",
+        "back",
+        "backLabel",
+        "close",
+        "closeLabel",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "renderCommand",
+        "renderIcon",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "title"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "onClose",
+        "onOpenChange",
+        "onRun",
+        "onTextChange"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "props": [
+        "children",
+        "place",
+        "settings"
+      ],
+      "models": [
+        "progress",
+        "text"
+      ],
+      "events": [
+        "onFieldChange",
+        "onOpenChange",
+        "onProgressChange",
+        "onRun",
+        "onTextChange"
       ],
       "attributes": true
     },

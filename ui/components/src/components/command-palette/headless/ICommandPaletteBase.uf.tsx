@@ -3,7 +3,7 @@ import type { Element } from "@uxfront/unframework";
 
 import IButtonBase from "../../button/headless/IButtonBase.uf.tsx";
 import IDialogBase from "../../dialog/headless/IDialogBase.uf.tsx";
-import type { Command, CommandPaletteBaseProps, PaletteState } from "../types.ts";
+import type { Command, CommandPaletteBaseProps } from "../types.ts";
 import { initialState, paletteView } from "../view";
 import ICommandPaletteControlBase from "./ICommandPaletteControlBase.uf.tsx";
 

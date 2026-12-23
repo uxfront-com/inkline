@@ -101,6 +101,10 @@ describe("useCommandPaletteRecipe contrast", () => {
 		expect(panels).toHaveLength(18);
 	});
 
+	it("command-palette/contrast draws the shortcut on the panel, and not on a theme's fill for a `<kbd>`", () => {
+		expect(rule(slot("shortcut"))).toMatchObject({ background: "transparent", padding: "0" });
+	});
+
 	it.each(panels)(
 		"command-palette/contrast gives the text on $name 4.5:1, plain and on the highlight",
 		({ dark, text, panel }) => {
