@@ -28,37 +28,66 @@ People who install `@inkline/{react,vue,…}` import the headless components fro
 
 ## A minimal component
 
-A headless badge renders its default slot, or its `label` when the slot is empty:
+A headless badge is a `<span>` with its text in a part of its own. It renders its default slot, or its `label` when the slot is empty. This is its source without the accessible label and the dev warnings:
 
 ```tsx [badge/headless/IBadgeBase.uf.tsx]
-import { defineSlots } from "@uxfront/unframework";
+import { computed, defineSlots } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
 import type { BadgeBaseProps } from "../types.ts";
 
-export default function IBadgeBase({ label }: BadgeBaseProps) {
-	const slots = defineSlots<{ default?(): Element }>();
+export default function IBadgeBase({ label, color, variant, size }: BadgeBaseProps) {
+	const slots = defineSlots<{ default?(): Element; leading?(): Element }>();
+	const hasLabel = computed(() => label !== undefined);
 
-	return <div>{slots.default?.() ?? label}</div>;
+	return (
+		<span data-color={color} data-variant={variant} data-size={size}>
+			{slots.leading ? (
+				<span data-slot="leading" aria-hidden="true">
+					{slots.leading?.()}
+				</span>
+			) : null}
+			<span data-slot="label">
+				{hasLabel.value ? <>{slots.default?.() ?? label}</> : <>{slots.default?.()}</>}
+			</span>
+		</span>
+	);
 }
 ```
 
-The styled badge passes its recipe's class to the headless root, where it falls through:
+The slot gets its fallback only when there's a `label`. On the server, Qwik keeps the fallback of a filled slot in a `<q:template>`, and it refuses that element inside a `<button>`. `hasLabel` is a `computed`, since Solid renders a prop that a condition tests only once.
+
+The styled badge passes its recipe's class to the headless root, where it falls through. Its defaults are the recipe's, so the data attributes show the values in effect:
 
 ```tsx [badge/styled/IBadge.uf.tsx]
-import { defineSlots } from "@uxfront/unframework";
+import { computed, defineSlots } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 import { badgeRecipe } from "virtual:styleframe";
 
 import IBadgeBase from "../headless/IBadgeBase.uf.tsx";
 import type { BadgeProps } from "../types.ts";
 
-export default function IBadge({ label, color, variant, size }: BadgeProps) {
-	const slots = defineSlots<{ default?(): Element }>();
+export default function IBadge({
+	label,
+	color = "neutral",
+	variant = "solid",
+	size = "sm",
+}: BadgeProps) {
+	const slots = defineSlots<{ default?(): Element; leading?(): Element }>();
+	const hasLabel = computed(() => label !== undefined);
 
 	return (
-		<IBadgeBase class={badgeRecipe({ color, variant, size })}>
-			{slots.default?.() ?? label}
+		<IBadgeBase
+			class={badgeRecipe({ color, variant, size })}
+			color={color}
+			variant={variant}
+			size={size}
+		>
+			{{
+				default: () =>
+					hasLabel.value ? <>{slots.default?.() ?? label}</> : <>{slots.default?.()}</>,
+				leading: slots.leading,
+			}}
 		</IBadgeBase>
 	);
 }
@@ -75,8 +104,13 @@ A recipe's props come from [`ui/components/src/recipes.ts`](../ui/components/src
 ```ts [badge/types.ts]
 import type { BadgeRecipeProps } from "../../recipes.ts";
 
-export interface BadgeProps
-	extends BadgeBaseProps, Pick<BadgeRecipeProps, "color" | "variant" | "size"> {}
+export interface BadgeBaseProps extends Pick<BadgeRecipeProps, "color" | "variant" | "size"> {
+	label?: string;
+	accessibleLabel?: string;
+	iconOnly?: boolean;
+}
+
+export type BadgeProps = BadgeBaseProps;
 ```
 
 `src/recipes.ts` is generated. When you change a `*.styleframe.ts` file, write it again with `node scripts/recipes.ts` from `ui/components`, or `pnpm test:recipes` fails.
@@ -103,12 +137,19 @@ The doc comment on the default export gives the family's category, `Components/<
 import "virtual:styleframe.css";
 import IBadge from "../styled/IBadge.uf.tsx";
 
-/** @category Components/Feedback/Badge */
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+
+/**
+ * The five sizes, from `xs` to `xl`.
+ *
+ * @category Components/Feedback/Badge
+ */
 export default function BadgeSizes() {
 	return (
-		<div>
-			<IBadge size="sm">Small</IBadge>
-			<IBadge size="lg">Large</IBadge>
+		<div class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:sm">
+			{sizes.map((size) => (
+				<IBadge key={size} size={size} label="New" />
+			))}
 		</div>
 	);
 }

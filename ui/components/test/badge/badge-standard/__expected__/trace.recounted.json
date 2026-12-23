@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"scenario\":\"count\",\"count\":4}",
+      "dom": [
+        "<div>",
+        "  <span class=\"_align-items:[center] _background:3d57784 _border-color:ea8e294 _border-radius:9cab752 _border-style:border-style.solid _border-width:thin _color:efa367e _dark:background:3d5b4ee _dark:color:efa1c2c _display:[inline-flex] _flex-shrink:[0] _font-size:30d3102 _font-weight:medium _gap:fc1f8c3 _line-height:[1] _min-height:819ac65 _padding-bottom:0.5 _padding-left:dd0073d _padding-right:dd0073d _padding-top:0.5 _position:[relative] _white-space:[nowrap] badge\" data-color=\"error\" data-size=\"lg\" data-variant=\"soft\">",
+        "    <span aria-hidden=\"true\" data-slot=\"label\">",
+        "      \"4\"",
+        "    </span>",
+        "    <span data-slot=\"accessible-label\">",
+        "      \"4 unread messages\"",
+        "    </span>",
+        "  </span>",
+        "</div>"
+      ],
+      "aria": [
+        "- text: 4 unread messages"
+      ],
+      "events": {}
+    }
+  ]
+}
