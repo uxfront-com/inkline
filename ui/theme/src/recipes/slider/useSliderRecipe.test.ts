@@ -1,9 +1,12 @@
 import { styleframe } from "@styleframe/core";
+import { useDesignTokensPreset } from "@styleframe/theme";
 
 import { useSliderRecipe } from "./useSliderRecipe";
 
 function createInstance() {
 	const s = styleframe();
+	// The `setup` callback reads the spacing, the font sizes and the colors.
+	useDesignTokensPreset(s);
 	for (const name of [
 		"position",
 		"display",
@@ -18,7 +21,6 @@ function createInstance() {
 		"minWidth",
 		"opacity",
 		"cursor",
-		"pointerEvents",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
@@ -44,7 +46,7 @@ describe("useSliderRecipe", () => {
 			alignItems: "center",
 			justifyContent: "center",
 			userSelect: "none",
-			touchAction: "none",
+			touchAction: "pan-y",
 		});
 	});
 
@@ -61,6 +63,7 @@ describe("useSliderRecipe", () => {
 				vertical: {
 					flexDirection: "column",
 					height: "100%",
+					touchAction: "pan-x",
 				},
 			});
 		});
@@ -137,7 +140,6 @@ describe("useSliderRecipe", () => {
 				css: {
 					opacity: "0.5",
 					cursor: "not-allowed",
-					pointerEvents: "none",
 				},
 			});
 		});
