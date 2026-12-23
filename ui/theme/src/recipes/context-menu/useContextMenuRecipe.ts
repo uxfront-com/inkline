@@ -97,17 +97,17 @@ function paintItems(
 ) {
 	const destructive = `${panel} .dropdown-menu-item[data-destructive]`;
 	selector(destructive, {
-		"@media (forced-colors: none)": { color: `var(--color--${colors.destructive})` },
+		"@media (forced-colors: none)": { color: `@color.${colors.destructive}` },
 	});
 	selector(`${destructive}:is(:focus, :hover)`, {
 		"@media (forced-colors: none)": {
-			background: `var(--color--${colors.destructiveHighlighted})`,
+			background: `@color.${colors.destructiveHighlighted}`,
 		},
 	});
 	selector(`${destructive}:active`, {
-		"@media (forced-colors: none)": { background: `var(--color--${colors.destructivePressed})` },
+		"@media (forced-colors: none)": { background: `@color.${colors.destructivePressed}` },
 	});
 	selector(`${panel} .dropdown-menu-item > [data-slot="shortcut"]`, {
-		"@media (forced-colors: none)": { color: `var(--color--${colors.shortcut})` },
+		"@media (forced-colors: none)": { color: `@color.${colors.shortcut}` },
 	});
 }

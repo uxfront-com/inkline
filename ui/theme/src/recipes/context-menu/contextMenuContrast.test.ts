@@ -15,7 +15,13 @@ import {
 type Value = string | undefined;
 type Css = { [property: string]: Value | Css };
 
-const textOf = (value: Value | Css) => (typeof value === "string" ? value : "");
+/** A value as text: a reference to a token is the token's name. */
+const textOf = (value: Value | Css) => {
+	if (typeof value === "string") {
+		return value;
+	}
+	return (value as { name?: string } | undefined)?.name ?? "";
+};
 
 const MIN_TEXT_CONTRAST = 4.5;
 const MIN_MARK_CONTRAST = 3;
@@ -37,9 +43,9 @@ const label = useContextMenuLabelRecipe(s);
 const shortcut = useContextMenuShortcutRecipe(s);
 const subTrigger = useContextMenuSubTriggerRecipe(s);
 
-/** A token's color in a theme, by its name or as `@color.name` or `var(--color--name)`. */
+/** A token's color in a theme, by its name or as `@color.name`. */
 function resolve(value: string, isDark: boolean): string {
-	const name = value.replace(/^@/, "").replace(/^var\(--color--(.+)\)$/, "color.$1");
+	const name = value.replace(/^@/, "");
 	const dark = s.root.themes.find((theme) => theme.name === "dark");
 	const variable =
 		(isDark && dark?.variables.find((v) => v.name === name)) ||

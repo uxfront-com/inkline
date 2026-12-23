@@ -228,6 +228,18 @@ describeTargets("context-menu/context-menu", () => {
 		expect(menu().getAttribute("aria-label")).toBe("File actions");
 	});
 
+	it("context-menu/contrast draws the shortcut and the destructive item in their own colors", async () => {
+		await mountScenario(ContextMenuCase, "default");
+		// A token the stylesheet doesn't define would leave each in its parent's color.
+		const colorOf = (selector: string) => getComputedStyle(menu().querySelector(selector)!).color;
+		const item = colorOf("[role=menuitem]:not([data-destructive])");
+		const root = getComputedStyle(document.documentElement);
+		expect(root.getPropertyValue("--color--gray-650")).not.toBe("");
+		expect(root.getPropertyValue("--color--error-600")).not.toBe("");
+		expect(colorOf('[data-slot="shortcut"]')).not.toBe(item);
+		expect(colorOf("[data-destructive]")).not.toBe(item);
+	});
+
 	it("context-menu/menu-role is a menu, with items, groups and separators in it", async () => {
 		await mountScenario(ContextMenuCase, "default");
 		expect(menu().localName).toBe("div");

@@ -1,7 +1,8 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
+import { useDarkModifier, useDesignTokensPreset } from "@styleframe/theme";
 import { describe, expect, it } from "vitest";
 
+import { contextMenuColors } from "./contextMenuColors";
 import { useContextMenuRecipe } from "./index";
 
 function createInstance() {
@@ -29,6 +30,8 @@ function createInstance() {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
 	useDarkModifier(s);
+	// The setup names the colors of the items inside, which an instance has to define.
+	useDesignTokensPreset(s);
 	return s;
 }
 
@@ -93,6 +96,17 @@ describe("useContextMenuRecipe", () => {
 			variant: "solid",
 			size: "md",
 		});
+	});
+
+	it("should name the colors of the items inside as tokens, so a build that uses no other writes them", () => {
+		const s = createInstance();
+		useContextMenuRecipe(s);
+
+		for (const [light, dark] of Object.values(contextMenuColors)) {
+			for (const token of [...Object.values(light), ...Object.values(dark)]) {
+				expect(s.root._usage.variables, token).toContain(`color.${token}`);
+			}
+		}
 	});
 
 	describe("compound variants", () => {
