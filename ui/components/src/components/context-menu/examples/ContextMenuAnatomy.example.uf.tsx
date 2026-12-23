@@ -30,7 +30,10 @@ export default function ContextMenuAnatomy() {
 			inert
 			class="_position:relative _box-sizing:[border-box] _width:full _max-width:[20rem] _height:[18rem] _margin-inline:[auto] _padding-top:[2.25rem] _font-size:md"
 		>
-			<div class="_box-sizing:[border-box] _width:[16rem] _height:[15.5rem] _margin-inline:[auto] _padding:[0.5rem] _border-width:[1px] _border-style:[dashed] _border-color:text _border-radius:md">
+			<div
+				id="anatomy-area"
+				class="_box-sizing:[border-box] _width:[16rem] _height:[15.5rem] _margin-inline:[auto] _padding:[0.5rem] _border-width:[1px] _border-style:[dashed] _border-color:text _border-radius:md"
+			>
 				<div class="_display:flex _align-items:center _gap:sm _box-sizing:[border-box] _height:[2.75rem] _padding-inline:[0.75rem] _padding-block:[0.25rem] _border-radius:md _font-size:md">
 					report.pdf
 				</div>
