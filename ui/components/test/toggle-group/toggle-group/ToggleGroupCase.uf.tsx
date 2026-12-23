@@ -14,8 +14,9 @@
 // - `form`: two Views in a form, one that starts on List and one with nothing on, and a Text style,
 //   with a reset button.
 // - `disabled`: a whole View and a whole Text style that are disabled, in a form.
-// - `unbound`: a View and a Text style with no value and no name for the radios.
+// - `unbound`: a View, another one and a Text style, with no value and no name for the radios.
 // - `refused`: a bound View whose page never lets Map on.
+// - `slow`: a bound View that changes a view that takes long to draw.
 // - `attributes`: a class, an id, a `lang`, a `title` and an `animationend` listener on a View.
 //
 // It emits `view` and `format` as a bound value changes, `other` for the form's second View, and
@@ -24,6 +25,7 @@ import { defineEmits, ref, watch } from "@uxfront/unframework";
 
 import IToggleGroup from "../../../src/components/toggle-group/styled/IToggleGroup.uf.tsx";
 import type { ToggleGroupOption } from "../../../src/components/toggle-group/types.ts";
+import { slowly } from "./slowly";
 
 export interface ToggleGroupCaseProps {
 	scenario?:
@@ -41,6 +43,7 @@ export interface ToggleGroupCaseProps {
 		| "disabled"
 		| "unbound"
 		| "refused"
+		| "slow"
 		| "attributes";
 }
 
@@ -118,6 +121,12 @@ export default function ToggleGroupCase({ scenario = "default" }: ToggleGroupCas
 			) : null}
 			{scenario === "refused" ? (
 				<IToggleGroup label="View" name="view" options={VIEWS} v-model:value={view.value} />
+			) : null}
+			{scenario === "slow" ? (
+				<>
+					<IToggleGroup label="View" name="view" options={VIEWS} v-model:value={view.value} />
+					<p>{slowly(view.value)}</p>
+				</>
 			) : null}
 			{scenario === "heading" ? (
 				<>
@@ -309,6 +318,7 @@ export default function ToggleGroupCase({ scenario = "default" }: ToggleGroupCas
 			{scenario === "unbound" ? (
 				<>
 					<IToggleGroup label="View" options={VIEWS} />
+					<IToggleGroup label="Other" options={VIEWS} />
 					<IToggleGroup label="Text style" multiple={true} options={STYLES} />
 				</>
 			) : null}

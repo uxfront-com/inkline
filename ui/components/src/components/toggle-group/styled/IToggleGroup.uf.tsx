@@ -15,6 +15,7 @@ import { toggleGroupRecipe, toggleRecipe } from "virtual:styleframe";
 import IToggleGroupBase from "../headless/IToggleGroupBase.uf.tsx";
 import IToggleGroupButtonBase from "../headless/IToggleGroupButtonBase.uf.tsx";
 import IToggleGroupRadioBase from "../headless/IToggleGroupRadioBase.uf.tsx";
+import { show } from "../radios";
 import type { ToggleGroupOption, ToggleGroupProps } from "../types.ts";
 import { oneOn } from "../value";
 
@@ -49,32 +50,17 @@ export default function IToggleGroup({
 	const root = useTemplateRef<HTMLDivElement>();
 	const id = useId();
 
-	// The radios share this one `ref`, kept in step with the value. With a copy each, React's lose the
-	// pick on the next arrow key.
-	const picked = ref(oneOn(value.value));
+	// Every item binds `value` itself. A copy of it for the radios, kept in step by watchers, loses picks
+	// on React when what the group changes is slow to draw.
+	//
+	// The page can refuse a pick by leaving `value` as it was. The browser has turned that radio on by
+	// then, so each pick is followed by a look at the value.
+	const picks = ref(0);
 	watch(
-		() => value.value,
-		(next) => {
-			picked.value = oneOn(next);
-		},
-	);
-	const asked = ref(0);
-	watch(
-		() => picked.value,
-		async (next) => {
-			if (!multiple && next !== value.value && options.some((option) => option.value === next)) {
-				value.value = next;
-				await nextTick();
-				asked.value += 1;
-			}
-		},
-	);
-	// The page can refuse a pick by leaving `value` as it was, and then the radios go back to it. That's a
-	// watcher of its own, since React's first one still reads the value from before the pick.
-	watch(
-		() => asked.value,
-		() => {
-			picked.value = oneOn(value.value);
+		() => picks.value,
+		async () => {
+			await nextTick();
+			if (root.value) show(root.value, oneOn(value.value));
 		},
 	);
 
@@ -82,10 +68,14 @@ export default function IToggleGroup({
 	const first = ref(value.value);
 	function reset() {
 		value.value = first.value;
-		picked.value = oneOn(first.value);
 	}
 
 	onMounted(() => {
+		if (!multiple) {
+			root.value?.addEventListener("change", () => {
+				picks.value += 1;
+			});
+		}
 		if (isDev) {
 			const element = root.value;
 			if (
@@ -142,7 +132,7 @@ export default function IToggleGroup({
 							option={option.value}
 							name={name ?? id}
 							disabled={disabled || !!option.disabled}
-							v-model:selected={picked.value}
+							v-model:selected={value.value}
 						>
 							{slots.leading ? (
 								<span data-slot="leading" aria-hidden="true">

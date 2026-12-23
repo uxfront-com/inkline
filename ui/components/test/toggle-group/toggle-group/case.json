@@ -73,6 +73,11 @@
 			"props": {
 				"scenario": "nameless"
 			}
+		},
+		"slow": {
+			"props": {
+				"scenario": "slow"
+			}
 		}
 	}
 }

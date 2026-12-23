@@ -8,7 +8,7 @@ import {
 } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
-import { connectReset, RESET_EVENT } from "../reset";
+import { connectReset, RESET_EVENT } from "../radios";
 import type { ToggleGroupBaseProps } from "../types.ts";
 
 // The group: a `<div>` with a role and a name around its items. With one on it's a `radiogroup` of

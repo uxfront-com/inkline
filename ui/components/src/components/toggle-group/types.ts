@@ -55,3 +55,6 @@ export interface ToggleGroupProps
 	/** Hides the labels from view, and keeps them for assistive technologies. Fill `leading` with icons. */
 	iconOnly?: boolean;
 }
+
+/** What is on. */
+export type ToggleGroupValue = string | Array<string>;

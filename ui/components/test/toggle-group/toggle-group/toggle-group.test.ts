@@ -1,6 +1,7 @@
 import {
 	allowConsole,
 	capturedConsole,
+	currentTarget,
 	describeTargets,
 	it,
 	mountScenario,
@@ -124,9 +125,12 @@ describeTargets("toggle-group/toggle-group", () => {
 
 	it("toggle-group/one-on: makes a name up, so two groups without one don't share", async () => {
 		const view = await mount("unbound");
-		const names = new Set(radios(group(view, "View")).map((radio) => radio.name));
-		expect(names.size).toBe(1);
-		expect([...names][0]).not.toBe("");
+		const [first, second] = ["View", "Other"].map(
+			(name) => new Set(radios(group(view, name)).map((radio) => radio.name)),
+		);
+		expect([first!.size, second!.size]).toEqual([1, 1]);
+		expect([...first!]).not.toEqual([...second!]);
+		expect([...first!, ...second!]).not.toContain("");
 	});
 
 	it("toggle-group/several-on: a group of buttons with aria-pressed", async () => {
@@ -447,6 +451,79 @@ describeTargets("toggle-group/toggle-group", () => {
 		await expect.poll(() => on(group(view, "Text style"))).toEqual(["Bold"]);
 	});
 
+	// The arrow keys and a finger both press faster than a slow view draws.
+	/** Turns on each of `picks` in turn, `gap` milliseconds apart, as people do. */
+	async function pick(root: HTMLElement, picks: Array<string>, gap: number) {
+		await Promise.all(
+			picks.map(
+				(value, i) =>
+					new Promise<void>((resolve) => {
+						setTimeout(() => {
+							radios(root)
+								.find((radio) => radio.value === value)!
+								.click();
+							resolve();
+						}, i * gap);
+					}),
+			),
+		);
+	}
+
+	it(
+		"toggle-group/one-event: keeps up with two presses while the view is slow to draw",
+		interactive,
+		async () => {
+			const view = await mount("slow");
+			const root = group(view, "View");
+			await pick(root, ["table", "map"], 150);
+			await expect.poll(() => view.emitted("view").at(-1)).toEqual(["map"]);
+			await settled();
+			expect(view.emitted("view")).toEqual([["table"], ["map"]]);
+			expect(on(root)).toEqual(["Map"]);
+		},
+	);
+
+	it(
+		"toggle-group/one-event: keeps up with a held key while the view is slow to draw",
+		interactive,
+		async () => {
+			const view = await mount("slow");
+			const root = group(view, "View");
+			const picks = ["table", "map", "table", "map", "table", "map", "table", "map", "list"];
+			await pick(root, picks, 33);
+			// Angular drops picks this fast from native radios, the Radio Group's too, so it may end on another.
+			if (currentTarget() !== "angular") {
+				await expect.poll(() => view.emitted("view").at(-1)).toEqual(["list"]);
+				await expect.poll(() => on(root)).toEqual(["List"]);
+			}
+			await settled();
+			// Angular and Qwik tell the page about several picks at once, so some can be missing. None is made
+			// up, and they come in order.
+			const heard = view.emitted("view").map(([value]) => value);
+			let next = 0;
+			for (const value of heard) next = picks.indexOf(value as string, next) + 1 || Infinity;
+			expect(next, heard.join()).toBeLessThanOrEqual(picks.length);
+			if (!["angular", "qwik"].includes(currentTarget())) expect(heard).toEqual(picks);
+		},
+	);
+
+	it("toggle-group/works-without-script: keeps a pick made before it", interactive, async () => {
+		// The browser has turned Map on by the time the component mounts.
+		const checked = vi
+			.spyOn(HTMLInputElement.prototype, "checked", "get")
+			.mockImplementation(function (this: HTMLInputElement) {
+				return this.value === "map";
+			});
+		try {
+			const view = await mount("default");
+			await expect.poll(() => view.emitted("view")).toEqual([["map"]]);
+			checked.mockRestore();
+			await expect.poll(() => on(group(view, "View"))).toEqual(["Map"]);
+		} finally {
+			checked.mockRestore();
+		}
+	});
+
 	it("goes back to the page's value when the page refuses a change", interactive, async () => {
 		const view = await mount("refused");
 		const root = group(view, "View");
@@ -533,6 +610,36 @@ describeTargets("toggle-group/toggle-group", () => {
 			expect(on(group(view, "Text style"))).toEqual(["Bold", "Underline"]);
 			expect(view.emitted("view") ?? []).toEqual([]);
 			expect(view.emitted("format")).toHaveLength(1);
+		},
+	);
+
+	it(
+		"toggle-group/form-reset: keeps what's on until the first value is back",
+		interactive,
+		async () => {
+			const view = await mount("form");
+			await userEvent.click(item(group(view, "View"), "Map"));
+			await expect.poll(() => view.emitted("view")).toEqual([["map"]]);
+			view.container.querySelector("form")!.reset();
+			// The browser has reset the form, and its own idea of the first value never shows.
+			expect(on(group(view, "View"))).toEqual(["Map"]);
+			await expect.poll(() => on(group(view, "View"))).toEqual(["List"]);
+		},
+	);
+
+	it(
+		"toggle-group/form-reset: leaves a radio outside the form alone, with the same name",
+		interactive,
+		async () => {
+			const view = await mount("form");
+			const outside = document.createElement("input");
+			Object.assign(outside, { type: "radio", name: "view", checked: true });
+			view.container.append(outside);
+			await userEvent.click(item(group(view, "View"), "Map"));
+			await userEvent.click(button(view, "Reset"));
+			await expect.poll(() => on(group(view, "View"))).toEqual(["List"]);
+			expect(outside.checked).toBe(true);
+			outside.remove();
 		},
 	);
 
