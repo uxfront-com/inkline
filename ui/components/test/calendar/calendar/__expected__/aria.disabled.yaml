@@ -1,0 +1,303 @@
+- button "Before"
+- group "Delivery date" [disabled]:
+  - button "Previous month" [disabled]
+  - combobox "Month" [disabled]:
+    - option "January" [disabled]
+    - option "February" [disabled]
+    - option "March" [disabled]
+    - option "April" [disabled]
+    - option "May" [disabled]
+    - option "June" [disabled]
+    - option "July" [disabled]
+    - option "August" [disabled]
+    - option "September" [disabled]
+    - option "October" [disabled]
+    - option "November" [disabled]
+    - option "December" [disabled] [selected]
+  - combobox "Year" [disabled]:
+    - option "1926" [disabled]
+    - option "1927" [disabled]
+    - option "1928" [disabled]
+    - option "1929" [disabled]
+    - option "1930" [disabled]
+    - option "1931" [disabled]
+    - option "1932" [disabled]
+    - option "1933" [disabled]
+    - option "1934" [disabled]
+    - option "1935" [disabled]
+    - option "1936" [disabled]
+    - option "1937" [disabled]
+    - option "1938" [disabled]
+    - option "1939" [disabled]
+    - option "1940" [disabled]
+    - option "1941" [disabled]
+    - option "1942" [disabled]
+    - option "1943" [disabled]
+    - option "1944" [disabled]
+    - option "1945" [disabled]
+    - option "1946" [disabled]
+    - option "1947" [disabled]
+    - option "1948" [disabled]
+    - option "1949" [disabled]
+    - option "1950" [disabled]
+    - option "1951" [disabled]
+    - option "1952" [disabled]
+    - option "1953" [disabled]
+    - option "1954" [disabled]
+    - option "1955" [disabled]
+    - option "1956" [disabled]
+    - option "1957" [disabled]
+    - option "1958" [disabled]
+    - option "1959" [disabled]
+    - option "1960" [disabled]
+    - option "1961" [disabled]
+    - option "1962" [disabled]
+    - option "1963" [disabled]
+    - option "1964" [disabled]
+    - option "1965" [disabled]
+    - option "1966" [disabled]
+    - option "1967" [disabled]
+    - option "1968" [disabled]
+    - option "1969" [disabled]
+    - option "1970" [disabled]
+    - option "1971" [disabled]
+    - option "1972" [disabled]
+    - option "1973" [disabled]
+    - option "1974" [disabled]
+    - option "1975" [disabled]
+    - option "1976" [disabled]
+    - option "1977" [disabled]
+    - option "1978" [disabled]
+    - option "1979" [disabled]
+    - option "1980" [disabled]
+    - option "1981" [disabled]
+    - option "1982" [disabled]
+    - option "1983" [disabled]
+    - option "1984" [disabled]
+    - option "1985" [disabled]
+    - option "1986" [disabled]
+    - option "1987" [disabled]
+    - option "1988" [disabled]
+    - option "1989" [disabled]
+    - option "1990" [disabled]
+    - option "1991" [disabled]
+    - option "1992" [disabled]
+    - option "1993" [disabled]
+    - option "1994" [disabled]
+    - option "1995" [disabled]
+    - option "1996" [disabled]
+    - option "1997" [disabled]
+    - option "1998" [disabled]
+    - option "1999" [disabled]
+    - option "2000" [disabled]
+    - option "2001" [disabled]
+    - option "2002" [disabled]
+    - option "2003" [disabled]
+    - option "2004" [disabled]
+    - option "2005" [disabled]
+    - option "2006" [disabled]
+    - option "2007" [disabled]
+    - option "2008" [disabled]
+    - option "2009" [disabled]
+    - option "2010" [disabled]
+    - option "2011" [disabled]
+    - option "2012" [disabled]
+    - option "2013" [disabled]
+    - option "2014" [disabled]
+    - option "2015" [disabled]
+    - option "2016" [disabled]
+    - option "2017" [disabled]
+    - option "2018" [disabled]
+    - option "2019" [disabled]
+    - option "2020" [disabled]
+    - option "2021" [disabled]
+    - option "2022" [disabled]
+    - option "2023" [disabled]
+    - option "2024" [disabled]
+    - option "2025" [disabled]
+    - option "2026" [disabled] [selected]
+    - option "2027" [disabled]
+    - option "2028" [disabled]
+    - option "2029" [disabled]
+    - option "2030" [disabled]
+    - option "2031" [disabled]
+    - option "2032" [disabled]
+    - option "2033" [disabled]
+    - option "2034" [disabled]
+    - option "2035" [disabled]
+    - option "2036" [disabled]
+    - option "2037" [disabled]
+    - option "2038" [disabled]
+    - option "2039" [disabled]
+    - option "2040" [disabled]
+    - option "2041" [disabled]
+    - option "2042" [disabled]
+    - option "2043" [disabled]
+    - option "2044" [disabled]
+    - option "2045" [disabled]
+    - option "2046" [disabled]
+    - option "2047" [disabled]
+    - option "2048" [disabled]
+    - option "2049" [disabled]
+    - option "2050" [disabled]
+    - option "2051" [disabled]
+    - option "2052" [disabled]
+    - option "2053" [disabled]
+    - option "2054" [disabled]
+    - option "2055" [disabled]
+    - option "2056" [disabled]
+    - option "2057" [disabled]
+    - option "2058" [disabled]
+    - option "2059" [disabled]
+    - option "2060" [disabled]
+    - option "2061" [disabled]
+    - option "2062" [disabled]
+    - option "2063" [disabled]
+    - option "2064" [disabled]
+    - option "2065" [disabled]
+    - option "2066" [disabled]
+    - option "2067" [disabled]
+    - option "2068" [disabled]
+    - option "2069" [disabled]
+    - option "2070" [disabled]
+    - option "2071" [disabled]
+    - option "2072" [disabled]
+    - option "2073" [disabled]
+    - option "2074" [disabled]
+    - option "2075" [disabled]
+    - option "2076" [disabled]
+    - option "2077" [disabled]
+    - option "2078" [disabled]
+    - option "2079" [disabled]
+    - option "2080" [disabled]
+    - option "2081" [disabled]
+    - option "2082" [disabled]
+    - option "2083" [disabled]
+    - option "2084" [disabled]
+    - option "2085" [disabled]
+    - option "2086" [disabled]
+    - option "2087" [disabled]
+    - option "2088" [disabled]
+    - option "2089" [disabled]
+    - option "2090" [disabled]
+    - option "2091" [disabled]
+    - option "2092" [disabled]
+    - option "2093" [disabled]
+    - option "2094" [disabled]
+    - option "2095" [disabled]
+    - option "2096" [disabled]
+    - option "2097" [disabled]
+    - option "2098" [disabled]
+    - option "2099" [disabled]
+    - option "2100" [disabled]
+    - option "2101" [disabled]
+    - option "2102" [disabled]
+    - option "2103" [disabled]
+    - option "2104" [disabled]
+    - option "2105" [disabled]
+    - option "2106" [disabled]
+    - option "2107" [disabled]
+    - option "2108" [disabled]
+    - option "2109" [disabled]
+    - option "2110" [disabled]
+    - option "2111" [disabled]
+    - option "2112" [disabled]
+    - option "2113" [disabled]
+    - option "2114" [disabled]
+    - option "2115" [disabled]
+    - option "2116" [disabled]
+    - option "2117" [disabled]
+    - option "2118" [disabled]
+    - option "2119" [disabled]
+    - option "2120" [disabled]
+    - option "2121" [disabled]
+    - option "2122" [disabled]
+    - option "2123" [disabled]
+    - option "2124" [disabled]
+    - option "2125" [disabled]
+    - option "2126" [disabled]
+  - button "Next month" [disabled]
+  - grid "December 2026" [disabled]:
+    - rowgroup:
+      - row "Tuesday, December 1, 2026. Unavailable Wednesday, December 2, 2026. Unavailable Thursday, December 3, 2026. Unavailable Friday, December 4, 2026. Unavailable Saturday, December 5, 2026. Unavailable" [disabled]:
+        - gridcell [disabled]
+        - gridcell [disabled]
+        - gridcell "Tuesday, December 1, 2026. Unavailable" [disabled]:
+          - button "Tuesday, December 1, 2026. Unavailable" [disabled]: "1"
+        - gridcell "Wednesday, December 2, 2026. Unavailable" [disabled]:
+          - button "Wednesday, December 2, 2026. Unavailable" [disabled]: "2"
+        - gridcell "Thursday, December 3, 2026. Unavailable" [disabled]:
+          - button "Thursday, December 3, 2026. Unavailable" [disabled]: "3"
+        - gridcell "Friday, December 4, 2026. Unavailable" [disabled]:
+          - button "Friday, December 4, 2026. Unavailable" [disabled]: "4"
+        - gridcell "Saturday, December 5, 2026. Unavailable" [disabled]:
+          - button "Saturday, December 5, 2026. Unavailable" [disabled]: "5"
+      - row "Sunday, December 6, 2026. Unavailable Monday, December 7, 2026. Unavailable Tuesday, December 8, 2026. Unavailable Wednesday, December 9, 2026. Unavailable Thursday, December 10, 2026. Unavailable Friday, December 11, 2026. Unavailable Saturday, December 12, 2026. Unavailable" [disabled]:
+        - gridcell "Sunday, December 6, 2026. Unavailable" [disabled]:
+          - button "Sunday, December 6, 2026. Unavailable" [disabled]: "6"
+        - gridcell "Monday, December 7, 2026. Unavailable" [disabled]:
+          - button "Monday, December 7, 2026. Unavailable" [disabled]: "7"
+        - gridcell "Tuesday, December 8, 2026. Unavailable" [disabled]:
+          - button "Tuesday, December 8, 2026. Unavailable" [disabled]: "8"
+        - gridcell "Wednesday, December 9, 2026. Unavailable" [disabled]:
+          - button "Wednesday, December 9, 2026. Unavailable" [disabled]: "9"
+        - gridcell "Thursday, December 10, 2026. Unavailable" [disabled]:
+          - button "Thursday, December 10, 2026. Unavailable" [disabled]: "10"
+        - gridcell "Friday, December 11, 2026. Unavailable" [disabled]:
+          - button "Friday, December 11, 2026. Unavailable" [disabled]: "11"
+        - gridcell "Saturday, December 12, 2026. Unavailable" [disabled]:
+          - button "Saturday, December 12, 2026. Unavailable" [disabled]: "12"
+      - row "Sunday, December 13, 2026. Unavailable Monday, December 14, 2026. Unavailable Tuesday, December 15, 2026. Unavailable Wednesday, December 16, 2026. Unavailable Thursday, December 17, 2026. Unavailable Friday, December 18, 2026. Unavailable Saturday, December 19, 2026. Unavailable" [disabled]:
+        - gridcell "Sunday, December 13, 2026. Unavailable" [disabled]:
+          - button "Sunday, December 13, 2026. Unavailable" [disabled]: "13"
+        - gridcell "Monday, December 14, 2026. Unavailable" [disabled]:
+          - button "Monday, December 14, 2026. Unavailable" [disabled]: "14"
+        - gridcell "Tuesday, December 15, 2026. Unavailable" [disabled]:
+          - button "Tuesday, December 15, 2026. Unavailable" [disabled]: "15"
+        - gridcell "Wednesday, December 16, 2026. Unavailable" [disabled]:
+          - button "Wednesday, December 16, 2026. Unavailable" [disabled]: "16"
+        - gridcell "Thursday, December 17, 2026. Unavailable" [disabled]:
+          - button "Thursday, December 17, 2026. Unavailable" [disabled]: "17"
+        - gridcell "Friday, December 18, 2026. Unavailable" [disabled]:
+          - button "Friday, December 18, 2026. Unavailable" [disabled]: "18"
+        - gridcell "Saturday, December 19, 2026. Unavailable" [disabled]:
+          - button "Saturday, December 19, 2026. Unavailable" [disabled]: "19"
+      - row "Sunday, December 20, 2026. Unavailable Monday, December 21, 2026, today. Unavailable Tuesday, December 22, 2026. Unavailable Wednesday, December 23, 2026. Unavailable Thursday, December 24, 2026. Unavailable Friday, December 25, 2026. Unavailable Saturday, December 26, 2026. Unavailable" [disabled]:
+        - gridcell "Sunday, December 20, 2026. Unavailable" [disabled]:
+          - button "Sunday, December 20, 2026. Unavailable" [disabled]: "20"
+        - gridcell "Monday, December 21, 2026, today. Unavailable" [disabled]:
+          - button "Monday, December 21, 2026, today. Unavailable" [disabled]: "21"
+        - gridcell "Tuesday, December 22, 2026. Unavailable" [disabled]:
+          - button "Tuesday, December 22, 2026. Unavailable" [disabled]: "22"
+        - gridcell "Wednesday, December 23, 2026. Unavailable" [disabled]:
+          - button "Wednesday, December 23, 2026. Unavailable" [disabled]: "23"
+        - gridcell "Thursday, December 24, 2026. Unavailable" [disabled]:
+          - button "Thursday, December 24, 2026. Unavailable" [disabled]: "24"
+        - gridcell "Friday, December 25, 2026. Unavailable" [disabled]:
+          - button "Friday, December 25, 2026. Unavailable" [disabled]: "25"
+        - gridcell "Saturday, December 26, 2026. Unavailable" [disabled]:
+          - button "Saturday, December 26, 2026. Unavailable" [disabled]: "26"
+      - row "Sunday, December 27, 2026. Unavailable Monday, December 28, 2026. Unavailable Tuesday, December 29, 2026. Unavailable Wednesday, December 30, 2026. Unavailable Thursday, December 31, 2026. Unavailable" [disabled]:
+        - gridcell "Sunday, December 27, 2026. Unavailable" [disabled]:
+          - button "Sunday, December 27, 2026. Unavailable" [disabled]: "27"
+        - gridcell "Monday, December 28, 2026. Unavailable" [disabled]:
+          - button "Monday, December 28, 2026. Unavailable" [disabled]: "28"
+        - gridcell "Tuesday, December 29, 2026. Unavailable" [disabled]:
+          - button "Tuesday, December 29, 2026. Unavailable" [disabled]: "29"
+        - gridcell "Wednesday, December 30, 2026. Unavailable" [disabled]:
+          - button "Wednesday, December 30, 2026. Unavailable" [disabled]: "30"
+        - gridcell "Thursday, December 31, 2026. Unavailable" [disabled]:
+          - button "Thursday, December 31, 2026. Unavailable" [disabled]: "31"
+        - gridcell [disabled]
+        - gridcell [disabled]
+- button "Preset"
+- button "Far"
+- button "The same value again"
+- button "Clear"
+- button "March 2030"
+- button "A date or a range"
+- status
+- status
+- status
+- status: "0"
+- status

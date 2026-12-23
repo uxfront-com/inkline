@@ -1,0 +1,104 @@
+- button "Before"
+- group "Delivery date":
+  - button "Previous month" [disabled]
+  - combobox "Month":
+    - option "January" [disabled]
+    - option "February" [disabled]
+    - option "March" [disabled]
+    - option "April" [disabled]
+    - option "May" [disabled]
+    - option "June" [disabled]
+    - option "July" [disabled]
+    - option "August" [disabled]
+    - option "September" [disabled]
+    - option "October" [disabled]
+    - option "November" [disabled]
+    - option "December" [selected]
+  - combobox "Year":
+    - option "2026" [selected]
+    - option "2027"
+  - button "Next month"
+  - grid "December 2026":
+    - rowgroup:
+      - row "Tuesday, December 1, 2026. Unavailable Wednesday, December 2, 2026. Unavailable Thursday, December 3, 2026. Unavailable Friday, December 4, 2026. Unavailable Saturday, December 5, 2026":
+        - gridcell
+        - gridcell
+        - gridcell "Tuesday, December 1, 2026. Unavailable":
+          - button "Tuesday, December 1, 2026. Unavailable" [disabled]: "1"
+        - gridcell "Wednesday, December 2, 2026. Unavailable":
+          - button "Wednesday, December 2, 2026. Unavailable" [disabled]: "2"
+        - gridcell "Thursday, December 3, 2026. Unavailable":
+          - button "Thursday, December 3, 2026. Unavailable" [disabled]: "3"
+        - gridcell "Friday, December 4, 2026. Unavailable":
+          - button "Friday, December 4, 2026. Unavailable" [disabled]: "4"
+        - gridcell "Saturday, December 5, 2026":
+          - button "Saturday, December 5, 2026": "5"
+      - row "Sunday, December 6, 2026. Closed on Sundays Monday, December 7, 2026 Tuesday, December 8, 2026 Wednesday, December 9, 2026 Thursday, December 10, 2026 Friday, December 11, 2026 Saturday, December 12, 2026. Fully booked":
+        - gridcell "Sunday, December 6, 2026. Closed on Sundays":
+          - button "Sunday, December 6, 2026. Closed on Sundays" [disabled]: "6"
+        - gridcell "Monday, December 7, 2026":
+          - button "Monday, December 7, 2026": "7"
+        - gridcell "Tuesday, December 8, 2026":
+          - button "Tuesday, December 8, 2026": "8"
+        - gridcell "Wednesday, December 9, 2026":
+          - button "Wednesday, December 9, 2026": "9"
+        - gridcell "Thursday, December 10, 2026":
+          - button "Thursday, December 10, 2026": "10"
+        - gridcell "Friday, December 11, 2026":
+          - button "Friday, December 11, 2026": "11"
+        - gridcell "Saturday, December 12, 2026. Fully booked":
+          - button "Saturday, December 12, 2026. Fully booked" [disabled]: "12"
+      - row "Sunday, December 13, 2026. Closed on Sundays Monday, December 14, 2026 Tuesday, December 15, 2026 Wednesday, December 16, 2026 Thursday, December 17, 2026 Friday, December 18, 2026 Saturday, December 19, 2026":
+        - gridcell "Sunday, December 13, 2026. Closed on Sundays":
+          - button "Sunday, December 13, 2026. Closed on Sundays" [disabled]: "13"
+        - gridcell "Monday, December 14, 2026":
+          - button "Monday, December 14, 2026": "14"
+        - gridcell "Tuesday, December 15, 2026":
+          - button "Tuesday, December 15, 2026": "15"
+        - gridcell "Wednesday, December 16, 2026":
+          - button "Wednesday, December 16, 2026": "16"
+        - gridcell "Thursday, December 17, 2026":
+          - button "Thursday, December 17, 2026": "17"
+        - gridcell "Friday, December 18, 2026":
+          - button "Friday, December 18, 2026": "18"
+        - gridcell "Saturday, December 19, 2026":
+          - button "Saturday, December 19, 2026": "19"
+      - row "Sunday, December 20, 2026. Closed on Sundays Monday, December 21, 2026, today Tuesday, December 22, 2026 Wednesday, December 23, 2026 Thursday, December 24, 2026 Friday, December 25, 2026 Saturday, December 26, 2026":
+        - gridcell "Sunday, December 20, 2026. Closed on Sundays":
+          - button "Sunday, December 20, 2026. Closed on Sundays" [disabled]: "20"
+        - gridcell "Monday, December 21, 2026, today":
+          - button "Monday, December 21, 2026, today": "21"
+        - gridcell "Tuesday, December 22, 2026":
+          - button "Tuesday, December 22, 2026": "22"
+        - gridcell "Wednesday, December 23, 2026":
+          - button "Wednesday, December 23, 2026": "23"
+        - gridcell "Thursday, December 24, 2026":
+          - button "Thursday, December 24, 2026": "24"
+        - gridcell "Friday, December 25, 2026":
+          - button "Friday, December 25, 2026": "25"
+        - gridcell "Saturday, December 26, 2026":
+          - button "Saturday, December 26, 2026": "26"
+      - row "Sunday, December 27, 2026. Closed on Sundays Monday, December 28, 2026 Tuesday, December 29, 2026 Wednesday, December 30, 2026 Thursday, December 31, 2026":
+        - gridcell "Sunday, December 27, 2026. Closed on Sundays":
+          - button "Sunday, December 27, 2026. Closed on Sundays" [disabled]: "27"
+        - gridcell "Monday, December 28, 2026":
+          - button "Monday, December 28, 2026": "28"
+        - gridcell "Tuesday, December 29, 2026":
+          - button "Tuesday, December 29, 2026": "29"
+        - gridcell "Wednesday, December 30, 2026":
+          - button "Wednesday, December 30, 2026": "30"
+        - gridcell "Thursday, December 31, 2026":
+          - button "Thursday, December 31, 2026": "31"
+        - gridcell
+        - gridcell
+- button "Preset"
+- button "Far"
+- button "The same value again"
+- button "Clear"
+- button "March 2030"
+- button "A date or a range"
+- status
+- status
+- status
+- status: "0"
+- status

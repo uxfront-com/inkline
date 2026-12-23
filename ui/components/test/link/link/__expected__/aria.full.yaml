@@ -1,0 +1,3 @@
+- button "Before"
+- link "Tax rates (opens in new tab)":
+  - /url: "#tax-rates"

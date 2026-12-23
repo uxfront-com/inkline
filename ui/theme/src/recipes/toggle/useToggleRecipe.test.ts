@@ -186,26 +186,41 @@ describe("useToggleRecipe", () => {
 			expect(cssFor("ghost").borderColor).toBeUndefined();
 		});
 
-		it("should reuse the :hover fill on :aria-pressed for every compound variant", () => {
+		it("should give what's on a look of its own, which every state keeps, for every compound variant", () => {
 			const s = createInstance();
 			const recipe = useToggleRecipe(s);
 
 			for (const cv of recipe.compoundVariants!) {
 				const css = cv.css as Record<string, Record<string, string>>;
-				expect(css["&:aria-pressed"]).toEqual(css["&:hover"]);
-				if (css["&:dark:hover"]) {
-					expect(css["&:dark:aria-pressed"]).toEqual(css["&:dark:hover"]);
+				for (const pressed of ["&:aria-pressed", "&:dark:aria-pressed"]) {
+					expect(css[pressed]!.background).not.toBe(css["&:hover"]!.background);
+					expect(css[pressed]!.color).toBeDefined();
+					for (const state of ["hover", "focus", "active"]) {
+						expect(css[`${pressed}:${state}`]).toEqual(css[pressed]);
+					}
 				}
+				expect(css["&:has-checked"]).toEqual(css["&:aria-pressed"]);
+				expect(css["&:dark:has-checked"]).toEqual(css["&:dark:aria-pressed"]);
 			}
 		});
 
-		it("should adapt the neutral/solid variant in dark mode and re-assert the pressed fill", () => {
+		it("should adapt the neutral/solid variant in dark mode, and swap the fill and the text when it's on", () => {
 			const s = createInstance();
 			const recipe = useToggleRecipe(s);
 
 			const cv = recipe.compoundVariants!.find(
 				(v) => v.match.color === "neutral" && v.match.variant === "solid",
 			);
+			const onLight = {
+				background: "@color.gray-900",
+				color: "@color.white",
+				borderColor: "@color.gray-900",
+			};
+			const onDark = {
+				background: "@color.white",
+				color: "@color.gray-900",
+				borderColor: "@color.white",
+			};
 			expect(cv?.css).toEqual({
 				background: "@color.white",
 				color: "@color.text",
@@ -213,7 +228,11 @@ describe("useToggleRecipe", () => {
 				"&:hover": { background: "@color.gray-100" },
 				"&:focus": { background: "@color.gray-100" },
 				"&:active": { background: "@color.gray-200" },
-				"&:aria-pressed": { background: "@color.gray-100" },
+				"&:aria-pressed": onLight,
+				"&:aria-pressed:hover": onLight,
+				"&:aria-pressed:focus": onLight,
+				"&:aria-pressed:active": onLight,
+				"&:has-checked": onLight,
 				"&:dark": {
 					background: "@color.gray-900",
 					color: "@color.white",
@@ -222,7 +241,11 @@ describe("useToggleRecipe", () => {
 				"&:dark:hover": { background: "@color.gray-800" },
 				"&:dark:focus": { background: "@color.gray-800" },
 				"&:dark:active": { background: "@color.gray-750" },
-				"&:dark:aria-pressed": { background: "@color.gray-800" },
+				"&:dark:aria-pressed": onDark,
+				"&:dark:aria-pressed:hover": onDark,
+				"&:dark:aria-pressed:focus": onDark,
+				"&:dark:aria-pressed:active": onDark,
+				"&:dark:has-checked": onDark,
 			});
 		});
 
