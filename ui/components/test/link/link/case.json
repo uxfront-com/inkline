@@ -1,0 +1,17 @@
+{
+	"description": "The styled link: inline, with its text slotted, with no address, with both icons, in a new tab, in a new tab in German, in the same tab, with an empty address in a new tab, with every part, with the page's own attributes, with a router's click handler, in small text and as a menu's current page.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"slotted": { "props": { "scenario": "slotted" } },
+		"placeholder": { "props": { "scenario": "placeholder" } },
+		"icons": { "props": { "scenario": "icons" } },
+		"new-tab": { "props": { "scenario": "new-tab" } },
+		"translated": { "props": { "scenario": "translated" } },
+		"same-tab": { "props": { "scenario": "same-tab" } },
+		"empty-href": { "props": { "scenario": "empty-href" } },
+		"full": { "props": { "scenario": "full" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"router": { "props": { "scenario": "router" } },
+		"menu": { "props": { "scenario": "menu" } }
+	}
+}

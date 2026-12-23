@@ -55,10 +55,15 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
+      "ILinkBaseLeading",
+      "ILinkBaseTrailing",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
       "IPopoverBasePointer",
+      "IProgressBase",
+      "IProgressBaseIndicator",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -152,7 +157,11 @@
       "IInputActions",
       "IInputLeading",
       "IInputTrailing",
+      "ILink",
+      "ILinkLeading",
+      "ILinkTrailing",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISelectArrow",
@@ -1205,6 +1214,46 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "selectors": [
+        "uf-i-link"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "selectors": [
+        "uf-i-link-base"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "selectors": [
         "uf-i-popover"
@@ -1252,6 +1301,50 @@
       "events": [
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "selectors": [
+        "uf-i-progress"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "selectors": [
+        "uf-i-progress-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {
@@ -2220,6 +2313,26 @@
         "ng-template[ufIInputTrailing]"
       ]
     },
+    "ILinkBaseLeading": {
+      "selectors": [
+        "ng-template[ufILinkBaseLeading]"
+      ]
+    },
+    "ILinkBaseTrailing": {
+      "selectors": [
+        "ng-template[ufILinkBaseTrailing]"
+      ]
+    },
+    "ILinkLeading": {
+      "selectors": [
+        "ng-template[ufILinkLeading]"
+      ]
+    },
+    "ILinkTrailing": {
+      "selectors": [
+        "ng-template[ufILinkTrailing]"
+      ]
+    },
     "IPopoverBaseBody": {
       "selectors": [
         "ng-template[ufIPopoverBaseBody]"
@@ -2233,6 +2346,11 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "IProgressBaseIndicator": {
+      "selectors": [
+        "ng-template[ufIProgressBaseIndicator]"
       ]
     },
     "ISelectArrow": {

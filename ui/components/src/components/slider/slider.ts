@@ -60,7 +60,13 @@ function keepApart(root: HTMLElement, moved: HTMLInputElement): void {
 export function connectSlider(root: HTMLElement, first: Array<number>): void {
 	const controller = new AbortController();
 	const { signal } = controller;
-	const state: SliderState = { controller, held: first, moved: undefined, ending: false, resetting: false };
+	const state: SliderState = {
+		controller,
+		held: first,
+		moved: undefined,
+		ending: false,
+		resetting: false,
+	};
 	sliders.set(root, state);
 
 	// On the window, before any framework's own listener, Qwik's on the document included, so neither

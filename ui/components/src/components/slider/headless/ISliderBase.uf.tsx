@@ -95,12 +95,11 @@ export default function ISliderBase({
 		() => ({
 			moves: moves.value,
 			low: settleStart(start.value, minGap, { min, max, step }),
-			high: settleLast(
-				range,
-				{ value: value.value, start: start.value, end: end.value },
-				minGap,
-				{ min, max, step },
-			),
+			high: settleLast(range, { value: value.value, start: start.value, end: end.value }, minGap, {
+				min,
+				max,
+				step,
+			}),
 		}),
 		(next) => {
 			if (next.low !== low.value) low.value = next.low;
