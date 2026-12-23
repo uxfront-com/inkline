@@ -13,6 +13,9 @@ import { createUseRecipe } from "@styleframe/theme";
  * collapse to exactly 0 — padding on the grid child would floor the row at the
  * padding height and leave the panel partially visible when closed.
  *
+ * A closed panel is `visibility: hidden`, so nothing inside it takes focus or is
+ * read out. Under reduced motion, it opens and closes at once.
+ *
  * Color/variant/size axes are present for parity with the other parts but only
  * structural styles are applied here.
  */
@@ -49,6 +52,17 @@ export const useAccordionContentRecipe = createUseRecipe(
 		},
 	},
 	(s) => {
+		// The class is repeated to win over the base's transition class.
+		s.selector(".accordion-content.accordion-content", {
+			// `visibility` moves with the row, so the content stays until it has closed.
+			transitionProperty: "grid-template-rows, visibility",
+			"@media (prefers-reduced-motion: reduce)": {
+				transitionProperty: "none",
+			},
+		});
+		s.selector('.accordion-content:not([data-state="open"])', {
+			visibility: "hidden",
+		});
 		s.selector('.accordion-content[data-state="open"]', {
 			gridTemplateRows: "1fr",
 		});

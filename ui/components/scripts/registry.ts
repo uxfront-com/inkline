@@ -64,6 +64,7 @@ const MENU_PARTS = [
 	"IDropdownMenuSeparator",
 ];
 const PARTS: Record<string, Array<string>> = {
+	IAccordion: ["IAccordionItem"],
 	IContextMenu: MENU_PARTS,
 	IDropdownMenu: MENU_PARTS,
 };
