@@ -12,6 +12,7 @@
       "ICheckboxGroupBase",
       "IComboboxBase",
       "IDialogBase",
+      "IDrawerBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -57,6 +58,7 @@
       "ICheckboxGroupItem",
       "ICombobox",
       "IDialog",
+      "IDrawer",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuGroup",
@@ -576,6 +578,49 @@
         "id",
         "open",
         "role",
+        "size",
+        "style",
+        "title"
+      ],
+      "models": [],
+      "events": [
+        "onClose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "props": [
+        "actions",
+        "children",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "onClose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "props": [
+        "actions",
+        "children",
+        "close",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "style",
         "title"
