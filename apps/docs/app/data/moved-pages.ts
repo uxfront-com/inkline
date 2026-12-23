@@ -26,4 +26,5 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/card": "/components/card/recipe",
 	"/recipes/toast": "/components/toast/recipe",
 	"/recipes/select": "/components/select/recipe",
+	"/recipes/tabs": "/components/tabs/recipe",
 };
