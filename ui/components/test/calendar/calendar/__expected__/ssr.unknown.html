@@ -1,0 +1,50 @@
+<div dir="ltr">
+  <button type="button">
+    "Before"
+  </button>
+  <div aria-label="Delivery date" class="-size-md -variant-solid _background:color.white _border-color:gray-200 _border-radius:lg _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-800 _display:[inline-flex] _flex-direction:[column] _font-size:sm _gap:0.5 _line-height:normal _padding:0.75 calendar" data-size="md" lang="en-US" role="group">
+    <div data-slot="header">
+      <button aria-disabled="true" aria-label="Previous month" data-slot="previous" type="button">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <select aria-label="Month" data-slot="month-select"></select>
+      <select aria-label="Year" data-slot="year-select"></select>
+      <button aria-disabled="true" aria-label="Next month" data-slot="next" type="button">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+    <div data-slot="months">
+      <div data-slot="month"></div>
+      <div data-slot="month"></div>
+    </div>
+    <div aria-hidden="true" data-slot="message"></div>
+  </div>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="far" type="button">
+    "Far"
+  </button>
+  <button id="again" type="button">
+    "The same value again"
+  </button>
+  <button id="clear" type="button">
+    "Clear"
+  </button>
+  <button id="march" type="button">
+    "March 2030"
+  </button>
+  <button id="kind" type="button">
+    "A date or a range"
+  </button>
+  <output id="value"></output>
+  <output id="values"></output>
+  <output id="months"></output>
+  <output id="ended">
+    "0"
+  </output>
+</div>
