@@ -1,0 +1,5 @@
+/* The same sizes with every pointer, since the diagram's markers are measured from them. */
+.calendar-anatomy {
+	--calendar--control--size: 2.5rem;
+	--calendar--day--size: 2.5rem;
+}
