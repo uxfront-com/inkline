@@ -5,6 +5,7 @@
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
       "IBadgeBase",
+      "IBadgeBaseLeading",
       "IButtonBase",
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
@@ -72,6 +73,10 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITabsBase",
+      "ITabsBaseLeading",
+      "ITabsBasePanel",
+      "ITabsBaseTab",
       "ITagBase",
       "ITagBaseLeading",
       "ITagBaseRemove",
@@ -95,6 +100,7 @@
       "IAvatarIcon",
       "IAvatarImage",
       "IBadge",
+      "IBadgeLeading",
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
@@ -150,6 +156,10 @@
       "ISelectTag",
       "ISpinner",
       "ISwitch",
+      "ITabs",
+      "ITabsLeading",
+      "ITabsPanel",
+      "ITabsTab",
       "ITag",
       "ITagGroup",
       "ITagGroupEmpty",
@@ -216,8 +226,10 @@
         "uf-i-badge"
       ],
       "props": [
+        "accessibleLabel",
         "class",
         "color",
+        "iconOnly",
         "label",
         "size",
         "style",
@@ -234,11 +246,16 @@
         "uf-i-badge-base"
       ],
       "props": [
+        "accessibleLabel",
         "class",
+        "color",
+        "iconOnly",
         "label",
+        "size",
         "style",
         "ufAttributes",
-        "ufListeners"
+        "ufListeners",
+        "variant"
       ],
       "models": [],
       "events": [],
@@ -1425,6 +1442,56 @@
       "events": [],
       "attributes": true
     },
+    "ITabs": {
+      "selectors": [
+        "uf-i-tabs"
+      ],
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "style",
+        "tabs",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITabsBase": {
+      "selectors": [
+        "uf-i-tabs-base"
+      ],
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "style",
+        "tabs",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ITag": {
       "selectors": [
         "uf-i-tag"
@@ -1726,6 +1793,16 @@
     "IAvatarImage": {
       "selectors": [
         "ng-template[ufIAvatarImage]"
+      ]
+    },
+    "IBadgeBaseLeading": {
+      "selectors": [
+        "ng-template[ufIBadgeBaseLeading]"
+      ]
+    },
+    "IBadgeLeading": {
+      "selectors": [
+        "ng-template[ufIBadgeLeading]"
       ]
     },
     "IButtonBaseLeading": {
@@ -2071,6 +2148,36 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ITabsBaseLeading": {
+      "selectors": [
+        "ng-template[ufITabsBaseLeading]"
+      ]
+    },
+    "ITabsBasePanel": {
+      "selectors": [
+        "ng-template[ufITabsBasePanel]"
+      ]
+    },
+    "ITabsBaseTab": {
+      "selectors": [
+        "ng-template[ufITabsBaseTab]"
+      ]
+    },
+    "ITabsLeading": {
+      "selectors": [
+        "ng-template[ufITabsLeading]"
+      ]
+    },
+    "ITabsPanel": {
+      "selectors": [
+        "ng-template[ufITabsPanel]"
+      ]
+    },
+    "ITabsTab": {
+      "selectors": [
+        "ng-template[ufITabsTab]"
       ]
     },
     "ITagBaseLeading": {

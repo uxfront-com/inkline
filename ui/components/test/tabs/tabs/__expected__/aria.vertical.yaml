@@ -1,0 +1,10 @@
+- button "Before"
+- tablist "Account":
+  - tab "Profile" [selected]
+  - tab "Billing"
+  - tab "Team" [disabled]
+  - tab "Security"
+- tabpanel "Profile":
+  - paragraph: Profile settings
+  - textbox "Profile field"
+- button "After"

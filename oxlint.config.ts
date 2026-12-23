@@ -37,8 +37,8 @@ export default defineConfig({
 			// A scoped slot's fill reads the props the slot hands it, which arrive untyped: Unframework's
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
-			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, and the Select's
-			// and the Combobox's slots with props.
+			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, and the
+			// Select's, the Combobox's and the Tabs' slots with props.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
@@ -53,6 +53,9 @@ export default defineConfig({
 				"ui/components/src/components/combobox/styled/ICombobox.uf.tsx",
 				"ui/components/src/components/combobox/examples/**",
 				"ui/components/test/combobox/**/*.uf.tsx",
+				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
+				"ui/components/src/components/tabs/examples/**",
+				"ui/components/test/tabs/**/*.uf.tsx",
 			],
 			rules: {
 				"typescript/no-unsafe-assignment": "off",

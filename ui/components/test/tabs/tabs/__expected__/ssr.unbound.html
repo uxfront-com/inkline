@@ -1,0 +1,58 @@
+<div>
+  <button type="button">
+    "Before"
+  </button>
+  <div class="-color-neutral -size-md -variant-line _display:[flex] _flex-direction:[column] _gap:0.75 tabs" data-activation="automatic" data-orientation="horizontal" data-size="md">
+    <div aria-label="Account" data-slot="list" role="tablist">
+      <a aria-controls="account-profile" aria-selected="true" data-slot="tab" data-value="profile" href="#account-profile" id="account-tab-profile" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Profile"
+      </a>
+      <a aria-controls="account-billing" aria-selected="false" data-slot="tab" data-value="billing" href="#account-billing" id="account-tab-billing" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Billing"
+      </a>
+      <a aria-controls="account-team" aria-disabled="true" aria-selected="false" data-slot="tab" data-value="team" id="account-tab-team" role="tab" tabindex="-1">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Team"
+      </a>
+      <a aria-controls="account-security" aria-selected="false" data-slot="tab" data-value="security" href="#account-security" id="account-tab-security" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Security"
+      </a>
+    </div>
+    <div data-slot="panels">
+      <div data-slot="item" data-state="open" data-value="profile">
+        <div aria-labelledby="account-tab-profile" data-slot="panel" id="account-profile" role="tabpanel" tabindex="0">
+          <p>
+            "Profile settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="billing">
+        <div aria-labelledby="account-tab-billing" data-slot="panel" id="account-billing" role="tabpanel" tabindex="0">
+          <p>
+            "Billing settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="team">
+        <div aria-labelledby="account-tab-team" data-slot="panel" id="account-team" role="tabpanel" tabindex="0">
+          <p>
+            "Team settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="security">
+        <div aria-labelledby="account-tab-security" data-slot="panel" id="account-security" role="tabpanel" tabindex="0">
+          <p>
+            "Security settings"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button">
+    "After"
+  </button>
+</div>
