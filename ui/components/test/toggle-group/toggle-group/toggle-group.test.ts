@@ -501,9 +501,13 @@ describeTargets("toggle-group/toggle-group", () => {
 			// up, and they come in order.
 			const heard = view.emitted("view").map(([value]) => value);
 			let next = 0;
-			for (const value of heard) next = picks.indexOf(value as string, next) + 1 || Infinity;
+			for (const value of heard) {
+				next = picks.indexOf(value as string, next) + 1 || Infinity;
+			}
 			expect(next, heard.join()).toBeLessThanOrEqual(picks.length);
-			if (!["angular", "qwik"].includes(currentTarget())) expect(heard).toEqual(picks);
+			if (!["angular", "qwik"].includes(currentTarget())) {
+				expect(heard).toEqual(picks);
+			}
 		},
 	);
 
