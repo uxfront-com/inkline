@@ -1,0 +1,10 @@
+{
+	"description": "The styled Accordion: its markup and its look, the dividers, a group that opens one at a time and keeps the pressed header on screen, and a section on its own.",
+	"ssr": {
+		"default": { "props": {} },
+		"open": { "props": { "scenario": "open" } },
+		"group": { "props": { "scenario": "group" } },
+		"alone": { "props": { "scenario": "alone" } },
+		"options": { "props": { "color": "dark", "variant": "ghost", "size": "lg" } }
+	}
+}

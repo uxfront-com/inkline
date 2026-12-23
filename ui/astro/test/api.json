@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -41,6 +43,8 @@
       "ITooltipBase"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IBadge",
       "IButton",
       "ICard",
@@ -73,6 +77,53 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "class",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "class",
+        "headingLevel",
+        "name",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "class",
+        "heading",
+        "open",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "class",
+        "heading",
+        "open",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
         "class",

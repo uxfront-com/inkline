@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -42,6 +44,8 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IBadge",
       "IButton",
       "ICard",
@@ -74,6 +78,63 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "children",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "children",
+        "headingLevel",
+        "name",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent",
+        "style"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange",
+        "onToggle"
+      ],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent",
+        "style"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange",
+        "onToggle"
+      ],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
         "children",
