@@ -1,8 +1,9 @@
-import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
+import { currentTarget, describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
 import type { View } from "@unframework.dev/testing";
 import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
+import type { TabItem } from "../../../src/components/tabs/types.ts";
 import TabsBaseCase from "./TabsBaseCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
@@ -13,6 +14,27 @@ const rootOf = (view: Page) => listOf(view).parentElement!;
 const tabsOf = (view: Page) => [...listOf(view).querySelectorAll<HTMLElement>('[role="tab"]')];
 const panel = (view: Page, value: string) =>
 	view.container.querySelector<HTMLElement>(`[id="account-${value}"]`)!;
+
+const hiddenOf = (view: Page) =>
+	[...rootOf(view).querySelectorAll('[data-slot="item"]')].map((item) =>
+		item.getAttribute("hidden"),
+	);
+
+const list = (): Array<TabItem> => [
+	{ value: "profile", label: "Profile" },
+	{ value: "security", label: "Security" },
+];
+
+/** A list as an app keeps it, which Vue and Svelte follow when it's changed in place. */
+async function appList(): Promise<Array<TabItem>> {
+	if (currentTarget() === "vue") {
+		return (await import("vue")).reactive(list());
+	}
+	if (currentTarget() === "svelte") {
+		return (await import("./list.svelte.ts")).svelteList(list());
+	}
+	return list();
+}
 
 describeTargets("tabs/tabs-base", () => {
 	it("tabs/data-attributes: the headless Tabs render every part, with no class", async () => {
@@ -57,4 +79,37 @@ describeTargets("tabs/tabs-base", () => {
 		await userEvent.click(tabsOf(view)[0]!);
 		await expect.poll(() => panel(view, "profile").checkVisibility()).toBe(true);
 	});
+
+	it(
+		"tabs/one-panel-exposed: hides closed panels again when the page passes new tabs",
+		interactive,
+		async () => {
+			const view = await mount(TabsBaseCase, { props: { tabs: list() } });
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "until-found"]);
+			// The same tabs in new objects, which a framework can draw as new elements.
+			await view.rerender({ tabs: list() });
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "until-found"]);
+			await view.rerender({ tabs: [...list(), { value: "billing", label: "Billing" }] });
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "until-found", "until-found"]);
+			await view.expectParity("new-tabs");
+		},
+	);
+
+	it(
+		"tabs/one-panel-exposed: hides the panel of a tab the page adds or disables in place",
+		interactive,
+		async () => {
+			const tabs = await appList();
+			const view = await mount(TabsBaseCase, { props: { tabs } });
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "until-found"]);
+			// The other frameworks follow a new list alone.
+			if (!["vue", "svelte"].includes(currentTarget())) {
+				return;
+			}
+			tabs.push({ value: "billing", label: "Billing" });
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "until-found", "until-found"]);
+			tabs[1]!.disabled = true;
+			await expect.poll(() => hiddenOf(view)).toEqual([null, "", "until-found"]);
+		},
+	);
 });

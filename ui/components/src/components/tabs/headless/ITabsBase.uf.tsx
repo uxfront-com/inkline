@@ -147,9 +147,10 @@ export default function ITabsBase({
 		ready.value = true;
 	});
 
-	// Once the new state is in the page, since a panel that opens may be a new one.
+	// Once the new state is in the page, since a panel that opens may be a new one. Vue and Svelte let a
+	// page change its list in place, which leaves `tabs` the same one, so this reads what's in it too.
 	watch(
-		() => [open.value, tabs],
+		() => [open.value, tabs, tabs.map((tab) => `${tab.value} ${tab.disabled}`).join("\n")],
 		() => {
 			latest = open.value;
 			if (element) showPanel(element, open.value);

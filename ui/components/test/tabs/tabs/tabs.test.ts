@@ -285,7 +285,7 @@ describeTargets("tabs/tabs", () => {
 	);
 
 	it(
-		"tabs/one-tab-stop: in manual, Shift+Tab from a closed tab leaves the list",
+		"tabs/one-tab-stop: in manual, Shift+Tab from a closed tab leaves the list, and Tab comes back to the open one",
 		interactive,
 		async () => {
 			const view = await mount("manual");
@@ -295,6 +295,9 @@ describeTargets("tabs/tabs", () => {
 			await frames();
 			await userEvent.tab({ shift: true });
 			expect(focused()).toBe("Before");
+			await frames();
+			await userEvent.tab();
+			expect(focused()).toBe("Profile");
 		},
 	);
 
@@ -748,6 +751,37 @@ describeTargets("tabs/tabs", () => {
 			await opens(view, "Security");
 			await expect.poll(() => panel(view, "security").checkVisibility()).toBe(true);
 			expect(view.emitted("valueChange")).toEqual([["security"]]);
+		},
+	);
+
+	it(
+		"tabs/controllable: opens a tab again after the page moved to another",
+		interactive,
+		async () => {
+			const view = await mount("driven");
+			await userEvent.click(tab(view, "Profile"));
+			await opens(view, "Profile");
+			await userEvent.click(button(view, "Open Security"));
+			await opens(view, "Security");
+			await userEvent.click(tab(view, "Profile"));
+			await opens(view, "Profile");
+		},
+	);
+
+	it(
+		"tabs/controllable: reports a tab the page refuses each time it's pressed",
+		interactive,
+		async () => {
+			const view = await mount("refused");
+			const asked = () =>
+				view.emitted("valueChange").filter(([value]) => value === "billing").length;
+			await userEvent.click(tab(view, "Billing"));
+			await expect.poll(asked).toBe(1);
+			await opens(view, "Profile");
+			await userEvent.click(tab(view, "Billing"));
+			await expect.poll(asked).toBe(2);
+			await opens(view, "Profile");
+			expect(panel(view, "billing").checkVisibility()).toBe(false);
 		},
 	);
 

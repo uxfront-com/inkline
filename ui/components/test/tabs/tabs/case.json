@@ -1,5 +1,5 @@
 {
-	"description": "The styled Tabs: bound and not, vertical, manual, named by a heading, with icons and a count, with only text, nested, at three sizes, in three variants, with more tabs than fit, with ids to encode, with attributes, all disabled, with each mistake it warns about, driven by the page and with tabs that come late.",
+	"description": "The styled Tabs: bound and not, vertical, manual, named by a heading, with icons and a count, with only text, nested, at three sizes, in three variants, with more tabs than fit, with ids to encode, with attributes, all disabled, with each mistake it warns about, driven by the page, refused by it and with tabs that come late.",
 	"ssr": {
 		"default": {
 			"props": {}
@@ -92,6 +92,11 @@
 		"driven": {
 			"props": {
 				"scenario": "driven"
+			}
+		},
+		"refused": {
+			"props": {
+				"scenario": "refused"
 			}
 		},
 		"late": {

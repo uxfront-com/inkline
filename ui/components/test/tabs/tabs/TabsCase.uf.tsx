@@ -19,6 +19,7 @@
 // - `nameless` and `spaces`: a mistake each, which warns in development.
 // - `driven`: the default one, with buttons of the page's own that open Security and Team, and that
 //   take the last two tabs away.
+// - `refused`: the default one, whose page never lets Billing open.
 // - `late`: no tabs, and a button that adds them.
 //
 // It emits `valueChange` as the open tab of a bound Tabs changes, and `rootEnd`.
@@ -48,6 +49,7 @@ export interface TabsCaseProps {
 		| "nameless"
 		| "spaces"
 		| "driven"
+		| "refused"
 		| "late";
 }
 
@@ -102,7 +104,10 @@ export default function TabsCase({ scenario = "default" }: TabsCaseProps) {
 	);
 	watch(
 		() => open.value,
-		(next) => emit("valueChange", next),
+		(next) => {
+			emit("valueChange", next);
+			if (scenario === "refused" && next === "billing") open.value = "profile";
+		},
 	);
 	const tabs = ref<Array<TabItem>>(
 		scenario === "late"
@@ -111,7 +116,16 @@ export default function TabsCase({ scenario = "default" }: TabsCaseProps) {
 				? TABS.filter((tab) => tab.disabled)
 				: [...TABS],
 	);
-	const accounts = ["default", "picked", "vertical", "manual", "disabled", "driven", "late"];
+	const accounts = [
+		"default",
+		"picked",
+		"vertical",
+		"manual",
+		"disabled",
+		"driven",
+		"refused",
+		"late",
+	];
 
 	return (
 		<div>
