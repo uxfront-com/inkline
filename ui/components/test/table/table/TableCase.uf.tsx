@@ -159,9 +159,7 @@ export default function TableCase({ scenario = "default" }: TableCaseProps) {
 						cell: ({ row, column, value }) => (
 							<>
 								{column.key === "role" ? (
-									<button type="button">
-										{`${row.role} of ${row.name}`}
-									</button>
+									<button type="button">{`${row.role} of ${row.name}`}</button>
 								) : (
 									value
 								)}
