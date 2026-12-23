@@ -1,0 +1,6 @@
+{
+	"description": "The styled Slider in a Field: a range with a hint and an error, and a disabled value.",
+	"ssr": {
+		"default": { "props": {} }
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"description": "The headless Slider: a consumer's attributes, class, listener and ref, translated names, and its own parts.",
+	"ssr": {
+		"default": { "props": {} },
+		"sized": { "props": { "size": "sm" } }
+	}
+}

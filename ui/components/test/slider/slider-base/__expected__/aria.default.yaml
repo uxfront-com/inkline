@@ -1,0 +1,6 @@
+- slider "Speed": "3"
+- group "Dauer":
+  - slider "Kürzeste": "0"
+  - slider "Längste": "100"
+- button "Read the ref"
+- status

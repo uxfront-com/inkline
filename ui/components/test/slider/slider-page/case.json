@@ -1,0 +1,6 @@
+{
+	"description": "The styled Slider on a page that has the last word: it caps one value and a range, takes no change to another, and changes the scale.",
+	"ssr": {
+		"default": { "props": {} }
+	}
+}
