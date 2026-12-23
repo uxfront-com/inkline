@@ -1,0 +1,83 @@
+{
+	"description": "The styled Toggle Group, with one on and with several, in each of its props, in a form and driven by a page.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"rtl": {
+			"props": {
+				"scenario": "rtl"
+			}
+		},
+		"vertical": {
+			"props": {
+				"scenario": "vertical"
+			}
+		},
+		"heading": {
+			"props": {
+				"scenario": "heading"
+			}
+		},
+		"icons": {
+			"props": {
+				"scenario": "icons"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"looks": {
+			"props": {
+				"scenario": "looks"
+			}
+		},
+		"long": {
+			"props": {
+				"scenario": "long"
+			}
+		},
+		"form": {
+			"props": {
+				"scenario": "form"
+			}
+		},
+		"disabled": {
+			"props": {
+				"scenario": "disabled"
+			}
+		},
+		"unbound": {
+			"props": {
+				"scenario": "unbound"
+			}
+		},
+		"attributes": {
+			"props": {
+				"scenario": "attributes"
+			}
+		},
+		"refused": {
+			"props": {
+				"scenario": "refused"
+			}
+		},
+		"empty": {
+			"props": {
+				"scenario": "empty"
+			}
+		},
+		"nameless": {
+			"props": {
+				"scenario": "nameless"
+			}
+		},
+		"slow": {
+			"props": {
+				"scenario": "slow"
+			}
+		}
+	}
+}
