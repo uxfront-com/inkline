@@ -153,10 +153,10 @@ describe("useSliderThumbRecipe", () => {
 				match: { color: "neutral" },
 				css: {
 					background: "@color.white",
-					borderColor: "@color.gray-300",
+					borderColor: "@color.gray-600",
 					"&:dark": {
 						background: "@color.gray-700",
-						borderColor: "@color.gray-900",
+						borderColor: "@color.gray-400",
 					},
 				},
 			});

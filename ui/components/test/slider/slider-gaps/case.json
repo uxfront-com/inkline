@@ -1,0 +1,6 @@
+{
+	"description": "The styled Slider with values it can't show as they are: ranges closer than their gap, a gap between two steps, and values off the scale.",
+	"ssr": {
+		"default": { "props": {} }
+	}
+}

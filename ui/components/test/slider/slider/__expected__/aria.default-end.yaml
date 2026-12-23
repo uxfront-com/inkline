@@ -1,0 +1,10 @@
+- form "Filters":
+  - text: Volume
+  - slider "Volume": "200"
+  - group "Price":
+    - slider "Lowest price": "20"
+    - slider "Highest price": "80"
+  - slider "Unbound": "0"
+  - button "Reset"
+- status: "200, 20 to 80, 1 saved: 200 200 200"
+- button "Parent"

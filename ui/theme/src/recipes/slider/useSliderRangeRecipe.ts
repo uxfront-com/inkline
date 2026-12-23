@@ -1,12 +1,17 @@
 import { createUseRecipe } from "@styleframe/theme";
 
-const colors = ["primary", "secondary", "success", "info", "warning", "error"] as const;
+const colors = ["primary", "secondary", "success", "info", "error"] as const;
 
 /**
  * Slider range recipe.
  * The colored fill between the start of the track and the thumb. Full palette,
  * mirroring the thumb so the active value reads as a single coloured unit. The
  * fill length is data-driven, so it is set by the consumer, not by this recipe.
+ * With `data-slot="fill"`, the root recipe sets it from `--slider--start` and
+ * `--slider--end`.
+ *
+ * Every color has 3:1 against the default track in both themes, since the edge
+ * between the two is the value (WCAG 1.4.11). `sliderContrast.test.ts` holds it.
  */
 export const useSliderRangeRecipe = createUseRecipe("slider-range", {
 	base: {
@@ -44,35 +49,46 @@ export const useSliderRangeRecipe = createUseRecipe("slider-range", {
 			},
 		]),
 
-		// Light — fixed across themes.
+		// Warning — the theme's amber is too faint on a light track.
+		{
+			match: { color: "warning" as const },
+			css: {
+				background: "@color.warning-550",
+				"&:dark": {
+					background: "@color.warning",
+				},
+			},
+		},
+
+		// Light — the lightest gray that shows on each theme's track.
 		{
 			match: { color: "light" as const },
 			css: {
-				background: "@color.gray-400",
+				background: "@color.gray-500",
 				"&:dark": {
-					background: "@color.gray-400",
+					background: "@color.gray-300",
 				},
 			},
 		},
 
-		// Dark — fixed across themes.
+		// Dark — the darkest gray that shows on each theme's track.
 		{
 			match: { color: "dark" as const },
 			css: {
-				background: "@color.gray-600",
+				background: "@color.gray-700",
 				"&:dark": {
-					background: "@color.gray-600",
+					background: "@color.gray-500",
 				},
 			},
 		},
 
-		// Neutral — adaptive (different light/dark values).
+		// Neutral — between the two.
 		{
 			match: { color: "neutral" as const },
 			css: {
-				background: "@color.gray-400",
+				background: "@color.gray-600",
 				"&:dark": {
-					background: "@color.gray-600",
+					background: "@color.gray-400",
 				},
 			},
 		},
