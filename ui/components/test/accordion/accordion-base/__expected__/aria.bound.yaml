@@ -1,0 +1,5 @@
+- button "Switch"
+- status: open
+- group:
+  - heading "How long does delivery take?" [level=3]
+  - text: Two to four working days.
