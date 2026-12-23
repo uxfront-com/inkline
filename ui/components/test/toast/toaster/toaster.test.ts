@@ -56,34 +56,40 @@ const slotsOf = (element: Element) =>
  * ready, which is in place for at least 95 ms, and empty when it got there. A message that arrives
  * with its region, or soon after it, is `early`, and screen readers miss it. Start it before the
  * view mounts, so it sees the region arrive.
+ *
+ * It reads the clock inside `append`, which the announcer adds both with. A MutationObserver runs
+ * only once the current task's code is done, so on a busy machine it starts the count late.
  */
 function listen() {
 	const heard: Array<string> = [];
+	let place = region()?.parentElement;
 	let placedAt = performance.now();
 	let emptyWhenPlaced = true;
 	const where = (element: Element | null) =>
 		element === document.body ? "body" : element ? `${element.localName}#${element.id}` : "nowhere";
-	const observer = new MutationObserver((records) => {
-		for (const { target, addedNodes } of records) {
-			for (const node of addedNodes) {
-				if (node.nodeType !== Node.ELEMENT_NODE) {
-					continue;
-				}
-				const added = node as HTMLElement;
-				if (added.matches("[data-inkline-announcer]")) {
-					placedAt = performance.now();
-					emptyWhenPlaced = added.childElementCount === 0;
-				} else if ((target as Element).matches?.("[data-inkline-announcer]")) {
-					const ready = emptyWhenPlaced && performance.now() - placedAt >= 95;
-					heard.push(
-						`${where(target.parentElement)} ${ready ? "ready" : "early"} ${added.textContent}`,
-					);
-				}
-			}
+	const append = Element.prototype.append;
+	Element.prototype.append = function (this: Element, ...nodes) {
+		const now = performance.now();
+		append.apply(this, nodes);
+		const [node] = nodes;
+		if (typeof node === "string" || node?.nodeType !== Node.ELEMENT_NODE) {
+			return;
 		}
+		const added = node as Element;
+		if (added.matches("[data-inkline-announcer]")) {
+			place = added.parentElement;
+			placedAt = performance.now();
+			emptyWhenPlaced = added.childElementCount === 0;
+		} else if (this.matches("[data-inkline-announcer]")) {
+			// A region that got here some other way was never timed, so it doesn't count as ready.
+			const timed = this.parentElement === place;
+			const ready = timed && emptyWhenPlaced && now - placedAt >= 95;
+			heard.push(`${where(this.parentElement)} ${ready ? "ready" : "early"} ${added.textContent}`);
+		}
+	};
+	started.push(() => {
+		Element.prototype.append = append;
 	});
-	observer.observe(document.body, { childList: true, subtree: true });
-	started.push(() => observer.disconnect());
 	return heard;
 }
 

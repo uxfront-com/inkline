@@ -5,6 +5,9 @@
       "IAlertBaseActions",
       "IAlertBaseClose",
       "IAlertBaseDefault",
+      "IAvatarBase",
+      "IAvatarBaseIcon",
+      "IAvatarBaseImage",
       "IBadgeBase",
       "IBadgeBaseLeading",
       "IButtonBase",
@@ -100,6 +103,9 @@
       "IAlert",
       "IAlertActions",
       "IAlertDefault",
+      "IAvatar",
+      "IAvatarIcon",
+      "IAvatarImage",
       "IBadge",
       "IBadgeLeading",
       "IButton",
@@ -220,6 +226,54 @@
       "events": [
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IAvatar": {
+      "selectors": [
+        "uf-i-avatar"
+      ],
+      "props": [
+        "alt",
+        "class",
+        "color",
+        "initials",
+        "loading",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "selectors": [
+        "uf-i-avatar-base"
+      ],
+      "props": [
+        "alt",
+        "class",
+        "initials",
+        "loading",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IBadge": {
@@ -1799,6 +1853,26 @@
     "IAlertDefault": {
       "selectors": [
         "ng-template[ufIAlertDefault]"
+      ]
+    },
+    "IAvatarBaseIcon": {
+      "selectors": [
+        "ng-template[ufIAvatarBaseIcon]"
+      ]
+    },
+    "IAvatarBaseImage": {
+      "selectors": [
+        "ng-template[ufIAvatarBaseImage]"
+      ]
+    },
+    "IAvatarIcon": {
+      "selectors": [
+        "ng-template[ufIAvatarIcon]"
+      ]
+    },
+    "IAvatarImage": {
+      "selectors": [
+        "ng-template[ufIAvatarImage]"
       ]
     },
     "IBadgeBaseLeading": {

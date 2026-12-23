@@ -2,6 +2,7 @@
   "entries": {
     ".": [
       "IAlertBase",
+      "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -45,6 +46,7 @@
     ],
     "./styled": [
       "IAlert",
+      "IAvatar",
       "IBadge",
       "IButton",
       "ICard",
@@ -119,6 +121,50 @@
       "events": [
         "onClose$"
       ],
+      "attributes": true
+    },
+    "IAvatar": {
+      "props": [
+        "alt",
+        "class",
+        "color",
+        "icon$",
+        "image$",
+        "initials",
+        "loading",
+        "ref",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "props": [
+        "alt",
+        "class",
+        "icon$",
+        "image$",
+        "initials",
+        "loading",
+        "ref",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IBadge": {
