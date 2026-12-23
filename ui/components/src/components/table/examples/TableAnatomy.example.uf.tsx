@@ -16,11 +16,12 @@ const people = [
 
 // The diagram pictures the list in the doc comment, so the stage is `inert` and every marker is
 // `aria-hidden`. The stage has the text size of an `lg` table, so 1.5em is a line of its text. The
-// caption has 0.875rem below it, and the header and each row 0.875rem above and below, then a line. Each marker sits outside the table, beside
-// the row it names, so it lands there whatever the font. The ring is drawn where the region's is.
+// caption has 0.875rem below it, and the header and each row 0.875rem above and below, then a line.
+// Each marker sits outside the table, beside the row it names, so it lands there whatever the font.
+// The ring is drawn where the region's is.
 /**
- * The parts of a table with a sorted column and a row selected, as it looks when it scrolls and has
- * keyboard focus.
+ * The parts of a table with a sorted column and its rows selected, as it looks when it scrolls and
+ * has keyboard focus.
  *
  * 1. **Region** — A `<div>` around the table, inside the root. It scrolls sideways when the table is wider than its place, and it's a named tab stop while it does.
  * 2. **Caption** — A `<caption>` with the table's name, like "Team".
@@ -35,7 +36,7 @@ const people = [
  */
 export default function TableAnatomy() {
 	const sort = ref<TableSort | undefined>({ key: "name", direction: "ascending" });
-	const selected = ref<Array<string>>(["ada"]);
+	const selected = ref<Array<string>>(["ada", "grace"]);
 
 	return (
 		<div

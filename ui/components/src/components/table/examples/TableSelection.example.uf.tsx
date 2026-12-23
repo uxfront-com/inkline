@@ -15,7 +15,7 @@ const PAGES = [PEOPLE.slice(0, 3), PEOPLE.slice(3)];
  */
 export default function TableSelection() {
 	const page = ref(0);
-	const selected = ref<Array<string>>(["ada"]);
+	const selected = ref<Array<string>>(["ada", "grace", "alan"]);
 	const rows = computed(() => PAGES[page.value] ?? []);
 
 	return (
