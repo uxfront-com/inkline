@@ -28,7 +28,6 @@ const NO_ANATOMY: Record<string, string> = {
 	IDropdownMenuRadioItem: "drawn in DropdownMenuAnatomy",
 	IDropdownMenuGroup: "drawn in DropdownMenuAnatomy, as the radio group's heading",
 	IDropdownMenuSeparator: "drawn in DropdownMenuAnatomy",
-	IBadge: "no Open Components page yet",
 	IFieldGroup: "no Open Components page yet",
 	IHamburgerMenu: "no Open Components page yet",
 };

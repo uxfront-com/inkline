@@ -1,15 +1,19 @@
 import "virtual:styleframe.css";
 import IBadge from "../styled/IBadge.uf.tsx";
 
-/** @category Components/Feedback/Badge */
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+
+/**
+ * The five sizes, from `xs` to `xl`.
+ *
+ * @category Components/Feedback/Badge
+ */
 export default function BadgeSizes() {
 	return (
-		<div>
-			<IBadge size="xs">Extra Small</IBadge>
-			<IBadge size="sm">Small</IBadge>
-			<IBadge size="md">Medium</IBadge>
-			<IBadge size="lg">Large</IBadge>
-			<IBadge size="xl">Extra Large</IBadge>
+		<div class="_display:flex _flex-wrap:wrap _align-items:center _justify-content:center _gap:sm">
+			{sizes.map((size) => (
+				<IBadge key={size} size={size} label="New" />
+			))}
 		</div>
 	);
 }
