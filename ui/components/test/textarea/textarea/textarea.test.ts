@@ -218,8 +218,10 @@ describeTargets("textarea/textarea", () => {
 			// Each text goes in as one input. Typed key by key, a pause between two keys on a busy machine
 			// would announce the count so far as well.
 			await view.user.fill(bio, "Hello Ada, hi!");
+			// Both counts are over the limit, so each is announced once, a pause after its input. Bio's is
+			// checked on its own first, so one said twice can't pass for Notes'.
+			await expect.poll(() => said, { timeout: 3000 }).toEqual(["4 characters too many"]);
 			await view.user.fill(notes, "Hello Ada, hi!");
-			// Both counts are over the limit, so each is announced once, a pause after its input.
 			await expect
 				.poll(() => said, { timeout: 3000 })
 				.toEqual(["4 characters too many", "4 characters too many"]);
@@ -235,6 +237,8 @@ describeTargets("textarea/textarea", () => {
 			await expect.element(view.locator.getByText("10 characters left")).toBeInTheDocument();
 			expect(view.locator.element().querySelector("output")?.textContent).toBe("Hello");
 			await view.expectParity("reset-done");
+			// The reset itself says nothing. The captures can't show it, since their region is always empty.
+			expect(said).toEqual(["4 characters too many", "4 characters too many"]);
 		},
 	);
 
