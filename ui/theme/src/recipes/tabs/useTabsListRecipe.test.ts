@@ -8,6 +8,9 @@ function createInstance() {
 	for (const name of [
 		"display",
 		"flexDirection",
+		"flexWrap",
+		"flexShrink",
+		"maxWidth",
 		"alignItems",
 		"gap",
 		"background",
@@ -19,9 +22,9 @@ function createInstance() {
 		"borderBottomWidth",
 		"borderBottomStyle",
 		"borderBottomColor",
-		"borderRightWidth",
-		"borderRightStyle",
-		"borderRightColor",
+		"borderInlineEndWidth",
+		"borderInlineEndStyle",
+		"borderInlineEndColor",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
@@ -60,13 +63,18 @@ describe("useTabsListRecipe", () => {
 			expect(Object.keys(recipe.variants!.variant)).toEqual(["line", "pill", "soft"]);
 		});
 
-		it("should flip flex direction per orientation", () => {
+		it("should flip flex direction per orientation, and wrap a horizontal list", () => {
 			const s = createInstance();
 			const recipe = useTabsListRecipe(s);
 
 			expect(recipe.variants!.orientation).toEqual({
-				horizontal: { flexDirection: "row", alignItems: "center" },
-				vertical: { flexDirection: "column", alignItems: "stretch" },
+				horizontal: { flexDirection: "row", flexWrap: "wrap", alignItems: "center" },
+				vertical: {
+					flexDirection: "column",
+					alignItems: "stretch",
+					flexShrink: "0",
+					maxWidth: "50%",
+				},
 			});
 		});
 	});
@@ -104,10 +112,10 @@ describe("useTabsListRecipe", () => {
 				match: { color: "neutral", variant: "line" },
 				css: {
 					borderBottomColor: "@color.gray-200",
-					borderRightColor: "@color.gray-200",
+					borderInlineEndColor: "@color.gray-200",
 					"&:dark": {
 						borderBottomColor: "@color.gray-700",
-						borderRightColor: "@color.gray-700",
+						borderInlineEndColor: "@color.gray-700",
 					},
 				},
 			});
@@ -128,6 +136,19 @@ describe("useTabsListRecipe", () => {
 					borderBottomStyle: "@border-style.solid",
 				},
 			});
+		});
+	});
+
+	it("should draw a vertical list's track on the inline end, which mirrors right to left", () => {
+		const recipe = useTabsListRecipe(createInstance());
+
+		expect(
+			recipe.compoundVariants!.find(
+				(v) => v.match.variant === "line" && v.match.orientation === "vertical",
+			)?.css,
+		).toEqual({
+			borderInlineEndWidth: "@border-width.thin",
+			borderInlineEndStyle: "@border-style.solid",
 		});
 	});
 

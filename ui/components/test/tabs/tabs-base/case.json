@@ -1,0 +1,13 @@
+{
+	"description": "The headless Tabs, with no styles, and with its slots filled.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"slots": {
+			"props": {
+				"scenario": "slots"
+			}
+		}
+	}
+}
