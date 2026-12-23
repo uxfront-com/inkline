@@ -1,0 +1,12 @@
+- button "Open"
+- dialog "Filters":
+  - heading "Filters" [level=2]
+  - button "Close"
+  - paragraph: Narrow down the list.
+  - text: Owner
+  - textbox "Owner"
+  - text: Tag
+  - textbox "Tag"
+  - button "Clear"
+  - button "Show results"
+  - status
