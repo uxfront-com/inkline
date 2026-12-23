@@ -316,6 +316,23 @@ describeTargets("tabs/tabs", () => {
 	);
 
 	it(
+		"tabs/one-tab-stop: keeps one in a browser that says nothing when focus is removed",
+		interactive,
+		async () => {
+			const view = await mount("driven");
+			await userEvent.click(tab(view, "Security"));
+			await opens(view, "Security");
+			const silence = (event: Event) => event.stopImmediatePropagation();
+			window.addEventListener("focusout", silence, true);
+			button(view, "Keep two").click();
+			await opens(view, "Profile");
+			await frames();
+			window.removeEventListener("focusout", silence, true);
+			expect(tabsOf(view).map((element) => element.tabIndex)).toEqual([0, -1]);
+		},
+	);
+
+	it(
 		"tabs/panel-focus: gives every panel a place in the tab order once it's open",
 		interactive,
 		async () => {
@@ -630,6 +647,10 @@ describeTargets("tabs/tabs", () => {
 			history.replaceState(history.state, "", `#${encodeURIComponent("account-größe")}`);
 			window.dispatchEvent(new HashChangeEvent("hashchange"));
 			await opens(view, "Größe");
+			// This one's id has the "%25" itself, so the address matches it as it's written.
+			history.replaceState(history.state, "", "#account-50%25");
+			window.dispatchEvent(new HashChangeEvent("hashchange"));
+			await opens(view, "Half");
 		},
 	);
 

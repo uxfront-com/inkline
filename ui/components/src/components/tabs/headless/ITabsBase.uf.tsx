@@ -110,8 +110,7 @@ export default function ITabsBase({
 		);
 		el.addEventListener(
 			"focusout",
-			(event) => {
-				if (focusedTab(el, event.relatedTarget)) return;
+			() => {
 				// Later, since a tab that's removed while it has focus says so in the middle of a render, where
 				// Svelte allows no writes.
 				queueMicrotask(() => {
@@ -148,9 +147,9 @@ export default function ITabsBase({
 	});
 
 	// Once the new state is in the page, since a panel that opens may be a new one. Vue and Svelte let a
-	// page change its list in place, which leaves `tabs` the same one, so this reads what's in it too.
+	// page change its list in place, which leaves `tabs` the same one, so this reads what's in it.
 	watch(
-		() => [open.value, tabs, tabs.map((tab) => `${tab.value} ${tab.disabled}`).join("\n")],
+		() => [open.value, tabs.map((tab) => `${tab.value} ${tab.disabled}`).join("\n")],
 		() => {
 			latest = open.value;
 			if (element) showPanel(element, open.value);

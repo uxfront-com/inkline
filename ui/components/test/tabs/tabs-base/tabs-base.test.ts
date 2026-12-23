@@ -1,8 +1,9 @@
 import { currentTarget, describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
 import type { View } from "@unframework.dev/testing";
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 
+import ITabsBase from "../../../src/components/tabs/headless/ITabsBase.uf.tsx";
 import type { TabItem } from "../../../src/components/tabs/types.ts";
 import TabsBaseCase from "./TabsBaseCase.uf.tsx";
 
@@ -78,6 +79,25 @@ describeTargets("tabs/tabs-base", () => {
 		expect(panel(view, "security").checkVisibility()).toBe(true);
 		await userEvent.click(tabsOf(view)[0]!);
 		await expect.poll(() => panel(view, "profile").checkVisibility()).toBe(true);
+	});
+
+	it("tabs/controllable: says nothing when people press the open tab", interactive, async () => {
+		const reported = vi.fn();
+		// How each of these hears of a change. The harness can't pass the others a listener.
+		const listener = {
+			react: "onValueChange",
+			solid: "onValueChange",
+			vue: "onUpdate:value",
+		}[currentTarget()];
+		const props = { id: "account", label: "Account", tabs: list() };
+		const view = await mount(ITabsBase, {
+			props: listener ? { ...props, [listener]: reported } : props,
+		});
+		await userEvent.click(tabsOf(view)[0]!);
+		await userEvent.click(tabsOf(view)[1]!);
+		await userEvent.click(tabsOf(view)[1]!);
+		await expect.poll(() => tabsOf(view)[1]!.getAttribute("aria-selected")).toBe("true");
+		expect(reported.mock.calls).toEqual(listener ? [["security"]] : []);
 	});
 
 	it(

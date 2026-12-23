@@ -105,6 +105,31 @@ describe("useTabsRecipe", () => {
 			expect(setters.filter((name) => name !== ":root" && !name.startsWith(":where("))).toEqual([]);
 		});
 
+		it("tabs/forced-colors: draws the open mark in a system color", () => {
+			expect(
+				rule('.tabs > [data-slot="list"] > [data-slot="tab"][aria-selected="true"]::after'),
+			).toContain("border-block-end");
+			expect(css).toMatch(
+				/\[aria-selected="true"\]::after \{\s*@media \(forced-colors: active\) \{\s*border-color: CanvasText;/,
+			);
+		});
+
+		it("tabs/disabled-looks-disabled: fades a disabled tab, and grays it in forced colors", () => {
+			expect(
+				rule('.tabs > [data-slot="list"] > [data-slot="tab"][aria-disabled="true"]'),
+			).toContain("opacity: var(--tabs--tab--disabled--opacity)");
+			expect(css).toContain("--tabs--tab--disabled--opacity: 0.5");
+			expect(css).toMatch(
+				/\[aria-disabled="true"\] \{\s*@media \(forced-colors: active\) \{\s*color: GrayText;\s*opacity: 1;/,
+			);
+		});
+
+		it("tabs/coarse-target-size: makes a tab 44px tall or more with a coarse pointer", () => {
+			expect(css).toMatch(
+				/@media \(any-pointer: coarse\) \{\s*min-height: max\(var\(--tabs--tab--min-height\), 2\.75rem\)/,
+			);
+		});
+
 		it("tabs/follows-direction: names no physical side", () => {
 			expect(css.match(/\n[^\n]*\.tabs[^{]*\{[^}]*(?:left|right)/g)).toBeNull();
 		});

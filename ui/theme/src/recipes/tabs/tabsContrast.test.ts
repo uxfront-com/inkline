@@ -206,6 +206,9 @@ describe("tabs contrast", () => {
 		expect(own).toMatch(
 			/\.tabs-trigger:is\(\.-variant-pill, \.-variant-soft\)\[aria-selected="true"\]::after \{[^}]*border-block-end: 2px solid currentColor/,
 		);
+		expect(own).toMatch(
+			/\.tabs-trigger\[aria-selected="true"\] \{\s*@media \(forced-colors: active\) \{\s*border-color: CanvasText !important;/,
+		);
 	});
 
 	it.each(cases)("tabs/focus-visible gives $name a ring of at least 3:1", (entry) => {

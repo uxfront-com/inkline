@@ -106,7 +106,9 @@ export default function TabsCase({ scenario = "default" }: TabsCaseProps) {
 		() => open.value,
 		(next) => {
 			emit("valueChange", next);
-			if (scenario === "refused" && next === "billing") open.value = "profile";
+			if (scenario === "refused" && next === "billing") {
+				open.value = "profile";
+			}
 		},
 	);
 	const tabs = ref<Array<TabItem>>(
