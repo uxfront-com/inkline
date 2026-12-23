@@ -1,5 +1,19 @@
 import { createUseRecipe } from "@styleframe/theme";
 
+import { avatarStatusColors, avatarStatusSizes } from "./avatarStatus";
+
+/** The dark theme, nested in a selector, as Styleframe's dark modifier writes it. */
+const DARK = ':is(.dark-theme, [data-theme="dark"]) &';
+
+/** The ring around the status's dot, drawn outside it. */
+const STATUS_RING = "2px";
+
+/** How long the initials wait beside a photo that's still loading. */
+const FALLBACK_WAIT = "300ms";
+
+/** The two parts that show when there's no photo. */
+const FALLBACK = ':is([data-slot="initials"], [data-slot="icon"])';
+
 /**
  * Avatar recipe — a circular (or square) container that shows a user image with
  * a text/initials fallback. The fallback surface is driven by a Minimal color
@@ -7,6 +21,10 @@ import { createUseRecipe } from "@styleframe/theme";
  * `<img>` child is clipped to the avatar shape via the setup selector below, so
  * the avatar can stay `position: relative` (no `overflow: hidden`) and still
  * host an `.avatar-badge` status dot at its edge.
+ *
+ * The parts `IAvatar` renders are styled by their `data-slot`: `initials`,
+ * `icon`, `image` and `status`. Those selectors match only inside an `.avatar`
+ * that has such a part, so markup of your own keeps the look it had.
  */
 export const useAvatarRecipe = createUseRecipe(
 	"avatar",
@@ -168,7 +186,7 @@ export const useAvatarRecipe = createUseRecipe(
 		},
 	},
 	(s) => {
-		const { selector } = s;
+		const { keyframes, selector } = s;
 
 		// Clip the avatar image to the avatar shape and cover the box.
 		selector(".avatar > img", {
@@ -176,6 +194,100 @@ export const useAvatarRecipe = createUseRecipe(
 			height: "100%",
 			objectFit: "cover",
 			borderRadius: "inherit",
+		});
+
+		// Initials show as the app gave them, never in capitals the recipe added.
+		selector(`.avatar > ${FALLBACK}`, {
+			textTransform: "none",
+			letterSpacing: "normal",
+			whiteSpace: "nowrap",
+			animation: "avatar-wait 0s backwards",
+		});
+		selector('.avatar > [data-slot="icon"]', {
+			display: "inline-flex",
+			alignItems: "center",
+			justifyContent: "center",
+			width: "60%",
+			height: "60%",
+		});
+		selector('.avatar > [data-slot="icon"] > svg', {
+			width: "100%",
+			height: "100%",
+		});
+
+		// The photo lies over the initials. With a set width and height, Chrome draws
+		// its broken image icon on a photo that fails, even with an empty `alt`, so
+		// the size comes from the limits alone.
+		selector(".avatar:has(> [data-slot]) > img", {
+			position: "absolute",
+			inset: "0",
+			width: "auto",
+			height: "auto",
+			minWidth: "100%",
+			maxWidth: "100%",
+			minHeight: "100%",
+			maxHeight: "100%",
+			margin: "0",
+		});
+		// Firefox and Safari draw a frame on a failed photo whatever its size. With
+		// `display: none`, a lazy photo that takes its place would never load.
+		selector('.avatar[data-image="failed"] > img', {
+			visibility: "hidden",
+		});
+		// So the initials don't show through a photo with transparent parts, like a logo.
+		selector(`.avatar[data-image="loaded"] > ${FALLBACK}`, {
+			visibility: "hidden",
+		});
+
+		// Beside a photo that's still loading, the initials wait a moment, so they
+		// don't flash before one that loads quickly. The animation is always there and
+		// only its delay changes, so they never wait again once they've shown.
+		keyframes("avatar-wait", {
+			from: { visibility: "hidden" },
+		});
+		selector(`.avatar:has(> img):not([data-image]) > ${FALLBACK}`, {
+			animationDelay: FALLBACK_WAIT,
+		});
+
+		// The status's dot. Its padding is the ring, so the dot itself sits in the end corner.
+		selector('.avatar > [data-slot="status"]', {
+			position: "absolute",
+			insetBlockEnd: `-${STATUS_RING}`,
+			insetInlineEnd: `-${STATUS_RING}`,
+			display: "flex",
+			boxSizing: "content-box",
+			width: avatarStatusSizes.md,
+			height: avatarStatusSizes.md,
+			padding: STATUS_RING,
+			borderRadius: "50%",
+			background: "@color.background",
+		});
+		selector('.avatar > [data-slot="status"] > svg', {
+			width: "100%",
+			height: "100%",
+		});
+		for (const [size, dot] of Object.entries(avatarStatusSizes)) {
+			selector(`.avatar[data-size="${size}"] > [data-slot="status"]`, {
+				width: dot,
+				height: dot,
+			});
+		}
+		for (const [status, color] of Object.entries(avatarStatusColors)) {
+			selector(`.avatar[data-status="${status}"] > [data-slot="status"]`, {
+				color: color.light,
+				[DARK]: {
+					color: color.dark,
+				},
+			});
+		}
+
+		// Forced colors mode drops the background, so a border marks the avatar's edge.
+		// The dot's shape is an SVG in the text color, which the mode keeps.
+		selector(".avatar:has(> [data-slot])", {
+			"@media (forced-colors: active)": {
+				boxSizing: "border-box",
+				border: "1px solid CanvasText",
+			},
 		});
 	},
 );
