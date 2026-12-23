@@ -1,0 +1,9 @@
+- button "Before"
+- tablist "Account":
+  - tab "Profile 3 unread" [selected]
+  - tab "Billing"
+  - tab "Team" [disabled]
+  - tab "Security"
+- tabpanel "Profile 3 unread":
+  - paragraph: Profile settings
+- button "After"

@@ -1,0 +1,26 @@
+<div>
+  <button type="button">
+    "Before"
+  </button>
+  <div class="-color-neutral -size-md -variant-line _display:[flex] _flex-direction:[column] _gap:0.75 tabs" data-activation="automatic" data-orientation="horizontal" data-size="md">
+    <div aria-label="Account" data-slot="list" role="tablist">
+      <a aria-controls="account-team" aria-disabled="true" aria-selected="true" data-slot="tab" data-value="team" id="account-tab-team" role="tab" tabindex="-1">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Team"
+      </a>
+    </div>
+    <div data-slot="panels">
+      <div data-slot="item" data-state="open" data-value="team">
+        <div aria-labelledby="account-tab-team" data-slot="panel" id="account-team" role="tabpanel" tabindex="0">
+          <p>
+            "Team settings"
+          </p>
+          <input aria-label="Team field" id="team-field">
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button">
+    "After"
+  </button>
+</div>

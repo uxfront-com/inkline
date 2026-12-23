@@ -1,0 +1,12 @@
+{
+	"description": "The styled badge against the Open Components rules: plain, a count, with an icon, an icon only, in a button, a tab and a heading, in the five sizes and with attributes of the page's own.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"count": { "props": { "scenario": "count" } },
+		"icon": { "props": { "scenario": "icon" } },
+		"icon-only": { "props": { "scenario": "icon-only" } },
+		"held": { "props": { "scenario": "held" } },
+		"sizes": { "props": { "scenario": "sizes" } },
+		"root": { "props": { "scenario": "root" } }
+	}
+}

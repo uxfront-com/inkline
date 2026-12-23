@@ -33,6 +33,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
       "ITextareaBase",
@@ -68,6 +69,7 @@
       "ISelect",
       "ISpinner",
       "ISwitch",
+      "ITabs",
       "ITag",
       "ITagGroup",
       "ITextarea",
@@ -78,7 +80,9 @@
   "components": {
     "IBadge": {
       "props": [
+        "accessibleLabel",
         "color",
+        "iconOnly",
         "label",
         "size",
         "variant"
@@ -89,7 +93,12 @@
     },
     "IBadgeBase": {
       "props": [
-        "label"
+        "accessibleLabel",
+        "color",
+        "iconOnly",
+        "label",
+        "size",
+        "variant"
       ],
       "models": [],
       "events": [],
@@ -913,6 +922,42 @@
     "ISwitchLabelBase": {
       "props": [],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITabs": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "tabs",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITabsBase": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "id",
+        "label",
+        "orientation",
+        "size",
+        "tabs"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },
