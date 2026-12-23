@@ -619,6 +619,18 @@ describeTargets("tabs/tabs", () => {
 	});
 
 	it(
+		"tabs/linkable: opens the panel where the browser can't reveal a hidden one itself",
+		interactive,
+		async () => {
+			const view = await mount("encoded");
+			// The address changes with no `beforematch`, as in a browser with no `hidden="until-found"`.
+			history.replaceState(history.state, "", `#${encodeURIComponent("account-größe")}`);
+			window.dispatchEvent(new HashChangeEvent("hashchange"));
+			await opens(view, "Größe");
+		},
+	);
+
+	it(
 		"tabs/link-inside-panel: opens the panel around whatever the address points at",
 		interactive,
 		async () => {
