@@ -38,7 +38,7 @@ export default function IOtpInputControlBase({
 
 	onMounted(() => {
 		const el = control.value;
-		if (el) settleCode(el, value.value);
+		if (el) settleCode(el, value.value, el.value);
 		if (isDev) {
 			const named =
 				Array.from(el?.labels ?? []).some((label) => label.textContent?.trim()) ||

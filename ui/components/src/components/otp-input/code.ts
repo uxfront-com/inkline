@@ -90,7 +90,11 @@ interface Field {
 	caret: number | null;
 	/** The field before an edit, since browsers only say what it holds after one. */
 	before?: FieldText;
+	/** The browser is between an edit's `beforeinput` and its `input`. */
+	editing: boolean;
 	composing: boolean;
+	/** What the last edits left, until the app's value has caught up with them. */
+	sent: Set<string>;
 	controller: AbortController;
 }
 
@@ -145,6 +149,7 @@ function finish(root: HTMLElement, field: Field, event: Event, text: FieldText):
 	const completes = text.value !== field.last && text.value.length === rulesOf(input).length;
 	const cleaned = text.value !== input.value;
 	field.last = text.value;
+	field.sent.add(text.value);
 	write(input, text);
 	field.caret = input.selectionStart;
 	if (cleaned || completes) {
@@ -168,7 +173,9 @@ export function connectCode(root: HTMLElement): void {
 	const field: Field = {
 		last: input ? cleanCode(input.value, rulesOf(input)) : "",
 		caret: null,
+		editing: false,
 		composing: false,
+		sent: new Set(),
 		controller,
 	};
 	fields.set(root, field);
@@ -185,16 +192,24 @@ export function connectCode(root: HTMLElement): void {
 			const before = textOf(target);
 			field.before = before;
 			field.last = before.value;
+			field.editing = true;
+			// An app that cancels the edit leaves it with no `input`.
+			setTimeout(() => (field.editing = false));
 			const { inputType, data } = event;
+			if (inputType !== "insertText" || !data) {
+				return;
+			}
+			const rules = rulesOf(target);
+			const typed = cleanCode(data, rules);
+			const caretOnly = before.start === before.end;
+			// Nothing goes in, so the field and its undo history stay as they are.
+			if (!typed || (typed.length === 1 && caretOnly && before.start >= rules.length)) {
+				event.preventDefault();
+				return;
+			}
 			// Typing before a character replaces it. Selecting it first lets the browser do that itself, so
 			// people can undo it. WebKit ignores the selection here, so `editCode` does it again.
-			if (
-				inputType === "insertText" &&
-				data &&
-				cleanCode(data, rulesOf(target)).length === 1 &&
-				before.start === before.end &&
-				before.start < before.value.length
-			) {
+			if (typed.length === 1 && caretOnly && before.start < before.value.length) {
 				target.setSelectionRange(before.start, before.start + 1);
 			}
 		},
@@ -215,6 +230,7 @@ export function connectCode(root: HTMLElement): void {
 			if (announcing.has(target)) {
 				return;
 			}
+			field.editing = false;
 			const { inputType, isComposing } = event as InputEvent;
 			const rules = rulesOf(target);
 			if (isComposing) {
@@ -253,32 +269,36 @@ export function disconnectCode(root: HTMLElement): void {
 }
 
 /**
- * Cleans what the field holds without an edit, and tells the app when that isn't the `value` it has.
+ * Cleans a code that nobody has just typed, and tells the app when that isn't the `value` it has.
  *
- * It runs as the script starts, since people can put a code in before it does, and as the app sets a
- * value. Neither completes a code: as people go back to a page, the browser can put back one they've
- * used, and it looks the same as one they've just typed.
+ * It runs with what's in the field as the script starts, since people can put a code in before it
+ * does, and with each value the app has after that. Neither completes a code: as people go back to a
+ * page, the browser can put back one they've used, and it looks the same as one they've just typed.
  */
-export function settleCode(input: HTMLInputElement, value: string): void {
+export function settleCode(input: HTMLInputElement, value: string, text = value): void {
 	const root = rootOf(input);
 	const field = root ? fields.get(root) : undefined;
-	if (!root || field?.composing) {
+	if (!root || field?.composing || field?.editing) {
 		return;
 	}
-	const code = cleanCode(input.value, rulesOf(input));
+	// The app's value is what people have just typed. In Qwik it can lag, and more is in the field by now.
+	if (field?.sent.has(text)) {
+		if (text === field.last) {
+			field.sent.clear();
+		}
+		return;
+	}
+	const code = cleanCode(text, rulesOf(input));
 	// The app made something else of the last edit, like capitals, so the caret goes back to its place.
-	const redrawn =
-		field &&
-		field.caret !== null &&
-		code !== field.last &&
-		code.length === field.last.length &&
-		input === input.ownerDocument.activeElement;
+	const redrawn = field !== undefined && field.caret !== null && code.length === field.last.length;
 	const caret = redrawn ? field.caret! : code.length;
 	if (field) {
 		field.last = code;
+		field.sent.clear();
 	}
 	write(input, { value: code, start: caret, end: caret });
-	if (redrawn) {
+	if (redrawn && input === input.ownerDocument.activeElement) {
+		// The framework may have written it first, which leaves the caret at the end.
 		input.setSelectionRange(caret, caret);
 	}
 	if (code !== value) {

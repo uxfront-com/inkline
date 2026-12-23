@@ -1,0 +1,6 @@
+- text: Security code
+- textbox "Security code"
+- paragraph: Check the message we sent.
+- status
+- button "Set a code"
+- button "Clear"

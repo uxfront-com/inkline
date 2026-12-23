@@ -1,4 +1,4 @@
-import { computed, defineEmits, defineModel, defineOptions } from "@uxfront/unframework";
+import { defineEmits, defineModel, defineOptions } from "@uxfront/unframework";
 import { otpCellRecipe, otpInputRecipe, otpRecipe } from "virtual:styleframe";
 
 import IOtpInputBase from "../headless/IOtpInputBase.uf.tsx";
@@ -37,13 +37,6 @@ export default function IOtpInput({
 	defineOptions({ inheritAttrs: false });
 	const emit = defineEmits<{ complete: [code: string]; focus: []; blur: [] }>();
 	const value = defineModel<string>("value", { default: "" });
-	/** Each cell by its number, and whether a dash follows it. */
-	const cells = computed(() =>
-		Array.from({ length }, (_, index) => index + 1).map((number) => ({
-			number,
-			endsGroup: Boolean(groupSize) && number < length && number % Number(groupSize) === 0,
-		})),
-	);
 
 	return (
 		<IOtpInputBase
@@ -52,12 +45,12 @@ export default function IOtpInput({
 			length={length}
 			onComplete={(code: string) => emit("complete", code)}
 		>
-			{cells.value.map((cell) => (
+			{Array.from({ length }, (_, index) => index + 1).map((number) => (
 				<span
-					key={cell.number}
+					key={number}
 					class={otpCellRecipe({ color, variant, size })}
 					data-slot="cell"
-					data-group-end={cell.endsGroup ? "" : undefined}
+					data-group-end={groupSize && number < length && number % groupSize === 0 ? "" : undefined}
 					aria-hidden="true"
 				/>
 			))}
