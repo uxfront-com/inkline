@@ -242,7 +242,7 @@ Once the component ships, the page moves to the component's folder as its Recipe
 
 Name each registration after its recipe with `Classes` at the end, like `export const buttonClasses = useButtonRecipe(s)`, and never `button`. Styleframe exports a recipe named `button` as `buttonRecipe` too. The copied Button's file already exports that name, and an app with both fails to build. `new-flow.test.ts` checks each name.
 
-Badge, Hamburger Menu, Field Group and Tabs ship as components with no page in `03.components/` yet. Their recipe pages have an `## Add the component` between At a glance and Usage, with `::add-component` and the copied import in a `::framework-switcher`.
+Badge, Hamburger Menu, Field Group, Tabs and Toggle Group ship as components with no page in `03.components/` yet. Their recipe pages have an `## Add the component` between At a glance and Usage, with `::add-component` and the copied import in a `::framework-switcher`.
 
 A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes".
 
