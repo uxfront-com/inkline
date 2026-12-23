@@ -339,6 +339,23 @@ describeTargets("drawer/drawer", () => {
 		}
 	});
 
+	it("drawer/scroll-lock holds the page still, and keeps the edge", interactive, async () => {
+		const view = await mountScenario(DrawerCase, "nested");
+		const root = () => {
+			const { overflowY, scrollbarGutter } = getComputedStyle(document.documentElement);
+			return `${overflowY} ${scrollbarGutter}`;
+		};
+		expect(root()).not.toContain("hidden");
+		await open(view);
+		expect(root()).toBe("hidden auto");
+		// The Dialog's recipe keeps the scrollbar's space, where a drawer can't be drawn.
+		await userEvent.keyboard("{Enter}");
+		await expect.poll(() => panels(view)[1]!.matches(":modal")).toBe(true);
+		expect(root()).toBe("hidden auto");
+		const { right } = drawer(view).getBoundingClientRect();
+		expect(right).toBe(innerWidth);
+	});
+
 	it("drawer/fits-screen fits 320 by 256, and scrolls one way", interactive, async () => {
 		await page.viewport(320, 256);
 		for (const side of EDGES) {

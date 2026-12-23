@@ -255,6 +255,35 @@ describe("useDrawerRecipe", () => {
 			expect(rules().filter((rule) => rule.query.includes(":dir("))).toEqual([]);
 		});
 
+		it("drawer/safe-areas pads each side by what a phone covers there", () => {
+			const padding = (side: string) => {
+				const own = rules().find((rule) => rule.query === `dialog.drawer[data-side="${side}"]`)!;
+				return Object.fromEntries(
+					Object.entries(own.declarations)
+						.filter(([name]) => name.startsWith("padding"))
+						.map(([name, value]) => [name, String(value).match(/safe-area-inset-\w+/g)]),
+				);
+			};
+			const [top, bottom] = [["safe-area-inset-top"], ["safe-area-inset-bottom"]];
+			const [left, right] = [["safe-area-inset-left"], ["safe-area-inset-right"]];
+			const inline = [...left, ...right];
+			const beside = {
+				paddingTop: top,
+				paddingBottom: bottom,
+				paddingInlineStart: inline,
+				paddingInlineEnd: inline,
+			};
+
+			expect(padding("start")).toEqual(beside);
+			expect(padding("end")).toEqual(beside);
+			expect(padding("top")).toEqual({ paddingTop: top, paddingLeft: left, paddingRight: right });
+			expect(padding("bottom")).toEqual({
+				paddingBottom: bottom,
+				paddingLeft: left,
+				paddingRight: right,
+			});
+		});
+
 		it("drawer/reduced-motion sets every transition inside no-preference", () => {
 			const moving = rules().filter((rule) =>
 				Object.keys(rule.declarations).some((name) => name.startsWith("transition")),

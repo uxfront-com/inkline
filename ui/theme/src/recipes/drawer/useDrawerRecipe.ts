@@ -202,11 +202,13 @@ export const useDrawerRecipe = createUseRecipe(
 		});
 		selector("dialog.drawer::backdrop", { background: backdropColor });
 
-		// While it's open as a modal, the page behind it doesn't scroll, and keeps
-		// its scrollbar's space so it doesn't shift.
+		// While it's open as a modal, the page behind it doesn't scroll. The Dialog
+		// keeps the scrollbar's space, but nothing can be drawn there, so a drawer
+		// would stop short of its edge. This outranks the Dialog's rule, so the space
+		// doesn't come back with a Dialog on top of the drawer.
 		selector(":root:has(dialog.drawer:modal)", {
 			overflow: "hidden",
-			scrollbarGutter: "stable",
+			scrollbarGutter: "auto",
 		});
 
 		// The slide is CSS alone, so focus and the page are back the moment it closes.
