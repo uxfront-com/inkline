@@ -99,6 +99,9 @@
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITooltipBasePointer",
       "ITreeViewBase",
@@ -188,6 +191,8 @@
       "ITagRemove",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
+      "IToggleGroupLeading",
       "ITooltip",
       "ITreeView",
       "ITreeViewIcon",
@@ -1905,6 +1910,95 @@
       "events": [],
       "attributes": true
     },
+    "IToggleGroup": {
+      "selectors": [
+        "uf-i-toggle-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "selectors": [
+        "uf-i-toggle-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "multiple",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "selectors": [
+        "uf-i-toggle-group-button-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "selectors": [
+        "uf-i-toggle-group-radio-base"
+      ],
+      "props": [
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "selected"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -2508,6 +2602,11 @@
     "IToasterBaseClose": {
       "selectors": [
         "ng-template[ufIToasterBaseClose]"
+      ]
+    },
+    "IToggleGroupLeading": {
+      "selectors": [
+        "ng-template[ufIToggleGroupLeading]"
       ]
     },
     "ITooltipBasePointer": {

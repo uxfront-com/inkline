@@ -1,0 +1,8 @@
+{
+	"description": "The headless Toggle Group parts, put together by a parent that keeps the value, with no styles.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}
