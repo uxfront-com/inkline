@@ -56,8 +56,15 @@ function keepApart(root: HTMLElement, moved: HTMLInputElement): void {
 	else write(high, Math.max(high.valueAsNumber, tidy(low.valueAsNumber + gap)));
 }
 
-/** Listens to the Slider, whose inputs start on `first`, until `disconnectSlider`. */
-export function connectSlider(root: HTMLElement, first: Array<number>): void {
+/**
+ * Listens to the Slider, whose inputs start on `first`, until `disconnectSlider`. `answered` resolves
+ * once the page has taken a change, capped it or left it.
+ */
+export function connectSlider(
+	root: HTMLElement,
+	first: Array<number>,
+	answered: () => Promise<void>,
+): void {
 	const controller = new AbortController();
 	const { signal } = controller;
 	const state: SliderState = {
@@ -91,7 +98,7 @@ export function connectSlider(root: HTMLElement, first: Array<number>): void {
 			state.ending = true;
 			// The keyboard's `change` comes in the same breath as its `input`, so the page gets to cap or
 			// refuse the change first, and `commit` reports what it holds.
-			setTimeout(() => {
+			void answered().then(() => {
 				state.ending = false;
 				if (signal.aborted) return;
 				const before = state.held;

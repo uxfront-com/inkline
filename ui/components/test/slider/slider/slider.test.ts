@@ -115,8 +115,11 @@ describeTargets("slider/slider", () => {
 
 	it("slider/single-press follows the direction and the axis", interactive, async () => {
 		const rtl = await mountScenario(SliderCase, "rtl");
+		// Each save makes the `<output>` wider, which moves the form, so the next press waits for it.
 		await press(at(thumb(rtl, "Volume"), 0.25));
+		await expect.poll(() => status(rtl)).toContain("1 saved");
 		await press(at(thumb(rtl, "Lowest price"), 0.65));
+		await expect.poll(() => status(rtl)).toContain("2 saved");
 		await press(at(thumb(rtl, "Lowest price"), 0.35));
 		await expect.poll(() => status(rtl)).toMatch(/^177, 34 to 66/);
 		await rtl.unmount();
@@ -335,15 +338,15 @@ describeTargets("slider/slider", () => {
 		const view = await mountScenario(SliderCase, "default");
 		await view.user.click(view.getByRole("button", { name: "Parent" }));
 		await view.expectParity("parent");
-		await expect.poll(() => thumb(view, "Volume").value).toBe("120");
+		await expect.poll(() => thumb(view, "Volume").value).toBe("140");
 		expect(thumb(view, "Lowest price").value).toBe("30");
 		expect(thumb(view, "Highest price").value).toBe("40");
-		expect(status(view)).toBe("120, 30 to 40, 0 saved:");
+		expect(status(view)).toBe("140, 30 to 40, 0 saved:");
 		// The next change is compared with the parent's values, so going back to 150 is one.
 		thumb(view, "Volume").focus();
 		await view.user.keyboard("{PageUp}");
 		await view.expectParity("parent-up");
-		await expect.poll(() => status(view)).toBe("130, 30 to 40, 1 saved: 130 130 130");
+		await expect.poll(() => status(view)).toBe("150, 30 to 40, 1 saved: 150 150 150");
 	});
 
 	it("slider/data-attributes mirrors its options on the root, and names its parts", async () => {

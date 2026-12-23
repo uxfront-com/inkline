@@ -95,7 +95,7 @@ export default function SliderCase({
 			<button
 				type="button"
 				onClick={() => {
-					volume.value = 120;
+					volume.value = 140;
 					lowest.value = 30;
 					highest.value = 40;
 				}}

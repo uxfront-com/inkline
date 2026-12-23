@@ -3,6 +3,7 @@ import {
 	defineModel,
 	defineSlots,
 	isDev,
+	nextTick,
 	onMounted,
 	onUnmounted,
 	ref,
@@ -121,7 +122,7 @@ export default function ISliderBase({
 			},
 			{ signal: stopListening.signal },
 		);
-		connectSlider(el, range ? [low.value, high.value] : [high.value]);
+		connectSlider(el, range ? [low.value, high.value] : [high.value], () => nextTick());
 		if (isDev) {
 			if (!isNamed(el)) {
 				console.warn(
