@@ -34,7 +34,6 @@ export default function IAlert({
 			headingLevel={headingLevel}
 			announce={announce}
 			closable={closable}
-			closeLabel={closeLabel}
 			typeLabels={typeLabels}
 		>
 			{{

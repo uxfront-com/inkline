@@ -25,7 +25,7 @@ const TRANSPARENT = "rgba(0, 0, 0, 0)";
 
 describeTargets("alert/alert", () => {
 	it("alert/deterministic-dom renders the same on every target", async () => {
-		for (const scenario of ["full", "message", "options"]) {
+		for (const scenario of ["full", "message", "options", "labels"]) {
 			const view = await mountScenario(AlertCase, scenario);
 			await view.expectParity(scenario);
 			expect(alert(view)).not.toBeNull();
@@ -89,6 +89,28 @@ describeTargets("alert/alert", () => {
 			);
 			await view.unmount();
 		}
+	});
+
+	it("leaves the close button of a Dialog and a Popover inside it alone", async () => {
+		const view = await mount(AlertCase, { props: { scenario: "panels" } });
+		const close = (id: string) => {
+			const button = view.container.querySelector(`#${id} [data-slot="close"]`)!;
+			const { translate, marginTop, marginBottom, marginLeft } = getComputedStyle(button);
+			return { translate, marginTop, marginBottom, marginLeft };
+		};
+		for (const panel of ["dialog", "popover"]) {
+			expect(close(`${panel}-inside`), panel).toEqual(close(`${panel}-outside`));
+		}
+	});
+
+	it("alert/shared-vocabulary passes on announce, typeLabels and closeLabel", async () => {
+		const view = await mountScenario(AlertCase, "labels");
+		await expect.element(view.locator).toHaveAriaTree(`
+- alert:
+  - text: "خطأ:"
+  - paragraph: فشل الدفع
+- button "إغلاق"
+`);
 	});
 
 	it("alert/reflow wraps a long word rather than overflow", async () => {

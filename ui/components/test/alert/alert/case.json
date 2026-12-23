@@ -1,8 +1,9 @@
 {
-	"description": "The styled alert: its markup and classes, its look in each variant, its close button's size and event, and long words in a narrow box.",
+	"description": "The styled alert: its markup and classes, its look in each variant, its close button's size and event, long words in a narrow box, its labels in another language, and a Dialog and a Popover inside it.",
 	"ssr": {
 		"full": { "props": {} },
 		"message": { "props": { "scenario": "message" } },
-		"options": { "props": { "variant": "soft", "size": "lg" } }
+		"options": { "props": { "variant": "soft", "size": "lg" } },
+		"labels": { "props": { "scenario": "labels" } }
 	}
 }

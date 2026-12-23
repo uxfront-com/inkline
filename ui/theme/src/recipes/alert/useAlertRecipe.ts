@@ -38,6 +38,13 @@ const FORCED_COLORS = "@media (forced-colors: active)";
 const FIRST_LINE = "@alert.font-size * @line-height.normal";
 
 /**
+ * The alert's own close button, and not that of a Dialog or a Popover inside it, which is in the
+ * `content` or the `actions`. Angular puts host elements around the button, the only children of the
+ * alert with no `data-slot`.
+ */
+const CLOSE_BUTTON = '.alert > [data-slot="close"], .alert > :not([data-slot]) [data-slot="close"]';
+
+/**
  * Alert recipe: something people need to know or fix, right on the page. Its axes are `variant`
  * (`outline`, `soft`, `subtle`) and `size` (`sm`, `md`, `lg`). It has no color axis: the color comes
  * from the type, which `IAlert` puts on the root as `data-type`, so the two never disagree.
@@ -216,8 +223,7 @@ export const useAlertRecipe = createUseRecipe(
 			gap: "0.5rem",
 			marginBlockStart: "@alert.gap",
 		});
-		// Not a child selector, since Angular puts a host element around the button.
-		selector('.alert [data-slot="close"]', {
+		selector(CLOSE_BUTTON, {
 			gridRow: "1",
 			gridColumn: "3",
 			// Its height grows with its text, so its middle goes on the line, and its negative margin
