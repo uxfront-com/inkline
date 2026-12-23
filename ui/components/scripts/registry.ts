@@ -56,6 +56,7 @@ export interface RegistryItem {
  * so `inkline add dropdown-menu` copies them too.
  */
 const PARTS: Record<string, Array<string>> = {
+	IAccordion: ["IAccordionItem"],
 	IDropdownMenu: [
 		"IDropdownMenuItem",
 		"IDropdownMenuCheckboxItem",
