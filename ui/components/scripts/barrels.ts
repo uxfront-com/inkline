@@ -10,7 +10,8 @@
  *
  * The base entry also exports the functions a family keeps outside its components, like `toast()`,
  * with their types, on every target that runs code in the page. Astro runs none, so it has none of
- * them.
+ * them. The types an app writes its data in, like the Command Palette's `Command`, are there on every
+ * target.
  *
  * `pnpm --filter @inkline/components build` runs it after `unframework build`.
  */
@@ -38,6 +39,18 @@ export function functionExports(target: string): string {
 	return FUNCTIONS.map(
 		({ module, values, types }) =>
 			`export { ${values.join(", ")} } from "${module}";\nexport type { ${types.join(", ")} } from "${module}";\n`,
+	).join("");
+}
+
+/** The types of data the base entry exports, by module. */
+export const TYPES = [
+	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
+];
+
+/** The lines that export `TYPES` from the base entry. */
+export function typeExports(): string {
+	return TYPES.map(
+		({ module, types }) => `export type { ${types.join(", ")} } from "${module}";\n`,
 	).join("");
 }
 
@@ -92,7 +105,10 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 			continue;
 		}
 		const { index, styled } = splitBarrel(readFileSync(file, "utf8"), file);
-		const entries = { [file]: index + functionExports(target), [join(dir, "styled.ts")]: styled };
+		const entries = {
+			[file]: index + functionExports(target) + typeExports(),
+			[join(dir, "styled.ts")]: styled,
+		};
 		for (const [path, entry] of Object.entries(entries)) {
 			writeFileSync(path, target === "angular" ? withSlotDirectives(entry, dir) : entry);
 		}

@@ -1,0 +1,6 @@
+- button "Find a command"
+- textbox "Note"
+- button "Next"
+- form "Order":
+  - textbox "City": Lyon
+  - button "Send"
