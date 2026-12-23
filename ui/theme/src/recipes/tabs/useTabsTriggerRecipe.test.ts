@@ -1,5 +1,5 @@
 import { styleframe } from "@styleframe/core";
-import { useAriaSelectedModifier } from "@styleframe/theme";
+import { useAriaDisabledModifier, useAriaSelectedModifier } from "@styleframe/theme";
 import { useDisabledModifier } from "@styleframe/theme";
 import { useDarkModifier } from "@styleframe/theme";
 import { useFocusVisibleModifier, useHoverModifier } from "@styleframe/theme";
@@ -23,7 +23,7 @@ function createInstance() {
 		"borderRadius",
 		"color",
 		"cursor",
-		"whiteSpace",
+		"overflowWrap",
 		"userSelect",
 		"textDecoration",
 		"textAlign",
@@ -47,9 +47,9 @@ function createInstance() {
 		"borderBottomWidth",
 		"borderBottomColor",
 		"marginBottom",
-		"borderRightWidth",
-		"borderRightColor",
-		"marginRight",
+		"borderInlineEndWidth",
+		"borderInlineEndColor",
+		"marginInlineEnd",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
@@ -57,6 +57,7 @@ function createInstance() {
 	useHoverModifier(s);
 	useFocusVisibleModifier(s);
 	useDisabledModifier(s);
+	useAriaDisabledModifier(s);
 	useAriaSelectedModifier(s);
 	return s;
 }
@@ -92,6 +93,27 @@ describe("useTabsTriggerRecipe", () => {
 		});
 	});
 
+	it("should look disabled with aria-disabled as with disabled", () => {
+		const { base } = useTabsTriggerRecipe(createInstance());
+
+		expect(base!["&:aria-disabled"]).toEqual(base!["&:disabled"]);
+	});
+
+	it("should wrap a long label", () => {
+		const { base } = useTabsTriggerRecipe(createInstance());
+
+		expect(base).not.toHaveProperty("whiteSpace");
+		expect(base).toHaveProperty("overflowWrap", "anywhere");
+	});
+
+	it.each(["pill", "soft"])("should give a %s tab the class its mark is drawn by", (variant) => {
+		const recipe = useTabsTriggerRecipe(createInstance());
+
+		expect(
+			recipe.compoundVariants!.find((v) => v.match.variant === variant && v.className)?.className,
+		).toBe(`-variant-${variant}`);
+	});
+
 	describe("variants", () => {
 		it("should have all color variants", () => {
 			const s = createInstance();
@@ -113,14 +135,14 @@ describe("useTabsTriggerRecipe", () => {
 			});
 		});
 
-		it("should left-align and stretch the trigger when vertical", () => {
+		it("should start-align and stretch the trigger when vertical", () => {
 			const s = createInstance();
 			const recipe = useTabsTriggerRecipe(s);
 
 			expect(recipe.variants!.orientation.vertical).toEqual({
 				justifyContent: "flex-start",
 				width: "100%",
-				textAlign: "left",
+				textAlign: "start",
 			});
 		});
 	});
@@ -138,12 +160,12 @@ describe("useTabsTriggerRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 11 compound variants total", () => {
+		it("should have 14 compound variants total", () => {
 			const s = createInstance();
 			const recipe = useTabsTriggerRecipe(s);
 
-			// 9 color×variant + 2 line edge (orientation)
-			expect(recipe.compoundVariants).toHaveLength(11);
+			// 9 color×variant + 2 line edge (orientation) + 3 classes the mark is drawn by
+			expect(recipe.compoundVariants).toHaveLength(14);
 		});
 
 		it("should paint the neutral line indicator adaptively when selected", () => {
@@ -162,14 +184,14 @@ describe("useTabsTriggerRecipe", () => {
 					"&:aria-selected": {
 						color: "@color.gray-900",
 						borderBottomColor: "@color.gray-900",
-						borderRightColor: "@color.gray-900",
+						borderInlineEndColor: "@color.gray-900",
 					},
 					"&:dark": { color: "@color.gray-400" },
 					"&:dark:hover": { color: "@color.white" },
 					"&:dark:aria-selected": {
 						color: "@color.white",
 						borderBottomColor: "@color.white",
-						borderRightColor: "@color.white",
+						borderInlineEndColor: "@color.white",
 					},
 				},
 			});
@@ -215,7 +237,7 @@ describe("useTabsTriggerRecipe", () => {
 			});
 		});
 
-		it("should overlap the list track on the right edge when vertical", () => {
+		it("should overlap the list track on the inline end when vertical", () => {
 			const s = createInstance();
 			const recipe = useTabsTriggerRecipe(s);
 
@@ -226,9 +248,9 @@ describe("useTabsTriggerRecipe", () => {
 			expect(cv).toEqual({
 				match: { variant: "line", orientation: "vertical" },
 				css: {
-					borderRightWidth: "2px",
-					borderRightColor: "transparent",
-					marginRight: "-1px",
+					borderInlineEndWidth: "2px",
+					borderInlineEndColor: "transparent",
+					marginInlineEnd: "-1px",
 				},
 			});
 		});
@@ -242,8 +264,8 @@ describe("useTabsTriggerRecipe", () => {
 			});
 
 			expect(Object.keys(recipe.variants!.color)).toEqual(["neutral"]);
-			// 3 neutral color×variant + 2 orientation (no color in match)
-			expect(recipe.compoundVariants).toHaveLength(5);
+			// 3 neutral color×variant + 2 orientation + 3 classes (no color in match)
+			expect(recipe.compoundVariants).toHaveLength(8);
 			expect(
 				recipe.compoundVariants!.every(
 					(cv) => cv.match.color === undefined || cv.match.color === "neutral",

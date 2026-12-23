@@ -1,0 +1,103 @@
+{
+	"description": "The styled Tabs: bound and not, vertical, manual, named by a heading, with icons and a count, with only text, nested, at three sizes, in three variants, with more tabs than fit, with ids to encode, with attributes, all disabled, with each mistake it warns about, driven by the page and with tabs that come late.",
+	"ssr": {
+		"default": {
+			"props": {}
+		},
+		"unbound": {
+			"props": {
+				"scenario": "unbound"
+			}
+		},
+		"picked": {
+			"props": {
+				"scenario": "picked"
+			}
+		},
+		"vertical": {
+			"props": {
+				"scenario": "vertical"
+			}
+		},
+		"manual": {
+			"props": {
+				"scenario": "manual"
+			}
+		},
+		"heading": {
+			"props": {
+				"scenario": "heading"
+			}
+		},
+		"icons": {
+			"props": {
+				"scenario": "icons"
+			}
+		},
+		"text": {
+			"props": {
+				"scenario": "text"
+			}
+		},
+		"nested": {
+			"props": {
+				"scenario": "nested"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"looks": {
+			"props": {
+				"scenario": "looks"
+			}
+		},
+		"long": {
+			"props": {
+				"scenario": "long"
+			}
+		},
+		"encoded": {
+			"props": {
+				"scenario": "encoded"
+			}
+		},
+		"attributes": {
+			"props": {
+				"scenario": "attributes"
+			}
+		},
+		"disabled": {
+			"props": {
+				"scenario": "disabled"
+			}
+		},
+		"unknown": {
+			"props": {
+				"scenario": "unknown"
+			}
+		},
+		"nameless": {
+			"props": {
+				"scenario": "nameless"
+			}
+		},
+		"spaces": {
+			"props": {
+				"scenario": "spaces"
+			}
+		},
+		"driven": {
+			"props": {
+				"scenario": "driven"
+			}
+		},
+		"late": {
+			"props": {
+				"scenario": "late"
+			}
+		}
+	}
+}

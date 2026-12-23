@@ -1,0 +1,47 @@
+<div>
+  <button type="button">
+    "Before"
+  </button>
+  <div class="-color-neutral -size-md -variant-line _display:[flex] _flex-direction:[column] _gap:0.75 tabs" data-activation="automatic" data-orientation="horizontal" data-size="md">
+    <div aria-label="Account" data-slot="list" role="tablist">
+      <a aria-controls="account-profile" aria-selected="true" data-slot="tab" data-value="profile" href="#account-profile" id="account-tab-profile" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Profile"
+      </a>
+      <a aria-controls="account-größe" aria-selected="false" data-slot="tab" data-value="größe" href="#account-größe" id="account-tab-größe" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Größe"
+      </a>
+      <a aria-controls="account-50%25" aria-selected="false" data-slot="tab" data-value="50%25" href="#account-50%25" id="account-tab-50%25" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading"></span>
+        "Half"
+      </a>
+    </div>
+    <div data-slot="panels">
+      <div data-slot="item" data-state="open" data-value="profile">
+        <div aria-labelledby="account-tab-profile" data-slot="panel" id="account-profile" role="tabpanel" tabindex="0">
+          <p>
+            "Profile settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="größe">
+        <div aria-labelledby="account-tab-größe" data-slot="panel" id="account-größe" role="tabpanel" tabindex="0">
+          <p>
+            "Größe settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="50%25">
+        <div aria-labelledby="account-tab-50%25" data-slot="panel" id="account-50%25" role="tabpanel" tabindex="0">
+          <p>
+            "Half settings"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button">
+    "After"
+  </button>
+</div>

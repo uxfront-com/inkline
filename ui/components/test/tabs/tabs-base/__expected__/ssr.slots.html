@@ -1,0 +1,59 @@
+<div>
+  <div data-activation="automatic" data-orientation="horizontal" data-size="md">
+    <div aria-label="Account" data-slot="list" role="tablist">
+      <a aria-controls="account-profile" aria-selected="true" data-slot="tab" data-value="profile" href="#account-profile" id="account-tab-profile" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading">
+          <span class="dot">
+            "+"
+          </span>
+        </span>
+        <b>
+          "Profile"
+        </b>
+      </a>
+      <a aria-controls="account-team" aria-disabled="true" aria-selected="false" data-slot="tab" data-value="team" id="account-tab-team" role="tab" tabindex="-1">
+        <span aria-hidden="true" data-slot="leading">
+          <span class="dot">
+            "-"
+          </span>
+        </span>
+        <b>
+          "Team"
+        </b>
+      </a>
+      <a aria-controls="account-security" aria-selected="false" data-slot="tab" data-value="security" href="#account-security" id="account-tab-security" role="tab" tabindex="0">
+        <span aria-hidden="true" data-slot="leading">
+          <span class="dot">
+            "+"
+          </span>
+        </span>
+        <b>
+          "Security"
+        </b>
+      </a>
+    </div>
+    <div data-slot="panels">
+      <div data-slot="item" data-state="open" data-value="profile">
+        <div aria-labelledby="account-tab-profile" data-slot="panel" id="account-profile" role="tabpanel" tabindex="0">
+          <p>
+            "Profile settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="team">
+        <div aria-labelledby="account-tab-team" data-slot="panel" id="account-team" role="tabpanel" tabindex="0">
+          <p>
+            "Team settings"
+          </p>
+        </div>
+      </div>
+      <div data-slot="item" data-state="closed" data-value="security">
+        <div aria-labelledby="account-tab-security" data-slot="panel" id="account-security" role="tabpanel" tabindex="0">
+          <p>
+            "Security settings"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
