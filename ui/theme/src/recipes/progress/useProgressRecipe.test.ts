@@ -17,7 +17,7 @@ function createInstance() {
 		"transitionTimingFunction",
 		"transitionDuration",
 		"flexDirection",
-		"marginLeft",
+		"marginInlineStart",
 		"marginBottom",
 		"marginTop",
 		"animationName",
@@ -405,9 +405,9 @@ describe("useProgressBarRecipe", () => {
 			expect(light).toEqual({
 				match: { color: "light" },
 				css: {
-					background: "@color.gray-400",
+					background: "@color.gray-500",
 					"&:dark": {
-						background: "@color.gray-400",
+						background: "@color.gray-300",
 					},
 				},
 			});
@@ -422,9 +422,9 @@ describe("useProgressBarRecipe", () => {
 			expect(dark).toEqual({
 				match: { color: "dark" },
 				css: {
-					background: "@color.gray-600",
+					background: "@color.gray-700",
 					"&:dark": {
-						background: "@color.gray-600",
+						background: "@color.gray-500",
 					},
 				},
 			});
@@ -439,9 +439,9 @@ describe("useProgressBarRecipe", () => {
 			expect(neutral).toEqual({
 				match: { color: "neutral" },
 				css: {
-					background: "@color.gray-400",
+					background: "@color.gray-600",
 					"&:dark": {
-						background: "@color.gray-600",
+						background: "@color.gray-400",
 					},
 				},
 			});
@@ -457,7 +457,7 @@ describe("useProgressBarRecipe", () => {
 
 			expect(invertedH).toEqual({
 				match: { inverted: "true", orientation: "horizontal" },
-				css: { marginLeft: "auto" },
+				css: { marginInlineStart: "auto" },
 			});
 		});
 
