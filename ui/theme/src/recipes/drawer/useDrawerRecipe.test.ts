@@ -261,7 +261,7 @@ describe("useDrawerRecipe", () => {
 				return Object.fromEntries(
 					Object.entries(own.declarations)
 						.filter(([name]) => name.startsWith("padding"))
-						.map(([name, value]) => [name, String(value).match(/safe-area-inset-\w+/g)]),
+						.map(([name, value]) => [name, JSON.stringify(value).match(/safe-area-inset-\w+/g)]),
 				);
 			};
 			const [top, bottom] = [["safe-area-inset-top"], ["safe-area-inset-bottom"]];

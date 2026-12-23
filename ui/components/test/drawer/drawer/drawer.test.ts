@@ -340,7 +340,7 @@ describeTargets("drawer/drawer", () => {
 	});
 
 	it("drawer/scroll-lock holds the page still, and keeps the edge", interactive, async () => {
-		const view = await mountScenario(DrawerCase, "nested");
+		const view = await mount(DrawerCase, { props: { scenario: "nested" } });
 		const root = () => {
 			const { overflowY, scrollbarGutter } = getComputedStyle(document.documentElement);
 			return `${overflowY} ${scrollbarGutter}`;
