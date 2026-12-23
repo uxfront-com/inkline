@@ -85,7 +85,7 @@ export default function OtpInputCase({
 						class="wide"
 						style="margin-top: 4px"
 						onInput={(event: Event) =>
-							emit("native", `input on ${(event.currentTarget as HTMLElement).localName}`)
+							emit("native", `input ${(event.currentTarget as HTMLInputElement).value}`)
 						}
 						onPaste={(event: Event) => emit("native", `paste ${event.defaultPrevented}`)}
 						v-model:value={value.value}

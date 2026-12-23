@@ -470,9 +470,11 @@ describeTargets("otp-input/otp-input", () => {
 			await view.expectParity("rest-2");
 			await view.user.click(view.getByRole("button", { name: "Focus the code" }));
 			await expect.element(controlOf(view)).toHaveFocus();
-			insert(inputOf(view), "123-456");
+			insert(inputOf(view), "123-");
+			insert(inputOf(view), "456");
 			await expect.poll(() => bound(view)).toBe("123456");
-			expect(view.emitted("native")).toEqual([["input on input"]]);
+			// Once for each edit, so nothing hears the dash.
+			expect(view.emitted("native")).toEqual([["input 123"], ["input 123456"]]);
 			await view.expectParity("focused");
 		},
 	);

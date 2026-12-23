@@ -144,8 +144,13 @@ function announceInput(input: HTMLInputElement, inputType = ""): void {
 }
 
 /** Leaves `text` in the field after an edit, tells the app, and says when it makes a new code. */
-function finish(root: HTMLElement, field: Field, event: Event, text: FieldText): void {
-	const input = event.target as HTMLInputElement;
+function finish(
+	root: HTMLElement,
+	input: HTMLInputElement,
+	field: Field,
+	event: Event,
+	text: FieldText,
+): void {
 	const completes = text.value !== field.last && text.value.length === rulesOf(input).length;
 	const cleaned = text.value !== input.value;
 	field.last = text.value;
@@ -154,7 +159,7 @@ function finish(root: HTMLElement, field: Field, event: Event, text: FieldText):
 	field.caret = input.selectionStart;
 	if (cleaned || completes) {
 		// The browser's own event goes no further, so listeners hear the clean code, and the value is up
-		// to date before the code is complete. Qwik has read the field by now, so it needs this one too.
+		// to date before the code is complete.
 		if (event.type === "input") {
 			event.stopImmediatePropagation();
 		}
@@ -179,16 +184,23 @@ export function connectCode(root: HTMLElement): void {
 		controller,
 	};
 	fields.set(root, field);
-	// On the root, on the way down, so these run before any listener on the `<input>`.
+	// On the window, on the way down, so these run before any listener in the page. Qwik hears every
+	// event from the document, so on the root they'd run after an app had read what's still to clean.
+	const page = root.ownerDocument.defaultView ?? window;
 	const options = { capture: true, signal: controller.signal };
+	/** The `<input>` an event is for, when it's in this root. A shadow root hides it from `target`. */
+	const inputOf = (event: Event) => {
+		const path = event.composedPath();
+		return path.includes(root) ? (path[0] as HTMLInputElement) : null;
+	};
 
-	root.addEventListener(
+	page.addEventListener(
 		"beforeinput",
 		(event) => {
-			if (event.isComposing) {
+			const target = inputOf(event);
+			if (!target || event.isComposing) {
 				return;
 			}
-			const target = event.target as HTMLInputElement;
 			const before = textOf(target);
 			field.before = before;
 			field.last = before.value;
@@ -215,19 +227,23 @@ export function connectCode(root: HTMLElement): void {
 		},
 		options,
 	);
-	root.addEventListener(
+	page.addEventListener(
 		"compositionstart",
 		(event) => {
+			const target = inputOf(event);
+			if (!target) {
+				return;
+			}
 			field.composing = true;
-			field.before = textOf(event.target as HTMLInputElement);
+			field.before = textOf(target);
 		},
 		options,
 	);
-	root.addEventListener(
+	page.addEventListener(
 		"input",
 		(event) => {
-			const target = event.target as HTMLInputElement;
-			if (announcing.has(target)) {
+			const target = inputOf(event);
+			if (!target || announcing.has(target)) {
 				return;
 			}
 			field.editing = false;
@@ -237,7 +253,7 @@ export function connectCode(root: HTMLElement): void {
 				// Some phone keyboards compose every word, so a code can be complete before that ends. Changing
 				// the text halfway would break it, so anything to clean waits for the end.
 				if (target.value === cleanCode(target.value, rules)) {
-					finish(root, field, event, textOf(target));
+					finish(root, target, field, event, textOf(target));
 				}
 				return;
 			}
@@ -245,18 +261,27 @@ export function connectCode(root: HTMLElement): void {
 			field.before = undefined;
 			// Deleting leaves the caret where the browser put it.
 			const deleted = !before && target.value === cleanCode(target.value, rules);
-			finish(root, field, event, deleted ? textOf(target) : editCode(before, target.value, rules));
+			finish(
+				root,
+				target,
+				field,
+				event,
+				deleted ? textOf(target) : editCode(before, target.value, rules),
+			);
 		},
 		options,
 	);
-	root.addEventListener(
+	page.addEventListener(
 		"compositionend",
 		(event) => {
-			const target = event.target as HTMLInputElement;
+			const target = inputOf(event);
+			if (!target) {
+				return;
+			}
 			const { before } = field;
 			field.composing = false;
 			field.before = undefined;
-			finish(root, field, event, editCode(before, target.value, rulesOf(target)));
+			finish(root, target, field, event, editCode(before, target.value, rulesOf(target)));
 		},
 		options,
 	);

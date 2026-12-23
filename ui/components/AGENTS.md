@@ -168,7 +168,7 @@ A listbox and a menu move differently, so keep them apart. The Select's highligh
 
 [`src/components/otp-input/code.ts`](./src/components/otp-input/code.ts) holds what an OTP Input's field does with each edit, for the headless pair. `IOtpInputBase` calls `connectCode` with its root, and `IOtpInputControlBase` calls `settleCode` with the value as it mounts and as it changes. Three things in it look odd, and a target breaks without each:
 
-- **It listens on the root, in the capture phase,** so the `input` a framework hears already holds the clean code. When it changes what's typed, it stops that event and fires another, since Qwik reads the field first.
+- **It listens on the window, in the capture phase,** so the `input` a framework hears already holds the clean code. Qwik hears every event from the document, so on the root it would run too late, and a Qwik app would read what's still to clean. When it changes what's typed, it stops that event and fires another.
 - **It writes with the setter on `HTMLInputElement.prototype`,** since React replaces the one on the element and hears nothing set through it.
 - **`settleCode` skips a value people have just typed.** Qwik's watcher runs in the middle of an edit, and writing the value back there loses the caret and `complete`.
 
