@@ -1,0 +1,14 @@
+- group "Close":
+  - slider "Close start": "50"
+  - slider "Close end": "60"
+- group "Top":
+  - slider "Top start": "90"
+  - slider "Top end": "100"
+- group "Uneven":
+  - slider "Uneven start": "40"
+  - slider "Uneven end": "80"
+- slider "Above": "100"
+- slider "Between": "15"
+- slider "Negative": "-20"
+- status: 50 to 55
+- button "Parent"

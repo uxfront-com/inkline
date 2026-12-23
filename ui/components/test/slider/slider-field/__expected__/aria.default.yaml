@@ -1,0 +1,9 @@
+- text: Price
+- paragraph: For one night
+- group "Price":
+  - slider "Lowest price" [invalid]: "0"
+  - slider "Highest price" [invalid]: "100"
+- paragraph: Pick a wider range
+- text: Distance
+- slider "Distance" [disabled]: "0"
+- button "Fix it"
