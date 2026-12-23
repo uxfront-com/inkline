@@ -40,6 +40,10 @@
       "IDialogBaseActions",
       "IDialogBaseClose",
       "IDialogBaseDefault",
+      "IDrawerBase",
+      "IDrawerBaseActions",
+      "IDrawerBaseClose",
+      "IDrawerBaseDefault",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -148,6 +152,9 @@
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
+      "IDrawer",
+      "IDrawerActions",
+      "IDrawerDefault",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuDefault",
@@ -808,6 +815,56 @@
         "id",
         "open",
         "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "selectors": [
+        "uf-i-drawer"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "selectors": [
+        "uf-i-drawer-base"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "style",
         "title",
@@ -2443,6 +2500,31 @@
     "IDialogDefault": {
       "selectors": [
         "ng-template[ufIDialogDefault]"
+      ]
+    },
+    "IDrawerActions": {
+      "selectors": [
+        "ng-template[ufIDrawerActions]"
+      ]
+    },
+    "IDrawerBaseActions": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseActions]"
+      ]
+    },
+    "IDrawerBaseClose": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseClose]"
+      ]
+    },
+    "IDrawerBaseDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseDefault]"
+      ]
+    },
+    "IDrawerDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerDefault]"
       ]
     },
     "IDropdownMenuDefault": {

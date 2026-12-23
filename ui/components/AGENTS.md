@@ -190,6 +190,8 @@ A listbox and a menu move differently, so keep them apart. The Select's highligh
 
 **The Dialog.** [`modal.ts`](./src/components/dialog/modal.ts) holds everything a modal dialog does in the page, with no framework in it, and only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
 
+**The Drawer.** [`IDrawerBase`](./src/components/drawer/headless/IDrawerBase.uf.tsx) renders `IDialogBase` with `data-side`, so everything it does in the page is the Dialog's, and a fix to one is a fix to both. It has no script of its own. The edges, the slide and the safe areas are CSS in the Drawer's recipe, and both recipes style the parts through `styleOverlayParts` in the Dialog's `createOverlayRecipes.ts`. The panel slides out after it has closed, so a test that expects it off the screen waits for its `display` to be `none`.
+
 **`Escape` inside a Dialog.** The Dialog listens on `window`, after every other listener. An overlay that can open inside one, like a Popover, a Select or a Combobox, calls `preventDefault()` on the `Escape` that closes it. Otherwise that one press closes the Dialog too.
 
 ## When you change a component
