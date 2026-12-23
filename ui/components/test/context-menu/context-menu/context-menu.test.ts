@@ -274,6 +274,20 @@ describeTargets("context-menu/context-menu", () => {
 	);
 
 	it(
+		"context-menu/shared-items runs a checkbox item with Enter right after the right-click",
+		interactive,
+		async () => {
+			await mountScenario(ContextMenuCase, "default");
+			await frames();
+			press(byId("report"));
+			item("Show grid").focus();
+			await userEvent.keyboard("{Enter}");
+			expect(isOpen()).toBe(false);
+			await expect.poll(() => item("Show grid").getAttribute("aria-checked")).toBe("true");
+		},
+	);
+
+	it(
 		"context-menu/claims-nothing adds no role, name or aria-haspopup to its area or its things",
 		interactive,
 		async () => {

@@ -170,6 +170,16 @@ export function connectContextMenu(element: HTMLElement, area: string): void {
 			capture,
 		);
 	}
+	// A key ends the press before the menu's items hear it, so the click that `Enter` runs an item with
+	// isn't taken for the one the press ends with.
+	page.addEventListener(
+		"keydown",
+		({ key }) => {
+			// Windows repeats a held Shift, which is part of a right-click rather than a key press.
+			if (!MODIFIERS.has(key)) menu.press = undefined;
+		},
+		capture,
+	);
 	page.addEventListener("contextmenu", (event) => onContextmenu(menu, event), { signal });
 	page.addEventListener("keydown", (event) => onPageKeydown(menu, event), { signal });
 }
@@ -492,9 +502,7 @@ function onContextmenu(menu: Menu, event: MouseEvent): void {
  */
 function onPageKeydown(menu: Menu, event: KeyboardEvent): void {
 	const { key } = event;
-	// Windows repeats a held Shift, which is part of a right-click rather than a key press.
 	if (MODIFIERS.has(key)) return;
-	menu.press = undefined;
 	menu.settling = false;
 	const asks = event.shiftKey ? key === "F10" : key === "ContextMenu";
 	if (!asks || event.ctrlKey || event.altKey || event.metaKey) return;
