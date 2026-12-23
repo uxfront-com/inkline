@@ -106,12 +106,6 @@ export default function ContextMenuNested() {
 					))}
 				</ul>
 			</section>
-			<IContextMenu id="board-menu" area="board" label="Board actions">
-				<IDropdownMenuItem onSelect={() => run("Add card", "Launch")}>Add card</IDropdownMenuItem>
-				<IDropdownMenuItem onSelect={() => run("Rename board", "Launch")}>
-					Rename board
-				</IDropdownMenuItem>
-			</IContextMenu>
 			<IContextMenu
 				id="card-menu"
 				area="board-cards"
@@ -125,6 +119,12 @@ export default function ContextMenuNested() {
 				</IDropdownMenuItem>
 				<IDropdownMenuItem onSelect={() => run("Archive card", card.value)}>
 					Archive card
+				</IDropdownMenuItem>
+			</IContextMenu>
+			<IContextMenu id="board-menu" area="board" label="Board actions">
+				<IDropdownMenuItem onSelect={() => run("Add card", "Launch")}>Add card</IDropdownMenuItem>
+				<IDropdownMenuItem onSelect={() => run("Rename board", "Launch")}>
+					Rename board
 				</IDropdownMenuItem>
 			</IContextMenu>
 			<p role="status" class="_margin:0 _min-height:[1.25rem] _font-size:sm _color:text-weak">

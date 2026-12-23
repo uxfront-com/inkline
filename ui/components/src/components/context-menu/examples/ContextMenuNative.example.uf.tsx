@@ -57,7 +57,9 @@ export default function ContextMenuNative() {
 						class="_display:flex _align-items:center _gap:sm _box-sizing:[border-box] _min-height:[2.75rem] _padding-inline:[0.75rem] _padding-block:[0.25rem] _border-radius:md _font-size:sm"
 					>
 						<span class="_flex-grow:[1] _min-width:[0]">
-							<a href={`#${page.id}`}>{page.name}</a>{" "}
+							<a href={`#${page.id}`} class="_color:text _text-decoration:underline">
+								{page.name}
+							</a>{" "}
 							<span class="_color:text-weak">Select a word of this text first.</span>
 						</span>
 						<IButton
