@@ -32,6 +32,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
       "ITextareaBase",
@@ -66,6 +67,7 @@
       "ISelect",
       "ISpinner",
       "ISwitch",
+      "ITabs",
       "ITag",
       "ITagGroup",
       "ITextarea",
@@ -1040,6 +1042,52 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ITabs": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "id",
+        "label",
+        "orientation",
+        "renderLeading",
+        "renderPanel",
+        "renderTab",
+        "size",
+        "tabs",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ITabsBase": {
+      "props": [
+        "activation",
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "id",
+        "label",
+        "orientation",
+        "renderLeading",
+        "renderPanel",
+        "renderTab",
+        "size",
+        "tabs"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
       "attributes": true
     },
     "ITag": {

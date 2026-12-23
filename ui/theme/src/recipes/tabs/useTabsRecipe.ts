@@ -3,6 +3,7 @@ import { createUseRecipe } from "@styleframe/theme";
 import {
 	TABS_MARK_SIZE,
 	tabsColors,
+	onLight,
 	tabsPalettes,
 	tabsSizes,
 	tabsSizeValues,
@@ -113,26 +114,25 @@ export const useTabsRecipe = createUseRecipe(
 			? "@color.focus"
 			: "@color.primary";
 
-		const neutral = tabsPalettes.find(({ color }) => color === "neutral")!.light;
 		const defaults: Record<string, string> = {
 			...sizeTokens("md"),
 			"list.padding": "0rem",
 			"list.radius": "0rem",
 			"list.background": "transparent",
-			"list.border-color": neutral.line,
+			"list.border-color": onLight.line,
 			// Vertical tabs: how wide the list starts, and the least room its panel needs beside it.
 			"list.width": "12rem",
 			"panel.min-width": "18rem",
 			"panel.radius": "0.25rem",
 			"tab.radius": "0rem",
-			"tab.color": neutral.text,
+			"tab.color": onLight.text,
 			"tab.hover.background": "transparent",
-			"tab.open.color": neutral.open,
+			"tab.open.color": onLight.open,
 			"tab.open.background": "transparent",
 			"tab.open.box-shadow": "none",
 			"tab.disabled.opacity": "0.5",
 			"mark.size": TABS_MARK_SIZE,
-			"mark.color": neutral.open,
+			"mark.color": onLight.open,
 		};
 		const tokens = Object.fromEntries(
 			Object.entries(defaults).map(([name, value]) => [

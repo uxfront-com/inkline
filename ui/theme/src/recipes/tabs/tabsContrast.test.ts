@@ -60,10 +60,14 @@ describe("tabs contrast", () => {
 	/** The `--tabs--` tokens the rule at `selector` sets, by their CSS names, or none. */
 	function setBy(selector: string): Record<string, string> {
 		const start = css.indexOf(`\n${selector} {`);
-		if (start === -1) return {};
+		if (start === -1) {
+			return {};
+		}
 		const block = css.slice(start, css.indexOf("\n}", start));
 		return Object.fromEntries(
-			[...block.matchAll(/--tabs--([a-z-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]),
+			[...block.matchAll(/--tabs--([a-z-]+): ([^;]+);/g)].map(
+				([, name = "", value = ""]) => [name, value] as const,
+			),
 		);
 	}
 
@@ -131,14 +135,15 @@ describe("tabs contrast", () => {
 			(css[theme === "dark" ? `&:dark${state}` : `&${state}`] ?? {}) as Slot;
 		const tab = slot(trigger);
 		const own = theme === "dark" ? at(tab, "") : tab;
+		const fillOf = (part: Slot) => (part.background as string | undefined) ?? "transparent";
 		const bar = theme === "dark" ? at(slot(list), "") : slot(list);
 		const selected = at(tab, ":aria-selected");
 		return {
-			track: String(bar.background ?? "transparent"),
+			track: fillOf(bar),
 			closed: String(own.color),
 			open: String(selected.color),
-			openFill: String(selected.background ?? "transparent"),
-			hoverFill: String(at(tab, ":hover").background ?? "transparent"),
+			openFill: fillOf(selected),
+			hoverFill: fillOf(at(tab, ":hover")),
 			// The rule in `line`, and `currentColor` in the others.
 			mark: String(selected.borderBottomColor ?? selected.color),
 		};

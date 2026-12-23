@@ -105,7 +105,11 @@ export default function TabsCase({ scenario = "default" }: TabsCaseProps) {
 		(next) => emit("valueChange", next),
 	);
 	const tabs = ref<Array<TabItem>>(
-		scenario === "late" ? [] : scenario === "disabled" ? [TABS[2]!] : [...TABS],
+		scenario === "late"
+			? []
+			: scenario === "disabled"
+				? TABS.filter((tab) => tab.disabled)
+				: [...TABS],
 	);
 	const accounts = ["default", "picked", "vertical", "manual", "disabled", "driven", "late"];
 

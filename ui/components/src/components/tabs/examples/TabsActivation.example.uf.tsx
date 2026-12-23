@@ -51,7 +51,7 @@ export default function TabsActivation() {
 		<ITabs id="visits" label="Visits" tabs={tabs} activation="manual" v-model:value={period.value}>
 			{{
 				panel: (scope) =>
-					loaded.value.includes(scope.tab.value) ? (
+					loaded.value.some((value) => value === scope.tab.value) ? (
 						<p class="_margin:[0]">{visits[scope.tab.value]}</p>
 					) : (
 						<p class="_display:flex _align-items:center _gap:xs _margin:[0]">

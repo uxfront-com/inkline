@@ -7,7 +7,7 @@ export const tabsSizes = ["sm", "md", "lg"] as const;
 export type TabsSize = (typeof tabsSizes)[number];
 
 /** The colors of a set of tabs on a light surface, and on a dark one. */
-const onLight = {
+export const onLight = {
 	/** A closed tab's text. */
 	text: "@color.gray-600",
 	/** The open tab's text and its mark, and the text of a tab under the pointer. */

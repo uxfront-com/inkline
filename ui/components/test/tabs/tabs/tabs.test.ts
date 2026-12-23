@@ -31,7 +31,9 @@ const SCREEN = { width: 1280, height: 800 };
 async function resize(width: number) {
 	await page.viewport(width, SCREEN.height);
 	await vi.waitFor(() => {
-		if (window.innerWidth !== width) throw new Error(`still ${window.innerWidth}px wide`);
+		if (window.innerWidth !== width) {
+			throw new Error(`still ${window.innerWidth}px wide`);
+		}
 	});
 }
 const { pathname, search } = location;
@@ -60,7 +62,7 @@ const rootOf = (view: Page, index = 0) => listOf(view, index).parentElement!;
 const tabsOf = (view: Page, index = 0) => [
 	...listOf(view, index).querySelectorAll<HTMLElement>('[role="tab"]'),
 ];
-const textOf = (element: Element) => element.textContent!.replaceAll(/\s+/g, " ").trim();
+const textOf = (element: Element) => element.textContent.replaceAll(/\s+/g, " ").trim();
 const tab = (view: Page, name: string) =>
 	[...view.container.querySelectorAll<HTMLElement>('[role="tab"]')].find(
 		(element) => textOf(element) === name,
@@ -548,9 +550,7 @@ describeTargets("tabs/tabs", () => {
 		const typed = field(view, "profile");
 		await userEvent.type(typed, "Ada");
 		await userEvent.click(tab(view, "Billing"));
-		await expect
-			.poll(() => typed.checkVisibility({ contentVisibilityAuto: true } as object))
-			.toBe(false);
+		await expect.poll(() => typed.checkVisibility({ contentVisibilityAuto: true })).toBe(false);
 		expect(typed.isConnected).toBe(true);
 		await userEvent.click(tab(view, "Profile"));
 		await opens(view, "Profile");
@@ -674,7 +674,9 @@ describeTargets("tabs/tabs", () => {
 			"#account-security",
 		]);
 		expect(textOf(panel(view, "security"))).toContain("Security settings");
-		if (currentTarget() !== "astro") return;
+		if (currentTarget() !== "astro") {
+			return;
+		}
 
 		// Astro's markup is what every target's server sends.
 		expect(view.container.querySelector("[hidden]")).toBeNull();
@@ -901,7 +903,9 @@ describeTargets("tabs/tabs", () => {
 				const mark = getComputedStyle(element, "::after");
 				const isOpen = element.getAttribute("aria-selected") === "true";
 				expect(mark.content).toBe(isOpen ? '""' : "none");
-				if (isOpen) expect(mark[edge]).toBe("2px");
+				if (isOpen) {
+					expect(mark[edge]).toBe("2px");
+				}
 			}
 			await view.unmount();
 		}
