@@ -1,6 +1,7 @@
 {
   "entries": {
     ".": [
+      "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -41,6 +42,7 @@
       "ITooltipBase"
     ],
     "./styled": [
+      "IAvatar",
       "IBadge",
       "IButton",
       "ICard",
@@ -73,6 +75,44 @@
     ]
   },
   "components": {
+    "IAvatar": {
+      "props": [
+        "alt",
+        "class",
+        "color",
+        "initials",
+        "loading",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "props": [
+        "alt",
+        "class",
+        "initials",
+        "loading",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
         "class",

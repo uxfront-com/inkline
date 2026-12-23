@@ -1,6 +1,9 @@
 {
   "entries": {
     ".": [
+      "IAvatarBase",
+      "IAvatarBaseIcon",
+      "IAvatarBaseImage",
       "IBadgeBase",
       "IButtonBase",
       "IButtonBaseLeading",
@@ -88,6 +91,9 @@
       "toast"
     ],
     "./styled": [
+      "IAvatar",
+      "IAvatarIcon",
+      "IAvatarImage",
       "IBadge",
       "IButton",
       "IButtonLeading",
@@ -157,6 +163,54 @@
     ]
   },
   "components": {
+    "IAvatar": {
+      "selectors": [
+        "uf-i-avatar"
+      ],
+      "props": [
+        "alt",
+        "class",
+        "color",
+        "initials",
+        "loading",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "selectors": [
+        "uf-i-avatar-base"
+      ],
+      "props": [
+        "alt",
+        "class",
+        "initials",
+        "loading",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "selectors": [
         "uf-i-badge"
@@ -1654,6 +1708,26 @@
     }
   },
   "directives": {
+    "IAvatarBaseIcon": {
+      "selectors": [
+        "ng-template[ufIAvatarBaseIcon]"
+      ]
+    },
+    "IAvatarBaseImage": {
+      "selectors": [
+        "ng-template[ufIAvatarBaseImage]"
+      ]
+    },
+    "IAvatarIcon": {
+      "selectors": [
+        "ng-template[ufIAvatarIcon]"
+      ]
+    },
+    "IAvatarImage": {
+      "selectors": [
+        "ng-template[ufIAvatarImage]"
+      ]
+    },
     "IButtonBaseLeading": {
       "selectors": [
         "ng-template[ufIButtonBaseLeading]"
