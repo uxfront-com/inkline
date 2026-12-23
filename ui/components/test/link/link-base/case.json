@@ -1,0 +1,10 @@
+{
+	"description": "The headless link, with no recipe: a link with the page's own class and id, one with its text and both icons slotted, one in a new tab, one with no address, and one with a variant and a color.",
+	"ssr": {
+		"link": { "props": { "scenario": "link" } },
+		"icons": { "props": { "scenario": "icons" } },
+		"new-tab": { "props": { "scenario": "new-tab" } },
+		"placeholder": { "props": { "scenario": "placeholder" } },
+		"mirrored": { "props": { "scenario": "mirrored" } }
+	}
+}

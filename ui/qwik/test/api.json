@@ -26,6 +26,7 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPopoverBase",
@@ -71,6 +72,7 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IOtpInput",
       "IPopover",
       "IProgress",
@@ -977,6 +979,40 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILink": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
       ],
       "models": [],
       "events": [],

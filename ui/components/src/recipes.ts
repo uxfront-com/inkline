@@ -23,6 +23,7 @@ export type InputActionsRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" 
 export type InputPrefixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type InputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean };
 export type InputSuffixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type LinkRecipeProps = { variant?: "inline" | "standalone"; color?: "primary" | "neutral" };
 export type OtpCellRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "sm" | "md" | "lg"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean };
 export type OtpInputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "sm" | "md" | "lg" };
 export type OtpRecipeProps = { size?: "sm" | "md" | "lg" };

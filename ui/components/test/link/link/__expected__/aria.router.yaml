@@ -1,0 +1,3 @@
+- button "Before"
+- link "Settings":
+  - /url: "#settings"

@@ -1,0 +1,6 @@
+- button "Before"
+- navigation "Account":
+  - link "Profile":
+    - /url: "#profile"
+  - link "Billing":
+    - /url: "#billing"
