@@ -396,7 +396,7 @@ describe("the sitemap", () => {
 		// and the 25 recipe pages: the index and Chat Message under all seven, and the 23
 		// with Vue and React examples only under those two, since the other copies are
 		// noindex.
-		expect(locs).toHaveLength(775);
+		expect(locs).toHaveLength(796);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -405,7 +405,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(775);
+		expect(urls).toHaveLength(796);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -545,6 +545,7 @@ describe("the playground's note", () => {
 		"avatar",
 		"badge",
 		"accordion",
+		"link",
 	];
 	const notes = (html: string) =>
 		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
