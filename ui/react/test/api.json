@@ -15,6 +15,7 @@
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
       "IDialogBase",
+      "IDrawerBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -68,6 +69,7 @@
       "ICombobox",
       "ICommandPalette",
       "IDialog",
+      "IDrawer",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuGroup",
@@ -719,6 +721,47 @@
         "id",
         "open",
         "role",
+        "size",
+        "title"
+      ],
+      "models": [],
+      "events": [
+        "onClose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "props": [
+        "actions",
+        "children",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "title",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "onClose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "props": [
+        "actions",
+        "children",
+        "close",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "title"
       ],

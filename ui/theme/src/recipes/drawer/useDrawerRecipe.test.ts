@@ -1,10 +1,12 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
+import type { AtRule, Selector } from "@styleframe/core";
+import { useDarkModifier, useDesignTokensPreset } from "@styleframe/theme";
 
 import { useDrawerRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
+	useDesignTokensPreset(s);
 	for (const name of [
 		"position",
 		"zIndex",
@@ -30,6 +32,10 @@ function createInstance() {
 		"borderBottomWidth",
 		"background",
 		"color",
+		"insetInlineStart",
+		"insetInlineEnd",
+		"borderInlineStartWidth",
+		"borderInlineEndWidth",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
@@ -92,11 +98,38 @@ describe("useDrawerRecipe", () => {
 			expect(recipe.variants!.size).toEqual({ sm: {}, md: {}, lg: {} });
 		});
 
-		it("should have all four sides", () => {
+		it("should have all six sides", () => {
 			const s = createInstance();
 			const recipe = useDrawerRecipe(s);
 
-			expect(Object.keys(recipe.variants!.side)).toEqual(["left", "right", "top", "bottom"]);
+			expect(Object.keys(recipe.variants!.side)).toEqual([
+				"left",
+				"right",
+				"top",
+				"bottom",
+				"start",
+				"end",
+			]);
+		});
+
+		it("should anchor the start and the end by their logical inset", () => {
+			const s = createInstance();
+			const { side } = useDrawerRecipe(s).variants!;
+
+			expect(side.start).toEqual({
+				top: "0",
+				bottom: "0",
+				insetInlineStart: "0",
+				maxWidth: "100vw",
+				borderInlineEndWidth: "@border-width.thin",
+			});
+			expect(side.end).toEqual({
+				top: "0",
+				bottom: "0",
+				insetInlineEnd: "0",
+				maxWidth: "100vw",
+				borderInlineStartWidth: "@border-width.thin",
+			});
 		});
 
 		it("should anchor the right side with a left border", () => {
@@ -139,11 +172,11 @@ describe("useDrawerRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 9 surface + 6 left/right width = 15 compounds", () => {
+		it("should have 9 surface + 12 left/right/start/end width = 21 compounds", () => {
 			const s = createInstance();
 			const recipe = useDrawerRecipe(s);
 
-			expect(recipe.compoundVariants).toHaveLength(15);
+			expect(recipe.compoundVariants).toHaveLength(21);
 		});
 
 		it("should paint the neutral solid surface with adaptive dark mode", () => {
@@ -200,6 +233,71 @@ describe("useDrawerRecipe", () => {
 			// header/footer keep their natural height
 			expect(findSelector(s, ".drawer-header")).toBeDefined();
 			expect(findSelector(s, ".drawer-footer")).toBeDefined();
+		});
+	});
+
+	describe("on a native dialog", () => {
+		const rules = () => {
+			const s = createInstance();
+			useDrawerRecipe(s);
+			return s.root.children.filter((child): child is Selector => child.type === "selector");
+		};
+
+		it("scopes everything but the class's own parts to a <dialog>", () => {
+			const queries = rules().map((rule) => rule.query);
+			const own = queries.filter((query) => !query.includes("dialog.drawer"));
+
+			expect(own).toEqual([".drawer-body", ".drawer-header", ".drawer-footer"]);
+			expect(queries.length).toBeGreaterThan(own.length);
+		});
+
+		it("drawer/edges mirrors with no :dir(), which a build can rewrite into languages", () => {
+			expect(rules().filter((rule) => rule.query.includes(":dir("))).toEqual([]);
+		});
+
+		it("drawer/safe-areas pads each side by what a phone covers there", () => {
+			const padding = (side: string) => {
+				const own = rules().find((rule) => rule.query === `dialog.drawer[data-side="${side}"]`)!;
+				return Object.fromEntries(
+					Object.entries(own.declarations)
+						.filter(([name]) => name.startsWith("padding"))
+						.map(([name, value]) => [name, JSON.stringify(value).match(/safe-area-inset-\w+/g)]),
+				);
+			};
+			const [top, bottom] = [["safe-area-inset-top"], ["safe-area-inset-bottom"]];
+			const [left, right] = [["safe-area-inset-left"], ["safe-area-inset-right"]];
+			const inline = [...left, ...right];
+			const beside = {
+				paddingTop: top,
+				paddingBottom: bottom,
+				paddingInlineStart: inline,
+				paddingInlineEnd: inline,
+			};
+
+			expect(padding("start")).toEqual(beside);
+			expect(padding("end")).toEqual(beside);
+			expect(padding("top")).toEqual({ paddingTop: top, paddingLeft: left, paddingRight: right });
+			expect(padding("bottom")).toEqual({
+				paddingBottom: bottom,
+				paddingLeft: left,
+				paddingRight: right,
+			});
+		});
+
+		it("drawer/reduced-motion sets every transition inside no-preference", () => {
+			const moving = rules().filter((rule) =>
+				Object.keys(rule.declarations).some((name) => name.startsWith("transition")),
+			);
+			const allowed = rules()
+				.flatMap((rule) => rule.children)
+				.filter((child): child is AtRule => child.type === "at-rule")
+				.filter((child) => "transition" in child.declarations);
+
+			expect(moving).toEqual([]);
+			expect(allowed).toHaveLength(2);
+			for (const { identifier, rule } of allowed) {
+				expect(`@${identifier} ${rule}`).toBe("@media (prefers-reduced-motion: no-preference)");
+			}
 		});
 	});
 

@@ -1,20 +1,10 @@
 import { createUseRecipe } from "@styleframe/theme";
 
-import { backdropColor, overlaySurfaceCompoundVariants } from "./createOverlayRecipes";
-
-/** The padding of the dialog's parts at each size, as the header, body and footer recipes have it. */
-const partPaddings = {
-	sm: { block: "calc(@spacing * 0.5)", inline: "calc(@spacing * 0.75)" },
-	md: { block: "calc(@spacing * 0.75)", inline: "@spacing" },
-	lg: { block: "@spacing", inline: "calc(@spacing * 1.25)" },
-};
-
-/** The selector of a dialog's three parts, from the dialog's own. */
-function parts(dialog: string): string {
-	return ["header", "body", "actions"]
-		.map((part) => `${dialog} > [data-slot="${part}"]`)
-		.join(", ");
-}
+import {
+	backdropColor,
+	overlaySurfaceCompoundVariants,
+	styleOverlayParts,
+} from "./createOverlayRecipes";
 
 /**
  * Dialog container recipe, for a native `<dialog>` opened with `showModal()`.
@@ -151,65 +141,6 @@ export const useDialogRecipe = createUseRecipe(
 			},
 		});
 
-		// The title and the close button share the first row, and the description
-		// runs under both.
-		selector('.dialog > [data-slot="header"]', {
-			display: "grid",
-			gridTemplateColumns: "minmax(0, 1fr) auto",
-			alignItems: "start",
-			columnGap: "calc(@spacing * 0.75)",
-			rowGap: "calc(@spacing * 0.25)",
-			flexShrink: "0",
-		});
-		selector('.dialog > [data-slot="header"] > [data-slot="title"]', {
-			margin: "0",
-			fontSize: "@font-size.lg",
-			fontWeight: "@font-weight.semibold",
-			lineHeight: "@line-height.normal",
-		});
-		// Centered on the title's first line, with its icon at the edge of the content.
-		// It's not a child selector, since Angular puts a host element around it.
-		selector('.dialog > [data-slot="header"] [data-slot="close"]', {
-			marginBlock: "calc(@spacing * -0.1875)",
-			marginInlineEnd: "calc(@spacing * -0.5)",
-		});
-		selector('.dialog > [data-slot="header"] > [data-slot="description"]', {
-			gridColumn: "1 / -1",
-			margin: "0",
-			fontSize: "@font-size.sm",
-		});
-		// The line above each part takes the panel's own border color, so it's
-		// transparent where the panel's is.
-		selector('.dialog > [data-slot="body"]', {
-			flex: "1 1 auto",
-			minHeight: "0",
-			overflowY: "auto",
-			borderBlockStart: "@border-width.thin @border-style.solid",
-			borderBlockStartColor: "inherit",
-		});
-		// The actions wrap onto a new row on a narrow screen.
-		selector('.dialog > [data-slot="actions"]', {
-			display: "flex",
-			flexWrap: "wrap",
-			alignItems: "center",
-			justifyContent: "flex-end",
-			gap: "calc(@spacing * 0.75)",
-			flexShrink: "0",
-			borderBlockStart: "@border-width.thin @border-style.solid",
-			borderBlockStartColor: "inherit",
-		});
-		// A `<form method="dialog">` around the actions lays them out as if it
-		// weren't there.
-		selector('.dialog > [data-slot="actions"] > form', {
-			display: "contents",
-		});
-
-		for (const [size, { block, inline }] of Object.entries(partPaddings)) {
-			// `md` is the default, for a dialog with no `data-size`.
-			selector(parts(size === "md" ? ".dialog" : `.dialog[data-size="${size}"]`), {
-				paddingBlock: block,
-				paddingInline: inline,
-			});
-		}
+		styleOverlayParts(s, ".dialog");
 	},
 );
