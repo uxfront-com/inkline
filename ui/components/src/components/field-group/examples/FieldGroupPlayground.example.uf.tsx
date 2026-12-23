@@ -16,6 +16,7 @@ const currencies = [
  * A currency, an amount and the button that converts it, joined and named "Convert money". It's a
  * column on a phone and a row from there up.
  *
+ * @requires interactivity
  * @category Components/Forms/Field Group
  */
 export default function FieldGroupPlayground() {
@@ -24,6 +25,7 @@ export default function FieldGroupPlayground() {
 	return (
 		<IFieldGroup label="Convert money" orientation="responsive">
 			<ISelect
+				name="currency"
 				ariaLabel="Currency to convert from"
 				options={currencies}
 				v-model:value={currency.value}

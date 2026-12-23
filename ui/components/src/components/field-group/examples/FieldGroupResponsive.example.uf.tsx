@@ -16,6 +16,7 @@ const currencies = [
  * Four controls with long German labels. Under `40rem` they're a column, so all four stay on screen on
  * a phone, and from there up they're a row.
  *
+ * @requires interactivity
  * @category Components/Forms/Field Group
  */
 export default function FieldGroupResponsive() {
@@ -23,7 +24,12 @@ export default function FieldGroupResponsive() {
 	const amount = ref("100");
 	return (
 		<IFieldGroup label="Geld umrechnen" orientation="responsive" lang="de">
-			<ISelect ariaLabel="Ausgangswährung" options={currencies} v-model:value={currency.value} />
+			<ISelect
+				name="currency"
+				ariaLabel="Ausgangswährung"
+				options={currencies}
+				v-model:value={currency.value}
+			/>
 			<IInput ariaLabel="Umzurechnender Betrag" inputmode="decimal" v-model:value={amount.value} />
 			<IButton label="Gebühren anzeigen" variant="outline" />
 			<IButton label="Betrag umrechnen" color="primary" />

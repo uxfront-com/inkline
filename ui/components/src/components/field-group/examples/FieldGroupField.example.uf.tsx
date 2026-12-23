@@ -17,6 +17,7 @@ const currencies = [
  * A Field around a group, with a hint, and with an error. The Field's label, hint and error belong to
  * the amount, the group's main control, and the other controls name themselves.
  *
+ * @requires interactivity
  * @category Components/Forms/Field Group
  */
 export default function FieldGroupField() {
@@ -30,6 +31,7 @@ export default function FieldGroupField() {
 					default: (control) => (
 						<IFieldGroup label="Convert money" orientation="responsive">
 							<ISelect
+								name="price-currency"
 								ariaLabel="Currency to convert from"
 								options={currencies}
 								v-model:value={currency.value}
@@ -59,6 +61,7 @@ export default function FieldGroupField() {
 					default: (control) => (
 						<IFieldGroup label="Convert money" orientation="responsive">
 							<ISelect
+								name="limit-currency"
 								ariaLabel="Currency to convert from"
 								options={currencies}
 								v-model:value={currency.value}

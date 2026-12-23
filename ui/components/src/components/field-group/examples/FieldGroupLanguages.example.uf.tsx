@@ -14,6 +14,7 @@ const currencies = [
 /**
  * Arabic, right to left. The row starts on the right, and its corners and borders follow.
  *
+ * @requires interactivity
  * @category Components/Forms/Field Group
  */
 export default function FieldGroupLanguages() {
@@ -21,7 +22,12 @@ export default function FieldGroupLanguages() {
 	const amount = ref("100");
 	return (
 		<IFieldGroup label="تحويل الأموال" orientation="responsive" lang="ar" dir="rtl">
-			<ISelect ariaLabel="العملة" options={currencies} v-model:value={currency.value} />
+			<ISelect
+				name="currency"
+				ariaLabel="العملة"
+				options={currencies}
+				v-model:value={currency.value}
+			/>
 			<IInput ariaLabel="المبلغ" inputmode="decimal" v-model:value={amount.value} />
 			<IButton label="تحويل" color="primary" />
 		</IFieldGroup>
