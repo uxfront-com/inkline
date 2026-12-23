@@ -1,0 +1,16 @@
+{
+	"description": "The headless Accordion: its markup with no recipe, each heading level, a group that opens one at a time, a heading of the page's own, a bound section, a section on its own and one with no heading.",
+	"ssr": {
+		"default": { "props": {} },
+		"level2": { "props": { "headingLevel": 2 } },
+		"level4": { "props": { "headingLevel": 4 } },
+		"level5": { "props": { "headingLevel": 5 } },
+		"level6": { "props": { "headingLevel": 6 } },
+		"group": { "props": { "scenario": "group" } },
+		"content": { "props": { "scenario": "content" } },
+		"root": { "props": { "scenario": "root" } },
+		"bound": { "props": { "scenario": "bound" } },
+		"kept": { "props": { "scenario": "kept" } },
+		"alone": { "props": { "scenario": "alone" } }
+	}
+}

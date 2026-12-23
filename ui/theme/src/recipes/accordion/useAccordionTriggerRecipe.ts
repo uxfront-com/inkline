@@ -32,7 +32,7 @@ export const useAccordionTriggerRecipe = createUseRecipe(
 			paddingRight: "@1",
 			gap: "@0.75",
 			cursor: "pointer",
-			textAlign: "left",
+			textAlign: "start",
 			transitionProperty: "color, background-color",
 			transitionTimingFunction: "@easing.ease-in-out",
 			transitionDuration: "150ms",
