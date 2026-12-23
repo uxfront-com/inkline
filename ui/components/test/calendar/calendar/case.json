@@ -1,0 +1,93 @@
+{
+	"description": "The styled Calendar: a date, a range over two months, with unavailable days, limits and selects, named by a heading, with attributes and icons of its own, in each variant and size, in Persian and in Arabic, read-only, disabled, and with no month, which the server can't know.",
+	"ssr": {
+		"date": {
+			"props": {
+				"start": "2026-12-23",
+				"today": "2026-12-21"
+			}
+		},
+		"range": {
+			"props": {
+				"range": true,
+				"months": 2,
+				"startRange": {
+					"start": "2026-12-23",
+					"end": "2027-01-05"
+				},
+				"today": "2026-12-21"
+			}
+		},
+		"blocked": {
+			"props": {
+				"today": "2026-12-21",
+				"min": "2026-12-05",
+				"max": "2027-03-10",
+				"caption": "select",
+				"unavailable": [
+					{
+						"weekdays": [7],
+						"reason": "Closed on Sundays"
+					},
+					{
+						"start": "2026-12-12",
+						"reason": "Fully booked",
+						"booked": true
+					}
+				]
+			}
+		},
+		"heading": {
+			"props": {
+				"scenario": "heading",
+				"today": "2026-12-21"
+			}
+		},
+		"custom": {
+			"props": {
+				"scenario": "custom",
+				"today": "2026-12-21"
+			}
+		},
+		"looks": {
+			"props": {
+				"scenario": "looks",
+				"today": "2026-12-21"
+			}
+		},
+		"persian": {
+			"props": {
+				"today": "2026-12-21",
+				"locale": "fa-IR",
+				"dir": "rtl"
+			}
+		},
+		"arabic": {
+			"props": {
+				"today": "2026-12-21",
+				"locale": "ar-EG",
+				"dir": "rtl"
+			}
+		},
+		"readonly": {
+			"props": {
+				"today": "2026-12-21",
+				"start": "2026-12-23",
+				"readonly": true
+			}
+		},
+		"disabled": {
+			"props": {
+				"today": "2026-12-21",
+				"disabled": true,
+				"caption": "select"
+			}
+		},
+		"unknown": {
+			"props": {
+				"months": 2,
+				"caption": "select"
+			}
+		}
+	}
+}

@@ -10,6 +10,9 @@
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
       "IButtonBaseTrailing",
+      "ICalendarBase",
+      "ICalendarBaseNext",
+      "ICalendarBasePrevious",
       "ICardBase",
       "ICardBaseActions",
       "ICardBaseDefault",
@@ -104,6 +107,9 @@
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
+      "ICalendar",
+      "ICalendarNext",
+      "ICalendarPrevious",
       "ICard",
       "ICardActions",
       "ICardDefault",
@@ -332,6 +338,73 @@
       "events": [
         "ufClick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "selectors": [
+        "uf-i-calendar"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "selectors": [
+        "uf-i-calendar-base"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
@@ -1828,6 +1901,26 @@
     "IButtonTrailing": {
       "selectors": [
         "ng-template[ufIButtonTrailing]"
+      ]
+    },
+    "ICalendarBaseNext": {
+      "selectors": [
+        "ng-template[ufICalendarBaseNext]"
+      ]
+    },
+    "ICalendarBasePrevious": {
+      "selectors": [
+        "ng-template[ufICalendarBasePrevious]"
+      ]
+    },
+    "ICalendarNext": {
+      "selectors": [
+        "ng-template[ufICalendarNext]"
+      ]
+    },
+    "ICalendarPrevious": {
+      "selectors": [
+        "ng-template[ufICalendarPrevious]"
       ]
     },
     "ICardActions": {
