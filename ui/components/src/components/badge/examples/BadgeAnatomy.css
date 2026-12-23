@@ -1,0 +1,9 @@
+/* The anatomy's badge, larger than `xl` so its parts' numbers have room, set through its tokens as a
+   class of yours would. Its padding is a pixel short of 1rem, for the border around it. A plain
+   stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.badge-anatomy {
+	--badge--height: 3rem;
+	--badge--padding: calc(1rem - 1px);
+	--badge--gap: 1rem;
+	--badge--font-size: 1.25rem;
+}

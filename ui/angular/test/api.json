@@ -2,6 +2,7 @@
   "entries": {
     ".": [
       "IBadgeBase",
+      "IBadgeBaseLeading",
       "IButtonBase",
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
@@ -89,6 +90,7 @@
     ],
     "./styled": [
       "IBadge",
+      "IBadgeLeading",
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
@@ -162,8 +164,10 @@
         "uf-i-badge"
       ],
       "props": [
+        "accessibleLabel",
         "class",
         "color",
+        "iconOnly",
         "label",
         "size",
         "style",
@@ -180,11 +184,16 @@
         "uf-i-badge-base"
       ],
       "props": [
+        "accessibleLabel",
         "class",
+        "color",
+        "iconOnly",
         "label",
+        "size",
         "style",
         "ufAttributes",
-        "ufListeners"
+        "ufListeners",
+        "variant"
       ],
       "models": [],
       "events": [],
@@ -1654,6 +1663,16 @@
     }
   },
   "directives": {
+    "IBadgeBaseLeading": {
+      "selectors": [
+        "ng-template[ufIBadgeBaseLeading]"
+      ]
+    },
+    "IBadgeLeading": {
+      "selectors": [
+        "ng-template[ufIBadgeLeading]"
+      ]
+    },
     "IButtonBaseLeading": {
       "selectors": [
         "ng-template[ufIButtonBaseLeading]"
