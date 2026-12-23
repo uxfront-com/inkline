@@ -36,7 +36,7 @@ export default function SliderAnatomy() {
 			{/* The input is invisible, so an outline shows where it is: all but the labels' line. */}
 			<span
 				aria-hidden="true"
-				class="_position:absolute _top:[3rem] _inset-inline-end:[2rem] _bottom:[calc(3rem_+_1.25rem)] _inset-inline-start:[2rem] _border-radius:sm _outline-width:[1px] _outline-style:dashed _outline-color:text-weak"
+				class="_position:absolute _top:[3rem] _inset-inline-end:[2rem] _bottom:[4.25rem] _inset-inline-start:[2rem] _border-radius:sm _outline-width:[1px] _outline-style:dashed _outline-color:text-weak"
 			/>
 			<span
 				aria-hidden="true"
