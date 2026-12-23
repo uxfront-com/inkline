@@ -55,7 +55,9 @@ const rulesFor = (element: Element) =>
  * stretch it over the box, as a set width and height would, so only the rule tells the two apart.
  */
 function sizedByLimits(root: HTMLElement): boolean {
-	const size = rulesFor(photo(root)).findLast((rule) => rule.style.width !== "")?.style;
+	const size = rulesFor(photo(root))
+		.filter((rule) => rule.style.width !== "")
+		.at(-1)?.style;
 	return size?.width === "auto" && size.minWidth === "100%";
 }
 
@@ -260,8 +262,9 @@ describeTargets("avatar/avatar", () => {
 		loose.push(root);
 		// The harness stops every animation, so only the rule has the wait.
 		const wait = () =>
-			rulesFor(slot(root, "initials")!).findLast((rule) => rule.style.animationDelay !== "")?.style
-				.animationDelay;
+			rulesFor(slot(root, "initials")!)
+				.filter((rule) => rule.style.animationDelay !== "")
+				.at(-1)?.style.animationDelay;
 		expect(wait()).toBe("0s");
 		root.append(document.createElement("img"));
 		expect(wait()).toBe("300ms");
