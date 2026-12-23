@@ -6,7 +6,7 @@ import {
 	mount,
 	mountScenario,
 } from "@unframework.dev/testing";
-import { afterEach, expect, vi } from "vitest";
+import { afterEach, expect, onTestFinished, vi } from "vitest";
 
 import TextareaCase from "./TextareaCase.uf.tsx";
 
@@ -18,6 +18,29 @@ afterEach(() => {
 
 const announcer = () => document.querySelector<HTMLElement>("[data-inkline-announcer]");
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Everything the live region says from now until the test ends, in order. Each message is taken out
+ * as it arrives, so the region is empty in every capture, however long the test takes to reach it.
+ */
+function collectAnnouncements(): Array<string> {
+	const said: Array<string> = [];
+	const observer = new MutationObserver((mutations) => {
+		for (const { target, addedNodes } of mutations) {
+			if (target !== announcer()) {
+				continue;
+			}
+			for (const message of addedNodes) {
+				said.push(message.textContent ?? "");
+				message.parentNode?.removeChild(message);
+			}
+		}
+	});
+	// The region joins the page only once a count changes, so this watches the whole page.
+	observer.observe(document.body, { childList: true, subtree: true });
+	onTestFinished(() => observer.disconnect());
+	return said;
+}
 
 describeTargets("textarea/textarea", () => {
 	it("textarea/role-and-name renders a native textarea found by its role and label", async () => {
@@ -191,11 +214,15 @@ describeTargets("textarea/textarea", () => {
 			await view.expectParity("reset");
 			const bio = view.getByRole("textbox", { name: "Bio" });
 			const notes = view.getByRole("textbox", { name: "Notes" });
-			await view.user.type(bio, " Ada, hi!");
-			await view.user.type(notes, "Hello Ada, hi!");
-			// Both counts are over the limit, so each is announced a pause after its last keystroke, as a node
-			// of its own. Waiting for both keeps the captures from racing the second timer.
-			await expect.poll(() => announcer()?.children.length, { timeout: 3000 }).toBe(2);
+			const said = collectAnnouncements();
+			// Each text goes in as one input. Typed key by key, a pause between two keys on a busy machine
+			// would announce the count so far as well.
+			await view.user.fill(bio, "Hello Ada, hi!");
+			await view.user.fill(notes, "Hello Ada, hi!");
+			// Both counts are over the limit, so each is announced once, a pause after its input.
+			await expect
+				.poll(() => said, { timeout: 3000 })
+				.toEqual(["4 characters too many", "4 characters too many"]);
 			await view.expectParity("reset-over");
 			await expect.element(bio).toHaveAttribute("aria-invalid", "true");
 			await expect.element(notes).toHaveAttribute("aria-invalid", "true");
