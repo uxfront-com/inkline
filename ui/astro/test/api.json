@@ -26,6 +26,8 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "IOtpInputBase",
+      "IOtpInputControlBase",
       "IPopoverBase",
       "IRadioBase",
       "IRadioFieldBase",
@@ -67,6 +69,7 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "IOtpInput",
       "IPopover",
       "IRadioGroup",
       "ISelect",
@@ -815,6 +818,61 @@
       "props": [
         "class",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IOtpInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "class",
+        "color",
+        "disabled",
+        "groupSize",
+        "id",
+        "length",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "value",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IOtpInputBase": {
+      "props": [
+        "class",
+        "length",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IOtpInputControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "class",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "required",
+        "style",
+        "value"
       ],
       "models": [],
       "events": [],

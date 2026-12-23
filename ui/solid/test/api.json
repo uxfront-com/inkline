@@ -26,6 +26,8 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "IOtpInputBase",
+      "IOtpInputControlBase",
       "IPopoverBase",
       "IRadioBase",
       "IRadioFieldBase",
@@ -68,6 +70,7 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "IOtpInput",
       "IPopover",
       "IRadioGroup",
       "ISelect",
@@ -958,6 +961,74 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IOtpInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "color",
+        "disabled",
+        "groupSize",
+        "id",
+        "length",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onBlur",
+        "onComplete",
+        "onFocus",
+        "onInput",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IOtpInputBase": {
+      "props": [
+        "children",
+        "length",
+        "style"
+      ],
+      "models": [],
+      "events": [
+        "onComplete"
+      ],
+      "attributes": true
+    },
+    "IOtpInputControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "required",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onBlur",
+        "onFocus",
+        "onInput",
+        "onValueChange"
+      ],
       "attributes": true
     },
     "IPopover": {

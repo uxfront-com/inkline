@@ -164,6 +164,16 @@ Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta
 
 A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
 
+## A code that's cleaned as it goes in
+
+[`src/components/otp-input/code.ts`](./src/components/otp-input/code.ts) holds what an OTP Input's field does with each edit, for the headless pair. `IOtpInputBase` calls `connectCode` with its root, and `IOtpInputControlBase` calls `settleCode` with the value as it mounts and as it changes. Three things in it look odd, and a target breaks without each:
+
+- **It listens on the root, in the capture phase,** so the `input` a framework hears already holds the clean code. When it changes what's typed, it stops that event and fires another, since Qwik reads the field first.
+- **It writes with the setter on `HTMLInputElement.prototype`,** since React replaces the one on the element and hears nothing set through it.
+- **`settleCode` skips a value people have just typed.** Qwik's watcher runs in the middle of an edit, and writing the value back there loses the caret and `complete`.
+
+Its tests are in [`test/otp-input/otp-input-code/`](./test/otp-input/otp-input-code/).
+
 ## What overlays and live regions share
 
 **The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results and a Tag Group that loses a tag all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
