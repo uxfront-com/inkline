@@ -29,7 +29,8 @@ interface SliderCommit {
 //
 // `low` and `high` hold what the inputs show, on the scale and with the gap kept. A slider with one value
 // has it in `high`. They're copies, since the page's own values may be off the scale, and those only
-// change once people move a thumb, which then writes both ends.
+// change once people move a thumb, which then writes both ends. After each move they go back to what the
+// page holds.
 //
 // The drawing follows `--slider--start` and `--slider--end`, from 0 to 1, so it takes a stylesheet: the
 // styled Slider has one. Each attribute the Slider doesn't declare lands on the root.
@@ -86,28 +87,27 @@ export default function ISliderBase({
 		}),
 	);
 
+	// Counts what people do, so the watcher below runs even when the page's values end up where they were.
+	const moves = ref(0);
+	// The page has the last word: whatever it holds once it has taken a change, capped it or left it is what
+	// shows. After the DOM has its new scale, since a native input cuts a value down to the scale it has.
 	watch(
-		() => settleStart(start.value, minGap, { min, max, step }),
+		() => ({
+			moves: moves.value,
+			low: settleStart(start.value, minGap, { min, max, step }),
+			high: settleLast(
+				range,
+				{ value: value.value, start: start.value, end: end.value },
+				minGap,
+				{ min, max, step },
+			),
+		}),
 		(next) => {
-			if (next !== low.value) low.value = next;
+			if (next.low !== low.value) low.value = next.low;
+			if (next.high !== high.value) high.value = next.high;
+			if (element) holdSlider(element, range ? [next.low, next.high] : [next.high]);
 		},
-	);
-	watch(
-		() =>
-			settleLast(range, { value: value.value, start: start.value, end: end.value }, minGap, {
-				min,
-				max,
-				step,
-			}),
-		(next) => {
-			if (next !== high.value) high.value = next;
-		},
-	);
-	watch(
-		() => [low.value, high.value],
-		() => {
-			if (element) holdSlider(element, range ? [low.value, high.value] : [high.value]);
-		},
+		{ flush: "post" },
 	);
 
 	onMounted(() => {
@@ -187,6 +187,7 @@ export default function ISliderBase({
 						const values = [low.value, high.value] as const;
 						start.value = values[0];
 						end.value = values[1];
+						moves.value += 1;
 					}}
 				/>
 			) : null}
@@ -215,6 +216,7 @@ export default function ISliderBase({
 					} else {
 						value.value = high.value;
 					}
+					moves.value += 1;
 				}}
 			/>
 			{slots.parts?.() ?? (

@@ -21,6 +21,8 @@ interface SliderState {
 	held: Array<number>;
 	/** The input that has moved, until its `change`. */
 	moved: HTMLInputElement | undefined;
+	/** Whether a change has ended and the page hasn't had its say yet. */
+	ending: boolean;
 	/** Whether a reset is putting the first values back, which is no change of anyone's. */
 	resetting: boolean;
 }
@@ -58,7 +60,7 @@ function keepApart(root: HTMLElement, moved: HTMLInputElement): void {
 export function connectSlider(root: HTMLElement, first: Array<number>): void {
 	const controller = new AbortController();
 	const { signal } = controller;
-	const state: SliderState = { controller, held: first, moved: undefined, resetting: false };
+	const state: SliderState = { controller, held: first, moved: undefined, ending: false, resetting: false };
 	sliders.set(root, state);
 
 	// On the window, before any framework's own listener, Qwik's on the document included, so neither
@@ -79,14 +81,22 @@ export function connectSlider(root: HTMLElement, first: Array<number>): void {
 		(event) => {
 			if (!inputsOf(root).includes(event.target as HTMLInputElement)) return;
 			state.moved = undefined;
-			const before = state.held;
-			const now = valuesOf(root);
-			state.held = now;
-			// A thumb held at the other one ends where it started, so there's nothing to save.
-			if (now.every((value, index) => value === before[index])) return;
-			const [start = 0, end = start] = now;
-			const detail: SliderChange = { value: end, start, end };
-			root.dispatchEvent(new CustomEvent(COMMIT_EVENT, { detail }));
+			if (state.ending) return;
+			state.ending = true;
+			// The keyboard's `change` comes in the same breath as its `input`, so the page gets to cap or
+			// refuse the change first, and `commit` reports what it holds.
+			setTimeout(() => {
+				state.ending = false;
+				if (signal.aborted) return;
+				const before = state.held;
+				const now = valuesOf(root);
+				state.held = now;
+				// A thumb held at the other one ends where it started, so there's nothing to save.
+				if (now.every((value, index) => value === before[index])) return;
+				const [start = 0, end = start] = now;
+				const detail: SliderChange = { value: end, start, end };
+				root.dispatchEvent(new CustomEvent(COMMIT_EVENT, { detail }));
+			});
 		},
 		{ signal },
 	);
@@ -148,17 +158,21 @@ export function connectSlider(root: HTMLElement, first: Array<number>): void {
 				for (const input of inputs) fire(input, "input");
 				state.resetting = false;
 				state.moved = undefined;
-				state.held = first;
 			});
 		},
 		{ signal, capture: true },
 	);
 }
 
-/** Notes the values the page has set, so the next change is compared with them. */
+/** Shows the values the page holds, and compares the next change with them. */
 export function holdSlider(root: HTMLElement, values: Array<number>): void {
 	const state = sliders.get(root);
-	if (state && !state.moved) state.held = values;
+	for (const [index, input] of inputsOf(root).entries()) {
+		const value = values[index];
+		// Through React's setter, unlike `write`, or a later drag to the same place would look like no change.
+		if (value !== undefined && input.valueAsNumber !== value) input.value = String(value);
+	}
+	if (state && !state.moved && !state.ending) state.held = values;
 }
 
 export function disconnectSlider(root: HTMLElement): void {
