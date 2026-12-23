@@ -47,12 +47,9 @@ function shown(root: HTMLElement): Array<string> {
  * stretch it over the box, as a set width and height would, so only the rule tells the two apart.
  */
 function sizedByLimits(root: HTMLElement): boolean {
-	const sizes = [...(sheet as HTMLStyleElement).sheet!.cssRules].filter(
-		(rule): rule is CSSStyleRule =>
-			rule instanceof CSSStyleRule &&
-			photo(root).matches(rule.selectorText) &&
-			rule.style.width !== "",
-	);
+	const sizes = [...(sheet as HTMLStyleElement).sheet!.cssRules]
+		.filter((rule): rule is CSSStyleRule => "selectorText" in rule)
+		.filter((rule) => photo(root).matches(rule.selectorText) && rule.style.width !== "");
 	return sizes.at(-1)?.style.width === "auto" && sizes.at(-1)?.style.minWidth === "100%";
 }
 
@@ -60,21 +57,27 @@ function sizedByLimits(root: HTMLElement): boolean {
 async function finished(attributes: Record<string, string>): Promise<HTMLElement> {
 	const root = document.createElement("span");
 	const image = document.createElement("img");
-	for (const [name, value] of Object.entries(attributes)) image.setAttribute(name, value);
+	for (const [name, value] of Object.entries(attributes)) {
+		image.setAttribute(name, value);
+	}
 	const settled = new Promise((resolve) => {
 		image.addEventListener("load", resolve);
 		image.addEventListener("error", resolve);
 	});
 	root.append(image);
 	document.body.append(root);
-	if (Object.keys(attributes).length > 0) await settled;
+	if (Object.keys(attributes).length > 0) {
+		await settled;
+	}
 	expect(image.complete).toBe(true);
 	loose.push(root);
 	return root;
 }
 const loose: Array<HTMLElement> = [];
 afterEach(() => {
-	for (const root of loose.splice(0)) root.remove();
+	for (const root of loose.splice(0)) {
+		root.remove();
+	}
 });
 
 /** What `photo.ts` says about a root, from when it starts until it's stopped right after. */
@@ -176,13 +179,13 @@ describeTargets("avatar/avatar", () => {
 			["srcset-fails", "initials"],
 		] as const) {
 			const root = at(view, id);
-			await expect.poll(() => photo(root).complete, id).toBe(true);
+			await expect.poll(() => photo(root).complete, { message: id }).toBe(true);
 			expect(photo(root).naturalWidth, id).toBe(0);
-			await expect.poll(() => shown(root), id).toEqual([fallback]);
+			await expect.poll(() => shown(root), { message: id }).toEqual([fallback]);
 			expect(sizedByLimits(root), id).toBe(true);
 			// Astro runs no script, so only the photo's size keeps the frame away there.
 			if (view.target !== "astro") {
-				await expect.poll(() => root.dataset.image, id).toBe("failed");
+				await expect.poll(() => root.dataset.image, { message: id }).toBe("failed");
 				expect(getComputedStyle(photo(root)).visibility, id).toBe("hidden");
 			}
 		}
@@ -295,9 +298,9 @@ describeTargets("avatar/avatar", () => {
 		expect(own.querySelectorAll("img")).toHaveLength(1);
 		expect(photo(own).getAttribute("referrerpolicy")).toBe("no-referrer");
 		for (const id of ["own-loads", "srcset-loads"]) {
-			await expect.poll(() => shown(at(view, id))[0], id).toBe("photo");
+			await expect.poll(() => shown(at(view, id))[0], { message: id }).toBe("photo");
 			if (view.target !== "astro") {
-				await expect.poll(() => at(view, id).dataset.image, id).toBe("loaded");
+				await expect.poll(() => at(view, id).dataset.image, { message: id }).toBe("loaded");
 				expect(shown(at(view, id)), id).toEqual(["photo"]);
 			}
 		}

@@ -17,15 +17,15 @@ const SHAPE = 3;
  * The badge recipe's dots that don't reach 3:1 against their ring, which a text label beside them has
  * to make up for. `IAvatar` uses none of the three: `avatarStatusColors` has its own.
  */
-const FAINT_DOTS = ["warning in light", "light in light", "dark in dark"];
+const FAINT_DOTS = new Set(["warning in light", "light in light", "dark in dark"]);
 
 interface Colors {
 	color?: string;
 	background?: string;
 }
 interface ColorVariant {
-	match: { color?: string; variant?: string };
-	css?: Colors & { "&:dark"?: Colors };
+	match: { color?: string | undefined; variant?: string | undefined };
+	css?: unknown;
 }
 
 const s = styleframe();
@@ -59,18 +59,20 @@ const themes = [
 
 /** Each color variant of a recipe in each theme, with the colors it has there. */
 function looks(variants: ReadonlyArray<ColorVariant>) {
-	return variants.flatMap(({ match, css }) =>
-		themes.map(({ theme, dark }) => ({
+	return variants.flatMap((variant) => {
+		const { match } = variant;
+		const css = variant.css as (Colors & { "&:dark"?: Colors }) | undefined;
+		return themes.map(({ theme, dark }) => ({
 			name: `${[match.color, match.variant].filter(Boolean).join(" ")} in ${theme}`,
 			dark,
 			color: (dark && css?.["&:dark"]?.color) || css?.color,
 			background: (dark && css?.["&:dark"]?.background) || css?.background,
-		})),
-	);
+		}));
+	});
 }
 
 describe("avatar contrast", () => {
-	const pairs = looks(useAvatarRecipe(s).compoundVariants as unknown as Array<ColorVariant>);
+	const pairs = looks(useAvatarRecipe(s).compoundVariants ?? []);
 	const statuses = Object.entries(avatarStatusColors).flatMap(([status, colors]) =>
 		themes.map(({ theme, dark }) => ({
 			name: `${status} in ${theme}`,
@@ -78,7 +80,7 @@ describe("avatar contrast", () => {
 			color: dark ? colors.dark : colors.light,
 		})),
 	);
-	const dots = looks(useAvatarBadgeRecipe(s).compoundVariants as unknown as Array<ColorVariant>);
+	const dots = looks(useAvatarBadgeRecipe(s).compoundVariants ?? []);
 
 	it("covers every pair, status and dot in both themes", () => {
 		expect([pairs.length, statuses.length, dots.length]).toEqual([16, 8, 18]);
@@ -97,6 +99,6 @@ describe("avatar contrast", () => {
 
 	it.each(dots)("the badge recipe's dot, $name, has 3:1 or is a known faint one", (dot) => {
 		const faint = contrast(dot.background!, RING, dot.dark) < SHAPE;
-		expect(faint).toBe(FAINT_DOTS.includes(dot.name));
+		expect(faint).toBe(FAINT_DOTS.has(dot.name));
 	});
 });
