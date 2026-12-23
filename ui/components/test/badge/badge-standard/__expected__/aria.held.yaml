@@ -1,0 +1,6 @@
+- button "Inbox 3 unread messages"
+- button "Chat 99+ unread messages"
+- button "Labs Beta"
+- tablist "Issues":
+  - tab "Open 12 issues" [selected]
+- heading "Reports New" [level=2]

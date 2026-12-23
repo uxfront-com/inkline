@@ -78,7 +78,9 @@
   "components": {
     "IBadge": {
       "props": [
+        "accessibleLabel",
         "color",
+        "iconOnly",
         "label",
         "size",
         "variant"
@@ -89,7 +91,12 @@
     },
     "IBadgeBase": {
       "props": [
-        "label"
+        "accessibleLabel",
+        "color",
+        "iconOnly",
+        "label",
+        "size",
+        "variant"
       ],
       "models": [],
       "events": [],
