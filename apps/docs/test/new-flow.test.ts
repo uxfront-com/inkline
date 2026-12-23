@@ -66,9 +66,10 @@ const items = entries.get("react")!["./styled"]!.map((name) =>
 		.replaceAll(/(?<!^)([A-Z])/g, "-$1")
 		.toLowerCase(),
 );
-// The Checkbox Group's item and the Dropdown Menu's parts come with the component they go in, so
-// they have no page of their own.
+// The Accordion's and the Checkbox Group's items and the Dropdown Menu's parts come with the component
+// they go in, so they have no page of their own.
 const PARTS = new Set([
+	"accordion-item",
 	"checkbox-group-item",
 	"dropdown-menu-checkbox-item",
 	"dropdown-menu-group",

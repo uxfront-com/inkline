@@ -1,6 +1,9 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
+      "IAccordionItemBaseHeadingContent",
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
@@ -99,6 +102,10 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionDefault",
+      "IAccordionItem",
+      "IAccordionItemHeadingContent",
       "IAvatar",
       "IAvatarIcon",
       "IAvatarImage",
@@ -179,6 +186,75 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "selectors": [
+        "uf-i-accordion"
+      ],
+      "props": [
+        "class",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "selectors": [
+        "uf-i-accordion-base"
+      ],
+      "props": [
+        "class",
+        "headingLevel",
+        "name",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "selectors": [
+        "uf-i-accordion-item"
+      ],
+      "props": [
+        "class",
+        "heading",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "selectors": [
+        "uf-i-accordion-item-base"
+      ],
+      "props": [
+        "class",
+        "heading",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IAvatar": {
       "selectors": [
         "uf-i-avatar"
@@ -1848,6 +1924,21 @@
     }
   },
   "directives": {
+    "IAccordionDefault": {
+      "selectors": [
+        "ng-template[ufIAccordionDefault]"
+      ]
+    },
+    "IAccordionItemBaseHeadingContent": {
+      "selectors": [
+        "ng-template[ufIAccordionItemBaseHeadingContent]"
+      ]
+    },
+    "IAccordionItemHeadingContent": {
+      "selectors": [
+        "ng-template[ufIAccordionItemHeadingContent]"
+      ]
+    },
     "IAvatarBaseIcon": {
       "selectors": [
         "ng-template[ufIAvatarBaseIcon]"
