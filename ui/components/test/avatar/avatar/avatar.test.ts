@@ -42,15 +42,21 @@ function shown(root: HTMLElement): Array<string> {
 	];
 }
 
+/** The avatar recipe's rules for an element, in the order they apply here. */
+const rulesFor = (element: Element) =>
+	[...(sheet as HTMLStyleElement).sheet!.cssRules]
+		.filter((rule): rule is CSSStyleRule => "selectorText" in rule)
+		.filter(
+			({ selectorText }) => selectorText.includes(".avatar") && element.matches(selectorText),
+		);
+
 /**
  * Whether the photo has the sizing that makes Chromium draw nothing for a failed one. Its limits
  * stretch it over the box, as a set width and height would, so only the rule tells the two apart.
  */
 function sizedByLimits(root: HTMLElement): boolean {
-	const sizes = [...(sheet as HTMLStyleElement).sheet!.cssRules]
-		.filter((rule): rule is CSSStyleRule => "selectorText" in rule)
-		.filter((rule) => photo(root).matches(rule.selectorText) && rule.style.width !== "");
-	return sizes.at(-1)?.style.width === "auto" && sizes.at(-1)?.style.minWidth === "100%";
+	const size = rulesFor(photo(root)).findLast((rule) => rule.style.width !== "")?.style;
+	return size?.width === "auto" && size.minWidth === "100%";
 }
 
 /** An avatar's markup, outside any framework, with an image that has already finished. */
@@ -218,6 +224,49 @@ describeTargets("avatar/avatar", () => {
 		});
 		stop();
 		expect(new Set(heard)).toEqual(new Set([null]));
+	});
+
+	it('"avatar/fallback-order": hears a photo that finishes loading after the script started', async () => {
+		const root = document.createElement("span");
+		const image = document.createElement("img");
+		root.append(image);
+		document.body.append(root);
+		loose.push(root);
+		const heard: Array<unknown> = [];
+		root.addEventListener(PHOTO_EVENT, (event) => heard.push((event as CustomEvent).detail));
+		const stop = watchPhoto(root);
+		const loads = new Promise((done) => {
+			image.addEventListener("load", done);
+		});
+		// A blob's address is new each time, so the browser has to load it and can't finish at once.
+		const address = URL.createObjectURL(
+			new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>'], {
+				type: "image/svg+xml",
+			}),
+		);
+		image.src = address;
+		expect(image.complete).toBe(false);
+		await loads;
+		stop();
+		URL.revokeObjectURL(address);
+		expect(heard.at(-1)).toBe("loaded");
+	});
+
+	it('"avatar/no-flash": the initials wait a moment beside a photo that\'s still loading, and only there', () => {
+		const root = document.createElement("span");
+		root.className = "avatar";
+		root.innerHTML = '<span data-slot="initials">AL</span>';
+		document.body.append(root);
+		loose.push(root);
+		// The harness stops every animation, so only the rule has the wait.
+		const wait = () =>
+			rulesFor(slot(root, "initials")!).findLast((rule) => rule.style.animationDelay !== "")?.style
+				.animationDelay;
+		expect(wait()).toBe("0s");
+		root.append(document.createElement("img"));
+		expect(wait()).toBe("300ms");
+		root.dataset.image = "failed";
+		expect(wait()).toBe("0s");
 	});
 
 	it('"avatar/photo-removed": the initials come back when the photo goes, and hide when it returns', async () => {
