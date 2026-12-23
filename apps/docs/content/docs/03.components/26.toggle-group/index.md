@@ -6,9 +6,10 @@ navigation:
 ---
 
 A toggle group lets people switch between a few short choices and see the effect at once,
-like the view of a list or the style of a text. Inkline's Toggle Group keeps one on at a time,
-or any number with one prop. It's often built from plain buttons, so screen reader users never
-hear that picking Board turned List off, and nothing works until the page's code runs.
+like the view of a list or the style of a text. Many are rows of plain buttons, so
+screen reader users never hear that picking Board turned List off, and nothing works until the
+page's code runs. Inkline's Toggle Group keeps one on at a time as native radios, and any number
+on with one prop.
 
 It's written once and compiled to all seven frameworks, with the same props in each.
 
