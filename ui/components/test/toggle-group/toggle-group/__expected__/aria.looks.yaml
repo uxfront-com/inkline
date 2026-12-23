@@ -1,0 +1,25 @@
+- button "Before"
+- radiogroup "Solid":
+  - radio "List" [checked]
+  - text: List
+  - radio "Board" [disabled]
+  - text: Board
+  - radio "Table"
+  - text: Table
+  - radio "Map"
+  - text: Map
+- radiogroup "Outline":
+  - radio "List" [checked]
+  - text: List
+  - radio "Board" [disabled]
+  - text: Board
+  - radio "Table"
+  - text: Table
+  - radio "Map"
+  - text: Map
+- group "Ghost":
+  - button "Bold" [pressed]
+  - button "Italic" [disabled]
+  - button "Underline"
+- button "After"
+- status: list|bold

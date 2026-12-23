@@ -6,6 +6,7 @@
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
+      "ICalendarBase",
       "ICardBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
@@ -28,6 +29,7 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -45,6 +47,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "toast"
     ],
@@ -54,6 +59,7 @@
       "IAvatar",
       "IBadge",
       "IButton",
+      "ICalendar",
       "ICard",
       "ICheckbox",
       "ICheckboxGroup",
@@ -72,6 +78,7 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -83,6 +90,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -304,6 +312,69 @@
       "events": [
         "onclick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
@@ -1119,6 +1190,46 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "children",
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "children",
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -1718,6 +1829,82 @@
       ],
       "models": [
         "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "leading",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "children",
+        "class",
+        "label",
+        "multiple",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onformreset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "selected"
       ],
       "events": [],
       "attributes": true
