@@ -355,6 +355,30 @@ describeTargets("floating/position", () => {
 		});
 	});
 
+	it("puts its start corner at a point on an element, in that element's direction, and follows it", async () => {
+		const placed = await place({ placement: "bottom", align: "start" });
+		placed.stop();
+		const { reference, floating, at } = placed;
+		const point = {
+			contextElement: reference,
+			getBoundingClientRect: () => {
+				const { x, y } = reference.getBoundingClientRect();
+				return new DOMRect(x + 30, y + 10, 0, 0);
+			},
+		};
+		let stop = startPosition(point, floating, { placement: "bottom", align: "start" });
+		stops.push(() => stop());
+		await expect.poll(at).toEqual({ x: 30, y: 10 });
+		reference.style.left = "240px";
+		await expect.poll(() => floating.getBoundingClientRect().x).toBe(270);
+
+		stop();
+		reference.style.direction = "rtl";
+		stop = startPosition(point, floating, { placement: "bottom", align: "start" });
+		// Its right edge is at the point: 30 - 160.
+		await expect.poll(at).toEqual({ x: -130, y: 10 });
+	});
+
 	describe("matchWidth", () => {
 		it("leaves the width alone without it", async () => {
 			const { floating } = await place({ placement: "bottom" }, "; width: 240px");
