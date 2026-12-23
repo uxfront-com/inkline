@@ -1,0 +1,9 @@
+{
+	"description": "The headless drawer: its markup with no recipe, a close button of your own in the `close` slot, a role that stops at the drawer, and opening and closing with no CSS.",
+	"ssr": {
+		"default": { "props": {} },
+		"close": { "props": { "scenario": "close" } },
+		"bare": { "props": { "scenario": "bare" } },
+		"role": { "props": { "scenario": "role" } }
+	}
+}
