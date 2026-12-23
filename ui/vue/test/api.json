@@ -12,7 +12,10 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IComboboxBase",
+      "ICommandPaletteBase",
+      "ICommandPaletteControlBase",
       "IDialogBase",
+      "IDrawerBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -34,6 +37,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISliderBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -64,7 +68,9 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "ICombobox",
+      "ICommandPalette",
       "IDialog",
+      "IDrawer",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuGroup",
@@ -81,6 +87,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -502,6 +509,80 @@
       ],
       "attributes": true
     },
+    "ICommandPalette": {
+      "props": [
+        "backLabel",
+        "closeLabel",
+        "color",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "title",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "props": [
+        "backLabel",
+        "closeLabel",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "title"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "props": [
+        "place",
+        "settings"
+      ],
+      "models": [
+        "progress",
+        "text"
+      ],
+      "events": [
+        "fieldChange",
+        "openChange",
+        "run"
+      ],
+      "attributes": true
+    },
     "IDialog": {
       "props": [
         "closeLabel",
@@ -527,6 +608,42 @@
         "id",
         "open",
         "role",
+        "size",
+        "title"
+      ],
+      "models": [],
+      "events": [
+        "close"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "props": [
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "title",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "close"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "props": [
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "title"
       ],
@@ -1034,6 +1151,68 @@
         "value"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ISlider": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "ISpinner": {

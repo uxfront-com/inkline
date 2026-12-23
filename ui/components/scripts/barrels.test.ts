@@ -1,7 +1,7 @@
 import { deepStrictEqual, throws } from "node:assert";
 import { test } from "node:test";
 
-import { functionExports, slotDirectives, splitBarrel } from "./barrels.ts";
+import { functionExports, slotDirectives, splitBarrel, typeExports } from "./barrels.ts";
 
 await test("splits a barrel into its base and styled entries", () => {
 	const barrel = [
@@ -49,4 +49,11 @@ await test("exports toast() and its types from the base entry, but not on Astro"
 			'export type { ToastAction, ToastHandle, ToastOptions, ToastType } from "./components/toast/toast";\n',
 	);
 	deepStrictEqual(functionExports("astro"), "");
+});
+
+await test("exports the types of a command and a group from the base entry", () => {
+	deepStrictEqual(
+		typeExports(),
+		'export type { Command, CommandGroup } from "./components/command-palette/types";\n',
+	);
 });

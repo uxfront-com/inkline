@@ -38,14 +38,16 @@ export default defineConfig({
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
-			// the Combobox's, the Tabs' and the Tree View's slots with props, and the Toggle Group's
-			// `leading`.
+			// the Combobox's, the Command Palette's, the Tabs' and the Tree View's slots with props,
+			// and the Toggle Group's `leading`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
+				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
+				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",
 				"ui/components/test/tag-group/**/*.uf.tsx",
 				"ui/components/src/components/select/styled/ISelect.uf.tsx",
@@ -54,6 +56,9 @@ export default defineConfig({
 				"ui/components/src/components/combobox/styled/ICombobox.uf.tsx",
 				"ui/components/src/components/combobox/examples/**",
 				"ui/components/test/combobox/**/*.uf.tsx",
+				"ui/components/src/components/command-palette/styled/ICommandPalette.uf.tsx",
+				"ui/components/src/components/command-palette/examples/**",
+				"ui/components/test/command-palette/**/*.uf.tsx",
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
 				"ui/components/test/tabs/**/*.uf.tsx",

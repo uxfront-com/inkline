@@ -36,10 +36,20 @@
       "IComboboxBaseSeparator",
       "IComboboxBaseTag",
       "IComboboxBaseTagItem",
+      "ICommandPaletteBase",
+      "ICommandPaletteBaseBack",
+      "ICommandPaletteBaseClose",
+      "ICommandPaletteBaseCommand",
+      "ICommandPaletteBaseIcon",
+      "ICommandPaletteControlBase",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
       "IDialogBaseDefault",
+      "IDrawerBase",
+      "IDrawerBaseActions",
+      "IDrawerBaseClose",
+      "IDrawerBaseDefault",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -80,6 +90,8 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISliderBase",
+      "ISliderBaseParts",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -146,9 +158,15 @@
       "IComboboxOption",
       "IComboboxSeparator",
       "IComboboxTag",
+      "ICommandPalette",
+      "ICommandPaletteCommand",
+      "ICommandPaletteIcon",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
+      "IDrawer",
+      "IDrawerActions",
+      "IDrawerDefault",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuDefault",
@@ -182,6 +200,7 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -775,6 +794,107 @@
       ],
       "attributes": true
     },
+    "ICommandPalette": {
+      "selectors": [
+        "uf-i-command-palette"
+      ],
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "color",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "selectors": [
+        "uf-i-command-palette-base"
+      ],
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "commands",
+        "description",
+        "emptyLabel",
+        "filter",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open",
+        "text"
+      ],
+      "events": [
+        "run",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "selectors": [
+        "uf-i-command-palette-control-base"
+      ],
+      "props": [
+        "class",
+        "place",
+        "settings",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "progress",
+        "text"
+      ],
+      "events": [
+        "fieldChange",
+        "openChange",
+        "run"
+      ],
+      "attributes": true
+    },
     "IDialog": {
       "selectors": [
         "uf-i-dialog"
@@ -811,6 +931,56 @@
         "id",
         "open",
         "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "selectors": [
+        "uf-i-drawer"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "selectors": [
+        "uf-i-drawer-base"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "style",
         "title",
@@ -1584,6 +1754,82 @@
         "value"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ISlider": {
+      "selectors": [
+        "uf-i-slider"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "selectors": [
+        "uf-i-slider-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "ISpinner": {
@@ -2397,6 +2643,36 @@
         "ng-template[ufIComboboxTag]"
       ]
     },
+    "ICommandPaletteBaseBack": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseBack]"
+      ]
+    },
+    "ICommandPaletteBaseClose": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseClose]"
+      ]
+    },
+    "ICommandPaletteBaseCommand": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseCommand]"
+      ]
+    },
+    "ICommandPaletteBaseIcon": {
+      "selectors": [
+        "ng-template[ufICommandPaletteBaseIcon]"
+      ]
+    },
+    "ICommandPaletteCommand": {
+      "selectors": [
+        "ng-template[ufICommandPaletteCommand]"
+      ]
+    },
+    "ICommandPaletteIcon": {
+      "selectors": [
+        "ng-template[ufICommandPaletteIcon]"
+      ]
+    },
     "IDialogActions": {
       "selectors": [
         "ng-template[ufIDialogActions]"
@@ -2420,6 +2696,31 @@
     "IDialogDefault": {
       "selectors": [
         "ng-template[ufIDialogDefault]"
+      ]
+    },
+    "IDrawerActions": {
+      "selectors": [
+        "ng-template[ufIDrawerActions]"
+      ]
+    },
+    "IDrawerBaseActions": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseActions]"
+      ]
+    },
+    "IDrawerBaseClose": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseClose]"
+      ]
+    },
+    "IDrawerBaseDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseDefault]"
+      ]
+    },
+    "IDrawerDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerDefault]"
       ]
     },
     "IDropdownMenuDefault": {
@@ -2600,6 +2901,11 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ISliderBaseParts": {
+      "selectors": [
+        "ng-template[ufISliderBaseParts]"
       ]
     },
     "ITabsBaseLeading": {

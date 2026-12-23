@@ -12,7 +12,10 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IComboboxBase",
+      "ICommandPaletteBase",
+      "ICommandPaletteControlBase",
       "IDialogBase",
+      "IDrawerBase",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -34,6 +37,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISliderBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -64,7 +68,9 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "ICombobox",
+      "ICommandPalette",
       "IDialog",
+      "IDrawer",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuGroup",
@@ -81,6 +87,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -639,6 +646,96 @@
       ],
       "attributes": true
     },
+    "ICommandPalette": {
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "color",
+        "command",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "icon",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onrun"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "props": [
+        "back",
+        "backLabel",
+        "class",
+        "close",
+        "closeLabel",
+        "command",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "icon",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "style",
+        "title"
+      ],
+      "models": [
+        "open",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onrun"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "props": [
+        "children",
+        "class",
+        "place",
+        "settings",
+        "style"
+      ],
+      "models": [
+        "progress",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onfieldchange",
+        "onopenchange",
+        "onrun"
+      ],
+      "attributes": true
+    },
     "IDialog": {
       "props": [
         "actions",
@@ -674,6 +771,55 @@
         "id",
         "open",
         "role",
+        "size",
+        "style",
+        "title"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "props": [
+        "actions",
+        "children",
+        "class",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "props": [
+        "actions",
+        "children",
+        "class",
+        "close",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "style",
         "title"
@@ -1378,6 +1524,75 @@
         "value"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ISlider": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "ref",
+        "start",
+        "value"
+      ],
+      "events": [
+        "oncommit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "parts",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "ref",
+        "start",
+        "value"
+      ],
+      "events": [
+        "oncommit"
+      ],
       "attributes": true
     },
     "ISpinner": {

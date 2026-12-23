@@ -7,7 +7,9 @@
 		".styleframe/**/*.d.ts",
 		// tsdown's two entries (`tsdown.config.ts`). Since tsdown 0.23, it writes the
 		// declarations through TypeScript Go, which builds only files inside a project.
-		"../components/dist/astro/*.ts"
+		"../components/dist/astro/*.ts",
+		// The types the base entry exports (`TYPES` in `ui/components/scripts/barrels.ts`).
+		"../components/dist/astro/components/command-palette/types.ts"
 	],
 	"compilerOptions": {
 		"types": ["node"]
