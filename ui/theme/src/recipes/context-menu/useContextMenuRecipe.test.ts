@@ -96,11 +96,11 @@ describe("useContextMenuRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 9 compound variants total", () => {
+		it("should have 12 compound variants (9 surface + a class for each color)", () => {
 			const s = createInstance();
 			const recipe = useContextMenuRecipe(s);
 
-			expect(recipe.compoundVariants).toHaveLength(9);
+			expect(recipe.compoundVariants).toHaveLength(12);
 		});
 
 		it("should have correct neutral solid compound variant", () => {
@@ -124,6 +124,17 @@ describe("useContextMenuRecipe", () => {
 		});
 	});
 
+	it("should give the panel a class for its color, which the items inside read", () => {
+		const s = createInstance();
+		const recipe = useContextMenuRecipe(s);
+
+		expect(recipe.compoundVariants!.flatMap((v) => v.className ?? [])).toEqual([
+			"-color-light",
+			"-color-dark",
+			"-color-neutral",
+		]);
+	});
+
 	describe("config overrides", () => {
 		it("should allow overriding base styles", () => {
 			const s = createInstance();
@@ -143,7 +154,7 @@ describe("useContextMenuRecipe", () => {
 			});
 
 			expect(Object.keys(recipe.variants!.color)).toEqual(["neutral"]);
-			expect(recipe.compoundVariants).toHaveLength(3);
+			expect(recipe.compoundVariants).toHaveLength(4);
 		});
 
 		it("should adjust default variants when filtered out", () => {
