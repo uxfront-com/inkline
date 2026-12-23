@@ -50,7 +50,7 @@ export default function TabsAnatomy() {
 									stroke-linecap="round"
 									stroke-linejoin="round"
 								>
-									<path d={icons.profile} />
+									<path d={icons[scope.tab.value]} />
 								</svg>
 								<span
 									aria-hidden="true"

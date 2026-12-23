@@ -87,6 +87,9 @@ describe("useTabsRecipe", () => {
 					'.tabs > [data-slot="panels"] > [data-slot="item"][data-state="closed"]:not([hidden]):not(:has(:target))',
 				),
 			).toContain("display: none");
+			expect(css).toMatch(
+				/:not\(\[hidden="until-found"\]\):not\(:has\(:target\)\) \{\s*@supports \(content-visibility: hidden\) \{\s*display: block;\s*content-visibility: hidden;/,
+			);
 		});
 
 		it("tabs/fits-screen: wraps the list and never keeps a label on one line", () => {

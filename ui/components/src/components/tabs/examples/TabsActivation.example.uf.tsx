@@ -1,4 +1,4 @@
-import { onMounted, onUnmounted, ref, watch } from "@uxfront/unframework";
+import { onUnmounted, ref, watch } from "@uxfront/unframework";
 
 import "virtual:styleframe.css";
 import ISpinner from "../../spinner/styled/ISpinner.uf.tsx";
@@ -24,20 +24,20 @@ const visits: Record<string, string> = {
  */
 export default function TabsActivation() {
 	const period = ref("day");
-	// All of them in the server's markup, since nothing could load one with no script.
-	const loaded = ref<Array<string>>(["day", "week", "month"]);
+	// Every panel has its content in the server's markup, since nothing could load one with no script.
+	const loading = ref<Array<string>>([]);
+	let asked = ["day"];
 	let timers: Array<ReturnType<typeof setTimeout>> = [];
 
-	onMounted(() => {
-		loaded.value = ["day"];
-	});
 	watch(
 		() => period.value,
 		(value) => {
-			if (loaded.value.includes(value)) return;
+			if (asked.includes(value)) return;
+			asked = [...asked, value];
+			loading.value = [...loading.value, value];
 			timers.push(
 				setTimeout(() => {
-					loaded.value = [...loaded.value, value];
+					loading.value = loading.value.filter((other) => other !== value);
 				}, LOAD_TIME),
 			);
 		},
@@ -48,17 +48,25 @@ export default function TabsActivation() {
 	});
 
 	return (
-		<ITabs id="visits" label="Visits" tabs={tabs} activation="manual" v-model:value={period.value}>
-			{{
-				panel: (scope) =>
-					loaded.value.some((value) => value === scope.tab.value) ? (
-						<p class="_margin:[0]">{visits[scope.tab.value]}</p>
-					) : (
-						<p class="_display:flex _align-items:center _gap:xs _margin:[0]">
-							<ISpinner /> Loading visits
-						</p>
-					),
-			}}
-		</ITabs>
+		<div>
+			<ITabs
+				id="visits"
+				label="Visits"
+				tabs={tabs}
+				activation="manual"
+				v-model:value={period.value}
+			>
+				{{
+					panel: (scope) =>
+						loading.value.some((value) => value === scope.tab.value) ? (
+							<p class="_display:flex _align-items:center _gap:xs _margin:[0]">
+								<ISpinner /> Loading visits
+							</p>
+						) : (
+							<p class="_margin:[0]">{visits[scope.tab.value]}</p>
+						),
+				}}
+			</ITabs>
+		</div>
 	);
 }

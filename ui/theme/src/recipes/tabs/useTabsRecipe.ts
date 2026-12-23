@@ -322,6 +322,14 @@ export const useTabsRecipe = createUseRecipe(
 		selector(`${item}[data-state="closed"]:not([hidden]):not(:has(:target))`, {
 			display: "none",
 		});
+		// Where browsers can, it's hidden the way `until-found` hides it, as wide as its panel and with no
+		// height, so nothing moves when the script starts.
+		selector(`${item}[data-state="closed"]:not([hidden="until-found"]):not(:has(:target))`, {
+			"@supports (content-visibility: hidden)": {
+				display: "block",
+				contentVisibility: "hidden",
+			},
+		});
 
 		// Vertical tabs sit in a column beside their panel. With no room for both, the panel's share
 		// wraps below, so the column ends up above it, and stays a column, as its keys say it is.
