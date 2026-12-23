@@ -31,10 +31,10 @@ import type { TreeViewBaseProps, TreeViewItem } from "../types.ts";
 // with its level, position and set size on it, and what's in a closed branch isn't in the page. `rows.ts`
 // works out the rows, and `layer.ts` does what the tree does in the page.
 //
-// The list is keyed by strings, and each row looks its data up in `views`. A list of new objects would
-// make Solid build every row again, and focus would be lost. The wrapper around an item has no role,
-// since with `role="none"` Safari no longer sees a tree. Each item has an `aria-label`, since VoiceOver
-// misses a name made of several elements.
+// The list is keyed by strings, and each row looks its data up in `views`, so a row keeps its element,
+// and focus, whatever changes on it. The wrapper around an item has no role, since with `role="none"`
+// Safari no longer sees a tree. Each item has an `aria-label`, since VoiceOver misses a name made of
+// several elements.
 //
 // The listeners are on the root, added once it's mounted, since Unframework refuses a key handler in the
 // template here. On Astro, which runs no client code, the tree shows the branches `expanded` opens, its
