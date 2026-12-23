@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -44,6 +46,8 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -78,6 +82,63 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "children",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "children",
+        "headingLevel",
+        "name",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent",
+        "style"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange",
+        "onToggle"
+      ],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent",
+        "style"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange",
+        "onToggle"
+      ],
+      "attributes": true
+    },
     "IAvatar": {
       "props": [
         "alt",
