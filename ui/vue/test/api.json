@@ -45,6 +45,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "toast"
     ],
@@ -84,6 +87,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -1293,6 +1297,65 @@
         "typeLabels"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "label",
+        "multiple"
+      ],
+      "models": [],
+      "events": [
+        "formReset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "disabled",
+        "label",
+        "option"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "disabled",
+        "label",
+        "name",
+        "option"
+      ],
+      "models": [
+        "selected"
+      ],
       "events": [],
       "attributes": true
     },

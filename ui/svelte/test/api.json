@@ -45,6 +45,9 @@
       "ITextareaControlBase",
       "ITextareaCountBase",
       "IToasterBase",
+      "IToggleGroupBase",
+      "IToggleGroupButtonBase",
+      "IToggleGroupRadioBase",
       "ITooltipBase",
       "toast"
     ],
@@ -84,6 +87,7 @@
       "ITagGroup",
       "ITextarea",
       "IToaster",
+      "IToggleGroup",
       "ITooltip"
     ]
   },
@@ -1732,6 +1736,82 @@
       ],
       "models": [
         "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "iconOnly",
+        "label",
+        "leading",
+        "multiple",
+        "name",
+        "options",
+        "orientation",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "children",
+        "class",
+        "label",
+        "multiple",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onformreset"
+      ],
+      "attributes": true
+    },
+    "IToggleGroupButtonBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "label",
+        "option",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IToggleGroupRadioBase": {
+      "props": [
+        "children",
+        "class",
+        "disabled",
+        "label",
+        "name",
+        "option",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "selected"
       ],
       "events": [],
       "attributes": true
