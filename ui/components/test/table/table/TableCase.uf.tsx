@@ -155,12 +155,12 @@ export default function TableCase({ scenario = "default" }: TableCaseProps) {
 			{scenario === "custom" ? (
 				<ITable id="team" caption="Team" columns={COLUMNS} rows={PEOPLE} selectable={true}>
 					{{
-						header: ({ column }) => <b>{column.label} of the team</b>,
+						header: ({ column }) => <b>{`${column.label} of the team`}</b>,
 						cell: ({ row, column, value }) => (
 							<>
 								{column.key === "role" ? (
 									<button type="button">
-										{row.role} of {row.name}
+										{`${row.role} of ${row.name}`}
 									</button>
 								) : (
 									value

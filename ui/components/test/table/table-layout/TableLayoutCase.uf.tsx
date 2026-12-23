@@ -45,7 +45,7 @@ export default function TableLayoutCase({
 						<>
 							{column.key === "first" || column.key === "last" ? (
 								<button type="button">
-									{column.label} for {row.name}
+									{`${column.label} for ${row.name}`}
 								</button>
 							) : (
 								value
