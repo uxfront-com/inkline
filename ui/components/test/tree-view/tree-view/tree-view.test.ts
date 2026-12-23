@@ -784,6 +784,17 @@ describeTargets("tree-view/tree-view", () => {
 		expect(document.activeElement).toBe(outside(view));
 	});
 
+	it("tree-view/keeps-focus: takes no focus that people dropped", interactive, async () => {
+		const { view, set } = await owned();
+		row(view, "Readme").focus();
+		(document.activeElement as HTMLElement).blur();
+		await frames();
+		await set({ items: FILES.slice(0, 1) });
+		await shows(view, "Documents");
+		await frames();
+		expect(document.activeElement).toBe(document.body);
+	});
+
 	// Branches whose items come later.
 
 	const OUTCOMES = [
