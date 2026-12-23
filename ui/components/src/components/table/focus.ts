@@ -1,6 +1,6 @@
-// Where people are in a Table, with no framework in it, and keeping them in view. When the control they were on goes, like "Try
-// again" or a deleted row's button, focus would drop to the top of the page. The table takes it
-// instead, and says its name.
+// Where people are in a Table, and keeping them in view, with no framework in it. When the control
+// they were on goes, like "Try again" or a deleted row's button, focus would drop to the top of the
+// page. The table takes it instead, and says its name.
 
 /** Follows focus in a table's scroll region until the function it returns is called. */
 export function followFocus(region: HTMLElement): () => void {

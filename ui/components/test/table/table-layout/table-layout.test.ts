@@ -66,6 +66,20 @@ const regionOf = (view: View) => part(view, "scroll");
 const scrolled = (region: HTMLElement) => Math.abs(region.scrollLeft);
 const reach = (region: HTMLElement) => region.scrollWidth - region.clientWidth;
 
+/** How many pixels across and down a press reaches `control`, on the lines through its middle. */
+function hitArea(control: Element): { width: number; height: number } {
+	control.scrollIntoView({ block: "center" });
+	const { left, top, width, height } = control.getBoundingClientRect();
+	const [x, y] = [left + width / 2, top + height / 2];
+	const count = (at: (step: number) => Element | null) =>
+		Array.from({ length: 121 }, (_, index) => at(index - 60)).filter((element) =>
+			control.contains(element),
+		).length;
+	return {
+		width: count((step) => document.elementFromPoint(x + step, y)),
+		height: count((step) => document.elementFromPoint(x, y + step)),
+	};
+}
 /** Whether any of a control in the table can be seen, rather than what sticks in front of it. */
 function seen(control: Element): boolean {
 	const { left, right, top, bottom, width, height } = control.getBoundingClientRect();
@@ -282,10 +296,10 @@ describeTargets("table/table-layout", () => {
 			expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
 		}
 		for (const checkbox of view.container.querySelectorAll(".table .checkbox")) {
-			expect(Math.round(checkbox.getBoundingClientRect().height)).toBeGreaterThanOrEqual(24);
-			// The label's hit area is 24px wide, around a smaller box.
-			const area = getComputedStyle(checkbox, "::before");
-			expect(Number.parseFloat(area.width)).toBeGreaterThanOrEqual(24);
+			// What a press reaches, since the next cell can cover the edge of the hit area.
+			const { width, height } = hitArea(checkbox);
+			expect(width).toBeGreaterThanOrEqual(24);
+			expect(height).toBeGreaterThanOrEqual(24);
 		}
 	});
 

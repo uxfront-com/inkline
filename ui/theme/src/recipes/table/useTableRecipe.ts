@@ -10,6 +10,9 @@ const DARK = ':is(.dark-theme, [data-theme="dark"])';
 /** The height a finger needs on a touch screen. */
 const MIN_TOUCH_TARGET = "2.75rem";
 
+/** How far a checkbox's hit area reaches past the box, toward the row's name. */
+const CHECK_REACH = "0.25rem";
+
 /** Under this much height, a header that sticks would leave room for a row or two. */
 const SHORT_SCREEN = "@media (max-height: 30rem)";
 const TOUCH = "@media (any-pointer: coarse)";
@@ -392,7 +395,7 @@ export const useTableRecipe = createUseRecipe(
 		// label to 24px, and the margin takes that back, so its box sits on the row's first line.
 		selector(check, {
 			width: "1px",
-			paddingInlineEnd: "0",
+			paddingInlineEnd: CHECK_REACH,
 			lineHeight: "0",
 			verticalAlign: "bottom",
 		});
@@ -409,10 +412,12 @@ export const useTableRecipe = createUseRecipe(
 				paddingBlock: `max(@table.cell.padding-block, calc((${MIN_TOUCH_TARGET} - ${lineOfText}) / 2))`,
 			},
 		});
+		// The rest of its 24px hit area is on the start side, since the next cell covers what leaves this one.
 		selector(`${check} .checkbox::before`, {
+			insetInline: `auto -${CHECK_REACH}`,
 			[TOUCH]: {
 				top: `calc(50% - ${MIN_TOUCH_TARGET} / 2)`,
-				insetInline: "calc(-1 * @table.cell.padding-inline) 0",
+				insetInline: `calc(-1 * @table.cell.padding-inline) -${CHECK_REACH}`,
 				width: "auto",
 				height: MIN_TOUCH_TARGET,
 			},
