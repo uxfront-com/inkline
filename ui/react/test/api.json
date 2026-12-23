@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
@@ -26,6 +28,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -45,6 +48,8 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IAlert",
       "IAvatar",
       "IBadge",
@@ -67,6 +72,7 @@
       "IHamburgerMenu",
       "IInput",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -80,6 +86,57 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "children",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "children",
+        "headingLevel",
+        "name"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
     "IAlert": {
       "props": [
         "actions",
@@ -916,6 +973,37 @@
         "onClose",
         "onOpenChange"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "indicator",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {

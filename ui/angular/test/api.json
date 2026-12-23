@@ -1,6 +1,9 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
+      "IAccordionItemBaseHeadingContent",
       "IAlertBase",
       "IAlertBaseActions",
       "IAlertBaseClose",
@@ -60,6 +63,8 @@
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
       "IPopoverBasePointer",
+      "IProgressBase",
+      "IProgressBaseIndicator",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -100,6 +105,10 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionDefault",
+      "IAccordionItem",
+      "IAccordionItemHeadingContent",
       "IAlert",
       "IAlertActions",
       "IAlertDefault",
@@ -151,6 +160,7 @@
       "IInputLeading",
       "IInputTrailing",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISelectArrow",
@@ -180,6 +190,75 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "selectors": [
+        "uf-i-accordion"
+      ],
+      "props": [
+        "class",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "selectors": [
+        "uf-i-accordion-base"
+      ],
+      "props": [
+        "class",
+        "headingLevel",
+        "name",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "selectors": [
+        "uf-i-accordion-item"
+      ],
+      "props": [
+        "class",
+        "heading",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "selectors": [
+        "uf-i-accordion-item-base"
+      ],
+      "props": [
+        "class",
+        "heading",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IAlert": {
       "selectors": [
         "uf-i-alert"
@@ -1230,6 +1309,50 @@
       ],
       "attributes": true
     },
+    "IProgress": {
+      "selectors": [
+        "uf-i-progress"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "selectors": [
+        "uf-i-progress-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IRadioBase": {
       "selectors": [
         "uf-i-radio-base"
@@ -1830,6 +1953,21 @@
     }
   },
   "directives": {
+    "IAccordionDefault": {
+      "selectors": [
+        "ng-template[ufIAccordionDefault]"
+      ]
+    },
+    "IAccordionItemBaseHeadingContent": {
+      "selectors": [
+        "ng-template[ufIAccordionItemBaseHeadingContent]"
+      ]
+    },
+    "IAccordionItemHeadingContent": {
+      "selectors": [
+        "ng-template[ufIAccordionItemHeadingContent]"
+      ]
+    },
     "IAlertActions": {
       "selectors": [
         "ng-template[ufIAlertActions]"
@@ -2143,6 +2281,11 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "IProgressBaseIndicator": {
+      "selectors": [
+        "ng-template[ufIProgressBaseIndicator]"
       ]
     },
     "ISelectArrow": {

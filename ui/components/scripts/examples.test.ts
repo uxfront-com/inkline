@@ -20,6 +20,7 @@ await test("no example sets an inline style", async () => {
 // The styled components that ship no anatomy example of their own, and why. Open Components embeds
 // each anatomy example on its page, so a component gets one once it has a page there.
 const NO_ANATOMY: Record<string, string> = {
+	IAccordionItem: "drawn in AccordionAnatomy",
 	ICheckboxGroupItem: "drawn in CheckboxGroupAnatomy",
 	IToaster: "drawn in ToastAnatomy, named after the Toast page on Open Components",
 	IDropdownMenuItem: "drawn in DropdownMenuAnatomy",
