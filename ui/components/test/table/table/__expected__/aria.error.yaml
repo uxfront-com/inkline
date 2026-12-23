@@ -1,0 +1,15 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+        - columnheader "Amount":
+          - button "Amount"
+    - rowgroup:
+      - row "Couldn't load the team.":
+        - cell "Couldn't load the team."
+- button "Pick Grace"
+- button "Sort Z to A"

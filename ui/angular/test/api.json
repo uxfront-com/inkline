@@ -76,6 +76,12 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITableBase",
+      "ITableBaseCell",
+      "ITableBaseCheck",
+      "ITableBaseEmpty",
+      "ITableBaseErrorContent",
+      "ITableBaseHeader",
       "ITabsBase",
       "ITabsBaseLeading",
       "ITabsBasePanel",
@@ -163,6 +169,11 @@
       "ISelectTag",
       "ISpinner",
       "ISwitch",
+      "ITable",
+      "ITableCell",
+      "ITableEmpty",
+      "ITableErrorContent",
+      "ITableHeader",
       "ITabs",
       "ITabsLeading",
       "ITabsPanel",
@@ -1518,6 +1529,77 @@
       "events": [],
       "attributes": true
     },
+    "ITable": {
+      "selectors": [
+        "uf-i-table"
+      ],
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "class",
+        "color",
+        "columns",
+        "descendingLabel",
+        "emptyLabel",
+        "error",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "striped",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "selected",
+        "sort"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITableBase": {
+      "selectors": [
+        "uf-i-table-base"
+      ],
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "class",
+        "columns",
+        "descendingLabel",
+        "emptyLabel",
+        "error",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "selected",
+        "sort"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ITabs": {
       "selectors": [
         "uf-i-tabs"
@@ -2239,6 +2321,51 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ITableBaseCell": {
+      "selectors": [
+        "ng-template[ufITableBaseCell]"
+      ]
+    },
+    "ITableBaseCheck": {
+      "selectors": [
+        "ng-template[ufITableBaseCheck]"
+      ]
+    },
+    "ITableBaseEmpty": {
+      "selectors": [
+        "ng-template[ufITableBaseEmpty]"
+      ]
+    },
+    "ITableBaseErrorContent": {
+      "selectors": [
+        "ng-template[ufITableBaseErrorContent]"
+      ]
+    },
+    "ITableBaseHeader": {
+      "selectors": [
+        "ng-template[ufITableBaseHeader]"
+      ]
+    },
+    "ITableCell": {
+      "selectors": [
+        "ng-template[ufITableCell]"
+      ]
+    },
+    "ITableEmpty": {
+      "selectors": [
+        "ng-template[ufITableEmpty]"
+      ]
+    },
+    "ITableErrorContent": {
+      "selectors": [
+        "ng-template[ufITableErrorContent]"
+      ]
+    },
+    "ITableHeader": {
+      "selectors": [
+        "ng-template[ufITableHeader]"
       ]
     },
     "ITabsBaseLeading": {

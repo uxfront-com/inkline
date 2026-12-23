@@ -34,6 +34,7 @@ export type SelectRecipeProps = { color?: "light" | "dark" | "neutral"; variant?
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type TableRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "outline"; size?: "sm" | "md" | "lg" };
 export type TabsRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "pill" | "soft"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
 export type TagGroupRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TagRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
