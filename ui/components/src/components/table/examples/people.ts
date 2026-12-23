@@ -11,6 +11,8 @@ export interface Person {
 	day: string;
 	/** What they've spent this month, in dollars. */
 	amount: number;
+	/** That amount as people read it. */
+	spent: string;
 }
 
 export const PEOPLE: Array<Person> = [
@@ -21,6 +23,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2024-11-04",
 		day: "Nov 4, 2024",
 		amount: 1200,
+		spent: "$1,200.00",
 	},
 	{
 		id: "grace",
@@ -29,6 +32,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2026-02-16",
 		day: "Feb 16, 2026",
 		amount: 80.5,
+		spent: "$80.50",
 	},
 	{
 		id: "alan",
@@ -37,6 +41,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2025-06-23",
 		day: "Jun 23, 2025",
 		amount: 950,
+		spent: "$950.00",
 	},
 	{
 		id: "mary",
@@ -45,6 +50,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2026-09-01",
 		day: "Sep 1, 2026",
 		amount: 412.25,
+		spent: "$412.25",
 	},
 	{
 		id: "edsger",
@@ -53,6 +59,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2025-01-13",
 		day: "Jan 13, 2025",
 		amount: 64,
+		spent: "$64.00",
 	},
 	{
 		id: "katherine",
@@ -61,6 +68,7 @@ export const PEOPLE: Array<Person> = [
 		joined: "2024-12-09",
 		day: "Dec 9, 2024",
 		amount: 2310.75,
+		spent: "$2,310.75",
 	},
 ];
 
@@ -69,9 +77,6 @@ export const COLUMNS: Array<TableColumn> = [
 	{ key: "name", label: "Name" },
 	{ key: "role", label: "Role" },
 ];
-
-/** How `toLocaleString` writes an amount in dollars. */
-export const DOLLARS: Intl.NumberFormatOptions = { style: "currency", currency: "USD" };
 
 const names = new Intl.Collator("en");
 

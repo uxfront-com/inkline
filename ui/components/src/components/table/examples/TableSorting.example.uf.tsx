@@ -3,7 +3,7 @@ import { computed, ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import ITable from "../styled/ITable.uf.tsx";
 import type { TableColumn, TableSort } from "../types.ts";
-import { DOLLARS, inOrder, PEOPLE } from "./people";
+import { inOrder, PEOPLE } from "./people";
 
 const columns: Array<TableColumn> = [
 	{ key: "name", label: "Name", sortable: true },
@@ -35,7 +35,7 @@ export default function TableSorting() {
 						{column.key === "joined" ? (
 							<time datetime={row.joined}>{row.day}</time>
 						) : column.key === "amount" ? (
-							row.amount.toLocaleString("en-US", DOLLARS)
+							row.spent
 						) : (
 							value
 						)}
