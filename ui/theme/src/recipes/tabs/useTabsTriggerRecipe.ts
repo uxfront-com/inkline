@@ -108,7 +108,6 @@ export const useTabsTriggerRecipe = createUseRecipe(
 				},
 				vertical: {
 					justifyContent: "flex-start",
-					width: "100%",
 					textAlign: "start",
 				},
 			},

@@ -27,7 +27,6 @@ function createInstance() {
 		"userSelect",
 		"textDecoration",
 		"textAlign",
-		"width",
 		"outline",
 		"outlineWidth",
 		"outlineStyle",
@@ -141,7 +140,6 @@ describe("useTabsTriggerRecipe", () => {
 
 			expect(recipe.variants!.orientation.vertical).toEqual({
 				justifyContent: "flex-start",
-				width: "100%",
 				textAlign: "start",
 			});
 		});

@@ -51,6 +51,9 @@ export const useTabsListRecipe = createUseRecipe("tabs-list", {
 			vertical: {
 				flexDirection: "column",
 				alignItems: "stretch",
+				// As wide as its labels, which wrap once they'd take more than half the row.
+				flexShrink: "0",
+				maxWidth: "50%",
 			},
 		},
 	},

@@ -9,6 +9,8 @@ function createInstance() {
 		"display",
 		"flexDirection",
 		"flexWrap",
+		"flexShrink",
+		"maxWidth",
 		"alignItems",
 		"gap",
 		"background",
@@ -67,7 +69,12 @@ describe("useTabsListRecipe", () => {
 
 			expect(recipe.variants!.orientation).toEqual({
 				horizontal: { flexDirection: "row", flexWrap: "wrap", alignItems: "center" },
-				vertical: { flexDirection: "column", alignItems: "stretch" },
+				vertical: {
+					flexDirection: "column",
+					alignItems: "stretch",
+					flexShrink: "0",
+					maxWidth: "50%",
+				},
 			});
 		});
 	});
