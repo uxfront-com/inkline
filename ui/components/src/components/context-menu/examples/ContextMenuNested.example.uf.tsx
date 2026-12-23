@@ -15,7 +15,7 @@ import IContextMenu from "../styled/IContextMenu.uf.tsx";
  * @category Components/Overlays/Context Menu
  */
 export default function ContextMenuNested() {
-	const cards = ["Write the brief", "Draw the icons", "Test on a phone"];
+	const cards = ["Write the brief", "Draw the icons", "Test on a phone", "Tell the team"];
 	const card = ref("");
 	const ran = ref("");
 	const run = (action: string, name: string) => {
