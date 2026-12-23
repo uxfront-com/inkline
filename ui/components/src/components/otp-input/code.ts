@@ -39,7 +39,7 @@ function toAsciiDigit(digit: string): string {
 export function cleanCode(text: string, { length, characters }: CodeRules): string {
 	return text
 		.normalize("NFKC") // Full-width letters and digits, from Chinese and Japanese keyboards.
-		.replace(/\p{Nd}/gu, toAsciiDigit)
+		.replaceAll(/\p{Nd}/gu, toAsciiDigit)
 		.replace(characters === "digits" ? /[^0-9]/g : /[^0-9a-z]/gi, "")
 		.slice(0, length);
 }
@@ -231,7 +231,7 @@ export function connectCode(root: HTMLElement): void {
 				return;
 			}
 			field.editing = false;
-			const { inputType, isComposing } = event as InputEvent;
+			const { inputType, isComposing } = event;
 			const rules = rulesOf(target);
 			if (isComposing) {
 				// Some phone keyboards compose every word, so a code can be complete before that ends. Changing
@@ -290,14 +290,13 @@ export function settleCode(input: HTMLInputElement, value: string, text = value)
 	}
 	const code = cleanCode(text, rulesOf(input));
 	// The app made something else of the last edit, like capitals, so the caret goes back to its place.
-	const redrawn = field !== undefined && field.caret !== null && code.length === field.last.length;
-	const caret = redrawn ? field.caret! : code.length;
+	const caret = field && code.length === field.last.length ? field.caret : null;
 	if (field) {
 		field.last = code;
 		field.sent.clear();
 	}
-	write(input, { value: code, start: caret, end: caret });
-	if (redrawn && input === input.ownerDocument.activeElement) {
+	write(input, { value: code, start: caret ?? code.length, end: caret ?? code.length });
+	if (caret !== null && input === input.ownerDocument.activeElement) {
 		// The framework may have written it first, which leaves the caret at the end.
 		input.setSelectionRange(caret, caret);
 	}

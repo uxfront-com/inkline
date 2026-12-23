@@ -1,6 +1,12 @@
+/** Where the caret or the selection of a text field starts and ends. */
+function selectionOf(input: HTMLInputElement): [start: number, end: number] {
+	const { selectionStart, selectionEnd, value } = input;
+	return [selectionStart ?? value.length, selectionEnd ?? value.length];
+}
+
 /** Writes the text of an `<input>` as the browser does, past the setter React puts on the element. */
 export function writeValue(input: HTMLInputElement, value: string): void {
-	Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+	Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
 }
 
 /** Puts the caret at a place in the code, or selects a part of it. */
@@ -18,8 +24,7 @@ export function insert(input: HTMLInputElement, text: string, inputType = "inser
 	if (!input.dispatchEvent(new InputEvent("beforeinput", { ...init, cancelable: true }))) {
 		return;
 	}
-	const start = input.selectionStart!;
-	const end = input.selectionEnd!;
+	const [start, end] = selectionOf(input);
 	writeValue(input, input.value.slice(0, start) + text + input.value.slice(end));
 	input.setSelectionRange(start + text.length, start + text.length);
 	input.dispatchEvent(new InputEvent("input", init));
@@ -27,9 +32,9 @@ export function insert(input: HTMLInputElement, text: string, inputType = "inser
 
 /** Composes `text` in the field as a phone's keyboard does, one step for each of `steps`. */
 export function compose(input: HTMLInputElement, steps: Array<string>): void {
-	const start = input.selectionStart!;
+	const [start, end] = selectionOf(input);
 	const head = input.value.slice(0, start);
-	const tail = input.value.slice(input.selectionEnd!);
+	const tail = input.value.slice(end);
 	input.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
 	for (const data of steps) {
 		const init = { inputType: "insertCompositionText", data, isComposing: true, bubbles: true };

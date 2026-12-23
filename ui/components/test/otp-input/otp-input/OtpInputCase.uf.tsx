@@ -66,7 +66,9 @@ export default function OtpInputCase({
 		() => value.value,
 		(current) => {
 			emit("input", current);
-			if (scenario === "uppercase") value.value = current.toUpperCase();
+			if (scenario === "uppercase") {
+				value.value = current.toUpperCase();
+			}
 		},
 	);
 

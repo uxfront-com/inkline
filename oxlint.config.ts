@@ -53,6 +53,7 @@ export default defineConfig({
 				"ui/components/src/components/combobox/styled/ICombobox.uf.tsx",
 				"ui/components/src/components/combobox/examples/**",
 				"ui/components/test/combobox/**/*.uf.tsx",
+				"ui/components/src/components/otp-input/examples/**",
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
 				"ui/components/test/tabs/**/*.uf.tsx",

@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IButton from "../../button/styled/IButton.uf.tsx";
 import IField from "../../field/styled/IField.uf.tsx";
 import IOtpInput from "../styled/IOtpInput.uf.tsx";
+import { verify } from "./verify";
 
 /**
  * A form with one six-digit code, its hint, a submit button and "Send a new code". `123456` is right,
@@ -17,18 +18,6 @@ export default function OtpInputForm() {
 	const error = ref("");
 	const status = ref("");
 	const checking = ref(false);
-
-	/**
-	 * Stands in for the server: `123456` is right, `000000` has expired and anything else is wrong.
-	 * Returns an error message, or an empty string for the right code.
-	 */
-	async function verify(entered: string): Promise<string> {
-		await new Promise((resolve) => setTimeout(resolve, 800));
-		if (entered === "123456") return "";
-		return entered === "000000"
-			? "That code has expired. Send a new one."
-			: "That code isn't right. Check the message and try again.";
-	}
 
 	async function check() {
 		if (checking.value) return;
