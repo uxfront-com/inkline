@@ -15,7 +15,7 @@ import IProgress from "../styled/IProgress.uf.tsx";
  */
 export default function ProgressAnatomy() {
 	return (
-		<div class="_display:flex _justify-content:center">
+		<div class="_display:flex _justify-content:center _max-width:[100%]">
 			<div
 				inert
 				class="_position:relative _width:[20rem] _max-width:[100%] _padding-top:[3rem] _padding-bottom:[1rem] _color:text"

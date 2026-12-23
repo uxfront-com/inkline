@@ -430,10 +430,11 @@ export const useProgressBarRecipe = createUseRecipe(
 			},
 		});
 
-		// Forced colors drop the fill's background too, and a system color stays.
+		// Forced colors drop the fill's background too, and a system color stays. It's important, since
+		// the colors of a dark theme are as specific as this and come later.
 		s.selector(".progress .progress-bar", {
 			[FORCED_COLORS]: {
-				background: "Highlight",
+				background: "Highlight !important",
 			},
 		});
 	},

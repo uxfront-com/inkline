@@ -51,7 +51,7 @@ export default function ProgressUpload() {
 	return (
 		<div class="_display:flex _flex-direction:column _gap:md _width:[24rem] _max-width:[100%] _font-size:sm">
 			<div class="_display:flex _flex-direction:column _gap:xs">
-				<div class="_display:flex _justify-content:space-between _gap:sm">
+				<div class="_display:flex _justify-content:[space-between] _gap:sm">
 					<span id="upload-photos">Holiday photos</span>
 					<span class="_font-variant-numeric:tabular-nums">
 						{done.value} of {TOTAL} photos

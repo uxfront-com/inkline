@@ -106,12 +106,12 @@ describeTargets("progress/progress", () => {
 		// The test browser has no forced colors, so this reads the rules it would apply.
 		const forced = (selector: string) =>
 			[...sheet!.sheet!.cssRules]
-				.filter((rule) => rule instanceof CSSStyleRule && rule.selectorText === selector)
+				.filter((rule) => "selectorText" in rule && rule.selectorText === selector)
 				.map((rule) => rule.cssText)
 				.find((text) => text.includes("forced-colors"));
 		expect(forced(".progress")).toMatch(
 			/outline: canvastext solid 1px|outline: 1px solid canvastext/i,
 		);
-		expect(forced(".progress .progress-bar")).toMatch(/background: highlight/i);
+		expect(forced(".progress .progress-bar")).toMatch(/background: highlight !important/i);
 	});
 });

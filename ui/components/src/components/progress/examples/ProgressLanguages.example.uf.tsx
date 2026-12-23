@@ -15,7 +15,7 @@ export default function ProgressLanguages() {
 			class="_display:flex _flex-direction:column _gap:md _width:[24rem] _max-width:[100%] _font-size:sm"
 		>
 			<div class="_display:flex _flex-direction:column _gap:xs">
-				<div class="_display:flex _justify-content:space-between _gap:sm">
+				<div class="_display:flex _justify-content:[space-between] _gap:sm">
 					<span id="languages-upload">جارٍ رفع الملفات</span>
 					<span>٣ من ١٠ ملفات</span>
 				</div>

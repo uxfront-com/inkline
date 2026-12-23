@@ -17,7 +17,7 @@ export default function ProgressBecomesKnown() {
 	return (
 		<div class="_display:flex _flex-direction:column _gap:md _width:[24rem] _max-width:[100%] _font-size:sm">
 			<div class="_display:flex _flex-direction:column _gap:xs">
-				<div class="_display:flex _justify-content:space-between _gap:sm">
+				<div class="_display:flex _justify-content:[space-between] _gap:sm">
 					<span id="becomes-known-export">Preparing your export</span>
 					<span>{counted.value ? "12 of 40 files" : "Counting your files"}</span>
 				</div>
