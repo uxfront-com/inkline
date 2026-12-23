@@ -96,7 +96,7 @@ export function connectSlider(
 			state.moved = undefined;
 			if (state.ending) return;
 			state.ending = true;
-			// The keyboard's `change` comes in the same breath as its `input`, so the page gets to cap or
+			// The keyboard's `change` comes right after its `input`, so the page gets to cap or
 			// refuse the change first, and `commit` reports what it holds.
 			void answered().then(() => {
 				state.ending = false;

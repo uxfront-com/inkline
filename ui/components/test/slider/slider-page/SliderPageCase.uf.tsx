@@ -30,19 +30,25 @@ export default function SliderPageCase() {
 	watch(
 		() => volume.value,
 		(next) => {
-			if (next > MOST_VOLUME && max.value === 100) volume.value = MOST_VOLUME;
+			if (next > MOST_VOLUME && max.value === 100) {
+				volume.value = MOST_VOLUME;
+			}
 		},
 	);
 	watch(
 		() => highest.value,
 		(next) => {
-			if (next > HIGHEST_PRICE && max.value === 100) highest.value = HIGHEST_PRICE;
+			if (next > HIGHEST_PRICE && max.value === 100) {
+				highest.value = HIGHEST_PRICE;
+			}
 		},
 	);
 	watch(
 		() => fixed.value,
 		(next) => {
-			if (next !== FIXED) fixed.value = FIXED;
+			if (next !== FIXED) {
+				fixed.value = FIXED;
+			}
 		},
 	);
 	return (

@@ -92,7 +92,9 @@ describeTargets("slider/slider-page", () => {
 			interactive,
 			async () => {
 				const view = await mountScenario(SliderPageCase, "default");
-				for (const name of buttons) await press(view, name);
+				for (const name of buttons) {
+					await press(view, name);
+				}
 				await expect.poll(() => said(view)).toBe(words);
 				await expect.poll(() => sent(view)).toBe(form);
 				await view.expectParity(buttons.join("-").toLowerCase().replaceAll(" ", "-"));
