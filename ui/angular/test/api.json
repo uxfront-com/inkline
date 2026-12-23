@@ -59,6 +59,8 @@
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
       "IPopoverBasePointer",
+      "IProgressBase",
+      "IProgressBaseIndicator",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -154,6 +156,7 @@
       "IInputLeading",
       "IInputTrailing",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISelectArrow",
@@ -1257,6 +1260,50 @@
       ],
       "attributes": true
     },
+    "IProgress": {
+      "selectors": [
+        "uf-i-progress"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "selectors": [
+        "uf-i-progress-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IRadioBase": {
       "selectors": [
         "uf-i-radio-base"
@@ -2210,6 +2257,11 @@
     "IPopoverBasePointer": {
       "selectors": [
         "ng-template[ufIPopoverBasePointer]"
+      ]
+    },
+    "IProgressBaseIndicator": {
+      "selectors": [
+        "ng-template[ufIProgressBaseIndicator]"
       ]
     },
     "ISelectArrow": {

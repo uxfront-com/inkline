@@ -1,0 +1,11 @@
+{
+	"description": "The styled progress bar: a value, no value, a class of the page's own, the five sizes, the nine colors, and bars in a right-to-left part of the page.",
+	"ssr": {
+		"known": { "props": { "value": 45 } },
+		"unknown": { "props": {} },
+		"restyled": { "props": { "scenario": "restyled" } },
+		"sizes": { "props": { "scenario": "sizes" } },
+		"colors": { "props": { "scenario": "colors" } },
+		"directions": { "props": { "scenario": "directions" } }
+	}
+}

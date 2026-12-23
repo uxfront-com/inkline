@@ -1,0 +1,3 @@
+- text: Uploading files
+- progressbar "Uploading files"
+- paragraph: This can take a few minutes.
