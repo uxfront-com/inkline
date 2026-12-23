@@ -6,6 +6,8 @@ import ILink from "../styled/ILink.uf.tsx";
 // above it that repeats its widths, with the label and the new-tab words written in it in a transparent
 // color, so each number lands over its part whatever the font. Their lines end on the parts, 0.25em into
 // the link. Markers 1 and 6 hang below, from the dashed line and from the ring.
+// The stage is `ltr`, since its English text reads left to right on any page, and in a right-to-left
+// one the browser would reorder the words under their markers.
 /**
  * The parts of a `standalone` link that opens in a new tab, with both icons and its focus ring.
  *
@@ -21,7 +23,7 @@ import ILink from "../styled/ILink.uf.tsx";
 export default function LinkAnatomy() {
 	return (
 		<div class="_display:flex _justify-content:center">
-			<div inert class="_display:flex _padding-y:[3.5rem] _padding-x:[1rem]">
+			<div inert dir="ltr" class="_display:flex _padding-y:[3.5rem] _padding-x:[1rem]">
 				<span class="_position:relative _display:inline-flex _font-size:[1rem] _line-height:[1.5] _white-space:nowrap">
 					<ILink variant="standalone" label="Tax rates" href="#tax-rates" target="_blank">
 						{{
