@@ -1,0 +1,13 @@
+{
+	"description": "The styled skeleton: its three shapes, several lines, sizes from the page's own classes, a right-to-left part of the page, and the text that takes its place.",
+	"ssr": {
+		"line": { "props": {} },
+		"lines": { "props": { "lines": 3 } },
+		"circle": { "props": { "shape": "circle" } },
+		"block": { "props": { "shape": "block" } },
+		"sized": { "props": { "scenario": "sized" } },
+		"directions": { "props": { "scenario": "directions" } },
+		"swap": { "props": { "scenario": "swap" } },
+		"swapped": { "props": { "scenario": "swap", "loading": false } }
+	}
+}
