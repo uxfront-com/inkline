@@ -52,7 +52,7 @@ export default function DrawerNested() {
 				id="nested-project"
 				title="Edit project"
 				open={open.value}
-				onClose={(reason) => close(reason)}
+				onClose={(reason: string) => close(reason)}
 			>
 				{{
 					default: () => (

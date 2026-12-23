@@ -70,14 +70,19 @@ const states = [
 	},
 ];
 
+/** The styles of the light theme, with the dark theme's over them when it's on. */
+function themed(light: unknown, darkOnes: unknown, dark: boolean): Slot {
+	return dark ? { ...(light as Slot), ...(darkOnes as Slot) } : (light as Slot);
+}
+
 const panels = drawer
 	.compoundVariants!.filter(({ match }) => match.color)
 	.flatMap(({ match, css }) =>
 		[false, true].map((dark) => {
-			const { color, background } = {
-				...(css as Slot),
-				...(dark ? ((css as Slot)["&:dark"] as Slot) : {}),
-			} as { color: string; background: string };
+			const { color, background } = themed(css, css?.["&:dark"], dark) as {
+				color: string;
+				background: string;
+			};
 			return {
 				name: `${match.color} ${match.variant} in the ${dark ? "dark" : "light"} theme`,
 				dark,
@@ -90,7 +95,7 @@ const panels = drawer
 const icons = panels.flatMap((panel) =>
 	states.map(({ state, selector, own, ownDark }) => {
 		const set = closeStyles(selector);
-		const fallback = { ...(own as Slot), ...(panel.dark ? (ownDark as Slot) : {}) };
+		const fallback = themed(own, ownDark, panel.dark);
 		const color =
 			set.color === "inherit" ? panel.text : resolve(String(fallback.color), panel.dark);
 		// How much of the icon's color its background has, in percent.
