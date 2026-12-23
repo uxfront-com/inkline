@@ -1,0 +1,12 @@
+- button "Find a command"
+- textbox "Note"
+- button "Next"
+- dialog "Commands":
+  - heading "Commands" [level=2]
+  - button "Close"
+  - combobox "Search commands" [expanded]: settings
+  - listbox "Commands":
+    - group "Account":
+      - text: Account
+      - option "Open settings" [selected]
+  - status: 1 command

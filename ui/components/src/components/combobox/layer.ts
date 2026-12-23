@@ -13,6 +13,7 @@
 // `Space`, `Home`, `End` and the side arrows are the text field's own.
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
 import { startPosition } from "../../floating/position";
+import { countSoon, isComposing, showOption, stepOf } from "../../list/filtering";
 import { moveHighlight } from "../../list/listbox";
 import type { SelectItem, SelectOption } from "../select/types.ts";
 import { fillLabel, flatOptions } from "../select/value";
@@ -45,12 +46,6 @@ export const CREATE_EVENT = "combobox-create";
 const DEFAULT_GAP = 4;
 /** The space the panel keeps from the screen's edge. */
 const EDGE = 16;
-/** How far `PageUp` and `PageDown` move the highlight. */
-const PAGE = 10;
-/** How long typing pauses before the count is read, as in GOV.UK's accessible-autocomplete. */
-const COUNT_PAUSE = 1400;
-/** The `keyCode` of a key an input method took, which Safari sends after `isComposing` ends. */
-const COMPOSING_KEY = 229;
 /** The fields that keep `Enter` from submitting a form with no submit button, past the first one. */
 const BLOCKS_SUBMIT = new Set([
 	"text",
@@ -101,7 +96,8 @@ interface Combobox {
 	/** The highlight, as `HIGHLIGHT_EVENT` gives it. */
 	active: number;
 	pending?: Pending;
-	countTimer?: ReturnType<typeof setTimeout>;
+	/** Calls off the count that waits for typing to pause. */
+	stopCount?: () => void;
 	stopPosition?: () => void;
 	/** Whether it has used the live region, so it lets go of it when it leaves. */
 	speaks: boolean;
@@ -397,7 +393,7 @@ function highlight(state: Combobox, index: number): void {
 	requestAnimationFrame(() => {
 		if (!isOpen(state)) return;
 		const place = rows(state).findIndex((row) => row.index === state.active);
-		optionElements(state)[place]?.scrollIntoView({ block: "nearest" });
+		showOption(optionElements(state)[place]);
 	});
 }
 
@@ -431,7 +427,7 @@ function open(state: Combobox): void {
 }
 
 function close(state: Combobox): void {
-	clearTimeout(state.countTimer);
+	state.stopCount?.();
 	if (isOpen(state)) state.panel.hidePopover();
 }
 
@@ -559,28 +555,23 @@ function onInput(state: Combobox, event: Event): void {
 	// Nothing is highlighted while people type, so `Enter` keeps what they typed.
 	highlight(state, -1);
 	open(state);
-	countSoon(state);
+	state.stopCount?.();
+	state.stopCount = countSoon(state.root, () => (isOpen(state) ? countOf(state) : undefined));
 }
 
-/** Announces how many options match, once typing pauses, so it doesn't talk over what people type. */
-function countSoon(state: Combobox): void {
-	clearTimeout(state.countTimer);
-	state.countTimer = setTimeout(() => {
-		if (!isOpen(state)) return;
-		const { createLabel, emptyLabel, resultLabel, resultsLabel } = state.settings;
-		const count = matching(state).length;
-		const text = created(state);
-		if (count > 0) {
-			const template = count === 1 ? resultLabel : resultsLabel;
-			announce(state.root, fillLabel(template, "count", String(count)));
-		} else {
-			announce(state.root, text ? fillLabel(createLabel, "text", text) : emptyLabel);
-		}
-	}, COUNT_PAUSE);
+/** What screen readers hear about the list: how many options match, or the text there is instead. */
+function countOf(state: Combobox): string {
+	const { createLabel, emptyLabel, resultLabel, resultsLabel } = state.settings;
+	const count = matching(state).length;
+	const text = created(state);
+	if (count > 0) {
+		return fillLabel(count === 1 ? resultLabel : resultsLabel, "count", String(count));
+	}
+	return text ? fillLabel(createLabel, "text", text) : emptyLabel;
 }
 
 function onKeydown(state: Combobox, event: KeyboardEvent): void {
-	if (event.defaultPrevented || event.isComposing || event.keyCode === COMPOSING_KEY) return;
+	if (event.defaultPrevented || isComposing(event)) return;
 	if (state.input.readOnly) return;
 	const { key, altKey } = event;
 	const { multiple, picked } = state.settings;
@@ -601,7 +592,7 @@ function onKeydown(state: Combobox, event: KeyboardEvent): void {
 		}
 	} else if ((key === "PageDown" || key === "PageUp") && opened) {
 		event.preventDefault();
-		move(state, key === "PageDown" ? PAGE : -PAGE);
+		move(state, stepOf(event));
 	} else if (key === "Enter") {
 		if (!opened) {
 			// The form submits what people see, so a value that changes is in the page first.

@@ -1,0 +1,5 @@
+/* The anatomy's palette stands in the page, as tall as what's in it, and not in a screen of its own. */
+.anatomy-palette {
+	--command-palette--offset: 0px;
+	--command-palette--room: 100rem;
+}

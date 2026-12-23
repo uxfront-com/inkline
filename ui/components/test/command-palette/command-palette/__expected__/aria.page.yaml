@@ -1,0 +1,12 @@
+- button "Find a command"
+- textbox "Note"
+- button "Next"
+- dialog "Assign to…":
+  - heading "Assign to…" [level=2]
+  - button "Close"
+  - button "Back"
+  - combobox "Search commands" [expanded]
+  - listbox "Assign to…":
+    - option "Ada Lovelace"
+    - option "Grace Hopper"
+  - status: Assign to…. 2 commands

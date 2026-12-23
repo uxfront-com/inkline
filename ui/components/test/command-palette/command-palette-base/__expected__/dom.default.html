@@ -1,0 +1,57 @@
+<div>
+  <button id="opener" type="button">
+    "Find a command"
+  </button>
+  <dialog aria-labelledby="palette-title" data-size="md" id="palette">
+    <div data-slot="header">
+      <h2 data-slot="title" id="palette-title">
+        "Commands"
+      </h2>
+      <button data-icon-only="" data-slot="close" type="button">
+        <span aria-hidden="true" data-slot="leading">
+          <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </span>
+        <span data-slot="label">
+          "Close"
+        </span>
+      </button>
+    </div>
+    <div data-slot="body">
+      <div data-slot="palette">
+        <div data-slot="search">
+          <input aria-autocomplete="list" aria-controls="palette-list" aria-expanded="true" aria-label="Search commands" autocapitalize="off" autocomplete="off" data-autofocus="" data-slot="control" enterkeyhint="go" form="" role="combobox" spellcheck="false" type="text" uf:value="">
+        </div>
+        <div aria-label="Commands" data-slot="list" id="palette-list" role="listbox" tabindex="-1">
+          <div role="none">
+            <div aria-describedby="palette-option-0-shortcut" aria-selected="false" data-slot="option" id="palette-option-0" role="option">
+              <span data-slot="option-label">
+                "Reload"
+              </span>
+              <kbd aria-hidden="true" data-slot="shortcut" id="palette-option-0-shortcut">
+                "⌘R"
+              </kbd>
+            </div>
+          </div>
+          <div aria-labelledby="palette-group-1" data-slot="group" role="group">
+            <div data-slot="group-label" id="palette-group-1" role="presentation">
+              "Project"
+            </div>
+            <div aria-selected="false" data-slot="option" id="palette-option-1" role="option">
+              <span data-slot="option-label">
+                "New project"
+              </span>
+            </div>
+            <div aria-selected="false" data-slot="option" id="palette-option-2" role="option">
+              <span data-slot="option-label">
+                "Assign to…"
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
