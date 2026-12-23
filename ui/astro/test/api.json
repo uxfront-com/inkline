@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -24,7 +26,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -46,6 +50,8 @@
       "ITooltipBase"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -66,7 +72,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -81,6 +89,53 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "class",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "class",
+        "headingLevel",
+        "name",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "class",
+        "heading",
+        "open",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "class",
+        "heading",
+        "open",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IAvatar": {
       "props": [
         "alt",
@@ -773,6 +828,36 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -801,6 +886,40 @@
         "placement",
         "style",
         "title"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
       ],
       "models": [],
       "events": [],

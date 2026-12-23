@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -24,7 +26,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -47,6 +51,8 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -67,7 +73,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -82,6 +90,57 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "children",
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "children",
+        "headingLevel",
+        "name"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "children",
+        "heading",
+        "headingContent"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
     "IAvatar": {
       "props": [
         "alt",
@@ -839,6 +898,38 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "children",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "children",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -879,6 +970,37 @@
         "onClose",
         "onOpenChange"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "indicator",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {

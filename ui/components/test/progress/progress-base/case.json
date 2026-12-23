@@ -1,0 +1,14 @@
+{
+	"description": "The headless progress bar: a value, a value in words, no value, a bar named and described by the page's text, a slotted fill, and the bars that warn in development.",
+	"ssr": {
+		"known": { "props": { "value": 45 } },
+		"words": { "props": { "value": 3, "max": 10, "valueText": "3 of 10 files" } },
+		"hundredths": { "props": { "value": 29 } },
+		"fraction": { "props": { "value": 0.29, "max": 1 } },
+		"nearly": { "props": { "value": 99.9 } },
+		"done": { "props": { "value": 10, "max": 10 } },
+		"unknown": { "props": { "valueText": "3 of 10 files" } },
+		"labelled": { "props": { "scenario": "labelled" } },
+		"slotted": { "props": { "scenario": "slotted" } }
+	}
+}

@@ -1,0 +1,9 @@
+/* The restyle example's class. It sets the Accordion's tokens, and wins over the recipe's, which it
+   sets at zero specificity. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. */
+.restyle-accordion {
+	--accordion--border-color: var(--color--primary);
+	--accordion--padding-inline: 1.5rem;
+	--accordion--trigger--min-height: 3.5rem;
+	--accordion--icon--size: 1.25rem;
+}
