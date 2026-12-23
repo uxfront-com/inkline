@@ -1,0 +1,3 @@
+- button "Before"
+- link "Annual report (PDF, 2 MB)":
+  - /url: "#report.pdf"

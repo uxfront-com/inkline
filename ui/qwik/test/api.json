@@ -27,7 +27,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -70,7 +72,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -1048,6 +1052,40 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -1093,6 +1131,43 @@
         "onClose$",
         "onOpenChange$"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "ref",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "indicator$",
+        "label",
+        "max",
+        "ref",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {

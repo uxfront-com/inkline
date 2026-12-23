@@ -27,7 +27,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -70,7 +72,9 @@
       "IFieldGroup",
       "IHamburgerMenu",
       "IInput",
+      "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -1089,6 +1093,46 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "props": [
+        "children",
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "props": [
+        "children",
+        "class",
+        "color",
+        "href",
+        "label",
+        "leading",
+        "newTabLabel",
+        "style",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -1133,6 +1177,45 @@
       "events": [
         "onclose"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "indicator",
+        "label",
+        "max",
+        "size",
+        "style",
+        "value",
+        "valueText"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"value\":45}",
+      "dom": [
+        "<div style=\"width: 200px;\">",
+        "  <div aria-label=\"Uploading files\" aria-valuemax=\"100\" aria-valuemin=\"0\" aria-valuenow=\"45\" class=\"_background:color.gray-200 _border-radius:md _dark:background:color.gray-800 _display:[flex] _height:0.5 _overflow:[hidden] _width:[100%] progress\" data-color=\"primary\" data-size=\"md\" role=\"progressbar\" style=\"--progress--value: 45%;\">",
+        "    <div aria-hidden=\"true\" class=\"_background:color.primary _border-radius:md _height:[100%] _transition-duration:[300ms] _transition-property:[width] _transition-timing-function:ease-in-out progress-bar\" data-slot=\"indicator\"></div>",
+        "  </div>",
+        "</div>"
+      ],
+      "aria": [
+        "- progressbar \"Uploading files\""
+      ],
+      "events": {}
+    }
+  ]
+}
