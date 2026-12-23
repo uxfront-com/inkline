@@ -21,6 +21,7 @@ export * from "./field-group";
 export * from "./hamburger-menu";
 export * from "./input";
 export * from "./input-date";
+export * from "./link";
 export * from "./media";
 export * from "./nav";
 export * from "./otp";

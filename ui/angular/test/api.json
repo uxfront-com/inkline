@@ -48,6 +48,9 @@
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
+      "ILinkBase",
+      "ILinkBaseLeading",
+      "ILinkBaseTrailing",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
@@ -131,6 +134,9 @@
       "IInputActions",
       "IInputLeading",
       "IInputTrailing",
+      "ILink",
+      "ILinkLeading",
+      "ILinkTrailing",
       "IPopover",
       "IRadioGroup",
       "ISelect",
@@ -1055,6 +1061,46 @@
       "events": [],
       "attributes": true
     },
+    "ILink": {
+      "selectors": [
+        "uf-i-link"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ILinkBase": {
+      "selectors": [
+        "uf-i-link-base"
+      ],
+      "props": [
+        "class",
+        "color",
+        "href",
+        "label",
+        "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IPopover": {
       "selectors": [
         "uf-i-popover"
@@ -1897,6 +1943,26 @@
     "IInputTrailing": {
       "selectors": [
         "ng-template[ufIInputTrailing]"
+      ]
+    },
+    "ILinkBaseLeading": {
+      "selectors": [
+        "ng-template[ufILinkBaseLeading]"
+      ]
+    },
+    "ILinkBaseTrailing": {
+      "selectors": [
+        "ng-template[ufILinkBaseTrailing]"
+      ]
+    },
+    "ILinkLeading": {
+      "selectors": [
+        "ng-template[ufILinkLeading]"
+      ]
+    },
+    "ILinkTrailing": {
+      "selectors": [
+        "ng-template[ufILinkTrailing]"
       ]
     },
     "IPopoverBaseBody": {
