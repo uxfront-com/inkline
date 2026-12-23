@@ -423,12 +423,15 @@ export const useProgressBarRecipe = createUseRecipe(
 		});
 		// These two are important, since the sanitize preset stops every animation under reduced
 		// motion, and the fade has to keep going to show that something's happening.
-		s.selector(":where(.progress[data-indeterminate]) .progress-bar", {
-			[REDUCED_MOTION]: {
-				animationDuration: "1.6s !important",
-				animationIterationCount: "infinite !important",
+		s.selector(
+			':where(.progress[data-indeterminate]) .progress-bar:where([data-slot="indicator"])',
+			{
+				[REDUCED_MOTION]: {
+					animationDuration: "1.6s !important",
+					animationIterationCount: "infinite !important",
+				},
 			},
-		});
+		);
 
 		// Forced colors drop the fill's background too, and a system color stays. It's important, since
 		// the colors of a dark theme are as specific as this and come later.
