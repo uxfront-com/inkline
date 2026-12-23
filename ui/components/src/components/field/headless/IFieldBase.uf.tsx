@@ -14,10 +14,11 @@ import type { FieldBaseProps, FieldControlProps } from "../types.ts";
 // name themselves and get no label. A Radio Group renders its own legend, hint and error, so the
 // Field hands it `hint` and `error` and renders only its root around it.
 //
-// The hint's and error's ids come from `id`, so the markup is the same on the server, on the client
-// and in every snapshot. The error is only in the page while it's set, and isn't a live region:
-// people hear it when they reach the control. `ariaDescribedby` and `ariaInvalid` are worked out in
-// the template, so a late `hint` or `error` always reaches the control on every target.
+// The label's, hint's and error's ids come from `id`, so the markup is the same on the server, on the
+// client and in every snapshot. A control the label can't point at, like a Slider's range, is named by
+// the label's `id`, `<id>-label`. The error is only in the page while it's set, and isn't a live
+// region: people hear it when they reach the control. `ariaDescribedby` and `ariaInvalid` are worked
+// out in the template, so a late `hint` or `error` always reaches the control on every target.
 //
 // In development, it warns once it's mounted when it has no `id`, a `label` its control doesn't
 // take, a native checkbox or radio that isn't an Inkline control, or other than one control.
@@ -72,7 +73,7 @@ export default function IFieldBase({
 	return (
 		<div ref={root} data-control={control} data-size={size}>
 			{label && (control === "text" || control === "switch") ? (
-				<label data-slot="label" for={id}>
+				<label data-slot="label" id={id ? `${id}-label` : undefined} for={id}>
 					{label}
 				</label>
 			) : null}

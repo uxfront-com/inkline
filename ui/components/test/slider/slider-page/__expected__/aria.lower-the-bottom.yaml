@@ -1,0 +1,12 @@
+- form "Filters":
+  - slider "Volume": "-50"
+  - group "Price":
+    - slider "Lowest price": "-50"
+    - slider "Highest price": "80"
+  - slider "Fixed": "50"
+- status: "-50, -50 to 80, 50, saved"
+- button "Raise the top"
+- button "Lower the bottom"
+- button "Shrink"
+- button "Coarse"
+- button "Put back"

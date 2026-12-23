@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "click getByText('Price')",
+      "dom": [
+        "<div>",
+        "  <div class=\"-size-lg _color:text _display:[flex] _flex-direction:[column] _gap:1 _min-width:[0] field\" data-control=\"text\" data-size=\"lg\">",
+        "    <label data-slot=\"label\" for=\"price\" id=\"price-label\">",
+        "      \"Price\"",
+        "    </label>",
+        "    <p data-slot=\"hint\" id=\"price-hint\">",
+        "      \"For one night\"",
+        "    </p>",
+        "    <div aria-labelledby=\"price-label\" class=\"_align-items:[center] _display:[inline-flex] _flex-direction:[row] _justify-content:[center] _min-height:1.5 _position:[relative] _touch-action:[pan-y] _user-select:[none] _width:[100%] slider\" data-color=\"primary\" data-min-gap=\"0\" data-orientation=\"horizontal\" data-range=\"\" data-size=\"lg\" role=\"group\" style=\"--slider--end: 1; --slider--start: 0;\">",
+        "      <input aria-describedby=\"price-hint price-error\" aria-invalid=\"true\" aria-label=\"Lowest price\" aria-orientation=\"horizontal\" aria-valuetext=\"0\" data-slot=\"control\" id=\"price\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" uf:focused=\"\" uf:value=\"0\">",
+        "      <input aria-describedby=\"price-hint price-error\" aria-invalid=\"true\" aria-label=\"Highest price\" aria-orientation=\"horizontal\" aria-valuetext=\"100\" data-slot=\"control\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" uf:value=\"100\">",
+        "      <span aria-hidden=\"true\" class=\"_background:color.gray-200 _border-radius:full _dark:background:color.gray-800 _display:[flex] _height:0.75 _overflow:[hidden] _width:[100%] slider-track\" data-slot=\"track\">",
+        "        <span class=\"_background:color.primary _border-radius:full _height:[100%] slider-range\" data-slot=\"fill\"></span>",
+        "      </span>",
+        "      <span aria-hidden=\"true\" class=\"_active:cursor:[grabbing] _background:color.primary _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.5 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.5 slider-thumb\" data-slot=\"thumb\"></span>",
+        "      <span aria-hidden=\"true\" class=\"_active:cursor:[grabbing] _background:color.primary _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.5 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.5 slider-thumb\" data-slot=\"thumb\"></span>",
+        "    </div>",
+        "    <p data-slot=\"error\" id=\"price-error\">",
+        "      \"Pick a wider range\"",
+        "    </p>",
+        "  </div>",
+        "  <div class=\"-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field\" data-control=\"text\" data-size=\"md\">",
+        "    <label data-slot=\"label\" for=\"distance\" id=\"distance-label\">",
+        "      \"Distance\"",
+        "    </label>",
+        "    <div class=\"_align-items:[center] _cursor:[not-allowed] _display:[inline-flex] _flex-direction:[row] _justify-content:[center] _min-height:1.25 _opacity:[0.5] _position:[relative] _touch-action:[pan-y] _user-select:[none] _width:[100%] slider\" data-color=\"primary\" data-disabled=\"\" data-orientation=\"horizontal\" data-size=\"md\" style=\"--slider--end: 0; --slider--start: 0;\">",
+        "      <input aria-orientation=\"horizontal\" aria-valuetext=\"0\" data-slot=\"control\" disabled=\"\" id=\"distance\" max=\"100\" min=\"0\" step=\"1\" type=\"range\" uf:value=\"0\">",
+        "      <span aria-hidden=\"true\" class=\"_background:color.gray-200 _border-radius:full _dark:background:color.gray-800 _display:[flex] _height:0.5 _overflow:[hidden] _width:[100%] slider-track\" data-slot=\"track\">",
+        "        <span class=\"_background:color.primary _border-radius:full _height:[100%] slider-range\" data-slot=\"fill\"></span>",
+        "      </span>",
+        "      <span aria-hidden=\"true\" class=\"_active:cursor:[grabbing] _background:color.primary _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.25 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.25 slider-thumb\" data-slot=\"thumb\"></span>",
+        "    </div>",
+        "  </div>",
+        "  <button type=\"button\">",
+        "    \"Fix it\"",
+        "  </button>",
+        "</div>"
+      ],
+      "aria": [
+        "- text: Price",
+        "- paragraph: For one night",
+        "- group \"Price\":",
+        "  - slider \"Lowest price\" [invalid]: \"0\"",
+        "  - slider \"Highest price\" [invalid]: \"100\"",
+        "- paragraph: Pick a wider range",
+        "- text: Distance",
+        "- slider \"Distance\" [disabled]: \"0\"",
+        "- button \"Fix it\""
+      ],
+      "events": {}
+    }
+  ]
+}
