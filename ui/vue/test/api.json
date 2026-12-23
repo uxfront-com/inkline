@@ -1,6 +1,8 @@
 {
   "entries": {
     ".": [
+      "IAccordionBase",
+      "IAccordionItemBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -26,6 +28,7 @@
       "IInputSuffixBase",
       "ILinkBase",
       "IPopoverBase",
+      "IProgressBase",
       "IRadioBase",
       "IRadioFieldBase",
       "IRadioGroupBase",
@@ -45,6 +48,8 @@
       "toast"
     ],
     "./styled": [
+      "IAccordion",
+      "IAccordionItem",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -67,6 +72,7 @@
       "IInput",
       "ILink",
       "IPopover",
+      "IProgress",
       "IRadioGroup",
       "ISelect",
       "ISpinner",
@@ -80,6 +86,47 @@
     ]
   },
   "components": {
+    "IAccordion": {
+      "props": [
+        "color",
+        "headingLevel",
+        "name",
+        "size",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionBase": {
+      "props": [
+        "headingLevel",
+        "name"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItem": {
+      "props": [
+        "heading"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IAccordionItemBase": {
+      "props": [
+        "heading"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IAvatar": {
       "props": [
         "alt",
@@ -780,6 +827,36 @@
       "events": [
         "close"
       ],
+      "attributes": true
+    },
+    "IProgress": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IProgressBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "label",
+        "max",
+        "size",
+        "value",
+        "valueText"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IRadioBase": {

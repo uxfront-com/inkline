@@ -5,7 +5,8 @@ import { createUseRecipe } from "@styleframe/theme";
  * Wraps a stack of accordion items.
  *
  * - `solid` renders an enclosed, bordered surface (card-like).
- * - `ghost` is chromeless — only the item dividers remain.
+ * - `ghost` is chromeless — only the item dividers remain. It takes the page's
+ *   text color, so each color needs a page of its own lightness around it.
  *
  * Supports color (light, dark, neutral), variant (solid, ghost), and size axes.
  */
@@ -22,8 +23,11 @@ export const useAccordionRecipe = createUseRecipe("accordion", {
 	},
 	variants: {
 		color: {
+			// `ghost` in this color is made for a light page, in either theme.
 			light: {},
+			// `ghost` in this color is made for a dark page, in either theme.
 			dark: {},
+			// `ghost` in this color is made for the page's own background, in both themes.
 			neutral: {},
 		},
 		variant: {

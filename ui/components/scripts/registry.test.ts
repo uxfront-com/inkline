@@ -151,6 +151,11 @@ for (const framework of FRAMEWORKS) {
 		);
 	});
 
+	await test(`${framework}: the accordion item holds the Accordion and its section`, () => {
+		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "accordion.json"));
+		deepStrictEqual(item.meta.requires, ["accordion-item"]);
+	});
+
 	await test(`${framework}: the dropdown-menu item holds the menu and its six parts`, () => {
 		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu.json"));
 		const parts = [

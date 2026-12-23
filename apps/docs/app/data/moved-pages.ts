@@ -28,4 +28,6 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/select": "/components/select/recipe",
 	"/recipes/tabs": "/components/tabs/recipe",
 	"/recipes/avatar": "/components/avatar/recipe",
+	"/recipes/badge": "/components/badge/recipe",
+	"/recipes/accordion": "/components/accordion/recipe",
 };
