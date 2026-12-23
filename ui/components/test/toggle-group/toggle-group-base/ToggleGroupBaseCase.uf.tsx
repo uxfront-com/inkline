@@ -20,7 +20,9 @@ export default function ToggleGroupBaseCase() {
 		() => view.value,
 		(next) => {
 			// Svelte's radios say `null` as their form resets, before the first value is back.
-			if (next) emit("view", next);
+			if (next) {
+				emit("view", next);
+			}
 		},
 	);
 	watch(

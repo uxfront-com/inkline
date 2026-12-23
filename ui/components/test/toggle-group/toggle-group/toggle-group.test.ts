@@ -28,7 +28,9 @@ const SCREEN = { width: 1280, height: 800 };
 async function resize(width: number) {
 	await page.viewport(width, SCREEN.height);
 	await vi.waitFor(() => {
-		if (window.innerWidth !== width) throw new Error(`still ${window.innerWidth}px wide`);
+		if (window.innerWidth !== width) {
+			throw new Error(`still ${window.innerWidth}px wide`);
+		}
 	});
 }
 beforeAll(() => resize(SCREEN.width));
@@ -279,7 +281,9 @@ describeTargets("toggle-group/toggle-group", () => {
 					stops.push(focused());
 				}
 				expect(stops).toEqual(["List", "Bold", "Underline", "After"]);
-				for (let i = 0; i < 3; i++) await userEvent.tab({ shift: true });
+				for (let i = 0; i < 3; i++) {
+					await userEvent.tab({ shift: true });
+				}
 				expect(focused()).toBe("List");
 			},
 		);
@@ -319,7 +323,9 @@ describeTargets("toggle-group/toggle-group", () => {
 				const view = await mount(scenario);
 				const root = group(view, "Text style");
 				await userEvent.click(button(view, "Before"));
-				for (let i = 0; i < 3; i++) await userEvent.tab();
+				for (let i = 0; i < 3; i++) {
+					await userEvent.tab();
+				}
 				expect(focused()).toBe("Underline");
 				for (const key of [" ", "{Enter}"]) {
 					await userEvent.keyboard(key);
@@ -389,7 +395,9 @@ describeTargets("toggle-group/toggle-group", () => {
 			await userEvent.click(item(group(view, "View"), "Table"));
 			await expect.poll(() => view.emitted("view")).toEqual([["map"], ["table"]]);
 			const root = group(view, "Text style");
-			for (const label of ["Underline", "Bold", "Bold"]) await userEvent.click(item(root, label));
+			for (const label of ["Underline", "Bold", "Bold"]) {
+				await userEvent.click(item(root, label));
+			}
 			await settled();
 			// In the order people turned them on.
 			expect(view.emitted("format")).toEqual([
@@ -410,7 +418,7 @@ describeTargets("toggle-group/toggle-group", () => {
 			await userEvent.click(item(root, "Underline"));
 			await userEvent.click(item(root, "Bold"));
 			await expect.poll(() => view.emitted("format")).toHaveLength(2);
-			const [first, second] = view.emitted("format")!.map(([value]) => value);
+			const [first, second] = view.emitted("format").map(([value]) => value);
 			// The first array is as it was, so the second press made another.
 			expect(first).toEqual(["bold", "underline"]);
 			expect(second).toEqual(["underline"]);
@@ -568,7 +576,9 @@ describeTargets("toggle-group/toggle-group", () => {
 				expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
 				// A radio is as big as its item, so the whole item is the target.
 				const control = element.querySelector("input")?.getBoundingClientRect();
-				if (control) expect(control.width).toBeGreaterThanOrEqual(width - 2);
+				if (control) {
+					expect(control.width).toBeGreaterThanOrEqual(width - 2);
+				}
 			}
 			await view.unmount();
 		}
@@ -578,7 +588,9 @@ describeTargets("toggle-group/toggle-group", () => {
 		const icons = await mount("icons");
 		const square = (name: string) => items(group(icons, name))[0]!.getBoundingClientRect();
 		const boxes = ["Small", "Medium", "Large"].map(square);
-		for (const { width, height } of boxes) expect(Math.abs(width - height)).toBeLessThan(0.6);
+		for (const { width, height } of boxes) {
+			expect(Math.abs(width - height)).toBeLessThan(0.6);
+		}
 		await icons.unmount();
 		const sizes = await mount("sizes");
 		for (const [index, root] of groups(sizes).entries()) {

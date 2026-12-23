@@ -30,7 +30,9 @@ export default function ToggleGroupForm() {
 			onSubmit={(event: SubmitEvent) => {
 				event.preventDefault();
 				const data = new FormData(event.currentTarget as HTMLFormElement);
-				sent.value = [...data].map((entry) => entry.join("=")).join(", ");
+				sent.value = [...data.entries()]
+					.map(([name, value]) => `${name}=${value as string}`)
+					.join(", ");
 			}}
 			onReset={() => {
 				sent.value = "";

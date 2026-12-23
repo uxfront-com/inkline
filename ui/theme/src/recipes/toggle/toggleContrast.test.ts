@@ -51,6 +51,8 @@ describe("toggle contrast", () => {
 		return resolve(variable.value, theme);
 	}
 
+	const focus = recipe.base!["&:focus-visible"] as Slot;
+
 	const cases = recipe.compoundVariants!.flatMap((cv) =>
 		[
 			{ theme: "light", values: colorValues as Slot },
@@ -72,7 +74,8 @@ describe("toggle contrast", () => {
 					text: resolve(merged.color, values),
 				};
 			};
-			const rest: Slot = { ...cv.css, ...(inDark ? css["&:dark"] : {}) };
+			const themed = inDark ? css["&:dark"] : undefined;
+			const rest: Slot = { ...cv.css, ...themed };
 			return {
 				name: `${String(cv.match.color)} ${String(cv.match.variant)} in the ${theme} theme`,
 				off: { fill: resolve(rest.background ?? page, values), text: resolve(rest.color, values) },
@@ -81,7 +84,7 @@ describe("toggle contrast", () => {
 				onIn: (state: string) => look(rest, `aria-pressed:${state}`),
 				checked: look(rest, "has-checked"),
 				page: resolve(page, values),
-				ring: resolve(recipe.base!["&:focus-visible"].outlineColor, values),
+				ring: resolve(focus.outlineColor, values),
 			};
 		}),
 	);

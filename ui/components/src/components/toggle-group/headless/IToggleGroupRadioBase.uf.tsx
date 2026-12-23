@@ -1,10 +1,4 @@
-import {
-	computed,
-	defineModel,
-	defineSlots,
-	onMounted,
-	useTemplateRef,
-} from "@uxfront/unframework";
+import { defineModel, defineSlots, onMounted, useTemplateRef } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
 import type { ToggleGroupRadioBaseProps } from "../types.ts";
