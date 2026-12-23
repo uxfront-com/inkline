@@ -13,6 +13,9 @@
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
       "IButtonBaseTrailing",
+      "ICalendarBase",
+      "ICalendarBaseNext",
+      "ICalendarBasePrevious",
       "ICardBase",
       "ICardBaseActions",
       "ICardBaseDefault",
@@ -79,6 +82,8 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISliderBase",
+      "ISliderBaseParts",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -121,6 +126,9 @@
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
+      "ICalendar",
+      "ICalendarNext",
+      "ICalendarPrevious",
       "ICard",
       "ICardActions",
       "ICardDefault",
@@ -176,6 +184,7 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -425,6 +434,73 @@
       "events": [
         "ufClick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "selectors": [
+        "uf-i-calendar"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "selectors": [
+        "uf-i-calendar-base"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
@@ -1591,6 +1667,82 @@
       "events": [],
       "attributes": true
     },
+    "ISlider": {
+      "selectors": [
+        "uf-i-slider"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "selectors": [
+        "uf-i-slider-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
     "ISpinner": {
       "selectors": [
         "uf-i-spinner"
@@ -2192,6 +2344,26 @@
         "ng-template[ufIButtonTrailing]"
       ]
     },
+    "ICalendarBaseNext": {
+      "selectors": [
+        "ng-template[ufICalendarBaseNext]"
+      ]
+    },
+    "ICalendarBasePrevious": {
+      "selectors": [
+        "ng-template[ufICalendarBasePrevious]"
+      ]
+    },
+    "ICalendarNext": {
+      "selectors": [
+        "ng-template[ufICalendarNext]"
+      ]
+    },
+    "ICalendarPrevious": {
+      "selectors": [
+        "ng-template[ufICalendarPrevious]"
+      ]
+    },
     "ICardActions": {
       "selectors": [
         "ng-template[ufICardActions]"
@@ -2535,6 +2707,11 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ISliderBaseParts": {
+      "selectors": [
+        "ng-template[ufISliderBaseParts]"
       ]
     },
     "ITabsBaseLeading": {

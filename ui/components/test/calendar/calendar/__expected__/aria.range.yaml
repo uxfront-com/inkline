@@ -1,0 +1,169 @@
+- button "Before"
+- group "Delivery date":
+  - button "Previous month"
+  - button "Next month"
+  - grid "December 2026":
+    - rowgroup:
+      - row "Tuesday, December 1, 2026 Wednesday, December 2, 2026 Thursday, December 3, 2026 Friday, December 4, 2026 Saturday, December 5, 2026":
+        - gridcell
+        - gridcell
+        - gridcell "Tuesday, December 1, 2026":
+          - button "Tuesday, December 1, 2026": "1"
+        - gridcell "Wednesday, December 2, 2026":
+          - button "Wednesday, December 2, 2026": "2"
+        - gridcell "Thursday, December 3, 2026":
+          - button "Thursday, December 3, 2026": "3"
+        - gridcell "Friday, December 4, 2026":
+          - button "Friday, December 4, 2026": "4"
+        - gridcell "Saturday, December 5, 2026":
+          - button "Saturday, December 5, 2026": "5"
+      - row "Sunday, December 6, 2026 Monday, December 7, 2026 Tuesday, December 8, 2026 Wednesday, December 9, 2026 Thursday, December 10, 2026 Friday, December 11, 2026 Saturday, December 12, 2026":
+        - gridcell "Sunday, December 6, 2026":
+          - button "Sunday, December 6, 2026": "6"
+        - gridcell "Monday, December 7, 2026":
+          - button "Monday, December 7, 2026": "7"
+        - gridcell "Tuesday, December 8, 2026":
+          - button "Tuesday, December 8, 2026": "8"
+        - gridcell "Wednesday, December 9, 2026":
+          - button "Wednesday, December 9, 2026": "9"
+        - gridcell "Thursday, December 10, 2026":
+          - button "Thursday, December 10, 2026": "10"
+        - gridcell "Friday, December 11, 2026":
+          - button "Friday, December 11, 2026": "11"
+        - gridcell "Saturday, December 12, 2026":
+          - button "Saturday, December 12, 2026": "12"
+      - row "Sunday, December 13, 2026 Monday, December 14, 2026 Tuesday, December 15, 2026 Wednesday, December 16, 2026 Thursday, December 17, 2026 Friday, December 18, 2026 Saturday, December 19, 2026":
+        - gridcell "Sunday, December 13, 2026":
+          - button "Sunday, December 13, 2026": "13"
+        - gridcell "Monday, December 14, 2026":
+          - button "Monday, December 14, 2026": "14"
+        - gridcell "Tuesday, December 15, 2026":
+          - button "Tuesday, December 15, 2026": "15"
+        - gridcell "Wednesday, December 16, 2026":
+          - button "Wednesday, December 16, 2026": "16"
+        - gridcell "Thursday, December 17, 2026":
+          - button "Thursday, December 17, 2026": "17"
+        - gridcell "Friday, December 18, 2026":
+          - button "Friday, December 18, 2026": "18"
+        - gridcell "Saturday, December 19, 2026":
+          - button "Saturday, December 19, 2026": "19"
+      - row "Sunday, December 20, 2026 Monday, December 21, 2026, today Tuesday, December 22, 2026 Wednesday, December 23, 2026, start of range Thursday, December 24, 2026, in range Friday, December 25, 2026, in range Saturday, December 26, 2026, in range":
+        - gridcell "Sunday, December 20, 2026":
+          - button "Sunday, December 20, 2026": "20"
+        - gridcell "Monday, December 21, 2026, today":
+          - button "Monday, December 21, 2026, today": "21"
+        - gridcell "Tuesday, December 22, 2026":
+          - button "Tuesday, December 22, 2026": "22"
+        - gridcell "Wednesday, December 23, 2026, start of range" [selected]:
+          - button "Wednesday, December 23, 2026, start of range": "23"
+        - gridcell "Thursday, December 24, 2026, in range" [selected]:
+          - button "Thursday, December 24, 2026, in range": "24"
+        - gridcell "Friday, December 25, 2026, in range" [selected]:
+          - button "Friday, December 25, 2026, in range": "25"
+        - gridcell "Saturday, December 26, 2026, in range" [selected]:
+          - button "Saturday, December 26, 2026, in range": "26"
+      - row "Sunday, December 27, 2026, in range Monday, December 28, 2026, in range Tuesday, December 29, 2026, in range Wednesday, December 30, 2026, in range Thursday, December 31, 2026, in range":
+        - gridcell "Sunday, December 27, 2026, in range" [selected]:
+          - button "Sunday, December 27, 2026, in range": "27"
+        - gridcell "Monday, December 28, 2026, in range" [selected]:
+          - button "Monday, December 28, 2026, in range": "28"
+        - gridcell "Tuesday, December 29, 2026, in range" [selected]:
+          - button "Tuesday, December 29, 2026, in range": "29"
+        - gridcell "Wednesday, December 30, 2026, in range" [selected]:
+          - button "Wednesday, December 30, 2026, in range": "30"
+        - gridcell "Thursday, December 31, 2026, in range" [selected]:
+          - button "Thursday, December 31, 2026, in range": "31"
+        - gridcell
+        - gridcell
+  - grid "January 2027":
+    - rowgroup:
+      - row "Friday, January 1, 2027, in range Saturday, January 2, 2027, in range":
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell "Friday, January 1, 2027, in range" [selected]:
+          - button "Friday, January 1, 2027, in range": "1"
+        - gridcell "Saturday, January 2, 2027, in range" [selected]:
+          - button "Saturday, January 2, 2027, in range": "2"
+      - row "Sunday, January 3, 2027, in range Monday, January 4, 2027, in range Tuesday, January 5, 2027, end of range Wednesday, January 6, 2027 Thursday, January 7, 2027 Friday, January 8, 2027 Saturday, January 9, 2027":
+        - gridcell "Sunday, January 3, 2027, in range" [selected]:
+          - button "Sunday, January 3, 2027, in range": "3"
+        - gridcell "Monday, January 4, 2027, in range" [selected]:
+          - button "Monday, January 4, 2027, in range": "4"
+        - gridcell "Tuesday, January 5, 2027, end of range" [selected]:
+          - button "Tuesday, January 5, 2027, end of range": "5"
+        - gridcell "Wednesday, January 6, 2027":
+          - button "Wednesday, January 6, 2027": "6"
+        - gridcell "Thursday, January 7, 2027":
+          - button "Thursday, January 7, 2027": "7"
+        - gridcell "Friday, January 8, 2027":
+          - button "Friday, January 8, 2027": "8"
+        - gridcell "Saturday, January 9, 2027":
+          - button "Saturday, January 9, 2027": "9"
+      - row "Sunday, January 10, 2027 Monday, January 11, 2027 Tuesday, January 12, 2027 Wednesday, January 13, 2027 Thursday, January 14, 2027 Friday, January 15, 2027 Saturday, January 16, 2027":
+        - gridcell "Sunday, January 10, 2027":
+          - button "Sunday, January 10, 2027": "10"
+        - gridcell "Monday, January 11, 2027":
+          - button "Monday, January 11, 2027": "11"
+        - gridcell "Tuesday, January 12, 2027":
+          - button "Tuesday, January 12, 2027": "12"
+        - gridcell "Wednesday, January 13, 2027":
+          - button "Wednesday, January 13, 2027": "13"
+        - gridcell "Thursday, January 14, 2027":
+          - button "Thursday, January 14, 2027": "14"
+        - gridcell "Friday, January 15, 2027":
+          - button "Friday, January 15, 2027": "15"
+        - gridcell "Saturday, January 16, 2027":
+          - button "Saturday, January 16, 2027": "16"
+      - row "Sunday, January 17, 2027 Monday, January 18, 2027 Tuesday, January 19, 2027 Wednesday, January 20, 2027 Thursday, January 21, 2027 Friday, January 22, 2027 Saturday, January 23, 2027":
+        - gridcell "Sunday, January 17, 2027":
+          - button "Sunday, January 17, 2027": "17"
+        - gridcell "Monday, January 18, 2027":
+          - button "Monday, January 18, 2027": "18"
+        - gridcell "Tuesday, January 19, 2027":
+          - button "Tuesday, January 19, 2027": "19"
+        - gridcell "Wednesday, January 20, 2027":
+          - button "Wednesday, January 20, 2027": "20"
+        - gridcell "Thursday, January 21, 2027":
+          - button "Thursday, January 21, 2027": "21"
+        - gridcell "Friday, January 22, 2027":
+          - button "Friday, January 22, 2027": "22"
+        - gridcell "Saturday, January 23, 2027":
+          - button "Saturday, January 23, 2027": "23"
+      - row "Sunday, January 24, 2027 Monday, January 25, 2027 Tuesday, January 26, 2027 Wednesday, January 27, 2027 Thursday, January 28, 2027 Friday, January 29, 2027 Saturday, January 30, 2027":
+        - gridcell "Sunday, January 24, 2027":
+          - button "Sunday, January 24, 2027": "24"
+        - gridcell "Monday, January 25, 2027":
+          - button "Monday, January 25, 2027": "25"
+        - gridcell "Tuesday, January 26, 2027":
+          - button "Tuesday, January 26, 2027": "26"
+        - gridcell "Wednesday, January 27, 2027":
+          - button "Wednesday, January 27, 2027": "27"
+        - gridcell "Thursday, January 28, 2027":
+          - button "Thursday, January 28, 2027": "28"
+        - gridcell "Friday, January 29, 2027":
+          - button "Friday, January 29, 2027": "29"
+        - gridcell "Saturday, January 30, 2027":
+          - button "Saturday, January 30, 2027": "30"
+      - row "Sunday, January 31, 2027":
+        - gridcell "Sunday, January 31, 2027":
+          - button "Sunday, January 31, 2027": "31"
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell
+        - gridcell
+- button "Preset"
+- button "Far"
+- button "The same value again"
+- button "Clear"
+- button "March 2030"
+- button "A date or a range"
+- status: 2026-12-23/2027-01-05
+- status
+- status
+- status: "0"
+- status

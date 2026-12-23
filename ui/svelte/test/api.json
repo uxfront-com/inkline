@@ -6,6 +6,7 @@
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
+      "ICalendarBase",
       "ICardBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
@@ -35,6 +36,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISliderBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -58,6 +60,7 @@
       "IAvatar",
       "IBadge",
       "IButton",
+      "ICalendar",
       "ICard",
       "ICheckbox",
       "ICheckboxGroup",
@@ -81,6 +84,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -310,6 +314,69 @@
       "events": [
         "onclick"
       ],
+      "attributes": true
+    },
+    "ICalendar": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICalendarBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "disabled",
+        "firstDay",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "next",
+        "previous",
+        "range",
+        "readonly",
+        "size",
+        "style",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "ref",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "ICard": {
@@ -1385,6 +1452,75 @@
         "value"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ISlider": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "ref",
+        "start",
+        "value"
+      ],
+      "events": [
+        "oncommit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "parts",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "ref",
+        "start",
+        "value"
+      ],
+      "events": [
+        "oncommit"
+      ],
       "attributes": true
     },
     "ISpinner": {
