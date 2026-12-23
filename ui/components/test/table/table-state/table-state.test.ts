@@ -195,13 +195,15 @@ describeTargets("table/table-state", () => {
 		async () => {
 			const view = await mount(TableStateCase);
 			const search = view.container.querySelector("input")!;
-			button(view, "Edit Ada").focus();
-			run(view, "Drop Ada, then search");
-			await expect.poll(() => names(view)).toEqual(["Alan"]);
-			await wait(SETTLED);
-			expect(document.activeElement).toBe(search);
-			run(view, "Clear");
-			await expect.poll(() => names(view)).toEqual(["Ada", "Alan"]);
+			for (const move of ["Drop Ada, then search", "Search once Ada goes"]) {
+				button(view, "Edit Ada").focus();
+				run(view, move);
+				await expect.poll(() => names(view)).toEqual(["Alan"]);
+				await wait(SETTLED);
+				expect(document.activeElement, move).toBe(search);
+				run(view, "Clear");
+				await expect.poll(() => names(view)).toEqual(["Ada", "Alan"]);
+			}
 			// People leave the row, and then it goes.
 			button(view, "Edit Ada").focus();
 			button(view, "Edit Ada").blur();

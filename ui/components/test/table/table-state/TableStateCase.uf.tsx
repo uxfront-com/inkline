@@ -4,10 +4,10 @@
 // `Fail` and `Fail otherwise` end in a failure, with two sets of words. `Load` starts loading and
 // `End` ends it, failed or not. `Filter` empties the table and `Clear` brings its rows back. `Drop
 // Ada` takes one row away, `Lock Ada` takes only the button in it, and `Drop Ada, then search` moves
-// focus to the search field first. `Sort`, `Sort back` and `Sort, then load` set the sort from the
+// focus to the search field first. `Search once Ada goes` moves it there after her row has gone. `Sort`, `Sort back` and `Sort, then load` set the sort from the
 // page.
 
-import { ref, useTemplateRef } from "@uxfront/unframework";
+import { ref, useTemplateRef, watch } from "@uxfront/unframework";
 
 import IButton from "../../../src/components/button/styled/IButton.uf.tsx";
 import ITable from "../../../src/components/table/styled/ITable.uf.tsx";
@@ -33,6 +33,12 @@ export default function TableStateCase() {
 	const error = ref("");
 	const sort = ref<TableSort | undefined>(undefined);
 	const search = useTemplateRef<HTMLInputElement>();
+	const searches = ref(0);
+	watch(
+		() => searches.value,
+		() => search.value?.focus(),
+		{ flush: "post" },
+	);
 
 	return (
 		<div>
@@ -119,6 +125,15 @@ export default function TableStateCase() {
 				}}
 			>
 				Drop Ada, then search
+			</button>
+			<button
+				type="button"
+				onClick={() => {
+					rows.value = WITHOUT_ADA;
+					searches.value += 1;
+				}}
+			>
+				Search once Ada goes
 			</button>
 			<button
 				type="button"
