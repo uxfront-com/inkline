@@ -1,6 +1,7 @@
 {
   "entries": {
     ".": [
+      "IAlertBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -41,6 +42,7 @@
       "ITooltipBase"
     ],
     "./styled": [
+      "IAlert",
       "IBadge",
       "IButton",
       "ICard",
@@ -73,6 +75,40 @@
     ]
   },
   "components": {
+    "IAlert": {
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
         "class",

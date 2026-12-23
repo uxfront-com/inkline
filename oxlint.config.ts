@@ -44,6 +44,7 @@ export default defineConfig({
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
+				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",
 				"ui/components/test/tag-group/**/*.uf.tsx",

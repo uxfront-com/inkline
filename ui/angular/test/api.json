@@ -1,6 +1,10 @@
 {
   "entries": {
     ".": [
+      "IAlertBase",
+      "IAlertBaseActions",
+      "IAlertBaseClose",
+      "IAlertBaseDefault",
       "IBadgeBase",
       "IButtonBase",
       "IButtonBaseLeading",
@@ -88,6 +92,9 @@
       "toast"
     ],
     "./styled": [
+      "IAlert",
+      "IAlertActions",
+      "IAlertDefault",
       "IBadge",
       "IButton",
       "IButtonLeading",
@@ -157,6 +164,54 @@
     ]
   },
   "components": {
+    "IAlert": {
+      "selectors": [
+        "uf-i-alert"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "selectors": [
+        "uf-i-alert-base"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
     "IBadge": {
       "selectors": [
         "uf-i-badge"
@@ -1654,6 +1709,31 @@
     }
   },
   "directives": {
+    "IAlertActions": {
+      "selectors": [
+        "ng-template[ufIAlertActions]"
+      ]
+    },
+    "IAlertBaseActions": {
+      "selectors": [
+        "ng-template[ufIAlertBaseActions]"
+      ]
+    },
+    "IAlertBaseClose": {
+      "selectors": [
+        "ng-template[ufIAlertBaseClose]"
+      ]
+    },
+    "IAlertBaseDefault": {
+      "selectors": [
+        "ng-template[ufIAlertBaseDefault]"
+      ]
+    },
+    "IAlertDefault": {
+      "selectors": [
+        "ng-template[ufIAlertDefault]"
+      ]
+    },
     "IButtonBaseLeading": {
       "selectors": [
         "ng-template[ufIButtonBaseLeading]"

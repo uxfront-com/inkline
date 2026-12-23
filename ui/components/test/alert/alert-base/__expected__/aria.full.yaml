@@ -1,0 +1,8 @@
+- button "Focus"
+- group "Payment":
+  - text: "Error:"
+  - paragraph: Payment failed
+  - paragraph: Your bank declined the card.
+  - link "Change card":
+    - /url: "#card"
+  - button "Close payment error"
