@@ -31,6 +31,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISliderBase",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -71,6 +72,7 @@
       "IPopover",
       "IRadioGroup",
       "ISelect",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -1154,6 +1156,77 @@
         "value"
       ],
       "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ISlider": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onEndChange",
+        "onStartChange",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "parts",
+        "range",
+        "size",
+        "step",
+        "style",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onEndChange",
+        "onStartChange",
         "onValueChange"
       ],
       "attributes": true

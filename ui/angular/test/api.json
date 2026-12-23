@@ -72,6 +72,8 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISliderBase",
+      "ISliderBaseParts",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -161,6 +163,7 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITabs",
@@ -1409,6 +1412,82 @@
       "events": [],
       "attributes": true
     },
+    "ISlider": {
+      "selectors": [
+        "uf-i-slider"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "selectors": [
+        "uf-i-slider-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
     "ISpinner": {
       "selectors": [
         "uf-i-spinner"
@@ -2239,6 +2318,11 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ISliderBaseParts": {
+      "selectors": [
+        "ng-template[ufISliderBaseParts]"
       ]
     },
     "ITabsBaseLeading": {
