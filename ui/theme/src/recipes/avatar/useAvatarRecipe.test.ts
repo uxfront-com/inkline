@@ -27,6 +27,18 @@ function createInstance() {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
 	useDarkModifier(s);
+	// The tokens the setup's selectors read, which the design tokens preset defines.
+	for (const name of [
+		"background",
+		"success",
+		"warning",
+		"warning-500",
+		"error",
+		"gray-400",
+		"gray-500",
+	]) {
+		s.variable(`color.${name}`, "#808080");
+	}
 	return s;
 }
 

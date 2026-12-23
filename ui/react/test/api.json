@@ -1,6 +1,7 @@
 {
   "entries": {
     ".": [
+      "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
       "ICardBase",
@@ -43,6 +44,7 @@
       "toast"
     ],
     "./styled": [
+      "IAvatar",
       "IBadge",
       "IButton",
       "ICard",
@@ -76,6 +78,44 @@
     ]
   },
   "components": {
+    "IAvatar": {
+      "props": [
+        "alt",
+        "color",
+        "icon",
+        "image",
+        "initials",
+        "loading",
+        "shape",
+        "size",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarBase": {
+      "props": [
+        "alt",
+        "icon",
+        "image",
+        "initials",
+        "loading",
+        "sizes",
+        "src",
+        "srcset",
+        "status",
+        "statusLabel"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IBadge": {
       "props": [
         "accessibleLabel",
