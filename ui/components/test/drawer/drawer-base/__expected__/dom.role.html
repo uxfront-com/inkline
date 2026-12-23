@@ -1,0 +1,23 @@
+<div>
+  <button id="opener" type="button">
+    "Open"
+  </button>
+  <dialog aria-labelledby="share-title" data-side="top" data-size="md" id="share">
+    <div data-slot="header">
+      <h2 data-slot="title" id="share-title">
+        "Share project"
+      </h2>
+      <button data-icon-only="" data-slot="close" type="button">
+        <span aria-hidden="true" data-slot="leading">
+          <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </span>
+        <span data-slot="label">
+          "Close"
+        </span>
+      </button>
+    </div>
+  </dialog>
+</div>

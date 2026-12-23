@@ -105,9 +105,9 @@ describe("useSliderRangeRecipe", () => {
 			expect(neutral).toEqual({
 				match: { color: "neutral" },
 				css: {
-					background: "@color.gray-400",
+					background: "@color.gray-600",
 					"&:dark": {
-						background: "@color.gray-600",
+						background: "@color.gray-400",
 					},
 				},
 			});

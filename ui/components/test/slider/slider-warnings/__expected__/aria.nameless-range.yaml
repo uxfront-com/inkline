@@ -1,0 +1,3 @@
+- group:
+  - slider "Minimum": "0"
+  - slider "Maximum": "100"

@@ -1,0 +1,48 @@
+<div dir="ltr">
+  <form aria-label="Filters" style="width: 300px;">
+    <label for="volume">
+      "Volume"
+    </label>
+    <div class="_align-items:[center] _display:[inline-flex] _flex-direction:[column] _height:[100%] _justify-content:[center] _min-height:[0] _min-width:1.25 _position:[relative] _touch-action:[pan-x] _user-select:[none] slider" data-color="primary" data-orientation="vertical" data-size="md" style="--slider--end: 0.4; --slider--start: 0;">
+      <input aria-orientation="vertical" aria-valuetext="140 dB" data-slot="control" id="volume" max="200" min="100" name="volume" step="1" type="range" uf:focused="" uf:value="140">
+      <span aria-hidden="true" class="_background:color.gray-200 _border-radius:full _dark:background:color.gray-800 _display:[flex] _flex-direction:[column-reverse] _height:[100%] _overflow:[hidden] _width:0.5 slider-track" data-slot="track">
+        <span class="_background:color.primary _border-radius:full _width:[100%] slider-range" data-slot="fill"></span>
+      </span>
+      <span aria-hidden="true" class="_active:cursor:[grabbing] _background:color.primary _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.25 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.25 slider-thumb" data-slot="thumb"></span>
+    </div>
+    <div aria-label="Price" class="_align-items:[center] _display:[inline-flex] _flex-direction:[column] _height:[100%] _justify-content:[center] _min-height:[0] _min-width:1.25 _position:[relative] _touch-action:[pan-x] _user-select:[none] slider" data-color="success" data-min-gap="10" data-orientation="vertical" data-range="" data-size="md" role="group" style="--slider--end: 0.8; --slider--start: 0.2;">
+      <input aria-label="Lowest price" aria-orientation="vertical" aria-valuetext="20" data-slot="control" max="100" min="0" name="price" step="1" type="range" uf:value="20">
+      <input aria-label="Highest price" aria-orientation="vertical" aria-valuetext="80" data-slot="control" max="100" min="0" name="price" step="1" type="range" uf:value="80">
+      <span aria-hidden="true" class="_background:color.gray-200 _border-radius:full _dark:background:color.gray-800 _display:[flex] _flex-direction:[column-reverse] _height:[100%] _overflow:[hidden] _width:0.5 slider-track" data-slot="track">
+        <span class="_background:color.success _border-radius:full _width:[100%] slider-range" data-slot="fill"></span>
+      </span>
+      <span aria-hidden="true" class="_active:cursor:[grabbing] _background:color.success _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.25 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.25 slider-thumb" data-slot="thumb"></span>
+      <span aria-hidden="true" class="_active:cursor:[grabbing] _background:color.success _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.25 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.25 slider-thumb" data-slot="thumb"></span>
+      <span aria-hidden="true" data-slot="marks">
+        <span data-slot="mark" style="--slider--mark: 0;">
+          "$0"
+        </span>
+        <span data-slot="mark" style="--slider--mark: 0.5;"></span>
+        <span data-slot="mark" style="--slider--mark: 1;">
+          "$100"
+        </span>
+      </span>
+    </div>
+    <div class="_align-items:[center] _display:[inline-flex] _flex-direction:[column] _height:[100%] _justify-content:[center] _min-height:[0] _min-width:1.25 _position:[relative] _touch-action:[pan-x] _user-select:[none] slider" data-color="primary" data-orientation="vertical" data-size="md" style="--slider--end: 0; --slider--start: 0;">
+      <input aria-label="Unbound" aria-orientation="vertical" aria-valuetext="0" data-slot="control" max="100" min="0" name="unbound" step="1" type="range" uf:value="0">
+      <span aria-hidden="true" class="_background:color.gray-200 _border-radius:full _dark:background:color.gray-800 _display:[flex] _flex-direction:[column-reverse] _height:[100%] _overflow:[hidden] _width:0.5 slider-track" data-slot="track">
+        <span class="_background:color.primary _border-radius:full _width:[100%] slider-range" data-slot="fill"></span>
+      </span>
+      <span aria-hidden="true" class="_active:cursor:[grabbing] _background:color.primary _border-color:white _border-radius:full _border-style:border-style.solid _border-width:medium _box-shadow:sm _box-sizing:[border-box] _cursor:[grab] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:box-shadow:md _height:1.25 _hover:box-shadow:md _outline:[none] _position:[absolute] _transition-duration:[150ms] _transition-property:6662c1e _transition-timing-function:ease-in-out _width:1.25 slider-thumb" data-slot="thumb"></span>
+    </div>
+    <button type="reset">
+      "Reset"
+    </button>
+  </form>
+  <output>
+    "140, 20 to 80, 1 saved: 140 140 140"
+  </output>
+  <button type="button">
+    "Parent"
+  </button>
+</div>

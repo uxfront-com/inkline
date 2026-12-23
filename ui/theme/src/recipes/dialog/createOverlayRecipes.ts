@@ -1,3 +1,4 @@
+import type { Styleframe } from "@styleframe/core";
 import { createUseRecipe } from "@styleframe/theme";
 import type { RecipeConfig } from "@styleframe/theme";
 
@@ -462,4 +463,84 @@ export function createBackdropRecipe(name: string) {
 		compoundVariants: [],
 		defaultVariants: {},
 	});
+}
+
+/** The padding of an overlay's parts at each size, as the header, body and footer recipes have it. */
+const partPaddings = {
+	sm: { block: "calc(@spacing * 0.5)", inline: "calc(@spacing * 0.75)" },
+	md: { block: "calc(@spacing * 0.75)", inline: "@spacing" },
+	lg: { block: "@spacing", inline: "calc(@spacing * 1.25)" },
+};
+
+/** The selector of an overlay's three parts, from the overlay's own. */
+function parts(root: string): string {
+	return ["header", "body", "actions"].map((part) => `${root} > [data-slot="${part}"]`).join(", ");
+}
+
+/**
+ * Styles the parts inside a native `<dialog>` by their `data-slot`: the `header` with its `title`,
+ * `close` and `description`, then the `body` and the `actions`. `root` is the selector of the
+ * `<dialog>`, and its `data-size` sets the padding.
+ */
+export function styleOverlayParts({ selector }: Styleframe, root: string): void {
+	// The title and the close button share the first row, and the description
+	// runs under both.
+	selector(`${root} > [data-slot="header"]`, {
+		display: "grid",
+		gridTemplateColumns: "minmax(0, 1fr) auto",
+		alignItems: "start",
+		columnGap: "calc(@spacing * 0.75)",
+		rowGap: "calc(@spacing * 0.25)",
+		flexShrink: "0",
+	});
+	selector(`${root} > [data-slot="header"] > [data-slot="title"]`, {
+		margin: "0",
+		fontSize: "@font-size.lg",
+		fontWeight: "@font-weight.semibold",
+		lineHeight: "@line-height.normal",
+	});
+	// Centered on the title's first line, with its icon at the edge of the content.
+	// It's not a child selector, since Angular puts a host element around it.
+	selector(`${root} > [data-slot="header"] [data-slot="close"]`, {
+		marginBlock: "calc(@spacing * -0.1875)",
+		marginInlineEnd: "calc(@spacing * -0.5)",
+	});
+	selector(`${root} > [data-slot="header"] > [data-slot="description"]`, {
+		gridColumn: "1 / -1",
+		margin: "0",
+		fontSize: "@font-size.sm",
+	});
+	// The line above each part takes the panel's own border color, so it's
+	// transparent where the panel's is.
+	selector(`${root} > [data-slot="body"]`, {
+		flex: "1 1 auto",
+		minHeight: "0",
+		overflowY: "auto",
+		borderBlockStart: "@border-width.thin @border-style.solid",
+		borderBlockStartColor: "inherit",
+	});
+	// The actions wrap onto a new row on a narrow screen.
+	selector(`${root} > [data-slot="actions"]`, {
+		display: "flex",
+		flexWrap: "wrap",
+		alignItems: "center",
+		justifyContent: "flex-end",
+		gap: "calc(@spacing * 0.75)",
+		flexShrink: "0",
+		borderBlockStart: "@border-width.thin @border-style.solid",
+		borderBlockStartColor: "inherit",
+	});
+	// A `<form method="dialog">` around the actions lays them out as if it
+	// weren't there.
+	selector(`${root} > [data-slot="actions"] > form`, {
+		display: "contents",
+	});
+
+	for (const [size, { block, inline }] of Object.entries(partPaddings)) {
+		// `md` is the default, for a dialog with no `data-size`.
+		selector(parts(size === "md" ? root : `${root}[data-size="${size}"]`), {
+			paddingBlock: block,
+			paddingInline: inline,
+		});
+	}
 }

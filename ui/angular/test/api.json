@@ -40,6 +40,10 @@
       "IDialogBaseActions",
       "IDialogBaseClose",
       "IDialogBaseDefault",
+      "IDrawerBase",
+      "IDrawerBaseActions",
+      "IDrawerBaseClose",
+      "IDrawerBaseDefault",
       "IDropdownMenuBase",
       "IDropdownMenuCheckboxItemBase",
       "IDropdownMenuGroupBase",
@@ -80,6 +84,8 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISliderBase",
+      "ISliderBaseParts",
       "ISpinnerBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -152,6 +158,9 @@
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
+      "IDrawer",
+      "IDrawerActions",
+      "IDrawerDefault",
       "IDropdownMenu",
       "IDropdownMenuCheckboxItem",
       "IDropdownMenuDefault",
@@ -185,6 +194,7 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISlider",
       "ISpinner",
       "ISwitch",
       "ITable",
@@ -816,6 +826,56 @@
         "id",
         "open",
         "role",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawer": {
+      "selectors": [
+        "uf-i-drawer"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "color",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
+        "size",
+        "style",
+        "title",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IDrawerBase": {
+      "selectors": [
+        "uf-i-drawer-base"
+      ],
+      "props": [
+        "class",
+        "closeLabel",
+        "description",
+        "id",
+        "open",
+        "role",
+        "side",
         "size",
         "style",
         "title",
@@ -1589,6 +1649,82 @@
         "value"
       ],
       "events": [],
+      "attributes": true
+    },
+    "ISlider": {
+      "selectors": [
+        "uf-i-slider"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISliderBase": {
+      "selectors": [
+        "uf-i-slider-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "disabled",
+        "id",
+        "labels",
+        "marks",
+        "max",
+        "min",
+        "minGap",
+        "name",
+        "orientation",
+        "range",
+        "size",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "valueText"
+      ],
+      "models": [
+        "end",
+        "start",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "ISpinner": {
@@ -2448,6 +2584,31 @@
         "ng-template[ufIDialogDefault]"
       ]
     },
+    "IDrawerActions": {
+      "selectors": [
+        "ng-template[ufIDrawerActions]"
+      ]
+    },
+    "IDrawerBaseActions": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseActions]"
+      ]
+    },
+    "IDrawerBaseClose": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseClose]"
+      ]
+    },
+    "IDrawerBaseDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerBaseDefault]"
+      ]
+    },
+    "IDrawerDefault": {
+      "selectors": [
+        "ng-template[ufIDrawerDefault]"
+      ]
+    },
     "IDropdownMenuDefault": {
       "selectors": [
         "ng-template[ufIDropdownMenuDefault]"
@@ -2626,6 +2787,11 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ISliderBaseParts": {
+      "selectors": [
+        "ng-template[ufISliderBaseParts]"
       ]
     },
     "ITableBaseCell": {

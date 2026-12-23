@@ -1,0 +1,11 @@
+- form "Filters":
+  - text: Volume
+  - slider "Volume" [invalid]: "150"
+  - paragraph: Pick 140 dB or less
+  - group "Price":
+    - slider "Lowest price" [invalid]: "20"
+    - slider "Highest price" [invalid]: "80"
+  - slider "Unbound": "0"
+  - button "Reset"
+- status: "150, 20 to 80, 0 saved:"
+- button "Parent"
