@@ -386,16 +386,16 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 91 Getting started and Components pages
+		// `/`, the seven landing pages, the 95 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
 		// Group's, the Spinner's, the Field's, the Tooltip's, the Popover's, the
 		// Dialog's, the Card's, the Tag's, the Toast's, the Tag Group's, the Dropdown
-		// Menu's, the Select's, the Combobox's, the Tabs' and the Avatar's four among them,
-		// and the 27 recipe pages: the index and Chat Message under all seven, and the 25
-		// with Vue and React examples only under those two, since the other copies are
-		// noindex.
-		expect(locs).toHaveLength(709);
+		// Menu's, the Select's, the Combobox's, the Tabs', the Avatar's and the Badge's four
+		// among them, and the 26 recipe pages: the index and Chat Message under all seven,
+		// and the 24 with Vue and React examples only under those two, since the other
+		// copies are noindex.
+		expect(locs).toHaveLength(735);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -404,7 +404,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(709);
+		expect(urls).toHaveLength(735);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
@@ -542,6 +542,7 @@ describe("the playground's note", () => {
 		"tag",
 		"tabs",
 		"avatar",
+		"badge",
 	];
 	const notes = (html: string) =>
 		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
@@ -678,9 +679,9 @@ describe("markdown twins", () => {
 	);
 
 	it("shows the first framework a switcher covers, with the layer's note, where a page misses one", () => {
-		const badge = read("raw/docs/svelte/recipes/badge.md");
-		expect(badge).toContain("src/components/Badge.tsx");
-		expect(badge).toContain("Not available for Svelte, showing React.");
+		const chip = read("raw/docs/svelte/recipes/chip.md");
+		expect(chip).toContain("src/components/Chip.tsx");
+		expect(chip).toContain("Not available for Svelte, showing React.");
 	});
 
 	it("builds the Button's contract, and llms.txt lists it and says how to ask for one framework", () => {
