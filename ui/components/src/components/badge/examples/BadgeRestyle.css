@@ -1,0 +1,10 @@
+/* The restyle example's class. It sets the badge's tokens, which the recipe reads and never sets, so it
+   wins in both themes. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. */
+.restyle-badge {
+	--badge--radius: 999px;
+	--badge--gap: 0.375rem;
+	--badge--background: color-mix(in srgb, var(--color--primary) 12%, transparent);
+	--badge--color: var(--color--text);
+	--badge--border-color: var(--color--primary);
+}

@@ -1,0 +1,6 @@
+- tablist "Account":
+  - tab "Profile" [selected]
+  - tab "Security"
+  - tab "Billing"
+- tabpanel "Profile":
+  - paragraph: Profile settings
