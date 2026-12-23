@@ -168,6 +168,8 @@ export default function ICalendarBase({
 			focusDate(element, to);
 			return;
 		}
+		// People can still read the days shown, and nothing turns.
+		if (state.value.disabled) return;
 		moving = to;
 		month.value = monthToReach(to, first.value, months, locale);
 	}

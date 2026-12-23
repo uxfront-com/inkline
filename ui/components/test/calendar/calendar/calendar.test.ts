@@ -274,6 +274,11 @@ describeTargets("calendar/calendar", () => {
 		expect(weekStart()).toEqual(["Mon", "2026-12-07"]);
 	});
 
+	it("calendar/first-day: starts the week on the day the locale asks for", async () => {
+		await mount({ locale: "en-US-u-fw-mon" });
+		expect(weekStart()).toEqual(["Mon", "2026-12-07"]);
+	});
+
 	it("calendar/locale-text: takes names, order, digits and months from the locale", async () => {
 		const view = await mount({ locale: "de-DE" });
 		expect(titles()).toEqual(["Dezember 2026"]);
@@ -416,6 +421,26 @@ describeTargets("calendar/calendar", () => {
 	);
 
 	it(
+		"calendar/page-keys: goes from Adar to Adar II, and from either Adar to Adar",
+		interactive,
+		async () => {
+			// 10 Adar 5786, 10 Adar I and 10 Adar II 5787, and 10 Adar 5788.
+			for (const [from, key, to] of [
+				["2026-02-27", "{PageDown}", "2027-03-19"],
+				["2027-02-17", "{PageDown}", "2028-03-08"],
+				["2027-03-19", "{PageDown}", "2028-03-08"],
+				["2028-03-08", "{PageUp}", "2027-03-19"],
+				["2027-02-17", "{PageUp}", "2026-02-27"],
+				["2027-03-19", "{PageUp}", "2026-02-27"],
+			] as const) {
+				const view = await mount({ locale: "en-US-u-ca-hebrew", startMonth: from });
+				await goes(from, `{Shift>}${key}{/Shift}`, to);
+				await view.unmount();
+			}
+		},
+	);
+
+	it(
 		"calendar/crosses-months: turns to the new day, no further than it takes, with focus on it",
 		interactive,
 		async () => {
@@ -451,6 +476,14 @@ describeTargets("calendar/calendar", () => {
 			await goes("2027-01-04", "{PageDown}", "2027-01-05");
 		},
 	);
+
+	it("calendar/limits: opens on the first or the last month people can pick from", async () => {
+		const view = await mount({ min: "2027-03-10" });
+		expect([titles(), stops()]).toEqual([["March 2027"], ["2027-03-10"]]);
+		await view.unmount();
+		await mount({ max: "2026-10-05" });
+		expect(titles()).toEqual(["October 2026"]);
+	});
 
 	it("calendar/limits: goes to the limit from a value past it", interactive, async () => {
 		const view = await mount({ start: "2026-12-23", min: "2027-02-01" });
@@ -656,6 +689,20 @@ describeTargets("calendar/calendar", () => {
 		await click(next());
 		expect([output("values"), output("months")]).toEqual(["", ""]);
 		expect(button("2026-12-09").getAttribute("aria-disabled")).toBe("true");
+	});
+
+	it("disabled: the keys go to the days shown, and turn nothing", interactive, async () => {
+		await mount({ disabled: true });
+		await goes("2026-12-16", "{ArrowRight}", "2026-12-17");
+		for (const [date, key] of [
+			["2026-12-31", "{ArrowRight}"],
+			["2026-12-01", "{ArrowLeft}"],
+			["2026-12-16", "{PageDown}"],
+			["2026-12-16", "{Shift>}{PageUp}{/Shift}"],
+		] as const) {
+			await goes(date, key, date);
+			expect([titles(), output("months"), focusedDate()]).toEqual([["December 2026"], "", date]);
+		}
 	});
 
 	it("works in a Popover", interactive, async () => {
@@ -904,6 +951,22 @@ describeTargets("calendar/calendar", () => {
 			expect(output("months")).toBe("2026-03-01 2026-12-01 2030-03-01");
 		},
 	);
+
+	it("the selects: list both of a year's names where a new era cuts it short", async () => {
+		await mount({
+			caption: "select",
+			locale: "ja-JP-u-ca-japanese",
+			startMonth: "2019-06-01",
+			min: "2018-06-01",
+			max: "2020-06-01",
+		});
+		expect([...select("year").options].map((option) => option.label)).toEqual([
+			"平成30年",
+			"平成31年",
+			"令和元年",
+			"令和2年",
+		]);
+	});
 
 	it("the selects: follow a month turned by a button or a key", interactive, async () => {
 		await mount({ caption: "select" });

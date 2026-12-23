@@ -80,6 +80,16 @@ describe("useCalendarRecipe", () => {
 		expect(css.split(dark)[1]?.split("}")[0]).toContain("background: var(--color--gray-900);");
 	});
 
+	it("should keep the presets' border between them and the days, right to left too", () => {
+		const s = createInstance();
+		useCalendarRecipe(s);
+		const presets = consumeCSS(s.root, s.options).split("\n.calendar-presets {")[1]?.split("}")[0];
+
+		expect(presets).toContain("border-inline-end:");
+		expect(presets).toContain("padding-inline-end:");
+		expect(presets).not.toMatch(/-(left|right):/);
+	});
+
 	it("should set every token at zero specificity, so one class wins", () => {
 		const s = createInstance();
 		useCalendarRecipe(s);

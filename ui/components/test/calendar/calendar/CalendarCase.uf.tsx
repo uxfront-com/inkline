@@ -152,7 +152,7 @@ export default function CalendarCase({
 				type="button"
 				id="far"
 				onClick={() => {
-					value.value = isRange.value ? { start: "2027-06-10", end: "2027-06-12" } : "2027-06-10";
+					value.value = isRange.value ? { start: "2027-06-10", end: "2027-09-12" } : "2027-06-10";
 				}}
 			>
 				Far
