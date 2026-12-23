@@ -9,4 +9,4 @@
     - group "Account":
       - text: Account
       - option "Open settings" [selected]
-  - status
+  - status: 1 command

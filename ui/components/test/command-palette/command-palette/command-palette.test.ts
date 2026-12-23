@@ -165,6 +165,8 @@ describeTargets("command-palette/command-palette", () => {
 			await type(view, "settings");
 			await expect.poll(() => labels(view)).toEqual(["Open settings"]);
 			expect(options(view)[0]!.id).toBe("palette-option-4");
+			// The count is said after a pause, so a snapshot any sooner depends on the machine's speed.
+			await expect.poll(announced, { timeout: 5000 }).toEqual(["1 command"]);
 			await view.expectParity("narrowed");
 		},
 	);
