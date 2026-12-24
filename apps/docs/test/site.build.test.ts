@@ -386,7 +386,7 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 133 Getting started and Components pages
+		// `/`, the seven landing pages, the 134 Getting started and Components pages
 		// under each of the seven frameworks, with the Button's, the Switch's, the
 		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
 		// Group's, the Spinner's, the Field's, the Tooltip's, the Popover's, the
@@ -394,10 +394,10 @@ describe("the sitemap", () => {
 		// Menu's, the Select's, the Combobox's, the Tabs', the Avatar's, the Badge's, the
 		// Accordion's, the Progress's, the Link's, the Toggle Group's, the Slider's, the
 		// Calendar's, the Command Palette's, the Drawer's and the Context Menu's four among
-		// them, the Table's and the Tree View's first ones, and the 18 recipe pages: the index
-		// and Chat Message under all seven, and the 16 with Vue and React examples only under
-		// those two, since the other copies are noindex.
-		expect(locs).toHaveLength(985);
+		// them, the Table's, the Skeleton's and the Tree View's first ones, and the 18 recipe
+		// pages: the index and Chat Message under all seven, and the 16 with Vue and React
+		// examples only under those two, since the other copies are noindex.
+		expect(locs).toHaveLength(992);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -406,7 +406,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(985);
+		expect(urls).toHaveLength(992);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
