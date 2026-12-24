@@ -34,6 +34,8 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IOtpInputBase",
+      "IOtpInputControlBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -45,6 +47,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITableBase",
       "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
@@ -88,6 +91,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IOtpInput",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -95,6 +99,7 @@
       "ISlider",
       "ISpinner",
       "ISwitch",
+      "ITable",
       "ITabs",
       "ITag",
       "ITagGroup",
@@ -1376,6 +1381,74 @@
       "events": [],
       "attributes": true
     },
+    "IOtpInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "color",
+        "disabled",
+        "groupSize",
+        "id",
+        "length",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onBlur",
+        "onComplete",
+        "onFocus",
+        "onInput",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IOtpInputBase": {
+      "props": [
+        "children",
+        "length",
+        "style"
+      ],
+      "models": [],
+      "events": [
+        "onComplete"
+      ],
+      "attributes": true
+    },
+    "IOtpInputControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "required",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onBlur",
+        "onFocus",
+        "onInput",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
     "IPopover": {
       "props": [
         "arrow",
@@ -1760,6 +1833,80 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ITable": {
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "cell",
+        "color",
+        "columns",
+        "descendingLabel",
+        "empty",
+        "emptyLabel",
+        "error",
+        "errorContent",
+        "header",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "striped",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "selected",
+        "sort"
+      ],
+      "events": [
+        "onSelectedChange",
+        "onSortChange"
+      ],
+      "attributes": true
+    },
+    "ITableBase": {
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "cell",
+        "check",
+        "columns",
+        "descendingLabel",
+        "empty",
+        "emptyLabel",
+        "error",
+        "errorContent",
+        "header",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "style"
+      ],
+      "models": [
+        "selected",
+        "sort"
+      ],
+      "events": [
+        "onSelectedChange",
+        "onSortChange"
+      ],
       "attributes": true
     },
     "ITabs": {

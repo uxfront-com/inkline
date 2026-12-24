@@ -1,0 +1,8 @@
+- form "Check your phone":
+  - text: Bound
+  - textbox "Bound": "123456"
+  - text: Unbound
+  - textbox "Unbound": "123456"
+  - text: Disabled
+  - textbox "Disabled" [disabled]: "123456"
+  - button "Confirm"

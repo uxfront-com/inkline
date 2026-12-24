@@ -1,0 +1,4 @@
+- text: Door code
+- textbox "Door code"
+- paragraph: The 4 digits on your booking.
+- status

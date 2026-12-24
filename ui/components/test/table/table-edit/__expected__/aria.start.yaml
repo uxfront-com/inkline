@@ -1,0 +1,57 @@
+- button "Accept"
+- region "Text":
+  - table "Text":
+    - caption: Text
+    - rowgroup:
+      - row "Name Status":
+        - columnheader "Name"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Ada Invited":
+        - rowheader "Ada"
+        - cell "Invited"
+      - row "Alan Invited":
+        - rowheader "Alan"
+        - cell "Invited"
+- region "Element":
+  - table "Element":
+    - caption: Element
+    - rowgroup:
+      - row "Name Status":
+        - columnheader "Name"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Ada Invited":
+        - rowheader "Ada"
+        - cell "Invited"
+      - row "Alan Invited":
+        - rowheader "Alan"
+        - cell "Invited"
+- region "Component":
+  - table "Component":
+    - caption: Component
+    - rowgroup:
+      - row "Name Status":
+        - columnheader "Name"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Ada Invited":
+        - rowheader "Ada"
+        - cell "Invited"
+      - row "Alan Invited":
+        - rowheader "Alan"
+        - cell "Invited"
+- region "Headless":
+  - table "Headless":
+    - caption: Headless
+    - rowgroup:
+      - row "Name Status":
+        - columnheader "Name"
+        - columnheader "Status"
+    - rowgroup:
+      - row "Ada Invited":
+        - rowheader "Ada"
+        - cell "Invited"
+      - row "Alan Invited":
+        - rowheader "Alan"
+        - cell "Invited"

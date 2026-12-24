@@ -1,0 +1,14 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Select all rows Name Role":
+        - cell "Select all rows":
+          - checkbox "Select all rows"
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+    - rowgroup:
+      - row "Nothing to show":
+        - cell "Nothing to show"
+- status: ada elsewhere

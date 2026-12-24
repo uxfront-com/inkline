@@ -1,0 +1,4 @@
+- text: Security code
+- textbox "Security code": "123456"
+- status: "123456"
+- button "Focus the code"

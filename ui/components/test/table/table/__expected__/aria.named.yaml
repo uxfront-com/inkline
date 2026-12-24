@@ -1,0 +1,33 @@
+- region "Mannschaft":
+  - table "Mannschaft":
+    - caption: Mannschaft
+    - rowgroup:
+      - row "Alle Zeilen auswählen Name ($&) Rolle Betrag":
+        - cell "Alle Zeilen auswählen":
+          - checkbox "Alle Zeilen auswählen"
+        - columnheader "Name ($&)":
+          - button "Name ($&)"
+        - columnheader "Rolle"
+        - columnheader "Betrag":
+          - button "Betrag"
+    - rowgroup:
+      - row "Ada Lovelace auswählen Ada Lovelace Owner 1200":
+        - cell "Ada Lovelace auswählen":
+          - checkbox "Ada Lovelace auswählen"
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Grace Hopper auswählen Grace Hopper Admin 80":
+        - cell "Grace Hopper auswählen":
+          - checkbox "Grace Hopper auswählen"
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Alan Turing auswählen Alan Turing Member 950":
+        - cell "Alan Turing auswählen":
+          - checkbox "Alan Turing auswählen"
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- button "Pick Grace"
+- button "Sort Z to A"
