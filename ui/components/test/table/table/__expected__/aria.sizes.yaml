@@ -1,0 +1,65 @@
+- region "Team, sm":
+  - table "Team, sm":
+    - caption: Team, sm
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "Ada Lovelace Owner 1200":
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Grace Hopper Admin 80":
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Alan Turing Member 950":
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- region "Team, md":
+  - table "Team, md":
+    - caption: Team, md
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "Ada Lovelace Owner 1200":
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Grace Hopper Admin 80":
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Alan Turing Member 950":
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- region "Team, lg":
+  - table "Team, lg":
+    - caption: Team, lg
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "Ada Lovelace Owner 1200":
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Grace Hopper Admin 80":
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Alan Turing Member 950":
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- button "Pick Grace"
+- button "Sort Z to A"

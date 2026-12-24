@@ -1,0 +1,4 @@
+/* The table's height, set through its token as a class of yours would. */
+.table.table-sticky-orders {
+	--table--max-height: 20rem;
+}
