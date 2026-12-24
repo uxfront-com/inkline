@@ -1,0 +1,15 @@
+{
+	"description": "The styled Command Palette: closed and open, finding, moving through and running commands, pages, what's announced, the shortcut, and an app's own results.",
+	"ssr": {
+		"default": { "props": {} },
+		"opened": { "props": { "opened": true, "typed": "pro" } },
+		"empty": { "props": { "commands": [] } },
+		"loading": { "props": { "commands": [], "loading": true } },
+		"unbound": { "props": { "scenario": "unbound" } },
+		"slots": { "props": { "scenario": "slots" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"form": { "props": { "scenario": "form" } },
+		"dialog": { "props": { "scenario": "dialog" } },
+		"twins": { "props": { "scenario": "twins" } }
+	}
+}
