@@ -13,14 +13,8 @@ import {
 } from "@uxfront/unframework";
 import type { Element, InjectionKey, Ref } from "@uxfront/unframework";
 
-import {
-	connectMenu,
-	disconnectMenu,
-	isMenuOpen,
-	menuCloseReason,
-	menuProblems,
-	setMenuOpen,
-} from "../layer";
+import { isMenuOpen } from "../../../list/menu";
+import { connectMenu, disconnectMenu, menuCloseReason, menuProblems, setMenuOpen } from "../layer";
 import type { DropdownMenuBaseProps } from "../types.ts";
 
 /** The menu's `id`, which every id inside it starts with. */

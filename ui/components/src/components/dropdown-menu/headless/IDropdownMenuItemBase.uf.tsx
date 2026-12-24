@@ -1,7 +1,7 @@
 import { defineEmits, defineSlots, inject, ref } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
-import { closeFromItem } from "../layer";
+import { closeFromItem } from "../../../list/menu";
 import type { DropdownMenuItemProps } from "../types.ts";
 import { DropdownMenuIdKey } from "./IDropdownMenuBase.uf.tsx";
 

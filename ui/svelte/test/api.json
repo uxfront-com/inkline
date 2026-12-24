@@ -14,6 +14,7 @@
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -71,6 +72,7 @@
       "ICheckboxGroupItem",
       "ICombobox",
       "ICommandPalette",
+      "IContextMenu",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -735,6 +737,45 @@
         "onfieldchange",
         "onopenchange",
         "onrun"
+      ],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "props": [
+        "area",
+        "children",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose",
+        "onopen"
+      ],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "props": [
+        "area",
+        "children",
+        "class",
+        "id",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose",
+        "onopen"
       ],
       "attributes": true
     },

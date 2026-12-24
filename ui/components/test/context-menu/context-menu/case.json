@@ -1,0 +1,16 @@
+{
+	"description": "The styled Context Menu on files, a folder whose items differ, a form and plain text, with its look, on a canvas, in nested areas, beside another one, longer than a small screen, in a dialog and with an area that comes later.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": {
+			"props": { "scenario": "options", "color": "dark", "variant": "soft", "size": "lg" }
+		},
+		"canvas": { "props": { "scenario": "canvas" } },
+		"nested": { "props": { "scenario": "nested" } },
+		"two": { "props": { "scenario": "two" } },
+		"long": { "props": { "scenario": "long" } },
+		"dialog": { "props": { "scenario": "dialog" } },
+		"late": { "props": { "scenario": "late" } },
+		"focusable": { "props": { "scenario": "focusable" } }
+	}
+}
