@@ -1,0 +1,95 @@
+{
+	"description": "The styled table, its rows sorted by a parent: sortable, selectable, sorted, empty, loading, failed, with rows kept through both, with its slots filled, in German, with attributes for its root, in its three sizes, with every option and with no columns.",
+	"ssr": {
+		"default": {
+			"props": {
+				"scenario": "default"
+			}
+		},
+		"plain": {
+			"props": {
+				"scenario": "plain"
+			}
+		},
+		"sorted": {
+			"props": {
+				"scenario": "sorted"
+			}
+		},
+		"chosen": {
+			"props": {
+				"scenario": "chosen"
+			}
+		},
+		"unbound": {
+			"props": {
+				"scenario": "unbound"
+			}
+		},
+		"empty": {
+			"props": {
+				"scenario": "empty"
+			}
+		},
+		"loading": {
+			"props": {
+				"scenario": "loading"
+			}
+		},
+		"error": {
+			"props": {
+				"scenario": "error"
+			}
+		},
+		"reloading": {
+			"props": {
+				"scenario": "reloading"
+			}
+		},
+		"failed": {
+			"props": {
+				"scenario": "failed"
+			}
+		},
+		"custom": {
+			"props": {
+				"scenario": "custom"
+			}
+		},
+		"messages": {
+			"props": {
+				"scenario": "messages"
+			}
+		},
+		"gaps": {
+			"props": {
+				"scenario": "gaps"
+			}
+		},
+		"named": {
+			"props": {
+				"scenario": "named"
+			}
+		},
+		"attributes": {
+			"props": {
+				"scenario": "attributes"
+			}
+		},
+		"sizes": {
+			"props": {
+				"scenario": "sizes"
+			}
+		},
+		"options": {
+			"props": {
+				"scenario": "options"
+			}
+		},
+		"none": {
+			"props": {
+				"scenario": "none"
+			}
+		}
+	}
+}

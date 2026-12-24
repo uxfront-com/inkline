@@ -1,0 +1,590 @@
+<div class="parent" style="display: block;">
+  <div class="-color-neutral -size-md -variant-line table" data-size="md" data-sticky-column="" data-sticky-header="">
+    <div aria-labelledby="orders-caption" data-slot="scroll" role="region" tabindex="0">
+      <table data-slot="table" id="orders">
+        <caption data-slot="caption">
+          <span id="orders-caption">
+            "Orders to send this week"
+          </span>
+        </caption>
+        <thead data-slot="head">
+          <tr>
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select all rows" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="on">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+                <span class="checkbox-label" data-slot="label"></span>
+              </label>
+            </td>
+            <th data-slot="column" scope="col">
+              <button data-slot="sort" type="button">
+                <span data-slot="label">
+                  "Customer"
+                </span>
+                <svg aria-hidden="true" data-slot="arrow" viewBox="0 0 16 16">
+                  <path d="M4.5 6.5 8 3l3.5 3.5" data-mark="up"></path>
+                  <path d="M4.5 9.5 8 13l3.5-3.5" data-mark="down"></path>
+                </svg>
+              </button>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "First action"
+              </span>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Delivery address"
+              </span>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Reference"
+              </span>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Status"
+              </span>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Carrier"
+              </span>
+            </th>
+            <th data-align="end" data-slot="column" scope="col">
+              <button data-slot="sort" type="button">
+                <span data-slot="label">
+                  "Total for the order"
+                </span>
+                <svg aria-hidden="true" data-slot="arrow" viewBox="0 0 16 16">
+                  <path d="M4.5 6.5 8 3l3.5 3.5" data-mark="up"></path>
+                  <path d="M4.5 9.5 8 13l3.5-3.5" data-mark="down"></path>
+                </svg>
+              </button>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Placed on"
+              </span>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Last action"
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody data-slot="body">
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Ada Lovelace" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-0">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Ada Lovelace"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Ada Lovelace"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDER"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "111"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Ada Lovelace"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Grace Hopper" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-1">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Grace Hopper"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Grace Hopper"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-1"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "222"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Grace Hopper"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Alan Turing" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-2">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Alan Turing"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Alan Turing"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-2"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "333"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Alan Turing"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Mary Jackson" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-3">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Mary Jackson"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Mary Jackson"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-3"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "444"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Mary Jackson"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Edsger Dijkstra" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-4">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Edsger Dijkstra"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Edsger Dijkstra"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-4"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "555"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Edsger Dijkstra"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Katherine Johnson" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-5">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Katherine Johnson"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Katherine Johnson"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-5"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "666"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Katherine Johnson"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Barbara Liskov" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-6">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Barbara Liskov"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Barbara Liskov"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-6"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "777"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Barbara Liskov"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Donald Knuth" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-7">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Donald Knuth"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Donald Knuth"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-7"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "888"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Donald Knuth"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Radia Perlman" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-8">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Radia Perlman"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Radia Perlman"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-8"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "999"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Radia Perlman"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Tony Hoare" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-9">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Tony Hoare"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Tony Hoare"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-9"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "1110"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Tony Hoare"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select Frances Allen" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-10">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "Frances Allen"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for Frances Allen"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-10"
+            </td>
+            <td data-slot="cell">
+              "Waiting for the warehouse"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "1221"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for Frances Allen"
+              </button>
+            </td>
+          </tr>
+          <tr data-slot="row">
+            <td data-slot="check">
+              <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+                <input aria-label="Select John Backus" class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" type="checkbox" value="order-11">
+                <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+                  <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+                  <path d="M4 8h8" data-mark="dash"></path>
+                </svg>
+              </label>
+            </td>
+            <th data-slot="name" scope="row">
+              "John Backus"
+            </th>
+            <td data-slot="cell">
+              <button type="button">
+                "First action for John Backus"
+              </button>
+            </td>
+            <td data-slot="cell">
+              "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+            </td>
+            <td data-slot="cell">
+              "ORDER-11"
+            </td>
+            <td data-slot="cell">
+              "Packed"
+            </td>
+            <td data-slot="cell">
+              "Royal Mail"
+            </td>
+            <td data-align="end" data-slot="cell">
+              "1332"
+            </td>
+            <td data-slot="cell">
+              "12 March 2026"
+            </td>
+            <td data-slot="cell">
+              <button type="button">
+                "Last action for John Backus"
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

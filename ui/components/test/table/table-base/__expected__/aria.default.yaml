@@ -1,0 +1,22 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Select all rows Name Role":
+        - cell "Select all rows":
+          - checkbox "Select all rows" [checked=mixed]
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+    - rowgroup:
+      - row "Select Grace Hopper Grace Hopper Admin":
+        - cell "Select Grace Hopper":
+          - checkbox "Select Grace Hopper"
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+      - row "Select Ada Lovelace Ada Lovelace Owner":
+        - cell "Select Ada Lovelace":
+          - checkbox "Select Ada Lovelace" [checked]
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+- status: ada elsewhere

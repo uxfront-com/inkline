@@ -1,0 +1,25 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+        - columnheader "Amount":
+          - button "Amount"
+    - rowgroup:
+      - row "Ada Lovelace Owner 1200":
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Grace Hopper Admin 80":
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Alan Turing Member 950":
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- button "Pick Grace"
+- button "Sort Z to A"

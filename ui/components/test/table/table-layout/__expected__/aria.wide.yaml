@@ -1,0 +1,187 @@
+- region "Orders to send this week":
+  - table "Orders to send this week":
+    - caption: Orders to send this week
+    - rowgroup:
+      - row "Select all rows Customer First action Delivery address Reference Status Carrier Total for the order Placed on Last action":
+        - cell "Select all rows":
+          - checkbox "Select all rows"
+        - columnheader "Customer":
+          - button "Customer"
+        - columnheader "First action"
+        - columnheader "Delivery address"
+        - columnheader "Reference"
+        - columnheader "Status"
+        - columnheader "Carrier"
+        - columnheader "Total for the order":
+          - button "Total for the order"
+        - columnheader "Placed on"
+        - columnheader "Last action"
+    - rowgroup:
+      - row "Select Ada Lovelace Ada Lovelace First action for Ada Lovelace 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDER Waiting for the warehouse Royal Mail 111 12 March 2026 Last action for Ada Lovelace":
+        - cell "Select Ada Lovelace":
+          - checkbox "Select Ada Lovelace"
+        - rowheader "Ada Lovelace"
+        - cell "First action for Ada Lovelace":
+          - button "First action for Ada Lovelace"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDERORDER"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "111"
+        - cell "12 March 2026"
+        - cell "Last action for Ada Lovelace":
+          - button "Last action for Ada Lovelace"
+      - row "Select Grace Hopper Grace Hopper First action for Grace Hopper 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-1 Packed Royal Mail 222 12 March 2026 Last action for Grace Hopper":
+        - cell "Select Grace Hopper":
+          - checkbox "Select Grace Hopper"
+        - rowheader "Grace Hopper"
+        - cell "First action for Grace Hopper":
+          - button "First action for Grace Hopper"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-1"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "222"
+        - cell "12 March 2026"
+        - cell "Last action for Grace Hopper":
+          - button "Last action for Grace Hopper"
+      - row "Select Alan Turing Alan Turing First action for Alan Turing 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-2 Waiting for the warehouse Royal Mail 333 12 March 2026 Last action for Alan Turing":
+        - cell "Select Alan Turing":
+          - checkbox "Select Alan Turing"
+        - rowheader "Alan Turing"
+        - cell "First action for Alan Turing":
+          - button "First action for Alan Turing"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-2"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "333"
+        - cell "12 March 2026"
+        - cell "Last action for Alan Turing":
+          - button "Last action for Alan Turing"
+      - row "Select Mary Jackson Mary Jackson First action for Mary Jackson 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-3 Packed Royal Mail 444 12 March 2026 Last action for Mary Jackson":
+        - cell "Select Mary Jackson":
+          - checkbox "Select Mary Jackson"
+        - rowheader "Mary Jackson"
+        - cell "First action for Mary Jackson":
+          - button "First action for Mary Jackson"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-3"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "444"
+        - cell "12 March 2026"
+        - cell "Last action for Mary Jackson":
+          - button "Last action for Mary Jackson"
+      - row "Select Edsger Dijkstra Edsger Dijkstra First action for Edsger Dijkstra 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-4 Waiting for the warehouse Royal Mail 555 12 March 2026 Last action for Edsger Dijkstra":
+        - cell "Select Edsger Dijkstra":
+          - checkbox "Select Edsger Dijkstra"
+        - rowheader "Edsger Dijkstra"
+        - cell "First action for Edsger Dijkstra":
+          - button "First action for Edsger Dijkstra"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-4"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "555"
+        - cell "12 March 2026"
+        - cell "Last action for Edsger Dijkstra":
+          - button "Last action for Edsger Dijkstra"
+      - row "Select Katherine Johnson Katherine Johnson First action for Katherine Johnson 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-5 Packed Royal Mail 666 12 March 2026 Last action for Katherine Johnson":
+        - cell "Select Katherine Johnson":
+          - checkbox "Select Katherine Johnson"
+        - rowheader "Katherine Johnson"
+        - cell "First action for Katherine Johnson":
+          - button "First action for Katherine Johnson"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-5"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "666"
+        - cell "12 March 2026"
+        - cell "Last action for Katherine Johnson":
+          - button "Last action for Katherine Johnson"
+      - row "Select Barbara Liskov Barbara Liskov First action for Barbara Liskov 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-6 Waiting for the warehouse Royal Mail 777 12 March 2026 Last action for Barbara Liskov":
+        - cell "Select Barbara Liskov":
+          - checkbox "Select Barbara Liskov"
+        - rowheader "Barbara Liskov"
+        - cell "First action for Barbara Liskov":
+          - button "First action for Barbara Liskov"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-6"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "777"
+        - cell "12 March 2026"
+        - cell "Last action for Barbara Liskov":
+          - button "Last action for Barbara Liskov"
+      - row "Select Donald Knuth Donald Knuth First action for Donald Knuth 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-7 Packed Royal Mail 888 12 March 2026 Last action for Donald Knuth":
+        - cell "Select Donald Knuth":
+          - checkbox "Select Donald Knuth"
+        - rowheader "Donald Knuth"
+        - cell "First action for Donald Knuth":
+          - button "First action for Donald Knuth"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-7"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "888"
+        - cell "12 March 2026"
+        - cell "Last action for Donald Knuth":
+          - button "Last action for Donald Knuth"
+      - row "Select Radia Perlman Radia Perlman First action for Radia Perlman 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-8 Waiting for the warehouse Royal Mail 999 12 March 2026 Last action for Radia Perlman":
+        - cell "Select Radia Perlman":
+          - checkbox "Select Radia Perlman"
+        - rowheader "Radia Perlman"
+        - cell "First action for Radia Perlman":
+          - button "First action for Radia Perlman"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-8"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "999"
+        - cell "12 March 2026"
+        - cell "Last action for Radia Perlman":
+          - button "Last action for Radia Perlman"
+      - row "Select Tony Hoare Tony Hoare First action for Tony Hoare 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-9 Packed Royal Mail 1110 12 March 2026 Last action for Tony Hoare":
+        - cell "Select Tony Hoare":
+          - checkbox "Select Tony Hoare"
+        - rowheader "Tony Hoare"
+        - cell "First action for Tony Hoare":
+          - button "First action for Tony Hoare"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-9"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "1110"
+        - cell "12 March 2026"
+        - cell "Last action for Tony Hoare":
+          - button "Last action for Tony Hoare"
+      - row "Select Frances Allen Frances Allen First action for Frances Allen 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-10 Waiting for the warehouse Royal Mail 1221 12 March 2026 Last action for Frances Allen":
+        - cell "Select Frances Allen":
+          - checkbox "Select Frances Allen"
+        - rowheader "Frances Allen"
+        - cell "First action for Frances Allen":
+          - button "First action for Frances Allen"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-10"
+        - cell "Waiting for the warehouse"
+        - cell "Royal Mail"
+        - cell "1221"
+        - cell "12 March 2026"
+        - cell "Last action for Frances Allen":
+          - button "Last action for Frances Allen"
+      - row "Select John Backus John Backus First action for John Backus 12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom ORDER-11 Packed Royal Mail 1332 12 March 2026 Last action for John Backus":
+        - cell "Select John Backus":
+          - checkbox "Select John Backus"
+        - rowheader "John Backus"
+        - cell "First action for John Backus":
+          - button "First action for John Backus"
+        - cell "12 St. James's Square, Westminster, London, SW1Y 4JH, United Kingdom"
+        - cell "ORDER-11"
+        - cell "Packed"
+        - cell "Royal Mail"
+        - cell "1332"
+        - cell "12 March 2026"
+        - cell "Last action for John Backus":
+          - button "Last action for John Backus"
