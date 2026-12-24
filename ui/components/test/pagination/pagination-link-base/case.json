@@ -1,0 +1,8 @@
+{
+	"description": "One control of a Pagination with an address, of each kind and in each state.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

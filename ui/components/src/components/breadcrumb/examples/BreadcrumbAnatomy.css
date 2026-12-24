@@ -1,0 +1,7 @@
+/* The focus ring on the anatomy's parent step, as `useLinkRecipe.ts` draws it on `:focus-visible`,
+   since focusing the step would take focus from the page. A plain stylesheet, since a
+   *.styleframe.ts file here would ship in every package's CSS. */
+.link.breadcrumb-anatomy-focus {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}

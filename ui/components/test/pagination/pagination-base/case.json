@@ -1,0 +1,18 @@
+{
+	"description": "The headless Pagination, as buttons, as links and with items of the page's own.",
+	"ssr": {
+		"buttons": {
+			"props": {}
+		},
+		"links": {
+			"props": {
+				"scenario": "links"
+			}
+		},
+		"own": {
+			"props": {
+				"scenario": "own"
+			}
+		}
+	}
+}
