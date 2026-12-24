@@ -30,7 +30,7 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 
 `vite build --mode lib && tsdown`. Output goes to `dist/`: `index.qwik.mjs`, `styled.qwik.mjs` and `index.css`, and tsdown writes the declarations, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)). Without `--mode lib`, Qwik's Vite plugin runs an app build, which writes neither entry. Qwik's plugin names assets by their hash, so `vite.config.ts` gives the stylesheet its fixed name. Build `@inkline/components` first.
 
-`vite.config.ts` also names every chunk the two entries share `build/<name>.qwik.mjs`, since an app's Qwik optimizer reads only the `.qwik.mjs` files of a package, and a component in a file with another name throws when the app renders it.
+`vite.config.ts` also names every chunk the two entries share `build/<name>.qwik.mjs`, since an app's Qwik optimizer reads only the `.qwik.mjs` files of a package, and a component in a file with another name throws when the app renders it. The chunk's exports keep their names too (`minifyInternalExports: false`). Shortened, one can come out as `$`, and the optimizer takes a call to a `$` import for its own marker, so every styled component throws on the app's server.
 
 Last, the build copies the Qwik registry items from `ui/components/dist/registry/qwik/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 

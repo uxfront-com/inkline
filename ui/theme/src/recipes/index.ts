@@ -14,6 +14,7 @@ export * from "./color-picker";
 export * from "./combobox";
 export * from "./command-palette";
 export * from "./context-menu";
+export * from "./date-picker";
 export * from "./dialog";
 export * from "./dismiss";
 export * from "./drawer";

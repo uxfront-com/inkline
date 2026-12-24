@@ -32,7 +32,11 @@ export default defineConfig(() => {
 				//
 				// Qwik's plugin names assets `assets/<hash>-<name>`, so the stylesheet gets the fixed name
 				// `exports["./css"]` points at here.
+				//
+				// That chunk's exports keep their names. Shortened, one can come out as `$`, and an app's Qwik
+				// optimizer takes a call to a `$` import for its own marker, which breaks the app's server.
 				output: {
+					minifyInternalExports: false,
 					chunkFileNames: "build/[name].qwik.mjs",
 					assetFileNames: (asset: { names: Array<string> }) =>
 						asset.names.some((name) => name.endsWith(".css"))
