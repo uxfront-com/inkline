@@ -1,0 +1,33 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Select all rows Name Role Amount":
+        - cell "Select all rows":
+          - checkbox "Select all rows" [checked]
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+        - columnheader "Amount":
+          - button "Amount"
+    - rowgroup:
+      - row "Select Ada Lovelace Ada Lovelace Owner 1200":
+        - cell "Select Ada Lovelace":
+          - checkbox "Select Ada Lovelace" [checked]
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+        - cell "1200"
+      - row "Select Grace Hopper Grace Hopper Admin 80":
+        - cell "Select Grace Hopper":
+          - checkbox "Select Grace Hopper" [checked]
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+        - cell "80"
+      - row "Select Alan Turing Alan Turing Member 950":
+        - cell "Select Alan Turing":
+          - checkbox "Select Alan Turing" [checked]
+        - rowheader "Alan Turing"
+        - cell "Member"
+        - cell "950"
+- button "Pick Grace"
+- button "Sort Z to A"

@@ -1,0 +1,20 @@
+{
+	"description": "The headless table with nothing styled: sortable and selectable with its own checkboxes, empty, and with every slot filled.",
+	"ssr": {
+		"default": {
+			"props": {
+				"scenario": "default"
+			}
+		},
+		"empty": {
+			"props": {
+				"scenario": "empty"
+			}
+		},
+		"custom": {
+			"props": {
+				"scenario": "custom"
+			}
+		}
+	}
+}

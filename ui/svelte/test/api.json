@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -43,6 +44,7 @@
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
+      "ITableBase",
       "ITabsBase",
       "ITagBase",
       "ITagGroupBase",
@@ -59,6 +61,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAlert",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -91,6 +94,7 @@
       "ISlider",
       "ISpinner",
       "ISwitch",
+      "ITable",
       "ITabs",
       "ITag",
       "ITagGroup",
@@ -160,6 +164,53 @@
         "ref"
       ],
       "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "class",
+        "closable",
+        "close",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
       "attributes": true
     },
     "IAvatar": {
@@ -1722,6 +1773,78 @@
       ],
       "models": [
         "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITable": {
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "cell",
+        "class",
+        "color",
+        "columns",
+        "descendingLabel",
+        "empty",
+        "emptyLabel",
+        "error",
+        "errorContent",
+        "header",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "striped",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "ref",
+        "selected",
+        "sort"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITableBase": {
+      "props": [
+        "ascendingLabel",
+        "caption",
+        "cell",
+        "check",
+        "class",
+        "columns",
+        "descendingLabel",
+        "empty",
+        "emptyLabel",
+        "error",
+        "errorContent",
+        "header",
+        "id",
+        "loadedLabel",
+        "loading",
+        "loadingLabel",
+        "rows",
+        "selectAllLabel",
+        "selectLabel",
+        "selectable",
+        "size",
+        "stickyColumn",
+        "stickyHeader",
+        "style"
+      ],
+      "models": [
+        "ref",
+        "selected",
+        "sort"
       ],
       "events": [],
       "attributes": true

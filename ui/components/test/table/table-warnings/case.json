@@ -1,0 +1,6 @@
+{
+	"description": "A table with no caption, a column with no label, a key or an id there twice, which each warn in development.",
+	"ssr": {
+		"fine": { "props": { "scenario": "fine" } }
+	}
+}

@@ -1,4 +1,5 @@
 export * from "./accordion";
+export * from "./alert";
 export * from "./avatar";
 export * from "./badge";
 export * from "./breadcrumb";
@@ -38,6 +39,7 @@ export * from "./skeleton";
 export * from "./slider";
 export * from "./spinner";
 export * from "./switch";
+export * from "./table";
 export * from "./tabs";
 export * from "./tag";
 export * from "./tag-group";

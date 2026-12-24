@@ -3,6 +3,7 @@
 
 export type AccordionItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
+export type AlertRecipeProps = { variant?: "outline" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
@@ -45,6 +46,7 @@ export type SliderTrackRecipeProps = { color?: "light" | "dark" | "neutral"; ori
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type TableRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "outline"; size?: "sm" | "md" | "lg" };
 export type TabsRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "pill" | "soft"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
 export type TagGroupRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TagRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

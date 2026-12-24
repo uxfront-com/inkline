@@ -19,6 +19,8 @@ const KEEP = 5000;
 let region: HTMLElement | undefined;
 /** One element of each component that uses the region. The last one to leave removes it. */
 const users = new Set<Element>();
+/** The messages that wait for the region to settle, in the order they were announced. */
+const waiting: Array<HTMLElement> = [];
 /** When the region was last added or moved, from `performance.now()`. */
 let placedAt = 0;
 
@@ -43,22 +45,29 @@ export function announce(element: Element, text: string): void {
 	const message = element.ownerDocument.createElement("div");
 	message.textContent = text;
 	prepareAnnouncer(element);
-	deliver(message);
+	waiting.push(message);
+	deliver();
 }
 
-/** Adds `message` once the region has settled where it is, and takes it out again later. */
-function deliver(message: HTMLElement): void {
+/**
+ * Adds every waiting message once the region has settled where it is, and takes each out again later.
+ * They go in together, since a timer for each could fire out of order.
+ */
+function deliver(): void {
 	if (!region) {
+		waiting.length = 0;
 		return;
 	}
 	const wait = placedAt + SETTLE - performance.now();
 	if (wait > 0) {
 		// It may move again before then, so it checks again.
-		setTimeout(() => deliver(message), wait);
+		setTimeout(deliver, wait);
 		return;
 	}
-	region.append(message);
-	setTimeout(() => message.remove(), KEEP);
+	for (const message of waiting.splice(0)) {
+		region.append(message);
+		setTimeout(() => message.remove(), KEEP);
+	}
 }
 
 /** Lets go of the region, once the component `element` belongs to leaves the page. */

@@ -1,0 +1,63 @@
+<div>
+  <div>
+    <div aria-labelledby="team-caption" data-slot="scroll" role="region" tabindex="0">
+      <table data-slot="table" id="team">
+        <caption data-slot="caption">
+          <span id="team-caption">
+            "Team"
+          </span>
+        </caption>
+        <thead data-slot="head">
+          <tr>
+            <td data-slot="check">
+              <input aria-label="Select all rows" data-slot="box" type="checkbox" value="on">
+            </td>
+            <th data-slot="column" scope="col">
+              <button data-slot="sort" type="button">
+                <span data-slot="label">
+                  "Name"
+                </span>
+                <svg aria-hidden="true" data-slot="arrow" viewBox="0 0 16 16">
+                  <path d="M4.5 6.5 8 3l3.5 3.5" data-mark="up"></path>
+                  <path d="M4.5 9.5 8 13l3.5-3.5" data-mark="down"></path>
+                </svg>
+              </button>
+            </th>
+            <th data-slot="column" scope="col">
+              <span data-slot="label">
+                "Role"
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody data-slot="body">
+          <tr data-slot="row">
+            <td data-slot="check">
+              <input aria-label="Select Grace Hopper" data-slot="box" type="checkbox" value="grace">
+            </td>
+            <th data-slot="name" scope="row">
+              "Grace Hopper"
+            </th>
+            <td data-slot="cell">
+              "Admin"
+            </td>
+          </tr>
+          <tr data-selected="" data-slot="row">
+            <td data-slot="check">
+              <input aria-label="Select Ada Lovelace" checked="" data-slot="box" type="checkbox" value="ada">
+            </td>
+            <th data-slot="name" scope="row">
+              "Ada Lovelace"
+            </th>
+            <td data-slot="cell">
+              "Owner"
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <output>
+    "ada elsewhere"
+  </output>
+</div>
