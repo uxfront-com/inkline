@@ -419,12 +419,12 @@ describeTargets("pagination/pagination", () => {
 		async () => {
 			const view = await mountScenario(PaginationCase, "router");
 			for (const key of ["ctrlKey", "metaKey", "shiftKey", "altKey"]) {
-				end(view, "next").dispatchEvent(
+				pageControl(view, 3).dispatchEvent(
 					new MouseEvent("click", { bubbles: true, cancelable: true, [key]: true }),
 				);
 			}
 			expect(view.emitted("routed")).toEqual([]);
-			// The page then gets there on its own.
+			// A filter then goes to that same page, which nobody asked this tab for.
 			press(view, "filter");
 			await arrive(view, 3);
 			await pause(SILENCE);
