@@ -1,0 +1,5 @@
+- tree "Files":
+  - treeitem "Documents" [expanded] [level=1]
+  - treeitem "Plan.md" [level=2] [selected]
+  - treeitem "Site" [level=2]
+  - treeitem "Photos" [level=1]
