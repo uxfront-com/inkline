@@ -355,6 +355,54 @@ describeTargets("floating/position", () => {
 		});
 	});
 
+	it("puts its start corner at a point on an element, in that element's direction, and follows it", async () => {
+		const placed = await place({ placement: "bottom", align: "start" });
+		placed.stop();
+		const { reference, floating, at } = placed;
+		const point = {
+			contextElement: reference,
+			getBoundingClientRect: () => {
+				const { x, y } = reference.getBoundingClientRect();
+				return new DOMRect(x + 30, y + 10, 0, 0);
+			},
+		};
+		let stop = startPosition(point, floating, { placement: "bottom", align: "start" });
+		stops.push(() => stop());
+		await expect.poll(at).toEqual({ x: 30, y: 10 });
+		reference.style.left = "240px";
+		await expect.poll(() => floating.getBoundingClientRect().x).toBe(270);
+
+		stop();
+		reference.style.direction = "rtl";
+		stop = startPosition(point, floating, { placement: "bottom", align: "start" });
+		// Its right edge is at the point: 30 - 160.
+		await expect.poll(at).toEqual({ x: -130, y: 10 });
+	});
+
+	it("covers its reference when asked to, over its corner on either axis or back into view on both", async () => {
+		const { clientWidth, clientHeight } = document.documentElement;
+		const cover = { placement: "bottom", align: "start", padding: 8, cover: true } as const;
+		const point = "; width: 0px; height: 0px";
+		const corner = await place(
+			cover,
+			`${point}; left: ${clientWidth - 20}px; top: ${clientHeight - 20}px`,
+		);
+		// Its far corner is at the point: it's 160 by 30.
+		await expect.poll(corner.at).toEqual({ x: -160, y: -30 });
+		corner.stop();
+
+		// Too tall for either side of the point, it keeps its height and slides over it.
+		corner.reference.style.top = `${clientHeight / 2}px`;
+		corner.floating.style.height = `${clientHeight - 40}px`;
+		stops.push(startPosition(corner.reference, corner.floating, cover));
+		await expect
+			.poll(() => {
+				const { top, bottom, height } = corner.floating.getBoundingClientRect();
+				return [height, top >= 8, bottom <= clientHeight - 8];
+			})
+			.toEqual([clientHeight - 40, true, true]);
+	});
+
 	describe("matchWidth", () => {
 		it("leaves the width alone without it", async () => {
 			const { floating } = await place({ placement: "bottom" }, "; width: 240px");
