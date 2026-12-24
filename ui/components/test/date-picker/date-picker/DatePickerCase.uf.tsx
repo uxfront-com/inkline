@@ -97,7 +97,9 @@ export default function DatePickerCase({
 		() => value.value,
 		(next, before) => {
 			values.value = [...values.value, show(next)];
-			if (next === refused) value.value = before;
+			if (next === refused) {
+				value.value = before;
+			}
 		},
 	);
 
