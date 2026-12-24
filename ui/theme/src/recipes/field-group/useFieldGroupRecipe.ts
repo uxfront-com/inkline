@@ -339,17 +339,16 @@ function useOwnDirection(
 	const small = "var(--border-radius--sm)";
 	const medium = "var(--border-radius--md)";
 	const large = "var(--border-radius--lg)";
-	const badge = (value: string) => `var(--badge--radius, ${value})`;
-	const radii = [
+	const radii: Array<[what: string, value: string]> = [
 		[CONTROL, medium],
 		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', small],
 		[':is(.input, .textarea, .button)[data-size="xl"]', large],
 		// These have a variable for it.
 		[".select", "var(--select--radius)"],
 		['[data-slot="text"]', `var(--field-group--text--radius, ${medium})`],
-		[".badge", badge(medium)],
-		['.badge[data-size="xs"]', badge(small)],
-		['.badge[data-size="xl"]', badge(large)],
+		[".badge", `var(--badge--radius, ${medium})`],
+		['.badge[data-size="xs"]', `var(--badge--radius, ${small})`],
+		['.badge[data-size="xl"]', `var(--badge--radius, ${large})`],
 	];
 	for (const [what, value] of radii) {
 		selector(`.field-group ${what}`, { "--field-group--radius": value });
