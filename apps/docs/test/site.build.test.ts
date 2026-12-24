@@ -139,16 +139,27 @@ function coveredFrameworks(markdown: string): Array<string> {
 	return FRAMEWORKS.filter((framework) => switchers.every((slots) => slots.has(framework)));
 }
 
-/** Every page in `content/docs`: its file, its path without a framework, and what it covers. */
+/** Whether a page's markdown has a playground: an `::inkline-example` with `controls`. */
+const hasPlayground = (markdown: string) =>
+	[...markdown.matchAll(/^:{2,}inkline-example\{([^}]*)\}/gm)].some(([, attributes]) =>
+		/(?:^|\s)controls(?:\s|$)/.test(attributes!.replaceAll(/"[^"]*"/g, '""')),
+	);
+
+/**
+ * Every page in `content/docs`: its file, its path without a framework, what it
+ * covers, and whether it has a playground.
+ */
 const contentPages = () =>
 	[...walk(content)]
 		.filter((file) => file.endsWith(".md"))
 		.map((file) => {
 			const source = relative(content, file).split(sep).join("/");
+			const markdown = readFileSync(file, "utf8");
 			return {
 				source,
 				path: `/${source}`.replaceAll(/\/\d+\./g, "/").replace(/(?:\/index)?\.md$/, ""),
-				covers: coveredFrameworks(readFileSync(file, "utf8")),
+				covers: coveredFrameworks(markdown),
+				playground: hasPlayground(markdown),
 			};
 		});
 
@@ -584,44 +595,22 @@ describe("the playground's frame", () => {
 // A playground on Astro shows React, and its frame says so in a note under it,
 // in the prerendered HTML, so no page says it in prose.
 describe("the playground's note", () => {
-	const PLAYGROUND_PAGES = [
-		"button",
-		"switch",
-		"checkbox",
-		"textarea",
-		"radio-group",
-		"input",
-		"checkbox-group",
-		"field",
-		"tooltip",
-		"popover",
-		"card",
-		"tag",
-		"tabs",
-		"avatar",
-		"badge",
-		"accordion",
-		"progress",
-		"link",
-		"toggle-group",
-		"calendar",
-		"slider",
-		"command-palette",
-		"drawer",
-	];
+	const playgroundPages = contentPages()
+		.filter(({ playground }) => playground)
+		.map(({ path }) => path);
 	const notes = (html: string) =>
 		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
 			([, text]) => text,
 		);
 
-	it.each(PLAYGROUND_PAGES)("names React under the frame on the Astro %s page", (component) => {
-		expect(notes(read(`docs/astro/components/${component}/styled.html`))).toEqual([
+	it.each(playgroundPages)("names React under the frame on Astro's %s", (path) => {
+		expect(notes(read(`docs/astro${path}.html`))).toEqual([
 			"This playground shows React, since Astro&#39;s static build renders an example with its first props only.",
 		]);
 	});
 
-	it.each(PLAYGROUND_PAGES)("has no note on the React %s page", (component) => {
-		expect(notes(read(`docs/react/components/${component}/styled.html`))).toEqual([]);
+	it.each(playgroundPages)("has no note on React's %s", (path) => {
+		expect(notes(read(`docs/react${path}.html`))).toEqual([]);
 	});
 });
 
