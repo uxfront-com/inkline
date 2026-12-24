@@ -44,7 +44,7 @@ rm -rf node_modules/.vitest-cache && pnpm run ready && pnpm run check-types && p
 The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets` and `api:check`, then `test:packages`, `test:registry` and `test:installs`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
-- CI shards the unit tests in two and uploads their coverage to Codecov.
+- CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes`.
 - Cloudflare Workers Builds builds the website (the `inkline` Worker) and the component preview (`inkline-preview`) for every PR, each as a check of its own.
 - A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other nine jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
 - The `Command on Windows` job runs the `inkline` command's source on Windows.
@@ -59,7 +59,7 @@ pnpm run test         # every package's Vitest through Turbo, but not the compon
 pnpm run test:packages [framework...]   # packs each framework package and checks it in a fresh project, after a build. It needs the npm registry
 pnpm run test:registry [framework...]   # adds the Button to each framework's starter app with `inkline add` and shadcn's command, and renders it, after a build. It needs the npm registry
 pnpm run test:installs                  # runs `inkline add` in a monorepo installed by npm, pnpm, Yarn 1, Yarn 4 and Bun, after a build. It needs the npm registry
-pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split, the API report, the registry items, no inline style in an example and an anatomy example for each styled component
+pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split, the API report, the registry items, the split of the component tests over shards, no inline style in an example and an anatomy example for each styled component
 pnpm --filter @inkline/components build          # Unframework's output for every target, in ui/components/dist/<target>, and the registry items in dist/registry/<target>
 pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the website, as CI's Build Website runs it
 ```

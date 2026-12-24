@@ -112,7 +112,7 @@ The rest of `ci.yml` is parallel jobs:
 - `registry-checks`: `pnpm run test:registry`, the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/`.
 - `command-windows`: `inkline add button` and `inkline diff button` on Windows, from the command's source.
 - `typecheck`.
-- `component-tests`: the components' `test:recipes` and `test:targets`, every case on every target.
+- `component-tests`: the components' `test:targets`, every case on every target, split over three shards that run side by side. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes`.
 - `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
 - `build-preview`: one leg per site, side by side. Each leg runs the components' build, then its one script, `preview:build` or a `preview:build:<framework>`, the way Cloudflare Workers Builds deploys them to the `inkline-preview` and `inkline-preview-<framework>` Workers. Each leg keeps its site as its own artifact, named after the site.
 

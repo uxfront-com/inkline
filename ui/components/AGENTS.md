@@ -12,7 +12,7 @@ For the walkthrough, see [docs/authoring-components.md](../../docs/authoring-com
 ui/components/
 ├── unframework.config.ts  # Targets, the Angular toolchain, the test and preview servers' Vite config
 ├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
-├── vitest.config.ts       # `unframework test`'s cases: everything under test/
+├── vitest.config.ts       # `unframework test`'s cases: everything under test/, and how `--shard` splits them
 ├── styleframe.config.ts   # Styleframe (design tokens) config
 ├── tsconfig.json          # Type-checks the sources with Unframework's JSX types
 ├── wrangler.json          # The inkline-preview Worker, which serves preview/ as static assets
@@ -21,7 +21,8 @@ ui/components/
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
 │   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
-│   └── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
+│   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
+│   └── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
@@ -52,7 +53,7 @@ pnpm registry       # the registry items alone: unframework build with unframewo
 pnpm dev            # unframework preview: every example and component on every target
 pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
 pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, and each registry item holds everything its files import. It reads the items `pnpm registry` writes
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, and a shard keeps a case whole. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -74,6 +75,7 @@ pnpm visual --target react                         # one target's examples, comp
 - `--update` refuses to run while `CI` is set ("CI never writes artefacts"), so unset it for an update.
 - A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
 - `test:targets` sets `UF_FRAMES=real`, so the pages run the browser's own animation frames. `@unframework.dev/testing` 0.4.0 runs them on a frame clock by default, and under it the cases that check the live region after a Button starts loading or a Textarea's form resets capture an empty region on every target. A bare `unframework test` runs the clock.
+- `pnpm test:targets -- --shard=<index>/<count>` runs one part of the cases, as CI does. [`scripts/case-shards.ts`](./scripts/case-shards.ts) splits them by case, where Vitest's own split can separate a target from the reference it's compared with, which skips the comparison and still passes.
 
 ## Examples and the preview
 
