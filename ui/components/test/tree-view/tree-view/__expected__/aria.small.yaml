@@ -1,0 +1,5 @@
+- tree "Files":
+  - treeitem "Documents" [level=1]
+  - treeitem "Photos" [level=1]
+  - treeitem "Readme" [level=1]
+- button "Outside"
