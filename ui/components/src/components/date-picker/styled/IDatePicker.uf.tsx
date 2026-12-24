@@ -52,6 +52,7 @@ export default function IDatePicker({
 		/** The icon in the button that opens the calendar. */
 		icon?(): Element;
 	}>();
+	const picked = ref<string | DateRange>("");
 	const month = ref("");
 	const words = computed(() => labelsFor(labels));
 
@@ -79,6 +80,7 @@ export default function IDatePicker({
 			ariaInvalid={ariaInvalid}
 			labels={labels}
 			v-model:value={value.value}
+			v-model:picked={picked.value}
 			v-model:month={month.value}
 		>
 			{{
@@ -101,7 +103,7 @@ export default function IDatePicker({
 								caption={caption}
 								size={calendarSize(size)}
 								labels={labels}
-								v-model:value={value.value}
+								v-model:value={picked.value}
 								v-model:month={month.value}
 							/>
 						))}

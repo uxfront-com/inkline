@@ -66,6 +66,16 @@ export const copyOf = (value: DateValue): DateValue =>
 const valueFrom = (ends: DateRange, range: boolean): DateValue =>
 	range && ends.start ? { ...ends } : ends.start;
 
+/** Whether the two ends make a whole value, and not half a range or one that ends before it starts. */
+const isWhole = ({ start, end }: DateRange, range: boolean) =>
+	!!start && (!range || (!!end && start <= end));
+
+/** The value once it's whole, or else `""`, since the Calendar can't show half a range. */
+export function wholeOf(value: DateValue, range: boolean): DateValue {
+	const ends = endsOf(value, range);
+	return isWhole(ends, range) ? valueFrom(ends, range) : "";
+}
+
 /** The props a reading depends on. */
 export interface FieldRules extends Pick<
 	DatePickerBaseProps,
@@ -236,7 +246,7 @@ export function fieldView(entry: FieldEntry, rules: FieldRules): FieldView {
 		: "";
 
 	const held = endsOf(entry.value, range);
-	const isWhole = !!held.start && (!range || (!!held.end && held.start <= held.end));
+	const whole = isWhole(held, range);
 	// The value while the field shows it, one the page set past a limit too, or else what the text says.
 	const shown =
 		startText === fieldText(held.start, locale) &&
@@ -262,9 +272,9 @@ export function fieldView(entry: FieldEntry, rules: FieldRules): FieldView {
 		message: scripted
 			? startError || endError || said || fill(words.example, fieldText(EXAMPLE, locale))
 			: "",
-		buttonName: isWhole ? fill(words.change, inWords(held, locale)) : words.open,
+		buttonName: whole ? fill(words.change, inWords(held, locale)) : words.open,
 		month:
-			(isWhole && held.start) ||
+			(whole && held.start) ||
 			typed.start ||
 			typed.end ||
 			(rules.today && withinLimits(rules.today, rules.min, rules.max)),

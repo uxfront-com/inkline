@@ -29,7 +29,9 @@ export interface DatePickerCaseProps {
 	unavailable?: Array<UnavailableDates>;
 	acrossUnavailable?: boolean;
 	locale?: string;
+	firstDay?: 1 | 2 | 3 | 4 | 5 | 6 | 7;
 	months?: 1 | 2;
+	caption?: "text" | "select";
 	required?: boolean;
 	readonly?: boolean;
 	disabled?: boolean;
@@ -38,6 +40,8 @@ export interface DatePickerCaseProps {
 	describedby?: string;
 	error?: string;
 	dir?: "ltr" | "rtl";
+	/** A date the page turns down, by putting back the one before. */
+	refused?: string;
 	lateMax?: string;
 	lateLocale?: string;
 	lateAcross?: boolean;
@@ -64,7 +68,9 @@ export default function DatePickerCase({
 	unavailable,
 	acrossUnavailable = false,
 	locale = "en-US",
+	firstDay,
 	months,
+	caption,
 	required = false,
 	readonly = false,
 	disabled = false,
@@ -73,6 +79,7 @@ export default function DatePickerCase({
 	describedby,
 	error,
 	dir = "ltr",
+	refused,
 	lateMax,
 	lateLocale,
 	lateAcross,
@@ -88,8 +95,9 @@ export default function DatePickerCase({
 	const isDisabled = ref(disabled);
 	watch(
 		() => value.value,
-		(next) => {
+		(next, before) => {
 			values.value = [...values.value, show(next)];
+			if (next === refused) value.value = before;
 		},
 	);
 
@@ -111,7 +119,9 @@ export default function DatePickerCase({
 							acrossUnavailable={across.value}
 							today={TODAY}
 							locale={language.value}
+							firstDay={firstDay}
 							months={months}
+							caption={caption}
 							required={required}
 							readonly={isReadonly.value}
 							disabled={isDisabled.value}
@@ -131,9 +141,15 @@ export default function DatePickerCase({
 						min={min}
 						max={last.value}
 						unavailable={unavailable}
+						acrossUnavailable={across.value}
 						today={TODAY}
 						locale={language.value}
+						firstDay={firstDay}
+						months={months}
+						caption={caption}
+						size={size}
 						ariaLabel="Delivery date"
+						labels={labels}
 						v-model:value={value.value}
 					/>
 				) : null}

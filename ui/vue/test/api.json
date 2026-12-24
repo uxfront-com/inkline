@@ -752,6 +752,7 @@
       ],
       "models": [
         "month",
+        "picked",
         "value"
       ],
       "events": [],

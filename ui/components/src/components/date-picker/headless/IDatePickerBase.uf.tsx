@@ -48,6 +48,7 @@ import {
 	roundsOf,
 	translated,
 	typed,
+	wholeOf,
 } from "../state";
 import type { FieldEntry, FieldRules } from "../state.ts";
 import type { DatePickerBaseProps } from "../types.ts";
@@ -91,6 +92,8 @@ export default function IDatePickerBase({
 }: DatePickerBaseProps) {
 	/** The date as `YYYY-MM-DD`, or a `DateRange` with `range`. It's `""` for none, and while the text isn't a date people may pick. */
 	const value = defineModel<string | DateRange>("value", { default: "" });
+	/** The date in the popup's Calendar: `value`, or `""` while a range isn't whole. A `popup` of your own binds it to its Calendar's `value`. */
+	const picked = defineModel<string | DateRange>("picked", { default: "" });
 	/** The month the popup's Calendar shows. A `popup` of your own binds it to its Calendar. */
 	const month = defineModel<string>("month", { default: "" });
 	const slots = defineSlots<{
@@ -105,6 +108,8 @@ export default function IDatePickerBase({
 	let controller: AbortController | undefined;
 	/** The value the page and the field last agreed on. One that comes back from the page isn't news. */
 	let settled = keyOf(endsOf(value.value, range));
+	/** The last date put in the Calendar. Another one there is a pick. */
+	let shown = "/";
 	/** The language the texts are in. */
 	let written = locale;
 	const firstValue = copyOf(value.value);
@@ -195,6 +200,11 @@ export default function IDatePickerBase({
 		};
 
 		browserToday.value = localToday();
+		// The watchers below only hear of a change, and the Calendar comes with the script.
+		const whole = wholeOf(firstValue, range);
+		shown = keyOf(endsOf(whole, range));
+		picked.value = whole;
+		month.value = fieldView(entryFor(firstValue, range, locale), rules.value).month;
 		scripted.value = true;
 		toText(el);
 		const given = early;
@@ -260,6 +270,10 @@ export default function IDatePickerBase({
 				const to = fieldView(current(), rules.value).month;
 				round.value += 1;
 				month.value = to;
+				// The page can have turned a pick down.
+				const whole = wholeOf(value.value, range);
+				shown = keyOf(endsOf(whole, range));
+				picked.value = whole;
 			},
 			{ signal },
 		);
@@ -300,6 +314,23 @@ export default function IDatePickerBase({
 		() => [key.value, locale],
 		() => {
 			if (element) tellChanged(element);
+		},
+	);
+	// The Calendar has a value of its own, since it can't show half a range.
+	watch(
+		() => key.value,
+		() => {
+			const whole = wholeOf(value.value, range);
+			shown = keyOf(endsOf(whole, range));
+			picked.value = whole;
+		},
+	);
+	watch(
+		() => keyOf(endsOf(picked.value, range)),
+		(next) => {
+			if (next === shown) return;
+			shown = next;
+			value.value = copyOf(picked.value);
 		},
 	);
 	// A pick never turns the months, since the day under the pointer would go with them.
@@ -436,7 +467,7 @@ export default function IDatePickerBase({
 										caption={caption}
 										size={calendarSize(size)}
 										labels={labels}
-										v-model:value={value.value}
+										v-model:value={picked.value}
 										v-model:month={month.value}
 									/>
 								))}

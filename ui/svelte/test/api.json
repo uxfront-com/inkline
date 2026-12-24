@@ -948,6 +948,7 @@
       ],
       "models": [
         "month",
+        "picked",
         "ref",
         "value"
       ],

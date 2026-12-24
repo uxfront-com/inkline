@@ -879,10 +879,12 @@
       ],
       "models": [
         "month",
+        "picked",
         "value"
       ],
       "events": [
         "onMonthChange",
+        "onPickedChange",
         "onValueChange"
       ],
       "attributes": true

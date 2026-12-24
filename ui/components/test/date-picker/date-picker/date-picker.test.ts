@@ -286,6 +286,20 @@ describeTargets("date-picker/date-picker", () => {
 		},
 	);
 
+	it(
+		"date-picker/validate-late: typing the start never marks the end that's right alone",
+		interactive,
+		async () => {
+			await mount({ range: true });
+			await enter(start(), "12/20/2026");
+			await enter(end(), "12/24/2026");
+			await retype(start(), "12/28/2026");
+			expect(isMarked(end())).toBe(false);
+			await keys("{Tab}");
+			expect([isMarked(end()), message()]).toEqual([true, END_FIRST]);
+		},
+	);
+
 	for (const missing of ["start", "end"] as const) {
 		it(
 			`date-picker/validate-late: once a missing ${missing} is given, typing another shows no error until the next check`,
@@ -467,6 +481,24 @@ describeTargets("date-picker/date-picker", () => {
 		},
 	);
 
+	for (const scenario of ["default", "headless"] as const) {
+		for (const [what, startRange] of [
+			["only a start", { start: "2027-02-10", end: "" }],
+			["only an end", { start: "", end: "2027-02-10" }],
+			["an end before its start", { start: "2027-02-10", end: "2027-02-05" }],
+		] as const) {
+			it(
+				`date-picker/opens-on-day: a range the page starts with ${what} opens on its month, ${scenario}`,
+				interactive,
+				async () => {
+					await mount({ scenario, range: true, startRange });
+					await open();
+					expect(focusedDate()).toMatch(/^2027-02/);
+				},
+			);
+		}
+	}
+
 	it(
 		"date-picker/closes-on-pick: closes on a picked day, and on the one that's already picked",
 		interactive,
@@ -484,6 +516,78 @@ describeTargets("date-picker/date-picker", () => {
 			expect(changes()).toBe("2026-12-25");
 		},
 	);
+
+	for (const scenario of ["default", "headless"] as const) {
+		it(
+			`date-picker/composes: the calendar shows what the page asks for, ${scenario}`,
+			interactive,
+			async () => {
+				await mount({
+					scenario,
+					range: true,
+					firstDay: 3,
+					months: 2,
+					caption: "select",
+					locale: "de-DE",
+					min: "2026-12-02",
+					max: "2027-01-20",
+					unavailable: CLOSED,
+					labels: { open: "Datum wählen", previous: "Voriger Monat", month: "Monat" },
+				});
+				await open();
+				const calendar = popup().querySelector('[role="group"]')!;
+				expect([calendar.getAttribute("aria-label"), calendar.getAttribute("lang")]).toEqual([
+					"Datum wählen",
+					"de-DE",
+				]);
+				expect(calendar.querySelector('[data-slot="weekday"]')!.textContent.trim()).toBe("Mi");
+				expect(calendar.querySelectorAll('[data-slot="grid"]')).toHaveLength(2);
+				expect(
+					calendar.querySelector('[data-slot="month-select"]')!.getAttribute("aria-label"),
+				).toBe("Monat");
+				expect(calendar.querySelector('[data-slot="previous"]')!.getAttribute("aria-label")).toBe(
+					"Voriger Monat",
+				);
+				expect(
+					popup().querySelector('[aria-current="date"] [data-date="2026-12-23"]'),
+				).not.toBeNull();
+				for (const date of ["2026-12-01", "2026-12-25", "2027-01-21"]) {
+					expect([date, day(date).getAttribute("aria-disabled")]).toEqual([date, "true"]);
+				}
+				expect(day("2026-12-02").hasAttribute("aria-disabled")).toBe(false);
+			},
+		);
+
+		it(
+			`date-picker/same-limits: a range is picked over closed days as it's typed, with acrossUnavailable, ${scenario}`,
+			interactive,
+			async () => {
+				await mount({ scenario, range: true, unavailable: CLOSED, acrossUnavailable: true });
+				await open();
+				await click(day("2026-12-24"));
+				await click(day("2026-12-28"));
+				await closed();
+				expect(value()).toBe("2026-12-24/2026-12-28");
+			},
+		);
+
+		for (const [size, calendar] of [
+			["xs", "sm"],
+			["sm", "sm"],
+			["md", "md"],
+			["lg", "lg"],
+			["xl", "lg"],
+		] as const) {
+			it(
+				`date-picker/data-attributes: at ${size}, the calendar is ${calendar}, ${scenario}`,
+				interactive,
+				async () => {
+					await mount({ scenario, size });
+					expect(popup().querySelector<HTMLElement>('[role="group"]')!.dataset.size).toBe(calendar);
+				},
+			);
+		}
+	}
 
 	it("date-picker/closes-on-pick: a range closes on its second press", interactive, async () => {
 		await mount({ range: true });
@@ -763,6 +867,20 @@ describeTargets("date-picker/date-picker", () => {
 				false,
 			]);
 			expect(changes()).toBe("2026-12-31 none 2027-01-02");
+		},
+	);
+
+	it(
+		"date-picker/controllable: a pick the page turns down isn't in the calendar",
+		interactive,
+		async () => {
+			await mount({ start: "2026-12-23", refused: "2026-12-24" });
+			await open();
+			await click(day("2026-12-24"));
+			await closed();
+			await expect.poll(value).toBe("2026-12-23");
+			await open();
+			expect(focusedDate()).toBe("2026-12-23");
 		},
 	);
 
@@ -1064,6 +1182,19 @@ describeTargets("date-picker/date-picker", () => {
 			expect(both).toContain("Pass { start, end }");
 		},
 	);
+
+	for (const scenario of ["default", "headless"] as const) {
+		// The harness fails a test that warns.
+		it(
+			`date-picker/dev-warnings: says nothing about an empty range, ${scenario}`,
+			interactive,
+			async () => {
+				await mount({ scenario, range: true, startRange: { start: "", end: "" } });
+				await open();
+				expect(message()).toBe(EXAMPLE);
+			},
+		);
+	}
 
 	it("date-picker/text-input: each date is one native text input", interactive, async () => {
 		const view = await mount({ range: true });
