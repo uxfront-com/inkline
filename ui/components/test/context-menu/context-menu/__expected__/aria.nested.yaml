@@ -1,0 +1,6 @@
+- button "Before"
+- button "To do"
+- paragraph:
+  - button "Card"
+- paragraph: Between the cards
+- button "After"

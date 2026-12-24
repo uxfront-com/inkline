@@ -1,5 +1,7 @@
 import { createUseRecipe } from "@styleframe/theme";
 
+import { contextMenuColorNames, contextMenuColors } from "./contextMenuColors";
+
 /**
  * Context menu shortcut recipe for the keyboard-hint text shown at the trailing
  * edge of a `.context-menu-item` (e.g. "⌘C"). Pushed right with `margin-left:
@@ -26,29 +28,16 @@ export const useContextMenuShortcutRecipe = createUseRecipe("context-menu-shortc
 			lg: { fontSize: "@font-size.sm" },
 		},
 	},
-	compoundVariants: [
-		{
-			match: { color: "light" as const },
+	compoundVariants: contextMenuColorNames.map((color) => {
+		const [light, dark] = contextMenuColors[color];
+		return {
+			match: { color },
 			css: {
-				color: "@color.gray-500",
-				"&:dark": { color: "@color.gray-500" },
+				color: `@color.${light.shortcut}`,
+				"&:dark": { color: `@color.${dark.shortcut}` },
 			},
-		},
-		{
-			match: { color: "dark" as const },
-			css: {
-				color: "@color.gray-400",
-				"&:dark": { color: "@color.gray-400" },
-			},
-		},
-		{
-			match: { color: "neutral" as const },
-			css: {
-				color: "@color.gray-500",
-				"&:dark": { color: "@color.gray-400" },
-			},
-		},
-	],
+		};
+	}),
 	defaultVariants: {
 		color: "neutral",
 		size: "md",
