@@ -39,7 +39,7 @@ export default defineConfig({
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
 			// the Combobox's, the Command Palette's, the Tabs', the Table's and the Tree View's slots
-			// with props, the Toggle Group's `leading` and the Breadcrumb's `item`.
+			// with props, the Date Picker's `popup`, the Toggle Group's `leading` and the Breadcrumb's `item`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
