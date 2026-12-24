@@ -38,8 +38,8 @@ export default defineConfig({
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
-			// the Combobox's, the Command Palette's and the Tabs' slots with props, and the Toggle
-			// Group's `leading`.
+			// the Combobox's, the Command Palette's and the Tabs' slots with props, the Date
+			// Picker's `popup`, and the Toggle Group's `leading`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
@@ -63,6 +63,9 @@ export default defineConfig({
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
 				"ui/components/test/tabs/**/*.uf.tsx",
+				"ui/components/src/components/date-picker/styled/IDatePicker.uf.tsx",
+				"ui/components/src/components/date-picker/examples/**",
+				"ui/components/test/date-picker/**/*.uf.tsx",
 				"ui/components/src/components/toggle-group/examples/**",
 				"ui/components/test/toggle-group/**/*.uf.tsx",
 			],
@@ -70,6 +73,14 @@ export default defineConfig({
 				"typescript/no-unsafe-assignment": "off",
 				"typescript/no-unsafe-member-access": "off",
 				"typescript/no-unsafe-call": "off",
+			},
+		},
+		{
+			// It reads the component's refs, which the rule takes for globals. It can't move out of
+			// `onMounted`, since Qwik makes a component's own function async for a listener.
+			files: ["ui/components/src/components/date-picker/headless/IDatePickerBase.uf.tsx"],
+			rules: {
+				"unicorn/consistent-function-scoping": "off",
 			},
 		},
 		{

@@ -1,0 +1,11 @@
+- text: Delivery date
+- textbox "Delivery date": ۱۴۰۵/۱۰/۲
+- button "Change date, ۱۴۰۵ دی ۲, چهارشنبه"
+- paragraph: ۱۴۰۵ دی ۲, چهارشنبه
+- button "Send"
+- button "Preset"
+- button "Another start"
+- button "Late"
+- status: 2026-12-23
+- status
+- status

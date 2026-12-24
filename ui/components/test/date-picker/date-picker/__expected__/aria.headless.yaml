@@ -1,0 +1,10 @@
+- textbox "Delivery date": 12/23/2026
+- button "Change date, Wednesday, December 23, 2026"
+- paragraph: Wednesday, December 23, 2026
+- button "Send"
+- button "Preset"
+- button "Another start"
+- button "Late"
+- status: 2026-12-23
+- status
+- status

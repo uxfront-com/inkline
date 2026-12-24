@@ -1,0 +1,18 @@
+{
+	"description": "The Date Picker in a form: a date, a range, headless and styled, in a Field, in Persian, read-only, disabled, past a limit, with attributes and an icon of its own.",
+	"ssr": {
+		"empty": { "props": {} },
+		"date": {
+			"props": { "start": "2026-12-23", "min": "2026-12-01", "max": "2026-12-31", "required": true }
+		},
+		"range": {
+			"props": { "range": true, "startRange": { "start": "2026-12-23", "end": "2026-12-28" } }
+		},
+		"headless": { "props": { "scenario": "headless", "start": "2026-12-23" } },
+		"field": { "props": { "scenario": "field", "error": "Choose a delivery date" } },
+		"custom": { "props": { "scenario": "custom" } },
+		"persian": { "props": { "locale": "fa-IR", "start": "2026-12-23", "dir": "rtl" } },
+		"readonly": { "props": { "readonly": true, "start": "2026-12-23" } },
+		"disabled": { "props": { "disabled": true, "start": "2026-12-23" } }
+	}
+}
