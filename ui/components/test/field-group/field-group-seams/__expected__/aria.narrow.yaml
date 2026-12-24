@@ -1,0 +1,5 @@
+- group "Währung umrechnen":
+  - combobox "Währung": Schweizer Franken
+  - textbox "Umzurechnender Gesamtbetrag"
+  - button "Währungsumrechnung"
+  - button "Benachrichtigungseinstellungen"

@@ -4,7 +4,7 @@ import IInput from "../../input/styled/IInput.uf.tsx";
 import IFieldGroup from "../styled/IFieldGroup.uf.tsx";
 
 // The story's Default variant renders the horizontal group, with the recipe's default orientation.
-/** @category Components/Forms/FieldGroup */
+/** @category Components/Forms/Field Group */
 export default function FieldGroupDefault() {
 	return (
 		<div>

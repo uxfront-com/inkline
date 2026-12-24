@@ -1167,9 +1167,12 @@
     },
     "IFieldGroup": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "children",
         "id",
+        "label",
         "orientation",
         "style"
       ],
@@ -1179,8 +1182,11 @@
     },
     "IFieldGroupBase": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "children",
         "id",
+        "label",
         "style"
       ],
       "models": [],
