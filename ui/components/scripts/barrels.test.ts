@@ -54,6 +54,7 @@ await test("exports toast() and its types from the base entry, but not on Astro"
 await test("exports the types of a command and a group from the base entry", () => {
 	deepStrictEqual(
 		typeExports(),
-		'export type { Command, CommandGroup } from "./components/command-palette/types";\n',
+		'export type { BreadcrumbItem } from "./components/breadcrumb/types";\n' +
+			'export type { Command, CommandGroup } from "./components/command-palette/types";\n',
 	);
 });
