@@ -1,0 +1,19 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "Mary Jackson":
+        - rowheader "Mary Jackson"
+        - cell
+        - cell
+      - row "Zero false 0":
+        - rowheader "Zero"
+        - cell "false"
+        - cell "0"
+- button "Pick Grace"
+- button "Sort Z to A"

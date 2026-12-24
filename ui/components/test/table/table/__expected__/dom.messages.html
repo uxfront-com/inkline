@@ -1,0 +1,96 @@
+<div>
+  <div>
+    <div class="-color-neutral -size-md -variant-line table" data-size="md">
+      <div aria-labelledby="team-caption" data-slot="scroll" role="region" tabindex="0">
+        <table data-slot="table" id="team">
+          <caption data-slot="caption">
+            <span id="team-caption">
+              "Team"
+            </span>
+          </caption>
+          <thead data-slot="head">
+            <tr>
+              <th data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Name"
+                </span>
+              </th>
+              <th data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Role"
+                </span>
+              </th>
+              <th data-align="end" data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Amount"
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody data-slot="body">
+            <tr data-slot="message" data-state="empty">
+              <td colspan="3">
+                <div data-slot="content">
+                  <b>
+                    "No one's on the team yet"
+                  </b>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="-color-neutral -size-md -variant-line table" data-size="md">
+      <div aria-labelledby="late-caption" data-slot="scroll" role="region" tabindex="0">
+        <table data-slot="table" id="late">
+          <caption data-slot="caption">
+            <span id="late-caption">
+              "Late team"
+            </span>
+          </caption>
+          <thead data-slot="head">
+            <tr>
+              <th data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Name"
+                </span>
+              </th>
+              <th data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Role"
+                </span>
+              </th>
+              <th data-align="end" data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Amount"
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody data-slot="body">
+            <tr data-slot="message" data-state="error">
+              <td colspan="3">
+                <div data-slot="content">
+                  <b>
+                    "Couldn't load the team."
+                  </b>
+                  " "
+                  <button type="button">
+                    "Try again"
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <button type="button">
+    "Pick Grace"
+  </button>
+  <button type="button">
+    "Sort Z to A"
+  </button>
+</div>
