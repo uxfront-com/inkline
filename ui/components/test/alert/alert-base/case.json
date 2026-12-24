@@ -1,0 +1,12 @@
+{
+	"description": "The headless alert: its parts in each state, what it says out loud when it appears, its close button and the attributes that land on its root.",
+	"ssr": {
+		"full": { "props": {} },
+		"message": { "props": { "scenario": "message" } },
+		"heading": { "props": { "scenario": "heading" } },
+		"types": { "props": { "scenario": "types" } },
+		"levels": { "props": { "scenario": "levels" } },
+		"assertive": { "props": { "scenario": "assertive" } },
+		"slot": { "props": { "scenario": "slot" } }
+	}
+}

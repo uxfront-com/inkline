@@ -1,0 +1,4 @@
+- alert:
+  - text: "خطأ:"
+  - paragraph: فشل الدفع
+- button "إغلاق"

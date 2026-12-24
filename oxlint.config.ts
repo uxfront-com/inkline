@@ -45,6 +45,7 @@ export default defineConfig({
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
+				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
