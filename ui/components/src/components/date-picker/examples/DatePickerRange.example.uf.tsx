@@ -8,6 +8,7 @@ import IDatePicker from "../styled/IDatePicker.uf.tsx";
  * A stay over two months, typed or picked, with the value it binds. Each end has a label of its own, and
  * `ariaLabel` names the two together.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerRange() {
@@ -24,9 +25,7 @@ export default function DatePickerRange() {
 				min="2026-12-21"
 				v-model:value={stay.value}
 			/>
-			<p class="_margin:0">
-				<code>{JSON.stringify(stay.value)}</code>
-			</p>
+			<p class="_margin:0 _overflow-wrap:anywhere">{JSON.stringify(stay.value)}</p>
 		</div>
 	);
 }

@@ -9,6 +9,7 @@ import IDatePicker from "../styled/IDatePicker.uf.tsx";
  * The same date in the five sizes, which it takes from its Field. The calendar follows, at the size
  * nearest to the field's.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerSizes() {

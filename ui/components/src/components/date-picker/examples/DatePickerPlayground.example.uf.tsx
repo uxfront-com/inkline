@@ -10,6 +10,7 @@ import IDatePicker from "../styled/IDatePicker.uf.tsx";
  * A Date Picker for a delivery date, in a form that sends it as `delivery`, with every other prop left to
  * its default. The browser marks its own today.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerPlayground() {

@@ -9,6 +9,7 @@ import IDatePicker from "../styled/IDatePicker.uf.tsx";
  * A date past the last one people may pick, with its message, a disabled Date Picker, and a read-only one,
  * which people can still focus and copy.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerStates() {

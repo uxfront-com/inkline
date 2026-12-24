@@ -20,6 +20,7 @@ import "./DatePickerAnatomy.css";
  * 4. **Toggle** — The button that opens the calendar, with an `icon` slot. Its name says the picked date.
  * 5. **Message** — One line under the field. It shows an example, then the date in words, or what's wrong.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerAnatomy() {

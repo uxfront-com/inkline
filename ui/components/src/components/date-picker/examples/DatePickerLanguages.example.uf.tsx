@@ -11,6 +11,7 @@ import { german, persian } from "./labels";
  * order people type it in, the digits and the names, and `labels` the Date Picker's words. The page's `dir`
  * mirrors it.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerLanguages() {

@@ -9,6 +9,7 @@ import IDatePicker from "../styled/IDatePicker.uf.tsx";
  * The three variants, then the two colors that stay the same in both themes. `variant` and `color` style the
  * field, as they do an Input's, and the calendar keeps the theme's own colors.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerVariants() {

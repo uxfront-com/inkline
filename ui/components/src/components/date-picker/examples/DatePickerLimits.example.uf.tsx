@@ -14,6 +14,7 @@ const closed: Array<UnavailableDates> = [
  * A first and a last date, and closed days with their reasons. A date outside them can still be typed, and
  * the line under the field says why it can't be used.
  *
+ * @requires interactivity
  * @category Components/Forms/Date Picker
  */
 export default function DatePickerLimits() {
