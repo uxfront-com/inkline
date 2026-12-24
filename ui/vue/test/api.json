@@ -6,6 +6,7 @@
       "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
+      "IBreadcrumbBase",
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
@@ -35,6 +36,9 @@
       "ILinkBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -67,6 +71,7 @@
       "IAlert",
       "IAvatar",
       "IBadge",
+      "IBreadcrumb",
       "IButton",
       "ICalendar",
       "ICard",
@@ -91,6 +96,7 @@
       "IInput",
       "ILink",
       "IOtpInput",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -240,6 +246,32 @@
         "label",
         "size",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "props": [
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "props": [
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size"
       ],
       "models": [],
       "events": [],
@@ -1102,6 +1134,72 @@
         "blur",
         "focus"
       ],
+      "attributes": true
+    },
+    "IPagination": {
+      "props": [
+        "changedLabel",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "props": [
+        "changedLabel",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "props": [
+        "ariaLabel",
+        "current",
+        "disabled",
+        "kind",
+        "label",
+        "page"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "props": [
+        "ariaLabel",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "page"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IPopover": {

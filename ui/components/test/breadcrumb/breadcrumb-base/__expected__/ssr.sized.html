@@ -1,0 +1,51 @@
+<div>
+  <nav aria-label="Breadcrumb" data-color="neutral" data-size="lg">
+    <ol data-slot="list" role="list">
+      <li data-slot="item">
+        <a data-color="neutral" data-variant="standalone" href="#home">
+          <span data-slot="label">
+            "Home"
+          </span>
+        </a>
+      </li>
+      <li data-slot="item">
+        <span aria-hidden="true" data-slot="separator">
+          <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="m6 4 4 4-4 4"></path>
+          </svg>
+        </span>
+        <details data-slot="more">
+          <summary aria-label="More pages" data-slot="trigger">
+            "…"
+          </summary>
+          <ol data-slot="list" role="list">
+            <li data-slot="item">
+              <span aria-hidden="true" data-slot="separator">
+                <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                  <path d="m6 4 4 4-4 4"></path>
+                </svg>
+              </span>
+              <a data-color="neutral" data-variant="standalone" href="#headphones">
+                <span data-slot="label">
+                  "Headphones"
+                </span>
+              </a>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li data-slot="item">
+        <span aria-hidden="true" data-slot="separator">
+          <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="m6 4 4 4-4 4"></path>
+          </svg>
+        </span>
+        <a aria-current="page" data-color="neutral" data-variant="standalone" href="#studio-one">
+          <span data-slot="label">
+            "Studio One"
+          </span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+</div>

@@ -6,6 +6,7 @@
       "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
+      "IBreadcrumbBase",
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
@@ -35,6 +36,9 @@
       "ILinkBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -67,6 +71,7 @@
       "IAlert",
       "IAvatar",
       "IBadge",
+      "IBreadcrumb",
       "IButton",
       "ICalendar",
       "ICard",
@@ -91,6 +96,7 @@
       "IInput",
       "ILink",
       "IOtpInput",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -275,6 +281,38 @@
         "size",
         "style",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "props": [
+        "color",
+        "item",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "separator",
+        "size",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "props": [
+        "color",
+        "item",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "separator",
+        "size",
+        "style"
       ],
       "models": [],
       "events": [],
@@ -1370,6 +1408,111 @@
         "onInput",
         "onValueChange"
       ],
+      "attributes": true
+    },
+    "IPagination": {
+      "props": [
+        "changedLabel",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [
+        "onPageChange"
+      ],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "props": [
+        "changedLabel",
+        "children",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "style"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [
+        "onPageChange"
+      ],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "props": [
+        "ariaControls",
+        "ariaDescribedby",
+        "ariaExpanded",
+        "ariaHaspopup",
+        "ariaLabel",
+        "ariaPressed",
+        "color",
+        "current",
+        "disabled",
+        "focusableWhenDisabled",
+        "href",
+        "iconOnly",
+        "id",
+        "kind",
+        "label",
+        "leading",
+        "loading",
+        "loadingLabel",
+        "page",
+        "popovertarget",
+        "popovertargetaction",
+        "size",
+        "spinner",
+        "style",
+        "trailing",
+        "type",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "onClick",
+        "onFocus",
+        "onPointerDown"
+      ],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "props": [
+        "ariaLabel",
+        "color",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "leading",
+        "newTabLabel",
+        "page",
+        "style",
+        "target",
+        "trailing",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IPopover": {

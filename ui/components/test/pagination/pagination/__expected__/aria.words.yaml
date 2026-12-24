@@ -1,0 +1,23 @@
+- button "Before"
+- navigation "صفحات الطلبات":
+  - list:
+    - listitem:
+      - button "السابق"
+    - listitem:
+      - button "الصفحة 1": "1"
+    - listitem:
+      - button "الصفحة 2": "2"
+    - listitem:
+      - button "الصفحة 3": "3"
+    - listitem:
+      - button "الصفحة 4": "4"
+    - listitem:
+      - button "الصفحة 5": "5"
+    - listitem:
+      - button "الصفحة 10": "10"
+    - listitem:
+      - button "التالي"
+- button "Reset"
+- button "Filter"
+- button "Shorter"
+- status: "1"

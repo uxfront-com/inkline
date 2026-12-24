@@ -1,0 +1,36 @@
+- button "Before"
+- navigation "Pagination":
+  - list:
+    - listitem:
+      - link "Previous":
+        - /url: "#orders-9"
+    - listitem:
+      - link "Page 1":
+        - /url: "#orders-1"
+        - text: "1"
+    - listitem:
+      - link "Page 6":
+        - /url: "#orders-6"
+        - text: "6"
+    - listitem:
+      - link "Page 7":
+        - /url: "#orders-7"
+        - text: "7"
+    - listitem:
+      - link "Page 8":
+        - /url: "#orders-8"
+        - text: "8"
+    - listitem:
+      - link "Page 9":
+        - /url: "#orders-9"
+        - text: "9"
+    - listitem:
+      - link "Page 10":
+        - /url: "#orders-10"
+        - text: "10"
+    - listitem:
+      - link "Next" [disabled]
+- button "Reset"
+- button "Filter"
+- button "Shorter"
+- status: "1"

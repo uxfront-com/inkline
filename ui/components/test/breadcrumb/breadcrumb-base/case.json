@@ -1,0 +1,8 @@
+{
+	"description": "The headless trail, with no recipe: three steps with a class of the page's own, a sized one with a step collapsed, and one with both slots filled.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"sized": { "props": { "scenario": "sized" } },
+		"slots": { "props": { "scenario": "slots" } }
+	}
+}

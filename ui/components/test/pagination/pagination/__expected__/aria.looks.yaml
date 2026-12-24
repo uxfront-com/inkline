@@ -1,0 +1,221 @@
+- button "Before"
+- navigation "Neutral solid":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light solid":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark solid":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Neutral outline":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light outline":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark outline":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Neutral soft":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light soft":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark soft":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Neutral subtle":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light subtle":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark subtle":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Neutral ghost":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light ghost":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark ghost":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Neutral link":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Light link":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Dark link":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- button "Reset"
+- button "Filter"
+- button "Shorter"
+- status: "1"
