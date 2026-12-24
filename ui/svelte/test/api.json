@@ -41,6 +41,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
       "ISwitchBase",
@@ -94,6 +95,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISkeleton",
       "ISlider",
       "ISpinner",
       "ISwitch",
@@ -1686,6 +1688,32 @@
       "models": [
         "ref",
         "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISkeleton": {
+      "props": [
+        "class",
+        "lines",
+        "shape",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISkeletonBase": {
+      "props": [
+        "class",
+        "lines",
+        "shape",
+        "style"
+      ],
+      "models": [
+        "ref"
       ],
       "events": [],
       "attributes": true
