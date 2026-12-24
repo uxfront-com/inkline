@@ -5,11 +5,13 @@
 //   on the Input and the Select.
 // - `others`: what else joins, and what doesn't count.
 // - `direction`: parts with a `dir` of their own, in a right-to-left and a left-to-right group.
+// - `corners`: each control in each size, first in a right-to-left group.
 // - `solids`: solid buttons side by side, in a row and in a column, and with an Input between them.
-// - `overlays`: a Popover, a Dropdown Menu and a Tooltip in a group, and the same three outside one.
+// - `overlays`: a Popover, a Dropdown Menu and a Tooltip in a group, and the same three outside one. A menu and a
+//   tooltip between two solid buttons, too.
 // - `narrow`: four controls with long labels in a `responsive` group.
 // - `short`: a Select and a Combobox beside long buttons, in a row.
-// - `small`: icon-only buttons at `xs`, in a row and in a column.
+// - `small`: icon-only buttons at `xs`, in each orientation, and fields at `xs` in a column.
 // - `names`: named by `label`, by visible text, by both and not at all, and what lands on the root.
 import { ref } from "@uxfront/unframework";
 
@@ -31,6 +33,7 @@ export interface FieldGroupSeamsCaseProps {
 		| "mixed"
 		| "others"
 		| "direction"
+		| "corners"
 		| "solids"
 		| "overlays"
 		| "narrow"
@@ -48,7 +51,10 @@ const currencies = [
 ];
 
 const francs = [{ value: "chf", label: "Schweizer Franken" }];
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 const directions = ["horizontal", "vertical"] as const;
+const columns = ["vertical", "responsive"] as const;
+const orientations = ["horizontal", "vertical", "responsive"] as const;
 const labels = ["Cut", "Copy", "Paste"];
 
 export default function FieldGroupSeamsCase({
@@ -265,6 +271,55 @@ export default function FieldGroupSeamsCase({
 					</div>
 				</div>
 			) : null}
+			{scenario === "corners" ? (
+				<div dir="rtl">
+					<div data-case="text">
+						<IFieldGroup>
+							<span data-slot="text">https://</span>
+							<IButton label="Go" />
+						</IFieldGroup>
+					</div>
+					{sizes.map((size) => (
+						<div key={size}>
+							<div data-case={`input ${size}`}>
+								<IFieldGroup>
+									<IInput name={`input-${size}`} ariaLabel="Site" size={size} />
+									<IButton label="Go" size={size} />
+								</IFieldGroup>
+							</div>
+							<div data-case={`textarea ${size}`}>
+								<IFieldGroup>
+									<ITextarea name={`textarea-${size}`} ariaLabel="Note" size={size} />
+									<IButton label="Go" size={size} />
+								</IFieldGroup>
+							</div>
+							<div data-case={`select ${size}`}>
+								<IFieldGroup>
+									<ISelect
+										name={`select-${size}`}
+										ariaLabel="Currency"
+										options={currencies}
+										size={size}
+									/>
+									<IButton label="Go" size={size} />
+								</IFieldGroup>
+							</div>
+							<div data-case={`button ${size}`}>
+								<IFieldGroup>
+									<IButton label="Back" size={size} />
+									<IButton label="Go" size={size} />
+								</IFieldGroup>
+							</div>
+							<div data-case={`badge ${size}`}>
+								<IFieldGroup>
+									<IBadge label="Beta" size={size} />
+									<IButton label="Go" size={size} />
+								</IFieldGroup>
+							</div>
+						</div>
+					))}
+				</div>
+			) : null}
 			{scenario === "solids" ? (
 				<div>
 					{directions.map((direction) => (
@@ -339,6 +394,22 @@ export default function FieldGroupSeamsCase({
 							<IDropdownMenuItem>Rename</IDropdownMenuItem>
 						</IDropdownMenu>
 					</div>
+					<div data-case="between">
+						<IFieldGroup>
+							<IButton
+								id="between"
+								label="Save"
+								color="primary"
+								popovertarget="between-menu"
+								ariaHaspopup="menu"
+							/>
+							<IDropdownMenu id="between-menu">
+								<IDropdownMenuItem>Save a copy</IDropdownMenuItem>
+							</IDropdownMenu>
+							<ITooltip trigger="between" label="Saves for everyone" />
+							<IButton label="Publish" color="primary" />
+						</IFieldGroup>
+					</div>
 					<div data-case="nested">
 						<IFieldGroup>
 							<IButton label="Open" popovertarget="nested-popover" ariaHaspopup="dialog" />
@@ -406,7 +477,7 @@ export default function FieldGroupSeamsCase({
 			) : null}
 			{scenario === "small" ? (
 				<div>
-					{directions.map((direction) => (
+					{orientations.map((direction) => (
 						<div key={direction} data-case={direction}>
 							<IFieldGroup orientation={direction}>
 								{labels.map((label) => (
@@ -420,6 +491,22 @@ export default function FieldGroupSeamsCase({
 										}}
 									</IButton>
 								))}
+							</IFieldGroup>
+						</div>
+					))}
+					{columns.map((direction) => (
+						<div key={direction} data-case={`fields, ${direction}`}>
+							<IFieldGroup orientation={direction}>
+								<IButton label="Back" size="xs" variant="outline" />
+								<IInput name={`city-${direction}`} ariaLabel="City" size="xs" />
+								<ISelect
+									name={`currency-${direction}`}
+									ariaLabel="Currency"
+									options={currencies}
+									size="xs"
+								/>
+								<IButton label="Go" size="xs" variant="outline" />
+								<IInput name={`site-${direction}`} ariaLabel="Site" size="xs" />
 							</IFieldGroup>
 						</div>
 					))}

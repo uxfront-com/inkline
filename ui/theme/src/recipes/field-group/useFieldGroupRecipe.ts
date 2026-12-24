@@ -248,15 +248,19 @@ export const useFieldGroupRecipe = createUseRecipe(
 
 		useOwnDirection(selector);
 
-		// Which one is on top. The child of the group knows the state, and its control reads it.
-		selector(".field-group > *", { "--field-group--order": "1" });
-		selector(".field-group > :hover", { "--field-group--order": "2" });
+		// Which one is on top. The child of the group knows the state, and its control reads it. The
+		// states sit in `:where()`, so the later one wins: a button that loads keeps its focus ring.
+		const order = (state: string, place: string) =>
+			selector(`.field-group > :where(${state})`, { "--field-group--order": place });
 		const disabled = `:is(.button:not(${FIELD} *), [data-slot="control"])${DISABLED}`;
-		selector(`.field-group > ${holding(disabled)}`, { "--field-group--order": "0" });
-		selector('.field-group > :has([data-slot="control"][aria-invalid="true"])', {
-			"--field-group--order": "3",
+		order("*", "1");
+		// A tap leaves `:hover` behind on a touch screen.
+		selector(".field-group > :where(:hover)", {
+			"@media (hover: hover)": { "--field-group--order": "2" },
 		});
-		selector(".field-group > :focus-within", { "--field-group--order": "4" });
+		order(holding(disabled), "0");
+		order(':has([data-slot="control"][aria-invalid="true"])', "3");
+		order(":focus-within", "4");
 		selector(controls({}), { position: "relative", zIndex: "var(--field-group--order)" });
 
 		// A band of the page's color around the ring, so it shows on a neighbor of its own color. A
@@ -287,20 +291,19 @@ export const useFieldGroupRecipe = createUseRecipe(
 		selector(controls({ what: ".button:not([data-icon-only])" }), { minWidth: "min-content" });
 		selector(controls({ axis: ".-block", what: ".button" }), { flexBasis: "0", flexGrow: "1" });
 
-		// A neighbor on each side can cover 1px, so the smallest controls keep 24px to press.
-		const smallest = ':is(.input, .select, .button)[data-size="xs"]';
+		// In a column, a neighbor above and one below can each cover 1px, so the smallest Select and
+		// Combobox keep 24px to press. The other controls are taller than that already.
+		const smallest = '.select[data-size="xs"]';
 		const minHeight = { minHeight: "calc(1.5rem + 2px)" };
-		selector(controls({ what: '.button[data-size="xs"][data-icon-only]' }), {
-			minWidth: "calc(1.5rem + 2px)",
-		});
 		selector(controls({ axis: ".-vertical", what: smallest }), minHeight);
 		selector(controls({ axis: ".-responsive", what: smallest }), { [NARROW]: minHeight });
 		// The larger touch area stops at the seam.
 		const touch = { what: ".button", state: "::before" };
-		selector(controls({ axis: ":not(.-vertical)", ...touch }), { insetInline: "0" });
+		selector(controls({ axis: ".-horizontal", ...touch }), { insetInline: "0" });
 		selector(controls({ axis: ".-vertical", ...touch }), { insetBlock: "0" });
 		selector(controls({ axis: ".-responsive", ...touch }), {
-			[NARROW]: { insetInline: "min(0px, calc((100% - 2.75rem) / 2))", insetBlock: "0" },
+			[NARROW]: { insetBlock: "0" },
+			[WIDE]: { insetInline: "0" },
 		});
 	},
 );
@@ -333,11 +336,14 @@ function useOwnDirection(
 	const left = `calc(${radius} * (1 - ${physical("next", "first")}))`;
 	const right = `calc(${radius} * (1 - ${physical("first", "next")}))`;
 	const overlap = "-1px * var(--field-group--next, 0)";
+	const own = (value: string) => ({ "--field-group--radius": value });
+	const [small, medium, large] = ["sm", "md", "lg"].map((size) => `var(--border-radius--${size})`);
+	const badge = (value: string) => own(`var(--badge--radius, ${value})`);
 	const rows: Array<[what: string, declarations: Record<string, string>]> = [
 		[
 			CONTROL,
 			{
-				"--field-group--radius": "var(--border-radius--md)",
+				...own(medium!),
 				marginLeft: `calc(${overlap} * (1 - var(--field-group--rtl)))`,
 				marginRight: `calc(${overlap} * var(--field-group--rtl))`,
 				borderTopLeftRadius: left,
@@ -346,11 +352,14 @@ function useOwnDirection(
 				borderBottomRightRadius: right,
 			},
 		],
-		[
-			`${FIELD}:is([data-size="xs"], [data-size="sm"])`,
-			{ "--field-group--radius": "var(--border-radius--sm)" },
-		],
-		[`${CONTROL}[data-size="xl"]`, { "--field-group--radius": "var(--border-radius--lg)" }],
+		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', own(small!)],
+		[':is(.input, .textarea, .button)[data-size="xl"]', own(large!)],
+		// These have a variable for it.
+		[".select", own("var(--select--radius)")],
+		['[data-slot="text"]', own(`var(--field-group--text--radius, ${medium})`)],
+		[".badge", badge(medium!)],
+		['.badge[data-size="xs"]', badge(small!)],
+		['.badge[data-size="xl"]', badge(large!)],
 	];
 	for (const [what, declarations] of rows) {
 		selector(ownDirection(".-horizontal", what), declarations);

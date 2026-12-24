@@ -29,6 +29,7 @@ interface Protocol {
 		method: "Emulation.setEmulatedMedia",
 		params: { features: Array<{ name: string; value: string }> },
 	): Promise<void>;
+	send(method: "Emulation.setTouchEmulationEnabled", params: { enabled: boolean }): Promise<void>;
 }
 const chromium = () => cdp() as Protocol;
 
@@ -45,9 +46,16 @@ async function show(mode: (typeof MODES)[number]) {
 	);
 }
 
+/** Gives the page a finger for a pointer, or takes it back. */
+async function touch(enabled: boolean) {
+	await chromium().send("Emulation.setTouchEmulationEnabled", { enabled });
+	await vi.waitFor(() => expect(matchMedia("(any-pointer: coarse)").matches).toBe(enabled));
+}
+
 beforeEach(() => resize(1280));
 afterEach(async () => {
 	await show("light");
+	await touch(false);
 	delete document.documentElement.dataset.theme;
 	await resize(1280);
 });
@@ -147,6 +155,21 @@ function expectOnTop(group: HTMLElement, control: HTMLElement, name: string) {
 			expect(onTop(group, before, after), name).toBe(control);
 		}
 	}
+}
+
+/** What a finger hits `past` px beyond a seam, in the control beside this one. */
+function pastSeam(group: HTMLElement, control: HTMLElement, neighbor: HTMLElement, past: number) {
+	const [a, b] = [control.getBoundingClientRect(), neighbor.getBoundingClientRect()];
+	if (ends(group)[0] === "Top") {
+		return document.elementFromPoint(
+			a.left + a.width / 2,
+			b.top > a.top ? a.bottom + past : a.top - past,
+		);
+	}
+	return document.elementFromPoint(
+		b.left > a.left ? a.right + past : a.left - past,
+		a.top + a.height / 2,
+	);
 }
 
 type Rgb = [number, number, number];
@@ -307,6 +330,56 @@ describeTargets("field-group/field-group-seams", () => {
 		});
 	}
 
+	it("field-group/focus-on-top: covers no focused control that's loading, or in error beside another", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "horizontal-ltr-invalid");
+		const wrong = groupOf(view, "input");
+		const [input] = joined(wrong);
+		input!.querySelector("input")!.focus();
+		expectOnTop(wrong, input!, "an Input in error before a Select in error");
+		const group = groupOf(view, "button");
+		const [convert] = joined(group);
+		// What a loading Button renders. It keeps focus after a press.
+		convert!.setAttribute("aria-disabled", "true");
+		convert!.focus();
+		expectOnTop(group, convert!, "a loading Button");
+	});
+
+	it("field-group/seams: shows the whole border of the hovered control, and not of a disabled one", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "others");
+		const outline = groupOf(view, "a hidden last");
+		const [save, copy] = joined(outline);
+		expect(onTop(outline, save!, copy!)).toBe(copy);
+		await userEvent.hover(save!);
+		expect(onTop(outline, save!, copy!)).toBe(save);
+		const group = groupOf(view, "a disabled middle");
+		const [edit, publish] = joined(group);
+		await userEvent.hover(publish!, { force: true });
+		expect(publish!.matches(":hover")).toBe(true);
+		expect(onTop(group, edit!, publish!)).toBe(edit);
+	});
+
+	it("field-group/error-on-top: shows the error of a disabled control", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "horizontal-ltr-invalid");
+		const group = groupOf(view, "menu");
+		const [more, input] = joined(group);
+		input!.querySelector("input")!.disabled = true;
+		await userEvent.hover(more!);
+		expect(onTop(group, more!, input!)).toBe(input);
+	});
+
+	it("field-group/seams: stacks its controls in the group, and never over the page", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "horizontal-ltr");
+		const [input] = joined(groupOf(view, "input"));
+		input!.querySelector("input")!.focus();
+		const { left, top, width, height } = input!.getBoundingClientRect();
+		const cover = document.createElement("div");
+		cover.style.cssText = `position: fixed; z-index: 1; left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`;
+		document.body.append(cover);
+		const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+		cover.remove();
+		expect(hit).toBe(cover);
+	});
+
 	it("field-group/any-order: joins text, Badges, Comboboxes, Textareas and Fields", async () => {
 		const view = await mountScenario(FieldGroupSeamsCase, "others");
 		const all = cases(view);
@@ -355,6 +428,34 @@ describeTargets("field-group/field-group-seams", () => {
 		}
 	});
 
+	it("field-group/mirrors-in-rtl: a dir of its own changes no control's radius, in any size", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "corners");
+		const all = cases(view);
+		expect(all).toHaveLength(26);
+		for (const [name, group] of all) {
+			const control = joined(group)[0]!;
+			const outer = () => {
+				control.removeAttribute("dir");
+				const without = CORNERS.Right.map((corner) => styleOf(control, corner));
+				control.setAttribute("dir", "ltr");
+				const withDir = CORNERS.Right.map((corner) => styleOf(control, corner));
+				expect(withDir, name).toEqual(without);
+				return withDir;
+			};
+			expect(Number.parseFloat(outer()[0]!), name).toBeGreaterThan(0);
+			// The ones with a variable for it follow the variable.
+			const variable = [
+				['[data-slot="text"]', "--field-group--text--radius"],
+				[".badge", "--badge--radius"],
+				[".select", "--select--radius"],
+			].find(([what]) => control.matches(what!))?.[1];
+			if (variable) {
+				control.style.setProperty(variable, "11px");
+				expect(outer(), `${name}, ${variable}`).toEqual(["11px", "11px"]);
+			}
+		}
+	});
+
 	it("field-group/line-contrast: tells solid buttons apart, whichever is hovered or pressed", async () => {
 		const view = await mountScenario(FieldGroupSeamsCase, "solids");
 		for (const theme of ["light", "dark"] as const) {
@@ -395,6 +496,18 @@ describeTargets("field-group/field-group-seams", () => {
 			[more!, "borderInlineStartColor"],
 		] as const) {
 			expect(getComputedStyle(button, "::after")[side]).toMatch(/[/,] 0\)$/);
+		}
+	});
+
+	it("field-group/line-contrast: draws the line across a menu and a tooltip between two buttons", async () => {
+		const view = await mountScenario(FieldGroupSeamsCase, "overlays");
+		const group = groupOf(view, "between");
+		const [save, more] = joined(group);
+		for (const button of [save!, more!]) {
+			button.style.transition = "none";
+			// The one that's hovered is on top, so each has to draw it.
+			await userEvent.hover(button);
+			expect(await lineBetween(group, save!, more!)).toBeGreaterThanOrEqual(3);
 		}
 	});
 
@@ -503,22 +616,68 @@ describeTargets("field-group/field-group-seams", () => {
 		}
 	});
 
-	it("field-group/target-size: 24px of each of the smallest buttons is its own", async () => {
-		const view = await mountScenario(FieldGroupSeamsCase, "small");
-		for (const [name, group] of cases(view)) {
-			for (const button of joined(group)) {
-				button.scrollIntoView({ block: "center" });
-				await userEvent.hover(button);
-				await userEvent.unhover(button);
-				const { left, top, width, height } = button.getBoundingClientRect();
-				const reach = (length: number, at: (offset: number) => Element | null) =>
-					Array.from({ length: Math.round(length) }, (_, offset) => at(offset + 0.5)).filter(
-						(element) => button.contains(element),
-					).length;
-				const across = reach(width, (x) => document.elementFromPoint(left + x, top + height / 2));
-				const down = reach(height, (y) => document.elementFromPoint(left + width / 2, top + y));
-				expect([across >= 24, down >= 24], `${name}: ${across} × ${down}`).toEqual([true, true]);
+	for (const width of [1280, 320]) {
+		it(`field-group/target-size: 24px of each of the smallest controls is its own at ${width}px`, async () => {
+			const view = await mountScenario(FieldGroupSeamsCase, "small");
+			await resize(width);
+			for (const [name, group] of cases(view)) {
+				for (const control of joined(group)) {
+					control.scrollIntoView({ block: "center" });
+					await userEvent.hover(control);
+					await userEvent.unhover(control);
+					const { left, top, width: wide, height } = control.getBoundingClientRect();
+					const reach = (length: number, at: (offset: number) => Element | null) =>
+						Array.from({ length: Math.round(length) }, (_, offset) => at(offset + 0.5)).filter(
+							(element) => control.contains(element),
+						).length;
+					const across = reach(wide, (x) => document.elementFromPoint(left + x, top + height / 2));
+					const down = reach(height, (y) => document.elementFromPoint(left + wide / 2, top + y));
+					// A neighbor on each side can cover 1px, whichever is on top just now.
+					const own = (ends(group)[0] === "Top" ? height : wide) - 2;
+					expect([across >= 24, down >= 24, own >= 24], `${name}: ${across} × ${down}`).toEqual([
+						true,
+						true,
+						true,
+					]);
+				}
 			}
+		});
+	}
+
+	it("field-group/touch-area: a finger beside a seam presses the control under it", async () => {
+		await touch(true);
+		for (const [scenario, name, width] of [
+			["small", "horizontal", 1280],
+			["small", "vertical", 1280],
+			["narrow", "narrow", 320],
+			["small", "responsive", 1280],
+		] as const) {
+			const view = await mountScenario(FieldGroupSeamsCase, scenario);
+			await resize(width);
+			const group = groupOf(view, name);
+			group.scrollIntoView({ block: "center" });
+			const controls = joined(group);
+			for (const [index, button] of controls.entries()) {
+				if (!button.matches(".button")) {
+					continue;
+				}
+				const at = `${scenario}, ${name}, ${width}px, control ${index + 1}`;
+				// The one with focus is on top, so its touch area would cover its neighbors.
+				button.focus();
+				for (const neighbor of [controls[index - 1], controls[index + 1]]) {
+					if (neighbor) {
+						expect(neighbor.contains(pastSeam(group, button, neighbor, 3)), at).toBe(true);
+					}
+				}
+			}
+			if (name === "horizontal") {
+				// Away from the seams, it still reaches past the button.
+				const { left, top, width: wide } = controls[1]!.getBoundingClientRect();
+				expect(controls[1]!.contains(document.elementFromPoint(left + wide / 2, top - 5))).toBe(
+					true,
+				);
+			}
+			await view.unmount();
 		}
 	});
 

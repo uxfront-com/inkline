@@ -71,6 +71,11 @@
 				"scenario": "direction"
 			}
 		},
+		"corners": {
+			"props": {
+				"scenario": "corners"
+			}
+		},
 		"solids": {
 			"props": {
 				"scenario": "solids"
