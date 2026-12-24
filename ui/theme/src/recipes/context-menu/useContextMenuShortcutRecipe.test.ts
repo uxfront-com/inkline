@@ -73,8 +73,8 @@ describe("useContextMenuShortcutRecipe", () => {
 			const cv = recipe.compoundVariants!.find((v) => v.match.color === "neutral");
 
 			expect(cv?.css).toEqual({
-				color: "@color.gray-500",
-				"&:dark": { color: "@color.gray-400" },
+				color: "@color.gray-650",
+				"&:dark": { color: "@color.gray-300" },
 			});
 		});
 	});

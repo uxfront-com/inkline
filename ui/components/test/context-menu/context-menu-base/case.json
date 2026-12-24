@@ -1,0 +1,8 @@
+{
+	"description": "The headless context menu: the menu and the Dropdown Menu's headless items with no recipe, and the warnings in development.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}
