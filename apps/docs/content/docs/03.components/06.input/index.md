@@ -107,7 +107,7 @@ Three cases look like they need more than `IInput`, and don't:
   [Style it from your CSS](/docs/components/input/styled#style-it-from-your-css)
   shows.
 - **A button or a select joined to the field.** Keep `IInput` and put it in a
-  [Field Group](/docs/recipes/field-group) with the other control.
+  [Field Group](/docs/components/field-group) with the other control.
 
 Pick the headless Input when your design shares nothing with Inkline's default
 look, and the recipe when the markup isn't an Inkline component, like an input
