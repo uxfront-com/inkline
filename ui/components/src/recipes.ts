@@ -43,6 +43,7 @@ export type RadioFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size
 export type RadioGroupRecipeProps = { orientation?: "vertical" | "horizontal"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type RadioRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SelectRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type SkeletonRecipeProps = { size?: "auto" | "xs" | "sm" | "md" | "lg" | "xl"; rounded?: "true" | "false" | boolean };
 export type SliderRangeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; orientation?: "horizontal" | "vertical" };
 export type SliderRecipeProps = { orientation?: "horizontal" | "vertical"; size?: "xs" | "sm" | "md" | "lg" | "xl"; disabled?: "true" | "false" | boolean };
 export type SliderThumbRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
