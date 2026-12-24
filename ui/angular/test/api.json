@@ -100,6 +100,7 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISkeletonBase",
       "ISliderBase",
       "ISliderBaseParts",
       "ISpinnerBase",
@@ -220,6 +221,7 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISkeleton",
       "ISlider",
       "ISpinner",
       "ISwitch",
@@ -2065,6 +2067,38 @@
       "models": [
         "value"
       ],
+      "events": [],
+      "attributes": true
+    },
+    "ISkeleton": {
+      "selectors": [
+        "uf-i-skeleton"
+      ],
+      "props": [
+        "class",
+        "lines",
+        "shape",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ISkeletonBase": {
+      "selectors": [
+        "uf-i-skeleton-base"
+      ],
+      "props": [
+        "class",
+        "lines",
+        "shape",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
       "events": [],
       "attributes": true
     },
