@@ -1,5 +1,5 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
+import { useContrastMoreModifier, useDarkModifier } from "@styleframe/theme";
 
 import { expectKeyframesRegistered } from "../../__tests__/expectKeyframesRegistered";
 import { useSkeletonRecipe } from "./useSkeletonRecipe";
@@ -20,6 +20,7 @@ function createInstance() {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
 	useDarkModifier(s);
+	useContrastMoreModifier(s);
 	return s;
 }
 
@@ -43,9 +44,15 @@ describe("useSkeletonRecipe", () => {
 			animationName: "skeleton-pulse",
 			animationDuration: "2s",
 			animationTimingFunction: "@easing.ease-in-out",
-			animationIterationCount: "infinite",
+			animationIterationCount: "2",
 			"&:dark": {
-				background: "@color.gray-800",
+				background: "@color.gray-700",
+			},
+			"&:contrast-more": {
+				background: "@color.gray-500",
+			},
+			"&:dark:contrast-more": {
+				background: "@color.gray-500",
 			},
 		});
 	});
@@ -55,7 +62,7 @@ describe("useSkeletonRecipe", () => {
 			const s = createInstance();
 			const recipe = useSkeletonRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["auto", "xs", "sm", "md", "lg", "xl"]);
 		});
 
 		it("should have correct size variant styles", () => {
@@ -63,6 +70,7 @@ describe("useSkeletonRecipe", () => {
 			const recipe = useSkeletonRecipe(s);
 
 			expect(recipe.variants!.size).toEqual({
+				auto: {},
 				xs: { height: "@0.5" },
 				sm: { height: "@0.75" },
 				md: { height: "@1" },
