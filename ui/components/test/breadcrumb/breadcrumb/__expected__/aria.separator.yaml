@@ -1,0 +1,14 @@
+- button "Before"
+- navigation "Breadcrumb":
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: "#home"
+    - listitem:
+      - group: …
+    - listitem:
+      - link "Headphones":
+        - /url: "#headphones"
+    - listitem:
+      - link "Studio One":
+        - /url: "#studio-one"

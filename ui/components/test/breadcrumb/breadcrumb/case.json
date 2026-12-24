@@ -1,0 +1,12 @@
+{
+	"description": "The styled trail: five steps, with the middle collapsed, collapsed in German at the small size in the neutral color, one step, with the page's own attributes, with a slash for the separator and with a router's link in each step.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"collapsed": { "props": { "scenario": "collapsed" } },
+		"translated": { "props": { "scenario": "translated" } },
+		"single": { "props": { "scenario": "single" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"separator": { "props": { "scenario": "separator" } },
+		"router": { "props": { "scenario": "router" } }
+	}
+}

@@ -1,0 +1,31 @@
+- combobox "Country"
+- button "Suggestions"
+- textbox "Note"
+- combobox "Currency": EUR
+- textbox "Message"
+- combobox "Topic"
+- button "Suggestions"
+- button "Send"
+- text: https://
+- textbox "Site"
+- text: Beta
+- textbox "Site"
+- button "Go"
+- button "Back"
+- textbox "Site"
+- button "Go"
+- button "Go"
+- textbox "Site"
+- button "Back"
+- textbox "Site"
+- button "Go"
+- textbox "Site"
+- button "Go"
+- button "Save"
+- button "Copy"
+- textbox "Query"
+- button "Clear" [disabled]
+- button "Search"
+- button "Edit"
+- button "Publish" [disabled]
+- button "Share"

@@ -1,0 +1,9 @@
+- list:
+  - listitem:
+    - button "Previous" [disabled]
+  - listitem:
+    - button "Page 1": "1"
+  - listitem:
+    - button "2"
+  - listitem:
+    - button "Next"

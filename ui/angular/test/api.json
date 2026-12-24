@@ -13,6 +13,9 @@
       "IAvatarBaseImage",
       "IBadgeBase",
       "IBadgeBaseLeading",
+      "IBreadcrumbBase",
+      "IBreadcrumbBaseItem",
+      "IBreadcrumbBaseSeparator",
       "IButtonBase",
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
@@ -78,6 +81,9 @@
       "ILinkBaseTrailing",
       "IOtpInputBase",
       "IOtpInputControlBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
@@ -148,6 +154,9 @@
       "IAvatarImage",
       "IBadge",
       "IBadgeLeading",
+      "IBreadcrumb",
+      "IBreadcrumbItem",
+      "IBreadcrumbSeparator",
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
@@ -205,6 +214,7 @@
       "ILinkLeading",
       "ILinkTrailing",
       "IOtpInput",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -445,6 +455,46 @@
         "ufAttributes",
         "ufListeners",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "selectors": [
+        "uf-i-breadcrumb"
+      ],
+      "props": [
+        "class",
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "selectors": [
+        "uf-i-breadcrumb-base"
+      ],
+      "props": [
+        "class",
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [],
       "events": [],
@@ -1402,9 +1452,12 @@
         "uf-i-field-group"
       ],
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "class",
         "id",
+        "label",
         "orientation",
         "style",
         "ufAttributes",
@@ -1419,8 +1472,11 @@
         "uf-i-field-group-base"
       ],
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "class",
         "id",
+        "label",
         "style",
         "ufAttributes",
         "ufListeners"
@@ -1695,6 +1751,124 @@
         "ufBlur",
         "ufFocus"
       ],
+      "attributes": true
+    },
+    "IPagination": {
+      "selectors": [
+        "uf-i-pagination"
+      ],
+      "props": [
+        "changedLabel",
+        "class",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "selectors": [
+        "uf-i-pagination-base"
+      ],
+      "props": [
+        "changedLabel",
+        "class",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "selectors": [
+        "uf-i-pagination-button-base"
+      ],
+      "props": [
+        "ariaControls",
+        "ariaDescribedby",
+        "ariaExpanded",
+        "ariaHaspopup",
+        "ariaLabel",
+        "ariaPressed",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "focusableWhenDisabled",
+        "href",
+        "iconOnly",
+        "id",
+        "kind",
+        "label",
+        "loading",
+        "loadingLabel",
+        "page",
+        "popovertarget",
+        "popovertargetaction",
+        "size",
+        "style",
+        "type",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClick"
+      ],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "selectors": [
+        "uf-i-pagination-link-base"
+      ],
+      "props": [
+        "ariaLabel",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "newTabLabel",
+        "page",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IPopover": {
@@ -2726,6 +2900,26 @@
     "IBadgeLeading": {
       "selectors": [
         "ng-template[ufIBadgeLeading]"
+      ]
+    },
+    "IBreadcrumbBaseItem": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbBaseItem]"
+      ]
+    },
+    "IBreadcrumbBaseSeparator": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbBaseSeparator]"
+      ]
+    },
+    "IBreadcrumbItem": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbItem]"
+      ]
+    },
+    "IBreadcrumbSeparator": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbSeparator]"
       ]
     },
     "IButtonBaseLeading": {

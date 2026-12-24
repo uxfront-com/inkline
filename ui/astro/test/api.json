@@ -6,6 +6,7 @@
       "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
+      "IBreadcrumbBase",
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
@@ -35,6 +36,9 @@
       "ILinkBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -66,6 +70,7 @@
       "IAlert",
       "IAvatar",
       "IBadge",
+      "IBreadcrumb",
       "IButton",
       "ICalendar",
       "ICard",
@@ -90,6 +95,7 @@
       "IInput",
       "ILink",
       "IOtpInput",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -253,6 +259,38 @@
         "size",
         "style",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "props": [
+        "class",
+        "color",
+        "item",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "props": [
+        "class",
+        "color",
+        "item",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style"
       ],
       "models": [],
       "events": [],
@@ -951,9 +989,12 @@
     },
     "IFieldGroup": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "class",
         "id",
+        "label",
         "orientation",
         "style"
       ],
@@ -963,8 +1004,11 @@
     },
     "IFieldGroupBase": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "class",
         "id",
+        "label",
         "style"
       ],
       "models": [],
@@ -1153,6 +1197,78 @@
         "required",
         "style",
         "value"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPagination": {
+      "props": [
+        "changedLabel",
+        "class",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "page",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "props": [
+        "changedLabel",
+        "class",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "page",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "props": [
+        "ariaLabel",
+        "class",
+        "current",
+        "disabled",
+        "kind",
+        "label",
+        "page",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "props": [
+        "ariaLabel",
+        "class",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "page",
+        "style"
       ],
       "models": [],
       "events": [],

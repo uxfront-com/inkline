@@ -1,0 +1,9 @@
+- navigation "Invoices":
+  - list:
+    - listitem:
+      - button "Invoices from 2024": "2024"
+    - listitem:
+      - button "Invoices from 2025": "2025"
+    - listitem:
+      - button "Invoices from 2026": "2026"
+- status: "1"
