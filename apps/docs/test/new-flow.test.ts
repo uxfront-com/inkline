@@ -80,7 +80,7 @@ const PARTS = new Set([
 ]);
 const ownItems = items.filter((item) => !PARTS.has(item));
 // An item whose page has another name: the Toaster is added on the Toast's page.
-const PAGE_NAMES: Record<string, string> = { alert: "callout", toaster: "toast" };
+const PAGE_NAMES: Record<string, string> = { toaster: "toast" };
 
 /** The page a component is added on: its styled page, or its recipe page when it has no other. */
 function ownPage(item: string) {
