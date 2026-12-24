@@ -1,0 +1,7 @@
+{
+	"description": "The headless Command Palette: its own markup, and every slot filled by the page.",
+	"ssr": {
+		"default": { "props": {} },
+		"slots": { "props": { "scenario": "slots" } }
+	}
+}
