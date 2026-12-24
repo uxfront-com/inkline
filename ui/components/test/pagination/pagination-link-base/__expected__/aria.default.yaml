@@ -1,0 +1,13 @@
+- list:
+  - listitem:
+    - link "Previous" [disabled]
+  - listitem:
+    - link "Page 1":
+      - /url: "#p"
+      - text: "1"
+  - listitem:
+    - link "2":
+      - /url: "#p"
+  - listitem:
+    - link "Next":
+      - /url: "#p"

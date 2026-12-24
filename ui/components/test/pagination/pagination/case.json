@@ -1,0 +1,68 @@
+{
+	"description": "The styled Pagination, as buttons and as links, with a known total and without, in each look and with numbers that make no sense.",
+	"ssr": {
+		"buttons": {
+			"props": {}
+		},
+		"middle": {
+			"props": {
+				"scenario": "middle"
+			}
+		},
+		"links": {
+			"props": {
+				"scenario": "links"
+			}
+		},
+		"links-last": {
+			"props": {
+				"scenario": "links-last"
+			}
+		},
+		"router": {
+			"props": {
+				"scenario": "router"
+			}
+		},
+		"unknown": {
+			"props": {
+				"scenario": "unknown"
+			}
+		},
+		"unbound": {
+			"props": {
+				"scenario": "unbound"
+			}
+		},
+		"words": {
+			"props": {
+				"scenario": "words"
+			}
+		},
+		"silent": {
+			"props": {
+				"scenario": "silent"
+			}
+		},
+		"steady": {
+			"props": {
+				"scenario": "steady"
+			}
+		},
+		"narrow": {
+			"props": {
+				"scenario": "narrow"
+			}
+		},
+		"looks": {
+			"props": {
+				"scenario": "looks"
+			}
+		},
+		"bad": {
+			"props": {
+				"scenario": "bad"
+			}
+		}
+	}
+}

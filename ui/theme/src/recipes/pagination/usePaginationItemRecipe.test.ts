@@ -169,7 +169,6 @@ describe("usePaginationItemRecipe", () => {
 			true: {
 				cursor: "not-allowed",
 				opacity: "0.75",
-				pointerEvents: "none",
 			},
 			false: {},
 		});
@@ -189,12 +188,13 @@ describe("usePaginationItemRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 18 compound variants total", () => {
+		it("should have 59 compound variants total", () => {
 			const s = createInstance();
 			const recipe = usePaginationItemRecipe(s);
 
-			// 3 colors × 6 variants = 18
-			expect(recipe.compoundVariants).toHaveLength(18);
+			// 3 colors × 6 variants = 18, each with a hover for links and a disabled look, then the
+			// current page in 3 colors and the 2 sizes that aren't the default.
+			expect(recipe.compoundVariants).toHaveLength(18 * 3 + 3 + 2);
 		});
 
 		it("should have correct light solid compound variant", () => {
