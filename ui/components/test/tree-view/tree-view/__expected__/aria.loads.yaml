@@ -1,0 +1,9 @@
+- tree "Files":
+  - treeitem "Photos" [expanded] [level=1]
+  - treeitem "Loading…" [level=2]
+  - treeitem "Empty" [expanded] [level=1]
+  - treeitem "No items" [level=2]
+  - treeitem "Broken" [expanded] [level=1]
+  - treeitem "Couldn't load. Try again" [level=2]
+- button "Outside"
+- status

@@ -1,0 +1,16 @@
+- textbox "Amount"
+- combobox "Currency": EUR
+- button "Convert"
+- button "More"
+- combobox "Currency": EUR
+- button "Convert"
+- button "More"
+- textbox "Amount"
+- button "Convert"
+- button "More"
+- textbox "Amount"
+- combobox "Currency": EUR
+- button "More"
+- textbox "Amount"
+- combobox "Currency": EUR
+- button "Convert"
