@@ -68,6 +68,11 @@ describe("useBreadcrumbRecipe's parts", () => {
 		}
 	});
 
+	it("breadcrumb/mirrors-in-rtl uses no :dir(), which a build can rewrite into languages", () => {
+		expect(render()).not.toContain(":dir(");
+		expect(render()).toContain("scale: var(--breadcrumb--direction, 1) 1;");
+	});
+
 	it("breadcrumb/forced-colors draws the separators, the button and its ring in system colors", () => {
 		const forced = rules(render()).filter(([, body]) => body.includes("(forced-colors: active)"));
 		expect(

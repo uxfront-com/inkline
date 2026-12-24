@@ -143,6 +143,12 @@ export const useBreadcrumbRecipe = createUseRecipe(
 			verticalAlign: "top",
 		});
 
+		// Which way the trail runs: `1` to the right, `-1` to the left. It inherits from the closest
+		// `dir`. `:dir()` won't do: a build can turn it into a list of `:lang()`s, which `dir` alone
+		// doesn't match.
+		selector('[dir="ltr"]', { "--breadcrumb--direction": "1" });
+		selector('[dir="rtl"]', { "--breadcrumb--direction": "-1" });
+
 		// As tall as a step's first line, and mirrored in right-to-left, whatever is in it.
 		selector(separator, {
 			display: "inline-flex",
@@ -154,10 +160,8 @@ export const useBreadcrumbRecipe = createUseRecipe(
 			marginInline: "@breadcrumb.gap",
 			color: "@breadcrumb.separator.color",
 			verticalAlign: "top",
+			scale: "var(--breadcrumb--direction, 1) 1",
 			userSelect: "none",
-		});
-		selector(`${separator}:dir(rtl)`, {
-			scale: "-1 1",
 		});
 		selector(`${separator} > svg`, {
 			width: "@breadcrumb.separator.size",

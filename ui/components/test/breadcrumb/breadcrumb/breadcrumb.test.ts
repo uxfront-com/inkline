@@ -421,11 +421,23 @@ describeTargets("breadcrumb/breadcrumb", () => {
 
 	it('"breadcrumb/mirrors-in-rtl": the chevrons are mirrored, and the first step is on the right', async () => {
 		const view = await mountScenario(BreadcrumbCase, "plain");
-		expect(getComputedStyle(separators(view)[0]!).scale).toBe("none");
+		expect(getComputedStyle(separators(view)[0]!).scale).toBe("1");
 		await view.unmount();
 		const rtl = await mount(BreadcrumbCase, { props: { scenario: "rtl" } });
 		expect(getComputedStyle(separators(rtl)[0]!).scale).toBe("-1 1");
 		const [home, next] = links(rtl).map((link) => link.getBoundingClientRect().left);
 		expect(home!).toBeGreaterThan(next!);
+	});
+
+	it('"breadcrumb/mirrors-in-rtl": the closest dir decides, whatever the language', async () => {
+		const view = await mount(BreadcrumbCase, { props: { scenario: "rtl" } });
+		const scales = [...view.container.querySelectorAll("nav.breadcrumb")].map((trail) => [
+			...new Set(
+				[...trail.querySelectorAll('[data-slot="separator"]')].map(
+					(separator) => getComputedStyle(separator).scale,
+				),
+			),
+		]);
+		expect(scales).toEqual([["-1 1"], ["1"], ["-1 1"]]);
 	});
 });

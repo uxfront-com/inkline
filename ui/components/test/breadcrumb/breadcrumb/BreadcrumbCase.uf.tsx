@@ -4,7 +4,8 @@
 // `separator` puts a slash between the steps, and `router` renders each step in the `item` slot, with a
 // click handler that takes the click as a router does. `narrow` is a long name and a long word in a box
 // as narrow as a small phone, `short` has names of one and two letters, and `rtl` goes from right to
-// left. `nan` has a `maxItems` that isn't a number, like from an empty setting. `max` sets `maxItems` on
+// left, with a trail from left to right inside it, and one from right to left inside that. Their `lang`
+// says the opposite, since only `dir` counts. `nan` has a `maxItems` that isn't a number, like from an empty setting. `max` sets `maxItems` on
 // `plain`. A press on the page's own button makes the trail one step longer.
 // `routed` reports each click the router's handler sees, and `pressed` the name of the element the
 // trail's ref holds, for each press a listener on the trail hears. It listens for `pointerdown`, since
@@ -140,6 +141,12 @@ export default function BreadcrumbCase({
 			{scenario === "rtl" ? (
 				<div dir="rtl">
 					<IBreadcrumb items={items.value} />
+					<div dir="ltr" lang="ar">
+						<IBreadcrumb label="Left to right" items={items.value} />
+						<div dir="rtl" lang="en">
+							<IBreadcrumb label="Right to left again" items={items.value} />
+						</div>
+					</div>
 				</div>
 			) : null}
 		</div>
