@@ -58,7 +58,7 @@ apps/docs/
         ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
         │                        # 02.switch/, 03.checkbox/, 04.textarea/, 05.radio-group/,
         │                        # 06.input/, 07.checkbox-group/, 08.spinner/, 09.field/,
-        │                        # 10.tooltip/, 11.popover/, 12.dialog/, 13.card/, 14.tag/, 15.toast/, 16.tag-group/, 17.dropdown-menu/, 18.select/, 19.combobox/, 20.tabs/, 21.avatar/, 22.badge/, 23.accordion/, 24.progress/, 25.link/, 26.toggle-group/, 27.slider/, 28.calendar/, 29.command-palette/ and 30.table/ (its styled page for now), each a folder with its overview
+        │                        # 10.tooltip/, 11.popover/, 12.dialog/, 13.card/, 14.tag/, 15.toast/, 16.tag-group/, 17.dropdown-menu/, 18.select/, 19.combobox/, 20.tabs/, 21.avatar/, 22.badge/, 23.accordion/, 24.progress/, 25.link/, 26.toggle-group/, 27.slider/, 28.calendar/, 29.command-palette/, 30.drawer/ and 31.table/ (its styled page for now), each a folder with its overview
         │                        # and its styled, headless and recipe pages
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
