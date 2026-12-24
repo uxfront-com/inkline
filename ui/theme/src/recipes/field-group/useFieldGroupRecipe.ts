@@ -318,6 +318,9 @@ const ownDirection = (axis: string, what = CONTROL, pseudo = "") =>
 const physical = (start: string, end: string) =>
 	`(var(--field-group--${start}, 0) * (1 - var(--field-group--rtl)) + var(--field-group--${end}, 0) * var(--field-group--rtl))`;
 
+/** A control's own radius, which its corners are worked out from. */
+const own = (value: string) => ({ "--field-group--radius": value });
+
 /**
  * Logical sides follow the element's own `dir`, and a row follows the group's. The two differ for
  * `https://` with `dir="ltr"`, or a field with `dir="auto"`, in a right-to-left group. So a part
@@ -336,14 +339,15 @@ function useOwnDirection(
 	const left = `calc(${radius} * (1 - ${physical("next", "first")}))`;
 	const right = `calc(${radius} * (1 - ${physical("first", "next")}))`;
 	const overlap = "-1px * var(--field-group--next, 0)";
-	const own = (value: string) => ({ "--field-group--radius": value });
-	const [small, medium, large] = ["sm", "md", "lg"].map((size) => `var(--border-radius--${size})`);
+	const small = "var(--border-radius--sm)";
+	const medium = "var(--border-radius--md)";
+	const large = "var(--border-radius--lg)";
 	const badge = (value: string) => own(`var(--badge--radius, ${value})`);
 	const rows: Array<[what: string, declarations: Record<string, string>]> = [
 		[
 			CONTROL,
 			{
-				...own(medium!),
+				...own(medium),
 				marginLeft: `calc(${overlap} * (1 - var(--field-group--rtl)))`,
 				marginRight: `calc(${overlap} * var(--field-group--rtl))`,
 				borderTopLeftRadius: left,
@@ -352,14 +356,14 @@ function useOwnDirection(
 				borderBottomRightRadius: right,
 			},
 		],
-		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', own(small!)],
-		[':is(.input, .textarea, .button)[data-size="xl"]', own(large!)],
+		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', own(small)],
+		[':is(.input, .textarea, .button)[data-size="xl"]', own(large)],
 		// These have a variable for it.
 		[".select", own("var(--select--radius)")],
 		['[data-slot="text"]', own(`var(--field-group--text--radius, ${medium})`)],
-		[".badge", badge(medium!)],
-		['.badge[data-size="xs"]', badge(small!)],
-		['.badge[data-size="xl"]', badge(large!)],
+		[".badge", badge(medium)],
+		['.badge[data-size="xs"]', badge(small)],
+		['.badge[data-size="xl"]', badge(large)],
 	];
 	for (const [what, declarations] of rows) {
 		selector(ownDirection(".-horizontal", what), declarations);
