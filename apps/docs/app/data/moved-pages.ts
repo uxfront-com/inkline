@@ -38,4 +38,6 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/slider": "/components/slider/recipe",
 	"/recipes/calendar": "/components/calendar/recipe",
 	"/recipes/callout": "/components/alert/recipe",
+	"/recipes/pagination": "/components/pagination/recipe",
+	"/recipes/breadcrumb": "/components/breadcrumb/recipe",
 };
