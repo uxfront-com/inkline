@@ -1,0 +1,10 @@
+- navigation "Breadcrumb":
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: "#home"
+    - listitem:
+      - group: …
+    - listitem:
+      - link "Studio One":
+        - /url: "#studio-one"

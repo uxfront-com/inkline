@@ -1,0 +1,19 @@
+- button "Before"
+- heading "You are here" [level=2]
+- navigation "You are here":
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: "#home"
+    - listitem:
+      - link "Electronics":
+        - /url: "#electronics"
+    - listitem:
+      - link "Audio":
+        - /url: "#audio"
+    - listitem:
+      - link "Headphones":
+        - /url: "#headphones"
+    - listitem:
+      - link "Studio One":
+        - /url: "#studio-one"

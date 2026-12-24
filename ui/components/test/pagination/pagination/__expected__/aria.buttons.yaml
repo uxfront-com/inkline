@@ -1,0 +1,23 @@
+- button "Before"
+- navigation "Orders":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Page 4": "4"
+    - listitem:
+      - button "Page 5": "5"
+    - listitem:
+      - button "Page 10": "10"
+    - listitem:
+      - button "Next"
+- button "Reset"
+- button "Filter"
+- button "Shorter"
+- status: "1"
