@@ -1,0 +1,12 @@
+- button "Save"
+- button "Copy"
+- button "Share"
+- button "Save"
+- button "Copy"
+- button "Share"
+- button "Save"
+- button "Copy" [disabled]
+- button "Share"
+- button "Less"
+- textbox "Amount"
+- button "More"

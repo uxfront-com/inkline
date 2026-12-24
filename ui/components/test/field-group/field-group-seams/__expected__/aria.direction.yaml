@@ -1,0 +1,10 @@
+- text: https://
+- textbox "Site"
+- textbox "Note"
+- textbox "City"
+- button "Go"
+- button "Next"
+- button "Back"
+- button "Go"
+- combobox "Currency": EUR
+- textbox "City"

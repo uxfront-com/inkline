@@ -64,6 +64,7 @@
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
       "ITooltipBase",
+      "ITreeViewBase",
       "toast"
     ],
     "./styled": [
@@ -114,7 +115,8 @@
       "ITextarea",
       "IToaster",
       "IToggleGroup",
-      "ITooltip"
+      "ITooltip",
+      "ITreeView"
     ]
   },
   "components": {
@@ -1172,9 +1174,12 @@
     },
     "IFieldGroup": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "children",
         "id",
+        "label",
         "orientation"
       ],
       "models": [],
@@ -1183,8 +1188,11 @@
     },
     "IFieldGroupBase": {
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "children",
-        "id"
+        "id",
+        "label"
       ],
       "models": [],
       "events": [],
@@ -2277,6 +2285,50 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ITreeView": {
+      "props": [
+        "ariaLabelledby",
+        "items",
+        "label",
+        "labels",
+        "renderIcon",
+        "renderItem",
+        "selection",
+        "size"
+      ],
+      "models": [
+        "expanded",
+        "selected"
+      ],
+      "events": [
+        "onExpandedChange",
+        "onLoad",
+        "onSelectedChange"
+      ],
+      "attributes": true
+    },
+    "ITreeViewBase": {
+      "props": [
+        "ariaLabelledby",
+        "items",
+        "label",
+        "labels",
+        "renderIcon",
+        "renderItem",
+        "selection",
+        "size"
+      ],
+      "models": [
+        "expanded",
+        "selected"
+      ],
+      "events": [
+        "onExpandedChange",
+        "onLoad",
+        "onSelectedChange"
+      ],
       "attributes": true
     }
   },

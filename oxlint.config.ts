@@ -38,12 +38,14 @@ export default defineConfig({
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
-			// the Combobox's, the Command Palette's, the Tabs' and the Table's slots with props, the Date
-			// Picker's `popup`, the Toggle Group's `leading` and the Breadcrumb's `item`.
+			// the Combobox's, the Command Palette's, the Tabs', the Table's and the Tree View's slots
+			// with props, the Toggle Group's `leading` and the Breadcrumb's `item`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
+				"ui/components/src/components/field-group/examples/FieldGroupField.example.uf.tsx",
+				"ui/components/test/field-group/field-group-seams/FieldGroupSeamsCase.uf.tsx",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
@@ -75,6 +77,9 @@ export default defineConfig({
 				"ui/components/src/components/breadcrumb/styled/IBreadcrumb.uf.tsx",
 				"ui/components/src/components/breadcrumb/examples/**",
 				"ui/components/test/breadcrumb/**/*.uf.tsx",
+				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
+				"ui/components/src/components/tree-view/examples/**",
+				"ui/components/test/tree-view/**/*.uf.tsx",
 			],
 			rules: {
 				"typescript/no-unsafe-assignment": "off",

@@ -1,0 +1,15 @@
+/* The restyle example's class. It sets the Tree View's tokens, and wins over the recipe's, which it
+   sets at zero specificity. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. */
+.restyle-tree-view {
+	--tree-view--indent: 1.5rem;
+	--tree-view--item--min-height: 2.25rem;
+	--tree-view--item--radius: 0.5rem;
+	--tree-view--item--selected--background: color-mix(
+		in srgb,
+		var(--color--secondary) 10%,
+		transparent
+	);
+	--tree-view--mark--color: var(--color--secondary);
+	--tree-view--guide--color: transparent;
+}
