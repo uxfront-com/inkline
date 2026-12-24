@@ -99,6 +99,12 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `README.md`                                                         | README            |                                                                       |
 | `ui/theme/README.md`                                                | README            |                                                                       |
 
+The structure check also reads this table, for the names only Inkline's headings capitalize:
+
+| Proper noun | What it names                               |
+| ----------- | ------------------------------------------- |
+| AI Chat     | A group of recipes, in the Recipes overview |
+
 Installation's prompt and its steps say the same thing, so change them together. The prompt wraps at 78 columns and keeps each code span on one line, like the prompt on Styleframe's installation page.
 
 Before you change the prompt, run it with a coding agent in a fresh project of each setup the page covers. Those are Vite, Nuxt, Astro, Angular's CLI and the two build tools that take the prebuilt look, webpack and Next.js. Run it once more with no color in the prompt, and check that the agent asks for one before it changes a file.
@@ -217,7 +223,9 @@ A few rules hold on the styled, headless and recipe pages:
 - **Open each section with its fact.** A component page has no "let's" opener, like "Next, let's look at…", and its opening doesn't end on a pointer to the overview. A formula sentence on every component reads as generated, and a reader who lands on one section gets nothing from it. This rule wins over the recipe outline's "How it opens" column for a component's `3.recipe.md`. That column stays as it is for the pages in `04.recipes/`.
 - **Keep the three Accessibility headings.** "What's built in" and "What's left to you" split every rule by who meets it, the component or the reader. The headless and recipe pages link to them on the styled page.
 
-A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, move its recipe page to the component's folder as `3.recipe.md` in the same PR. Add its old path to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework, repoint the links to it, and point its row in the Recipes overview (`04.recipes/00.index.md`) at the new page. The Button's pages show the result.
+A recipe whose component hasn't shipped keeps its own page in `04.recipes/`. When the component ships, move its recipe page to the component's folder as `3.recipe.md` in the same PR. Add its old path, in alphabetical order, to `MOVED_PAGES` in `app/data/moved-pages.ts`, which redirects it under every framework. Repoint the links to it, and point its line in the Recipes overview (`04.recipes/00.index.md`) at the new page.
+
+The overview lists one recipe to a line, under its group's heading, so two pull requests rarely edit the same lines. The Button's pages show the result.
 
 ### Recipe pages
 
