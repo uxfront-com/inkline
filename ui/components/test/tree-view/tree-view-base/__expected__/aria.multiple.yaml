@@ -1,0 +1,3 @@
+- tree "Files":
+  - treeitem "Documents" [checked] [expanded] [level=1]
+  - treeitem "Plan.md" [checked] [level=2]
