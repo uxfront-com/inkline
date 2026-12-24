@@ -178,6 +178,31 @@ for (const framework of FRAMEWORKS) {
 		const own = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "dropdown-menu-item.json"));
 		deepStrictEqual(own.meta.requires, ["dropdown-menu"]);
 	});
+
+	await test(`${framework}: the context-menu item holds the menu and the Dropdown Menu's six parts`, () => {
+		const { files, meta } = readJson<RegistryItem>(
+			join(REGISTRY_DIR, framework, "context-menu.json"),
+		);
+		// The menu gives them its look through the Dropdown Menu's own file, so that comes along.
+		deepStrictEqual(meta.requires, [
+			"dropdown-menu",
+			"dropdown-menu-checkbox-item",
+			"dropdown-menu-group",
+			"dropdown-menu-item",
+			"dropdown-menu-radio-group",
+			"dropdown-menu-radio-item",
+			"dropdown-menu-separator",
+		]);
+		for (const path of [
+			"components/context-menu/styled/IContextMenu.styleframe.ts",
+			"components/dropdown-menu/styled/IDropdownMenu.styleframe.ts",
+		]) {
+			ok(
+				files.some((file) => file.path === path),
+				`context-menu doesn't hold ${path}`,
+			);
+		}
+	});
 }
 
 await test("fails on an import that isn't in the build", () => {
