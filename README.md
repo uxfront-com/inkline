@@ -84,7 +84,7 @@ are under `/styled`, and their stylesheet is under `/css`.
 | [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
 The components so far are Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Checkbox Group, Combobox, Command Palette, Context Menu, Dialog, Drawer, Dropdown Menu,
-Field, Field Group, Hamburger Menu, Input, Link, OTP Input, Popover, Progress, Radio, Select, Skeleton, Slider, Spinner, Switch, Table, Tabs, Tag, Tag Group, Textarea, Toast, Toggle Group and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
+Field, Field Group, Hamburger Menu, Input, Link, OTP Input, Pagination, Popover, Progress, Radio, Select, Skeleton, Slider, Spinner, Switch, Table, Tabs, Tag, Tag Group, Textarea, Toast, Toggle Group and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
 
 ## Status
 
