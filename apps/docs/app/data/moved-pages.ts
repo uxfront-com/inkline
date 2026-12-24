@@ -43,4 +43,5 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/pagination": "/components/pagination/recipe",
 	"/recipes/breadcrumb": "/components/breadcrumb/recipe",
 	"/recipes/field-group": "/components/field-group/recipe",
+	"/recipes/input-date": "/components/date-picker/recipe",
 };
