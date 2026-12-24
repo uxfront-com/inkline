@@ -13,5 +13,8 @@ export default defineConfig({
 	root: fileURLToPath(new URL(".", import.meta.url)),
 	test: {
 		include: ["test/**/*.build.test.ts"],
+		// Several tests read the whole site, and the first read after a `generate`
+		// can take longer than Vitest's default 5 seconds.
+		testTimeout: 60_000,
 	},
 });
