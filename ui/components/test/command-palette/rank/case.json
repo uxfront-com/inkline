@@ -1,0 +1,4 @@
+{
+	"description": "How the Command Palette ranks commands, on ones the spec gives it.",
+	"ssr": { "default": { "props": {} } }
+}
