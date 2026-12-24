@@ -76,6 +76,8 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "IOtpInputBase",
+      "IOtpInputControlBase",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
@@ -201,6 +203,7 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "IOtpInput",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -1609,6 +1612,87 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IOtpInput": {
+      "selectors": [
+        "uf-i-otp-input"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "class",
+        "color",
+        "disabled",
+        "groupSize",
+        "id",
+        "length",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "complete",
+        "ufBlur",
+        "ufFocus"
+      ],
+      "attributes": true
+    },
+    "IOtpInputBase": {
+      "selectors": [
+        "uf-i-otp-input-base"
+      ],
+      "props": [
+        "class",
+        "length",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "complete"
+      ],
+      "attributes": true
+    },
+    "IOtpInputControlBase": {
+      "selectors": [
+        "uf-i-otp-input-control-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "class",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "required",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "ufBlur",
+        "ufFocus"
+      ],
       "attributes": true
     },
     "IPopover": {
