@@ -3,6 +3,11 @@
 	"ssr": {
 		"default": {
 			"props": {}
+		},
+		"named": {
+			"props": {
+				"label": "Convert money"
+			}
 		}
 	}
 }

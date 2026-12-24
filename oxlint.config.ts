@@ -44,6 +44,8 @@ export default defineConfig({
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
+				"ui/components/src/components/field-group/examples/FieldGroupField.example.uf.tsx",
+				"ui/components/test/field-group/field-group-seams/FieldGroupSeamsCase.uf.tsx",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",

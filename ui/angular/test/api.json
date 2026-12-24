@@ -1452,9 +1452,12 @@
         "uf-i-field-group"
       ],
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "block",
         "class",
         "id",
+        "label",
         "orientation",
         "style",
         "ufAttributes",
@@ -1469,8 +1472,11 @@
         "uf-i-field-group-base"
       ],
       "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
         "class",
         "id",
+        "label",
         "style",
         "ufAttributes",
         "ufListeners"

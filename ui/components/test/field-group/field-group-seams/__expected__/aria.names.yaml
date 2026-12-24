@@ -1,0 +1,10 @@
+- heading "Convert money" [level=2]
+- paragraph: Rates update every minute
+- group "Send money":
+  - textbox "Amount to send"
+  - button "Send"
+- group "Convert money":
+  - textbox "Amount to convert"
+  - button "Convert"
+- textbox "Query"
+- button "Search"

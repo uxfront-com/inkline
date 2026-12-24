@@ -17,4 +17,15 @@ describeTargets("field-group/field-group-base", () => {
 		expect(group?.querySelector("input")).not.toBeNull();
 		expect(group?.querySelector("button")).not.toBeNull();
 	});
+
+	it("field-group/role-with-name: is a group with a name, and its controls keep theirs", async () => {
+		const view = await mountScenario(FieldGroupBaseCase, "named");
+		await view.expectParity("named");
+		await expect.element(view.locator).toHaveAriaTree(`
+      - group "Convert money":
+        - textbox "Query"
+        - button "Search"
+    `);
+		await expect.element(view.locator).toHaveNoAxeViolations();
+	});
 });
