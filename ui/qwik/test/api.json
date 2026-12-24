@@ -31,6 +31,9 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -82,6 +85,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -1238,6 +1242,114 @@
         "label",
         "leading$",
         "newTabLabel",
+        "style",
+        "target",
+        "trailing$",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPagination": {
+      "props": [
+        "changedLabel",
+        "class",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "ref",
+        "siblings",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [
+        "onPageChange$"
+      ],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "props": [
+        "changedLabel",
+        "class",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "ref",
+        "siblings",
+        "style"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [
+        "onPageChange$"
+      ],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "props": [
+        "ariaControls",
+        "ariaDescribedby",
+        "ariaExpanded",
+        "ariaHaspopup",
+        "ariaLabel",
+        "ariaPressed",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "focusableWhenDisabled",
+        "href",
+        "iconOnly",
+        "id",
+        "kind",
+        "label",
+        "leading$",
+        "loading",
+        "loadingLabel",
+        "page",
+        "popovertarget",
+        "popovertargetaction",
+        "size",
+        "spinner$",
+        "style",
+        "trailing$",
+        "type",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "onClick$"
+      ],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "props": [
+        "ariaLabel",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "leading$",
+        "newTabLabel",
+        "page",
         "style",
         "target",
         "trailing$",

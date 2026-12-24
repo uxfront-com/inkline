@@ -31,6 +31,9 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -81,6 +84,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -1026,6 +1030,78 @@
         "style",
         "target",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPagination": {
+      "props": [
+        "changedLabel",
+        "class",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "page",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "props": [
+        "changedLabel",
+        "class",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "page",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "props": [
+        "ariaLabel",
+        "class",
+        "current",
+        "disabled",
+        "kind",
+        "label",
+        "page",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "props": [
+        "ariaLabel",
+        "class",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "page",
+        "style"
       ],
       "models": [],
       "events": [],

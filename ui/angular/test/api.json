@@ -71,6 +71,9 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "IPaginationBase",
+      "IPaginationButtonBase",
+      "IPaginationLinkBase",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
@@ -185,6 +188,7 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -1489,6 +1493,124 @@
         "href",
         "label",
         "newTabLabel",
+        "style",
+        "target",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPagination": {
+      "selectors": [
+        "uf-i-pagination"
+      ],
+      "props": [
+        "changedLabel",
+        "class",
+        "color",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationBase": {
+      "selectors": [
+        "uf-i-pagination-base"
+      ],
+      "props": [
+        "changedLabel",
+        "class",
+        "hasNext",
+        "href",
+        "label",
+        "nextLabel",
+        "pageLabel",
+        "pages",
+        "previousLabel",
+        "siblings",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "page"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPaginationButtonBase": {
+      "selectors": [
+        "uf-i-pagination-button-base"
+      ],
+      "props": [
+        "ariaControls",
+        "ariaDescribedby",
+        "ariaExpanded",
+        "ariaHaspopup",
+        "ariaLabel",
+        "ariaPressed",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "focusableWhenDisabled",
+        "href",
+        "iconOnly",
+        "id",
+        "kind",
+        "label",
+        "loading",
+        "loadingLabel",
+        "page",
+        "popovertarget",
+        "popovertargetaction",
+        "size",
+        "style",
+        "type",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClick"
+      ],
+      "attributes": true
+    },
+    "IPaginationLinkBase": {
+      "selectors": [
+        "uf-i-pagination-link-base"
+      ],
+      "props": [
+        "ariaLabel",
+        "class",
+        "color",
+        "current",
+        "disabled",
+        "href",
+        "kind",
+        "label",
+        "newTabLabel",
+        "page",
         "style",
         "target",
         "ufAttributes",
