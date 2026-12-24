@@ -18,7 +18,7 @@ shows how they fit, and helps you pick the one you need.
 
 Here's the styled OTP Input, with its six digits in two groups:
 
-::inkline-example{example="otp-input/OtpInputGrouped" title="A security code in two groups" :height="300"}
+::inkline-example{example="otp-input/OtpInputGrouped" title="A security code in two groups" :height="147"}
 ::
 
 ## At a glance
