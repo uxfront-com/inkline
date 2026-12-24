@@ -1,0 +1,11 @@
+/* The states example's classes, which hold a step in a state it's in only while people use it. They
+   repeat what `useLinkRecipe.ts` draws on `:hover` and `:focus-visible`. A plain stylesheet, since a
+   *.styleframe.ts file here would ship in every package's CSS. */
+.link.breadcrumb-state-hover {
+	text-decoration-line: underline;
+}
+
+.link.breadcrumb-state-focus {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}
