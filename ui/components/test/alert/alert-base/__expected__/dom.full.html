@@ -1,0 +1,38 @@
+<div>
+  <button type="button">
+    "Focus"
+  </button>
+  <div aria-label="Payment" class="mine" data-type="error" id="mine" role="group" tabindex="-1">
+    <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9ZM15 9l-6 6M9 9l6 6"></path>
+    </svg>
+    <div data-slot="content">
+      <span data-slot="type">
+        "Error:"
+      </span>
+      <p data-slot="heading">
+        "Payment failed"
+      </p>
+      <div data-slot="body">
+        <p>
+          "Your bank declined the card."
+        </p>
+      </div>
+    </div>
+    <div data-slot="actions">
+      <a href="#card">
+        "Change card"
+      </a>
+    </div>
+    <button data-icon-only="" data-slot="close" type="button">
+      <span aria-hidden="true" data-slot="leading">
+        <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </span>
+      <span data-slot="label">
+        "Close payment error"
+      </span>
+    </button>
+  </div>
+</div>

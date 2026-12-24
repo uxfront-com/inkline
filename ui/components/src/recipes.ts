@@ -3,6 +3,7 @@
 
 export type AccordionItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
+export type AlertRecipeProps = { variant?: "outline" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BreadcrumbRecipeProps = { size?: "sm" | "md" | "lg" };
