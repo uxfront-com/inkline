@@ -146,11 +146,11 @@ describe("useContextMenuItemRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 11 compound variants (9 surface + inset + destructive)", () => {
+		it("should have 13 compound variants (9 surface + inset + 3 destructive)", () => {
 			const s = createInstance();
 			const recipe = useContextMenuItemRecipe(s);
 
-			expect(recipe.compoundVariants).toHaveLength(11);
+			expect(recipe.compoundVariants).toHaveLength(13);
 		});
 
 		it("should keep the shared neutral solid surface states", () => {
@@ -190,21 +190,39 @@ describe("useContextMenuItemRecipe", () => {
 			const s = createInstance();
 			const recipe = useContextMenuItemRecipe(s);
 
-			const cv = recipe.compoundVariants!.find((v) => v.match.destructive === "true");
+			const cv = recipe.compoundVariants!.find(
+				(v) => v.match.destructive === "true" && v.match.color === "neutral",
+			);
 
 			expect(cv?.css).toEqual({
-				color: "@color.error",
+				color: "@color.error-600",
 				"&:hover": { background: "@color.error-100" },
 				"&:focus": { background: "@color.error-100" },
 				"&:active": { background: "@color.error-150" },
-				"&:dark": { color: "@color.error-400" },
+				"&:dark": { color: "@color.error-300" },
 				"&:dark:hover": { background: "@color.error-900" },
 				"&:dark:focus": { background: "@color.error-900" },
 				"&:dark:active": { background: "@color.error-800" },
 			});
 
-			// Destructive is the last compound so it overrides the surface color.
-			expect(recipe.compoundVariants!.at(-1)).toBe(cv);
+			// Destructive comes last, one per color, so it overrides the surface color.
+			expect(recipe.compoundVariants!.slice(-3).map((v) => v.match)).toEqual(
+				["light", "dark", "neutral"].map((color) => ({ color, destructive: "true" })),
+			);
+		});
+
+		it.each([
+			["light", "@color.error-600"],
+			["dark", "@color.error-300"],
+		])("should keep the %s surface's destructive color in both themes", (color, text) => {
+			const s = createInstance();
+			const recipe = useContextMenuItemRecipe(s);
+
+			const cv = recipe.compoundVariants!.find(
+				(v) => v.match.destructive === "true" && v.match.color === color,
+			);
+
+			expect(cv?.css).toMatchObject({ color: text, "&:dark": { color: text } });
 		});
 	});
 

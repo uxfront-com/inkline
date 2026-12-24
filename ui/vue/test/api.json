@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -14,6 +15,7 @@
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -60,6 +62,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAlert",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -70,6 +73,7 @@
       "ICheckboxGroupItem",
       "ICombobox",
       "ICommandPalette",
+      "IContextMenu",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -141,6 +145,40 @@
         "open"
       ],
       "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "props": [
+        "announce",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "type",
+        "typeLabels",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "close"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "props": [
+        "announce",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "type",
+        "typeLabels"
+      ],
+      "models": [],
+      "events": [
+        "close"
+      ],
       "attributes": true
     },
     "IAvatar": {
@@ -581,6 +619,35 @@
         "fieldChange",
         "openChange",
         "run"
+      ],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "props": [
+        "area",
+        "color",
+        "id",
+        "label",
+        "size",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "close",
+        "open"
+      ],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "props": [
+        "area",
+        "id",
+        "label"
+      ],
+      "models": [],
+      "events": [
+        "close",
+        "open"
       ],
       "attributes": true
     },

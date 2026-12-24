@@ -58,7 +58,7 @@ apps/docs/
         ├── 03.components/       # .navigation.yml, then each shipped component: 01.button/,
         │                        # 02.switch/, 03.checkbox/, 04.textarea/, 05.radio-group/,
         │                        # 06.input/, 07.checkbox-group/, 08.spinner/, 09.field/,
-        │                        # 10.tooltip/, 11.popover/, 12.dialog/, 13.card/, 14.tag/, 15.toast/, 16.tag-group/, 17.dropdown-menu/, 18.select/, 19.combobox/, 20.tabs/, 21.avatar/, 22.badge/, 23.accordion/, 24.progress/, 25.link/, 26.toggle-group/, 27.slider/, 28.calendar/ and 29.command-palette/ (its styled page for now), each a folder with its overview
+        │                        # 10.tooltip/, 11.popover/, 12.dialog/, 13.card/, 14.tag/, 15.toast/, 16.tag-group/, 17.dropdown-menu/, 18.select/, 19.combobox/, 20.tabs/, 21.avatar/, 22.badge/, 23.accordion/, 24.progress/, 25.link/, 26.toggle-group/, 27.slider/, 28.calendar/, 29.command-palette/ and 30.drawer/, each a folder with its overview
         │                        # and its styled, headless and recipe pages
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
@@ -242,7 +242,7 @@ Once the component ships, the page moves to the component's folder as its Recipe
 
 Name each registration after its recipe with `Classes` at the end, like `export const buttonClasses = useButtonRecipe(s)`, and never `button`. Styleframe exports a recipe named `button` as `buttonRecipe` too. The copied Button's file already exports that name, and an app with both fails to build. `new-flow.test.ts` checks each name.
 
-Hamburger Menu and Field Group ship as components with no page in `03.components/` yet. Their recipe pages have an `## Add the component` between At a glance and Usage, with `::add-component` and the copied import in a `::framework-switcher`.
+Hamburger Menu, Field Group and Context Menu ship as components with no page in `03.components/` yet. Their recipe pages have an `## Add the component` between At a glance and Usage, with `::add-component` and the copied import in a `::framework-switcher`.
 
 A short recipe with one part and no extra topics can leave out At a glance, Anatomy and the FAQ. It shows its markup under "Apply its classes".
 

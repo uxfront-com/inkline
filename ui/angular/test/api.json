@@ -4,6 +4,10 @@
       "IAccordionBase",
       "IAccordionItemBase",
       "IAccordionItemBaseHeadingContent",
+      "IAlertBase",
+      "IAlertBaseActions",
+      "IAlertBaseClose",
+      "IAlertBaseDefault",
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
@@ -42,6 +46,7 @@
       "ICommandPaletteBaseCommand",
       "ICommandPaletteBaseIcon",
       "ICommandPaletteControlBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -128,6 +133,9 @@
       "IAccordionDefault",
       "IAccordionItem",
       "IAccordionItemHeadingContent",
+      "IAlert",
+      "IAlertActions",
+      "IAlertDefault",
       "IAvatar",
       "IAvatarIcon",
       "IAvatarImage",
@@ -160,6 +168,8 @@
       "ICommandPalette",
       "ICommandPaletteCommand",
       "ICommandPaletteIcon",
+      "IContextMenu",
+      "IContextMenuDefault",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -289,6 +299,54 @@
         "open"
       ],
       "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "selectors": [
+        "uf-i-alert"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "selectors": [
+        "uf-i-alert-base"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
       "attributes": true
     },
     "IAvatar": {
@@ -889,6 +947,49 @@
         "fieldChange",
         "openChange",
         "run"
+      ],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "selectors": [
+        "uf-i-context-menu"
+      ],
+      "props": [
+        "area",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "selectors": [
+        "uf-i-context-menu-base"
+      ],
+      "props": [
+        "area",
+        "class",
+        "id",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
       ],
       "attributes": true
     },
@@ -2456,6 +2557,31 @@
         "ng-template[ufIAccordionItemHeadingContent]"
       ]
     },
+    "IAlertActions": {
+      "selectors": [
+        "ng-template[ufIAlertActions]"
+      ]
+    },
+    "IAlertBaseActions": {
+      "selectors": [
+        "ng-template[ufIAlertBaseActions]"
+      ]
+    },
+    "IAlertBaseClose": {
+      "selectors": [
+        "ng-template[ufIAlertBaseClose]"
+      ]
+    },
+    "IAlertBaseDefault": {
+      "selectors": [
+        "ng-template[ufIAlertBaseDefault]"
+      ]
+    },
+    "IAlertDefault": {
+      "selectors": [
+        "ng-template[ufIAlertDefault]"
+      ]
+    },
     "IAvatarBaseIcon": {
       "selectors": [
         "ng-template[ufIAvatarBaseIcon]"
@@ -2699,6 +2825,11 @@
     "ICommandPaletteIcon": {
       "selectors": [
         "ng-template[ufICommandPaletteIcon]"
+      ]
+    },
+    "IContextMenuDefault": {
+      "selectors": [
+        "ng-template[ufIContextMenuDefault]"
       ]
     },
     "IDialogActions": {
