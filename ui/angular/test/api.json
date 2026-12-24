@@ -42,6 +42,7 @@
       "ICommandPaletteBaseCommand",
       "ICommandPaletteBaseIcon",
       "ICommandPaletteControlBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -159,6 +160,8 @@
       "ICommandPalette",
       "ICommandPaletteCommand",
       "ICommandPaletteIcon",
+      "IContextMenu",
+      "IContextMenuDefault",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -888,6 +891,49 @@
         "fieldChange",
         "openChange",
         "run"
+      ],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "selectors": [
+        "uf-i-context-menu"
+      ],
+      "props": [
+        "area",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "selectors": [
+        "uf-i-context-menu-base"
+      ],
+      "props": [
+        "area",
+        "class",
+        "id",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "open",
+        "ufClose"
       ],
       "attributes": true
     },
@@ -2649,6 +2695,11 @@
     "ICommandPaletteIcon": {
       "selectors": [
         "ng-template[ufICommandPaletteIcon]"
+      ]
+    },
+    "IContextMenuDefault": {
+      "selectors": [
+        "ng-template[ufIContextMenuDefault]"
       ]
     },
     "IDialogActions": {

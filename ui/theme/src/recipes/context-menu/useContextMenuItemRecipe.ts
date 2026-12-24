@@ -1,4 +1,5 @@
 import { createMenuItemRecipe } from "../dropdown-menu/createMenuRecipe";
+import { contextMenuColorNames, contextMenuColors } from "./contextMenuColors";
 
 /**
  * Context menu item recipe for clickable rows inside a `.context-menu` panel.
@@ -45,21 +46,25 @@ export const useContextMenuItemRecipe = createMenuItemRecipe(
 					paddingLeft: "@2",
 				},
 			},
-			// Destructive rows — error text with a red-tinted hover/focus surface.
-			// Appended last so it overrides the color×variant rules.
-			{
-				match: { destructive: "true" as const },
-				css: {
-					color: "@color.error",
-					"&:hover": { background: "@color.error-100" },
-					"&:focus": { background: "@color.error-100" },
-					"&:active": { background: "@color.error-150" },
-					"&:dark": { color: "@color.error-400" },
-					"&:dark:hover": { background: "@color.error-900" },
-					"&:dark:focus": { background: "@color.error-900" },
-					"&:dark:active": { background: "@color.error-800" },
-				},
-			},
+			// Destructive rows — error text with a red-tinted hover/focus surface, for
+			// the panel's own surface. Appended last so they override the
+			// color×variant rules.
+			...contextMenuColorNames.map((color) => {
+				const [light, dark] = contextMenuColors[color];
+				return {
+					match: { color, destructive: "true" as const },
+					css: {
+						color: `@color.${light.destructive}`,
+						"&:hover": { background: `@color.${light.destructiveHighlighted}` },
+						"&:focus": { background: `@color.${light.destructiveHighlighted}` },
+						"&:active": { background: `@color.${light.destructivePressed}` },
+						"&:dark": { color: `@color.${dark.destructive}` },
+						"&:dark:hover": { background: `@color.${dark.destructiveHighlighted}` },
+						"&:dark:focus": { background: `@color.${dark.destructiveHighlighted}` },
+						"&:dark:active": { background: `@color.${dark.destructivePressed}` },
+					},
+				};
+			}),
 		],
 		defaultVariants: {
 			inset: "false",
