@@ -33,6 +33,8 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IOtpInputBase",
+      "IOtpInputControlBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -88,6 +90,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IOtpInput",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -1039,6 +1042,66 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IOtpInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "color",
+        "disabled",
+        "groupSize",
+        "id",
+        "length",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "blur",
+        "complete",
+        "focus"
+      ],
+      "attributes": true
+    },
+    "IOtpInputBase": {
+      "props": [
+        "length"
+      ],
+      "models": [],
+      "events": [
+        "complete"
+      ],
+      "attributes": true
+    },
+    "IOtpInputControlBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "autocomplete",
+        "characters",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "required"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "blur",
+        "focus"
+      ],
       "attributes": true
     },
     "IPopover": {

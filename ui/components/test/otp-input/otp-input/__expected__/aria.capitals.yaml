@@ -1,0 +1,3 @@
+- text: Recovery code
+- textbox "Recovery code": CB1
+- status: CB1

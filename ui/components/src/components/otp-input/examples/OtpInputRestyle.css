@@ -1,0 +1,9 @@
+/* The restyle example's class. It wins over the recipe's tokens, which are set at zero specificity. A
+   plain stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.restyle-otp-input {
+	--otp-input--cell--width: 2.75rem;
+	--otp-input--cell--height: 3.25rem;
+	--otp-input--cell--radius: 0.75rem;
+	--otp-input--cell--border-color: var(--color--primary);
+	--otp-input--font-size: 1.5rem;
+}
