@@ -42,4 +42,5 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/otp": "/components/otp-input/recipe",
 	"/recipes/pagination": "/components/pagination/recipe",
 	"/recipes/breadcrumb": "/components/breadcrumb/recipe",
+	"/recipes/field-group": "/components/field-group/recipe",
 };
