@@ -318,9 +318,6 @@ const ownDirection = (axis: string, what = CONTROL, pseudo = "") =>
 const physical = (start: string, end: string) =>
 	`(var(--field-group--${start}, 0) * (1 - var(--field-group--rtl)) + var(--field-group--${end}, 0) * var(--field-group--rtl))`;
 
-/** A control's own radius, which its corners are worked out from. */
-const own = (value: string) => ({ "--field-group--radius": value });
-
 /**
  * Logical sides follow the element's own `dir`, and a row follows the group's. The two differ for
  * `https://` with `dir="ltr"`, or a field with `dir="auto"`, in a right-to-left group. So a part
@@ -342,33 +339,32 @@ function useOwnDirection(
 	const small = "var(--border-radius--sm)";
 	const medium = "var(--border-radius--md)";
 	const large = "var(--border-radius--lg)";
-	const badge = (value: string) => own(`var(--badge--radius, ${value})`);
-	const rows: Array<[what: string, declarations: Record<string, string>]> = [
-		[
-			CONTROL,
-			{
-				...own(medium),
-				marginLeft: `calc(${overlap} * (1 - var(--field-group--rtl)))`,
-				marginRight: `calc(${overlap} * var(--field-group--rtl))`,
-				borderTopLeftRadius: left,
-				borderBottomLeftRadius: left,
-				borderTopRightRadius: right,
-				borderBottomRightRadius: right,
-			},
-		],
-		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', own(small)],
-		[':is(.input, .textarea, .button)[data-size="xl"]', own(large)],
+	const badge = (value: string) => `var(--badge--radius, ${value})`;
+	const radii = [
+		[CONTROL, medium],
+		[':is(.input, .textarea):is([data-size="xs"], [data-size="sm"])', small],
+		[':is(.input, .textarea, .button)[data-size="xl"]', large],
 		// These have a variable for it.
-		[".select", own("var(--select--radius)")],
-		['[data-slot="text"]', own(`var(--field-group--text--radius, ${medium})`)],
+		[".select", "var(--select--radius)"],
+		['[data-slot="text"]', `var(--field-group--text--radius, ${medium})`],
 		[".badge", badge(medium)],
 		['.badge[data-size="xs"]', badge(small)],
 		['.badge[data-size="xl"]', badge(large)],
 	];
-	for (const [what, declarations] of rows) {
-		selector(ownDirection(".-horizontal", what), declarations);
-		selector(ownDirection(".-responsive", what), { [WIDE]: declarations });
+	for (const [what, value] of radii) {
+		selector(`.field-group ${what}`, { "--field-group--radius": value });
 	}
+
+	const row = {
+		marginLeft: `calc(${overlap} * (1 - var(--field-group--rtl)))`,
+		marginRight: `calc(${overlap} * var(--field-group--rtl))`,
+		borderTopLeftRadius: left,
+		borderBottomLeftRadius: left,
+		borderTopRightRadius: right,
+		borderBottomRightRadius: right,
+	};
+	selector(ownDirection(".-horizontal"), row);
+	selector(ownDirection(".-responsive"), { [WIDE]: row });
 
 	selector(ownDirection("", SOLID, "::after"), {
 		borderLeftColor: line(`${physical("solid-before", "solid-after")} * var(--field-group--row)`),
