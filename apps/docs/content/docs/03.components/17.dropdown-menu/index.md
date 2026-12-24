@@ -85,6 +85,9 @@ cover:
 | The Dropdown Menu's look on markup that isn't an Inkline component | `useDropdownMenuRecipe()` and the recipes of its parts | The markup and the behavior      | [Recipe](/docs/components/dropdown-menu/recipe)                                                        |
 | The Dropdown Menu's behavior with recipes you've changed           | All three                                              | The recipes' options             | [Use it with `IDropdownMenuBase`](/docs/components/dropdown-menu/recipe#use-it-with-idropdownmenubase) |
 
+For the same actions on a right-click too, add a
+[Context Menu](/docs/components/context-menu), which holds the same items.
+
 Some changes look like they need more than `IDropdownMenu`, and don't, like other
 colors or CSS for one part of your app.
 [Component pieces](/docs/getting-started/component-pieces#when-the-styled-component-is-enough)
