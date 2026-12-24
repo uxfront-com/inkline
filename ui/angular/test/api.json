@@ -4,6 +4,10 @@
       "IAccordionBase",
       "IAccordionItemBase",
       "IAccordionItemBaseHeadingContent",
+      "IAlertBase",
+      "IAlertBaseActions",
+      "IAlertBaseClose",
+      "IAlertBaseDefault",
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
@@ -127,6 +131,9 @@
       "IAccordionDefault",
       "IAccordionItem",
       "IAccordionItemHeadingContent",
+      "IAlert",
+      "IAlertActions",
+      "IAlertDefault",
       "IAvatar",
       "IAvatarIcon",
       "IAvatarImage",
@@ -289,6 +296,54 @@
         "open"
       ],
       "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "selectors": [
+        "uf-i-alert"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "selectors": [
+        "uf-i-alert-base"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [
+        "ufClose"
+      ],
       "attributes": true
     },
     "IAvatar": {
@@ -2416,6 +2471,31 @@
     "IAccordionItemHeadingContent": {
       "selectors": [
         "ng-template[ufIAccordionItemHeadingContent]"
+      ]
+    },
+    "IAlertActions": {
+      "selectors": [
+        "ng-template[ufIAlertActions]"
+      ]
+    },
+    "IAlertBaseActions": {
+      "selectors": [
+        "ng-template[ufIAlertBaseActions]"
+      ]
+    },
+    "IAlertBaseClose": {
+      "selectors": [
+        "ng-template[ufIAlertBaseClose]"
+      ]
+    },
+    "IAlertBaseDefault": {
+      "selectors": [
+        "ng-template[ufIAlertBaseDefault]"
+      ]
+    },
+    "IAlertDefault": {
+      "selectors": [
+        "ng-template[ufIAlertDefault]"
       ]
     },
     "IAvatarBaseIcon": {
