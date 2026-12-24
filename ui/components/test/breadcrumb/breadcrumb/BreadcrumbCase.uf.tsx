@@ -32,7 +32,7 @@ export default function BreadcrumbCase({
 		| "nan";
 	max?: number;
 }) {
-	const emit = defineEmits<{ routed: [type: string, shift: boolean]; pressed: [name: string] }>();
+	const emit = defineEmits<{ routed: [type: string, shift: boolean]; pressed: [size: string] }>();
 	const trail = useTemplateRef<HTMLElement>();
 	const deeper = ref(false);
 	const items = computed(() => {
@@ -78,7 +78,7 @@ export default function BreadcrumbCase({
 						class="page-trail"
 						aria-labelledby="here"
 						items={items.value}
-						onPointerdown={() => emit("pressed", trail.value?.localName ?? "")}
+						onPointerdown={() => emit("pressed", trail.value?.getAttribute("data-size") ?? "")}
 					/>
 				</>
 			) : null}

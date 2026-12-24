@@ -264,7 +264,8 @@ describeTargets("breadcrumb/breadcrumb", () => {
 	it('"breadcrumb/root-element": listeners and refs land on the nav too', interactive, async () => {
 		const view = await mountScenario(BreadcrumbCase, "attributes");
 		await userEvent.click(separators(view)[0]!);
-		await expect.poll(() => view.emitted("pressed")).toEqual([["nav"]]);
+		// The size is on the trail's own root alone, and the ref reads it there.
+		await expect.poll(() => view.emitted("pressed")).toEqual([["md"]]);
 	});
 
 	it(
@@ -397,7 +398,7 @@ describeTargets("breadcrumb/breadcrumb", () => {
 
 	it("opens the collapsed steps in the lines of a trail that wraps, and the button stays put", async () => {
 		const view = await mountScenario(BreadcrumbCase, "collapsed");
-		view.container.style.width = "17rem";
+		view.container.style.width = "12rem";
 		const place = () => [button(view).getBoundingClientRect().left, top(button(view))];
 		const closed = place();
 		expect(closed[1]).toBe(top(links(view)[0]!));
