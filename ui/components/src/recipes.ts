@@ -6,6 +6,7 @@ export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; varia
 export type AlertRecipeProps = { variant?: "outline" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type BreadcrumbRecipeProps = { size?: "sm" | "md" | "lg" };
 export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type CalendarRecipeProps = { size?: "sm" | "md" | "lg"; variant?: "solid" | "outline" | "soft" | "subtle" };
 export type CardRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };

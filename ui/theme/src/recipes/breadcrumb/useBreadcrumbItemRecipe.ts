@@ -3,9 +3,9 @@ import { createUseRecipe } from "@styleframe/theme";
 /**
  * Breadcrumb item recipe for individual breadcrumb links.
  * Supports color (light, dark, neutral), size, active, and disabled axes.
- * The separator is registered via a setup callback as a global selector
- * (`.breadcrumb-item:not(:last-child)::after`). Override the glyph by
- * setting `--breadcrumb--separator-content` on the item or any ancestor.
+ * It's for links of your own. `IBreadcrumb` renders the Link in each step, with
+ * the Link's recipe. The separator is an element of yours with the
+ * `.breadcrumb-separator` class, which `useBreadcrumbRecipe` registers.
  */
 export const useBreadcrumbItemRecipe = createUseRecipe("breadcrumb-item", {
 	base: {

@@ -6,6 +6,7 @@
       "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
+      "IBreadcrumbBase",
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
@@ -70,6 +71,7 @@
       "IAlert",
       "IAvatar",
       "IBadge",
+      "IBreadcrumb",
       "IButton",
       "ICalendar",
       "ICard",
@@ -267,6 +269,36 @@
         "leading",
         "size",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "props": [
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "renderItem",
+        "separator",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "props": [
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "renderItem",
+        "separator",
+        "size"
       ],
       "models": [],
       "events": [],
