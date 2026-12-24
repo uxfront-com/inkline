@@ -1,14 +1,21 @@
 // What the browser leaves out of a menu in a `popover="auto"` element, with no framework in it. The
 // browser opens the menu from a `popovertarget` button, keeps it in the top layer and closes it on
-// `Escape` and on a press outside. This places it, moves focus between its items with the arrow keys,
-// `Home`, `End` and typing, opens it from its trigger with the arrow keys, keeps `aria-expanded` on
-// that trigger, stops an `Escape` it used, and works out why it closed. `IDropdownMenuBase` hands it
-// the menu's element, and its items call `closeFromItem` as they run. Everything else is read from
-// the elements' attributes as it's needed.
+// `Escape` and on a press outside. This places it, opens it from its trigger with the arrow keys, keeps
+// `aria-expanded` on that trigger, and works out why it closed. `list/menu.ts`, which the Context Menu
+// shares, moves focus between its items and closes it as one runs. `IDropdownMenuBase` hands it the
+// menu's element. Everything else is read from the elements' attributes as it's needed.
 import { physicalSide, startPosition } from "../../floating/position";
 import type { Placement } from "../../floating/position";
+import {
+	activeElement,
+	connectItems,
+	focusFirst,
+	isMenuOpen,
+	itemProblems,
+	onKeydown,
+} from "../../list/menu";
+import type { ItemsMenu } from "../../list/menu";
 import { createTypeahead } from "../../list/typeahead";
-import type { Typeahead } from "../../list/typeahead";
 import type { DropdownMenuCloseReason } from "./types.ts";
 
 /** The gap to the trigger when the menu's CSS sets no margin. */
@@ -16,19 +23,13 @@ const DEFAULT_GAP = 4;
 /** The space it keeps from the screen's edge. */
 const EDGE = 16;
 
-/** Its items, in the order people move through them. Separators and group labels aren't items. */
-const ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]';
-/** The items that change and leave the menu open, unless people press `Enter`. */
-const CHECKABLE = '[role="menuitemcheckbox"], [role="menuitemradio"]';
-
 /**
  * The event a radio item sends its group as it's checked, with the item's value as its `detail`. It
  * bubbles, so the group hears it on its own element, since a context can't carry a function.
  */
 export const RADIO_CHECK_EVENT = "dropdown-menu-radio-check";
 
-interface Menu {
-	element: HTMLElement;
+interface Menu extends ItemsMenu {
 	/** The button that opened it, which it's placed beside and gives focus back to. */
 	trigger?: HTMLElement;
 	/** The gap to its trigger, in pixels. */
@@ -46,10 +47,6 @@ interface Menu {
 	reason: DropdownMenuCloseReason | null;
 	/** Whether focus was inside as it closed. */
 	returnFocus: boolean;
-	/** Whether focus is still to move in, and whether it goes to the last item, after `ArrowUp`. */
-	focusPending: boolean;
-	startAtLast: boolean;
-	typeahead: Typeahead;
 	/** Takes the listeners off the menu and its page. */
 	controller: AbortController;
 }
@@ -69,10 +66,9 @@ export function connectMenu(element: HTMLElement): void {
 		gap: DEFAULT_GAP,
 		reason: null,
 		returnFocus: false,
-		focusPending: false,
-		startAtLast: false,
 		typeahead: createTypeahead(),
 		controller,
+		dismiss: (reason) => dismiss(menu, reason),
 	};
 	menus.set(element, menu);
 	const { signal } = controller;
@@ -86,26 +82,7 @@ export function connectMenu(element: HTMLElement): void {
 		(event) => (event.newState === "open" ? opened(menu) : closed(menu)),
 		{ signal },
 	);
-	element.addEventListener("keydown", (event) => onKeydown(menu, event), { signal });
-	// A press on its padding, a separator or a group label keeps focus on the item that has it, so
-	// the keys keep working.
-	element.addEventListener(
-		"mousedown",
-		(event) => {
-			if (!itemOf(element, event.target)) event.preventDefault();
-		},
-		{ signal },
-	);
-	// A mouse moving over an item focuses it, as in a native menu. Touch and a pen don't, since their
-	// pointer only passes over on its way to a tap.
-	element.addEventListener(
-		"pointermove",
-		(event) => {
-			const item = itemOf(element, event.target);
-			if (event.pointerType === "mouse" && item && activeElement(element) !== item) item.focus();
-		},
-		{ signal },
-	);
+	connectItems(menu, signal);
 	// Heard once for the whole page, so a trigger added later opens it with the arrow keys too.
 	element
 		.getRootNode()
@@ -147,11 +124,6 @@ export function disconnectMenu(element: HTMLElement): void {
 	if (!active || active === element.ownerDocument.body) menu.trigger?.focus();
 }
 
-/** Whether the menu is showing, which a `toggle` event says only a task later. */
-export function isMenuOpen(element: HTMLElement): boolean {
-	return element.matches(":popover-open");
-}
-
 /** Opens or closes the menu from your code, which is never a reason to fire `close`. */
 export function setMenuOpen(element: HTMLElement, open: boolean): void {
 	if (open === isMenuOpen(element)) return;
@@ -162,15 +134,6 @@ export function setMenuOpen(element: HTMLElement, open: boolean): void {
 /** Why the menu closed last, or `null` when your code closed it. */
 export function menuCloseReason(element: HTMLElement): DropdownMenuCloseReason | null {
 	return menus.get(element)?.reason ?? null;
-}
-
-/**
- * Closes the menu an item is in, as the item runs: focus goes to the trigger first, then the menu
- * hides, so whatever the item does next, like opening a Dialog, starts from the trigger.
- */
-export function closeFromItem(item: HTMLElement): void {
-	const element = item.closest<HTMLElement>('[role="menu"]');
-	if (element) dismiss(menus.get(element), "select");
 }
 
 /** What's wrong with the menu, for a warning in development. */
@@ -190,18 +153,8 @@ export function menuProblems(element: HTMLElement): Array<string> {
 			"has a trigger with no name: give it text, or a label for one that shows only an icon.",
 		);
 	}
-	for (const item of items(element)) {
-		if (!label(item)) problems.push("has an item with no text: every item needs a visible label.");
-	}
+	problems.push(...itemProblems(element));
 	return problems;
-}
-
-/** What's focused in the element's document, or in its shadow root. */
-function activeElement(element: HTMLElement): HTMLElement | null {
-	const root = element.getRootNode();
-	return "activeElement" in root
-		? ((root as Document | ShadowRoot).activeElement as HTMLElement | null)
-		: (element.ownerDocument.activeElement as HTMLElement | null);
 }
 
 /**
@@ -225,41 +178,12 @@ function triggerOf(element: HTMLElement, target: EventTarget | null): HTMLElemen
 	return button && isTrigger(element, button) ? button : undefined;
 }
 
-function items(element: HTMLElement): Array<HTMLElement> {
-	return Array.from(element.querySelectorAll<HTMLElement>(ITEMS));
-}
-
-function itemOf(element: HTMLElement, target: EventTarget | null): HTMLElement | null {
-	const item = (target as Element | null)?.closest?.<HTMLElement>(ITEMS) ?? null;
-	return item && element.contains(item) ? item : null;
-}
-
-/** An item's label, which typing matches. */
-function label(item: HTMLElement): string {
-	return item.querySelector('[data-slot="label"]')?.textContent?.trim() ?? "";
-}
-
-const disabled = (item: HTMLElement) => item.getAttribute("aria-disabled") === "true";
-
 /**
  * The browser gives a `popovertarget` button its expanded state, but only in the accessibility tree.
  * The Button's expanded style, the Tooltip on it and agents read the attribute.
  */
 function expand(trigger: HTMLElement, open: boolean): void {
 	trigger.setAttribute("aria-expanded", String(open));
-}
-
-function focusItem(menu: Menu, index: number): void {
-	const list = items(menu.element);
-	const item = list[(index + list.length) % list.length];
-	item?.focus();
-}
-
-/** However it opened, focus moves to an item, so the keys work at once. */
-function focusFirst(menu: Menu): void {
-	menu.focusPending = false;
-	focusItem(menu, menu.startAtLast ? -1 : 0);
-	menu.startAtLast = false;
 }
 
 function opening(menu: Menu, event: ToggleEvent): void {
@@ -413,62 +337,4 @@ function onPageKeydown(menu: Menu, event: KeyboardEvent): void {
 	menu.startAtLast = event.key === "ArrowUp";
 	// `source` is the trigger, as for a click.
 	menu.element.showPopover({ source: trigger });
-}
-
-// APG's keys for a menu. Focus moves between the items themselves, so each one is read as it's
-// reached, in browse mode and focus mode alike.
-function onKeydown(menu: Menu, event: KeyboardEvent): void {
-	const { element, trigger } = menu;
-	if (event.defaultPrevented || event.isComposing || !isMenuOpen(element)) return;
-	// `toggle` comes a task after the menu shows, and a key pressed right after the one that opened it
-	// can reach the trigger before focus has moved in. Focus moves in first, so the key acts on the item.
-	if (menu.focusPending && event.target === trigger) focusFirst(menu);
-	const { key } = event;
-	const list = items(element);
-	const active = activeElement(element);
-	const onTrigger = active === trigger;
-	const index = list.indexOf(active as HTMLElement);
-	if (key === "Escape") {
-		// It goes no further, so a Dialog around the menu stays open.
-		event.preventDefault();
-		event.stopPropagation();
-		dismiss(menu, "escape");
-	} else if (key === "Tab") {
-		// Not canceled, so `Tab` goes on from the trigger, which comes right before the menu, and
-		// `Shift+Tab` lands on the trigger itself.
-		if (event.shiftKey && !onTrigger) event.preventDefault();
-		dismiss(menu, "tab");
-	} else if (onTrigger) {
-		if (key === "ArrowDown" || key === "ArrowUp") {
-			event.preventDefault();
-			focusItem(menu, key === "ArrowUp" ? -1 : 0);
-		}
-	} else if (key === "ArrowDown" || key === "ArrowUp") {
-		event.preventDefault();
-		// They wrap, from the last item to the first and back.
-		focusItem(menu, index + (key === "ArrowDown" ? 1 : -1));
-	} else if (key === "Home" || key === "End") {
-		event.preventDefault();
-		focusItem(menu, key === "Home" ? 0 : -1);
-	} else if (key === "Enter" && list[index]?.matches(CHECKABLE)) {
-		// `Enter` runs a checkbox or radio item and closes the menu, where `Space` and a click keep it
-		// open, so people can change several.
-		event.preventDefault();
-		const item = list[index];
-		if (!item || event.repeat || disabled(item)) return;
-		dismiss(menu, "select");
-		item.click();
-	} else if (
-		key.length === 1 &&
-		(key !== " " || menu.typeahead.typing()) &&
-		!event.ctrlKey &&
-		!event.metaKey &&
-		!event.altKey
-	) {
-		// Disabled items stay in reach, as APG asks, so people learn they're there. Keys pressed with
-		// a modifier are shortcuts, which go on to the page.
-		event.preventDefault();
-		const found = menu.typeahead.find(key, list.map(label), index);
-		if (found !== undefined) focusItem(menu, found);
-	}
 }

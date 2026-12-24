@@ -3,6 +3,7 @@
 
 export type AccordionItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
+export type AlertRecipeProps = { variant?: "outline" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ButtonRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
@@ -13,6 +14,7 @@ export type CheckboxGroupRecipeProps = { orientation?: "vertical" | "horizontal"
 export type CheckboxRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ComboboxRecipeProps = Record<string, never>;
 export type CommandPaletteRecipeProps = Record<string, never>;
+export type ContextMenuRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type DialogRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; fullscreen?: "true" | "false" | boolean };
 export type DrawerRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; side?: "left" | "right" | "top" | "bottom" | "start" | "end" };
 export type DropdownMenuItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };

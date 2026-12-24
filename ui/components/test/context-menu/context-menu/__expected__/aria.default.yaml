@@ -1,0 +1,22 @@
+- button "Before"
+- list:
+  - listitem:
+    - text: The report
+    - link "report":
+      - /url: "#followed"
+    - button "More actions for report"
+  - listitem:
+    - text: The photo
+    - link "photo":
+      - /url: "#followed"
+    - button "More actions for photo"
+  - listitem:
+    - button "Folder"
+    - text: modified yesterday
+  - listitem: Nothing to focus
+  - listitem:
+    - textbox "Name"
+    - checkbox "Pick"
+  - listitem
+  - listitem: Not a thing
+- button "After"
