@@ -11,6 +11,7 @@ export * from "./checkbox";
 export * from "./chip";
 export * from "./color-picker";
 export * from "./combobox";
+export * from "./command-palette";
 export * from "./context-menu";
 export * from "./dialog";
 export * from "./dismiss";
