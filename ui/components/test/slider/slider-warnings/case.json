@@ -1,0 +1,31 @@
+{
+	"description": "The styled Slider set up wrong, which warns in development: a nameless range, or a scale that can't work.",
+	"main": "../../../src/components/slider/styled/ISlider.uf.tsx",
+	"ssr": {
+		"nameless-range": {
+			"props": {
+				"range": true
+			}
+		},
+		"bounds": {
+			"props": {
+				"ariaLabel": "Volume",
+				"min": 10,
+				"max": 10
+			}
+		},
+		"step": {
+			"props": {
+				"ariaLabel": "Volume",
+				"step": 0
+			}
+		},
+		"gap": {
+			"props": {
+				"ariaLabel": "Volume",
+				"range": true,
+				"minGap": 500
+			}
+		}
+	}
+}

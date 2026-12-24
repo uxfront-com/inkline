@@ -1,0 +1,8 @@
+- button "Open"
+- dialog "Share project":
+  - heading "Share project" [level=2]
+  - button "Close"
+  - paragraph: Anyone with the link can read it.
+  - textbox "Link"
+  - button "Copy link"
+  - status

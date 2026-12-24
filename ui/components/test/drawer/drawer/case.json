@@ -1,0 +1,10 @@
+{
+	"description": "The styled drawer: its markup, the edge it's on, a small screen, opening and closing, focus in and back out, and everything that asks it to close.",
+	"ssr": {
+		"default": { "props": {} },
+		"bare": { "props": { "scenario": "bare" } },
+		"options": {
+			"props": { "side": "start", "size": "lg", "color": "dark", "variant": "soft" }
+		}
+	}
+}

@@ -1,0 +1,7 @@
+.roomy-palette {
+	--command-palette--gap: 0.75rem;
+	--command-palette--control--height: 3rem;
+	--command-palette--option--min-height: 3rem;
+	--command-palette--option--radius: 0.5rem;
+	--command-palette--option--active--outline-width: 3px;
+}

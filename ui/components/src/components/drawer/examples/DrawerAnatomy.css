@@ -1,0 +1,20 @@
+/* The anatomy's own classes. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. `contain` makes the stand-in screen what a fixed panel is placed in, so the recipe
+   puts the drawer at its end, as on a real one. */
+.drawer-anatomy {
+	--drawer-anatomy--panel: min(28rem, 100% - 3rem);
+	contain: layout;
+}
+
+/* A closed drawer is hidden outside its edge, and nothing opens this one, so it's shown here. */
+.drawer-anatomy dialog.drawer[data-side="end"][data-size="lg"] {
+	--drawer--width: var(--drawer-anatomy--panel);
+	display: flex;
+	inset-inline-end: 0;
+	transition: none;
+}
+
+/* A marker beside the panel, whose line ends 1rem inside it. */
+.drawer-anatomy-beside {
+	inset-inline-end: calc(var(--drawer-anatomy--panel) - 1rem);
+}
