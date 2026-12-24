@@ -1,0 +1,16 @@
+{
+	"description": "The headless skeleton: its three shapes, its lines, the counts of lines that aren't whole, and attributes of the page's own.",
+	"ssr": {
+		"line": { "props": {} },
+		"lines": { "props": { "lines": 3 } },
+		"circle": { "props": { "shape": "circle", "lines": 3 } },
+		"block": { "props": { "shape": "block", "lines": 3 } },
+		"zero": { "props": { "lines": 0 } },
+		"negative": { "props": { "lines": -1 } },
+		"half": { "props": { "lines": 0.5 } },
+		"fraction": { "props": { "lines": 2.7 } },
+		"not-a-number": { "props": { "scenario": "not-a-number" } },
+		"endless": { "props": { "scenario": "endless" } },
+		"attributes": { "props": { "scenario": "attributes" } }
+	}
+}

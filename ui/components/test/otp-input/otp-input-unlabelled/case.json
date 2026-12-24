@@ -1,0 +1,10 @@
+{
+	"description": "The styled OTP Input with nothing to name it, which warns in development.",
+	"main": "../../../src/components/otp-input/styled/IOtpInput.uf.tsx",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	},
+	"axe": ["label"]
+}

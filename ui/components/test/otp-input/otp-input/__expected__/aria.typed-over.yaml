@@ -1,0 +1,6 @@
+- text: Security code
+- textbox "Security code": "129456"
+- paragraph: Check the message we sent.
+- status: "129456"
+- button "Set a code"
+- button "Clear"
