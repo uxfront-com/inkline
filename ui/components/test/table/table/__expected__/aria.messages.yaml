@@ -1,0 +1,26 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "No one's on the team yet":
+        - cell "No one's on the team yet"
+- region "Late team":
+  - table "Late team":
+    - caption: Late team
+    - rowgroup:
+      - row "Name Role Amount":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Amount"
+    - rowgroup:
+      - row "Couldn't load the team. Try again":
+        - cell "Couldn't load the team. Try again":
+          - text: Couldn't load the team.
+          - button "Try again"
+- button "Pick Grace"
+- button "Sort Z to A"
