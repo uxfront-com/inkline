@@ -147,7 +147,8 @@ export const useDatePickerRecipe = createUseRecipe(
 		selector(`${field}.-dark > [data-slot="control"]`, { colorScheme: "dark" });
 		// The native date field, before the script, is as tall as the text field that takes its place.
 		selector(`${control}::-webkit-date-and-time-value`, { textAlign: "start" });
-		selector(`${control}::-webkit-datetime-edit`, { paddingBlock: "0" });
+		// On a touch screen, its 16px text needs a shorter line to fit the 24px of `xs`.
+		selector(`${control}::-webkit-datetime-edit`, { paddingBlock: "0", lineHeight: "1.25" });
 		selector(`${control}::-webkit-calendar-picker-indicator`, {
 			marginBlock: "0",
 			marginInlineEnd: "0",

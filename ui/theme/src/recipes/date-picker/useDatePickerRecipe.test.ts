@@ -59,6 +59,13 @@ describe("useDatePickerRecipe", () => {
 		}
 	});
 
+	// At `xs` on a touch screen, a line of `normal` made the browser's date field 2px taller.
+	it("date-picker/stable-size keeps the browser's date field as tall as the text one", () => {
+		const { css } = render();
+		const rule = blocks(css, `${FIELD} > [data-slot="control"]::-webkit-datetime-edit`);
+		expect(rule).toContain("line-height: 1.25;");
+	});
+
 	it("date-picker/target-size makes an input and the button as tall as the field", () => {
 		const { css } = render();
 		for (const slot of ["control", "toggle"]) {
