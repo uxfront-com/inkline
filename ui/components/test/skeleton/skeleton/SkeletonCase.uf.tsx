@@ -1,7 +1,8 @@
-// A harness parent for the styled skeleton, in a box 200px wide. `plain` passes both props on. `sized`
-// has a circle and a block with the classes of the page's own that the test defines. `directions` has
-// three lines in a right-to-left part of the page. `swap` shows a skeleton or its text at two font
-// sizes, above a paragraph that shouldn't move.
+// A harness parent for the styled skeleton, in a box 200px wide. `plain` passes both props on. `filled`
+// has a block with no class, in a container 90px tall. `sized` has a circle and a block with the
+// classes of the page's own that the test defines. `directions` has three lines in a right-to-left
+// part of the page. `swap` shows a skeleton or its text at two font sizes, above a paragraph that
+// shouldn't move.
 import ISkeleton from "../../../src/components/skeleton/styled/ISkeleton.uf.tsx";
 
 export default function SkeletonCase({
@@ -10,7 +11,7 @@ export default function SkeletonCase({
 	lines,
 	loading = true,
 }: {
-	scenario?: "plain" | "sized" | "directions" | "swap";
+	scenario?: "plain" | "filled" | "sized" | "directions" | "swap";
 	shape?: "text" | "circle" | "block";
 	lines?: number;
 	loading?: boolean;
@@ -18,6 +19,11 @@ export default function SkeletonCase({
 	return (
 		<div style="width: 200px">
 			{scenario === "plain" ? <ISkeleton shape={shape} lines={lines} /> : null}
+			{scenario === "filled" ? (
+				<div style="height: 90px">
+					<ISkeleton shape="block" />
+				</div>
+			) : null}
 			{scenario === "sized" ? (
 				<div>
 					<ISkeleton shape="circle" class="page-avatar" />

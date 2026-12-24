@@ -43,6 +43,7 @@ describeTargets("skeleton/skeleton", () => {
 			["lines", 1],
 			["circle", 1],
 			["block", 1],
+			["filled", 1],
 			["sized", 2],
 			["directions", 1],
 			["swap", 2],
@@ -103,6 +104,11 @@ describeTargets("skeleton/skeleton", () => {
 		const last = box(lines(view).at(-1)!);
 		expect(last.width).toBeCloseTo(120, 0);
 		expect(last.right).toBeCloseTo(box(skeleton(view)).right, 0);
+	});
+
+	it("skeleton/block-fills: a block with no class is as wide and as tall as its container", async () => {
+		const view = await mountScenario(SkeletonCase, "filled");
+		expect([box(skeleton(view)).width, box(skeleton(view)).height]).toEqual([200, 90]);
 	});
 
 	it("skeleton/sized-by-class: a class of the page's own sets the size of a circle or a block", async () => {
