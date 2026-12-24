@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"shape\":\"circle\",\"lines\":2}",
+      "dom": [
+        "<div>",
+        "  <span aria-hidden=\"true\" data-shape=\"circle\"></span>",
+        "</div>"
+      ],
+      "aria": [],
+      "events": {}
+    }
+  ]
+}
