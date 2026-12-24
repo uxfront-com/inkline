@@ -16,6 +16,10 @@ type Item = ComponentType<{
 	heading?: string;
 	open?: boolean;
 	onOpenChange?: (value: boolean) => void;
+	ariaLabel?: string;
+	value?: string;
+	onValueChange?: (value: string) => void;
+	onComplete?: (code: string) => void;
 }>;
 
 // The package's build, loaded by its file path, so each component takes
@@ -83,4 +87,26 @@ describe.each(items)("%s", (_name, Item) => {
 			expect(onOpenChange.mock.calls).toEqual([[!before]]);
 		},
 	);
+});
+
+describe("IOtpInput", () => {
+	const [, OtpInput] = exported(styled, "IOtpInput");
+
+	it("otp-input/works-without-script keeps a code people put in before the script loaded, cleans it and tells the app", async () => {
+		const onValueChange = vi.fn();
+		const onComplete = vi.fn();
+		const props = { ariaLabel: "Security code", value: "", onValueChange, onComplete };
+		container.innerHTML = renderToString(createElement(OtpInput, props));
+		const input = container.querySelector("input")!;
+		input.value = "123 456";
+
+		await act(async () => {
+			root = hydrateRoot(container, createElement(OtpInput, props));
+		});
+
+		expect(container.querySelector("input")).toBe(input);
+		expect(onValueChange.mock.calls.at(-1)).toEqual(["123456"]);
+		// The browser may have put back a code they've used, so it isn't a new one.
+		expect(onComplete).not.toHaveBeenCalled();
+	});
 });

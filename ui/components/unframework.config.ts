@@ -110,7 +110,8 @@ export default defineConfig({
 	// Arabic text, like the Button's languages example, falls back to SF Arabic on macOS, and DejaVu
 	// Sans has Arabic letters on Linux. Chinese text, like the Avatar's initials, falls back to PingFang
 	// on macOS, which Chromium also names in Chinese, and on Linux to one of the fonts Playwright
-	// installs with Chromium.
+	// installs with Chromium. An OTP Input's code is in the system's monospace font: Menlo on macOS, and
+	// Liberation Mono or DejaVu Sans Mono on Linux.
 	liveFonts: [
 		".SF NS",
 		".SF Arabic",
@@ -121,5 +122,8 @@ export default defineConfig({
 		"WenQuanYi Zen Hei",
 		"IPAGothic",
 		"Unifont",
+		"Menlo",
+		"Liberation Mono",
+		"DejaVu Sans Mono",
 	],
 });
