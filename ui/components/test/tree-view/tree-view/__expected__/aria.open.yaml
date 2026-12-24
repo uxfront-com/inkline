@@ -1,0 +1,9 @@
+- tree "Files":
+  - treeitem "Documents" [expanded] [level=1]
+  - treeitem "Work" [expanded] [level=2]
+  - treeitem "Plan.md" [level=3] [selected]
+  - treeitem "Budget.csv" [level=3]
+  - treeitem "CV.pdf" [level=2]
+  - treeitem "Photos" [level=1]
+  - treeitem "Readme" [level=1]
+- button "Outside"
