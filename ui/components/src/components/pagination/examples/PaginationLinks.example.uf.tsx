@@ -24,13 +24,16 @@ export default function PaginationLinks() {
 		});
 	});
 
+	// Without the `<div>`, Qwik would put a hidden `<script>` beside the row.
 	return (
-		<IPagination
-			ref={nav}
-			pages={10}
-			href="#orders-page-{page}"
-			label="Orders"
-			v-model:page={page.value}
-		/>
+		<div>
+			<IPagination
+				ref={nav}
+				pages={10}
+				href="#orders-page-{page}"
+				label="Orders"
+				v-model:page={page.value}
+			/>
+		</div>
 	);
 }
