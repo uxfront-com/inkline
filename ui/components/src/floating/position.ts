@@ -15,6 +15,14 @@ export type Placement = "top" | "bottom" | "start" | "end";
 /** The side it's really on, once the direction and any flip are settled. */
 export type Side = "top" | "bottom" | "left" | "right";
 
+/** A place to put an overlay beside that isn't an element's own box, like the point people pressed. */
+export interface PointReference {
+	/** The element the place is on. It gives the direction, and the overlay follows it as it scrolls. */
+	contextElement: Element;
+	/** Where the place is now, in the viewport. A point has no width and no height. */
+	getBoundingClientRect: () => DOMRect;
+}
+
 export interface PositionOptions {
 	placement: Placement;
 	/** The gap between the reference and the floating element, in pixels. 0 by default. */
@@ -39,6 +47,12 @@ export interface PositionOptions {
 	 * field, and never wider than the viewport allows. Off by default.
 	 */
 	matchWidth?: boolean;
+	/**
+	 * Lets it cover its reference, for a menu at the point people pressed. It flips its corner over
+	 * the point, on either axis, where only that side has room, and slides back into view on both axes
+	 * where neither has. Off by default, and not for use with `fitHeight`.
+	 */
+	cover?: boolean;
 }
 
 const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
@@ -106,10 +120,10 @@ async function keepScroll(element: HTMLElement, change: () => Promise<void>): Pr
 }
 
 /**
- * Places `floating` beside `reference` and keeps it there as the page scrolls, resizes or shifts. It
- * flips to the opposite side when its own has no room, or to another one when neither has, and slides
- * along that side to stay inside the viewport. It's never wider than the viewport either, and with
- * `fitHeight` never taller than the room it has.
+ * Places `floating` beside `reference`, an element or a point on one, and keeps it there as the page
+ * scrolls, resizes or shifts. It flips to the opposite side when its own has no room, or to another
+ * one when neither has, and slides along that side to stay inside the viewport. It's never wider than
+ * the viewport either, and with `fitHeight` never taller than the room it has.
  *
  * Call it once `floating` is shown, since a hidden element has no size, and `floating` has to be
  * `position: fixed`, as an element with `popover` is. It writes `left`, `top` and `data-side`, the
@@ -120,7 +134,7 @@ async function keepScroll(element: HTMLElement, change: () => Promise<void>): Pr
  * Returns the function that stops it. Where it put the element stays, so a closing one doesn't jump.
  */
 export function startPosition(
-	reference: Element,
+	reference: Element | PointReference,
 	floating: HTMLElement,
 	{
 		placement,
@@ -130,9 +144,11 @@ export function startPosition(
 		fitHeight = false,
 		align,
 		matchWidth = false,
+		cover = false,
 	}: PositionOptions,
 ): () => void {
-	const direction = getComputedStyle(reference).direction;
+	const context = "contextElement" in reference ? reference.contextElement : reference;
+	const direction = getComputedStyle(context).direction;
 	const side = physicalSide(placement, direction);
 	// Floating UI reads `start` in the floating element's direction, and the reference's is the one
 	// that counts.
@@ -200,13 +216,17 @@ export function startPosition(
 				// neither of the two sides has room, like `start` on a phone, it goes above or below.
 				fitHeight
 					? fitSide(side, alignment, gap, padding)
-					: flip({
-							padding,
-							crossAxis: false,
-							fallbackAxisSideDirection: "start",
-							flipAlignment: false,
-						}),
-				shift({ padding }),
+					: flip(
+							cover
+								? { padding }
+								: {
+										padding,
+										crossAxis: false,
+										fallbackAxisSideDirection: "start",
+										flipAlignment: false,
+									},
+						),
+				shift({ padding, crossAxis: cover }),
 				fitHeight && fit,
 				pointer && arrow({ element: pointer, padding: corner }),
 			],
@@ -240,7 +260,7 @@ export function startPosition(
 				frame = requestAnimationFrame(request);
 			})
 		: undefined;
-	resized?.observe(reference);
+	resized?.observe(context);
 	resized?.observe(floating);
 	return () => {
 		stopped = true;

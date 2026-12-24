@@ -1,6 +1,6 @@
 # Inkline
 
-A UI library in seven frameworks. Each component is written once as a `.uf.tsx` file in `ui/components`, and [Unframework](https://unframework.dev) compiles it to idiomatic React, Vue 3, Svelte 5, Solid, Angular, Qwik and Astro, styled with Styleframe. Its component families today are accordion, avatar, badge, breadcrumb, button, calendar, card, checkbox, combobox, command-palette, dialog, drawer, dropdown-menu, field, field-group, hamburger-menu, input, link, popover, progress, radio, select, slider, spinner, switch, tabs, tag, tag-group, textarea, toast, toggle-group and tooltip. The recipes they use live in `@inkline/theme`, and the website runs on the Open Components site shell, built from the `@uxfront/*` packages.
+A UI library in seven frameworks. Each component is written once as a `.uf.tsx` file in `ui/components`, and [Unframework](https://unframework.dev) compiles it to idiomatic React, Vue 3, Svelte 5, Solid, Angular, Qwik and Astro, styled with Styleframe. Its component families today are accordion, avatar, badge, breadcrumb, button, calendar, card, checkbox, combobox, command-palette, context-menu, dialog, drawer, dropdown-menu, field, field-group, hamburger-menu, input, link, popover, progress, radio, select, slider, spinner, switch, tabs, tag, tag-group, textarea, toast, toggle-group and tooltip. The recipes they use live in `@inkline/theme`, and the website runs on the Open Components site shell, built from the `@uxfront/*` packages.
 
 Inkline is one project of several in the [UXFront vision](https://raw.githubusercontent.com/uxfront-com/.github/main/VISION.md): Unframework compiles the components, Styleframe styles them, and the components aim at the Open Components standard. Read the vision before you plan, build or write docs, since it says which project owns each rule, recipe and example.
 
@@ -29,7 +29,7 @@ Outside the workspace:
 - `.github/`: the CI, release and Lighthouse workflows, the issue and PR templates, and the community health files.
 - `.old/`: the archived v0 codebase, with its own `CLAUDE.md`, `.github` and ESLint config. It's kept for reference only.
 
-At runtime, the framework packages depend only on `@styleframe/runtime`, their framework and, on all but Astro, `@floating-ui/dom`, which places the Combobox's panel, the Dropdown Menu, the Popover, the Select's panel and the Tooltip. How a `.uf.tsx` component becomes seven packages is in [docs/architecture.md](./docs/architecture.md).
+At runtime, the framework packages depend only on `@styleframe/runtime`, their framework and, on all but Astro, `@floating-ui/dom`, which places the Combobox's panel, the Context Menu, the Dropdown Menu, the Popover, the Select's panel and the Tooltip. How a `.uf.tsx` component becomes seven packages is in [docs/architecture.md](./docs/architecture.md).
 
 ## Commands
 
