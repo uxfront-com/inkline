@@ -1,0 +1,17 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Select all rows Name Role Amount":
+        - cell "Select all rows":
+          - checkbox "Select all rows"
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+        - columnheader "Amount":
+          - button "Amount"
+    - rowgroup:
+      - row "Loading":
+        - cell "Loading"
+- button "Pick Grace"
+- button "Sort Z to A"
