@@ -159,6 +159,12 @@ overrides:
   # uses jest-dom, so its optional peer stays uninstalled, as in Unframework's own workspace.
   "vite-plugin-solid>@testing-library/jest-dom": "-"
   "@nuxt/vite-builder>vite": "^8.3.2"
+patchedDependencies:
+  # Vitest's browser pool keeps a finished project's browser and pages open until the run ends, so
+  # `test:targets` and `visual` hold a Chromium for each of the seven targets. This is Unframework's
+  # own patch, which closes each one when its tests are done (Unframework's ADR-0135). Drop it once
+  # Vitest or Unframework's published tools do that themselves.
+  vitest@5.1.2: patches/vitest@5.1.2.patch
 peerDependencyRules:
   allowAny:
     - vite
