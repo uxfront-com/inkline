@@ -1,0 +1,8 @@
+{
+	"description": "What the Pagination's row shows, on numbers the spec gives it.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}
