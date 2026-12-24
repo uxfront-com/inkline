@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { LANDING_FRAMEWORKS } from "../app/data/frameworks.ts";
 import { MOVED_PAGES } from "../app/data/moved-pages.ts";
+import { closesFence, opensFence, readBlock } from "../server/lib/raw.ts";
 
 /**
  * Checks the static site `nuxt generate` wrote to `.output/public`.
@@ -15,6 +16,8 @@ import { MOVED_PAGES } from "../app/data/moved-pages.ts";
  * the artifact that job just produced.
  */
 const output = fileURLToPath(new URL("../.output/public", import.meta.url));
+
+const content = fileURLToPath(new URL("../content/docs", import.meta.url));
 
 const SITE_URL = "https://inkline.io";
 
@@ -109,6 +112,54 @@ const metaContent = (html: string, attribute: "name" | "property", key: string) 
 		.map((tag) => tag.match(/content="([^"]*)"/)?.[1]);
 
 const isNoindex = (html: string) => /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html);
+
+const SWITCHER = /^:{2,}framework-switcher(?:[\s{]|$)/;
+
+/**
+ * The frameworks a page's markdown covers: those that every
+ * `::framework-switcher` on it has a slot for, and all of them without one. The
+ * other copies are noindex, and stay out of the sitemap.
+ */
+function coveredFrameworks(markdown: string): Array<string> {
+	const lines = markdown.split(/\r?\n/);
+	const switchers: Array<Map<string, Array<string>>> = [];
+	let fence: string | undefined;
+	for (const [index, line] of lines.entries()) {
+		if (fence) {
+			if (closesFence(line, fence)) {
+				fence = undefined;
+			}
+			continue;
+		}
+		fence = opensFence(line);
+		if (!fence && SWITCHER.test(line)) {
+			switchers.push(readBlock(lines, index).slots);
+		}
+	}
+	return FRAMEWORKS.filter((framework) => switchers.every((slots) => slots.has(framework)));
+}
+
+/** Every page in `content/docs`: its file, its path without a framework, and what it covers. */
+const contentPages = () =>
+	[...walk(content)]
+		.filter((file) => file.endsWith(".md"))
+		.map((file) => {
+			const source = relative(content, file).split(sep).join("/");
+			return {
+				source,
+				path: `/${source}`.replaceAll(/\/\d+\./g, "/").replace(/(?:\/index)?\.md$/, ""),
+				covers: coveredFrameworks(readFileSync(file, "utf8")),
+			};
+		});
+
+/** Every URL the sitemap should list, from the content files and never from the built site. */
+const sourceUrls = () => [
+	"/",
+	...FRAMEWORKS.map((framework) => `/${framework}`),
+	...contentPages().flatMap(({ path, covers }) =>
+		covers.map((framework) => `/docs/${framework}${path}`),
+	),
+];
 
 describe("the generated site", () => {
 	it.each(files)("has %s", (file) => {
@@ -386,17 +437,22 @@ describe("the sitemap", () => {
 				.map((file) => `/${file.replace(/\.html$/, "")}`),
 		];
 		expect([...locs].sort()).toEqual(expected.sort());
-		// `/`, the seven landing pages, the 127 Getting started and Components pages
-		// under each of the seven frameworks, with the Button's, the Switch's, the
-		// Checkbox's, the Textarea's, the Radio Group's, the Input's, the Checkbox
-		// Group's, the Spinner's, the Field's, the Tooltip's, the Popover's, the
-		// Dialog's, the Card's, the Tag's, the Toast's, the Tag Group's, the Dropdown
-		// Menu's, the Select's, the Combobox's, the Tabs', the Avatar's, the Badge's, the
-		// Accordion's, the Progress's, the Link's, the Toggle Group's, the Slider's, the
-		// Calendar's, the Command Palette's and the Drawer's four among them, and the 19 recipe
-		// pages: the index and Chat Message under all seven, and the 17 with Vue and React
-		// examples only under those two, since the other copies are noindex.
-		expect(locs).toHaveLength(945);
+
+		// A page missing from both the built site and the sitemap passes the check
+		// above, so the content files have the last word.
+		expect([...locs].sort()).toEqual(sourceUrls().sort());
+	});
+
+	// A forgotten slot takes a page's copy out of the sitemap and out of
+	// sourceUrls() alike, so the slots are held to the rule on their own. Only a
+	// recipe page may stop at React and Vue.
+	it("covers all seven frameworks on every page, or React and Vue on a recipe page", () => {
+		const partial = contentPages().filter(
+			({ source, covers }) =>
+				covers.length < FRAMEWORKS.length &&
+				!(source.startsWith("04.recipes/") && covers.join() === "react,vue"),
+		);
+		expect(partial).toEqual([]);
 	});
 
 	// Each `<url>` is dated by the last commit that changed its source, or the
@@ -405,7 +461,7 @@ describe("the sitemap", () => {
 		const urls = [...read("sitemap.xml").matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
 			(match) => match[1]!,
 		);
-		expect(urls).toHaveLength(945);
+		expect(urls).toHaveLength(sourceUrls().length);
 		for (const url of urls) {
 			expect(url.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		}
