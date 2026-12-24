@@ -79,12 +79,11 @@ const PARTS = new Set([
 	"dropdown-menu-separator",
 ]);
 const ownItems = items.filter((item) => !PARTS.has(item));
-// An item whose page has another name: the Toaster is added on the Toast's page, and the OTP Input on
-// its recipe's, which is named for the row and the cell.
+// An item whose page has another name: the Toaster is added on the Toast's page, and the Date
+// Picker on the recipe page of its field, Input Date.
 const PAGE_NAMES: Record<string, string> = {
-	alert: "callout",
+	"date-picker": "input-date",
 	toaster: "toast",
-	"otp-input": "otp",
 };
 
 /** The page a component is added on: its styled page, or its recipe page when it has no other. */

@@ -136,7 +136,7 @@ describe("useInputDateRecipe", () => {
 			const s = createInstance();
 			const recipe = useInputDateRecipe(s);
 
-			expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
+			expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 		});
 
 		it("should have invalid boolean variants", () => {

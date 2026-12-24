@@ -17,6 +17,7 @@
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
       "IContextMenuBase",
+      "IDatePickerBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -82,6 +83,7 @@
       "ICombobox",
       "ICommandPalette",
       "IContextMenu",
+      "IDatePicker",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -687,6 +689,73 @@
         "close",
         "open"
       ],
+      "attributes": true
+    },
+    "IDatePicker": {
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "color",
+        "disabled",
+        "firstDay",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "range",
+        "readonly",
+        "required",
+        "size",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDatePickerBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "classes",
+        "disabled",
+        "firstDay",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "range",
+        "readonly",
+        "required",
+        "size",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "picked",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "IDialog": {

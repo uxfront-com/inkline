@@ -17,6 +17,7 @@
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
       "IContextMenuBase",
+      "IDatePickerBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -82,6 +83,7 @@
       "ICombobox",
       "ICommandPalette",
       "IContextMenu",
+      "IDatePicker",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -870,6 +872,89 @@
       "events": [
         "onClose$",
         "onOpen$"
+      ],
+      "attributes": true
+    },
+    "IDatePicker": {
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "firstDay",
+        "form",
+        "icon$",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "range",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "today",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IDatePickerBase": {
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "classes",
+        "disabled",
+        "firstDay",
+        "form",
+        "icon$",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "popup$",
+        "range",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "today",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "picked",
+        "value"
+      ],
+      "events": [
+        "onMonthChange$",
+        "onPickedChange$",
+        "onValueChange$"
       ],
       "attributes": true
     },

@@ -50,6 +50,9 @@
       "ICommandPaletteBaseIcon",
       "ICommandPaletteControlBase",
       "IContextMenuBase",
+      "IDatePickerBase",
+      "IDatePickerBaseIcon",
+      "IDatePickerBasePopup",
       "IDialogBase",
       "IDialogBaseActions",
       "IDialogBaseClose",
@@ -189,6 +192,8 @@
       "ICommandPaletteIcon",
       "IContextMenu",
       "IContextMenuDefault",
+      "IDatePicker",
+      "IDatePickerIcon",
       "IDialog",
       "IDialogActions",
       "IDialogDefault",
@@ -1060,6 +1065,89 @@
         "open",
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IDatePicker": {
+      "selectors": [
+        "uf-i-date-picker"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "firstDay",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "range",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IDatePickerBase": {
+      "selectors": [
+        "uf-i-date-picker-base"
+      ],
+      "props": [
+        "acrossUnavailable",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "caption",
+        "class",
+        "classes",
+        "disabled",
+        "firstDay",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "months",
+        "name",
+        "range",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "today",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "month",
+        "picked",
+        "value"
+      ],
+      "events": [],
       "attributes": true
     },
     "IDialog": {
@@ -3196,6 +3284,21 @@
     "IContextMenuDefault": {
       "selectors": [
         "ng-template[ufIContextMenuDefault]"
+      ]
+    },
+    "IDatePickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufIDatePickerBaseIcon]"
+      ]
+    },
+    "IDatePickerBasePopup": {
+      "selectors": [
+        "ng-template[ufIDatePickerBasePopup]"
+      ]
+    },
+    "IDatePickerIcon": {
+      "selectors": [
+        "ng-template[ufIDatePickerIcon]"
       ]
     },
     "IDialogActions": {

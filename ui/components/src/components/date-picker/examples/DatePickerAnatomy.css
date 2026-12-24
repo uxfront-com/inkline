@@ -1,0 +1,16 @@
+/* The same size with every pointer, since the diagram's markers are measured from it. */
+.date-picker-anatomy {
+	--date-picker--height: 2.5rem;
+}
+/* Where the Date Picker stacks a range's two ends, the separator is gone and the message is lower. */
+.date-picker-anatomy-stage {
+	container-type: inline-size;
+}
+@container (max-width: 24em) {
+	.date-picker-anatomy ~ [data-anatomy="3"] {
+		display: none;
+	}
+	.date-picker-anatomy ~ [data-anatomy="5"] {
+		top: 9.8125rem;
+	}
+}

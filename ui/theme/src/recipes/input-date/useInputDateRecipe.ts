@@ -10,7 +10,7 @@ import { FIELD_MUTED_TEXT, createFieldRecipe } from "../input/createFieldRecipe"
  * `:focus-within`); the inner segments are transparent and inherit typography.
  *
  * A member of the field recipes family — color (light, dark, neutral), variant
- * (default, soft, ghost), size, and the `invalid` / `disabled` / `readonly`
+ * (default, soft, ghost), size (the five of the Input), and the `invalid` / `disabled` / `readonly`
  * boolean axes — built from the shared field surface in
  * `../input/createFieldRecipe`; the wrapper sits inline (inline-flex, vertically
  * centered). Calendar/popover styling is out of scope (see the `calendar`
@@ -20,6 +20,7 @@ import { FIELD_MUTED_TEXT, createFieldRecipe } from "../input/createFieldRecipe"
 export const useInputDateRecipe = createFieldRecipe(
 	"input-date",
 	{
+		allSizes: true,
 		base: {
 			display: "inline-flex",
 			alignItems: "center",
