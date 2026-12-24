@@ -1,0 +1,467 @@
+{
+	"description": "The styled Tree View in a page that owns its items, what's open and what's picked: closed, open with one picked, with checkboxes and a mixed branch, with nothing to pick, with links, with a branch that loads, one that's empty and one that failed, with no items, at the other two sizes, disabled, with nothing bound, named by a heading, and with both slots filled.",
+	"ssr": {
+		"default": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				]
+			}
+		},
+		"open": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"expanded": ["docs", "work"],
+				"selected": ["plan"]
+			}
+		},
+		"multiple": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"expanded": ["docs", "work"],
+				"selected": ["plan"],
+				"selection": "multiple"
+			}
+		},
+		"none": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"expanded": ["docs"],
+				"selected": ["cv"],
+				"selection": "none"
+			}
+		},
+		"links": {
+			"props": {
+				"items": [
+					{
+						"id": "guide",
+						"label": "Guide",
+						"href": "#guide",
+						"children": [
+							{
+								"id": "start",
+								"label": "Start",
+								"href": "#start"
+							},
+							{
+								"id": "old",
+								"label": "Old",
+								"href": "#old",
+								"disabled": true
+							}
+						]
+					},
+					{
+						"id": "plain",
+						"label": "Plain"
+					}
+				],
+				"expanded": ["guide"],
+				"selected": ["start"],
+				"selection": "none"
+			}
+		},
+		"loads": {
+			"props": {
+				"items": [
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "empty",
+						"label": "Empty",
+						"children": []
+					},
+					{
+						"id": "broken",
+						"label": "Broken",
+						"lazy": true,
+						"failed": true
+					}
+				],
+				"expanded": ["photos", "empty", "broken"]
+			}
+		},
+		"empty": {
+			"props": {
+				"items": []
+			}
+		},
+		"small": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"size": "sm"
+			}
+		},
+		"large": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"size": "lg"
+			}
+		},
+		"disabled": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						],
+						"disabled": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme",
+						"disabled": true
+					}
+				],
+				"expanded": ["docs"],
+				"selected": ["readme"]
+			}
+		},
+		"unbound": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"mode": "unbound"
+			}
+		},
+		"heading": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"mode": "heading"
+			}
+		},
+		"slots": {
+			"props": {
+				"items": [
+					{
+						"id": "docs",
+						"label": "Documents",
+						"children": [
+							{
+								"id": "work",
+								"label": "Work",
+								"children": [
+									{
+										"id": "plan",
+										"label": "Plan.md"
+									},
+									{
+										"id": "budget",
+										"label": "Budget.csv"
+									}
+								]
+							},
+							{
+								"id": "cv",
+								"label": "CV.pdf"
+							}
+						]
+					},
+					{
+						"id": "photos",
+						"label": "Photos",
+						"lazy": true
+					},
+					{
+						"id": "readme",
+						"label": "Readme"
+					}
+				],
+				"expanded": ["docs"],
+				"mode": "slots"
+			}
+		}
+	}
+}

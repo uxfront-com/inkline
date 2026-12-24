@@ -1,0 +1,8 @@
+{
+	"description": "The headless Tree View, with no recipe: with a class of the page's own, with both slots filled, and with checkboxes and a size.",
+	"ssr": {
+		"default": { "props": { "scenario": "default" } },
+		"slots": { "props": { "scenario": "slots" } },
+		"multiple": { "props": { "scenario": "multiple" } }
+	}
+}
