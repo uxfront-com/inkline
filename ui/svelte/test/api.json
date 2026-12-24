@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -62,6 +63,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAlert",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -164,6 +166,53 @@
         "ref"
       ],
       "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "variant"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "class",
+        "closable",
+        "close",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [
+        "onclose"
+      ],
       "attributes": true
     },
     "IAvatar": {
