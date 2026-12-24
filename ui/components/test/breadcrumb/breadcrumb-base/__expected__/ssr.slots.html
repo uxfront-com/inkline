@@ -1,0 +1,45 @@
+<div>
+  <nav aria-label="Breadcrumb">
+    <ol data-slot="list" role="list">
+      <li data-slot="item">
+        <a class="my-link" href="#home">
+          "Home"
+        </a>
+      </li>
+      <li data-slot="item">
+        <span aria-hidden="true" data-slot="separator">
+          <b>
+            "/"
+          </b>
+        </span>
+        <details data-slot="more">
+          <summary aria-label="More pages" data-slot="trigger">
+            "…"
+          </summary>
+          <ol data-slot="list" role="list">
+            <li data-slot="item">
+              <span aria-hidden="true" data-slot="separator">
+                <b>
+                  "/"
+                </b>
+              </span>
+              <a class="my-link" href="#headphones">
+                "Headphones"
+              </a>
+            </li>
+          </ol>
+        </details>
+      </li>
+      <li data-slot="item">
+        <span aria-hidden="true" data-slot="separator">
+          <b>
+            "/"
+          </b>
+        </span>
+        <a aria-current="page" class="my-link" href="#studio-one">
+          "Studio One"
+        </a>
+      </li>
+    </ol>
+  </nav>
+</div>

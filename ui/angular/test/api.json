@@ -9,6 +9,9 @@
       "IAvatarBaseImage",
       "IBadgeBase",
       "IBadgeBaseLeading",
+      "IBreadcrumbBase",
+      "IBreadcrumbBaseItem",
+      "IBreadcrumbBaseSeparator",
       "IButtonBase",
       "IButtonBaseLeading",
       "IButtonBaseSpinner",
@@ -131,6 +134,9 @@
       "IAvatarImage",
       "IBadge",
       "IBadgeLeading",
+      "IBreadcrumb",
+      "IBreadcrumbItem",
+      "IBreadcrumbSeparator",
       "IButton",
       "IButtonLeading",
       "IButtonTrailing",
@@ -371,6 +377,46 @@
         "ufAttributes",
         "ufListeners",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumb": {
+      "selectors": [
+        "uf-i-breadcrumb"
+      ],
+      "props": [
+        "class",
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IBreadcrumbBase": {
+      "selectors": [
+        "uf-i-breadcrumb-base"
+      ],
+      "props": [
+        "class",
+        "color",
+        "items",
+        "label",
+        "maxItems",
+        "moreLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [],
       "events": [],
@@ -2400,6 +2446,26 @@
     "IBadgeLeading": {
       "selectors": [
         "ng-template[ufIBadgeLeading]"
+      ]
+    },
+    "IBreadcrumbBaseItem": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbBaseItem]"
+      ]
+    },
+    "IBreadcrumbBaseSeparator": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbBaseSeparator]"
+      ]
+    },
+    "IBreadcrumbItem": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbItem]"
+      ]
+    },
+    "IBreadcrumbSeparator": {
+      "selectors": [
+        "ng-template[ufIBreadcrumbSeparator]"
       ]
     },
     "IButtonBaseLeading": {
