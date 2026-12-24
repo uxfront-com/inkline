@@ -1,0 +1,19 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - 'row "all: Select all rows, some Name Role"':
+        - 'cell "all: Select all rows, some"'
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Role"
+    - rowgroup:
+      - 'row "grace: Select Grace Hopper, off Grace Hopper Admin"':
+        - 'cell "grace: Select Grace Hopper, off"'
+        - rowheader "Grace Hopper"
+        - cell "Admin"
+      - 'row "ada: Select Ada Lovelace, on Ada Lovelace Owner"':
+        - 'cell "ada: Select Ada Lovelace, on"'
+        - rowheader "Ada Lovelace"
+        - cell "Owner"
+- status: ada elsewhere

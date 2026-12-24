@@ -1,0 +1,38 @@
+- button "Turn the page"
+- button "Empty the page"
+- region "Styled":
+  - table "Styled":
+    - caption: Styled
+    - rowgroup:
+      - row "Select all rows Name":
+        - cell "Select all rows":
+          - checkbox "Select all rows"
+        - columnheader "Name"
+    - rowgroup:
+      - row "Select A A":
+        - cell "Select A":
+          - checkbox "Select A"
+        - rowheader "A"
+      - row "Select B B":
+        - cell "Select B":
+          - checkbox "Select B"
+        - rowheader "B"
+- region "Headless":
+  - table "Headless":
+    - caption: Headless
+    - rowgroup:
+      - row "Select all rows Name":
+        - cell "Select all rows":
+          - checkbox "Select all rows"
+        - columnheader "Name"
+    - rowgroup:
+      - row "Select A A":
+        - cell "Select A":
+          - checkbox "Select A"
+        - rowheader "A"
+      - row "Select B B":
+        - cell "Select B":
+          - checkbox "Select B"
+        - rowheader "B"
+- status
+- status

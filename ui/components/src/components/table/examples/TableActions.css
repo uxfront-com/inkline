@@ -1,0 +1,11 @@
+/* The link covers its whole row, so people can press anywhere in it. */
+.table-actions-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+/* The row's own controls stay above the link. */
+.table-actions-buttons {
+	position: relative;
+	z-index: 1;
+}
