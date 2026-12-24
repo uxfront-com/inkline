@@ -3,6 +3,7 @@
     ".": [
       "IAccordionBase",
       "IAccordionItemBase",
+      "IAlertBase",
       "IAvatarBase",
       "IBadgeBase",
       "IButtonBase",
@@ -14,6 +15,7 @@
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IContextMenuBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -58,6 +60,7 @@
     "./styled": [
       "IAccordion",
       "IAccordionItem",
+      "IAlert",
       "IAvatar",
       "IBadge",
       "IButton",
@@ -68,6 +71,7 @@
       "ICheckboxGroupItem",
       "ICombobox",
       "ICommandPalette",
+      "IContextMenu",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -142,6 +146,40 @@
         "heading",
         "open",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAlert": {
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "type",
+        "typeLabels",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAlertBase": {
+      "props": [
+        "announce",
+        "class",
+        "closable",
+        "closeLabel",
+        "heading",
+        "headingLevel",
+        "style",
+        "type",
+        "typeLabels"
       ],
       "models": [],
       "events": [],
@@ -611,6 +649,33 @@
         "settings",
         "style",
         "text"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IContextMenu": {
+      "props": [
+        "area",
+        "class",
+        "color",
+        "id",
+        "label",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IContextMenuBase": {
+      "props": [
+        "area",
+        "class",
+        "id",
+        "label",
+        "style"
       ],
       "models": [],
       "events": [],

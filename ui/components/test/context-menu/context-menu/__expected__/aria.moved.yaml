@@ -1,0 +1,6 @@
+- button "Before"
+- paragraph:
+  - button "report"
+- paragraph:
+  - button "photo"
+- button "After"

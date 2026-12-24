@@ -1,0 +1,27 @@
+<div style="padding: 200px 320px;">
+  <div id="files">
+    <p data-context-value="report">
+      <button id="report" type="button">
+        "report"
+      </button>
+    </p>
+  </div>
+  <div aria-label="File actions" data-state="closed" id="file-menu" popover="manual" role="menu">
+    <button aria-describedby="file-menu-shortcut-⌘O" data-slot="item" role="menuitem" tabindex="-1" type="button">
+      <span aria-hidden="true" data-slot="mark"></span>
+      <span data-slot="label">
+        "Open"
+      </span>
+      <kbd aria-hidden="true" data-slot="shortcut" id="file-menu-shortcut-⌘O">
+        "⌘O"
+      </kbd>
+    </button>
+    <div data-slot="separator" role="separator"></div>
+    <button aria-checked="false" data-slot="item" role="menuitemcheckbox" tabindex="-1" type="button">
+      <span aria-hidden="true" data-slot="mark"></span>
+      <span data-slot="label">
+        "Show grid"
+      </span>
+    </button>
+  </div>
+</div>
