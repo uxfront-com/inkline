@@ -12,6 +12,8 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "IComboboxBase",
+      "ICommandPaletteBase",
+      "ICommandPaletteControlBase",
       "IDialogBase",
       "IDrawerBase",
       "IDropdownMenuBase",
@@ -66,6 +68,7 @@
       "ICheckboxGroup",
       "ICheckboxGroupItem",
       "ICombobox",
+      "ICommandPalette",
       "IDialog",
       "IDrawer",
       "IDropdownMenu",
@@ -640,6 +643,96 @@
       ],
       "events": [
         "oncreate"
+      ],
+      "attributes": true
+    },
+    "ICommandPalette": {
+      "props": [
+        "backLabel",
+        "class",
+        "closeLabel",
+        "color",
+        "command",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "icon",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "style",
+        "title",
+        "variant"
+      ],
+      "models": [
+        "open",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onrun"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteBase": {
+      "props": [
+        "back",
+        "backLabel",
+        "class",
+        "close",
+        "closeLabel",
+        "command",
+        "commands",
+        "emptyLabel",
+        "filter",
+        "icon",
+        "id",
+        "label",
+        "loading",
+        "loadingLabel",
+        "openShortcut",
+        "placeholder",
+        "resultLabel",
+        "resultsFor",
+        "resultsLabel",
+        "size",
+        "style",
+        "title"
+      ],
+      "models": [
+        "open",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onrun"
+      ],
+      "attributes": true
+    },
+    "ICommandPaletteControlBase": {
+      "props": [
+        "children",
+        "class",
+        "place",
+        "settings",
+        "style"
+      ],
+      "models": [
+        "progress",
+        "ref",
+        "text"
+      ],
+      "events": [
+        "onfieldchange",
+        "onopenchange",
+        "onrun"
       ],
       "attributes": true
     },

@@ -83,7 +83,7 @@ are under `/styled`, and their stylesheet is under `/css`.
 | [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components            |
 | [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
-The components so far are Accordion, Avatar, Badge, Button, Calendar, Card, Checkbox, Checkbox Group, Combobox, Dialog, Drawer, Dropdown Menu,
+The components so far are Accordion, Avatar, Badge, Button, Calendar, Card, Checkbox, Checkbox Group, Combobox, Command Palette, Dialog, Drawer, Dropdown Menu,
 Field, Field Group, Hamburger Menu, Input, Link, Popover, Progress, Radio, Select, Slider, Spinner, Switch, Table, Tabs, Tag, Tag Group, Textarea, Toast, Toggle Group and Tooltip. You can try each one on all seven frameworks in the [preview](https://preview.inkline.io).
 
 ## Status

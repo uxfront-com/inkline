@@ -12,6 +12,7 @@ export type CheckboxFieldRecipeProps = { color?: "light" | "dark" | "neutral"; s
 export type CheckboxGroupRecipeProps = { orientation?: "vertical" | "horizontal"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type CheckboxRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ComboboxRecipeProps = Record<string, never>;
+export type CommandPaletteRecipeProps = Record<string, never>;
 export type DialogRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; fullscreen?: "true" | "false" | boolean };
 export type DrawerRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; side?: "left" | "right" | "top" | "bottom" | "start" | "end" };
 export type DropdownMenuItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
