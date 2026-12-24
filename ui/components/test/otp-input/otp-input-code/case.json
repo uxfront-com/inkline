@@ -1,0 +1,8 @@
+{
+	"description": "What an OTP Input's field holds after each edit, on a plain field the spec gives it.",
+	"ssr": {
+		"default": {
+			"props": {}
+		}
+	}
+}

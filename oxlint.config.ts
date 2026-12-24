@@ -60,6 +60,7 @@ export default defineConfig({
 				"ui/components/src/components/command-palette/styled/ICommandPalette.uf.tsx",
 				"ui/components/src/components/command-palette/examples/**",
 				"ui/components/test/command-palette/**/*.uf.tsx",
+				"ui/components/src/components/otp-input/examples/**",
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
 				"ui/components/test/tabs/**/*.uf.tsx",
