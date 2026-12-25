@@ -11,7 +11,10 @@ import { page, userEvent } from "vitest/browser";
 
 import { fileOf, keepFile } from "../../../src/components/file-upload/files";
 import { acceptText, accepts, sizeText } from "../../../src/components/file-upload/state";
-import type { FileUploadItem, FileUploadLabels } from "../../../src/components/file-upload/types.ts";
+import type {
+	FileUploadItem,
+	FileUploadLabels,
+} from "../../../src/components/file-upload/types.ts";
 import FileUploadCase from "./FileUploadCase.uf.tsx";
 import type { FileUploadCaseProps } from "./FileUploadCase.uf.tsx";
 
@@ -223,14 +226,18 @@ describeTargets("file-upload/file-upload", () => {
 	});
 
 	describe("adding files", () => {
-		it("file-upload/one-by-default: takes one file unless multiple is set", interactive, async () => {
-			await mount();
-			expect(input().multiple).toBe(false);
-			expect(text(chooseButton())).toBe("Choose file");
-			await drop(area(), file("a.txt"), file("b.txt"));
-			expect(names()).toEqual(["a.txt"]);
-			expect(errors()).toEqual(["Not added, since you can add up to 1: b.txt"]);
-		});
+		it(
+			"file-upload/one-by-default: takes one file unless multiple is set",
+			interactive,
+			async () => {
+				await mount();
+				expect(input().multiple).toBe(false);
+				expect(text(chooseButton())).toBe("Choose file");
+				await drop(area(), file("a.txt"), file("b.txt"));
+				expect(names()).toEqual(["a.txt"]);
+				expect(errors()).toEqual(["Not added, since you can add up to 1: b.txt"]);
+			},
+		);
 
 		it(
 			"file-upload/choose-button: one press, Enter and Space each open the picker once",
@@ -689,26 +696,22 @@ describeTargets("file-upload/file-upload", () => {
 	});
 
 	describe("uploads", () => {
-		it(
-			"file-upload/progress-each: each uploading file has its own bar",
-			interactive,
-			async () => {
-				await mount({
-					start: [
-						{ id: "a", name: "a.txt", status: "uploading", progress: 40 },
-						{ id: "b", name: "b.txt", status: "uploading" },
-						KEPT[0]!,
-					],
-				});
-				const values = () =>
-					[...root().querySelectorAll('[role="progressbar"]')].map((bar) =>
-						bar.getAttribute("aria-valuenow"),
-					);
-				expect(values()).toEqual(["40", null]);
-				await patch({ "a.txt": { progress: 80 } });
-				expect(values()).toEqual(["80", null]);
-			},
-		);
+		it("file-upload/progress-each: each uploading file has its own bar", interactive, async () => {
+			await mount({
+				start: [
+					{ id: "a", name: "a.txt", status: "uploading", progress: 40 },
+					{ id: "b", name: "b.txt", status: "uploading" },
+					KEPT[0]!,
+				],
+			});
+			const values = () =>
+				[...root().querySelectorAll('[role="progressbar"]')].map((bar) =>
+					bar.getAttribute("aria-valuenow"),
+				);
+			expect(values()).toEqual(["40", null]);
+			await patch({ "a.txt": { progress: 80 } });
+			expect(values()).toEqual(["80", null]);
+		});
 
 		it(
 			"file-upload/progress-named: each bar's name has its file's name in it",
@@ -905,7 +908,7 @@ describeTargets("file-upload/file-upload", () => {
 				Object.defineProperty(HTMLInputElement.prototype, "files", {
 					...files,
 					get(this: HTMLInputElement) {
-						return isEarly && this.id === "up" ? early.files : files.get!.call(this);
+						return isEarly && this.id === "up" ? early.files : (files.get!.call(this) as FileList | null);
 					},
 					set(this: HTMLInputElement, value: FileList) {
 						isEarly = false;
@@ -915,9 +918,7 @@ describeTargets("file-upload/file-upload", () => {
 				await mount({ multiple: true, maxSize: 100 });
 				Object.defineProperty(HTMLInputElement.prototype, "files", files);
 				expect([names(), sent()]).toEqual([["early.txt"], ["early.txt"]]);
-				expect(errors()).toEqual([
-					"Not added, since the limit is 100 bytes: big.txt (101 bytes)",
-				]);
+				expect(errors()).toEqual(["Not added, since the limit is 100 bytes: big.txt (101 bytes)"]);
 				expect(changes()).toEqual(["files:early.txt*"]);
 			},
 		);
@@ -956,13 +957,17 @@ describeTargets("file-upload/file-upload", () => {
 			]);
 		});
 
-		it("file-upload/controllable: a change the app turns down leaves the list and the form as they were", interactive, async () => {
-			await mount({ multiple: true, start: KEPT, refuses: true });
-			await choose(file("a.txt"));
-			expect([names(), sent()]).toEqual([["contract.pdf", "plan.png"], []]);
-			await press("Remove plan.png");
-			expect(names()).toEqual(["contract.pdf", "plan.png"]);
-		});
+		it(
+			"file-upload/controllable: a change the app turns down leaves the list and the form as they were",
+			interactive,
+			async () => {
+				await mount({ multiple: true, start: KEPT, refuses: true });
+				await choose(file("a.txt"));
+				expect([names(), sent()]).toEqual([["contract.pdf", "plan.png"], []]);
+				await press("Remove plan.png");
+				expect(names()).toEqual(["contract.pdf", "plan.png"]);
+			},
+		);
 
 		it("file-upload/plain-list: fileOf has the File of a new one alone", interactive, async () => {
 			await mount({ multiple: true, start: KEPT });
@@ -1310,7 +1315,7 @@ describeTargets("file-upload/file-upload", () => {
 				expect(slots(row("b.txt"))).toEqual(["name", "error", "retry", "remove"]);
 				expect(slots(row("c.txt"))).toEqual(["name", "status", "remove"]);
 				expect(
-					[..."abcd"].map((name) => row(`${name}.txt`).getAttribute("data-status")),
+					["a", "b", "c", "d"].map((name) => row(`${name}.txt`).getAttribute("data-status")),
 				).toEqual(["uploading", "error", "done", null]);
 			},
 		);

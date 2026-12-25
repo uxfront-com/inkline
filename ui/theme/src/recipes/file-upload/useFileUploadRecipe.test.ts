@@ -34,15 +34,16 @@ describe("useFileUploadRecipe", () => {
 
 	it("has three axes, and no ghost, which would hide where to drop", () => {
 		expect(Object.keys(recipe.variants!)).toEqual(["color", "variant", "size"]);
-		expect(Object.keys(recipe.variants!.color!)).toEqual(["light", "dark", "neutral"]);
-		expect(Object.keys(recipe.variants!.variant!)).toEqual(["default", "soft"]);
-		expect(Object.keys(recipe.variants!.size!)).toEqual(["xs", "sm", "md", "lg", "xl"]);
+		expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
+		expect(Object.keys(recipe.variants!.variant)).toEqual(["default", "soft"]);
+		expect(Object.keys(recipe.variants!.size)).toEqual(["xs", "sm", "md", "lg", "xl"]);
 		expect(recipe.defaultVariants).toEqual({ color: "neutral", variant: "default", size: "md" });
 	});
 
 	it("takes the Input's text size and corners at each size", () => {
-		const input = useInputRecipe(s).variants!.size!;
-		for (const [size, values] of Object.entries(fileUploadSizes)) {
+		const input = useInputRecipe(s).variants!.size;
+		for (const size of ["xs", "sm", "md", "lg", "xl"] as const) {
+			const values = fileUploadSizes[size];
 			expect(input[size]).toMatchObject({
 				fontSize: values["font-size"],
 				borderRadius: values.radius,

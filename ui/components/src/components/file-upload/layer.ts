@@ -32,7 +32,7 @@ const statusesOf = (files: Array<FileUploadItem>) =>
 
 /** The native input, which holds the files a form sends. */
 export const inputOf = (root: HTMLElement) =>
-	root.querySelector<HTMLInputElement>('input[data-slot="control"]')!;
+	root.querySelector('input[data-slot="control"]') as HTMLInputElement;
 const part = (within: Element, slot: string) =>
 	within.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
 const rowsOf = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>("[data-file]")];
@@ -121,20 +121,22 @@ export function isOver(event: DragEvent, takes: boolean): boolean {
 	return true;
 }
 
+/** Stops the browser from opening a file, unless something else on the page takes it. */
+function stopStray(event: DragEvent): void {
+	const takesDrops = (event.target as Element | null)?.closest?.(
+		'input[type="file"], textarea, [contenteditable]',
+	);
+	if (!event.defaultPrevented && !takesDrops && hasFiles(event.dataTransfer)) {
+		event.preventDefault();
+		event.dataTransfer.dropEffect = "none";
+	}
+}
+
 /** A file dropped beside it would open in the tab, and take what people typed with it. */
 export function guardPage(root: HTMLElement, signal: AbortSignal): void {
-	const stop = (event: DragEvent) => {
-		const takesDrops = (event.target as Element | null)?.closest?.(
-			'input[type="file"], textarea, [contenteditable]',
-		);
-		if (!event.defaultPrevented && !takesDrops && hasFiles(event.dataTransfer)) {
-			event.preventDefault();
-			event.dataTransfer.dropEffect = "none";
-		}
-	};
-	const page = root.ownerDocument.defaultView!;
-	page.addEventListener("dragover", stop, { signal });
-	page.addEventListener("drop", stop, { signal });
+	const page = root.ownerDocument.defaultView;
+	page?.addEventListener("dragover", stopStray, { signal });
+	page?.addEventListener("drop", stopStray, { signal });
 }
 
 /** Calls `restore` once the browser has emptied the input, unless the page stopped the reset by then. */
@@ -175,7 +177,7 @@ export function pressedAt(target: EventTarget | null) {
 	const id = button?.closest<HTMLElement>("[data-file]")?.dataset.file;
 	return id === undefined
 		? undefined
-		: ({ action: button!.dataset.slot === "retry" ? "retry" : "remove", id } as const);
+		: ({ action: button?.dataset.slot === "retry" ? "retry" : "remove", id } as const);
 }
 
 /** Two frames, by when every framework has drawn a change. */
@@ -259,8 +261,9 @@ function sayNews(root: HTMLElement, upload: Upload): void {
 	const { files, words, locale, unheard } = upload;
 	const news = files.filter(({ id }) => unheard.has(id));
 	const failed = news.filter(({ status }) => status === "error");
-	if (failed.length === 1) {
-		say(root, failure(failed[0]!, words));
+	const [first] = failed;
+	if (first && failed.length === 1) {
+		say(root, failure(first, words));
 	} else if (failed.length) {
 		say(root, summary(namesOf(failed), words.failed, words.failedMany, locale));
 	}

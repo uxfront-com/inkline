@@ -12,6 +12,7 @@ export const fileUploadSizes = {
 		"area.height": "4.25rem",
 		"area.padding": "0.5rem",
 		"icon.size": "1rem",
+		"message.font-size": "@font-size.xs",
 		"item.padding": "0.375rem",
 		"preview.size": "2rem",
 	},
@@ -21,6 +22,7 @@ export const fileUploadSizes = {
 		"area.height": "5rem",
 		"area.padding": "0.625rem",
 		"icon.size": "1.25rem",
+		"message.font-size": "@font-size.sm",
 		"item.padding": "0.5rem",
 		"preview.size": "2.5rem",
 	},
@@ -30,6 +32,7 @@ export const fileUploadSizes = {
 		"area.height": "5.5rem",
 		"area.padding": "0.75rem",
 		"icon.size": "1.25rem",
+		"message.font-size": "@font-size.sm",
 		"item.padding": "0.5rem",
 		"preview.size": "2.5rem",
 	},
@@ -39,6 +42,7 @@ export const fileUploadSizes = {
 		"area.height": "6.25rem",
 		"area.padding": "0.875rem",
 		"icon.size": "1.5rem",
+		"message.font-size": "@font-size.sm",
 		"item.padding": "0.625rem",
 		"preview.size": "3rem",
 	},
@@ -48,6 +52,7 @@ export const fileUploadSizes = {
 		"area.height": "7rem",
 		"area.padding": "1rem",
 		"icon.size": "1.5rem",
+		"message.font-size": "@font-size.sm",
 		"item.padding": "0.75rem",
 		"preview.size": "3.5rem",
 	},
@@ -82,13 +87,16 @@ export interface FileUploadSurface {
 	hoverEdge: string;
 }
 
-type Slot = Record<string, unknown>;
+/** What the Input's surface sets in one state. */
+type Surface = Partial<Record<"background" | "borderColor" | "color", string>>;
+type Surfaces = Surface &
+	Record<"&:hover-capable:hover" | "&:dark" | "&:dark:hover-capable:hover", Surface>;
 
-const surfaceOf = (rest: Slot, hover: Slot): FileUploadSurface => ({
-	background: rest.background as string,
-	text: rest.color as string,
-	edge: rest.borderColor as string,
-	hoverEdge: hover.borderColor as string,
+const surfaceOf = (rest: Surface, hover: Surface): FileUploadSurface => ({
+	background: rest.background ?? "",
+	text: rest.color ?? "",
+	edge: rest.borderColor ?? "",
+	hoverEdge: hover.borderColor ?? "",
 });
 
 /** The area's colors, for each color and variant, in both themes. */
@@ -98,13 +106,13 @@ export const fileUploadSurfaces = fieldSurfaceCompoundVariants().flatMap(({ matc
 	if (!color || !variant) {
 		return [];
 	}
-	const slot = css as Slot;
+	const surfaces = css as Surfaces;
 	return [
 		{
 			color,
 			variant,
-			light: surfaceOf(slot, slot["&:hover-capable:hover"] as Slot),
-			dark: surfaceOf(slot["&:dark"] as Slot, slot["&:dark:hover-capable:hover"] as Slot),
+			light: surfaceOf(surfaces, surfaces["&:hover-capable:hover"]),
+			dark: surfaceOf(surfaces["&:dark"], surfaces["&:dark:hover-capable:hover"]),
 		},
 	];
 });

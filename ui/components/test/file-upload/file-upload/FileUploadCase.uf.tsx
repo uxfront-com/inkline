@@ -19,7 +19,10 @@ import IField from "../../../src/components/field/styled/IField.uf.tsx";
 import { fileOf } from "../../../src/components/file-upload/files";
 import IFileUploadBase from "../../../src/components/file-upload/headless/IFileUploadBase.uf.tsx";
 import IFileUpload from "../../../src/components/file-upload/styled/IFileUpload.uf.tsx";
-import type { FileUploadItem, FileUploadLabels } from "../../../src/components/file-upload/types.ts";
+import type {
+	FileUploadItem,
+	FileUploadLabels,
+} from "../../../src/components/file-upload/types.ts";
 
 export interface FileUploadCaseProps {
 	scenario?: "default" | "headless" | "field" | "custom" | "unbound" | "dialog" | "wrong";
@@ -51,7 +54,7 @@ export interface FileUploadCaseProps {
 
 /** What `#patch` was given: changes for each file, by name, or for every file, under `*`. */
 const patched = (files: Array<FileUploadItem>): Array<FileUploadItem> => {
-	const { value } = document.querySelector<HTMLInputElement>("#patch-data")!;
+	const { value } = document.querySelector("#patch-data") as HTMLInputElement;
 	const changes = JSON.parse(value) as Record<string, Partial<FileUploadItem>>;
 	return files.map((item) => ({ ...item, ...changes["*"], ...changes[item.name] }));
 };
@@ -151,7 +154,14 @@ export default function FileUploadCase({
 					/>
 				) : null}
 				{scenario === "field" ? (
-					<IField id="up" label="Photos" hint="PDF, up to 5 MB." error={error} required={required} size="lg">
+					<IField
+						id="up"
+						label="Photos"
+						hint="PDF, up to 5 MB."
+						error={error}
+						required={required}
+						size="lg"
+					>
 						{{
 							default: (control) => (
 								<IFileUpload

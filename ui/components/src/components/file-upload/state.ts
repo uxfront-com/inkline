@@ -32,13 +32,17 @@ const WORDS: FileUploadLabels = {
 	folder: "Not added, since folders aren't allowed: {names}",
 	required: "Choose a file",
 };
-const WORDS_FOR_ONE = { choose: "Choose file", drop: "or drop it here" };
+const WORDS_FOR_ONE: FileUploadLabels = {
+	...WORDS,
+	choose: "Choose file",
+	drop: "or drop it here",
+};
 
 /** The words in use: the app's own, and English for the rest. */
 export const labelsFor = (
 	labels: Partial<FileUploadLabels> | undefined,
 	multiple: boolean,
-): FileUploadLabels => ({ ...WORDS, ...(multiple ? {} : WORDS_FOR_ONE), ...labels });
+): FileUploadLabels => ({ ...(multiple ? WORDS : WORDS_FOR_ONE), ...labels });
 
 /** Puts values where a sentence has `{name}`, `{names}`, `{count}`, `{limit}` or `{error}`. */
 export const fill = (sentence: string, values: Record<string, string>) =>
@@ -49,10 +53,12 @@ const listOf = (names: Iterable<string>, locale: string) =>
 	new Intl.ListFormat(locale).format(names);
 
 /** "a.txt added" for one file, and "3 files added" for more. */
-export const summary = (names: Array<string>, one: string, many: string, locale: string) =>
-	names.length === 1
-		? fill(one, { name: names[0]! })
+export function summary(names: Array<string>, one: string, many: string, locale: string): string {
+	const [name = ""] = names;
+	return names.length === 1
+		? fill(one, { name })
 		: fill(many, { count: count(names.length, locale), names: listOf(names, locale) });
+}
 
 /** What's said about one file that failed. An error the app left out leaves no colon behind. */
 export const failure = ({ name, error = "" }: FileUploadItem, words: FileUploadLabels) =>
@@ -254,9 +260,7 @@ export const usageProblems = (
 	multiple: boolean,
 	maxFiles: number | undefined,
 ): Array<string> => [
-	...(isNamed
-		? []
-		: ["has no name: give it a <label for>, put it in a Field, or set ariaLabel."]),
+	...(isNamed ? [] : ["has no name: give it a <label for>, put it in a Field, or set ariaLabel."]),
 	...(maxFiles === undefined || multiple
 		? []
 		: [`has a maxFiles of ${maxFiles} and takes one file: set multiple too.`]),

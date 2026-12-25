@@ -8,7 +8,7 @@ import {
 	useUtilitiesPreset,
 } from "@styleframe/theme";
 import { consumeCSS } from "@styleframe/transpiler";
-import { interpolate, wcagContrast } from "culori";
+import { formatHex, interpolate, wcagContrast } from "culori";
 
 import { useButtonRecipe } from "../button";
 import { useProgressBarRecipe, useProgressRecipe } from "../progress";
@@ -67,7 +67,7 @@ describe("File Upload contrast", () => {
 	}
 	/** `color` at `percent`, as `color-mix(in srgb, …)` paints it over `fill`. */
 	const over = (color: string, percent: number, fill: string) =>
-		interpolate([fill, color], "rgb")(percent / 100);
+		formatHex(interpolate([fill, color], "rgb")(percent / 100));
 	/** `FIELD_MUTED_TEXT`: a share of the text color it's in. */
 	const muted = (text: string, fill: string) =>
 		over(text, Number(/currentColor (\d+)%/.exec(fileUploadLook.muted)![1]), fill);
@@ -107,49 +107,44 @@ describe("File Upload contrast", () => {
 		expect(cases).toHaveLength(12);
 	});
 
-	describe.each(cases)(
-		"$name",
-		({ color, theme, around, fill, text, edge, hoverEdge, focus }) => {
-			const dragged = over(focus, DRAGGING_TINT, fill);
+	describe.each(cases)("$name", ({ color, theme, around, fill, text, edge, hoverEdge, focus }) => {
+		const dragged = over(focus, DRAGGING_TINT, fill);
 
-			it("file-upload/contrast gives the words in the area 4.5:1, with files over it too", () => {
-				for (const behind of [fill, dragged]) {
-					expect(wcagContrast(muted(text, behind as string), behind)).toBeGreaterThanOrEqual(4.5);
-				}
-			});
+		it("file-upload/contrast gives the words in the area 4.5:1, with files over it too", () => {
+			for (const behind of [fill, dragged]) {
+				expect(wcagContrast(muted(text, behind), behind)).toBeGreaterThanOrEqual(4.5);
+			}
+		});
 
-			it("file-upload/contrast gives the button's words 4.5:1, and its edge 3:1", () => {
-				const look = drawn(button, { color: CHOOSE_COLORS[color], variant: "outline" }, theme);
-				for (const behind of [fill, dragged]) {
-					expect(wcagContrast(colorOf(look, "color", theme), behind)).toBeGreaterThanOrEqual(4.5);
-					expect(wcagContrast(colorOf(look, "borderColor", theme), behind)).toBeGreaterThanOrEqual(
-						3,
-					);
-				}
-			});
+		it("file-upload/contrast gives the button's words 4.5:1, and its edge 3:1", () => {
+			const look = drawn(button, { color: CHOOSE_COLORS[color], variant: "outline" }, theme);
+			for (const behind of [fill, dragged]) {
+				expect(wcagContrast(colorOf(look, "color", theme), behind)).toBeGreaterThanOrEqual(4.5);
+				expect(wcagContrast(colorOf(look, "borderColor", theme), behind)).toBeGreaterThanOrEqual(3);
+			}
+		});
 
-			it("file-upload/boundary-contrast gives the edge 3:1, at rest, on hover and with an error", () => {
-				for (const line of [edge, hoverEdge, resolve(fileUploadLook.invalid, theme)]) {
-					for (const beside of [...around, fill]) {
-						expect(wcagContrast(line, beside), `${line} on ${beside}`).toBeGreaterThanOrEqual(3);
-					}
+		it("file-upload/boundary-contrast gives the edge 3:1, at rest, on hover and with an error", () => {
+			for (const line of [edge, hoverEdge, resolve(fileUploadLook.invalid, theme)]) {
+				for (const beside of [...around, fill]) {
+					expect(wcagContrast(line, beside), `${line} on ${beside}`).toBeGreaterThanOrEqual(3);
 				}
-			});
+			}
+		});
 
-			it("file-upload/boundary-contrast gives the edge 3:1 with files over it, and the icon too", () => {
-				for (const beside of [...around, dragged]) {
-					expect(wcagContrast(focus, beside)).toBeGreaterThanOrEqual(3);
-				}
-				for (const behind of [fill, dragged]) {
-					expect(wcagContrast(muted(text, behind as string), behind)).toBeGreaterThanOrEqual(3);
-				}
-			});
+		it("file-upload/boundary-contrast gives the edge 3:1 with files over it, and the icon too", () => {
+			for (const beside of [...around, dragged]) {
+				expect(wcagContrast(focus, beside)).toBeGreaterThanOrEqual(3);
+			}
+			for (const behind of [fill, dragged]) {
+				expect(wcagContrast(muted(text, behind), behind)).toBeGreaterThanOrEqual(3);
+			}
+		});
 
-			it("file-upload/focus-visible gives the ring 3:1 in the area", () => {
-				expect(wcagContrast(focus, fill)).toBeGreaterThanOrEqual(3);
-			});
-		},
-	);
+		it("file-upload/focus-visible gives the ring 3:1 in the area", () => {
+			expect(wcagContrast(focus, fill)).toBeGreaterThanOrEqual(3);
+		});
+	});
 
 	describe.each(["light", "dark"] as const)("the message and the rows in the %s theme", (theme) => {
 		it("file-upload/contrast gives a name, a size, a status and an error 4.5:1", () => {
@@ -172,7 +167,9 @@ describe("File Upload contrast", () => {
 			const remove = drawn(button, { color: "neutral", variant: "ghost" }, theme);
 			for (const behind of pages(theme)) {
 				expect(wcagContrast(colorOf(retry, "color", theme), behind)).toBeGreaterThanOrEqual(4.5);
-				expect(wcagContrast(colorOf(retry, "borderColor", theme), behind)).toBeGreaterThanOrEqual(3);
+				expect(wcagContrast(colorOf(retry, "borderColor", theme), behind)).toBeGreaterThanOrEqual(
+					3,
+				);
 				expect(wcagContrast(colorOf(remove, "color", theme), behind)).toBeGreaterThanOrEqual(3);
 			}
 		});

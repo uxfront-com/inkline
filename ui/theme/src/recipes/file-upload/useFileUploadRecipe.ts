@@ -18,6 +18,14 @@ const MIN_TOUCH_TARGET = "2.75rem";
 /** A dark theme around it, as Styleframe's `dark` modifier reads it. */
 const DARK = ':is(.dark-theme, [data-theme="dark"])';
 
+/** The neutral `default` area's, in the light theme, for a root with no other class. */
+const defaultSurface: FileUploadSurface = {
+	background: "@color.white",
+	text: "@color.text",
+	edge: "@color.gray-450",
+	hoverEdge: "@color.gray-500",
+};
+
 const slot = (name: string) => `[data-slot="${name}"]`;
 
 const areaTokens = ({ background, text, edge, hoverEdge }: FileUploadSurface) => ({
@@ -81,20 +89,16 @@ export const useFileUploadRecipe = createUseRecipe(
 		const focusColor = s.root.variables.some((v) => v.name === "color.focus")
 			? "@color.focus"
 			: "@color.primary";
-		const neutral = fileUploadSurfaces.find(
-			({ color, variant }) => color === "neutral" && variant === "default",
-		)!;
 
 		const defaults = {
 			...fileUploadSizes.md,
-			...areaTokens(neutral.light),
+			...areaTokens(defaultSurface),
 			"area.dragging.border-color": focusColor,
 			"area.dragging.background": `color-mix(in srgb, ${focusColor} ${DRAGGING_TINT}%, @file-upload.area.background)`,
 			"area.invalid.border-color": fileUploadLook.invalid,
 			"icon.color": fileUploadLook.muted,
 			"hint.color": fileUploadLook.muted,
 			"message.color": fileUploadLook.error,
-			"message.font-size": "@font-size.sm",
 			"item.border-color": `color-mix(in srgb, ${fileUploadLook.text} 20%, transparent)`,
 			"item.size.color": fileUploadLook.size,
 		};
@@ -118,7 +122,6 @@ export const useFileUploadRecipe = createUseRecipe(
 		for (const size of sizes.filter((size) => size !== "md")) {
 			set(`:where(.file-upload.-size-${size})`, {
 				...fileUploadSizes[size],
-				...(size === "xs" ? { "message.font-size": "@font-size.xs" } : {}),
 			});
 		}
 		for (const { color, variant, light, dark } of fileUploadSurfaces) {
