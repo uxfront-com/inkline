@@ -1,0 +1,7 @@
+- group: Step 2 of 3 Address
+- list "Steps":
+  - listitem:
+    - link "1 Cart , done":
+      - /url: "#cart"
+  - listitem: 2 Address , current step
+  - listitem: 3 Payment , not done yet

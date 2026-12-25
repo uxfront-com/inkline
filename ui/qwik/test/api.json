@@ -53,6 +53,7 @@
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -116,6 +117,7 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITabs",
@@ -2254,6 +2256,46 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IStepper": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
       "attributes": true
     },
     "ISwitch": {

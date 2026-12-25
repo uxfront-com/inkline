@@ -52,6 +52,7 @@ export const TYPES = [
 	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
 	{ module: "./components/file-upload/types", types: ["FileUploadItem", "FileUploadLabels"] },
+	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
 ];
 
 /** The lines that export `TYPES` from the base entry. */
