@@ -27,6 +27,7 @@
       "IDropdownMenuRadioGroupBase",
       "IDropdownMenuRadioItemBase",
       "IDropdownMenuSeparatorBase",
+      "IEmptyStateBase",
       "IFieldBase",
       "IFieldGroupBase",
       "IFileUploadBase",
@@ -93,6 +94,7 @@
       "IDropdownMenuRadioGroup",
       "IDropdownMenuRadioItem",
       "IDropdownMenuSeparator",
+      "IEmptyState",
       "IField",
       "IFieldGroup",
       "IFileUpload",
@@ -1021,6 +1023,31 @@
     "IDropdownMenuSeparatorBase": {
       "props": [
         "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyState": {
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
+        "size",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyStateBase": {
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
         "style"
       ],
       "models": [],

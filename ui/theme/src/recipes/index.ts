@@ -19,6 +19,7 @@ export * from "./dialog";
 export * from "./dismiss";
 export * from "./drawer";
 export * from "./dropdown-menu";
+export * from "./empty-state";
 export * from "./field";
 export * from "./field-group";
 export * from "./file-upload";
