@@ -587,6 +587,53 @@ describeTargets("avatar-group/avatar-group", () => {
 		expect(getComputedStyle(dot).backgroundColor).toBe("rgb(1, 2, 3)");
 	});
 
+	it("keeps its levels to itself, so no face covers a menu elsewhere on the page", async () => {
+		const view = await mountScenario(AvatarGroupCase, "links");
+		const [face] = avatars(group(view));
+		face!.scrollIntoView({ block: "center" });
+		const box = face!.getBoundingClientRect();
+		const menu = document.createElement("div");
+		menu.style.cssText = `position: fixed; z-index: 1; top: ${box.top}px; left: ${box.left}px; width: ${box.width}px; height: ${box.height}px;`;
+		view.container.append(menu);
+		// Focus brings a face to the front, at the group's highest level.
+		link(view, "ada").focus();
+		const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+		expect(top).toBe(menu);
+		menu.remove();
+	});
+
+	it("keeps the plus before the number in right-to-left text", async () => {
+		const view = await mountScenario(AvatarGroupCase, "faces");
+		view.container.dir = "rtl";
+		const text = document.createTreeWalker(count(view)!, NodeFilter.SHOW_TEXT);
+		let node = text.nextNode();
+		while (node && !node.textContent!.includes("+3")) {
+			node = text.nextNode();
+		}
+		const at = node!.textContent!.indexOf("+3");
+		const leftOf = (index: number) => {
+			const range = document.createRange();
+			range.setStart(node!, index);
+			range.setEnd(node!, index + 1);
+			return range.getBoundingClientRect().left;
+		};
+		expect(leftOf(at)).toBeLessThan(leftOf(at + 1));
+		view.container.removeAttribute("dir");
+	});
+
+	it("shows the count as open while the pointer is still over it", interactive, async () => {
+		const view = await mountScenario(AvatarGroupCase, "faces");
+		const fill = () => getComputedStyle(count(view)!).backgroundColor;
+		await userEvent.hover(count(view)!);
+		const hovered = fill();
+		await userEvent.click(count(view)!);
+		await expect.poll(() => count(view)!.getAttribute("aria-expanded")).toBe("true");
+		const over = fill();
+		await userEvent.unhover(count(view)!);
+		expect(over).toBe(fill());
+		expect(over).not.toBe(hovered);
+	});
+
 	it("avatar-group/own-face: the slot draws each face, in its place and at its level", async () => {
 		const view = await mountScenario(AvatarGroupCase, "slot");
 		const items = parts(view, "item");

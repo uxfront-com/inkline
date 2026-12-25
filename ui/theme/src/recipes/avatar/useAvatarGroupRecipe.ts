@@ -289,21 +289,25 @@ export const useAvatarGroupRecipe = createUseRecipe(
 			inset: "calc(@avatar-group.ring.width * -1)",
 			content: '""',
 		});
-		const fills = [
-			{ state: "hover", selectors: [`${pressableCount}:hover`] },
-			{
-				state: "pressed",
-				selectors: [`${pressableCount}:active`, `${count}[aria-expanded="true"]`],
+		// Hover, only where there's a pointer that hovers, since a tap would leave it on. Pressed comes
+		// after it, at the same specificity, so the open count looks open under the pointer too.
+		selector(`${pressableCount}:hover`, {
+			"@media (hover: hover)": {
+				"--avatar-group--count--background": countBackground("hover", "light"),
 			},
-		] as const;
-		for (const { state, selectors } of fills) {
-			selector(selectors.join(", "), ({ variable }) => {
-				variable(tokens.countBackground, countBackground(state, "light"));
-			});
-			selector(selectors.map((each) => `${DARK} ${each}`).join(", "), ({ variable }) => {
-				variable(tokens.countBackground, countBackground(state, "dark"));
-			});
-		}
+		});
+		selector(`${DARK} ${pressableCount}:hover`, {
+			"@media (hover: hover)": {
+				"--avatar-group--count--background": countBackground("hover", "dark"),
+			},
+		});
+		const pressed = [`${pressableCount}:active`, `${pressableCount}[aria-expanded="true"]`];
+		selector(pressed.join(", "), ({ variable }) => {
+			variable(tokens.countBackground, countBackground("pressed", "light"));
+		});
+		selector(pressed.map((each) => `${DARK} ${each}`).join(", "), ({ variable }) => {
+			variable(tokens.countBackground, countBackground("pressed", "dark"));
+		});
 		selector(`${count}:focus-visible`, {
 			zIndex: FOCUSED_LEVEL,
 			outline: `2px solid ${focusColor}`,
