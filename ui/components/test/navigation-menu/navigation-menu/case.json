@@ -1,0 +1,10 @@
+{
+	"description": "The styled Navigation Menu in a shop's page: with a row that wraps, a router's links, every part of its look, in a Dialog and with its open model.",
+	"ssr": {
+		"plain": { "props": {} },
+		"wide": { "props": { "scenario": "wide" } },
+		"router": { "props": { "scenario": "router" } },
+		"looks": { "props": { "scenario": "looks" } },
+		"model": { "props": { "scenario": "model" } }
+	}
+}
