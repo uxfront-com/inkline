@@ -908,7 +908,9 @@ describeTargets("file-upload/file-upload", () => {
 				Object.defineProperty(HTMLInputElement.prototype, "files", {
 					...files,
 					get(this: HTMLInputElement) {
-						return isEarly && this.id === "up" ? early.files : (files.get!.call(this) as FileList | null);
+						return isEarly && this.id === "up"
+							? early.files
+							: (files.get!.call(this) as FileList | null);
 					},
 					set(this: HTMLInputElement, value: FileList) {
 						isEarly = false;
