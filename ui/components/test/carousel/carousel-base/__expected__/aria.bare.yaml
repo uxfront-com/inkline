@@ -1,0 +1,15 @@
+- group "Photos of the flat":
+  - text: 1 of 3
+  - button "Previous"
+  - button "Next"
+  - list "Slides":
+    - listitem:
+      - link "Kitchen":
+        - /url: "#kitchen"
+    - listitem:
+      - link "Hall":
+        - /url: "#hall"
+    - listitem:
+      - link "Garden":
+        - /url: "#garden"
+- paragraph: Taken in May

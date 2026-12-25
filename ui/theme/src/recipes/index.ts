@@ -7,6 +7,7 @@ export * from "./button";
 export * from "./calendar";
 export * from "./callout";
 export * from "./card";
+export * from "./carousel";
 export * from "./chat-message";
 export * from "./checkbox";
 export * from "./chip";

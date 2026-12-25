@@ -1,0 +1,41 @@
+<div>
+  <div aria-describedby="hint" aria-label="Fotos der Wohnung" class="page" data-page="flat" data-size="md" id="photos" role="group">
+    <div data-slot="header">
+      <div data-slot="controls">
+        <span data-slot="count">
+          "1 von 3"
+        </span>
+        <button aria-label="Zurück" data-slot="previous" type="button">
+          <b aria-hidden="true">
+            "P"
+          </b>
+        </button>
+        <button aria-label="Weiter" data-slot="next" type="button">
+          <b aria-hidden="true">
+            "N"
+          </b>
+        </button>
+      </div>
+    </div>
+    <ul aria-label="Bilder" data-slot="list" role="list" tabindex="0">
+      <li data-slot="slide">
+        <p>
+          "Kitchen"
+        </p>
+      </li>
+      <li data-slot="slide">
+        <p>
+          "Hall"
+        </p>
+      </li>
+      <li data-slot="slide">
+        <p>
+          "Garden"
+        </p>
+      </li>
+    </ul>
+  </div>
+  <p id="hint">
+    "Taken in May"
+  </p>
+</div>
