@@ -1,0 +1,16 @@
+- list "Team":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+  - listitem:
+    - img "Margaret Hamilton": MH
+  - listitem:
+    - img "Linus Torvalds": LT
+- button "+1 more person": "+1"
