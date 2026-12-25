@@ -21,6 +21,7 @@ export * from "./drawer";
 export * from "./dropdown-menu";
 export * from "./field";
 export * from "./field-group";
+export * from "./file-upload";
 export * from "./hamburger-menu";
 export * from "./input";
 export * from "./input-date";

@@ -72,11 +72,12 @@ const PARTS: Record<string, Array<string>> = {
 /**
  * The styled components whose recipe a component wears without rendering them. The Combobox's root
  * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too. The
- * Command Palette's takes the Dialog's.
+ * Command Palette's takes the Dialog's. The File Upload's are for the headless Buttons and Progress in it.
  */
 const RECIPES: Record<string, Array<string>> = {
 	ICombobox: ["ISelect"],
 	ICommandPalette: ["IDialog"],
+	IFileUpload: ["IButton", "IProgress"],
 };
 
 /** The items of one target's build, in name order. */
