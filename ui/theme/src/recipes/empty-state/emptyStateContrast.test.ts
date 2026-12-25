@@ -121,19 +121,20 @@ describe("empty state contrast", () => {
 		},
 	);
 
-	it.each(THEMES)(
-		"empty-state/focus-visible gives the heading's ring 3:1 on the $theme page",
-		({ values }) => {
-			const heading = rules('.empty-state > [data-slot="content"] > [data-slot="heading"]')[0]!;
-			const focused = heading.children.find(
-				(child): child is Selector =>
-					child.type === "selector" && child.query === "&:focus-visible",
-			);
-			const outline = JSON.stringify(focused?.declarations.outline);
-			expect(outline).toContain("color.focus");
+	it.each(cases)(
+		"empty-state/focus-visible gives the heading's ring 3:1 for $size on $place",
+		({ theme, background }) => {
 			expect(
-				wcagContrast(resolve("@color.focus", values), resolve("@color.background", values)),
+				wcagContrast(resolve("@color.focus", theme), resolve(background, theme)),
 			).toBeGreaterThanOrEqual(3);
 		},
 	);
+
+	it("empty-state/focus-visible draws the ring in the focus color", () => {
+		const heading = rules('.empty-state > [data-slot="content"] > [data-slot="heading"]')[0]!;
+		const focused = heading.children.find(
+			(child): child is Selector => child.type === "selector" && child.query === "&:focus-visible",
+		);
+		expect(JSON.stringify(focused?.declarations.outline)).toContain("color.focus");
+	});
 });
