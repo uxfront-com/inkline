@@ -64,6 +64,22 @@ export const useTimePickerRecipe = createUseRecipe(
 		// The icon is a clock, which would tell another time upside down.
 		selector(`${field} > [data-slot="arrow"]`, { rotate: "none" });
 
+		// At `xs`, the field is 24px tall, the least a press can be, and its border would leave the input
+		// 22px. So the input lies over the border, with a see-through one of its own that keeps the
+		// browser's autofill color off it.
+		selector(control, {
+			minHeight: "var(--select--height)",
+			marginBlock: "-1px",
+			borderBlock: "1px solid transparent",
+			backgroundClip: "padding-box",
+		});
+		// The Combobox's button grows to 44px tall for a finger, and this one to 44px each way.
+		selector(`${field} > [data-slot="arrow"]::before`, {
+			"@media (any-pointer: coarse)": {
+				inset: "min(0px, (var(--select--arrow--size) - 2.75rem) / 2)",
+			},
+		});
+
 		// Dashed, as the Select's read-only field is, with the same border on hover. The Select reads
 		// `aria-readonly`, and a text input has `readonly` itself.
 		selector(`${field}:has(> [data-slot="control"][readonly])`, {

@@ -892,6 +892,26 @@ describeTargets("time-picker/time-picker", () => {
 	}
 
 	it(
+		"time-picker/target-size: the smallest input and its button take a press of 24 × 24px",
+		interactive,
+		async () => {
+			await mount({ size: "xs" });
+			for (const part of [input(), button()]) {
+				const box = part.getBoundingClientRect();
+				const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+				for (const [dx, dy] of [
+					[-11.5, 0],
+					[11.5, 0],
+					[0, -11.5],
+					[0, 11.5],
+				] as const) {
+					expect(document.elementFromPoint(x + dx, y + dy), `${dx} ${dy}`).toBe(part);
+				}
+			}
+		},
+	);
+
+	it(
 		"time-picker/stable-size: the browser's time field is as tall as the text one",
 		interactive,
 		async () => {

@@ -59,6 +59,18 @@ describe("useTimePickerRecipe", () => {
 		expect(blocks(css, `${CONTROL}::-webkit-datetime-edit`)).toContain("line-height: 1.25;");
 	});
 
+	it("time-picker/target-size lays the input over the field's border, so it's as tall as the field", () => {
+		const rule = blocks(render(), CONTROL);
+		expect(rule).toContain("min-height: var(--select--height);");
+		expect(rule).toContain("margin-block: -1px;");
+	});
+
+	it("time-picker/coarse-target-size grows the button's hit area to 44px each way", () => {
+		expect(blocks(render(), `${FIELD} > [data-slot="arrow"]::before`)).toMatch(
+			/@media \(any-pointer: coarse\) \{\s*inset: min\(0px, \(var\(--select--arrow--size\) - 2\.75rem\) \/ 2\);/,
+		);
+	});
+
 	it("time-picker/follows-direction keeps a time's own order, on the page's side", () => {
 		const css = render();
 		const texts = blocks(css, `${CONTROL}, ${MESSAGE}`);
