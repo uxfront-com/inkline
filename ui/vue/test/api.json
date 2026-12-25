@@ -35,6 +35,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -98,6 +99,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INumberInput",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -1151,6 +1153,73 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "INumberInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "IOtpInput": {
