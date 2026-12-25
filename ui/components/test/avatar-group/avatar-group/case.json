@@ -1,0 +1,22 @@
+{
+	"description": "The styled avatar group: plain faces, links, a plain count, a count that's a link, people the app hasn't loaded, one hidden person and none, its looks, the person slot, one link at xs, a name from a heading with German words, attributes for its root, a card's ring, the five sizes, markup of the page's own and people who come and go.",
+	"ssr": {
+		"faces": { "props": { "scenario": "faces" } },
+		"links": { "props": { "scenario": "links" } },
+		"plain": { "props": { "scenario": "plain" } },
+		"href": { "props": { "scenario": "href" } },
+		"total": { "props": { "scenario": "total" } },
+		"one": { "props": { "scenario": "one" } },
+		"few": { "props": { "scenario": "few" } },
+		"looks": { "props": { "scenario": "looks" } },
+		"slot": { "props": { "scenario": "slot" } },
+		"slot-xs": { "props": { "scenario": "slot-xs" } },
+		"mixed": { "props": { "scenario": "mixed" } },
+		"named": { "props": { "scenario": "named" } },
+		"rest": { "props": { "scenario": "rest" } },
+		"card": { "props": { "scenario": "card" } },
+		"sizes": { "props": { "scenario": "sizes" } },
+		"markup": { "props": { "scenario": "markup" } },
+		"live": { "props": { "scenario": "live" } }
+	}
+}

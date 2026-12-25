@@ -11,6 +11,9 @@
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
+      "IAvatarGroupBase",
+      "IAvatarGroupBasePerson",
+      "IAvatarGroupBasePopup",
       "IBadgeBase",
       "IBadgeBaseLeading",
       "IBreadcrumbBase",
@@ -165,6 +168,8 @@
       "IAlertActions",
       "IAlertDefault",
       "IAvatar",
+      "IAvatarGroup",
+      "IAvatarGroupPerson",
       "IAvatarIcon",
       "IAvatarImage",
       "IBadge",
@@ -442,6 +447,63 @@
         "status",
         "statusLabel",
         "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "selectors": [
+        "uf-i-avatar-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "shape",
+        "size",
+        "style",
+        "total",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "selectors": [
+        "uf-i-avatar-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "size",
+        "style",
+        "total",
         "ufAttributes",
         "ufListeners"
       ],
@@ -3160,6 +3222,21 @@
     "IAvatarBaseImage": {
       "selectors": [
         "ng-template[ufIAvatarBaseImage]"
+      ]
+    },
+    "IAvatarGroupBasePerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePerson]"
+      ]
+    },
+    "IAvatarGroupBasePopup": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePopup]"
+      ]
+    },
+    "IAvatarGroupPerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupPerson]"
       ]
     },
     "IAvatarIcon": {
