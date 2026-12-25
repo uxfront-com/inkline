@@ -283,10 +283,10 @@ export const useStepperRecipe = createUseRecipe(
 			color: "@stepper.error.color",
 		});
 		selector(inState('[data-status="error"]', "note"), { color: "@stepper.error.note.color" });
-		// Not filled, so the heavy outline shows on a step that's done or failed too.
+		// Not filled, so the heavy outline shows on a step that's done or failed too. An optional one keeps
+		// its dashes.
 		selector(inState("[data-current][data-status]", "marker"), {
 			borderWidth: "3px",
-			borderStyle: "solid",
 			borderColor: "@stepper.current.color",
 			background: "transparent",
 			color: "inherit",

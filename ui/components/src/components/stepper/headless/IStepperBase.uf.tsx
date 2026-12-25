@@ -3,6 +3,7 @@ import { computed, defineModel, isDev, onMounted, watch } from "@uxfront/unframe
 import {
 	currentIndex,
 	elementOf,
+	isCurrent,
 	keyOf,
 	noteOf,
 	problemsOf,
@@ -90,11 +91,14 @@ export default function IStepperBase({
 						key={keyOf(steps, step, index)}
 						data-slot="step"
 						data-status={step.status ?? "todo"}
-						data-current={index === current.value ? "" : undefined}
+						data-current={isCurrent(current.value, index) ? "" : undefined}
 						data-optional={step.optional ? "" : undefined}
 					>
 						{elementOf(step) === "span" ? (
-							<span data-slot="control" aria-current={index === current.value ? "step" : undefined}>
+							<span
+								data-slot="control"
+								aria-current={isCurrent(current.value, index) ? "step" : undefined}
+							>
 								<span data-slot="content">
 									<span data-slot="marker">
 										<span data-slot="number">{index + 1}</span>
@@ -116,7 +120,7 @@ export default function IStepperBase({
 									</span>{" "}
 									<span data-slot="label">{step.label}</span>
 									<span data-slot="state">
-										{`, ${wordsOf(step, index === current.value, labels)}`}
+										{`, ${wordsOf(step, isCurrent(current.value, index), labels)}`}
 									</span>
 									{/* The state already says it, so screen readers would hear it twice. */}
 									{noteOf(step, labels) ? (
@@ -132,7 +136,7 @@ export default function IStepperBase({
 								data-slot="control"
 								type={elementOf(step) === "a" ? undefined : "button"}
 								href={elementOf(step) === "a" ? step.href : undefined}
-								aria-current={index === current.value ? "step" : undefined}
+								aria-current={isCurrent(current.value, index) ? "step" : undefined}
 								onClick={() => press(index)}
 							>
 								<span data-slot="content">
@@ -156,7 +160,7 @@ export default function IStepperBase({
 									</span>{" "}
 									<span data-slot="label">{step.label}</span>
 									<span data-slot="state">
-										{`, ${wordsOf(step, index === current.value, labels)}`}
+										{`, ${wordsOf(step, isCurrent(current.value, index), labels)}`}
 									</span>
 									{noteOf(step, labels) ? (
 										<span data-slot="note" aria-hidden="true">

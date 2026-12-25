@@ -26,6 +26,14 @@ export function currentIndex(steps: Array<StepperStep>, value: string): number {
 	);
 }
 
+/**
+ * Whether the step at `index` is the current one. An attribute calls this and doesn't compare the two
+ * itself: Qwik would keep the `index` it first drew, and leave the mark behind when a step moves.
+ */
+export function isCurrent(current: number, index: number): boolean {
+	return index === current;
+}
+
 /** A step's key in its list, which stays its own when two steps share a `value` by mistake. */
 export function keyOf(steps: Array<StepperStep>, step: StepperStep, index: number): string {
 	return steps.findIndex((other) => other.value === step.value) === index

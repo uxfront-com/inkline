@@ -215,6 +215,53 @@ describeTargets("stepper/stepper", () => {
 	});
 
 	it(
+		"stepper/current-step: the mark stays on its step when the steps before it change",
+		interactive,
+		async () => {
+			const view = await mountScenario(StepperCase, "branch");
+			const toggle = view.container.querySelector("#gift")!;
+			const marked = () => ({
+				control: current(view).map((index) => part(steps(view)[index]!, "label").textContent),
+				step: steps(view)
+					.filter((step) => step.dataset.current !== undefined)
+					.map((step) => part(step, "label").textContent),
+				words: heard(view).filter((words) => words.endsWith("current step")),
+			});
+			const onAddress = {
+				control: ["Address"],
+				step: ["Address"],
+				words: ["Address, current step"],
+			};
+			expect(marked()).toEqual(onAddress);
+
+			await userEvent.click(toggle);
+			await expect.poll(() => steps(view).length).toBe(4);
+			await settle();
+			expect(marked()).toEqual(onAddress);
+			const numbers = steps(view).map((step) => part(step, "number").textContent);
+			expect(numbers).toEqual(["1", "2", "3", "4"]);
+			// The first step kept its place and changed its state.
+			expect(steps(view)[0]!.dataset).toMatchObject({ status: "error", optional: "" });
+			expect(spoken(steps(view)[0]!)).toBe("Cart, optional, needs a fix");
+
+			// A press goes by the step, and not by the place it was drawn in.
+			await userEvent.click(control(view, 0));
+			await expect.poll(() => bound(view)).toBe("cart");
+			await userEvent.click(control(view, 2));
+			await expect.poll(() => bound(view)).toBe("address");
+			await settle();
+			expect(marked()).toEqual(onAddress);
+
+			await userEvent.click(toggle);
+			await expect.poll(() => steps(view).length).toBe(3);
+			await settle();
+			expect(marked()).toEqual(onAddress);
+			expect(steps(view)[0]!.dataset.status).toBe("done");
+			expect("optional" in steps(view)[0]!.dataset).toBe(false);
+		},
+	);
+
+	it(
 		"stepper/goes-back: a click, a tap, Enter and Space each go to a reached step",
 		interactive,
 		async () => {
@@ -375,6 +422,19 @@ describeTargets("stepper/stepper", () => {
 			await view.unmount();
 		}
 	});
+
+	it(
+		"stepper/state-look: an optional step keeps its dashes while it's current",
+		interactive,
+		async () => {
+			const view = await mountScenario(StepperCase, "place");
+			await userEvent.click(view.container.querySelector("#next")!);
+			await expect.poll(() => current(view)).toEqual([3]);
+			const mark = getComputedStyle(part(steps(view)[3]!, "marker"));
+			expect(mark.borderTopStyle).toBe("dashed");
+			expect(mark.borderTopWidth).toBe("3px");
+		},
+	);
 
 	it("stepper/fits-screen: eight long names fit 320px, both ways, closed and open", async () => {
 		await page.viewport(NARROW, 800);

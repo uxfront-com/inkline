@@ -41,7 +41,7 @@ export interface StepperBaseProps extends Pick<
 > {
 	/** Every step, in order. */
 	steps: Array<StepperStep>;
-	/** Names the list, `"Steps"` by default. */
+	/** Names the list, `"Steps"` by default. Use it in place of `aria-label`, which lands on the root. */
 	label?: string;
 	/** The id of a visible heading that names the list, in place of `label`. */
 	ariaLabelledby?: string;

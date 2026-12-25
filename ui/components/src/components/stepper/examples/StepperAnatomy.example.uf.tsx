@@ -14,7 +14,8 @@ const steps: Array<StepperStep> = [
 // `aria-hidden`. A vertical Stepper looks the same at any width, so its marks are where the numbers
 // expect them on a phone too: at `lg` each is 2.25rem tall and 3.5rem below the one before. Under it is
 // a horizontal one with too little room, which shows the compact line. The dashed outlines are only in
-// the diagram, since the container and a step draw no edge. The last one is around the second step.
+// the diagram, since the container and a step draw no edge. The last one is around the second step, its
+// mark and focus ring included.
 /**
  * The parts of a stepper, top to bottom and compact. The dashed outlines are only in the diagram.
  *
@@ -46,7 +47,7 @@ export default function StepperAnatomy() {
 				/>
 				<span
 					aria-hidden="true"
-					class="_position:absolute _top:[3.5rem] _inset-inline-start:[3rem] _inset-inline-end:[0.5rem] _height:[2.25rem] _outline-width:[1px] _outline-style:dashed _outline-color:text-weak"
+					class="_position:absolute _top:[3.125rem] _inset-inline-start:[-0.375rem] _inset-inline-end:[0.5rem] _height:[3rem] _outline-width:[1px] _outline-style:dashed _outline-color:text-weak"
 				/>
 				{/* The focus ring, drawn over the second mark as `useStepperRecipe` draws it on
 				 `:focus-visible`: 2px solid `@color.focus`, 2px outside it. */}
