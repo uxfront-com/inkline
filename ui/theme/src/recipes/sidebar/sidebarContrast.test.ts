@@ -52,7 +52,7 @@ describe("sidebar contrast", () => {
 		if (typeof value === "object" && value !== null && "name" in value) {
 			return resolve(`@${String(value.name)}`, theme);
 		}
-		const token = String(value);
+		const token = String(value).replace(/^var\(--(\w+)--([\w-]+)\)$/, "@$1.$2");
 		if (!token.startsWith("@")) {
 			return token;
 		}
@@ -132,10 +132,17 @@ describe("sidebar contrast", () => {
 	 * The color `ISidebar` gives a part. `inherit` is the color around it, and with no rule at all it's
 	 * `otherwise`.
 	 */
-	function inside(slot: string, state: string, around: string, otherwise: string): string {
+	function inside(
+		slot: string,
+		state: string,
+		around: string,
+		otherwise: string,
+		panel = "",
+	): string {
+		const own = NAV.replace("[data-color]", `[data-color="${panel}"]`);
 		const rules = selectors.filter(
 			({ query }) =>
-				query.startsWith(`${NAV} `) &&
+				(query.startsWith(`${NAV} `) || query.startsWith(`${own} `)) &&
 				query.includes(`[data-slot="${slot}"]`) &&
 				!/svg|:empty|dialog|collapsed/.test(query),
 		);
@@ -157,7 +164,13 @@ describe("sidebar contrast", () => {
 							const css = look(part, { color, variant: "ghost", active }, state, dark);
 							// A link that's hovered or pressed is under the pointer, and the recipe's color loses there.
 							if (state === "hover" || state === "active") {
-								css.color = inside("link", "hover", own.color as string, globalHover as string);
+								css.color = inside(
+									"link",
+									"hover",
+									own.color as string,
+									globalHover as string,
+									color,
+								);
 							}
 							const name = `${active === "true" ? "current " : ""}${part}, ${state}`;
 							add(name, css, TEXT);

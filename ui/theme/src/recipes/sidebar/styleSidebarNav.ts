@@ -1,11 +1,11 @@
 import type { Styleframe } from "@styleframe/core";
 
 /**
- * What `ISidebar` renders as its root, which always has `data-size`. Everything here is scoped to it, so markup
- * of your own that wears the recipe keeps its look, on a `<nav>` too. `:where()` leaves the attribute out of the
- * specificity.
+ * What `ISidebar` renders as its root, which always has its `color` in `data-color`. Everything here is scoped
+ * to it, so markup of your own that wears the recipe keeps its look, on a `<nav>` too. `:where()` leaves the
+ * attribute out of the specificity.
  */
-export const NAV = "nav.sidebar:where([data-size])";
+export const NAV = "nav.sidebar:where([data-color])";
 
 /** Where the panel gives way to a bar with a "Menu" button. The component asks whether the bar shows. */
 const SMALL = "@media (width < 48rem)";
@@ -22,6 +22,12 @@ const FORCED_COLORS = "@media (forced-colors: active)";
 // Tokens are read as CSS variables here, since a `@token` a theme leaves out fails the whole build, and people
 // who only use the recipes never needed these.
 const MOVE = "var(--duration--normal) var(--easing--ease-out)";
+/** The strongest text of each color, for a row under the pointer. */
+const HOVERED = {
+	light: "var(--color--gray-900)",
+	dark: "var(--color--white)",
+	neutral: "var(--color--text)",
+} as const;
 
 /** Out of sight, and still in the name: `display: none` would take the name away too. */
 const VISUALLY_HIDDEN = {
@@ -132,8 +138,12 @@ export function styleSidebarNav({ selector }: Styleframe): void {
 	// A long name wraps, and never widens the panel.
 	selector(row, { boxSizing: "border-box", minHeight: "1.5rem", whiteSpace: "normal" });
 	// Styleframe's global `a:hover` gives every link a color and an underline, for a page's own background.
-	// That color can't be read on a `dark` sidebar, so a row takes the panel's, as the buttons do.
-	selector(row, { [HOVER]: { "&:hover": { color: "inherit", textDecoration: "none" } } });
+	// That color can't be read on a `dark` sidebar, and it wins over the recipe's, so each row gets one here.
+	for (const [color, text] of Object.entries(HOVERED)) {
+		selector(row.replace("[data-color]", `[data-color="${color}"]`), {
+			[HOVER]: { "&:hover": { color: text, textDecoration: "none" } },
+		});
+	}
 	selector(`${row} > [data-slot="label"]`, {
 		flex: "1 1 0",
 		minWidth: "0",

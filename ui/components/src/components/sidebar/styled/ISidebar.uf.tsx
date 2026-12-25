@@ -46,6 +46,7 @@ export default function ISidebar({
 				variant,
 				size,
 			})}
+			data-color={color}
 			id={id}
 			label={label}
 			items={items}
