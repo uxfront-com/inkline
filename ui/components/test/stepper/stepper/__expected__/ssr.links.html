@@ -1,0 +1,74 @@
+<div>
+  <div class="-color-primary -orientation-horizontal -size-md stepper" data-color="primary" data-orientation="horizontal" data-size="md">
+    <details data-slot="summary">
+      <summary data-slot="trigger">
+        <span data-slot="count">
+          "Step 2 of 3"
+        </span>
+        " "
+        <span data-slot="name">
+          "Address"
+        </span>
+      </summary>
+    </details>
+    <ol aria-label="Steps" data-slot="list" role="list">
+      <li data-slot="step" data-status="done">
+        <a data-slot="control" href="#cart">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "1"
+              </span>
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" width="16">
+                <path d="m3.5 8.5 3 3 6-7"></path>
+              </svg>
+            </span>
+            " "
+            <span data-slot="label">
+              "Cart"
+            </span>
+            <span data-slot="state">
+              ", done"
+            </span>
+          </span>
+        </a>
+      </li>
+      <li data-current="" data-slot="step" data-status="todo">
+        <span aria-current="step" data-slot="control">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "2"
+              </span>
+            </span>
+            " "
+            <span data-slot="label">
+              "Address"
+            </span>
+            <span data-slot="state">
+              ", current step"
+            </span>
+          </span>
+        </span>
+      </li>
+      <li data-slot="step" data-status="todo">
+        <span data-slot="control">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "3"
+              </span>
+            </span>
+            " "
+            <span data-slot="label">
+              "Payment"
+            </span>
+            <span data-slot="state">
+              ", not done yet"
+            </span>
+          </span>
+        </span>
+      </li>
+    </ol>
+  </div>
+</div>

@@ -114,6 +114,7 @@
       "ISliderBase",
       "ISliderBaseParts",
       "ISpinnerBase",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -246,6 +247,7 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITableCell",
@@ -2392,6 +2394,52 @@
         "ufListeners"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IStepper": {
+      "selectors": [
+        "uf-i-stepper"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "selectors": [
+        "uf-i-stepper-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },

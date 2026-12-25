@@ -1,0 +1,16 @@
+{
+	"description": "The styled Stepper: a checkout whose steps are in each state, with links, eight long names, in German with a heading for a name, on its own with nothing bound, with new step objects on each change, with a step that's done, failed or optional while it's current, with the page's own attributes and with each mistake it warns about.",
+	"ssr": {
+		"place": { "props": { "scenario": "place" } },
+		"links": { "props": { "scenario": "links" } },
+		"long": { "props": { "scenario": "long" } },
+		"words": { "props": { "scenario": "words" } },
+		"unbound": { "props": { "scenario": "unbound" } },
+		"fresh": { "props": { "scenario": "fresh" } },
+		"both": { "props": { "scenario": "both" } },
+		"attributes": { "props": { "scenario": "attributes" } },
+		"unknown": { "props": { "scenario": "unknown" } },
+		"repeated": { "props": { "scenario": "repeated" } },
+		"single": { "props": { "scenario": "single" } }
+	}
+}
