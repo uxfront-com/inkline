@@ -54,12 +54,14 @@ describe("empty state contrast", () => {
 	const declared = (query: string, property: string) =>
 		rules(query)
 			.map((rule) => (rule.declarations as Slot)[property])
-			.findLast((value) => value !== undefined);
+			.filter((value) => value !== undefined)
+			.at(-1);
 	/** The picture's color at a size, whose rule comes after the default's. */
 	const pictureColor = (size: string) =>
 		[":where(.empty-state)", `:where(.empty-state.-size-${size})`]
 			.flatMap((query) => rules(query).flatMap((rule) => rule.variables))
-			.findLast(({ name }) => name === "empty-state.media.color")!.value;
+			.filter(({ name }) => name === "empty-state.media.color")
+			.at(-1)!.value;
 
 	/** A color the recipe sets, where `around` is the color of the text around it. */
 	function paint(value: unknown, around: string, background: string, theme: Slot): string {
@@ -77,8 +79,8 @@ describe("empty state contrast", () => {
 		{
 			place: `the ${theme} page`,
 			theme: values,
-			text: "@color.text" as unknown,
-			background: "@color.background" as unknown,
+			text: "@color.text",
+			background: "@color.background",
 		},
 		...card.compoundVariants!.map(({ match, css }) => {
 			const look = (theme === "dark" ? (css as Slot)["&:dark"] : css) as Slot;

@@ -18,7 +18,9 @@ let messages: Array<string> = [];
 const heard = () => messages;
 const listener = new MutationObserver((changes) => {
 	for (const { target, addedNodes } of changes) {
-		if (!(target as Element).matches("[data-inkline-announcer]")) continue;
+		if (!(target as Element).matches("[data-inkline-announcer]")) {
+			continue;
+		}
 		messages.push(...[...addedNodes].map((message) => message.textContent ?? ""));
 	}
 });
