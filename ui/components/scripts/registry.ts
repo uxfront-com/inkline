@@ -72,10 +72,11 @@ const PARTS: Record<string, Array<string>> = {
 /**
  * The styled components whose recipe a component wears without rendering them. The Combobox's root
  * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too. The
- * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the
- * Number Input's field the Input's.
+ * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the Color
+ * Picker's and the Number Input's fields the Input's.
  */
 const RECIPES: Record<string, Array<string>> = {
+	IColorPicker: ["IInput"],
 	ICombobox: ["ISelect"],
 	ICommandPalette: ["IDialog"],
 	ITimePicker: ["ISelect", "ICombobox"],
