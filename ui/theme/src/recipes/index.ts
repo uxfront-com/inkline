@@ -29,6 +29,7 @@ export * from "./input-date";
 export * from "./link";
 export * from "./media";
 export * from "./nav";
+export * from "./number-input";
 export * from "./otp";
 export * from "./page-hero";
 export * from "./pagination";
