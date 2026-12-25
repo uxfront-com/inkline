@@ -12,6 +12,7 @@
 export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/accordion": "/components/accordion/recipe",
 	"/recipes/avatar": "/components/avatar/recipe",
+	"/recipes/avatar-group": "/components/avatar-group/recipe",
 	"/recipes/badge": "/components/badge/recipe",
 	"/recipes/breadcrumb": "/components/breadcrumb/recipe",
 	"/recipes/button": "/components/button/recipe",

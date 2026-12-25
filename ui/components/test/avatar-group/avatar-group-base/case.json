@@ -1,0 +1,9 @@
+{
+	"description": "The headless avatar group: people shown, hidden and not loaded, a photo, everyone shown with no size, and a panel of the page's own.",
+	"ssr": {
+		"default": { "props": { "scenario": "default" } },
+		"photo": { "props": { "scenario": "photo" } },
+		"bare": { "props": { "scenario": "bare" } },
+		"popup": { "props": { "scenario": "popup" } }
+	}
+}

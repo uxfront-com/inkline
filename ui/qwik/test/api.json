@@ -5,6 +5,7 @@
       "IAccordionItemBase",
       "IAlertBase",
       "IAvatarBase",
+      "IAvatarGroupBase",
       "IBadgeBase",
       "IBreadcrumbBase",
       "IButtonBase",
@@ -13,6 +14,8 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IColorPickerBase",
+      "IColorPickerPanelBase",
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
@@ -36,6 +39,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -50,6 +54,7 @@
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -73,6 +78,7 @@
       "IAccordionItem",
       "IAlert",
       "IAvatar",
+      "IAvatarGroup",
       "IBadge",
       "IBreadcrumb",
       "IButton",
@@ -81,6 +87,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
       "ICombobox",
       "ICommandPalette",
       "IContextMenu",
@@ -100,6 +107,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INumberInput",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -109,6 +117,7 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITabs",
@@ -261,6 +270,58 @@
         "status",
         "statusLabel",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "person$",
+        "personLabel",
+        "plain",
+        "ref",
+        "restLabel",
+        "shape",
+        "size",
+        "style",
+        "total",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "person$",
+        "personLabel",
+        "plain",
+        "popup$",
+        "ref",
+        "restLabel",
+        "size",
+        "style",
+        "total"
       ],
       "models": [],
       "events": [],
@@ -637,6 +698,102 @@
       ],
       "events": [
         "onCheckedChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon$",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon$",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "popup$",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "props": [
+        "alpha",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "icon$",
+        "id",
+        "labels",
+        "locale",
+        "ref",
+        "size",
+        "style",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
       ],
       "attributes": true
     },
@@ -1502,6 +1659,90 @@
       "events": [],
       "attributes": true
     },
+    "INumberInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "decimals",
+        "decreaseIcon$",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon$",
+        "labels",
+        "largeStep",
+        "leading$",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "trailing$",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "decimals",
+        "decreaseIcon$",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon$",
+        "labels",
+        "largeStep",
+        "leading$",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "trailing$"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
     "IOtpInput": {
       "props": [
         "ariaDescribedby",
@@ -2035,6 +2276,46 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IStepper": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange$"
+      ],
       "attributes": true
     },
     "ISwitch": {

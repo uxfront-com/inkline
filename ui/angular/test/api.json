@@ -11,6 +11,9 @@
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
+      "IAvatarGroupBase",
+      "IAvatarGroupBasePerson",
+      "IAvatarGroupBasePopup",
       "IBadgeBase",
       "IBadgeBaseLeading",
       "IBreadcrumbBase",
@@ -34,6 +37,11 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "ICheckboxGroupBaseOptions",
+      "IColorPickerBase",
+      "IColorPickerBaseIcon",
+      "IColorPickerBasePopup",
+      "IColorPickerPanelBase",
+      "IColorPickerPanelBaseIcon",
       "IComboboxBase",
       "IComboboxBaseArrow",
       "IComboboxBaseGroupLabel",
@@ -86,6 +94,11 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "INumberInputBase",
+      "INumberInputBaseDecreaseIcon",
+      "INumberInputBaseIncreaseIcon",
+      "INumberInputBaseLeading",
+      "INumberInputBaseTrailing",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -114,6 +127,7 @@
       "ISliderBase",
       "ISliderBaseParts",
       "ISpinnerBase",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -160,6 +174,8 @@
       "IAlertActions",
       "IAlertDefault",
       "IAvatar",
+      "IAvatarGroup",
+      "IAvatarGroupPerson",
       "IAvatarIcon",
       "IAvatarImage",
       "IBadge",
@@ -183,6 +199,8 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
+      "IColorPickerIcon",
       "ICombobox",
       "IComboboxArrow",
       "IComboboxGroupLabel",
@@ -229,6 +247,11 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "INumberInput",
+      "INumberInputDecreaseIcon",
+      "INumberInputIncreaseIcon",
+      "INumberInputLeading",
+      "INumberInputTrailing",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -246,6 +269,7 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITableCell",
@@ -432,6 +456,63 @@
         "status",
         "statusLabel",
         "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "selectors": [
+        "uf-i-avatar-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "shape",
+        "size",
+        "style",
+        "total",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "selectors": [
+        "uf-i-avatar-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "size",
+        "style",
+        "total",
         "ufAttributes",
         "ufListeners"
       ],
@@ -840,6 +921,108 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "selectors": [
+        "uf-i-color-picker"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "selectors": [
+        "uf-i-color-picker-base"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "selectors": [
+        "uf-i-color-picker-panel-base"
+      ],
+      "props": [
+        "alpha",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "id",
+        "labels",
+        "locale",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
       ],
       "attributes": true
     },
@@ -1809,6 +1992,89 @@
       "events": [],
       "attributes": true
     },
+    "INumberInput": {
+      "selectors": [
+        "uf-i-number-input"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "selectors": [
+        "uf-i-number-input-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
     "IOtpInput": {
       "selectors": [
         "uf-i-otp-input"
@@ -2392,6 +2658,52 @@
         "ufListeners"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IStepper": {
+      "selectors": [
+        "uf-i-stepper"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "selectors": [
+        "uf-i-stepper-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },
@@ -3069,6 +3381,21 @@
         "ng-template[ufIAvatarBaseImage]"
       ]
     },
+    "IAvatarGroupBasePerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePerson]"
+      ]
+    },
+    "IAvatarGroupBasePopup": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePopup]"
+      ]
+    },
+    "IAvatarGroupPerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupPerson]"
+      ]
+    },
     "IAvatarIcon": {
       "selectors": [
         "ng-template[ufIAvatarIcon]"
@@ -3217,6 +3544,26 @@
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IColorPickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerBaseIcon]"
+      ]
+    },
+    "IColorPickerBasePopup": {
+      "selectors": [
+        "ng-template[ufIColorPickerBasePopup]"
+      ]
+    },
+    "IColorPickerIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerIcon]"
+      ]
+    },
+    "IColorPickerPanelBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerPanelBaseIcon]"
       ]
     },
     "IComboboxArrow": {
@@ -3497,6 +3844,46 @@
     "ILinkTrailing": {
       "selectors": [
         "ng-template[ufILinkTrailing]"
+      ]
+    },
+    "INumberInputBaseDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseDecreaseIcon]"
+      ]
+    },
+    "INumberInputBaseIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseIncreaseIcon]"
+      ]
+    },
+    "INumberInputBaseLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseLeading]"
+      ]
+    },
+    "INumberInputBaseTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseTrailing]"
+      ]
+    },
+    "INumberInputDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputDecreaseIcon]"
+      ]
+    },
+    "INumberInputIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputIncreaseIcon]"
+      ]
+    },
+    "INumberInputLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputLeading]"
+      ]
+    },
+    "INumberInputTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputTrailing]"
       ]
     },
     "IPopoverBaseBody": {
