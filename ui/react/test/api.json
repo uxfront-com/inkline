@@ -29,6 +29,7 @@
       "IDropdownMenuSeparatorBase",
       "IFieldBase",
       "IFieldGroupBase",
+      "IFileUploadBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -65,6 +66,7 @@
       "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITreeViewBase",
+      "fileOf",
       "toast"
     ],
     "./styled": [
@@ -95,6 +97,7 @@
       "IDropdownMenuSeparator",
       "IField",
       "IFieldGroup",
+      "IFileUpload",
       "IHamburgerMenu",
       "IInput",
       "ILink",
@@ -1198,6 +1201,76 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IFileUpload": {
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "onCancel",
+        "onFilesChange",
+        "onRemove",
+        "onRetry"
+      ],
+      "attributes": true
+    },
+    "IFileUploadBase": {
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "classes",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "onCancel",
+        "onFilesChange",
+        "onRemove",
+        "onRetry"
+      ],
       "attributes": true
     },
     "IHamburgerMenu": {
@@ -2335,6 +2408,7 @@
     }
   },
   "functions": [
+    "fileOf",
     "toast"
   ]
 }
