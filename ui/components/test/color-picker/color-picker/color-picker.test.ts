@@ -381,6 +381,10 @@ describeTargets("color-picker/color-picker", () => {
 			expect(field().value).toBe(value());
 			expect(message()).toBe("The closest color a screen can show everywhere: vibrant green");
 			expect(isMarked()).toBe(false);
+			const closest = field().value;
+			await retype(closest);
+			await keys("{Tab}");
+			expect(message()).toBe("The closest color a screen can show everywhere: vibrant green");
 			await enter(BLUE);
 			expect(message()).toBe("vibrant blue");
 		},
@@ -500,6 +504,33 @@ describeTargets("color-picker/color-picker", () => {
 		},
 	);
 
+	it(
+		"color-picker/square-keys: leaves an arrow with Ctrl, Alt or Meta to the browser",
+		interactive,
+		async () => {
+			await mount({ start: BLUE, inline: true });
+			// The page hears each key after the panel, and stops what the browser would do with it.
+			const taken: Array<boolean> = [];
+			const listen = (event: KeyboardEvent) => {
+				if (event.key === "ArrowUp") {
+					taken.push(event.defaultPrevented);
+					event.preventDefault();
+				}
+			};
+			document.addEventListener("keydown", listen);
+			for (const channel of ["saturation", "hue"] as const) {
+				slider(channel).focus();
+				for (const modifier of ["Control", "Alt", "Meta"]) {
+					await keys(`{${modifier}>}{ArrowUp}{/${modifier}}`);
+				}
+			}
+			document.removeEventListener("keydown", listen);
+			expect(taken).toEqual([false, false, false, false, false, false]);
+			expect(value()).toBe(BLUE);
+			expect(commits()).toBe("");
+		},
+	);
+
 	it("color-picker/keyboard: keys alone reach every edge", interactive, async () => {
 		await mount({ start: BLUE, inline: true, alpha: true });
 		slider("saturation").focus();
@@ -593,6 +624,48 @@ describeTargets("color-picker/color-picker", () => {
 				);
 			}
 		}
+	});
+
+	it("color-picker/no-drag: a right press changes nothing", interactive, async () => {
+		await mount({ start: BLUE, inline: true });
+		await userEvent.click(square(), { button: "right", position: { x: 5, y: 5 } });
+		await frames();
+		expect(value()).toBe(BLUE);
+		expect(commits()).toBe("");
+	});
+
+	it("color-picker/no-drag: a second finger does nothing during a drag", interactive, async () => {
+		await mount({ start: BLUE, inline: true });
+		// The browser captures only pointers of its own, and these two are the test's.
+		square().setPointerCapture = () => undefined;
+		const finger = (type: string, pointerId: number, x: number, y: number) => {
+			const point = at(square(), x, y);
+			square().dispatchEvent(
+				new PointerEvent(type, {
+					pointerId,
+					pointerType: "touch",
+					clientX: point.x,
+					clientY: point.y,
+					bubbles: true,
+					cancelable: true,
+				}),
+			);
+		};
+		finger("pointerdown", 11, 0.5, 0.5);
+		await frames();
+		const first = value();
+		expect(first).not.toBe(BLUE);
+		finger("pointerdown", 12, 0.9, 0.1);
+		finger("pointermove", 12, 0.8, 0.2);
+		finger("pointerup", 12, 0.8, 0.2);
+		await frames();
+		expect(value()).toBe(first);
+		expect(commits()).toBe("");
+		finger("pointermove", 11, 0.2, 0.2);
+		finger("pointerup", 11, 0.2, 0.2);
+		await frames();
+		expect(value()).not.toBe(first);
+		expect(commits()).toBe(value());
 	});
 
 	it("color-picker/no-drag: a press does nothing in a disabled fieldset", interactive, async () => {
