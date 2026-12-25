@@ -11,6 +11,7 @@
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
+      "ICarouselBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -86,6 +87,7 @@
       "IButton",
       "ICalendar",
       "ICard",
+      "ICarousel",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -558,6 +560,53 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ICarousel": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "heading",
+        "label",
+        "labels",
+        "locale",
+        "next",
+        "previous",
+        "size",
+        "slide",
+        "slides",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ICarouselBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "heading",
+        "label",
+        "labels",
+        "locale",
+        "next",
+        "previous",
+        "size",
+        "slide",
+        "slides",
+        "style"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
       "attributes": true
     },
     "ICheckbox": {
