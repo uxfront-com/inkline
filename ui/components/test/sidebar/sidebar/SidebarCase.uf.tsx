@@ -69,7 +69,7 @@ export default function SidebarCase({
 				type="button"
 				id="go"
 				onClick={() => {
-					current.value = "#billing";
+					current.value = current.value === "#billing" ? "#sales" : "#billing";
 				}}
 			>
 				Go to Billing

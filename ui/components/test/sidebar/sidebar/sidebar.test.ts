@@ -10,6 +10,7 @@ import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 
 import SidebarLanguages from "../../../src/components/sidebar/examples/SidebarLanguages.example.uf.tsx";
+import { changedGroups } from "../../../src/components/sidebar/layer";
 import SidebarCase from "./SidebarCase.uf.tsx";
 import type { SidebarCaseProps } from "./SidebarCase.uf.tsx";
 
@@ -80,6 +81,29 @@ const still = () =>
 	expect
 		.poll(() => document.getAnimations().filter((each) => each.playState === "running"))
 		.toEqual([]);
+
+/** The contrast of an element's text with what's behind it, from the colors the browser computed. */
+function contrastOf(element: Element): number {
+	const behind = (at: Element | null): string => {
+		const color = at ? getComputedStyle(at).backgroundColor : "rgb(255, 255, 255)";
+		return color === "rgba(0, 0, 0, 0)" ? behind(at!.parentElement) : color;
+	};
+	// The tokens are `oklch()`, and a canvas turns any color into red, green and blue.
+	const canvas = document.createElement("canvas").getContext("2d")!;
+	const luminance = (color: string) => {
+		canvas.fillStyle = color;
+		canvas.fillRect(0, 0, 1, 1);
+		const [red, green, blue] = [...canvas.getImageData(0, 0, 1, 1).data].map((channel) => {
+			const value = channel / 255;
+			return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+		});
+		return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!;
+	};
+	const [dark, light] = [getComputedStyle(element).color, behind(element)]
+		.map(luminance)
+		.sort((a, b) => a - b);
+	return (light! + 0.05) / (dark! + 0.05);
+}
 
 const mount = (props: SidebarCaseProps = {}) => mountCase(SidebarCase, { props });
 
@@ -259,6 +283,41 @@ describeTargets("sidebar/sidebar", () => {
 			expect(marked(part("reports"))).toBe(true);
 		},
 	);
+
+	// The page's own stylesheet has a color and an underline for every hovered link, which no recipe sees.
+	it("sidebar/contrast holds on a link under the pointer, on every panel", async () => {
+		for (const color of ["light", "dark", "neutral"] as const) {
+			for (const variant of ["solid", "soft", "subtle"] as const) {
+				const view = await mount({ color, variant });
+				for (const id of ["home", "sales"]) {
+					await userEvent.hover(part(id));
+					await expect.poll(() => part(id).matches(":hover")).toBe(true);
+					const { textDecorationLine } = getComputedStyle(part(id));
+					const name = `${id} on ${color}, ${variant}`;
+					expect(contrastOf(part(id)), name).toBeGreaterThanOrEqual(4.5);
+					expect(textDecorationLine, name).toBe("none");
+				}
+				await view.unmount();
+			}
+		}
+	});
+
+	it("sidebar/contrast holds on a link under the pointer in the Drawer", interactive, async () => {
+		await resize(PHONE);
+		for (const color of ["light", "dark", "neutral"] as const) {
+			for (const variant of ["solid", "soft", "subtle"] as const) {
+				const view = await mount({ color, variant });
+				await openDrawer();
+				for (const id of ["home", "sales"]) {
+					await userEvent.hover(part(id));
+					await expect.poll(() => part(id).matches(":hover")).toBe(true);
+					const name = `${id} on ${color}, ${variant}`;
+					expect(contrastOf(part(id)), name).toBeGreaterThanOrEqual(4.5);
+				}
+				await view.unmount();
+			}
+		}
+	});
 
 	it("sidebar/app-says-where marks what the app says, whatever the address is", async () => {
 		const address = location.href;
@@ -592,6 +651,45 @@ describeTargets("sidebar/sidebar", () => {
 		}
 	});
 
+	it("sidebar/first-paint folds with a details of the app's own open in the footer", async () => {
+		await mount({ folded: true, start: "#home" });
+		const own = document.createElement("details");
+		own.open = true;
+		own.append(document.createElement("summary"));
+		slot("footer").append(own);
+		expect(widthOf(root())).toBe(RAIL);
+		own.remove();
+	});
+
+	// A copy of the page's markup has no script, like the page before it runs.
+	it("sidebar/before-script gives a group on a saved fold the room for its links", async () => {
+		await mount({ folded: true, start: "#home" });
+		const before = root().cloneNode(true) as HTMLElement;
+		root().after(before);
+		expect(widthOf(before)).toBe(RAIL);
+		before.querySelector("details")!.open = true;
+		expect(widthOf(before)).toBe(PANEL);
+		const link = before.querySelector('[id="app-sales"]')!;
+		expect(shows(link)).toBe(true);
+		expect(widthOf(link)).toBeGreaterThan(RAIL);
+		before.remove();
+	});
+
+	it("sidebar/before-script keeps a group people opened, when a framework closes it as it starts", async () => {
+		await mount({ start: "#home" });
+		const before = root().cloneNode(true) as HTMLElement;
+		root().after(before);
+		const details = before.querySelector("details")!;
+		expect(changedGroups(before, [])).toEqual([]);
+		const said = new Promise((resolve) => details.addEventListener("toggle", resolve));
+		details.open = true;
+		expect(changedGroups(before, [])).toEqual([["reports", true]]);
+		await said;
+		details.open = false;
+		expect(changedGroups(before, [])).toEqual([["reports", true]]);
+		before.remove();
+	});
+
 	it("sidebar/before-script opens each group with no script", async () => {
 		await mount();
 		await press(part("settings"));
@@ -646,6 +744,10 @@ describeTargets("sidebar/sidebar", () => {
 			await expect.poll(() => group("settings").open).toBe(true);
 			await settle();
 			expect(group("reports").open).toBe(false);
+			// It was closed for as long as they were there. A later route to a page in it opens it again.
+			find("#go").click();
+			await expect.poll(() => group("reports").open).toBe(true);
+			expect(shows(part("sales"))).toBe(true);
 		},
 	);
 
@@ -799,6 +901,41 @@ describeTargets("sidebar/sidebar", () => {
 		// The sidebar's width and a group's arrow.
 		const allowed = "(prefers-reduced-motion: no-preference)";
 		expect(conditions).toEqual([allowed, allowed]);
+	});
+
+	// The recipes' own promise to people who don't use the component.
+	it("sidebar recipes leave a sidebar built by hand as it is, on a nav as on an aside", async () => {
+		const { sidebarRecipe } = await import("virtual:styleframe");
+		const own = document.createElement("style");
+		own.textContent = ".by-hand-fixed { position: fixed; }";
+		document.head.append(own);
+		const lookOf = (tag: string, name: string) => {
+			const element = document.createElement(tag);
+			element.className = `${sidebarRecipe({})} ${name}`;
+			document.body.append(element);
+			const style = getComputedStyle(element);
+			const { position, width, height, maxHeight, overflow, borderWidth, transitionProperty } =
+				style;
+			const look = {
+				position,
+				width,
+				height,
+				maxHeight,
+				overflow,
+				borderWidth,
+				transitionProperty,
+			};
+			element.remove();
+			return look;
+		};
+		for (const size of [WIDE, PHONE]) {
+			await resize(size);
+			const aside = lookOf("aside", "by-hand");
+			expect([aside.position, aside.width]).toEqual(["static", `${PANEL}px`]);
+			expect(lookOf("nav", "by-hand")).toEqual(aside);
+			expect(lookOf("nav", "by-hand-fixed").position).toBe("fixed");
+		}
+		own.remove();
 	});
 
 	it("sidebar/forced-colors keeps the edge, the mark and the focus ring", async () => {
