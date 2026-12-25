@@ -1,0 +1,10 @@
+- group: Step 1 of 5 Cart Address, needs a fix
+- list "Steps":
+  - listitem:
+    - button "1 Cart , done, current step"
+  - listitem:
+    - button "2 Address , needs a fix"
+  - listitem:
+    - button "3 Delivery , not done yet"
+  - listitem: 4 Gift note , optional, not done yet
+  - listitem: 5 Payment , not done yet

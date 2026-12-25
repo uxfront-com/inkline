@@ -1,0 +1,9 @@
+- group: 3/3 Payment Address, needs a fix
+- list "Checkout":
+  - listitem:
+    - link "1 Cart, done":
+      - /url: "#cart"
+  - listitem:
+    - button "2 Address, needs a fix"
+  - listitem: 3 Payment, optional, you are here
+- status: pay
