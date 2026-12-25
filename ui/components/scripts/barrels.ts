@@ -50,6 +50,7 @@ export const TYPES = [
 		module: "./components/sidebar/types",
 		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
 	},
+	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
 ];
 
 /** The components that only another component of their family renders, so neither entry exports them. */

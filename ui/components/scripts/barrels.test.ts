@@ -69,6 +69,7 @@ await test("exports the types an app writes its data in from the base entry", ()
 		typeExports(),
 		'export type { BreadcrumbItem } from "./components/breadcrumb/types";\n' +
 			'export type { Command, CommandGroup } from "./components/command-palette/types";\n' +
-			'export type { SidebarItem, SidebarLink, SidebarGroup, SidebarSection } from "./components/sidebar/types";\n',
+			'export type { SidebarItem, SidebarLink, SidebarGroup, SidebarSection } from "./components/sidebar/types";\n' +
+			'export type { StepperLabels, StepperStep } from "./components/stepper/types";\n',
 	);
 });

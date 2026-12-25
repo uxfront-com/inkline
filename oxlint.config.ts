@@ -50,6 +50,7 @@ export default defineConfig({
 				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/src/components/empty-state/examples/EmptyStateSearch.example.uf.tsx",
 				"ui/components/src/components/empty-state/examples/EmptyStateTable.example.uf.tsx",
+				"ui/components/src/components/stepper/examples/StepperInPlace.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
@@ -89,6 +90,8 @@ export default defineConfig({
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",
+				"ui/components/src/components/color-picker/examples/**",
+				"ui/components/test/color-picker/**/*.uf.tsx",
 			],
 			rules: {
 				"typescript/no-unsafe-assignment": "off",
