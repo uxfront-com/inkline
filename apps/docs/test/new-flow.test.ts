@@ -81,11 +81,12 @@ const PARTS = new Set([
 const ownItems = items.filter((item) => !PARTS.has(item));
 // An item whose page has another name: the Toaster is added on the Toast's page, the Date Picker
 // on the recipe page of its field, Input Date, and the Navigation Menu on the Nav's. The Number
-// Input is added on the Input's page until it has one of its own.
+// Input is added on the Input's page and the Stepper on the Tabs', until each has one of its own.
 const PAGE_NAMES: Record<string, string> = {
 	"date-picker": "input-date",
 	"navigation-menu": "nav",
 	"number-input": "input",
+	stepper: "tabs",
 	toaster: "toast",
 };
 

@@ -55,6 +55,7 @@ export const TYPES = [
 			"NavigationMenuSection",
 		],
 	},
+	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
 ];
 
 /** The lines that export `TYPES` from the base entry. */

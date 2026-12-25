@@ -1,0 +1,8 @@
+- group: Step 1 of 3 Cart Address, needs a fix
+- list "Steps":
+  - listitem:
+    - link "1 Cart, done, current step":
+      - /url: "#cart"
+  - listitem:
+    - button "2 Address, needs a fix"
+  - listitem: 3 Payment, optional, not done yet
