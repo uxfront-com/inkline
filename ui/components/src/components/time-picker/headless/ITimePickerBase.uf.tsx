@@ -163,11 +163,11 @@ export default function ITimePickerBase({
 			if (read.sent !== next.value) value.value = read.sent;
 		};
 
-		// The type changes before any text goes in, for the same reason as above.
+		// Qwik runs the setup on the server alone, so read it here too, while the field still has it.
+		const meant = early ?? earlyTime(id);
+		// The type changes before any text goes in, since a native time field drops text it can't read.
 		control.type = "text";
 		scripted.value = true;
-		// A copy, since Angular's output has `early` on the class, where its type doesn't narrow.
-		const meant = early;
 		if (meant !== undefined && meant !== (realTime(firstValue) ?? "")) {
 			// It's the time people meant, and it goes by the same rules.
 			settle({ value: firstValue, text: fieldText(meant, locale), typing: false });
@@ -229,9 +229,7 @@ export default function ITimePickerBase({
 		el.addEventListener(
 			OPENED,
 			(event) => {
-				const isOpen = (event as CustomEvent<boolean>).detail;
-				state.value = isOpen ? "open" : "closed";
-				if (!isOpen) whole.value = false;
+				state.value = (event as CustomEvent<boolean>).detail ? "open" : "closed";
 			},
 			{ signal },
 		);

@@ -85,6 +85,12 @@ describe("useTimePickerRecipe", () => {
 		expect(css).not.toMatch(/\.time-picker[^{]*:dir\(/);
 	});
 
+	it("puts a reason under its time when large text leaves it less than 5em", () => {
+		const css = render();
+		expect(blocks(css, OPTION)).toContain("flex-wrap: wrap;");
+		expect(blocks(css, `${OPTION} > [data-slot="reason"]`)).toContain("flex: 1 1 5em;");
+	});
+
 	it("draws a read-only field dashed, and leaves its border alone on hover", () => {
 		const css = render();
 		expect(blocks(css, `${FIELD}:has(> [data-slot="control"][readonly])`)).toContain(

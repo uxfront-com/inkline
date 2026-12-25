@@ -241,14 +241,21 @@ describeTargets("time-picker/time-picker", () => {
 			await mount();
 			for (const [text, time, shows] of [
 				["9", "09:00", "9:00 AM"],
+				["09", "09:00", "9:00 AM"],
+				["9h", "09:00", "9:00 AM"],
 				["930", "09:30", "9:30 AM"],
 				["9.30", "09:30", "9:30 AM"],
+				["9:30", "09:30", "9:30 AM"],
+				["9 30", "09:30", "9:30 AM"],
 				["9h30", "09:30", "9:30 AM"],
 				["9pm", "21:00", "9:00 PM"],
 				["9 p.m.", "21:00", "9:00 PM"],
+				["9p", "21:00", "9:00 PM"],
 				["21:30", "21:30", "9:30 PM"],
 				["2130", "21:30", "9:30 PM"],
+				["21.30 Uhr", "21:30", "9:30 PM"],
 				["12am", "00:00", "12:00 AM"],
+				["12pm", "12:00", "12:00 PM"],
 			] as const) {
 				await enter(text);
 				expect([value(), input().value], text).toEqual([time, shows]);
@@ -256,7 +263,7 @@ describeTargets("time-picker/time-picker", () => {
 		},
 	);
 
-	for (const text of ["25:00", "24:00", "9:75", "9:5", "13am", "soon"]) {
+	for (const text of ["25:00", "24:00", "9:75", "9:5", "9:30:15", "9-10", "13am", "noon"]) {
 		it(
 			`time-picker/never-guesses: ${text} is an error, and its text stays`,
 			interactive,

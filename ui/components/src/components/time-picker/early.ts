@@ -4,8 +4,9 @@
  * one back as they returned to the page.
  *
  * Read it during setup. Once the component has mounted it's too late, since Vue and some other
- * frameworks write the first value over it. There's nothing to read on the server, or for a
- * component that wasn't in the server's markup.
+ * frameworks write the first value over it. Qwik runs the setup on the server alone, and writes
+ * nothing as the page resumes, so read it there once the component has mounted. There's nothing to
+ * read on the server, or for a component that wasn't in the server's markup.
  */
 export function earlyTime(id: string): string | undefined {
 	const fields =

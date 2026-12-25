@@ -188,7 +188,3 @@ export function timesLike(typed: string, times: Array<string>, locale: string): 
 			: hours.some((each) => (each + minutes).startsWith(first));
 	});
 }
-
-/** Whether people could be on their way to typing `time`. */
-export const couldMean = (typed: string, time: string, locale: string) =>
-	timesLike(typed, [time], locale).length > 0;

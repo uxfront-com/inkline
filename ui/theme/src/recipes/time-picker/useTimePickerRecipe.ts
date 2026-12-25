@@ -124,8 +124,10 @@ export const useTimePickerRecipe = createUseRecipe(
 			unicodeBidi: "plaintext",
 		});
 		selector(`${option} > [data-slot="check"]`, { marginInlineStart: "auto" });
+		// With large text on a small screen, a reason with less room than this goes under its time.
+		selector(option, { flexWrap: "wrap" });
 		selector(`${option} > [data-slot="reason"]`, {
-			flex: "1",
+			flex: "1 1 5em",
 			minWidth: "0",
 			fontSize: "0.9em",
 			textAlign: "end",
