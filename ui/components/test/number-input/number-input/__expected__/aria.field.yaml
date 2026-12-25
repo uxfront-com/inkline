@@ -1,0 +1,13 @@
+- text: Quantity
+- paragraph: From 1 to 8.
+- button "Decrease Quantity"
+- textbox "Quantity" [invalid]
+- button "Increase Quantity"
+- paragraph: Choose an amount
+- button "Send"
+- button "Outside"
+- button "Preset"
+- button "Late"
+- status: "null"
+- status
+- status

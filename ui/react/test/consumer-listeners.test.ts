@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // A consumer's own listeners land on the Checkbox's and the Switch's `<input>`, and on the
 // Textarea's `<textarea>` and the Input's `<input>`, beside the component's: a `change` listener runs with the bound model,
 // and a `click` listener runs on a read-only control, which still doesn't toggle. The Checkbox Group's land on its `<fieldset>`,
-// where each box's `change` bubbles up to them. Unframework's target tests can't pass a `change`
+// where each box's `change` bubbles up to them, and the Avatar Group's on its root. Unframework's target tests can't pass a `change`
 // listener through to a component on React (UF1002), so this test renders the package's build as
 // a React consumer would.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -26,6 +26,7 @@ type Control = ComponentType<{
 	onValueChange?: (value: string | Array<string>) => void;
 	onChange?: (event: Event) => void;
 	onClick?: (event: Event) => void;
+	people?: Array<{ value: string; name: string; href?: string }>;
 }>;
 
 // The package's build, loaded by its file path, so the component takes the type of the props this
@@ -188,5 +189,28 @@ describe("ICheckboxGroup", () => {
 			"fieldset tips true",
 		]);
 		expect(onValueChange.mock.calls).toEqual([[["news", "tips"]]]);
+	});
+});
+
+describe("IAvatarGroup", () => {
+	const Component = exported("IAvatarGroup");
+
+	it("avatar-group/root-element runs a consumer's onClick on the root for a press on a face", async () => {
+		const onClick = vi.fn((event: Event) => {
+			event.preventDefault();
+			return (event.currentTarget as HTMLElement).className.split(" ").includes("avatar-group");
+		});
+		await act(async () =>
+			root.render(
+				createElement(Component, {
+					label: "Team",
+					people: [{ value: "ada", name: "Ada Lovelace", href: "#ada" }],
+					onClick,
+				}),
+			),
+		);
+		const face = container.querySelector("a") as HTMLAnchorElement;
+		await act(async () => face.click());
+		expect(onClick.mock.results.map((result) => result.value as boolean)).toEqual([true]);
 	});
 });
