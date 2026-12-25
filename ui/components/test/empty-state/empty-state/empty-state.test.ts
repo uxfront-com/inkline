@@ -3,6 +3,7 @@ import type { View } from "@unframework.dev/testing";
 import { afterAll, beforeAll, expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
+import { narrow } from "../../table/narrow";
 import EmptyStateCase from "./EmptyStateCase.uf.tsx";
 
 const PHONE = 320;
@@ -42,6 +43,9 @@ describeTargets("empty-state/empty-state", () => {
 	it("empty-state/deterministic-dom renders the same on every target", async () => {
 		for (const scenario of ["full", "bare", "long", "table"]) {
 			const view = await mountScenario(EmptyStateCase, scenario);
+			if (scenario === "table") {
+				await narrow(view);
+			}
 			await view.expectParity(scenario);
 			await expect.element(view.locator).toHaveNoAxeViolations();
 			await view.unmount();
@@ -105,6 +109,33 @@ describeTargets("empty-state/empty-state", () => {
 		}
 		await view.unmount();
 		await page.viewport(1024, 768);
+	});
+
+	it("keeps its room in a Table whose parent is as wide as what's in it", async () => {
+		const view = await mountScenario(EmptyStateCase, "fitted");
+		const region = view.container.querySelector<HTMLElement>('[data-slot="scroll"]')!;
+		const heading = slot(view, "heading");
+		const range = document.createRange();
+		range.selectNodeContents(heading);
+		const words = range.getBoundingClientRect();
+		const seen = region.getBoundingClientRect();
+		// The heading fits on one line, all of it inside the region.
+		expect(range.getClientRects()).toHaveLength(1);
+		expect(words.width).toBeGreaterThan(50);
+		expect(words.left).toBeGreaterThanOrEqual(seen.left);
+		expect(words.right).toBeLessThanOrEqual(seen.right);
+		expect(region.scrollWidth).toBeLessThanOrEqual(region.clientWidth);
+	});
+
+	it("starts inside a Table's region that's narrower than it, on a wide screen", async () => {
+		const view = await mountScenario(EmptyStateCase, "table");
+		view.container.style.display = "block";
+		view.container.style.width = "200px";
+		const region = view.container.querySelector<HTMLElement>('[data-slot="scroll"]')!;
+		expect(region.clientWidth).toBeLessThanOrEqual(200);
+		expect(emptyState(view).getBoundingClientRect().left).toBeGreaterThanOrEqual(
+			region.getBoundingClientRect().left,
+		);
 	});
 
 	it("is centered in the part of a Table people see, however wide the table is", async () => {

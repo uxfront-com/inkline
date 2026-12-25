@@ -32,9 +32,11 @@ const sizeTokens = {
 
 const FORCED_COLORS = "@media (forced-colors: active)";
 
-/** The Table's region that scrolls, and the row it shows with nothing else in it. */
-const TABLE_REGION = '.table > [data-slot="scroll"]';
-const TABLE_MESSAGE = '> [data-slot="table"] > [data-slot="body"] > [data-slot="message"]';
+/** What holds the Table's message, in the row it shows with nothing else in it. */
+const TABLE_MESSAGE =
+	'.table > [data-slot="scroll"] > [data-slot="table"] > [data-slot="body"] > [data-slot="message"] > td > [data-slot="content"]';
+/** How wide an empty state gets in a Table: never wider than a phone's screen. */
+const TABLE_MESSAGE_WIDTH = "min(20rem, 75vw)";
 
 /**
  * Empty State recipe: what stands where content would be, and says why there's none. Its one axis is
@@ -176,15 +178,15 @@ export const useEmptyStateRecipe = createUseRecipe(
 			gap: "0.5rem",
 		});
 
-		// The Table keeps its message at the start of what people see of the table as it scrolls. Around
-		// an empty state, the message is as wide as that, so the empty state is centered in it.
-		selector(`${TABLE_REGION}:has(${TABLE_MESSAGE} .empty-state)`, {
-			containerType: "inline-size",
-		});
-		selector(`${TABLE_REGION} ${TABLE_MESSAGE} > td > [data-slot="content"]:has(.empty-state)`, {
+		// The Table's message sticks to what people see of the table as it scrolls. Around an empty
+		// state, it sticks in the middle: half of what they see, less half of its own width. In a
+		// region narrower than that, it stays at the start of its cell. The region isn't a size
+		// container, since a parent as wide as what's in it would then shrink the table to nothing.
+		selector(`${TABLE_MESSAGE}:has(.empty-state)`, {
 			display: "block",
-			width: "calc(100cqi - 2 * var(--table--cell--padding-inline, 0px))",
-			maxWidth: "none",
+			width: "100%",
+			maxWidth: TABLE_MESSAGE_WIDTH,
+			insetInlineStart: `calc(50% - ${TABLE_MESSAGE_WIDTH} / 2)`,
 		});
 	},
 );

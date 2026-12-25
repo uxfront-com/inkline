@@ -4,6 +4,7 @@
 		"full": { "props": {} },
 		"bare": { "props": { "scenario": "bare" } },
 		"long": { "props": { "scenario": "long" } },
-		"table": { "props": { "scenario": "table" } }
+		"table": { "props": { "scenario": "table" } },
+		"fitted": { "props": { "scenario": "fitted" } }
 	}
 }
