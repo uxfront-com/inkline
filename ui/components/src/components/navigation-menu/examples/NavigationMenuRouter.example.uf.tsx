@@ -28,7 +28,7 @@ export default function NavigationMenuRouter() {
 				}}
 			</INavigationMenu>
 			<p class="_margin:[0] _font-size:sm">
-				You're on <code>{path.value.replace("#", "/")}</code>
+				You're on <span class="_font-weight:semibold">{path.value.replace("#", "/")}</span>
 			</p>
 		</div>
 	);
