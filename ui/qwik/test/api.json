@@ -13,6 +13,8 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IColorPickerBase",
+      "IColorPickerPanelBase",
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
@@ -81,6 +83,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
       "ICombobox",
       "ICommandPalette",
       "IContextMenu",
@@ -637,6 +640,102 @@
       ],
       "events": [
         "onCheckedChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon$",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon$",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "popup$",
+        "readonly",
+        "ref",
+        "required",
+        "size",
+        "style",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "props": [
+        "alpha",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "icon$",
+        "id",
+        "labels",
+        "locale",
+        "ref",
+        "size",
+        "style",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit$",
+        "onValueChange$"
       ],
       "attributes": true
     },

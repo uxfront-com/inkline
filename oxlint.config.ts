@@ -82,6 +82,8 @@ export default defineConfig({
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",
+				"ui/components/src/components/color-picker/examples/**",
+				"ui/components/test/color-picker/**/*.uf.tsx",
 			],
 			rules: {
 				"typescript/no-unsafe-assignment": "off",
