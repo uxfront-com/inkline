@@ -1,0 +1,20 @@
+/* The open list covers the message, so the message stands under the list here. */
+.time-picker-anatomy {
+	--time-picker--message--gap: 10rem;
+}
+/* Each row is 44px tall on a touch screen, so what's beside and under the list moves with it. */
+@media (any-pointer: coarse) {
+	.time-picker-anatomy {
+		--time-picker--message--gap: 12.5rem;
+	}
+	[data-anatomy="4"],
+	[data-anatomy="5"] {
+		top: 7.1875rem;
+	}
+	[data-anatomy="6"] {
+		top: 9.9375rem;
+	}
+	[data-anatomy="7"] {
+		top: 15.67rem;
+	}
+}

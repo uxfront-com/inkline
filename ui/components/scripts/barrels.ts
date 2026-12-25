@@ -52,6 +52,7 @@ export const TYPES = [
 		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
 	},
 	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
+	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
 ];
 
 /** The components that only another component of their family renders, so neither entry exports them. */
