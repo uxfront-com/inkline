@@ -112,7 +112,8 @@ describeTargets("carousel/carousel", () => {
 				await expect.poll(() => value(view)).toBe(`s${slide}`);
 				expect(seen(view)).toBe(String(slide));
 			}
-			expect(changes(view)).toBe("s2 s3 s4 s5 s4 s3 s2 s1");
+			// The page notes a change in a watcher, so React draws it one render after the value.
+			await expect.poll(() => changes(view)).toBe("s2 s3 s4 s5 s4 s3 s2 s1");
 		},
 	);
 
