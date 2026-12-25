@@ -13,9 +13,9 @@ import { styleSidebarNav } from "./styleSidebarNav";
  * the collapsed state is the consumer's responsibility (it carries no behavior); the recipe
  * only ships the CSS, keyed off the `.-collapsed` class — see the setup callback.
  *
- * On a `<nav>`, which is what `ISidebar` renders, `styleSidebarNav` also styles the parts inside by
- * their `data-slot`: the rail, drawn from `data-collapsed`, the bar on a small screen and the panel in
- * the Drawer. Put the class on an `<aside>`, and none of that applies.
+ * For `ISidebar` only, `styleSidebarNav` also styles the parts inside by their `data-slot`: the rail, drawn
+ * from `data-collapsed`, the bar on a small screen and the panel in the Drawer. A sidebar you build by hand
+ * gets none of that, on any element.
  */
 export const useSidebarRecipe = createUseRecipe(
 	"sidebar",

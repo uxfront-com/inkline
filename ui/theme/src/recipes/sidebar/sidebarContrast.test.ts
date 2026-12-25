@@ -1,9 +1,15 @@
 import { styleframe } from "@styleframe/core";
-import type { Selector } from "@styleframe/core";
-import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
+import type { Container, Selector } from "@styleframe/core";
+import {
+	useDesignTokensPreset,
+	useGlobalPreset,
+	useModifiersPreset,
+	useUtilitiesPreset,
+} from "@styleframe/theme";
 import { colorValues, darkModeColorValues } from "@styleframe/theme";
 import { wcagContrast } from "culori";
 
+import { NAV } from "./styleSidebarNav";
 import { useSidebarGroupLabelRecipe } from "./useSidebarGroupLabelRecipe";
 import { useSidebarMenuBadgeRecipe } from "./useSidebarMenuBadgeRecipe";
 import { useSidebarMenuButtonRecipe } from "./useSidebarMenuButtonRecipe";
@@ -30,6 +36,8 @@ const THEMES = [
 describe("sidebar contrast", () => {
 	const s = styleframe();
 	useDesignTokensPreset(s);
+	// It gives every hovered `<a>` a color, over the one its recipe has.
+	useGlobalPreset(s);
 	useModifiersPreset(s);
 	useUtilitiesPreset(s);
 	const recipes = {
@@ -95,27 +103,43 @@ describe("sidebar contrast", () => {
 		return found;
 	}
 
-	/**
-	 * The color `nav.sidebar` gives a part. `inherit` is the color around it, and with no rule at all it's
-	 * `otherwise`.
-	 */
-	function inside(slot: string, state: string, around: string, otherwise: string): string {
-		const rules = s.root.children.filter(
-			(child): child is Selector =>
-				child.type === "selector" &&
-				child.query.startsWith("nav.sidebar ") &&
-				child.query.includes(`[data-slot="${slot}"]`) &&
-				!/svg|:empty|dialog|collapsed/.test(child.query),
-		);
-		const nested = rules.flatMap((rule) =>
-			rule.children.filter(
-				(child): child is Selector => child.type === "selector" && child.query === `&:${state}`,
-			),
-		);
-		const color = [...rules, ...nested]
+	/** The rules for a state inside a rule, and inside its media queries. */
+	function statesIn(rule: Container, state: string): Array<Selector> {
+		return rule.children.flatMap((child) => {
+			if (child.type === "at-rule") {
+				return statesIn(child as Container, state);
+			}
+			return child.type === "selector" && (child as Selector).query === `&:${state}`
+				? [child as Selector]
+				: [];
+		});
+	}
+
+	/** The last color that rules give in a state. */
+	const colorOf = (rules: Array<Selector>, state: string): unknown =>
+		[...rules, ...rules.flatMap((rule) => statesIn(rule, state))]
 			.map((rule) => (rule.declarations as Slot).color)
 			.filter((value) => value !== undefined)
 			.at(-1);
+
+	const selectors = s.root.children.filter((child): child is Selector => child.type === "selector");
+	const globalHover = colorOf(
+		selectors.filter(({ query }) => query === "a"),
+		"hover",
+	);
+
+	/**
+	 * The color `ISidebar` gives a part. `inherit` is the color around it, and with no rule at all it's
+	 * `otherwise`.
+	 */
+	function inside(slot: string, state: string, around: string, otherwise: string): string {
+		const rules = selectors.filter(
+			({ query }) =>
+				query.startsWith(`${NAV} `) &&
+				query.includes(`[data-slot="${slot}"]`) &&
+				!/svg|:empty|dialog|collapsed/.test(query),
+		);
+		const color = colorOf(rules, state);
 		return color === undefined ? otherwise : color === "inherit" ? around : (color as string);
 	}
 
@@ -131,6 +155,10 @@ describe("sidebar contrast", () => {
 					for (const part of ["link", "nested link"] as const) {
 						for (const active of ["false", "true"]) {
 							const css = look(part, { color, variant: "ghost", active }, state, dark);
+							// A link that's hovered or pressed is under the pointer, and the recipe's color loses there.
+							if (state === "hover" || state === "active") {
+								css.color = inside("link", "hover", own.color as string, globalHover as string);
+							}
 							const name = `${active === "true" ? "current " : ""}${part}, ${state}`;
 							add(name, css, TEXT);
 							// The mark is a border in `currentColor`, over the link's own background.
@@ -160,6 +188,7 @@ describe("sidebar contrast", () => {
 
 	it("covers the nine panels in both themes", () => {
 		expect(cases).toHaveLength(18);
+		expect(globalHover).toBeDefined();
 	});
 
 	it.each(cases)(
