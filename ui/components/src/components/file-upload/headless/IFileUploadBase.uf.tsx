@@ -315,13 +315,21 @@ export default function IFileUploadBase({
 		}
 	});
 
+	const settle = () => {
+		if (!element) return;
+		current = files.value;
+		settleFiles(element, files.value, words.value, locale);
+	};
+	// Every new list, since the next change starts from it, and would undo a picture or a progress it missed.
+	watch(
+		() => files.value,
+		() => settle(),
+		{ flush: "post" },
+	);
+	// A Vue or a Svelte app can also change a file in the list it already gave. No case here can (UF2004).
 	watch(
 		() => keyOf(files.value),
-		() => {
-			if (!element) return;
-			current = files.value;
-			settleFiles(element, files.value, words.value, locale);
-		},
+		() => settle(),
 		{ flush: "post" },
 	);
 

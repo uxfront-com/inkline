@@ -36,13 +36,14 @@ afterEach(() => {
 		.forEach((region) => region.replaceChildren());
 });
 
+const PICTURE = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
 const KEPT: Array<FileUploadItem> = [
 	{ id: "s1", name: "contract.pdf", size: 120_000, href: "#contract" },
 	{
 		id: "s2",
 		name: "plan.png",
 		size: 4_200_000,
-		image: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+		image: PICTURE,
 	},
 ];
 
@@ -439,6 +440,18 @@ describeTargets("file-upload/file-upload", () => {
 				expect(input().files).toHaveLength(1);
 			},
 		);
+
+		it(
+			"file-upload/closed-picker: nothing around it hears the picker's cancel, so any dialog stays open",
+			interactive,
+			async () => {
+				await mount();
+				let heardCancel = 0;
+				form().addEventListener("cancel", () => (heardCancel += 1));
+				fire(input(), new Event("cancel", { bubbles: true }));
+				expect(heardCancel).toBe(0);
+			},
+		);
 	});
 
 	describe("the list", () => {
@@ -752,6 +765,21 @@ describeTargets("file-upload/file-upload", () => {
 		);
 
 		it(
+			"file-upload/announces-outcomes: a failure is said with the reason the app gave last",
+			interactive,
+			async () => {
+				await mount({ multiple: true });
+				await choose(file("a.txt"));
+				await patch({ "a.txt": { status: "uploading" } });
+				await patch({ "a.txt": { status: "error" } });
+				await patch({ "a.txt": { error: "The connection was lost" } });
+				await expect
+					.poll(heard, { timeout: 3000 })
+					.toContain("a.txt failed: The connection was lost");
+			},
+		);
+
+		it(
 			"file-upload/announces-little: twenty uploads with one failure are three messages, and none has a percentage",
 			interactive,
 			async () => {
@@ -968,6 +996,34 @@ describeTargets("file-upload/file-upload", () => {
 				expect([names(), sent()]).toEqual([["contract.pdf", "plan.png"], []]);
 				await press("Remove plan.png");
 				expect(names()).toEqual(["contract.pdf", "plan.png"]);
+			},
+		);
+
+		it(
+			"file-upload/controllable: keeps the picture, the link and the progress the app set, as people add a file",
+			interactive,
+			async () => {
+				await mount({ multiple: true });
+				await choose(file("a.txt"));
+				await patch({ "a.txt": { status: "uploading", progress: 0 } });
+				await patch({ "a.txt": { progress: 80, image: PICTURE, href: "#a" } });
+				await choose(file("b.txt"));
+				expect(row("a.txt").querySelector("img")).not.toBeNull();
+				expect(row("a.txt").querySelector("a")).not.toBeNull();
+				const bar = row("a.txt").querySelector('[role="progressbar"]')!;
+				expect(bar.getAttribute("aria-valuenow")).toBe("80");
+			},
+		);
+
+		it(
+			"file-upload/controllable: keeps the picture the app set, as people remove another file",
+			interactive,
+			async () => {
+				await mount({ multiple: true });
+				await choose(...many(2));
+				await patch({ "f1.txt": { image: PICTURE } });
+				await press("Remove f2.txt");
+				expect(row("f1.txt").querySelector("img")).not.toBeNull();
 			},
 		);
 
