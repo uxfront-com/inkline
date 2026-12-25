@@ -151,7 +151,7 @@ export default function FileUploadAnatomy() {
 				<span
 					aria-hidden="true"
 					data-anatomy="13"
-					class="_position:absolute _top:[22.5rem] _inset-inline-start:[8.25rem] _display:flex _align-items:center _justify-content:center _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums"
+					class="_position:absolute _top:[23.8125rem] _inset-inline-start:[5rem] _display:flex _align-items:center _justify-content:center _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums"
 				>
 					13
 				</span>

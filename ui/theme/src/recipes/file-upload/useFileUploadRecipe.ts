@@ -243,7 +243,7 @@ export const useFileUploadRecipe = createUseRecipe(
 		});
 		selector(item, {
 			display: "grid",
-			gridTemplateColumns: "auto auto minmax(0, 1fr) auto",
+			gridTemplateColumns: "auto minmax(0, 1fr) auto",
 			alignItems: "start",
 			boxSizing: "border-box",
 			margin: "0",
@@ -269,8 +269,10 @@ export const useFileUploadRecipe = createUseRecipe(
 			borderRadius: "calc(@file-upload.radius / 2)",
 			objectFit: "cover",
 		});
-		selector(inItem("name", "progress", "error", "retry"), {
-			gridColumn: "2 / 4",
+		// Each on a line of its own, so larger text or a longer language never breaks a word of "Uploaded",
+		// which comes where the bar was.
+		selector(inItem("name", "size", "progress", "status", "error", "retry"), {
+			gridColumn: "2",
 		});
 		selector(inItem("name"), {
 			justifySelf: "start",
@@ -293,12 +295,7 @@ export const useFileUploadRecipe = createUseRecipe(
 			lineHeight: "1.5",
 		});
 		selector(inItem("size"), {
-			gridColumn: "2",
-			marginInlineEnd: "0.5rem",
 			color: "@file-upload.item.size.color",
-		});
-		selector(inItem("status"), {
-			gridColumn: "3",
 		});
 		selector(inItem("progress"), {
 			marginBlock: "0.375rem 0.25rem",
@@ -314,7 +311,7 @@ export const useFileUploadRecipe = createUseRecipe(
 			overflowWrap: "anywhere",
 		});
 		selector(inItem("remove"), {
-			gridArea: "1 / 4 / span 5",
+			gridArea: "1 / 3 / span 5",
 			marginInlineStart: "0.5rem",
 		});
 

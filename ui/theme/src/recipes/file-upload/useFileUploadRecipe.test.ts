@@ -94,6 +94,14 @@ describe("useFileUploadRecipe", () => {
 		expect(css.slice(css.indexOf("\n:where(.file-upload)"))).not.toMatch(/text-overflow|nowrap/);
 	});
 
+	it("file-upload/resizable gives each part of a row a line of its own, as wide as the row lets it", () => {
+		expect(block(css, item)).toContain("grid-template-columns: auto minmax(0, 1fr) auto;");
+		const column = css.match(/[^}]*\{\s*grid-column: 2;\s*\}/)?.[0] ?? "";
+		for (const part of ["name", "size", "progress", "status", "error", "retry"]) {
+			expect(column).toContain(`[data-slot="${part}"]`);
+		}
+	});
+
 	it("file-upload/coarse-target-size makes a row as tall as a finger's hit area", () => {
 		expect(block(css, item)).toMatch(/@media \(any-pointer: coarse\) \{\s*min-height: 2\.75rem;/);
 	});
