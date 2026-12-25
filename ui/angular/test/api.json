@@ -33,6 +33,11 @@
       "ICardBaseFooter",
       "ICardBaseHeadingContent",
       "ICardBaseMedia",
+      "ICarouselBase",
+      "ICarouselBaseHeading",
+      "ICarouselBaseNext",
+      "ICarouselBasePrevious",
+      "ICarouselBaseSlide",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -199,6 +204,11 @@
       "ICardFooter",
       "ICardHeadingContent",
       "ICardMedia",
+      "ICarousel",
+      "ICarouselHeading",
+      "ICarouselNext",
+      "ICarouselPrevious",
+      "ICarouselSlide",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -781,6 +791,53 @@
         "ufListeners"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICarousel": {
+      "selectors": [
+        "uf-i-carousel"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICarouselBase": {
+      "selectors": [
+        "uf-i-carousel-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },
@@ -3592,6 +3649,46 @@
     "ICardMedia": {
       "selectors": [
         "ng-template[ufICardMedia]"
+      ]
+    },
+    "ICarouselBaseHeading": {
+      "selectors": [
+        "ng-template[ufICarouselBaseHeading]"
+      ]
+    },
+    "ICarouselBaseNext": {
+      "selectors": [
+        "ng-template[ufICarouselBaseNext]"
+      ]
+    },
+    "ICarouselBasePrevious": {
+      "selectors": [
+        "ng-template[ufICarouselBasePrevious]"
+      ]
+    },
+    "ICarouselBaseSlide": {
+      "selectors": [
+        "ng-template[ufICarouselBaseSlide]"
+      ]
+    },
+    "ICarouselHeading": {
+      "selectors": [
+        "ng-template[ufICarouselHeading]"
+      ]
+    },
+    "ICarouselNext": {
+      "selectors": [
+        "ng-template[ufICarouselNext]"
+      ]
+    },
+    "ICarouselPrevious": {
+      "selectors": [
+        "ng-template[ufICarouselPrevious]"
+      ]
+    },
+    "ICarouselSlide": {
+      "selectors": [
+        "ng-template[ufICarouselSlide]"
       ]
     },
     "ICheckboxGroupBaseOptions": {

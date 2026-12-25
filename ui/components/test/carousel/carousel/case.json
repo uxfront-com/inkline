@@ -1,0 +1,8 @@
+{
+	"description": "The styled Carousel with its recipe: the buttons, the keys, focus, what it says, its sizes and colors, and a narrow page.",
+	"ssr": {
+		"default": { "props": {} },
+		"large": { "props": { "size": "lg", "color": "light" } },
+		"persian": { "props": { "persian": true, "dir": "rtl", "kind": "field" } }
+	}
+}

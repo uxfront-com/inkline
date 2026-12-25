@@ -82,7 +82,7 @@ Some values need another component:
 | What people do                                   | Use                                                                                                                                 |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Pick a rough value, or a range, on a known scale | The Slider                                                                                                                          |
-| Give an exact number, like an age                | An [Input](/docs/components/input)                                                                                                  |
+| Give an exact number, like an age                | A [Number Input](/docs/components/number-input)                                                                                     |
 | Do either, like a budget                         | Both, as in [An exact value](/docs/components/slider/styled#an-exact-value)                                                         |
 | Pick one of a few options that have names        | A [Radio Group](/docs/components/radio-group), or a Slider with [marks](/docs/components/slider/styled#marks) when they're in order |
 | Turn something on or off                         | The [Switch](/docs/components/switch)                                                                                               |
