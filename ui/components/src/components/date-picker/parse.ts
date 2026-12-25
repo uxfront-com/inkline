@@ -46,7 +46,7 @@ export const fieldText = (date: string, locale: string) =>
 	isDate(date) ? formatter(locale, NUMERIC).format(stamp(date)) : "";
 
 /** A text without what people can't see or tell apart, like full-width digits and direction marks. */
-const clean = (text: string) =>
+export const clean = (text: string) =>
 	text
 		.normalize("NFKC")
 		.replaceAll(/[\u200E\u200F\u061C]/g, "")
@@ -55,7 +55,7 @@ const clean = (text: string) =>
 const wordsIn = (text: string): Array<string> => text.match(/\p{L}[\p{L}\p{M}'’]*/gu) ?? [];
 
 /** Turns the language's own digits into 0 to 9. */
-function toAsciiDigits(text: string, locale: string) {
+export function toAsciiDigits(text: string, locale: string) {
 	const { numberingSystem } = formatter(locale, {}).resolvedOptions();
 	const digits = new Intl.NumberFormat(`en-u-nu-${numberingSystem}`, { useGrouping: false });
 	return Array.from({ length: 10 }, (_, digit) => digit).reduce(

@@ -71,6 +71,7 @@ export type TabsRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: 
 export type TagGroupRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TagRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TextareaRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean; resize?: "none" | "vertical" | "horizontal" | "both"; autogrow?: "true" | "false" | boolean };
+export type TimePickerRecipeProps = Record<string, never>;
 export type ToastRecipeProps = Record<string, never>;
 export type ToasterRecipeProps = Record<string, never>;
 export type ToggleGroupRecipeProps = { orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
