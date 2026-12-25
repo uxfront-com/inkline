@@ -11,7 +11,8 @@
 		// The types the base entry exports (`TYPES` in `ui/components/scripts/barrels.ts`).
 		"../components/dist/astro/components/breadcrumb/types.ts",
 		"../components/dist/astro/components/carousel/types.ts",
-		"../components/dist/astro/components/command-palette/types.ts"
+		"../components/dist/astro/components/command-palette/types.ts",
+		"../components/dist/astro/components/stepper/types.ts"
 	],
 	"compilerOptions": {
 		"types": ["node"]
