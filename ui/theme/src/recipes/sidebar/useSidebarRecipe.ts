@@ -1,5 +1,7 @@
 import { createUseRecipe } from "@styleframe/theme";
 
+import { styleSidebarNav } from "./styleSidebarNav";
+
 /**
  * Sidebar panel recipe. The `.sidebar` class sits on the persistent navigation surface
  * (`<aside>`) of an application shell — a fixed-width, full-height flex column that holds a
@@ -10,6 +12,10 @@ import { createUseRecipe } from "@styleframe/theme";
  * `@sidebar.width` / `@sidebar.width-icon` component variables (registered in setup). Toggling
  * the collapsed state is the consumer's responsibility (it carries no behavior); the recipe
  * only ships the CSS, keyed off the `.-collapsed` class — see the setup callback.
+ *
+ * On a `<nav>`, which is what `ISidebar` renders, `styleSidebarNav` also styles the parts inside by
+ * their `data-slot`: the rail, drawn from `data-collapsed`, the bar on a small screen and the panel in
+ * the Drawer. Put the class on an `<aside>`, and none of that applies.
  */
 export const useSidebarRecipe = createUseRecipe(
 	"sidebar",
@@ -220,5 +226,7 @@ export const useSidebarRecipe = createUseRecipe(
 			paddingLeft: "0",
 			paddingRight: "0",
 		});
+
+		styleSidebarNav(s);
 	},
 );

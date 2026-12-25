@@ -1,0 +1,18 @@
+/* What the recipe does under 48rem, in a frame as wide as a phone, since a media query reads the whole
+   screen. The component asks whether the bar shows, so its "Menu" button opens the Drawer here too. */
+.sidebar-small-screen nav.sidebar {
+	position: static;
+	width: auto;
+	height: auto;
+	border-inline-end-width: 0;
+	border-block-end-width: 1px;
+}
+.sidebar-small-screen nav.sidebar > :deep([data-slot="bar"]) {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem;
+}
+.sidebar-small-screen nav.sidebar > :deep([data-slot="panel"]) {
+	display: none;
+}

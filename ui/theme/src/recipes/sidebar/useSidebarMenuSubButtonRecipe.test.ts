@@ -25,6 +25,7 @@ function createInstance() {
 		"borderColor",
 		"borderRadius",
 		"textAlign",
+		"position",
 		"textDecoration",
 		"whiteSpace",
 		"overflow",
@@ -75,7 +76,7 @@ describe("useSidebarMenuSubButtonRecipe", () => {
 		expect(recipe.base!.display).toBe("flex");
 		expect(recipe.base!.width).toBe("100%");
 		expect(recipe.base!.justifyContent).toBe("flex-start");
-		expect(recipe.base!.textAlign).toBe("left");
+		expect(recipe.base!.textAlign).toBe("start");
 	});
 
 	describe("variants", () => {

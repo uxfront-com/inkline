@@ -47,6 +47,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISidebarBase",
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
@@ -106,6 +107,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISidebar",
       "ISkeleton",
       "ISlider",
       "ISpinner",
@@ -1919,6 +1921,77 @@
       ],
       "events": [
         "onValueChange$"
+      ],
+      "attributes": true
+    },
+    "ISidebar": {
+      "props": [
+        "actionSlot$",
+        "bar$",
+        "class",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "footer$",
+        "header$",
+        "icon$",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "ref",
+        "size",
+        "style",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange$",
+        "onExpandedChange$",
+        "onOpenChange$"
+      ],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "props": [
+        "actionSlot$",
+        "bar$",
+        "class",
+        "classes",
+        "close$",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "footer$",
+        "header$",
+        "icon$",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "ref",
+        "size",
+        "style",
+        "toggleLabel"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange$",
+        "onExpandedChange$",
+        "onOpenChange$"
       ],
       "attributes": true
     },

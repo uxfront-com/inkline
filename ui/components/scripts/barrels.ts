@@ -46,7 +46,14 @@ export function functionExports(target: string): string {
 export const TYPES = [
 	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
+	{
+		module: "./components/sidebar/types",
+		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
+	},
 ];
+
+/** The components that only another component of their family renders, so neither entry exports them. */
+const INTERNAL = ["ISidebarPanelBase"];
 
 /** The lines that export `TYPES` from the base entry. */
 export function typeExports(): string {
@@ -60,7 +67,7 @@ export function splitBarrel(barrel: string, file = "index.ts"): { index: string;
 	const index: Array<string> = [];
 	const styled: Array<string> = [];
 	for (const line of barrel.split("\n")) {
-		if (line.trim() === "") {
+		if (line.trim() === "" || INTERNAL.some((name) => line.includes(` as ${name} `))) {
 			continue;
 		}
 		if (line.includes("/headless/")) {

@@ -15,6 +15,19 @@ await test("splits a barrel into its base and styled entries", () => {
 	});
 });
 
+await test("leaves out a component that only its family renders", () => {
+	const barrel = [
+		'export { default as ISidebar } from "./components/sidebar/styled/ISidebar";',
+		'export { default as ISidebarBase } from "./components/sidebar/headless/ISidebarBase";',
+		'export { default as ISidebarPanelBase } from "./components/sidebar/headless/ISidebarPanelBase";',
+	].join("\n");
+	deepStrictEqual(splitBarrel(barrel), {
+		index:
+			'export { default as ISidebarBase } from "./components/sidebar/headless/ISidebarBase";\n',
+		styled: 'export { default as ISidebar } from "./components/sidebar/styled/ISidebar";\n',
+	});
+});
+
 await test("fails on a line in neither directory", () => {
 	const barrel = [
 		'export { default as IButton } from "./components/button/styled/IButton";',
@@ -51,10 +64,11 @@ await test("exports toast() and its types from the base entry, but not on Astro"
 	deepStrictEqual(functionExports("astro"), "");
 });
 
-await test("exports the types of a command and a group from the base entry", () => {
+await test("exports the types an app writes its data in from the base entry", () => {
 	deepStrictEqual(
 		typeExports(),
 		'export type { BreadcrumbItem } from "./components/breadcrumb/types";\n' +
-			'export type { Command, CommandGroup } from "./components/command-palette/types";\n',
+			'export type { Command, CommandGroup } from "./components/command-palette/types";\n' +
+			'export type { SidebarItem, SidebarLink, SidebarGroup, SidebarSection } from "./components/sidebar/types";\n',
 	);
 });

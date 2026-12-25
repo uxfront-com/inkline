@@ -110,6 +110,13 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISidebarBase",
+      "ISidebarBaseAction",
+      "ISidebarBaseBar",
+      "ISidebarBaseClose",
+      "ISidebarBaseFooter",
+      "ISidebarBaseHeader",
+      "ISidebarBaseIcon",
       "ISkeletonBase",
       "ISliderBase",
       "ISliderBaseParts",
@@ -243,6 +250,12 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISidebar",
+      "ISidebarAction",
+      "ISidebarBar",
+      "ISidebarFooter",
+      "ISidebarHeader",
+      "ISidebarIcon",
       "ISkeleton",
       "ISlider",
       "ISpinner",
@@ -2259,6 +2272,67 @@
       "events": [],
       "attributes": true
     },
+    "ISidebar": {
+      "selectors": [
+        "uf-i-sidebar"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "selectors": [
+        "uf-i-sidebar-base"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ISkeleton": {
       "selectors": [
         "uf-i-skeleton"
@@ -3602,6 +3676,61 @@
     "ISelectTag": {
       "selectors": [
         "ng-template[ufISelectTag]"
+      ]
+    },
+    "ISidebarAction": {
+      "selectors": [
+        "ng-template[ufISidebarAction]"
+      ]
+    },
+    "ISidebarBar": {
+      "selectors": [
+        "ng-template[ufISidebarBar]"
+      ]
+    },
+    "ISidebarBaseAction": {
+      "selectors": [
+        "ng-template[ufISidebarBaseAction]"
+      ]
+    },
+    "ISidebarBaseBar": {
+      "selectors": [
+        "ng-template[ufISidebarBaseBar]"
+      ]
+    },
+    "ISidebarBaseClose": {
+      "selectors": [
+        "ng-template[ufISidebarBaseClose]"
+      ]
+    },
+    "ISidebarBaseFooter": {
+      "selectors": [
+        "ng-template[ufISidebarBaseFooter]"
+      ]
+    },
+    "ISidebarBaseHeader": {
+      "selectors": [
+        "ng-template[ufISidebarBaseHeader]"
+      ]
+    },
+    "ISidebarBaseIcon": {
+      "selectors": [
+        "ng-template[ufISidebarBaseIcon]"
+      ]
+    },
+    "ISidebarFooter": {
+      "selectors": [
+        "ng-template[ufISidebarFooter]"
+      ]
+    },
+    "ISidebarHeader": {
+      "selectors": [
+        "ng-template[ufISidebarHeader]"
+      ]
+    },
+    "ISidebarIcon": {
+      "selectors": [
+        "ng-template[ufISidebarIcon]"
       ]
     },
     "ISliderBaseParts": {

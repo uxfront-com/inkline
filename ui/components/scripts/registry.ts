@@ -77,6 +77,7 @@ const PARTS: Record<string, Array<string>> = {
 const RECIPES: Record<string, Array<string>> = {
 	ICombobox: ["ISelect"],
 	ICommandPalette: ["IDialog"],
+	ISidebar: ["IDrawer", "ITooltip"],
 };
 
 /** The items of one target's build, in name order. */

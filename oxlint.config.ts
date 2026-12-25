@@ -38,7 +38,7 @@ export default defineConfig({
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
-			// the Combobox's, the Command Palette's, the Tabs', the Table's and the Tree View's slots
+			// the Combobox's, the Command Palette's, the Tabs', the Table's, the Tree View's and the Sidebar's slots
 			// with props, the Date Picker's `popup`, the Toggle Group's `leading` and the Breadcrumb's `item`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
@@ -64,6 +64,8 @@ export default defineConfig({
 				"ui/components/src/components/command-palette/styled/ICommandPalette.uf.tsx",
 				"ui/components/src/components/command-palette/examples/**",
 				"ui/components/test/command-palette/**/*.uf.tsx",
+				"ui/components/src/components/sidebar/**/*.uf.tsx",
+				"ui/components/test/sidebar/**/*.uf.tsx",
 				"ui/components/src/components/otp-input/examples/**",
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
