@@ -48,6 +48,8 @@ export default defineConfig({
 				"ui/components/test/field-group/field-group-seams/FieldGroupSeamsCase.uf.tsx",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
 				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
+				"ui/components/src/components/empty-state/examples/EmptyStateSearch.example.uf.tsx",
+				"ui/components/src/components/empty-state/examples/EmptyStateTable.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",

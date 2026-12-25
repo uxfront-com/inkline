@@ -71,6 +71,10 @@
       "IDropdownMenuRadioGroupBaseHeading",
       "IDropdownMenuRadioItemBase",
       "IDropdownMenuSeparatorBase",
+      "IEmptyStateBase",
+      "IEmptyStateBaseActions",
+      "IEmptyStateBaseDefault",
+      "IEmptyStateBaseMedia",
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
@@ -210,6 +214,10 @@
       "IDropdownMenuRadioGroupDefault",
       "IDropdownMenuRadioItem",
       "IDropdownMenuSeparator",
+      "IEmptyState",
+      "IEmptyStateActions",
+      "IEmptyStateDefault",
+      "IEmptyStateMedia",
       "IField",
       "IFieldDefault",
       "IFieldGroup",
@@ -1489,6 +1497,41 @@
       ],
       "props": [
         "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyState": {
+      "selectors": [
+        "uf-i-empty-state"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyStateBase": {
+      "selectors": [
+        "uf-i-empty-state-base"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
         "style",
         "ufAttributes",
         "ufListeners"
@@ -3379,6 +3422,36 @@
     "IDropdownMenuRadioGroupDefault": {
       "selectors": [
         "ng-template[ufIDropdownMenuRadioGroupDefault]"
+      ]
+    },
+    "IEmptyStateActions": {
+      "selectors": [
+        "ng-template[ufIEmptyStateActions]"
+      ]
+    },
+    "IEmptyStateBaseActions": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseActions]"
+      ]
+    },
+    "IEmptyStateBaseDefault": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseDefault]"
+      ]
+    },
+    "IEmptyStateBaseMedia": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseMedia]"
+      ]
+    },
+    "IEmptyStateDefault": {
+      "selectors": [
+        "ng-template[ufIEmptyStateDefault]"
+      ]
+    },
+    "IEmptyStateMedia": {
+      "selectors": [
+        "ng-template[ufIEmptyStateMedia]"
       ]
     },
     "IFieldBaseDefault": {

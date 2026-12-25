@@ -1,0 +1,10 @@
+{
+	"description": "The headless empty state: its parts, its heading, what it says out loud when it appears, its focus and the attributes that land on its root.",
+	"ssr": {
+		"full": { "props": {} },
+		"bare": { "props": { "scenario": "bare" } },
+		"text": { "props": { "scenario": "text" } },
+		"levels": { "props": { "scenario": "levels" } },
+		"announced": { "props": { "scenario": "announced" } }
+	}
+}
