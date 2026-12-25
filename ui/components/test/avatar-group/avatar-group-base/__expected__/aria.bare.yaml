@@ -1,0 +1,13 @@
+- list "Team":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+      - img "Ada Lovelace": AL
+  - listitem:
+    - img "Grace Hopper, Busy": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - img "Mary Jackson": MJ

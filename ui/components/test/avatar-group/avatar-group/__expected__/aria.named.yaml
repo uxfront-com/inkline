@@ -1,0 +1,14 @@
+- heading "Mitwirkende" [level=2]
+- paragraph: Diese Woche
+- list "Mitwirkende":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+15 weitere Personen": "+15"
