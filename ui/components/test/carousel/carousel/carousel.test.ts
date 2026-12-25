@@ -415,11 +415,13 @@ describeTargets("carousel/carousel", () => {
 		interactive,
 		async () => {
 			const view = await ready();
+			expect(window.find("Attic")).toBe(true);
 			const found = inSlide(view, 4);
-			// What Chrome's find bar does with a match, which a page can't open.
+			expect(found.contains(getSelection()?.anchorNode ?? null)).toBe(true);
+			// `window.find` only selects a match. The find bar brings it to the middle as well.
 			found.scrollIntoView({ block: "center", inline: "center" });
 			await rests(view, "5 of 5");
-			getSelection()!.removeAllRanges();
+			getSelection()?.removeAllRanges();
 		},
 	);
 

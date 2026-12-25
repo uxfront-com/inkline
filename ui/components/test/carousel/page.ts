@@ -5,6 +5,13 @@ import { emulate } from "../slider/pointer";
 
 import "./case.css";
 
+declare global {
+	interface Window {
+		/** Finds text the way the browser's find in page does. TypeScript's library leaves it out. */
+		find(text: string): boolean;
+	}
+}
+
 /** What the Carousel's cases read from the page and do in it. */
 
 export type Page = Pick<View, "container">;
