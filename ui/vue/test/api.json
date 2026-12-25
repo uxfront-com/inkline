@@ -15,6 +15,8 @@
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IColorPickerBase",
+      "IColorPickerPanelBase",
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
@@ -87,6 +89,7 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
       "ICombobox",
       "ICommandPalette",
       "IContextMenu",
@@ -597,6 +600,85 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "swatches",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "props": [
+        "alpha",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "id",
+        "labels",
+        "locale",
+        "size",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
       ],
       "attributes": true
     },
