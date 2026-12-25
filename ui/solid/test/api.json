@@ -27,6 +27,7 @@
       "IDropdownMenuRadioGroupBase",
       "IDropdownMenuRadioItemBase",
       "IDropdownMenuSeparatorBase",
+      "IEmptyStateBase",
       "IFieldBase",
       "IFieldGroupBase",
       "IHamburgerMenuBase",
@@ -93,6 +94,7 @@
       "IDropdownMenuRadioGroup",
       "IDropdownMenuRadioItem",
       "IDropdownMenuSeparator",
+      "IEmptyState",
       "IField",
       "IFieldGroup",
       "IHamburgerMenu",
@@ -1208,6 +1210,35 @@
     },
     "IDropdownMenuSeparatorBase": {
       "props": [
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyState": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "heading",
+        "headingLevel",
+        "media",
+        "size",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyStateBase": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "heading",
+        "headingLevel",
+        "media",
         "style"
       ],
       "models": [],

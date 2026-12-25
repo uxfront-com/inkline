@@ -1,5 +1,5 @@
-// What a polite alert says in the live region, read from what it shows. It has no framework in it, and
-// only `IAlertBase` calls it, from its `onMounted`.
+// What a polite alert or empty state says in the live region, read from what it shows. It has no
+// framework in it, and only `IAlertBase` and `IEmptyStateBase` call it, from their `onMounted`.
 
 /** The displays that keep an element's text in the sentence around it. */
 const INLINE = /^(inline|contents|ruby)/;
