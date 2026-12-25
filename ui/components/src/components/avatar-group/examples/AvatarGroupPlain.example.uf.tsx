@@ -6,6 +6,7 @@ import { team } from "./people";
  * A plain count in a link to the team's page, which has everyone's names.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupPlain() {
 	return (

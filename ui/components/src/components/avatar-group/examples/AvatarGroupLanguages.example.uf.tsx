@@ -26,6 +26,7 @@ const restLabel = `و{count} ${OTHER_PEOPLE}`;
  * on top. The page passes every word they say, in the form its number needs.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupLanguages() {
 	return (

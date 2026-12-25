@@ -30,6 +30,7 @@ const TOTAL = 12;
  * 8. **Focus ring** — The outline around the ring of a face that's a link, or of the count, when it has keyboard focus. The face comes to the front, so you see all of it.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupAnatomy() {
 	return (

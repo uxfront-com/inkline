@@ -9,6 +9,7 @@ import { linked } from "./people";
  * press, and a group that draws its own link in the `person` slot, as your router's would be.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupLinks() {
 	return (

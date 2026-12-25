@@ -15,6 +15,7 @@ const LEAVE_DELAY = 3000;
  * `Shift+Tab`: when they leave, focus goes to the face now in their place.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupLive() {
 	const people = ref(linked.slice(0, 6));

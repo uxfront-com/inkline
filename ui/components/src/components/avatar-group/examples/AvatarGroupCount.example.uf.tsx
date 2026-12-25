@@ -8,6 +8,7 @@ import { linked, team } from "./people";
  * and a count that links to a page with everyone.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupCount() {
 	return (

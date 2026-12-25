@@ -18,6 +18,7 @@ const onCall: Array<AvatarGroupPerson> = team
  * color the ring takes.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupLooks() {
 	return (

@@ -1,6 +1,9 @@
 import { portrait } from "../../avatar/examples/photos";
 import type { AvatarGroupPerson } from "../types.ts";
 
+// On Astro, which runs no client code, an Avatar's initials stay under its photo, so an example with
+// photos has `@requires interactivity`, as the Avatar's do. It still renders there.
+
 /** The team in the Avatar Group's examples, the same as on its Open Components pages. Two of them have no photo, so their initials show. */
 export const team: Array<AvatarGroupPerson> = [
 	{ value: "ada", name: "Ada Lovelace", initials: "AL", src: portrait(277) },

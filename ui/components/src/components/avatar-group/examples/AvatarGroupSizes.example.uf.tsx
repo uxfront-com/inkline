@@ -8,6 +8,7 @@ const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
  * The five sizes, from `xs` to `xl`. Each face reaches over the next by a quarter of its size.
  *
  * @category Components/Data Display/Avatar Group
+ * @requires interactivity
  */
 export default function AvatarGroupSizes() {
 	return (
