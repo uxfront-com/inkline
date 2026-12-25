@@ -86,6 +86,11 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "INumberInputBase",
+      "INumberInputBaseDecreaseIcon",
+      "INumberInputBaseIncreaseIcon",
+      "INumberInputBaseLeading",
+      "INumberInputBaseTrailing",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -229,6 +234,11 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "INumberInput",
+      "INumberInputDecreaseIcon",
+      "INumberInputIncreaseIcon",
+      "INumberInputLeading",
+      "INumberInputTrailing",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -1807,6 +1817,89 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "INumberInput": {
+      "selectors": [
+        "uf-i-number-input"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "selectors": [
+        "uf-i-number-input-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "IOtpInput": {
@@ -3497,6 +3590,46 @@
     "ILinkTrailing": {
       "selectors": [
         "ng-template[ufILinkTrailing]"
+      ]
+    },
+    "INumberInputBaseDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseDecreaseIcon]"
+      ]
+    },
+    "INumberInputBaseIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseIncreaseIcon]"
+      ]
+    },
+    "INumberInputBaseLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseLeading]"
+      ]
+    },
+    "INumberInputBaseTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseTrailing]"
+      ]
+    },
+    "INumberInputDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputDecreaseIcon]"
+      ]
+    },
+    "INumberInputIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputIncreaseIcon]"
+      ]
+    },
+    "INumberInputLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputLeading]"
+      ]
+    },
+    "INumberInputTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputTrailing]"
       ]
     },
     "IPopoverBaseBody": {
