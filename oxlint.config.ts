@@ -72,6 +72,8 @@ export default defineConfig({
 				"ui/components/src/components/date-picker/styled/IDatePicker.uf.tsx",
 				"ui/components/src/components/date-picker/examples/**",
 				"ui/components/test/date-picker/**/*.uf.tsx",
+				"ui/components/src/components/number-input/examples/**",
+				"ui/components/test/number-input/**/*.uf.tsx",
 				"ui/components/src/components/table/styled/ITable.uf.tsx",
 				"ui/components/src/components/table/examples/**",
 				"ui/components/test/table/**/*.uf.tsx",
@@ -93,7 +95,10 @@ export default defineConfig({
 		{
 			// It reads the component's refs, which the rule takes for globals. It can't move out of
 			// `onMounted`, since Qwik makes a component's own function async for a listener.
-			files: ["ui/components/src/components/date-picker/headless/IDatePickerBase.uf.tsx"],
+			files: [
+				"ui/components/src/components/date-picker/headless/IDatePickerBase.uf.tsx",
+				"ui/components/src/components/number-input/headless/INumberInputBase.uf.tsx",
+			],
 			rules: {
 				"unicorn/consistent-function-scoping": "off",
 			},
