@@ -7,28 +7,28 @@
 }
 /* On a narrow screen the hint goes under the button, and the icon and the button move to the middle. */
 @container (max-width: 22rem) {
-	.file-upload-anatomy ~ [data-anatomy="2"] {
+	.file-upload-anatomy-stage > [data-anatomy="2"] {
 		inset-inline-start: calc(50% - 4.8125rem);
 	}
-	.file-upload-anatomy ~ [data-anatomy="3"] {
+	.file-upload-anatomy-stage > [data-anatomy="3"] {
 		inset-inline-start: calc(50% + 0.5rem);
 	}
-	.file-upload-anatomy ~ [data-anatomy="4"] {
+	.file-upload-anatomy-stage > [data-anatomy="4"] {
 		top: 4.125rem;
 		inset-inline-start: calc(50% + 4.4375rem);
 	}
 }
 /* At 320px, the error and "Try again" take two lines each, so what's under them is lower. */
 @container (max-width: 14.5rem) {
-	.file-upload-anatomy ~ [data-anatomy="11"] {
+	.file-upload-anatomy-stage > [data-anatomy="11"] {
 		top: 16.1875rem;
 		inset-inline-start: 9.25rem;
 	}
-	.file-upload-anatomy ~ [data-anatomy="12"] {
+	.file-upload-anatomy-stage > [data-anatomy="12"] {
 		top: 19.625rem;
 		inset-inline-start: 10.5rem;
 	}
-	.file-upload-anatomy ~ [data-anatomy="13"] {
+	.file-upload-anatomy-stage > [data-anatomy="13"] {
 		top: 25.125rem;
 	}
 }
