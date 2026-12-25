@@ -46,6 +46,15 @@ export function functionExports(target: string): string {
 export const TYPES = [
 	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
+	{
+		module: "./components/navigation-menu/types",
+		types: [
+			"NavigationMenuGroup",
+			"NavigationMenuItem",
+			"NavigationMenuLink",
+			"NavigationMenuSection",
+		],
+	},
 ];
 
 /** The lines that export `TYPES` from the base entry. */

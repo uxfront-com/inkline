@@ -527,6 +527,25 @@ describeTargets("navigation-menu/navigation-menu", () => {
 	);
 
 	it(
+		"navigation-menu/shared-vocabulary starts with the folded list open, and does nothing on a wide screen",
+		interactive,
+		async () => {
+			await page.viewport(PHONE.width, PHONE.height);
+			const view = await mountIn(PHONE.width, { scenario: "opened" });
+			await expect.poll(() => list().matches(":popover-open")).toBe(true);
+			await expect.poll(() => list().getAttribute("data-side")).toBe("bottom");
+			expect(expanded(menuButton())).toBe("true");
+			await view.unmount();
+
+			await page.viewport(SCREEN.width, SCREEN.height);
+			await mountIn(SCREEN.width, { scenario: "opened" });
+			await wait(100);
+			expect(list().matches(":popover-open")).toBe(false);
+			expect(shows(link("Pricing"))).toBe(true);
+		},
+	);
+
+	it(
 		"navigation-menu/router-links closes the section and moves the marks, with no page load",
 		interactive,
 		async () => {
@@ -682,6 +701,24 @@ describeTargets("navigation-menu/navigation-menu", () => {
 		const mark = getComputedStyle(link("Headphones"), "::after");
 		expect(Number.parseFloat(mark.right)).toBe(0);
 		expect(mark.borderRightWidth).toBe("3px");
+	});
+
+	it("navigation-menu/open-mark turns the arrow of an open section, in the row and in the folded list", async () => {
+		await mountScenario(NavigationMenuCase, "plain");
+		const arrow = (label: string) => getComputedStyle(trigger(label).querySelector("svg")!).rotate;
+		for (const { width, height } of [SCREEN, PHONE]) {
+			await page.viewport(width, height);
+			if (width === PHONE.width) {
+				await expect.poll(() => shows(menuButton())).toBe(true);
+				await openList();
+			}
+			expect(arrow("Products")).toBe("none");
+			await openSection("Products");
+			await expect.poll(() => arrow("Products")).toBe("180deg");
+			expect(arrow("Support")).toBe("none");
+			await pressKey(trigger("Products"));
+			await expect.poll(() => arrow("Products")).toBe("none");
+		}
 	});
 
 	it("navigation-menu/current-mark, navigation-menu/target-size: draws a line, and gives a finger room", async () => {

@@ -1,8 +1,9 @@
 // A harness parent. `plain` is a shop's navigation, with links beside a group, a description and the
 // current page inside a section, and a button before and after it. `wide` has eight sections that never
 // fold, so its row wraps. `router` takes links that change the page with no load, and `looks` every prop
-// of the look. In `nested` it's inside something that takes focus, in a Dialog. `model` binds `open`.
-// In `later`, Less takes a section out and puts it back, and Fold changes the width the list folds at.
+// of the look. In `nested` it's inside something that takes focus, in a Dialog. `model` binds `open`, and
+// `opened` starts with it. In `later`, Less takes a section out and puts it back, and Fold changes the
+// width the list folds at.
 import { ref } from "@uxfront/unframework";
 
 import IDialog from "../../../src/components/dialog/styled/IDialog.uf.tsx";
@@ -50,10 +51,11 @@ const wide: Array<NavigationMenuItem> = [
 export default function NavigationMenuCase({
 	scenario = "plain",
 }: {
-	scenario?: "plain" | "wide" | "router" | "looks" | "nested" | "model" | "later";
+	scenario?: "plain" | "wide" | "router" | "looks" | "nested" | "model" | "opened" | "later";
 }) {
 	const path = ref("#headphones");
 	const open = ref(false);
+	const opened = ref(true);
 	const less = ref(false);
 	const early = ref(false);
 	function go(event: MouseEvent) {
@@ -111,6 +113,7 @@ export default function NavigationMenuCase({
 					<output id="state">{open.value ? "open" : "closed"}</output>
 				</>
 			) : null}
+			{scenario === "opened" ? <INavigationMenu items={items} v-model:open={opened.value} /> : null}
 			{scenario === "later" ? (
 				<>
 					<button type="button" id="less" onClick={() => (less.value = !less.value)}>
