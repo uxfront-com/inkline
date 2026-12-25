@@ -331,7 +331,8 @@ export function connectCarousel(
 				} else {
 					goTo(wanted(), false);
 				}
-			} else if (!kept && value !== settled && values.includes(value)) {
+			} else if (!kept && values.includes(value)) {
+				// Even the slide it was on, since the list can be on its way from there.
 				goTo(values.indexOf(value), true);
 			}
 		},

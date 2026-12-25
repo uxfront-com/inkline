@@ -74,6 +74,24 @@ describeTargets("carousel/carousel-changes", () => {
 	);
 
 	it(
+		"carousel/controllable: goes back when the page changes its mind mid-scroll",
+		interactive,
+		async () => {
+			for (const wait of [30, 100, 250]) {
+				const view = await ready({ start: "s4" });
+				await pause(RESTED);
+				control(view, "last").click();
+				await pause(wait);
+				control(view, "fourth").click();
+				expect(await rested(view), `after ${wait}ms`).toEqual(["4 of 5", "s4", "Garden"]);
+				expect(changes(view), `after ${wait}ms`).toBe("s5 s4");
+				expect(heard(), `after ${wait}ms`).toEqual([]);
+				await view.unmount();
+			}
+		},
+	);
+
+	it(
 		"carousel/controllable: gives back the first slide in view, for a last one that can't come first",
 		interactive,
 		async () => {
