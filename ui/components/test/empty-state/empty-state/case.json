@@ -1,0 +1,9 @@
+{
+	"description": "The styled empty state: its markup and classes, its sizes, its focus ring, a long word in a narrow page and in a Card, and its place in a Table.",
+	"ssr": {
+		"full": { "props": {} },
+		"bare": { "props": { "scenario": "bare" } },
+		"long": { "props": { "scenario": "long" } },
+		"table": { "props": { "scenario": "table" } }
+	}
+}

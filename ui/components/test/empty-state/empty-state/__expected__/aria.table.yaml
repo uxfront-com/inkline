@@ -1,0 +1,16 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role Joined Last seen Location Time zone Manager":
+        - columnheader "Name"
+        - columnheader "Role"
+        - columnheader "Joined"
+        - columnheader "Last seen"
+        - columnheader "Location"
+        - columnheader "Time zone"
+        - columnheader "Manager"
+    - rowgroup:
+      - row "No one matches":
+        - cell "No one matches":
+          - paragraph: No one matches
