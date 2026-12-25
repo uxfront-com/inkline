@@ -150,11 +150,11 @@ export const useCarouselRecipe = createUseRecipe(
 		const off = '[aria-disabled="true"]';
 
 		// The header keeps the buttons' height and width before they're there, so nothing moves as the
-		// script starts.
+		// script starts. The heading keeps some room too, or large text on a phone leaves it a letter a line.
 		selector(header, {
 			display: "grid",
 			gridTemplateColumns:
-				"minmax(0, 1fr) minmax(min(50%, 2 * @carousel.control.size + @carousel.count.min-width + 1rem), auto)",
+				"minmax(min(40%, 2.75rem), 1fr) minmax(min(50%, 2 * @carousel.control.size + @carousel.count.min-width + 1rem), auto)",
 			alignItems: "center",
 			columnGap: "1rem",
 			minHeight: "@carousel.control.size",

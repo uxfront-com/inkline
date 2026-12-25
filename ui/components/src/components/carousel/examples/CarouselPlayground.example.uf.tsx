@@ -7,6 +7,7 @@ import { english, PICTURES } from "./rooms";
  * Five photos with a link in each, with every prop but its name and its slides left to its default. The
  * edge of the next photo shows that there are more.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselPlayground() {

@@ -6,6 +6,7 @@ import { english, PICTURES } from "./rooms";
  * The three colors of the buttons and the count. `neutral` follows the theme, and `light` and `dark` stay
  * the same in both, so each sits on a surface of its own.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselColors() {

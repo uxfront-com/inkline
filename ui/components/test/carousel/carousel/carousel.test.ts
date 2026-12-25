@@ -543,4 +543,20 @@ describeTargets("carousel/carousel", () => {
 			expect([top(), heading()]).toEqual(after);
 		},
 	);
+
+	it(
+		"carousel/resizable: keeps the heading readable on a phone with text at 200%",
+		interactive,
+		async () => {
+			document.documentElement.style.fontSize = "200%";
+			try {
+				const view = await ready();
+				rootOf(view).style.width = "256px";
+				expect(part(view, "heading").getBoundingClientRect().width).toBeGreaterThanOrEqual(80);
+				expect(rootOf(view).scrollWidth).toBeLessThanOrEqual(256);
+			} finally {
+				document.documentElement.style.fontSize = "";
+			}
+		},
+	);
 });

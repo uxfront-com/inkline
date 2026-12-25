@@ -7,6 +7,7 @@ import { english, PICTURES } from "./rooms";
  * Whole pictures, one at a time, for a design that needs them. One class sets `--carousel--slide--width`
  * to the width of the list, so only the count and the buttons say that there are more.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselPictures() {

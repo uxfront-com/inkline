@@ -9,6 +9,7 @@ import { english, PICTURES } from "./rooms";
  * Thumbnails the page draws, which set `value`. `aria-current` says which photo shows, and it follows the
  * buttons and a swipe too, since `value` does.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselPicker() {

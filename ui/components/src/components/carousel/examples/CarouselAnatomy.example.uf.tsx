@@ -25,6 +25,7 @@ import "./CarouselAnatomy.css";
  * 8. **Next slide's edge** — Shows that there's more to see, since a slide is narrower than the list.
  * 9. **Root** — Holds every part, and takes your class and attributes. It's a group with a name.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselAnatomy() {

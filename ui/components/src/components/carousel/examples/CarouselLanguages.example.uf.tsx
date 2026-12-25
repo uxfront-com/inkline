@@ -7,6 +7,7 @@ import { german, persian, PICTURES } from "./rooms";
  * German, and Persian, right to left and with its own digits. `locale` writes the numbers, `labels` has the
  * Carousel's words, and the page's `dir` mirrors the slides, the buttons and the arrow keys.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselLanguages() {

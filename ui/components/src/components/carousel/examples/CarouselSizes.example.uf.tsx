@@ -7,6 +7,7 @@ import { english, PICTURES } from "./rooms";
  * The three sizes, `sm`, `md` and `lg`, which are the buttons' and the count's. The slides are as wide in
  * each.
  *
+ * @requires interactivity
  * @category Components/Data Display/Carousel
  */
 export default function CarouselSizes() {
