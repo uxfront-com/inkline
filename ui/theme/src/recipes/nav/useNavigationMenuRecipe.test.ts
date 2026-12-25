@@ -33,9 +33,9 @@ describe("useNavigationMenuRecipe", () => {
 	it("navigation-menu/shared-vocabulary has the axes of the nav item's recipe, and its defaults", () => {
 		const recipe = useNavigationMenuRecipe(styleframe());
 
-		expect(Object.keys(recipe.variants!.color!)).toEqual(["light", "dark", "neutral"]);
-		expect(Object.keys(recipe.variants!.variant!)).toEqual(["ghost", "link"]);
-		expect(Object.keys(recipe.variants!.size!)).toEqual(["sm", "md", "lg"]);
+		expect(Object.keys(recipe.variants!.color)).toEqual(["light", "dark", "neutral"]);
+		expect(Object.keys(recipe.variants!.variant)).toEqual(["ghost", "link"]);
+		expect(Object.keys(recipe.variants!.size)).toEqual(["sm", "md", "lg"]);
 		expect(recipe.defaultVariants).toEqual({ color: "neutral", variant: "ghost", size: "md" });
 	});
 
@@ -60,8 +60,8 @@ describe("useNavigationMenuRecipe", () => {
 	it("registers the standard's tokens, at zero specificity", () => {
 		const [, body] = rules(render()).find(([selector]) => selector === ":where(.navigation-menu)")!;
 		const names = [...body.matchAll(/--navigation-menu--([\w-]+):/g)].map(([, name]) => name);
-		expect(names.toSorted()).toEqual(
-			[
+		expect(new Set(names)).toEqual(
+			new Set([
 				"font-size",
 				"line-height",
 				"color",
@@ -83,7 +83,7 @@ describe("useNavigationMenuRecipe", () => {
 				"group--width",
 				"group--gap",
 				"description--color",
-			].toSorted(),
+			]),
 		);
 	});
 
@@ -147,7 +147,7 @@ describe("useNavigationMenuRecipe", () => {
 	it("should filter variants, and drop the defaults they held", () => {
 		const recipe = useNavigationMenuRecipe(styleframe(), { filter: { color: ["light"] } });
 
-		expect(Object.keys(recipe.variants!.color!)).toEqual(["light"]);
+		expect(Object.keys(recipe.variants!.color)).toEqual(["light"]);
 		expect(recipe.defaultVariants?.color).toBeUndefined();
 		expect(recipe.defaultVariants?.size).toBe("md");
 	});

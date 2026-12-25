@@ -80,7 +80,7 @@ export function currentPlace(entries: Array<EntryView>, current: string): string
 
 /** The names of the sections with nothing to show, for a warning in development. */
 export function emptySections(entries: Array<EntryView>): Array<string> {
-	return entries
-		.filter((entry) => !entry.link && !entry.groups.some((group) => group.links.length > 0))
-		.map((entry) => entry.label);
+	return entries.flatMap((entry) =>
+		entry.link || entry.groups.some((group) => group.links.length > 0) ? [] : [entry.label],
+	);
 }

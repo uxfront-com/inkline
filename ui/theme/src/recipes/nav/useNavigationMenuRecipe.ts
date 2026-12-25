@@ -19,6 +19,9 @@ const FORCED_COLORS = "@media (forced-colors: active)";
 /** The space an open panel keeps on both sides of the screen. `layer.ts` keeps the same. */
 const SCREEN_EDGES = "2rem";
 
+/** Some of the text's own color, for where the theme has no gray. */
+const mixed = (strength: number) => `color-mix(in srgb, currentColor ${strength}%, transparent)`;
+
 /**
  * Navigation Menu recipe: a site's main links and sections, in a row that folds behind a button on a
  * small screen. Its axes are `useNavItemRecipe`'s: `color` (`light`, `dark`, `neutral`), `variant`
@@ -60,8 +63,6 @@ export const useNavigationMenuRecipe = createUseRecipe(
 		// to fall back to.
 		const defined = (name: string) => s.root.variables.some((v) => v.name === name);
 		const theme = (name: string, fallback: string) => (defined(name) ? `@${name}` : fallback);
-		const mixed = (strength: number) =>
-			`color-mix(in srgb, currentColor ${strength}%, transparent)`;
 		const primaryColor = theme("color.primary", "currentColor");
 		const focusColor = theme("color.focus", primaryColor);
 

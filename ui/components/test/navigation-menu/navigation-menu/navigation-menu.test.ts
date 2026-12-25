@@ -82,13 +82,17 @@ async function pressKey(element: HTMLElement, key = "{Enter}") {
 async function openSection(label: string, key?: string) {
 	await pressKey(trigger(label), key);
 	await expect.poll(() => shows(panel(label))).toBe(true);
-	if (scripted()) await expect.poll(() => expanded(trigger(label))).toBe("true");
+	if (scripted()) {
+		await expect.poll(() => expanded(trigger(label))).toBe("true");
+	}
 }
 /** Opens the folded list with a key, and waits until it's placed. */
 async function openList() {
 	await pressKey(menuButton());
 	await expect.poll(() => shows(list())).toBe(true);
-	if (scripted()) await expect.poll(() => list().hasAttribute("data-side")).toBe(true);
+	if (scripted()) {
+		await expect.poll(() => list().hasAttribute("data-side")).toBe(true);
+	}
 }
 
 // The browser's debugging protocol makes a real touch. It counts from the outer page's corner, and
@@ -150,7 +154,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 			await page.viewport(screen.width, screen.height);
 			for (const press of ["click", "tap", "{Enter}", " "]) {
 				const view = await mountIn(screen.width);
-				if (size === "small") await openList();
+				if (size === "small") {
+					await openList();
+				}
 				const button = trigger("Support");
 				if (press === "click") {
 					// The pointer rests on it first, as a mouse's does.
@@ -163,13 +169,15 @@ describeTargets("navigation-menu/navigation-menu", () => {
 				} else {
 					await pressKey(button, press);
 				}
-				await expect.poll(() => shows(link("Help center")), press).toBe(true);
+				await expect.poll(() => shows(link("Help center")), { message: press }).toBe(true);
 				await wait(LATER);
 				expect(shows(link("Help center")), press).toBe(true);
-				if (scripted()) expect(expanded(button)).toBe("true");
+				if (scripted()) {
+					expect(expanded(button)).toBe("true");
+				}
 				// The same press closes it.
 				await pressKey(button, press.startsWith("{") ? press : " ");
-				await expect.poll(() => shows(link("Help center")), press).toBe(false);
+				await expect.poll(() => shows(link("Help center")), { message: press }).toBe(false);
 				expect(expanded(button)).toBe("false");
 				await view.unmount();
 			}
@@ -303,9 +311,11 @@ describeTargets("navigation-menu/navigation-menu", () => {
 				// Back into view with focus where no script has closed it.
 				trigger(name).focus();
 				expect(shows(panel(name))).toBe(!scripted());
-				if (!scripted()) await userEvent.keyboard("{Escape}");
+				if (!scripted()) {
+					await userEvent.keyboard("{Escape}");
+				}
 			}
-			for (const [index, name] of [...names.entries()].toReversed()) {
+			for (const [index, name] of [...names.entries()].reverse()) {
 				await openSection(name);
 				await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
 				expect(focused()).toBe(names[index - 1] ?? "Before");
@@ -324,7 +334,7 @@ describeTargets("navigation-menu/navigation-menu", () => {
 		while (focused() !== "After" && forward.length < 10) {
 			await userEvent.keyboard("{Tab}");
 			forward.push(focused());
-			await expect.poll(uncovered, focused()).toBe(true);
+			await expect.poll(uncovered, { message: focused() }).toBe(true);
 		}
 		expect(forward).toEqual([
 			"All products",
@@ -347,7 +357,7 @@ describeTargets("navigation-menu/navigation-menu", () => {
 		while (focused() !== "Before" && back.length < 10) {
 			await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
 			back.push(focused());
-			await expect.poll(uncovered, focused()).toBe(true);
+			await expect.poll(uncovered, { message: focused() }).toBe(true);
 		}
 		expect(back).toEqual(["Products", "", "Before"]);
 		await expect.poll(() => shows(list())).toBe(false);
@@ -413,7 +423,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 							const view = await mountIn(PHONE.width);
 							await tap(menuButton());
 							await expect.poll(() => shows(list())).toBe(true);
-							if (scripted()) await expect.poll(() => list().hasAttribute("data-side")).toBe(true);
+							if (scripted()) {
+								await expect.poll(() => list().hasAttribute("data-side")).toBe(true);
+							}
 							if (section) {
 								await tap(trigger(section));
 								await expect.poll(() => shows(panel(section))).toBe(true);
@@ -421,7 +433,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 							await tap(link(name));
 							await expect.poll(() => followed.at(-1)).toBe(name);
 							// Following it closes the list, where there's a script to.
-							if (scripted()) await expect.poll(() => shows(list())).toBe(false);
+							if (scripted()) {
+								await expect.poll(() => shows(list())).toBe(false);
+							}
 							await view.unmount();
 						}
 					}
@@ -530,7 +544,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 					["Products", "true"],
 					["Headphones", "page"],
 				]);
-				if (small) await openList();
+				if (small) {
+					await openList();
+				}
 				await openSection("Support");
 				expect(link("Help center").className).toBe("routed");
 				await userEvent.click(link("Help center"));
@@ -584,7 +600,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 				expect(box.top).toBeCloseTo(button.bottom + GAP, 0);
 				expect(box.left).toBeGreaterThanOrEqual(0);
 				expect(box.right).toBeLessThanOrEqual(width);
-				if (size === "wide") expect(box.left).toBeCloseTo(button.left, 0);
+				if (size === "wide") {
+					expect(box.left).toBeCloseTo(button.left, 0);
+				}
 				await pressKey(trigger(label));
 				await expect.poll(() => shows(link(first))).toBe(false);
 			}
@@ -600,7 +618,9 @@ describeTargets("navigation-menu/navigation-menu", () => {
 				const small = screen === PHONE;
 				const view = await mountIn(screen.width);
 				disconnectNavigation(nav());
-				if (small) menuButton().click();
+				if (small) {
+					menuButton().click();
+				}
 				trigger("Products").click();
 				expect(panel("Products").matches(":popover-open")).toBe(true);
 				expect(expanded(trigger("Products"))).toBe("false");
@@ -727,7 +747,8 @@ describeTargets("navigation-menu/navigation-menu", () => {
 		await openSection("Products");
 		const gone = panel("Products");
 		await view.unmount();
-		const other = document.body.appendChild(document.createElement("button"));
+		const other = document.createElement("button");
+		document.body.append(other);
 		other.focus();
 		other.remove();
 		expect(gone.isConnected).toBe(false);

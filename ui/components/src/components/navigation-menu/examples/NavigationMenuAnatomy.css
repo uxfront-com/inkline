@@ -1,0 +1,43 @@
+/* Every part at once, in the page: the button of a small screen, and an open section. A plain
+   stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.navigation-menu.navigation-menu-anatomy {
+	--navigation-menu--group--width: 10rem;
+
+	display: flex;
+	gap: 0.5rem;
+	width: 14rem;
+	height: 12.25rem;
+}
+.navigation-menu.navigation-menu-anatomy > :deep([data-slot="toggle"]) {
+	display: block;
+}
+.navigation-menu.navigation-menu-anatomy > :deep([data-slot="list"]) {
+	flex: 1;
+	flex-wrap: nowrap;
+	align-self: flex-start;
+	outline: 1px dashed var(--color--text);
+}
+.navigation-menu-anatomy :deep([data-slot="trigger"] > svg) {
+	rotate: 180deg;
+}
+/* As the recipe draws an open one, but where it stands in the picture. */
+.navigation-menu.navigation-menu-anatomy > :deep([data-slot="list"] [data-slot="panel"]) {
+	position: absolute;
+	inset: 2.5rem auto auto;
+	inset-inline-start: 2.75rem;
+	display: flex;
+	width: max-content;
+	height: auto;
+	margin: 0;
+	padding: var(--navigation-menu--panel--padding);
+	border: 1px solid var(--navigation-menu--panel--border-color);
+	border-radius: var(--navigation-menu--panel--radius);
+	background: var(--navigation-menu--panel--background);
+	box-shadow: var(--navigation-menu--panel--box-shadow);
+}
+/* The focus ring, as the recipe draws it on `:focus-visible`, since focusing the link would take focus
+   from the page. */
+.navigation-menu-anatomy :deep(a[href="#speakers"]) {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}

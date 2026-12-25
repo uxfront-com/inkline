@@ -56,9 +56,9 @@ export default function NavigationMenuCase({
 	const open = ref(false);
 	const less = ref(false);
 	const early = ref(false);
-	function go(event: MouseEvent, href: string) {
+	function go(event: MouseEvent) {
 		event.preventDefault();
-		path.value = href;
+		path.value = (event.currentTarget as HTMLAnchorElement).hash;
 	}
 	return (
 		<div>
@@ -75,7 +75,7 @@ export default function NavigationMenuCase({
 								class="routed"
 								href={item.href}
 								aria-current={current ? "page" : undefined}
-								onClick={(event: MouseEvent) => go(event, item.href)}
+								onClick={go}
 							>
 								{item.label}
 							</a>

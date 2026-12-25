@@ -86,6 +86,9 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "INavigationMenuBase",
+      "INavigationMenuBaseItem",
+      "INavigationMenuBaseToggle",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -229,6 +232,8 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "INavigationMenu",
+      "INavigationMenuItem",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -1806,6 +1811,54 @@
         "variant"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenu": {
+      "selectors": [
+        "uf-i-navigation-menu"
+      ],
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "selectors": [
+        "uf-i-navigation-menu-base"
+      ],
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
       "events": [],
       "attributes": true
     },
@@ -3497,6 +3550,21 @@
     "ILinkTrailing": {
       "selectors": [
         "ng-template[ufILinkTrailing]"
+      ]
+    },
+    "INavigationMenuBaseItem": {
+      "selectors": [
+        "ng-template[ufINavigationMenuBaseItem]"
+      ]
+    },
+    "INavigationMenuBaseToggle": {
+      "selectors": [
+        "ng-template[ufINavigationMenuBaseToggle]"
+      ]
+    },
+    "INavigationMenuItem": {
+      "selectors": [
+        "ng-template[ufINavigationMenuItem]"
       ]
     },
     "IPopoverBaseBody": {

@@ -22,8 +22,9 @@ interface Menu {
 const menus = new WeakMap<HTMLElement, Menu>();
 
 const toggleOf = (nav: HTMLElement) =>
-	nav.querySelector<HTMLElement>(':scope > [data-slot="toggle"]')!;
-const listOf = (nav: HTMLElement) => nav.querySelector<HTMLElement>(':scope > [data-slot="list"]')!;
+	nav.querySelector(':scope > [data-slot="toggle"]') as HTMLElement;
+const listOf = (nav: HTMLElement) =>
+	nav.querySelector(':scope > [data-slot="list"]') as HTMLElement;
 const panelsOf = (nav: HTMLElement) =>
 	Array.from(
 		nav.querySelectorAll<HTMLElement>(
@@ -33,7 +34,7 @@ const panelsOf = (nav: HTMLElement) =>
 const triggerOf = (panel: HTMLElement) => panel.previousElementSibling as HTMLElement;
 /** Whether an element is in the panel's section: its button, or the panel itself. */
 const inSection = (panel: HTMLElement, target: EventTarget | null) =>
-	panel.parentElement!.contains(target as Node | null);
+	(panel.parentElement as HTMLElement).contains(target as Node | null);
 
 /** Whether the list is behind its button. */
 export function isFolded(nav: HTMLElement): boolean {
@@ -60,7 +61,7 @@ export function connectNavigation(nav: HTMLElement, open: boolean): boolean {
 	menu.observer.observe(toggleOf(nav));
 
 	// It doesn't bubble, so it's heard on its way down.
-	nav.addEventListener("beforetoggle", (event) => onToggle(nav, menu, event as ToggleEvent), {
+	nav.addEventListener("beforetoggle", (event) => onToggle(nav, menu, event), {
 		signal,
 		capture: true,
 	});

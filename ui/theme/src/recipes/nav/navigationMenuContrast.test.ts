@@ -2,7 +2,7 @@ import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { colorValues, darkModeColorValues } from "@styleframe/theme";
 import { consumeCSS } from "@styleframe/transpiler";
-import { blend, formatRgb, parse, wcagContrast } from "culori";
+import { formatHex, interpolate, wcagContrast } from "culori";
 
 import { useNavigationMenuRecipe } from "./useNavigationMenuRecipe";
 
@@ -72,7 +72,7 @@ describe("navigation menu contrast", () => {
 	function painted(value: string, background: string, text: string, theme: Theme): string {
 		const mix = /^color-mix\(in srgb, currentColor ([\d.]+)%, transparent\)$/.exec(value);
 		if (mix) {
-			return formatRgb(blend([background, { ...parse(text)!, alpha: Number(mix[1]) / 100 }]));
+			return formatHex(interpolate([background, text], "rgb")(Number(mix[1]) / 100));
 		}
 		if (value === "transparent") {
 			return background;
