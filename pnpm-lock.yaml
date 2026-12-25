@@ -747,9 +747,6 @@ importers:
       '@styleframe/transpiler':
         specifier: 'catalog:'
         version: 3.5.1(@styleframe/core@3.8.0(@styleframe/license@2.0.2))(@styleframe/license@2.0.2)
-      '@vitest/coverage-v8':
-        specifier: 'catalog:'
-        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       jsdom:
         specifier: 'catalog:'
         version: 29.1.1(@noble/hashes@2.4.0)

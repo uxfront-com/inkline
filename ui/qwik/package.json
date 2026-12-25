@@ -47,7 +47,6 @@
 		"@styleframe/plugin": "catalog:",
 		"@styleframe/theme": "catalog:",
 		"@styleframe/transpiler": "catalog:",
-		"@vitest/coverage-v8": "catalog:",
 		"jsdom": "catalog:",
 		"styleframe": "catalog:",
 		"tsdown": "catalog:",
