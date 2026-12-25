@@ -59,6 +59,7 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "ITimePickerBase",
       "IToasterBase",
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
@@ -113,6 +114,7 @@
       "ITag",
       "ITagGroup",
       "ITextarea",
+      "ITimePicker",
       "IToaster",
       "IToggleGroup",
       "ITooltip",
@@ -1832,6 +1834,63 @@
         "value"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ITimePicker": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITimePickerBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "unavailable"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },

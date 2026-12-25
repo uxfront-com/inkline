@@ -134,6 +134,8 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "ITimePickerBase",
+      "ITimePickerBaseIcon",
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
@@ -256,6 +258,8 @@
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
+      "ITimePicker",
+      "ITimePickerIcon",
       "IToaster",
       "IToggleGroup",
       "IToggleGroupLeading",
@@ -2750,6 +2754,79 @@
       "events": [],
       "attributes": true
     },
+    "ITimePicker": {
+      "selectors": [
+        "uf-i-time-picker"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITimePickerBase": {
+      "selectors": [
+        "uf-i-time-picker-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IToaster": {
       "selectors": [
         "uf-i-toaster"
@@ -3664,6 +3741,16 @@
     "ITagRemove": {
       "selectors": [
         "ng-template[ufITagRemove]"
+      ]
+    },
+    "ITimePickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerBaseIcon]"
+      ]
+    },
+    "ITimePickerIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerIcon]"
       ]
     },
     "IToasterBaseAction": {

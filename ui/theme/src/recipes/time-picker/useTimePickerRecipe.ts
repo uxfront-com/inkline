@@ -137,9 +137,11 @@ export const useTimePickerRecipe = createUseRecipe(
 		});
 
 		// A time keeps its own order, also an English one on a right-to-left page, while it stays on the
-		// side the page's language starts.
-		const texts = [control, message];
-		selector(texts.join(", "), { unicodeBidi: "plaintext", textAlign: "left" });
-		selector(texts.map((text) => `${text}:dir(rtl)`).join(", "), { textAlign: "right" });
+		// side the page starts at. Not by `:dir(rtl)`, which Vite's minifier rewrites to a list of
+		// languages, so an English time would lose its side. Chrome only knows the prefixed value.
+		selector(".time-picker", { textAlign: "start" });
+		for (const textAlign of ["-webkit-match-parent", "match-parent"]) {
+			selector(`${control}, ${message}`, { unicodeBidi: "plaintext", textAlign });
+		}
 	},
 );

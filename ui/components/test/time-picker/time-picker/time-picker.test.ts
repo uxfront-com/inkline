@@ -423,6 +423,44 @@ describeTargets("time-picker/time-picker", () => {
 		}
 	});
 
+	it(
+		"time-picker/past-midnight: from 22:00 to 06:00, the times go past midnight in that order",
+		interactive,
+		async () => {
+			await mount({
+				min: "22:00",
+				max: "06:00",
+				interval: 60,
+				unavailable: [{ start: "23:30", end: "00:30", reason: "Break" }],
+			});
+			expect(listed()).toEqual([
+				"22:00",
+				"23:00",
+				"00:00",
+				"01:00",
+				"02:00",
+				"03:00",
+				"04:00",
+				"05:00",
+				"06:00",
+			]);
+			for (const [text, held] of [
+				["2", "02:00"],
+				["10", "22:00"],
+				["12:30", "00:30"],
+				["6", "06:00"],
+				["12", "none"],
+				["12:00 pm", "none"],
+			] as const) {
+				await enter(text);
+				expect(value(), text).toBe(held);
+			}
+			expect(line().textContent).toBe("Enter a time from 10:00 PM to 6:00 AM");
+			expect(option("00:00").getAttribute("aria-disabled")).toBe("true");
+			expect(option("01:00").hasAttribute("aria-disabled")).toBe(false);
+		},
+	);
+
 	// The list.
 
 	it(
@@ -1239,7 +1277,7 @@ describeTargets("time-picker/time-picker", () => {
 		},
 	);
 
-	// 02:30 is the time daylight saving skips. `checks/` runs this one in more time zones.
+	// 02:30 is the time daylight saving skips where it starts at 2 AM.
 	it("time-picker/same-time: the same time is typed, picked and sent", interactive, async () => {
 		await mount();
 		await enter("2:30");

@@ -1,21 +1,20 @@
-/* The same sizes with every pointer and every screen, since the diagram's markers are measured from them. */
+/* The open list covers the message, so the message stands under the list here. */
 .time-picker-anatomy {
-	--time-picker--message--font-size: 0.875rem;
+	--time-picker--message--gap: 10rem;
 }
-.time-picker-anatomy .select {
-	--select--font-size: 1rem;
-	font-size: 1rem;
-}
-.time-picker-anatomy .select [data-slot="option"] {
-	min-height: 2rem;
-}
-/* The list stands in the page under the message, without opening. */
-.time-picker-anatomy .select > [data-slot="panel"] {
-	position: absolute;
-	inset: 4.5rem 0 auto;
-	display: block;
-	width: auto;
-	max-height: none;
-	margin: 0;
-	box-shadow: none;
+/* Each row is 44px tall on a touch screen, so what's beside and under the list moves with it. */
+@media (any-pointer: coarse) {
+	.time-picker-anatomy {
+		--time-picker--message--gap: 12.5rem;
+	}
+	[data-anatomy="4"],
+	[data-anatomy="5"] {
+		top: 7.1875rem;
+	}
+	[data-anatomy="6"] {
+		top: 9.9375rem;
+	}
+	[data-anatomy="7"] {
+		top: 15.67rem;
+	}
 }

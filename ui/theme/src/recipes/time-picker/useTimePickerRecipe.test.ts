@@ -61,14 +61,16 @@ describe("useTimePickerRecipe", () => {
 
 	it("time-picker/follows-direction keeps a time's own order, on the page's side", () => {
 		const css = render();
-		const texts = [CONTROL, MESSAGE];
-		expect(blocks(css, texts.join(", "))).toContain("unicode-bidi: plaintext;");
+		const texts = blocks(css, `${CONTROL}, ${MESSAGE}`);
+		expect(texts).toContain("unicode-bidi: plaintext;");
+		expect(texts).toContain("text-align: -webkit-match-parent;");
+		expect(texts).toContain("text-align: match-parent;");
+		expect(blocks(css, ".time-picker")).toContain("text-align: start;");
 		expect(blocks(css, `${OPTION} > [data-slot="option-label"]`)).toContain(
 			"unicode-bidi: plaintext;",
 		);
-		expect(blocks(css, texts.map((text) => `${text}:dir(rtl)`).join(", "))).toContain(
-			"text-align: right;",
-		);
+		// Vite's minifier turns `:dir(rtl)` into a list of languages, which an English time isn't in.
+		expect(css).not.toMatch(/\.time-picker[^{]*:dir\(/);
 	});
 
 	it("draws a read-only field dashed, and leaves its border alone on hover", () => {
