@@ -13,6 +13,7 @@
 	gap: 0.5rem;
 	padding: 0.5rem;
 }
-.sidebar-small-screen nav.sidebar > :deep([data-slot="panel"]) {
+/* Not its child, since Angular puts a host element around the panel. The Drawer has a panel too. */
+.sidebar-small-screen nav.sidebar :deep([data-slot="panel"]:not(dialog *)) {
 	display: none;
 }
