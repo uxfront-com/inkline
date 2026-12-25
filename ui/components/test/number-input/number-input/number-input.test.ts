@@ -9,11 +9,16 @@ import {
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 
+import { readNumber } from "../../../src/components/number-input/parse.ts";
 import NumberInputCase from "./NumberInputCase.uf.tsx";
 import type { NumberInputCaseProps } from "./NumberInputCase.uf.tsx";
 
 interface Protocol {
 	send(method: "Input.dispatchMouseEvent", params: Record<string, number | string>): Promise<void>;
+	send(
+		method: "Input.dispatchTouchEvent",
+		params: { type: string; touchPoints: Array<{ x: number; y: number }> },
+	): Promise<void>;
 }
 
 const interactive = { requires: ["interactivity"] } as const;
@@ -105,6 +110,16 @@ const press = (button: HTMLElement) => button.dispatchEvent(pointer("pointerdown
 const leave = (button: HTMLElement) => button.dispatchEvent(pointer("pointerleave"));
 const lift = (target: EventTarget, id = 7) => target.dispatchEvent(pointer("pointerup", id));
 
+/** Where `element` is for Chrome's own protocol, which counts from the page around the test's frame. */
+function placeOf(element: HTMLElement) {
+	const box = element.getBoundingClientRect();
+	const frame = window.frameElement?.getBoundingClientRect();
+	return {
+		x: box.x + box.width / 4 + (frame?.x ?? 0),
+		y: box.y + box.height / 2 + (frame?.y ?? 0),
+	};
+}
+
 /** The server's number field as a script finds it, with what people typed while it loaded. */
 async function mountOver(early: string, props: NumberInputCaseProps = {}) {
 	const served = Object.assign(document.createElement("input"), { type: "number", id: "amount" });
@@ -187,6 +202,9 @@ describeTargets("number-input/number-input", () => {
 		["en-US", "45%", 45],
 		["en-US", "−5", -5],
 		["en-US", "１２．５", 12.5],
+		["ja-JP", "１，２３４．５", 1234.5],
+		// Between the marks that set its direction, as it can be on a page in Arabic or Hebrew.
+		["en-US", "\u2066-5\u2069", -5],
 		["de-DE", "1.234,50 €", 1234.5],
 		["fr-FR", "1 234,5", 1234.5],
 		["fa-IR", "۱٬۲۳۴٫۵", 1234.5],
@@ -204,7 +222,7 @@ describeTargets("number-input/number-input", () => {
 		);
 	}
 
-	for (const text of ["two", "12 kg", "1e3", "1.2.3", "1$2", "-"]) {
+	for (const text of ["two", "12 kg", "1e3", "1.2.3", "1,23,4", "1$2", "-"]) {
 		it(
 			`number-input/never-guesses: ${text} is an error, and its text stays`,
 			interactive,
@@ -235,6 +253,13 @@ describeTargets("number-input/number-input", () => {
 		},
 	);
 
+	// Backtracking over the zeros would take seconds.
+	it("number-input/never-guesses: a huge paste doesn't hang the page", interactive, () => {
+		const start = performance.now();
+		expect(readNumber(`1${"0".repeat(300_000)}`, "en-US")).toEqual({ problem: "long" });
+		expect(performance.now() - start).toBeLessThan(1000);
+	});
+
 	it("number-input/leaves-text-alone: changes nothing while people type", interactive, async () => {
 		await mount({ max: 100 });
 		for (const text of ["01", "1,2", "1.", "500", "abc"]) {
@@ -257,6 +282,22 @@ describeTargets("number-input/number-input", () => {
 		},
 	);
 
+	it(
+		"number-input/leaves-text-alone: keys do nothing while people compose text",
+		interactive,
+		async () => {
+			await mount({ max: 8 });
+			await type("12");
+			for (const key of ["Enter", "ArrowDown"]) {
+				field().dispatchEvent(
+					new KeyboardEvent("keydown", { key, isComposing: true, bubbles: true, cancelable: true }),
+				);
+				await frames();
+				expect([field().value, message()]).toEqual(["12", ""]);
+			}
+		},
+	);
+
 	for (const [props, keypad] of [
 		[{ min: 0 }, "numeric"],
 		[{ min: 0, step: 0.01 }, "decimal"],
@@ -272,6 +313,16 @@ describeTargets("number-input/number-input", () => {
 			},
 		);
 	}
+
+	it(
+		"number-input/fitting-keypad: decimals alone get the decimal keypad",
+		interactive,
+		async () => {
+			allowConsole(/\[INumberInput\] shows 2 decimals/, "Whole steps never need them.");
+			await mount({ min: 0, decimals: 2 });
+			expect(field().getAttribute("inputmode")).toBe("decimal");
+		},
+	);
 
 	// Limits and errors.
 
@@ -454,10 +505,7 @@ describeTargets("number-input/number-input", () => {
 			const devtools = cdp() as Protocol;
 			const turn = async (input: HTMLElement) => {
 				input.focus();
-				const box = input.getBoundingClientRect();
-				const frame = window.frameElement?.getBoundingClientRect();
-				const x = box.x + box.width / 4 + (frame?.x ?? 0);
-				const y = box.y + box.height / 2 + (frame?.y ?? 0);
+				const { x, y } = placeOf(input);
 				for (let turns = 0; turns < 3; turns++) {
 					await devtools.send("Input.dispatchMouseEvent", {
 						type: "mouseWheel",
@@ -492,6 +540,14 @@ describeTargets("number-input/number-input", () => {
 			await expect.poll(said).toBe("−1");
 		},
 	);
+
+	it("number-input/says-steps: typing right after a step calls it off", interactive, async () => {
+		await mount({ start: 1 });
+		await focusAnd("{ArrowUp}");
+		await type("3");
+		await wait(LONG);
+		expect(said()).toBe("");
+	});
 
 	it("number-input/says-steps: says it again at a limit", interactive, async () => {
 		await mount({ start: 3, max: 3 });
@@ -600,6 +656,18 @@ describeTargets("number-input/number-input", () => {
 		},
 	);
 
+	it("number-input/hold-repeats: stops once people leave the window", interactive, async () => {
+		await mount({ start: 0 });
+		press(more());
+		await wait(HELD + 100);
+		window.dispatchEvent(new Event("blur"));
+		await frames();
+		const reached = value();
+		expect(reached).not.toBe("number:0");
+		await wait(400);
+		expect([value(), commits()]).toEqual([reached, reached]);
+	});
+
 	it("number-input/hold-repeats: a long press opens no menu", interactive, async () => {
 		await mount({ start: 0 });
 		const menu = () => new MouseEvent("contextmenu", { bubbles: true, cancelable: true });
@@ -642,6 +710,45 @@ describeTargets("number-input/number-input", () => {
 			expect(value()).toBe("number:1");
 		},
 	);
+
+	// A touch belongs to what it started on, so the button would never hear that it left.
+	it(
+		"number-input/acts-on-release: a real finger that leaves the button calls it off",
+		interactive,
+		async () => {
+			await mount({ start: 0 });
+			// Or the browser would take the move for a scroll, which calls it off too.
+			document.documentElement.style.touchAction = "none";
+			more().style.touchAction = "none";
+			const devtools = cdp() as Protocol;
+			const { x, y } = placeOf(more());
+			const heard: Array<string> = [];
+			const hear = (event: Event) => heard.push(event.type);
+			window.addEventListener("pointerdown", hear);
+			window.addEventListener("pointercancel", hear);
+			await devtools.send("Input.dispatchTouchEvent", {
+				type: "touchStart",
+				touchPoints: [{ x, y }],
+			});
+			await devtools.send("Input.dispatchTouchEvent", {
+				type: "touchMove",
+				touchPoints: [{ x, y: y + 150 }],
+			});
+			await wait(LONG);
+			await devtools.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+			window.removeEventListener("pointerdown", hear);
+			window.removeEventListener("pointercancel", hear);
+			document.documentElement.style.touchAction = "";
+			expect(heard).toEqual(["pointerdown"]);
+			expect([value(), commits()]).toEqual(["number:0", ""]);
+		},
+	);
+
+	it("number-input/one-field: a press on the unit goes to the input", interactive, async () => {
+		await mount({ unit: "kg" });
+		await click(part("trailing"));
+		expect(document.activeElement).toBe(field());
+	});
 
 	// The value.
 
@@ -810,6 +917,19 @@ describeTargets("number-input/number-input", () => {
 		},
 	);
 
+	it(
+		"number-input/commits-once: text that comes in with no key after Escape commits",
+		interactive,
+		async () => {
+			await mount({ scenario: "editor", start: 5 });
+			await type("12");
+			await keys("{Escape}");
+			await userEvent.fill(field(), "7");
+			await app("outside");
+			expect([value(), commits()]).toEqual(["number:7", "number:7"]);
+		},
+	);
+
 	// Forms.
 
 	for (const locale of ["en-US", "de-DE", "fa-IR"]) {
@@ -834,6 +954,11 @@ describeTargets("number-input/number-input", () => {
 			expect(got).toEqual(["12"]);
 		},
 	);
+
+	it("number-input/submits-plain: never sends an exponent", interactive, async () => {
+		await mount({ start: 1e-7, step: 1e-7 });
+		expect(sent()).toBe("0.0000001");
+	});
 
 	it("number-input/submits-plain: is there in the task it's typed in", interactive, async () => {
 		await mount();
@@ -1089,6 +1214,34 @@ describeTargets("number-input/number-input", () => {
 			await view.unmount();
 			await mountOver("3", { start: 3 });
 			expect([value(), commits(), message()]).toEqual(["number:3", "", ""]);
+		},
+	);
+
+	it(
+		"number-input/keeps-early-number: focus stays as the script starts, and leaving commits",
+		interactive,
+		async () => {
+			// These tests don't hydrate, so people get to the field just before the script asks whether they're in it.
+			const { matches } = Element.prototype;
+			Object.assign(HTMLInputElement.prototype, {
+				matches(this: HTMLInputElement, selector: string) {
+					if (this.id === "amount" && this.type === "number" && selector === ":focus") {
+						this.focus();
+					}
+					return matches.call(this, selector);
+				},
+			});
+			try {
+				await mountOver("1234", { start: 3 });
+			} finally {
+				// The one they inherit is back.
+				Reflect.deleteProperty(HTMLInputElement.prototype, "matches");
+			}
+			expect(field().type).toBe("text");
+			expect(document.activeElement).toBe(field());
+			expect([field().selectionStart, field().value, commits()]).toEqual([5, "1,234", ""]);
+			await keys("{Tab}");
+			expect([value(), commits()]).toEqual(["number:1234", "number:1234"]);
 		},
 	);
 });
