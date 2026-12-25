@@ -102,6 +102,7 @@ export function connectTimePicker(
 		tell(root, HIGHLIGHT, time);
 		showOption(time ? optionAt(time) : undefined);
 	};
+	/** Closes the list, and stops one that's about to open and the count it would say. */
 	const close = () => {
 		turn += 1;
 		stopCount?.();
@@ -215,18 +216,13 @@ export function connectTimePicker(
 		highlight("");
 		stopCount?.();
 		soon(() => {
-			if (page.activeElement !== input) {
-				return;
-			}
 			if (!input.value.trim() || optionsOf(root).length === 0) {
 				close();
 				return;
 			}
 			show();
 		});
-		stopCount = countSoon(root, () =>
-			isOpen(root) ? countLabel(optionsOf(root).length) : undefined,
-		);
+		stopCount = countSoon(root, () => countLabel(optionsOf(root).length));
 	};
 
 	const onClick = (event: MouseEvent) => {
