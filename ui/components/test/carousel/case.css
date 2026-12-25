@@ -1,0 +1,17 @@
+/* The sizes the Carousel's cases measure with, on top of its recipe. */
+.case-one {
+	width: 300px;
+}
+.case-three {
+	--carousel--slide--width: 90px;
+	--carousel--slide--gap: 16px;
+	width: 320px;
+}
+/* Wide enough for every slide. */
+.wide .carousel {
+	--carousel--slide--width: 100px;
+	width: 2400px;
+}
+.closed {
+	display: none;
+}
