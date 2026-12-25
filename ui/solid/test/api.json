@@ -5,6 +5,7 @@
       "IAccordionItemBase",
       "IAlertBase",
       "IAvatarBase",
+      "IAvatarGroupBase",
       "IBadgeBase",
       "IBreadcrumbBase",
       "IButtonBase",
@@ -37,6 +38,7 @@
       "IInputSuffixBase",
       "ILinkBase",
       "INavigationMenuBase",
+      "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -74,6 +76,7 @@
       "IAccordionItem",
       "IAlert",
       "IAvatar",
+      "IAvatarGroup",
       "IBadge",
       "IBreadcrumb",
       "IButton",
@@ -102,6 +105,7 @@
       "IInput",
       "ILink",
       "INavigationMenu",
+      "INumberInput",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -257,6 +261,54 @@
         "status",
         "statusLabel",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "person",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "shape",
+        "size",
+        "style",
+        "total",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "person",
+        "personLabel",
+        "plain",
+        "popup",
+        "restLabel",
+        "size",
+        "style",
+        "total"
       ],
       "models": [],
       "events": [],
@@ -1504,6 +1556,86 @@
       ],
       "events": [
         "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "INumberInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "color",
+        "decimals",
+        "decreaseIcon",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon",
+        "labels",
+        "largeStep",
+        "leading",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "decimals",
+        "decreaseIcon",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon",
+        "labels",
+        "largeStep",
+        "leading",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "trailing"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
       ],
       "attributes": true
     },

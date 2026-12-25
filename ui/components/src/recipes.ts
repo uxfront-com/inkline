@@ -4,6 +4,7 @@
 export type AccordionItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AccordionRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "ghost"; size?: "sm" | "md" | "lg" };
 export type AlertRecipeProps = { variant?: "outline" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
+export type AvatarGroupRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type AvatarRecipeProps = { color?: "primary" | "light" | "dark" | "neutral"; variant?: "solid" | "soft"; shape?: "circle" | "square"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BadgeRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type BreadcrumbRecipeProps = { size?: "sm" | "md" | "lg" };
@@ -34,6 +35,7 @@ export type InputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?:
 export type InputSuffixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type LinkRecipeProps = { variant?: "inline" | "standalone"; color?: "primary" | "neutral" };
 export type NavigationMenuRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "ghost" | "link"; size?: "sm" | "md" | "lg" };
+export type NumberInputRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type OtpCellRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "sm" | "md" | "lg"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean };
 export type OtpInputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "sm" | "md" | "lg" };
 export type OtpRecipeProps = { size?: "sm" | "md" | "lg" };
