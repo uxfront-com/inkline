@@ -37,7 +37,7 @@ export default defineConfig({
 			// A scoped slot's fill reads the props the slot hands it, which arrive untyped: Unframework's
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
-			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
+			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Avatar Group's `person` and `popup`, the Select's,
 			// the Combobox's, the Command Palette's, the Tabs', the Table's and the Tree View's slots
 			// with props, the Date Picker's `popup`, the Toggle Group's `leading`, the Breadcrumb's `item` and the Carousel's `slide`.
 			files: [
@@ -55,6 +55,9 @@ export default defineConfig({
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",
 				"ui/components/test/tag-group/**/*.uf.tsx",
+				"ui/components/src/components/avatar-group/styled/IAvatarGroup.uf.tsx",
+				"ui/components/src/components/avatar-group/examples/AvatarGroupLinks.example.uf.tsx",
+				"ui/components/test/avatar-group/**/*.uf.tsx",
 				"ui/components/src/components/select/styled/ISelect.uf.tsx",
 				"ui/components/src/components/select/examples/**",
 				"ui/components/test/select/**/*.uf.tsx",
