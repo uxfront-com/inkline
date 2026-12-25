@@ -23,6 +23,7 @@ export type DropdownMenuItemRecipeProps = { color?: "light" | "dark" | "neutral"
 export type DropdownMenuLabelRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg" };
 export type DropdownMenuRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type DropdownMenuSeparatorRecipeProps = { color?: "light" | "dark" | "neutral" };
+export type EmptyStateRecipeProps = { size?: "sm" | "md" | "lg" };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical" | "responsive"; block?: "true" | "false" | boolean };
 export type FieldRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };

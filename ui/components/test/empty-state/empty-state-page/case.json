@@ -1,0 +1,4 @@
+{
+	"description": "The examples that show what the page around an empty state does: say it once after a search and in a Table, and move focus as it goes and as it comes back.",
+	"main": "../../../src/components/empty-state/examples/EmptyStateFocus.example.uf.tsx"
+}
