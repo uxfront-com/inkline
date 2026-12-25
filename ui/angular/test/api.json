@@ -37,6 +37,11 @@
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "ICheckboxGroupBaseOptions",
+      "IColorPickerBase",
+      "IColorPickerBaseIcon",
+      "IColorPickerBasePopup",
+      "IColorPickerPanelBase",
+      "IColorPickerPanelBaseIcon",
       "IComboboxBase",
       "IComboboxBaseArrow",
       "IComboboxBaseGroupLabel",
@@ -197,6 +202,8 @@
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
+      "IColorPickerIcon",
       "ICombobox",
       "IComboboxArrow",
       "IComboboxGroupLabel",
@@ -919,6 +926,108 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "selectors": [
+        "uf-i-color-picker"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "selectors": [
+        "uf-i-color-picker-base"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "selectors": [
+        "uf-i-color-picker-panel-base"
+      ],
+      "props": [
+        "alpha",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "id",
+        "labels",
+        "locale",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
       ],
       "attributes": true
     },
@@ -3521,6 +3630,26 @@
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IColorPickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerBaseIcon]"
+      ]
+    },
+    "IColorPickerBasePopup": {
+      "selectors": [
+        "ng-template[ufIColorPickerBasePopup]"
+      ]
+    },
+    "IColorPickerIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerIcon]"
+      ]
+    },
+    "IColorPickerPanelBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerPanelBaseIcon]"
       ]
     },
     "IComboboxArrow": {
