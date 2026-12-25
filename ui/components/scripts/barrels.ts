@@ -46,6 +46,7 @@ export function functionExports(target: string): string {
 export const TYPES = [
 	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
+	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
 ];
 
 /** The lines that export `TYPES` from the base entry. */

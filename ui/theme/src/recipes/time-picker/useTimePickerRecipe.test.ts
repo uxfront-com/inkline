@@ -1,0 +1,82 @@
+import { styleframe } from "@styleframe/core";
+import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
+import { consumeCSS } from "@styleframe/transpiler";
+
+import { useTimePickerRecipe } from "./index";
+
+function render() {
+	const s = styleframe();
+	useDesignTokensPreset(s);
+	useModifiersPreset(s);
+	useUtilitiesPreset(s);
+	useTimePickerRecipe(s);
+	return consumeCSS(s.root, s.options);
+}
+
+/** Every block of one top-level rule, up to its closing brace. */
+function blocks(css: string, selector: string): string {
+	const found = css.split(`\n${selector} {`).slice(1);
+	expect(found.length, selector).toBeGreaterThan(0);
+	return found.map((rest) => rest.slice(0, rest.indexOf("\n}"))).join("\n");
+}
+
+const FIELD = ".time-picker .select.combobox";
+const CONTROL = `${FIELD} > [data-slot="control"]`;
+const OPTION = `${FIELD} [data-slot="option"]`;
+const MESSAGE = '.time-picker > [data-slot="message"]';
+
+describe("useTimePickerRecipe", () => {
+	it("sets each token at zero specificity, so one class wins", () => {
+		const root = blocks(render(), ":where(.time-picker)").split("@media")[0]!;
+		expect(root.match(/--[\w-]+(?=:)/g)).toEqual([
+			"--time-picker--message--color",
+			"--time-picker--message--font-size",
+			"--time-picker--message--gap",
+			"--time-picker--option--disabled--color",
+		]);
+	});
+
+	it("time-picker/taken-look shows a taken time at full strength, not at the Select's half", () => {
+		const rule = blocks(render(), `${OPTION}[aria-disabled="true"]`);
+		expect(rule).toContain("opacity: 1;");
+		expect(rule).toContain("color: var(--time-picker--option--disabled--color);");
+	});
+
+	it("time-picker/forced-colors keeps a taken time in the system's own color", () => {
+		const rule = blocks(render(), `${OPTION}[aria-disabled="true"]`);
+		expect(rule).toMatch(/@media \(forced-colors: active\) \{\s*color: GrayText;/);
+	});
+
+	it("time-picker/error-look draws an error in the Field's color, in each theme", () => {
+		const rule = blocks(render(), `${MESSAGE}[data-error]`);
+		expect(rule).toContain("color: var(--color--error);");
+		expect(rule).toContain("color: var(--color--error-400);");
+	});
+
+	it("time-picker/stable-size keeps the line's room while it's empty, and the browser's field its height", () => {
+		const css = render();
+		expect(blocks(css, MESSAGE)).toContain("min-height: 1.5em;");
+		expect(blocks(css, `${CONTROL}::-webkit-datetime-edit`)).toContain("line-height: 1.25;");
+	});
+
+	it("time-picker/follows-direction keeps a time's own order, on the page's side", () => {
+		const css = render();
+		const texts = [CONTROL, MESSAGE];
+		expect(blocks(css, texts.join(", "))).toContain("unicode-bidi: plaintext;");
+		expect(blocks(css, `${OPTION} > [data-slot="option-label"]`)).toContain(
+			"unicode-bidi: plaintext;",
+		);
+		expect(blocks(css, texts.map((text) => `${text}:dir(rtl)`).join(", "))).toContain(
+			"text-align: right;",
+		);
+	});
+
+	it("draws a read-only field dashed, and leaves its border alone on hover", () => {
+		const css = render();
+		expect(blocks(css, `${FIELD}:has(> [data-slot="control"][readonly])`)).toContain(
+			"border-style: dashed;",
+		);
+		// The 3 colors × 3 variants, in each theme.
+		expect(css.match(/:hover:has\(> \[data-slot="control"\]\[readonly\]/g)).toHaveLength(18);
+	});
+});

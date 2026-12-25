@@ -1,0 +1,21 @@
+/* The same sizes with every pointer and every screen, since the diagram's markers are measured from them. */
+.time-picker-anatomy {
+	--time-picker--message--font-size: 0.875rem;
+}
+.time-picker-anatomy .select {
+	--select--font-size: 1rem;
+	font-size: 1rem;
+}
+.time-picker-anatomy .select [data-slot="option"] {
+	min-height: 2rem;
+}
+/* The list stands in the page under the message, without opening. */
+.time-picker-anatomy .select > [data-slot="panel"] {
+	position: absolute;
+	inset: 4.5rem 0 auto;
+	display: block;
+	width: auto;
+	max-height: none;
+	margin: 0;
+	box-shadow: none;
+}
