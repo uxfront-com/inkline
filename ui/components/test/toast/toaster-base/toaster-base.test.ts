@@ -637,6 +637,22 @@ describeTargets("toast/toaster-base", () => {
 		},
 	);
 
+	it("toast/controllable never generates an id a caller already took", interactive, async () => {
+		const view = await mountScenario(ToasterBaseCase, "default");
+		// The generated ids count up from where earlier tests left them, so
+		// take the next one as a caller's own id first.
+		const probe = toast("Probe", { type: "warning" });
+		const next = Number(probe.id.replace("toast-", "")) + 1;
+		probe.dismiss();
+		const custom = toast("Custom", { id: `toast-${next}`, type: "warning" });
+		const auto = toast("Auto", { type: "warning" });
+		expect(auto.id).not.toBe(custom.id);
+		await withToasts(view, 2);
+		auto.dismiss();
+		await withToasts(view, 1);
+		expect(messages(view)).toEqual(["Warning: Custom"]);
+	});
+
 	it(
 		"toast/controllable replaces a toast with the same id in place, and says only the new text",
 		interactive,
