@@ -107,19 +107,23 @@ describe("sidebar contrast", () => {
 	function statesIn(rule: Container, state: string): Array<Selector> {
 		return rule.children.flatMap((child) => {
 			if (child.type === "at-rule") {
-				return statesIn(child as Container, state);
+				return statesIn(child, state);
 			}
-			return child.type === "selector" && (child as Selector).query === `&:${state}`
-				? [child as Selector]
-				: [];
+			return child.type === "selector" && child.query === `&:${state}` ? [child] : [];
 		});
 	}
 
-	/** The last color that rules give in a state. */
-	const colorOf = (rules: Array<Selector>, state: string): unknown =>
+	/** The last color that rules give in a state, with a token as `@name`. */
+	const colorOf = (rules: Array<Selector>, state: string): string | undefined =>
 		[...rules, ...rules.flatMap((rule) => statesIn(rule, state))]
-			.map((rule) => (rule.declarations as Slot).color)
-			.filter((value) => value !== undefined)
+			.flatMap(({ declarations: { color } }) => {
+				if (typeof color === "string") {
+					return [color];
+				}
+				return typeof color === "object" && color !== null && "name" in color
+					? [`@${color.name}`]
+					: [];
+			})
 			.at(-1);
 
 	const selectors = s.root.children.filter((child): child is Selector => child.type === "selector");
@@ -147,7 +151,7 @@ describe("sidebar contrast", () => {
 				!/svg|:empty|dialog|collapsed/.test(query),
 		);
 		const color = colorOf(rules, state);
-		return color === undefined ? otherwise : color === "inherit" ? around : (color as string);
+		return color === undefined ? otherwise : color === "inherit" ? around : color;
 	}
 
 	const cases = THEMES.flatMap(({ theme, values }) =>
@@ -168,7 +172,7 @@ describe("sidebar contrast", () => {
 									"link",
 									"hover",
 									own.color as string,
-									globalHover as string,
+									globalHover ?? BUTTON_TEXT,
 									color,
 								);
 							}
