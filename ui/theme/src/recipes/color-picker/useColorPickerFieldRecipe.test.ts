@@ -99,7 +99,9 @@ describe("useColorPickerFieldRecipe", () => {
 		const { css } = render();
 		for (const slot of ["eyedropper", "swatch"]) {
 			const rule = blocks(css, `${PANEL} [data-slot="${slot}"]`);
-			expect(rule, slot).toMatch(/@media \(any-pointer: coarse\) \{[^}]*eight: 2\.75rem;/);
+			expect(rule, slot).toMatch(
+				/@media \(any-pointer: coarse\) \{[^}]*eight: (max\()?2\.75rem[^;]*;/,
+			);
 		}
 		expect(blocks(css, `${FIELD} > [data-slot="toggle"]::after`)).toContain(
 			"inset-block: calc(-1 * max(0px, (2.75rem - var(--color-picker--height)) / 2) - 1px);",

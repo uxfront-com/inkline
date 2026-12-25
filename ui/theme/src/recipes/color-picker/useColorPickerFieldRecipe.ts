@@ -368,7 +368,10 @@ export const useColorPickerFieldRecipe = createUseRecipe(
 			borderRadius: "@border-radius.md",
 			backgroundColor: "transparent",
 			color: "@color-picker.edge.color",
-			[COARSE]: { minWidth: MIN_TOUCH_TARGET, minHeight: MIN_TOUCH_TARGET },
+			[COARSE]: {
+				minWidth: `max(${MIN_TOUCH_TARGET}, @color-picker.height)`,
+				minHeight: `max(${MIN_TOUCH_TARGET}, @color-picker.height)`,
+			},
 		});
 		selector(`${eyedropper} svg`, {
 			flex: "none",
