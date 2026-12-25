@@ -1,0 +1,7 @@
+{
+	"description": "The headless Stepper: with only its steps, and with every prop.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"full": { "props": { "scenario": "full" } }
+	}
+}

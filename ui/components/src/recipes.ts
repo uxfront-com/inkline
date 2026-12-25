@@ -57,6 +57,7 @@ export type SliderRecipeProps = { orientation?: "horizontal" | "vertical"; size?
 export type SliderThumbRecipeProps = { color?: "primary" | "secondary" | "success" | "info" | "warning" | "error" | "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SliderTrackRecipeProps = { color?: "light" | "dark" | "neutral"; orientation?: "horizontal" | "vertical"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SpinnerCircleRecipeProps = { size?: "auto" | "sm" | "md" | "lg" | "inherit" };
+export type StepperRecipeProps = { color?: "primary" | "neutral"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
 export type SwitchFieldRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type SwitchRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type TableRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "line" | "outline"; size?: "sm" | "md" | "lg" };
