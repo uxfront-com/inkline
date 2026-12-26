@@ -43,7 +43,7 @@ Here's the styled Sidebar, with icons, badges and an action beside each link:
 
 A sidebar holds an app's many pages. The standard says
 [when to use something else](https://opencomponents.dev/docs/components/sidebar/ux#sidebar-or-something-else),
-like a Navigation Menu for a site's few main sections.
+like a [Navigation Menu](/docs/components/navigation-menu) for a site's few main sections.
 
 ## How it fits together
 
