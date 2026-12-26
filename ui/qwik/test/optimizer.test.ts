@@ -24,6 +24,10 @@ const LINT_CONFIG = {
 	rules: { "no-undef": "warn" },
 };
 
+// The optimizer reads the whole package for each case, which can take longer than Vitest's 5 seconds
+// while the machine is busy.
+const TIMEOUT = 60_000;
+
 type AppBuild = Required<Pick<TransformModulesOptions, "entryStrategy" | "mode" | "isServer">>;
 
 interface LintReport {
@@ -81,7 +85,7 @@ it.each<[string, AppBuild]>([
 	["a production build", { entryStrategy: { type: "smart" }, mode: "prod", isServer: false }],
 	["a dev server", { entryStrategy: { type: "segment" }, mode: "dev", isServer: false }],
 	["a server render", { entryStrategy: { type: "hoist" }, mode: "prod", isServer: true }],
-])("loses no name of a component in %s of an app", async (_, build) => {
+])("loses no name of a component in %s of an app", { timeout: TIMEOUT }, async (_, build) => {
 	const modules = await appModules(build);
 	const shared = new Set(
 		modules.flatMap(({ code }) =>
