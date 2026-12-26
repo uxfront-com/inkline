@@ -57,6 +57,7 @@ export const TYPES = [
 		],
 	},
 	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
+	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
 ];
 
 /** The lines that export `TYPES` from the base entry. */

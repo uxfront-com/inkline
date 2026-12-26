@@ -1,0 +1,10 @@
+- combobox "Pickup time"
+- button "Show times"
+- paragraph: For example, 9:30 PM
+- button "Send"
+- button "Preset"
+- button "Late"
+- button "Lock"
+- status: none
+- status
+- status
