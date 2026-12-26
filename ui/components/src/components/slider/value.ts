@@ -17,7 +17,7 @@ const SHARE_DECIMALS = 6;
 export const tidy = (value: number): number => Number(value.toFixed(DECIMALS));
 
 /** A native range input takes a step of 0 or less as 1. */
-const unitOf = (step: number): number => (step > 0 ? step : 1);
+const unitOf = (step: number): number => (step > 0 && Number.isFinite(step) ? step : 1);
 
 /** The nearest value on the scale, as a native range input would pick it. */
 export function settle(value: number, { min, max, step }: SliderScale): number {
@@ -85,7 +85,7 @@ export function scaleProblem(
 	if (!(scale.max > scale.min)) {
 		return `has a max of ${scale.max}, which isn't above its min of ${scale.min}, so it can't move.`;
 	}
-	if (!(scale.step > 0)) {
+	if (!(scale.step > 0) || !Number.isFinite(scale.step)) {
 		return `has a step of ${scale.step}, so it uses 1: give it a number above 0.`;
 	}
 	if (range && minGap > topOf(scale) - scale.min) {
