@@ -612,7 +612,9 @@ describeTargets("carousel/carousel", () => {
 		{ requires: ["interactivity"], timeout: 30_000 },
 		async () => {
 			const view = await ready(three);
-			for (const slide of slides(view)) slide.style.scrollSnapAlign = "center";
+			for (const slide of slides(view)) {
+				slide.style.scrollSnapAlign = "center";
+			}
 			await pause(RESTED);
 			const scrolls = vi.spyOn(list(view), "scrollTo");
 			inSlide(view, 4).focus({ preventScroll: true });
