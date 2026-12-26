@@ -1,4 +1,8 @@
-/* The table's height, set through its token as a class of yours would. */
+/*
+ * The table's height, set through its token as a class of yours would. A frame that follows this
+ * example's height has to stay taller than the recipe's 30rem short screen. In a shorter one the
+ * table drops its height limit, the frame grows with it, and the two never settle.
+ */
 .table.table-sticky-orders {
-	--table--max-height: 20rem;
+	--table--max-height: 31rem;
 }
