@@ -54,6 +54,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISidebarBase",
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
@@ -122,6 +123,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISidebar",
       "ISkeleton",
       "ISlider",
       "ISpinner",
@@ -1818,6 +1820,51 @@
       ],
       "models": [
         "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebar": {
+      "props": [
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "props": [
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "toggleLabel"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
       ],
       "events": [],
       "attributes": true

@@ -1,0 +1,158 @@
+<div>
+  <nav aria-label="Workspace" class="mine" data-drawer="" data-size="lg" id="app">
+    <div data-slot="bar">
+      <button aria-expanded="false" aria-haspopup="dialog" aria-label="Menu" data-slot="open" type="button">
+        <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+          <path d="M2 4h12M2 8h12M2 12h12"></path>
+        </svg>
+      </button>
+    </div>
+    <div data-slot="panel">
+      <div data-slot="header">
+        <button aria-expanded="true" aria-label="Sidebar" data-slot="toggle" id="app-toggle" type="button">
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="M2.5 3.5h11v9h-11zM6.5 3.5v9"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="list" data-slot="content">
+        <div data-slot="section">
+          <ul data-slot="list" role="list">
+            <li data-slot="item">
+              <a class="link" data-slot="link" href="#home" id="app-home">
+                <span aria-hidden="true" data-slot="icon">
+                  <i data-icon="home">
+                    "*"
+                  </i>
+                </span>
+                <span data-slot="label">
+                  "Home"
+                </span>
+              </a>
+              <span data-slot="action"></span>
+            </li>
+            <li data-slot="item">
+              <a class="link" data-slot="link" href="#inbox" id="app-inbox">
+                <span aria-hidden="true" data-slot="icon">
+                  <i data-icon="inbox">
+                    "*"
+                  </i>
+                </span>
+                <span data-slot="label">
+                  "Inbox"
+                </span>
+                <span class="count" data-slot="badge">
+                  <span aria-hidden="true">
+                    " 3"
+                  </span>
+                  <span data-slot="badge-label">
+                    " 3 unread"
+                  </span>
+                </span>
+              </a>
+              <span data-slot="action"></span>
+            </li>
+          </ul>
+        </div>
+        <div data-slot="section">
+          <p data-slot="heading" id="app-section-1">
+            "Workspace"
+          </p>
+          <ul aria-labelledby="app-section-1" data-slot="list" role="list">
+            <li data-slot="item">
+              <details data-slot="group" open="">
+                <summary aria-current="true" class="link" data-group="reports" data-slot="trigger" id="app-reports">
+                  <span aria-hidden="true" data-slot="icon">
+                    <i data-icon="reports">
+                      "*"
+                    </i>
+                  </span>
+                  <span data-slot="label">
+                    "Reports"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a aria-current="page" data-slot="link" href="#sales" id="app-sales">
+                      <span data-slot="label">
+                        "Sales"
+                      </span>
+                      <span class="count" data-slot="badge">
+                        <span>
+                          " New"
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a data-slot="link" href="#traffic" id="app-traffic">
+                      <span data-slot="label">
+                        "Traffic"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </li>
+            <li data-slot="item">
+              <details data-slot="group">
+                <summary class="link" data-group="settings" data-slot="trigger" id="app-settings">
+                  <span aria-hidden="true" data-slot="icon">
+                    <i data-icon="settings">
+                      "*"
+                    </i>
+                  </span>
+                  <span data-slot="label">
+                    "Settings"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a data-slot="link" href="#members" id="app-members">
+                      <span data-slot="label">
+                        "Members"
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a data-slot="link" href="#billing" id="app-billing">
+                      <span data-slot="label">
+                        "Billing"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div data-slot="footer"></div>
+    </div>
+    <dialog aria-labelledby="app-drawer-title" data-side="start" data-size="sm" id="app-drawer">
+      <div data-slot="header">
+        <h2 data-slot="title" id="app-drawer-title">
+          "Workspace"
+        </h2>
+        <button data-icon-only="" data-slot="close" type="button">
+          <span aria-hidden="true" data-slot="leading">
+            <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </span>
+          <span data-slot="label">
+            "Close"
+          </span>
+        </button>
+      </div>
+      <div data-slot="body"></div>
+    </dialog>
+  </nav>
+</div>

@@ -1,0 +1,17 @@
+/* The anatomy's own classes. A plain stylesheet, since a *.styleframe.ts file here would ship in every
+   package's CSS. The sidebar keeps the look of a wide screen, so the markers fit at any width. */
+.sidebar-anatomy nav.sidebar {
+	position: static;
+	width: 100%;
+	height: 25rem;
+	border-inline-end-width: 1px;
+	border-block-end-width: 0;
+}
+.sidebar-anatomy :deep([data-slot="panel"] [data-slot="toggle"]) {
+	display: inline-flex;
+}
+/* The ring the recipe draws on a link that has focus. */
+.sidebar-anatomy :deep(#anatomy-costs) {
+	outline: 2px solid var(--color--primary);
+	outline-offset: 2px;
+}
