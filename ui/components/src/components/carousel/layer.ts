@@ -78,6 +78,8 @@ export function connectCarousel(
 	let toward: string | undefined;
 	/** The scroll on its way comes from a button or a key, so its end is announced. */
 	let asked = false;
+	/** Focus moved into a slide during this scroll, so its end is checked. */
+	let focused = false;
 	let ending: ReturnType<typeof setTimeout> | undefined;
 	let view: View = { from: 0, to: 0, atStart: true, atEnd: false, fits: true };
 	/** Focus is on a button or on the list. Neither goes while people are on it, even once every slide fits. */
@@ -112,10 +114,27 @@ export function connectCarousel(
 		clearTimeout(ending);
 		ending = setTimeout(finish, delay);
 	}
+	/**
+	 * The browser scrolls to what takes focus too, only as far as it needs, and that can stop a scroll on
+	 * its way with the slide cut off. This goes on to the slide, once for each move of focus, and says
+	 * whether it did.
+	 */
+	function goesOn() {
+		const cutShort = focused && goal !== undefined && !isSamePlace(goal, scrolledBy(list));
+		focused = false;
+		if (!cutShort) {
+			return false;
+		}
+		goal = undefined;
+		return scrollTo(values.indexOf(toward ?? ""), true);
+	}
 	/** The scroll has ended, so this is where the Carousel is. */
 	function finish() {
 		clearTimeout(ending);
 		ending = undefined;
+		if (goesOn()) {
+			return;
+		}
 		goal = undefined;
 		const byPeople = asked;
 		asked = false;
@@ -251,12 +270,22 @@ export function connectCarousel(
 		{ signal },
 	);
 	list.addEventListener(
+		"wheel",
+		() => {
+			// Going on would pull the list back from under them. The wheel can be scrolling the page, though, so
+			// a press on its way still counts, and is still said.
+			focused = false;
+		},
+		{ passive: true, signal },
+	);
+	list.addEventListener(
 		"pointerdown",
 		() => {
 			pressed = true;
 			// They've taken hold of the list, so where a button was taking it no longer counts.
 			goal = undefined;
 			asked = false;
+			focused = false;
 		},
 		{ signal },
 	);
@@ -284,6 +313,8 @@ export function connectCarousel(
 			if (index < from || index > to) {
 				goTo(index, true);
 			}
+			// Even when a press was bringing the slide in already.
+			focused = goal !== undefined;
 		},
 		{ signal },
 	);
