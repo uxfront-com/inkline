@@ -10,7 +10,7 @@ function createInstance() {
 	for (const name of [
 		"position",
 		"top",
-		"right",
+		"insetInlineEnd",
 		"transform",
 		"display",
 		"alignItems",

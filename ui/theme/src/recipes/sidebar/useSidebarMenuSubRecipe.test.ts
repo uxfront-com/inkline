@@ -12,11 +12,11 @@ function createInstance() {
 		"listStyle",
 		"marginTop",
 		"marginBottom",
-		"marginLeft",
-		"paddingLeft",
-		"borderLeftWidth",
-		"borderLeftStyle",
-		"borderLeftColor",
+		"marginInlineStart",
+		"paddingInlineStart",
+		"borderInlineStartWidth",
+		"borderInlineStartStyle",
+		"borderInlineStartColor",
 		"gap",
 	]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
@@ -45,13 +45,13 @@ describe("useSidebarMenuSubRecipe", () => {
 			listStyle: "none",
 			marginTop: "@0.125",
 			marginBottom: "0",
-			marginLeft: "@0.625",
-			paddingLeft: "@0.75",
-			borderLeftWidth: "@border-width.thin",
-			borderLeftStyle: "@border-style.solid",
-			borderLeftColor: "@color.gray-200",
+			marginInlineStart: "@0.625",
+			paddingInlineStart: "@0.75",
+			borderInlineStartWidth: "@border-width.thin",
+			borderInlineStartStyle: "@border-style.solid",
+			borderInlineStartColor: "@color.gray-200",
 			"&:dark": {
-				borderLeftColor: "@color.gray-700",
+				borderInlineStartColor: "@color.gray-700",
 			},
 		});
 	});
