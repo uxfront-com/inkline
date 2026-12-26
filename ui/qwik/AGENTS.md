@@ -36,7 +36,11 @@ Last, the build copies the Qwik registry items from `ui/components/dist/registry
 
 ## Tests
 
-`pnpm --filter @inkline/qwik test` runs [`test/resume.test.ts`](./test/resume.test.ts), after a build. A Qwik page resumes from the server's markup and never runs a component's setup in the browser, which Unframework's target tests don't show, since they mount each component there. So the test renders the package's build on Qwik's server, enters a time in the Time Picker, and resumes the page. It uses Qwik's own test document, since jsdom can't match an attribute like `q:container` in a selector.
+`pnpm --filter @inkline/qwik test` runs two tests of the package's build. Turbo doesn't see that a component changed, so `pnpm run test` can answer from its cache: after a component change, build, then run this command.
+
+[`test/resume.test.ts`](./test/resume.test.ts) resumes a page. A Qwik page resumes from the server's markup and never runs a component's setup in the browser, which Unframework's target tests don't show, since they mount each component there. So the test renders the package's build on Qwik's server, enters a time in the Time Picker, and resumes the page. It uses Qwik's own test document, since jsdom can't match an attribute like `q:container` in a selector.
+
+[`test/optimizer.test.ts`](./test/optimizer.test.ts) runs the Qwik optimizer on the build, with the settings of an app's production build, dev server and server render, and fails when a module it writes uses a name that nothing declares. The first test can't see that, since no app's optimizer runs there. [docs/authoring-components.md](../../docs/authoring-components.md), "Common gotchas", says what loses a name and how to fix it. For the File Upload, `pnpm run test:registry qwik` also checks a real app.
 
 ## Preview
 

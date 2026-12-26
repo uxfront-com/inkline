@@ -73,7 +73,7 @@ pnpm run ready
 
 That runs `pnpm run build && pnpm run check && pnpm run test`, then three of the components' checks. `test:recipes` comes first, then `test:targets`, which runs every case on every target, in Chromium and in a server render. Then `api:check` compares each framework package's API with its `test/api.json`.
 
-Then `pnpm run test:packages` packs each framework package, installs it into a fresh project and checks its entries, its types and a server render. Next is `pnpm run test:registry`, which adds the Button to each framework's starter app with `inkline add` and with shadcn's command, compares the two, then builds, type-checks and renders the app. Last is `pnpm run test:installs`, which runs `inkline add` in a monorepo installed by each package manager. All three need the npm registry.
+Then `pnpm run test:packages` packs each framework package, installs it into a fresh project and checks its entries, its types and a server render. Next is `pnpm run test:registry`, which adds the Button to each framework's starter app with `inkline add` and with shadcn's command, compares the two, then builds, type-checks and renders the app, and on Qwik also uses the File Upload there. Last is `pnpm run test:installs`, which runs `inkline add` in a monorepo installed by each package manager. All three need the npm registry.
 
 The rest of the gate adds the type check, `visual`, the eight previews and the website, which CI also runs. `pnpm run check` covers formatting with Oxfmt and linting with OXLint, which also type-checks through `oxlint-tsgolint`. `test:targets` and `test:registry` need Playwright's Chromium, so install it once with `pnpm --filter @inkline/components exec playwright install chromium`.
 
@@ -109,7 +109,7 @@ The rest of `ci.yml` is parallel jobs:
 - `build`, `build-website`, `lint` and `test`.
 - `api-report`: the components' `api:check`, once per run.
 - `package-checks`: `pnpm run test:packages`, every framework package packed and checked in a fresh project.
-- `registry-checks`: `pnpm run test:registry`, the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/`.
+- `registry-checks`: `pnpm run test:registry`, the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there, and the File Upload used in Qwik's. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/`.
 - `command-windows`: `inkline add button` and `inkline diff button` on Windows, from the command's source.
 - `typecheck`.
 - `component-tests`: the components' `test:targets`, every case on every target, split over three shards that run side by side. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes`.
