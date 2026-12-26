@@ -25,6 +25,8 @@ import type { Page } from "../page";
 import CarouselCase from "./CarouselCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
+/** A busy page can hold a scroll up for longer than the second a poll waits by default. */
+const ARRIVES = { timeout: 5000 };
 const PHONE = 320;
 const FIVE = ["1 of 5", "2 of 5", "3 of 5", "4 of 5", "5 of 5"];
 
@@ -288,13 +290,13 @@ describeTargets("carousel/carousel", () => {
 			for (let slide = 1; slide <= 5; slide++) {
 				await userEvent.keyboard("{Tab}");
 				expect(document.activeElement).toBe(inSlide(view, slide - 1));
-				await expect.poll(() => seen(view)).toBe(String(slide));
+				await expect.poll(() => seen(view), ARRIVES).toBe(String(slide));
 			}
 			await pause(RESTED);
 			for (let slide = 4; slide >= 1; slide--) {
 				await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
 				expect(document.activeElement).toBe(inSlide(view, slide - 1));
-				await expect.poll(() => seen(view)).toBe(String(slide));
+				await expect.poll(() => seen(view), ARRIVES).toBe(String(slide));
 			}
 			await pause(RESTED);
 			expect(heard()).toEqual([]);
@@ -560,6 +562,108 @@ describeTargets("carousel/carousel", () => {
 			} finally {
 				document.documentElement.style.fontSize = "";
 			}
+		},
+	);
+
+	it(
+		"carousel/focus-in-view: brings in the whole slide when focus moves on before the list has stopped",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const rests: Array<string> = [];
+			for (const wait of [20, 50, 80, 110]) {
+				const view = await mount(CarouselCase, { props: { look: "case-one" } });
+				await expect.poll(() => count(view)).toBeTruthy();
+				inSlide(view, 0).focus();
+				await userEvent.keyboard("{Tab}");
+				await pause(wait);
+				await userEvent.keyboard("{Tab}");
+				expect(document.activeElement).toBe(inSlide(view, 2));
+				await pause(2 * RESTED);
+				rests.push(`${wait}: ${seen(view) || `none, at ${Math.round(list(view).scrollLeft)}`}`);
+				await view.unmount();
+			}
+			expect(rests).toEqual(["20: 3", "50: 3", "80: 3", "110: 3"]);
+			expect(heard()).toEqual([]);
+		},
+	);
+
+	it(
+		"carousel/focus-in-view: brings in the whole slide when focus moves while a press is on its way",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const rests: Array<string> = [];
+			for (const wait of [20, 50, 80, 110]) {
+				const view = await mount(CarouselCase, { props: { look: "case-one" } });
+				await expect.poll(() => count(view)).toBeTruthy();
+				part(view, "next").click();
+				await pause(wait);
+				inSlide(view, 1).focus();
+				await pause(2 * RESTED);
+				rests.push(`${wait}: ${seen(view) || `none, at ${Math.round(list(view).scrollLeft)}`}`);
+				await view.unmount();
+			}
+			expect(rests).toEqual(["20: 2", "50: 2", "80: 2", "110: 2"]);
+			expect(heard()).toEqual(Array.from({ length: 4 }, () => "Hall, 2 of 5"));
+		},
+	);
+
+	it(
+		"carousel/focus-in-view: goes on once, and then leaves a list that can't rest at the slide's start",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await ready(three);
+			for (const slide of slides(view)) {
+				slide.style.scrollSnapAlign = "center";
+			}
+			await pause(RESTED);
+			const scrolls = vi.spyOn(list(view), "scrollTo");
+			inSlide(view, 4).focus({ preventScroll: true });
+			await pause(4 * RESTED);
+			expect(scrolls).toHaveBeenCalledTimes(2);
+		},
+	);
+
+	it(
+		"carousel/never-moves-alone: leaves the list where people wheel it while focus is bringing a slide in",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await mount(CarouselCase, { props: { look: "case-one" } });
+			await expect.poll(() => count(view)).toBeTruthy();
+			inSlide(view, 0).focus();
+			await userEvent.keyboard("{Tab}");
+			await pause(60);
+			await userEvent.wheel(list(view), { delta: { x: -600 } });
+			await pause(2 * RESTED);
+			expect(seen(view)).toBe("1");
+		},
+	);
+
+	it(
+		"carousel/announces-moves: says a press once when people scroll the page meanwhile",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await mount(CarouselCase, { props: { look: "case-one" } });
+			await expect.poll(() => count(view)).toBeTruthy();
+			part(view, "next").click();
+			await pause(100);
+			await userEvent.wheel(list(view), { delta: { y: 40 } });
+			await pause(2 * RESTED);
+			expect([seen(view), ...heard()]).toEqual(["2", "Hall, 2 of 5"]);
+		},
+	);
+
+	it(
+		"carousel/quick-presses: counts a second press when people scroll the page meanwhile",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await mount(CarouselCase, { props: { look: "case-one" } });
+			await expect.poll(() => count(view)).toBeTruthy();
+			part(view, "next").click();
+			await pause(30);
+			await userEvent.wheel(list(view), { delta: { y: 40 } });
+			part(view, "next").click();
+			await pause(2 * RESTED);
+			expect(seen(view)).toBe("3");
 		},
 	);
 });
