@@ -63,11 +63,42 @@ describe("lostPropsProblems", () => {
 		]);
 	});
 
-	it("finds the type across line breaks, once for each declaration", () => {
+	it("follows a shared chunk's import to a component in another chunk", () => {
 		expect(
 			problems({
 				"dist/index.d.mts":
-					"export declare const IDrawerBase: Component<Omit<\n\tany,\n\t'class'\n> & Omit<any, 'id'>>;",
+					'import { t as _default } from "./outer-1a.mjs";\nexport { _default as IDrawerBase };',
+				"dist/outer-1a.d.mts":
+					'import { n as _default$2 } from "./inner-2b.mjs";\nexport { _default$2 as t };',
+				"dist/inner-2b.d.mts": `declare const _default$9: ${LOST};\nexport { _default$9 as n };`,
+			}),
+		).toEqual([
+			expect.stringMatching(/^dist\/inner-2b\.d\.mts: IDrawerBase's type holds Omit<any/),
+		]);
+	});
+
+	it("names a type an entry exports with `type`", () => {
+		expect(
+			problems({
+				"dist/index.d.mts": 'type Rest = Omit<any, "id">;\nexport { type Rest as DrawerRest };',
+			}),
+		).toEqual([expect.stringMatching(/^dist\/index\.d\.mts: DrawerRest's type holds Omit<any/)]);
+	});
+
+	it("finds the type across line breaks", () => {
+		expect(
+			problems({
+				"dist/index.d.mts":
+					"export declare const IDrawerBase: Component<Omit<\n\tany,\n\t'class'\n>>;",
+			}),
+		).toEqual([expect.stringMatching(/IDrawerBase's type/)]);
+	});
+
+	it("reports a declaration that holds the type twice once", () => {
+		expect(
+			problems({
+				"dist/index.d.mts":
+					"export declare const IDrawerBase: Component<Omit<any, 'class'> & Omit<any, 'id'>>;",
 			}),
 		).toEqual([expect.stringMatching(/IDrawerBase's type/)]);
 	});
