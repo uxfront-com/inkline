@@ -1,6 +1,10 @@
 {
 	"extends": "../../tsconfig.json",
 	"compilerOptions": {
+		// Unframework's output imports its siblings without a file extension. Under the root's `nodenext`,
+		// TypeScript can't resolve them, and tsdown writes the props they give as `any` (ui/qwik/AGENTS.md).
+		"module": "preserve",
+		"moduleResolution": "bundler",
 		"jsx": "react-jsx",
 		"jsxImportSource": "@qwik.dev/core"
 	},
