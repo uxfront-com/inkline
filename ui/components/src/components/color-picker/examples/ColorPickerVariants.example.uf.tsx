@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import IColorPicker from "../styled/IColorPicker.uf.tsx";
 
+// Room below the last field, so its panel opens whole in a frame as tall as the example.
 /**
  * The three variants, then the two colors that stay the same in both themes. `variant` and `color` style the
  * field, as they do an Input's, and the panel keeps the theme's own colors.
@@ -15,7 +16,7 @@ export default function ColorPickerVariants() {
 	const color = ref("#3b82f6");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="variant-default" label="Brand color, default">
 				{{
 					default: (control) => (

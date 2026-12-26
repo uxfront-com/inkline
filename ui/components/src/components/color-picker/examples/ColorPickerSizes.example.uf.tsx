@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import IColorPicker from "../styled/IColorPicker.uf.tsx";
 
+// Room below the last field, so its panel opens whole in a frame as tall as the example.
 /**
  * The same color in the five sizes, which it takes from its Field. The square and the tracks grow with it.
  *
@@ -14,7 +15,7 @@ export default function ColorPickerSizes() {
 	const color = ref("#3b82f6");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="brand-xs" label="Brand color, xs" size="xs">
 				{{
 					default: (control) => (
