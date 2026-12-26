@@ -1,0 +1,32 @@
+- text: Photos
+- button "Choose files Photos": Choose files
+- text: or drop them here
+- list "Files":
+  - listitem:
+    - text: a.txt 1 byte
+    - progressbar "Uploading a.txt"
+    - button "Cancel a.txt"
+  - listitem:
+    - text: b.txt
+    - progressbar "Uploading b.txt"
+    - button "Cancel b.txt"
+  - listitem:
+    - text: c.txt The connection was lost
+    - 'button "Try again: c.txt"'
+    - button "Remove c.txt"
+  - listitem:
+    - text: d.txt Uploaded
+    - button "Remove d.txt"
+- button "Send"
+- paragraph: Text files only.
+- button "Late"
+- button "Early"
+- button "Step"
+- button "Keep"
+- button "Undo"
+- button "Clear"
+- textbox "Changes"
+- button "Patch"
+- status: a.txt,b.txt,c.txt,d.txt
+- status
+- status
