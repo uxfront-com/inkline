@@ -37,6 +37,7 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/radio": "/components/radio-group/recipe",
 	"/recipes/radio-group": "/components/radio-group/recipe",
 	"/recipes/select": "/components/select/recipe",
+	"/recipes/sidebar": "/components/sidebar/recipe",
 	"/recipes/skeleton": "/components/skeleton/recipe",
 	"/recipes/slider": "/components/slider/recipe",
 	"/recipes/spinner": "/components/spinner/recipe",
