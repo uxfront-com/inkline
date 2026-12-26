@@ -144,6 +144,9 @@
       "ISliderBase",
       "ISliderBaseParts",
       "ISpinnerBase",
+      "ISplitterBase",
+      "ISplitterBaseEnd",
+      "ISplitterBaseStart",
       "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -304,6 +307,9 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "ISplitter",
+      "ISplitterEnd",
+      "ISplitterStart",
       "IStepper",
       "ISwitch",
       "ITable",
@@ -2935,6 +2941,61 @@
       "events": [],
       "attributes": true
     },
+    "ISplitter": {
+      "selectors": [
+        "uf-i-splitter"
+      ],
+      "props": [
+        "class",
+        "color",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISplitterBase": {
+      "selectors": [
+        "uf-i-splitter-base"
+      ],
+      "props": [
+        "class",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
     "IStepper": {
       "selectors": [
         "uf-i-stepper"
@@ -4461,6 +4522,26 @@
     "ISliderBaseParts": {
       "selectors": [
         "ng-template[ufISliderBaseParts]"
+      ]
+    },
+    "ISplitterBaseEnd": {
+      "selectors": [
+        "ng-template[ufISplitterBaseEnd]"
+      ]
+    },
+    "ISplitterBaseStart": {
+      "selectors": [
+        "ng-template[ufISplitterBaseStart]"
+      ]
+    },
+    "ISplitterEnd": {
+      "selectors": [
+        "ng-template[ufISplitterEnd]"
+      ]
+    },
+    "ISplitterStart": {
+      "selectors": [
+        "ng-template[ufISplitterStart]"
       ]
     },
     "ITableBaseCell": {

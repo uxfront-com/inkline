@@ -1,0 +1,7 @@
+/* The sizes the Splitter's cases measure with, on top of its recipe. */
+.case-low {
+	height: 200px;
+}
+.case-flat {
+	height: 0;
+}

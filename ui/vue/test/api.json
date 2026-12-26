@@ -58,6 +58,7 @@
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
+      "ISplitterBase",
       "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
@@ -127,6 +128,7 @@
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "ISplitter",
       "IStepper",
       "ISwitch",
       "ITable",
@@ -1959,6 +1961,47 @@
       "props": [],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ISplitter": {
+      "props": [
+        "color",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISplitterBase": {
+      "props": [
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "IStepper": {
