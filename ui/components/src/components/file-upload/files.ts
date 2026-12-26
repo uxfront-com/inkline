@@ -3,12 +3,12 @@
 //
 // A file stays until the page closes. Forgetting one as it leaves the list would lose it when a reset or
 // an undo brings it back, and the app would take it for a file that's already on the server.
-const added = new Map<string, File>();
+const keptFiles = new Map<string, File>();
 
 /** Keeps a file people added, and returns the id it has in the list. */
 export function keepFile(file: File): string {
-	const id = `added-${added.size + 1}`;
-	added.set(id, file);
+	const id = `added-${keptFiles.size + 1}`;
+	keptFiles.set(id, file);
 	return id;
 }
 
@@ -17,5 +17,5 @@ export function keepFile(file: File): string {
  * already on the server.
  */
 export function fileOf(id: string): File | undefined {
-	return added.get(id);
+	return keptFiles.get(id);
 }

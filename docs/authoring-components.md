@@ -229,6 +229,7 @@ A spec checks the component's ARIA tree with `toHaveAriaTree`, axe-core with `to
 - **Take ids from a required prop, never a generated one.** A generated id differs between the server and the client, and between targets. `IRadioGroupBase` builds its legend's, hint's and error's ids from its required `name` (`<name>-legend`, `<name>-hint`, `<name>-error`), so the same props render the same markup everywhere.
 - **A recipe's selectors can't use a child combinator between two components.** Angular renders each component inside a host element with `display: contents`, so `.radio > .radio-field` matches no `<input>` there when the `<input>` is another component's root. Use a descendant selector, like `.radio .radio-field`, as the radio recipes do.
 - **Default-slot presence doesn't work on Angular and Qwik.** Render a default slot, or give it a fallback, but don't test whether it's filled. A named slot works everywhere.
+- **A local with the name of a module's constant can break an app on Qwik.** The Qwik optimizer in an app can move a function that reads the constant next to that local, and then the app throws `<name> is not defined`. Most matching names are harmless. After a build, `pnpm --filter @inkline/qwik test` finds the ones that aren't, and names the component. Rename the constant to something longer, as `keptFiles` is in `file-upload/files.ts`.
 
 `pnpm exec unframework explain <code>` explains a diagnostic.
 

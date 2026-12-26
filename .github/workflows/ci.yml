@@ -259,9 +259,10 @@ jobs:
 
   # Adds the Button's registry item, from Build Packages' artifacts, to each framework's starter app
   # with `inkline add` and with shadcn's command, which have to leave the same project, then builds,
-  # type-checks and renders the app (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a
-  # monorepo installed by each package manager (tooling/registry-check/src/installs.ts). The starters
-  # and the installs need the npm registry.
+  # type-checks and renders the app, and uses the File Upload in Qwik's
+  # (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a monorepo installed by each package
+  # manager (tooling/registry-check/src/installs.ts). The starters and the installs need the npm
+  # registry.
   registry-checks:
     name: Registry Checks
     runs-on: ubuntu-latest

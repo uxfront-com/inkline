@@ -21,6 +21,9 @@
  * 6. **Change.** An override in the copied recipe file shows in `inkline diff`, and changes the
  *    Button in both renders, in an app that keeps Styleframe's tree-shaking on and loads no
  *    stylesheet from a package.
+ * 7. **Use the File Upload,** on Qwik only (`file-upload.ts`). The app adds it with `inkline`, and in
+ *    the built app and in Vite's dev server, the headless and the copied one each take two files, list
+ *    them, return them from `fileOf` and send them with a form.
  *
  * It needs the npm registry and Playwright's Chromium. It exits with 1 when any step fails, and
  * prints what failed. Set `KEEP_APPS=1` to keep the apps, in the folder it prints.
@@ -55,6 +58,7 @@ import type { App } from "./apps.ts";
 import { APP_DIR, APPS, RECIPE_FILE } from "./apps.ts";
 import type { RegistryItem } from "./command.ts";
 import { addButton, describe, packCommand } from "./command.ts";
+import { formServer, uploadPages, useUploads } from "./file-upload.ts";
 import type { PackedPackage } from "./npm.ts";
 import { listen, pack, startRegistry } from "./npm.ts";
 import { run } from "./run.ts";
@@ -80,6 +84,9 @@ const STYLEFRAME_THEME = "^4.0.0";
 const RECIPE = "useButtonRecipe(s)";
 const OVERRIDE = { property: "border-radius", value: "24px" };
 const OVERRIDDEN_RECIPE = `${RECIPE}; s.selector(".button", { borderRadius: "${OVERRIDE.value}" })`;
+/** The Qwik app's two servers: of its build, and for development, as its starter's scripts run them. */
+const QWIK_PREVIEW = ["vite", "preview"];
+const QWIK_DEV = ["vite", "--mode", "ssr"];
 /** Where the server's HTML goes, for an app that renders in the browser. */
 const SERVER_PAGE = "server.html";
 const CONTENT_TYPES: Record<string, string> = {
@@ -230,6 +237,44 @@ async function checkApp(
 			);
 		}
 	}
+	if (framework === "qwik") {
+		problems.push(...(await checkFileUpload(app, project)));
+	}
+	return problems;
+}
+
+/** Adds the File Upload to the Qwik app the Button's steps left, and uses it in both servers. */
+async function checkFileUpload(app: App, project: string): Promise<Array<string>> {
+	const added = await inkline(["add", "file-upload"], project);
+	// It leaves the Button's recipe alone, since the steps before changed it, and says so with a 2.
+	if (added.status !== 2 || !added.stdout.includes(RECIPE_FILE)) {
+		return [`\`inkline add file-upload\` ${describe(added)}`];
+	}
+	const forms = formServer();
+	const problems: Array<string> = [];
+	try {
+		write(project, uploadPages(`${await listen(forms)}/sent`));
+		for (const command of app.build) {
+			await run("pnpm", ["exec", ...command], project);
+		}
+		for (const command of [QWIK_PREVIEW, QWIK_DEV]) {
+			const { url, stop } = await startServer(command, project);
+			try {
+				problems.push(
+					...(await useUploads(browser, url)).map((problem) => `${command.join(" ")}: ${problem}`),
+				);
+			} finally {
+				stop();
+			}
+		}
+	} finally {
+		forms.close();
+	}
+	if (problems.length === 0) {
+		console.log(
+			"qwik: the File Upload listed, returned and sent its files, headless and styled, in the build and the dev server",
+		);
+	}
 	return problems;
 }
 
@@ -335,23 +380,7 @@ async function serve(
 	project: string,
 ): Promise<{ url: string; serverPage: string; stop: () => void }> {
 	if ("command" in site) {
-		const port = await freePort();
-		const url = `http://127.0.0.1:${port}`;
-		const args = ["exec", ...site.command, "--host", "127.0.0.1", "--port", String(port)];
-		// In a group of its own, so stopping it stops the server pnpm starts too.
-		const child = spawn("pnpm", args, { cwd: project, env: ENV, stdio: "ignore", detached: true });
-		const stop = () => {
-			if (child.pid !== undefined) {
-				process.kill(-child.pid);
-			}
-		};
-		try {
-			await answers(url);
-		} catch (error) {
-			stop();
-			throw error;
-		}
-		return { url, serverPage: "", stop };
+		return { ...(await startServer(site.command, project)), serverPage: "" };
 	}
 
 	const dir = join(project, site.dir);
@@ -378,6 +407,30 @@ async function serve(
 			server.close();
 		},
 	};
+}
+
+/** Starts one of the app's own servers on a free port, and waits until it answers. */
+async function startServer(
+	command: Array<string>,
+	project: string,
+): Promise<{ url: string; stop: () => void }> {
+	const port = await freePort();
+	const url = `http://127.0.0.1:${port}`;
+	const args = ["exec", ...command, "--host", "127.0.0.1", "--port", String(port)];
+	// In a group of its own, so stopping it stops the server pnpm starts too.
+	const child = spawn("pnpm", args, { cwd: project, env: ENV, stdio: "ignore", detached: true });
+	const stop = () => {
+		if (child.pid !== undefined) {
+			process.kill(-child.pid);
+		}
+	};
+	try {
+		await answers(url);
+	} catch (error) {
+		stop();
+		throw error;
+	}
+	return { url, stop };
 }
 
 /** A server of a folder's files, not started yet. */

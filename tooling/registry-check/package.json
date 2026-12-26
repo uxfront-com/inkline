@@ -2,7 +2,7 @@
 	"name": "@inkline/registry-check",
 	"version": "0.0.0",
 	"private": true,
-	"description": "Internal: adds the Button's registry item to each framework's starter app with `inkline add` and shadcn's command, then type-checks, builds and renders it.",
+	"description": "Internal: adds the Button's registry item to each framework's starter app with `inkline add` and shadcn's command, then type-checks, builds and renders it, and uses the File Upload on Qwik.",
 	"type": "module",
 	"scripts": {
 		"check": "node src/cli.ts",
