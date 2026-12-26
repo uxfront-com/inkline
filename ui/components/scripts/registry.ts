@@ -83,6 +83,7 @@ const RECIPES: Record<string, Array<string>> = {
 	IFileUpload: ["IButton", "IProgress"],
 	ITimePicker: ["ISelect", "ICombobox"],
 	INumberInput: ["IInput"],
+	ISidebar: ["IDrawer", "ITooltip"],
 };
 
 /** The items of one target's build, in name order. */

@@ -15,6 +15,19 @@ await test("splits a barrel into its base and styled entries", () => {
 	});
 });
 
+await test("leaves out a component that only its family renders", () => {
+	const barrel = [
+		'export { default as ISidebar } from "./components/sidebar/styled/ISidebar";',
+		'export { default as ISidebarBase } from "./components/sidebar/headless/ISidebarBase";',
+		'export { default as ISidebarPanelBase } from "./components/sidebar/headless/ISidebarPanelBase";',
+	].join("\n");
+	deepStrictEqual(splitBarrel(barrel), {
+		index:
+			'export { default as ISidebarBase } from "./components/sidebar/headless/ISidebarBase";\n',
+		styled: 'export { default as ISidebar } from "./components/sidebar/styled/ISidebar";\n',
+	});
+});
+
 await test("fails on a line in neither directory", () => {
 	const barrel = [
 		'export { default as IButton } from "./components/button/styled/IButton";',
@@ -59,6 +72,8 @@ await test("exports the types an app writes its data in from the base entry", ()
 			'export type { CarouselLabels, CarouselSlide } from "./components/carousel/types";\n' +
 			'export type { Command, CommandGroup } from "./components/command-palette/types";\n' +
 			'export type { FileUploadItem, FileUploadLabels } from "./components/file-upload/types";\n' +
+			'export type { NavigationMenuGroup, NavigationMenuItem, NavigationMenuLink, NavigationMenuSection } from "./components/navigation-menu/types";\n' +
+			'export type { SidebarItem, SidebarLink, SidebarGroup, SidebarSection } from "./components/sidebar/types";\n' +
 			'export type { StepperLabels, StepperStep } from "./components/stepper/types";\n' +
 			'export type { UnavailableTimes } from "./components/time-picker/types";\n',
 	);

@@ -41,6 +41,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
@@ -53,6 +54,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISidebarBase",
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
@@ -113,6 +115,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INavigationMenu",
       "INumberInput",
       "IOtpInput",
       "IPagination",
@@ -120,6 +123,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISidebar",
       "ISkeleton",
       "ISlider",
       "ISpinner",
@@ -1635,6 +1639,47 @@
       "events": [],
       "attributes": true
     },
+    "INavigationMenu": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "renderItem",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "renderItem",
+        "renderToggle",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
     "INumberInput": {
       "props": [
         "ariaDescribedby",
@@ -2090,6 +2135,71 @@
       ],
       "events": [
         "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ISidebar": {
+      "props": [
+        "bar",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "footer",
+        "header",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "renderAction",
+        "renderIcon",
+        "size",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange",
+        "onExpandedChange",
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "props": [
+        "bar",
+        "classes",
+        "close",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "footer",
+        "header",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "renderAction",
+        "renderIcon",
+        "size",
+        "toggleLabel"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange",
+        "onExpandedChange",
+        "onOpenChange"
       ],
       "attributes": true
     },

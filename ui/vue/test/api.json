@@ -41,6 +41,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
@@ -53,6 +54,7 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISidebarBase",
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
@@ -113,6 +115,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INavigationMenu",
       "INumberInput",
       "IOtpInput",
       "IPagination",
@@ -120,6 +123,7 @@
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISidebar",
       "ISkeleton",
       "ISlider",
       "ISpinner",
@@ -1412,6 +1416,40 @@
       "events": [],
       "attributes": true
     },
+    "INavigationMenu": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "INumberInput": {
       "props": [
         "ariaDescribedby",
@@ -1782,6 +1820,51 @@
       ],
       "models": [
         "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebar": {
+      "props": [
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "props": [
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "toggleLabel"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
       ],
       "events": [],
       "attributes": true
