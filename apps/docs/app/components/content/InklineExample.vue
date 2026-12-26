@@ -2,9 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 import {
-	INKLINE_PREVIEW_ORIGIN,
 	embedTheme,
 	inklineEmbedUrl,
+	inklinePreviewOrigin,
 	inklineTarget,
 	readResizeMessage,
 	themeMessage,
@@ -13,7 +13,7 @@ import {
 import type { EmbedTheme } from "~/lib/inkline-embed";
 
 /**
- * A live example, embedded from Inkline's deployed preview. It shows the
+ * A live example, embedded from its framework's deployed preview. It shows the
  * example in the page's framework, follows the docs' colour mode and takes the
  * height of its content. The page's markdown inside it, a `::framework-switcher`
  * with the code in every framework, is its default slot, shown under the frame.
@@ -80,7 +80,7 @@ const ready = ref(false);
 const src = ref<string>();
 
 function post(value: EmbedTheme) {
-	frame.value?.contentWindow?.postMessage(themeMessage(value), INKLINE_PREVIEW_ORIGIN);
+	frame.value?.contentWindow?.postMessage(themeMessage(value), inklinePreviewOrigin(target.value));
 }
 
 // A new framework loads a new page, in the mode the docs have then. A new mode
@@ -110,7 +110,7 @@ watch(theme, (value) => {
 });
 
 function onMessage(event: MessageEvent) {
-	const height = readResizeMessage(event, frame.value?.contentWindow);
+	const height = readResizeMessage(event, frame.value?.contentWindow, target.value);
 	if (height === undefined) {
 		return;
 	}

@@ -1,9 +1,8 @@
-// How the docs embed an example from Inkline's deployed preview, which renders
-// it in each of Inkline's frameworks. The embed's URL and its two messages are
-// Unframework's contract (its preview docs, "Embed an example"). The preview's
-// address is only here, so moving the preview to another domain changes this
-// one line.
-export const INKLINE_PREVIEW_ORIGIN = "https://preview.inkline.io";
+// How the docs embed an example from Inkline's deployed previews, one for each
+// of Inkline's frameworks. The embed's URL and its two messages are
+// Unframework's contract (its preview docs, "Embed an example"). The previews'
+// address is only here, so moving them to another domain changes this one line.
+const PREVIEW_HOST = "preview.inkline.io";
 
 // The `type` both of the embed's messages carry.
 const MESSAGE_TYPE = "unframework:embed";
@@ -50,6 +49,11 @@ export function inklineTarget(framework: string | undefined, { controls = false 
 	return framework;
 }
 
+/** The origin of a target's own preview, which its embeds load from and message with. */
+export function inklinePreviewOrigin(target: string): string {
+	return `https://${target}.${PREVIEW_HOST}`;
+}
+
 /** The embed's mode for the site's colour mode: `dark` stays dark, and anything else is light. */
 export function embedTheme(mode: string | undefined): EmbedTheme {
 	return mode === "dark" ? "dark" : "light";
@@ -70,7 +74,7 @@ export function inklineEmbedUrl({
 	theme: EmbedTheme;
 	controls?: boolean;
 }): string {
-	const url = new URL("/embed.html", INKLINE_PREVIEW_ORIGIN);
+	const url = new URL("/embed.html", inklinePreviewOrigin(target));
 	url.searchParams.set("example", inklineExampleId(example));
 	url.searchParams.set("target", target);
 	if (controls) {
@@ -88,14 +92,15 @@ export function themeMessage(theme: EmbedTheme) {
 
 /**
  * The height an embed reports, or `undefined` for any other message. Only a
- * message from the preview's origin and from this embed's own window counts,
- * so another frame, or another page, can't resize it.
+ * message from the origin of the embed's own target and from its own window
+ * counts, so another frame, or the page a new target replaces, can't resize it.
  */
 export function readResizeMessage(
 	event: { origin: string; source: unknown; data: unknown },
 	frame: unknown,
+	target: string,
 ): number | undefined {
-	if (event.origin !== INKLINE_PREVIEW_ORIGIN || !frame || event.source !== frame) {
+	if (event.origin !== inklinePreviewOrigin(target) || !frame || event.source !== frame) {
 		return undefined;
 	}
 	const data = event.data as { type?: unknown; kind?: unknown; height?: unknown } | null;
