@@ -14,6 +14,8 @@ const brand: Array<ColorSwatch> = [
 	{ value: "#ffffff", label: "Paper" },
 ];
 
+// Room below the field, so its panel opens whole in a frame as tall as the example. It's more than in the
+// other examples, since touch makes the swatches taller.
 /**
  * A brand's own colors under the panel, by name. People can use one as it is, or start from it.
  *
@@ -24,7 +26,7 @@ export default function ColorPickerSwatches() {
 	const accent = ref("#16a34a");
 
 	return (
-		<div class="_width:full _max-width:[20rem]">
+		<div class="_width:full _max-width:[20rem] _padding-bottom:[26rem]">
 			<IField id="accent" label="Accent color">
 				{{
 					default: (control) => (

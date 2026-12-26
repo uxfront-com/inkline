@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import IColorPicker from "../styled/IColorPicker.uf.tsx";
 
+// Room below the last field, so its panel opens whole in a frame as tall as the example.
 /**
  * An empty Color Picker, a color the page refuses, with its reason, a disabled one, and a read-only one,
  * which people can still focus and copy.
@@ -18,7 +19,7 @@ export default function ColorPickerStates() {
 	const readonly = ref("#3b82f6");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="state-empty" label="Accent color">
 				{{
 					default: (control) => (
