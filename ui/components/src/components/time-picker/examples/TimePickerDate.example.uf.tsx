@@ -7,6 +7,7 @@ import IDatePicker from "../../date-picker/styled/IDatePicker.uf.tsx";
 import IField from "../../field/styled/IField.uf.tsx";
 import ITimePicker from "../styled/ITimePicker.uf.tsx";
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * A time beside a Date Picker, in a named group that says whose time zone it is, with what their form
  * sends.
@@ -21,7 +22,7 @@ export default function TimePickerDate() {
 
 	return (
 		<form
-			class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:md _width:full _max-width:[28rem] _font-size:sm"
+			class="_display:flex _flex-direction:column _align-items:[flex-start] _gap:md _width:full _max-width:[28rem] _font-size:sm _padding-bottom:[18rem]"
 			onSubmit={(event: SubmitEvent) => {
 				event.preventDefault();
 				const data = new FormData(event.currentTarget as HTMLFormElement);

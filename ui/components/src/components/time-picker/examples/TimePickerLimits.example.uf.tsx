@@ -10,6 +10,7 @@ const taken: Array<UnavailableTimes> = [
 	{ start: "12:00", end: "13:00", reason: "Closed for lunch" },
 ];
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * Opening hours, and taken times with their reasons. They stay in the list, and typing one says why it
  * can't be used.
@@ -21,7 +22,7 @@ export default function TimePickerLimits() {
 	const time = ref("");
 
 	return (
-		<div class="_width:full _max-width:[20rem]">
+		<div class="_width:full _max-width:[20rem] _padding-bottom:[18rem]">
 			<IField id="limits" label="Pickup time" hint="We're open from 9 AM to 5 PM.">
 				{{
 					default: (control) => (
