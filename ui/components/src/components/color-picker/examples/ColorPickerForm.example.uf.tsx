@@ -5,6 +5,7 @@ import IButton from "../../button/styled/IButton.uf.tsx";
 import IField from "../../field/styled/IField.uf.tsx";
 import IColorPicker from "../styled/IColorPicker.uf.tsx";
 
+// Room below the field, so its panel opens whole in a frame as tall as the example.
 /**
  * A required color in a Field, with what its form sends. Save stops at an empty field or text that isn't a
  * color and says why, and Reset puts the first color back.
@@ -18,7 +19,7 @@ export default function ColorPickerForm() {
 
 	return (
 		<form
-			class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _font-size:sm"
+			class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem] _font-size:sm"
 			onSubmit={(event: SubmitEvent) => {
 				event.preventDefault();
 				const data = new FormData(event.currentTarget as HTMLFormElement);

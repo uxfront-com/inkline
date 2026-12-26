@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import IColorPicker from "../styled/IColorPicker.uf.tsx";
 
+// Room below the field, so its panel opens whole in a frame as tall as the example.
 /**
  * A Color Picker for a brand color, in a form that sends it as `brand`, with every other prop left to its
  * default.
@@ -15,7 +16,7 @@ export default function ColorPickerPlayground() {
 	const color = ref("#3b82f6");
 
 	return (
-		<form class="_width:full _max-width:[20rem]">
+		<form class="_width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="playground" label="Brand color">
 				{{
 					default: (control) => (
