@@ -1,0 +1,13 @@
+- text: Pickup time
+- paragraph: We open at nine.
+- combobox "Pickup time" [invalid]
+- button "Show times"
+- paragraph: For example, 9:30 PM
+- paragraph: Choose a pickup time
+- button "Send"
+- button "Preset"
+- button "Late"
+- button "Lock"
+- status: none
+- status
+- status

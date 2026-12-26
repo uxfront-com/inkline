@@ -1,0 +1,5 @@
+/* A plain stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. The class wins
+   over the recipe's tokens, which it sets at zero specificity. */
+.carousel-cards {
+	--carousel--slide--width: 13rem;
+}

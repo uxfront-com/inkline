@@ -1,0 +1,54 @@
+<div dir="ltr">
+  <form id="form">
+    <div class="-color-dark -size-md -variant-soft file-upload mine" data-size="md" data-testid="own" title="Hi">
+      <div data-slot="area">
+        <span aria-hidden="true" data-slot="icon">
+          <svg data-testid="icon" viewBox="0 0 24 24"></svg>
+        </span>
+        <button aria-describedby="up-message" aria-label="Choose file Photos" class="_active:background:color.gray-200 _active:color:text _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:[transparent] _aria-disabled:active:color:text-inverted _aria-disabled:background:[transparent] _aria-disabled:color:text-inverted _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-expanded:color:text _aria-pressed:background:color.gray-200 _aria-pressed:color:text _border-color:gray-300 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text-inverted _contrast-more:border-color:[currentColor] _cursor:[pointer] _dark:active:color:text-inverted _dark:aria-disabled:active:background:[transparent] _dark:aria-disabled:active:color:text _dark:aria-disabled:background:[transparent] _dark:aria-disabled:color:text _dark:aria-expanded:color:text-inverted _dark:aria-pressed:color:text-inverted _dark:border-color:gray-300 _dark:color:text _dark:contrast-more:border-color:[currentColor] _dark:disabled:background:[transparent] _dark:disabled:color:text _dark:hover-capable:hover:color:text-inverted _data-loading:cursor:[progress] _disabled:background:[transparent] _disabled:color:text-inverted _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-size="md" data-slot="choose" id="up-choose" type="button">
+          <span data-slot="label">
+            "Choose file"
+          </span>
+        </button>
+        <span data-slot="hint">
+          "or drop it here"
+        </span>
+      </div>
+      <input aria-label="Photos" data-slot="control" hidden="" id="up" type="file">
+      <div data-slot="message" id="up-message"></div>
+    </div>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <p id="hint">
+    "Text files only."
+  </p>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <button id="early" type="button">
+    "Early"
+  </button>
+  <button id="step" type="button">
+    "Step"
+  </button>
+  <button id="keep" type="button">
+    "Keep"
+  </button>
+  <button id="undo" type="button">
+    "Undo"
+  </button>
+  <button id="clear" type="button">
+    "Clear"
+  </button>
+  <input aria-label="Changes" id="patch-data" uf:value="">
+  <button id="patch" type="button">
+    "Patch"
+  </button>
+  <output id="files"></output>
+  <output id="log"></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

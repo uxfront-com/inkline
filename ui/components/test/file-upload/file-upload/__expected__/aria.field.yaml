@@ -1,0 +1,18 @@
+- text: Photos
+- paragraph: PDF, up to 5 MB.
+- button "Choose file Photos": Choose file
+- text: or drop it here
+- paragraph: The server didn't get it
+- button "Send"
+- paragraph: Text files only.
+- button "Late"
+- button "Early"
+- button "Step"
+- button "Keep"
+- button "Undo"
+- button "Clear"
+- textbox "Changes"
+- button "Patch"
+- status
+- status
+- status

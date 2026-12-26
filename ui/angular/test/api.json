@@ -33,6 +33,11 @@
       "ICardBaseFooter",
       "ICardBaseHeadingContent",
       "ICardBaseMedia",
+      "ICarouselBase",
+      "ICarouselBaseHeading",
+      "ICarouselBaseNext",
+      "ICarouselBasePrevious",
+      "ICarouselBaseSlide",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -86,6 +91,8 @@
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
+      "IFileUploadBase",
+      "IFileUploadBaseIcon",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -152,6 +159,8 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "ITimePickerBase",
+      "ITimePickerBaseIcon",
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
@@ -163,6 +172,7 @@
       "ITreeViewBase",
       "ITreeViewBaseIcon",
       "ITreeViewBaseItem",
+      "fileOf",
       "toast"
     ],
     "./styled": [
@@ -196,6 +206,11 @@
       "ICardFooter",
       "ICardHeadingContent",
       "ICardMedia",
+      "ICarousel",
+      "ICarouselHeading",
+      "ICarouselNext",
+      "ICarouselPrevious",
+      "ICarouselSlide",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -239,6 +254,8 @@
       "IField",
       "IFieldDefault",
       "IFieldGroup",
+      "IFileUpload",
+      "IFileUploadIcon",
       "IHamburgerMenu",
       "IInput",
       "IInputActions",
@@ -288,6 +305,8 @@
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
+      "ITimePicker",
+      "ITimePickerIcon",
       "IToaster",
       "IToggleGroup",
       "IToggleGroupLeading",
@@ -776,6 +795,53 @@
         "ufListeners"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ICarousel": {
+      "selectors": [
+        "uf-i-carousel"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICarouselBase": {
+      "selectors": [
+        "uf-i-carousel-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },
@@ -1803,6 +1869,87 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IFileUpload": {
+      "selectors": [
+        "uf-i-file-upload"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
+      "attributes": true
+    },
+    "IFileUploadBase": {
+      "selectors": [
+        "uf-i-file-upload-base"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
       "attributes": true
     },
     "IHamburgerMenu": {
@@ -3105,6 +3252,79 @@
       "events": [],
       "attributes": true
     },
+    "ITimePicker": {
+      "selectors": [
+        "uf-i-time-picker"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITimePickerBase": {
+      "selectors": [
+        "uf-i-time-picker-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IToaster": {
       "selectors": [
         "uf-i-toaster"
@@ -3541,6 +3761,46 @@
         "ng-template[ufICardMedia]"
       ]
     },
+    "ICarouselBaseHeading": {
+      "selectors": [
+        "ng-template[ufICarouselBaseHeading]"
+      ]
+    },
+    "ICarouselBaseNext": {
+      "selectors": [
+        "ng-template[ufICarouselBaseNext]"
+      ]
+    },
+    "ICarouselBasePrevious": {
+      "selectors": [
+        "ng-template[ufICarouselBasePrevious]"
+      ]
+    },
+    "ICarouselBaseSlide": {
+      "selectors": [
+        "ng-template[ufICarouselBaseSlide]"
+      ]
+    },
+    "ICarouselHeading": {
+      "selectors": [
+        "ng-template[ufICarouselHeading]"
+      ]
+    },
+    "ICarouselNext": {
+      "selectors": [
+        "ng-template[ufICarouselNext]"
+      ]
+    },
+    "ICarouselPrevious": {
+      "selectors": [
+        "ng-template[ufICarouselPrevious]"
+      ]
+    },
+    "ICarouselSlide": {
+      "selectors": [
+        "ng-template[ufICarouselSlide]"
+      ]
+    },
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
@@ -3809,6 +4069,16 @@
     "IFieldDefault": {
       "selectors": [
         "ng-template[ufIFieldDefault]"
+      ]
+    },
+    "IFileUploadBaseIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadBaseIcon]"
+      ]
+    },
+    "IFileUploadIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadIcon]"
       ]
     },
     "IInputActions": {
@@ -4126,6 +4396,16 @@
         "ng-template[ufITagRemove]"
       ]
     },
+    "ITimePickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerBaseIcon]"
+      ]
+    },
+    "ITimePickerIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerIcon]"
+      ]
+    },
     "IToasterBaseAction": {
       "selectors": [
         "ng-template[ufIToasterBaseAction]"
@@ -4168,6 +4448,7 @@
     }
   },
   "functions": [
+    "fileOf",
     "toast"
   ]
 }

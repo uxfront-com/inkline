@@ -1,0 +1,11 @@
+- text: Pickup time
+- paragraph: We open at nine.
+- textbox "Pickup time": 9:30 AM
+- paragraph: 9:30 in the morning
+- button "Send"
+- button "Preset"
+- button "Late"
+- button "Lock"
+- status: 09:30
+- status
+- status
