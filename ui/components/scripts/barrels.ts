@@ -48,6 +48,7 @@ export const TYPES = [
 	{ module: "./components/carousel/types", types: ["CarouselLabels", "CarouselSlide"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
 	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
+	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
 ];
 
 /** The lines that export `TYPES` from the base entry. */
