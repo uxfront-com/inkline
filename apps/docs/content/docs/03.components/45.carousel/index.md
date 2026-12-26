@@ -85,13 +85,13 @@ them.
 
 Some sets of things need another component:
 
-| What people do                                       | Use                                                     |
-| ---------------------------------------------------- | ------------------------------------------------------- |
-| Browse a few pictures or cards they can live without | The Carousel                                            |
-| Compare things, or look for one of them              | A grid of [Cards](/docs/components/card), all in view   |
-| Pick one of a few views of the same thing            | [Tabs](/docs/components/tabs)                           |
-| Go through a long list                               | A grid with a [Pagination](/docs/components/pagination) |
-| Go through the steps of a task                       | A page for each step                                    |
+| What people do                                       | Use                                                                    |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| Browse a few pictures or cards they can live without | The Carousel                                                           |
+| Compare things, or look for one of them              | A grid of [Cards](/docs/components/card), all in view                  |
+| Pick one of a few views of the same thing            | [Tabs](/docs/components/tabs)                                          |
+| Go through a long list                               | A grid with a [Pagination](/docs/components/pagination)                |
+| Go through the steps of a task                       | A page for each step, with a [Stepper](/docs/components/stepper) on it |
 
 The standard has the reasons, under
 [Which one to use](https://opencomponents.dev/docs/components/carousel/ux#which-one-to-use).
