@@ -1,0 +1,110 @@
+<div>
+  <nav aria-label="Workspace" data-size="md" id="app">
+    <div data-slot="panel">
+      <div data-slot="header"></div>
+      <div data-slot="content">
+        <div data-slot="section">
+          <ul data-slot="list" role="list">
+            <li data-slot="item">
+              <a data-slot="link" href="#home" id="app-home">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="label">
+                  "Home"
+                </span>
+              </a>
+              <span data-slot="action"></span>
+            </li>
+            <li data-slot="item">
+              <a data-slot="link" href="#inbox" id="app-inbox">
+                <span aria-hidden="true" data-slot="icon"></span>
+                <span data-slot="label">
+                  "Inbox"
+                </span>
+                <span data-slot="badge">
+                  <span aria-hidden="true">
+                    " 3"
+                  </span>
+                  <span data-slot="badge-label">
+                    " 3 unread"
+                  </span>
+                </span>
+              </a>
+              <span data-slot="action"></span>
+            </li>
+          </ul>
+        </div>
+        <div data-slot="section">
+          <p data-slot="heading" id="app-section-1">
+            "Workspace"
+          </p>
+          <ul aria-labelledby="app-section-1" data-slot="list" role="list">
+            <li data-slot="item">
+              <details data-slot="group">
+                <summary data-group="reports" data-slot="trigger" id="app-reports">
+                  <span aria-hidden="true" data-slot="icon"></span>
+                  <span data-slot="label">
+                    "Reports"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a data-slot="link" href="#sales" id="app-sales">
+                      <span data-slot="label">
+                        "Sales"
+                      </span>
+                      <span data-slot="badge">
+                        <span>
+                          " New"
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a data-slot="link" href="#traffic" id="app-traffic">
+                      <span data-slot="label">
+                        "Traffic"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </li>
+            <li data-slot="item">
+              <details data-slot="group">
+                <summary data-group="settings" data-slot="trigger" id="app-settings">
+                  <span aria-hidden="true" data-slot="icon"></span>
+                  <span data-slot="label">
+                    "Settings"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a data-slot="link" href="#members" id="app-members">
+                      <span data-slot="label">
+                        "Members"
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a data-slot="link" href="#billing" id="app-billing">
+                      <span data-slot="label">
+                        "Billing"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div data-slot="footer"></div>
+    </div>
+  </nav>
+</div>

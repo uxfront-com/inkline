@@ -1,0 +1,7 @@
+{
+	"description": "The headless sidebar: its parts, the classes it takes for them, and no part it wasn't asked for.",
+	"ssr": {
+		"default": { "props": {} },
+		"plain": { "props": { "scenario": "plain" } }
+	}
+}

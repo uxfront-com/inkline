@@ -10,7 +10,7 @@ export const useSidebarMenuBadgeRecipe = createUseRecipe("sidebar-menu-badge", {
 	base: {
 		position: "absolute",
 		top: "50%",
-		right: "0.5rem",
+		insetInlineEnd: "0.5rem",
 		transform: "translateY(-50%)",
 		pointerEvents: "none",
 		display: "inline-flex",
