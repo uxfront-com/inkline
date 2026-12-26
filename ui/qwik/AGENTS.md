@@ -32,9 +32,13 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 
 [`tsconfig.json`](./tsconfig.json) resolves modules the way Vite does (`moduleResolution: "bundler"`). Unframework's output imports its siblings without a file extension, like `../../dialog/headless/IDialogBase`. Under the root's `nodenext`, TypeScript can't resolve those, and tsdown prints no error and writes the props they give as `Omit<any, …>`, so an app's type check rejects every prop of a copied Drawer, and accepts any prop on a component from `./styled`. `pnpm run test:packages qwik` fails when a declaration holds one.
 
-`vite.config.ts` also names every chunk the two entries share `build/<name>.qwik.mjs`, since an app's Qwik optimizer reads only the `.qwik.mjs` files of a package, and a component in a file with another name throws when the app renders it.
+`vite.config.ts` also names every chunk the two entries share `build/<name>.qwik.mjs`, since an app's Qwik optimizer reads only the `.qwik.mjs` files of a package, and a component in a file with another name throws when the app renders it. The chunk's exports keep their names too (`minifyInternalExports: false`). Shortened, one can come out as `$`, and the optimizer takes a call to a `$` import for its own marker, so every styled component throws on the app's server.
 
 Last, the build copies the Qwik registry items from `ui/components/dist/registry/qwik/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
+
+## Tests
+
+`pnpm --filter @inkline/qwik test` runs [`test/resume.test.ts`](./test/resume.test.ts), after a build. A Qwik page resumes from the server's markup and never runs a component's setup in the browser, which Unframework's target tests don't show, since they mount each component there. So the test renders the package's build on Qwik's server, enters a time in the Time Picker, and resumes the page. It uses Qwik's own test document, since jsdom can't match an attribute like `q:container` in a selector.
 
 ## Preview
 

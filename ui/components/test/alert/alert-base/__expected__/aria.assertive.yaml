@@ -1,0 +1,6 @@
+- alert:
+  - text: "Error:"
+  - paragraph: You're offline
+  - text: Changes won't be saved.
+- button "Retry"
+- button "Close"

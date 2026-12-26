@@ -1,10 +1,11 @@
 /**
  * Runs after tsdown, over what it writes to `dist/`. Three steps:
  *
- * 1. **Rewrite.** The styled `.astro` components tsdown copies from Unframework's output import their
- *    recipe functions from `virtual:styleframe`, which only a build with Styleframe's Vite plugin
- *    resolves. This points each of those imports at `dist/styleframe.js`, the recipe module
- *    `vite build` emits. It fails when it rewrote no file.
+ * 1. **Rewrite.** The styled `.astro` components tsdown copies from Unframework's output, and a plain
+ *    module like the Date Picker's `fieldClass.ts`, import their recipe functions from
+ *    `virtual:styleframe`, which only a build with Styleframe's Vite plugin resolves. This points
+ *    each of those imports at `dist/styleframe.js`, the recipe module `vite build` emits. It fails
+ *    when it rewrote no file.
  * 2. **Prune.** Unframework copies each plain module a component imports into every target's output,
  *    and an `.astro` file runs no client code, so it imports only some of them. This deletes the ones
  *    in `dist/components/` that nothing imports, like the Tooltip's `layer.ts`.
@@ -35,7 +36,7 @@ const files = readdirSync(DIST, { recursive: true, encoding: "utf8" })
 	.map((file) => join(DIST, file));
 
 let rewritten = 0;
-for (const file of files.filter((file) => file.endsWith(".astro"))) {
+for (const file of files.filter((file) => /\.(?:astro|ts)$/.test(file))) {
 	const source = readFileSync(file, "utf8");
 	let path = relative(dirname(file), RECIPES_MODULE);
 	if (!path.startsWith(".")) {
@@ -48,9 +49,7 @@ for (const file of files.filter((file) => file.endsWith(".astro"))) {
 	}
 }
 if (rewritten === 0) {
-	throw new Error(
-		`no \`.astro\` file in ${DIST} imports \`virtual:styleframe\`: nothing to rewrite`,
-	);
+	throw new Error(`no component in ${DIST} imports \`virtual:styleframe\`: nothing to rewrite`);
 }
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();

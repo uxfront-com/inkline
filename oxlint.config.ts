@@ -37,19 +37,29 @@ export default defineConfig({
 			// A scoped slot's fill reads the props the slot hands it, which arrive untyped: Unframework's
 			// JSX types don't carry a slot's props to its fill, and it rejects a type on the fill's
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
-			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Select's,
-			// the Combobox's, the Command Palette's and the Tabs' slots with props, and the Toggle
-			// Group's `leading`.
+			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Avatar Group's `person` and `popup`, the Select's,
+			// the Combobox's, the Command Palette's, the Tabs', the Table's, the Tree View's and the Sidebar's slots
+			// with props, the Date Picker's `popup`, the Toggle Group's `leading`,
+			// the Breadcrumb's and the Navigation Menu's `item`, and the Carousel's `slide`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
 				"ui/components/src/components/field/examples/**",
+				"ui/components/src/components/field-group/examples/FieldGroupField.example.uf.tsx",
+				"ui/components/test/field-group/field-group-seams/FieldGroupSeamsCase.uf.tsx",
 				"ui/components/src/components/popover/examples/PopoverForm.example.uf.tsx",
+				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
+				"ui/components/src/components/empty-state/examples/EmptyStateSearch.example.uf.tsx",
+				"ui/components/src/components/empty-state/examples/EmptyStateTable.example.uf.tsx",
+				"ui/components/src/components/stepper/examples/StepperInPlace.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",
 				"ui/components/test/tag-group/**/*.uf.tsx",
+				"ui/components/src/components/avatar-group/styled/IAvatarGroup.uf.tsx",
+				"ui/components/src/components/avatar-group/examples/AvatarGroupLinks.example.uf.tsx",
+				"ui/components/test/avatar-group/**/*.uf.tsx",
 				"ui/components/src/components/select/styled/ISelect.uf.tsx",
 				"ui/components/src/components/select/examples/**",
 				"ui/components/test/select/**/*.uf.tsx",
@@ -59,16 +69,67 @@ export default defineConfig({
 				"ui/components/src/components/command-palette/styled/ICommandPalette.uf.tsx",
 				"ui/components/src/components/command-palette/examples/**",
 				"ui/components/test/command-palette/**/*.uf.tsx",
+				"ui/components/src/components/sidebar/**/*.uf.tsx",
+				"ui/components/test/sidebar/**/*.uf.tsx",
+				"ui/components/src/components/otp-input/examples/**",
 				"ui/components/src/components/tabs/styled/ITabs.uf.tsx",
 				"ui/components/src/components/tabs/examples/**",
 				"ui/components/test/tabs/**/*.uf.tsx",
+				"ui/components/src/components/date-picker/styled/IDatePicker.uf.tsx",
+				"ui/components/src/components/date-picker/examples/**",
+				"ui/components/test/date-picker/**/*.uf.tsx",
+				"ui/components/src/components/file-upload/examples/**",
+				"ui/components/test/file-upload/**/*.uf.tsx",
+				"ui/components/src/components/time-picker/styled/ITimePicker.uf.tsx",
+				"ui/components/src/components/time-picker/examples/**",
+				"ui/components/test/time-picker/**/*.uf.tsx",
+				"ui/components/src/components/number-input/examples/**",
+				"ui/components/test/number-input/**/*.uf.tsx",
+				"ui/components/src/components/table/styled/ITable.uf.tsx",
+				"ui/components/src/components/table/examples/**",
+				"ui/components/test/table/**/*.uf.tsx",
 				"ui/components/src/components/toggle-group/examples/**",
 				"ui/components/test/toggle-group/**/*.uf.tsx",
+				"ui/components/src/components/breadcrumb/styled/IBreadcrumb.uf.tsx",
+				"ui/components/src/components/breadcrumb/examples/**",
+				"ui/components/test/breadcrumb/**/*.uf.tsx",
+				"ui/components/src/components/navigation-menu/styled/INavigationMenu.uf.tsx",
+				"ui/components/src/components/navigation-menu/examples/**",
+				"ui/components/test/navigation-menu/**/*.uf.tsx",
+				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
+				"ui/components/src/components/tree-view/examples/**",
+				"ui/components/test/tree-view/**/*.uf.tsx",
+				"ui/components/src/components/carousel/styled/ICarousel.uf.tsx",
+				"ui/components/src/components/carousel/examples/**",
+				"ui/components/test/carousel/**/*.uf.tsx",
+				"ui/components/src/components/color-picker/examples/**",
+				"ui/components/test/color-picker/**/*.uf.tsx",
 			],
 			rules: {
 				"typescript/no-unsafe-assignment": "off",
 				"typescript/no-unsafe-member-access": "off",
 				"typescript/no-unsafe-call": "off",
+			},
+		},
+		{
+			// Each reads the component's refs, which the rule takes for globals. It can't move out of
+			// `onMounted`, since Qwik makes a component's own function async for a listener.
+			files: [
+				"ui/components/src/components/date-picker/headless/IDatePickerBase.uf.tsx",
+				"ui/components/src/components/file-upload/headless/IFileUploadBase.uf.tsx",
+				"ui/components/src/components/time-picker/headless/ITimePickerBase.uf.tsx",
+				"ui/components/src/components/number-input/headless/INumberInputBase.uf.tsx",
+			],
+			rules: {
+				"unicorn/consistent-function-scoping": "off",
+			},
+		},
+		{
+			// The row a Table's `cell` slot is given is the app's own type, which an Angular template can't
+			// know, so there it's `any`.
+			files: ["ui/components/src/components/table/types.ts"],
+			rules: {
+				"typescript/no-explicit-any": "off",
 			},
 		},
 		{

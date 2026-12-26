@@ -25,19 +25,9 @@ function createInstance() {
 	return s;
 }
 
-function findSelector(s: ReturnType<typeof styleframe>, query: string) {
-	return s.root.children.find(
-		(child) => child.type === "selector" && (child as { query: string }).query === query,
-	) as { children: Array<{ type: string; query?: string }> } | undefined;
-}
-
-function findChildRule(
-	selector: { children: Array<{ type: string; query?: string }> } | undefined,
-	query: string,
-) {
-	return selector?.children.find((child) => child.type === "selector" && child.query === query) as
-		| { declarations?: Record<string, unknown> }
-		| undefined;
+interface Rule {
+	query: string;
+	declarations: Record<string, unknown>;
 }
 
 describe("useFieldGroupRecipe", () => {
@@ -68,6 +58,7 @@ describe("useFieldGroupRecipe", () => {
 			expect(recipe.variants!.orientation).toEqual({
 				horizontal: { flexDirection: "row" },
 				vertical: { flexDirection: "column" },
+				responsive: {},
 			});
 		});
 
@@ -93,11 +84,11 @@ describe("useFieldGroupRecipe", () => {
 	});
 
 	describe("compound variants", () => {
-		it("should have 3 compound variants total", () => {
+		it("should have 4 compound variants total", () => {
 			const s = createInstance();
 			const recipe = useFieldGroupRecipe(s);
 
-			expect(recipe.compoundVariants).toHaveLength(3);
+			expect(recipe.compoundVariants).toHaveLength(4);
 		});
 
 		it("should have horizontal className compound variant", () => {
@@ -140,57 +131,63 @@ describe("useFieldGroupRecipe", () => {
 	});
 
 	describe("seam selectors", () => {
-		const C = `:where(.input, .textarea, .select, .button)`;
-		const K = `:is(.input, .textarea, .select, .button)`;
-
-		it("flattens horizontal seams and grows fields", () => {
+		/** What the setup gives a control of a group with these classes, one entry for each rule. */
+		function rulesFor(group: string, property: string) {
 			const s = createInstance();
 			useFieldGroupRecipe(s);
+			return s.root.children
+				.filter(
+					(child): child is typeof child & Rule =>
+						child.type === "selector" && (child as Rule).query.startsWith(`.field-group${group} `),
+				)
+				.filter(({ declarations }) => property in declarations);
+		}
 
-			const horizontal = findSelector(s, ".field-group.-horizontal");
-			expect(horizontal).toBeDefined();
-
-			expect(findChildRule(horizontal, `& > ${C}:has(~ ${K})`)?.declarations).toMatchObject({
-				borderRightWidth: "0",
+		it("flattens horizontal seams and grows fields", () => {
+			const [first] = rulesFor(".-horizontal", "borderStartEndRadius");
+			expect(first?.declarations).toMatchObject({
+				borderStartEndRadius: "0",
+				borderEndEndRadius: "0",
 			});
-			expect(findChildRule(horizontal, `& > ${C} ~ ${K}`)?.declarations).toMatchObject({
-				borderTopLeftRadius: "0",
+			const [next] = rulesFor(".-horizontal", "marginInlineStart");
+			expect(next?.declarations).toMatchObject({
+				marginInlineStart: "-1px",
+				borderStartStartRadius: "0",
+				borderEndStartRadius: "0",
 			});
+			// The controls keep their four borders, and overlap.
+			expect(rulesFor(".-horizontal", "borderRightWidth")).toEqual([]);
 
-			for (const query of ["& > .input", "& > .select", "& > .textarea"]) {
-				expect(findChildRule(horizontal, query)?.declarations).toMatchObject({
-					flexGrow: "1",
-					minWidth: "0",
-				});
-			}
+			const widths = rulesFor(":not(.-vertical)", "flexGrow").map(
+				({ declarations }) => declarations,
+			);
+			expect(widths).toEqual([
+				{ flexGrow: "1", minWidth: "0" },
+				{ flexGrow: "1", minWidth: "var(--field-group--select--min-width, 6rem)" },
+				{ flexGrow: "1", minWidth: "var(--field-group--combobox--min-width, 8.5rem)" },
+			]);
 		});
 
 		it("flattens vertical seams", () => {
-			const s = createInstance();
-			useFieldGroupRecipe(s);
-
-			const vertical = findSelector(s, ".field-group.-vertical");
-			expect(vertical).toBeDefined();
-
-			expect(findChildRule(vertical, `& > ${C}:has(~ ${K})`)?.declarations).toMatchObject({
-				borderBottomWidth: "0",
+			const [first] = rulesFor(".-vertical", "borderEndStartRadius");
+			expect(first?.declarations).toMatchObject({
+				borderEndStartRadius: "0",
+				borderEndEndRadius: "0",
 			});
-			expect(findChildRule(vertical, `& > ${C} ~ ${K}`)?.declarations).toMatchObject({
-				borderTopLeftRadius: "0",
+			const [next] = rulesFor(".-vertical", "marginBlockStart");
+			expect(next?.declarations).toMatchObject({
+				marginBlockStart: "-1px",
+				borderStartStartRadius: "0",
+				borderStartEndRadius: "0",
 			});
+			expect(rulesFor(".-vertical", "borderBottomWidth")).toEqual([]);
 		});
 
 		it("equal-fills buttons in block mode", () => {
-			const s = createInstance();
-			useFieldGroupRecipe(s);
-
-			const block = findSelector(s, ".field-group.-block");
-			expect(block).toBeDefined();
-
-			expect(findChildRule(block, "& > .button")?.declarations).toMatchObject({
-				flexBasis: "0",
-				flexGrow: "1",
-			});
+			const [block, ...rest] = rulesFor(".-block", "flexBasis");
+			expect(rest).toEqual([]);
+			expect(block?.query).toContain(".button");
+			expect(block?.declarations).toEqual({ flexBasis: "0", flexGrow: "1" });
 		});
 	});
 

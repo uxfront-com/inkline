@@ -1,0 +1,13 @@
+{
+	"description": "The headless OTP Input and its control, the control's `value` model bound by a parent.",
+	"ssr": {
+		"empty": {
+			"props": {}
+		},
+		"filled": {
+			"props": {
+				"initial": "12"
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row
+    - rowgroup
+- button "Pick Grace"
+- button "Sort Z to A"

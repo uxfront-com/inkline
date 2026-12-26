@@ -1,0 +1,10 @@
+/* The anatomy's panel, a Popover that stands in the page, where the markers can reach it, and not in
+   the top layer. The recipe hides a popover that isn't open. A plain stylesheet, since a
+   *.styleframe.ts file here would ship in every package's CSS. */
+.popover[popover].avatar-group-anatomy-panel:not(:popover-open) {
+	position: static;
+	display: flex;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 1rem 0 0;
+}

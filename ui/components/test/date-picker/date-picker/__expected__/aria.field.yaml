@@ -1,0 +1,13 @@
+- text: Delivery date
+- paragraph: We deliver by noon.
+- textbox "Delivery date" [invalid]
+- button "Choose date"
+- paragraph: For example, 12/31/2026
+- paragraph: Choose a delivery date
+- button "Send"
+- button "Preset"
+- button "Another start"
+- button "Late"
+- status: none
+- status
+- status

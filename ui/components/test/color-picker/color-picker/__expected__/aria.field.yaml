@@ -1,0 +1,16 @@
+- group:
+  - text: Brand color
+  - paragraph: Used on buttons.
+  - button "Change color, very light vibrant yellow"
+  - textbox "Brand color" [invalid]: "#fde047"
+  - paragraph: very light vibrant yellow
+  - paragraph: Too light
+- button "Send"
+- button "Preset"
+- button "Clear"
+- button "Late"
+- textbox "Clipboard"
+- status: "#fde047"
+- status
+- status
+- status

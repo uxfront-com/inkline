@@ -1,0 +1,12 @@
+- text: Pickup time
+- paragraph: We open at nine.
+- combobox "Pickup time": ۲۱:۳۰
+- button "Show times"
+- paragraph: ۹:۳۰ شب
+- button "Send"
+- button "Preset"
+- button "Late"
+- button "Lock"
+- status: 21:30
+- status
+- status

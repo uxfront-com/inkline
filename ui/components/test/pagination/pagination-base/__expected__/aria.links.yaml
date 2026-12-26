@@ -1,0 +1,32 @@
+- navigation "Pagination":
+  - list:
+    - listitem:
+      - link "Previous" [disabled]
+    - listitem:
+      - link "Page 1":
+        - /url: "#p1"
+        - text: "1"
+    - listitem:
+      - link "Page 2":
+        - /url: "#p2"
+        - text: "2"
+    - listitem:
+      - link "Page 3":
+        - /url: "#p3"
+        - text: "3"
+    - listitem:
+      - link "Page 4":
+        - /url: "#p4"
+        - text: "4"
+    - listitem:
+      - link "Page 5":
+        - /url: "#p5"
+        - text: "5"
+    - listitem:
+      - link "Page 10":
+        - /url: "#p10"
+        - text: "10"
+    - listitem:
+      - link "Next":
+        - /url: "#p2"
+- status: "1"

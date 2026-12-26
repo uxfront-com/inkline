@@ -1,0 +1,105 @@
+- button "Before"
+- navigation "Past the end":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 6": "6"
+    - listitem:
+      - button "Page 7": "7"
+    - listitem:
+      - button "Page 8": "8"
+    - listitem:
+      - button "Page 9": "9"
+    - listitem:
+      - button "Page 10": "10"
+    - listitem:
+      - button "Next" [disabled]
+- navigation "Before the start":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Page 4": "4"
+    - listitem:
+      - button "Page 5": "5"
+    - listitem:
+      - button "Page 10": "10"
+    - listitem:
+      - button "Next"
+- navigation "Not whole":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "Still loading":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Next" [disabled]
+- navigation "Divided by 0":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Next" [disabled]
+- navigation "Not a number":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Next"
+- navigation "No siblings":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 5": "5"
+    - listitem:
+      - button "Page 9": "9"
+    - listitem:
+      - button "Next"
+- navigation "Part of a sibling":
+  - list:
+    - listitem:
+      - button "Previous"
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 5": "5"
+    - listitem:
+      - button "Page 9": "9"
+    - listitem:
+      - button "Next"
+- button "Reset"
+- button "Filter"
+- button "Shorter"
+- status: "1"

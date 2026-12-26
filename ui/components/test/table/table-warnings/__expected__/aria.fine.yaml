@@ -1,0 +1,15 @@
+- region "Team":
+  - table "Team":
+    - caption: Team
+    - rowgroup:
+      - row "Name Role":
+        - columnheader "Name"
+        - columnheader "Role"
+    - rowgroup:
+      - row "Ada Owner":
+        - rowheader "Ada"
+        - cell "Owner"
+      - row "Alan Member":
+        - rowheader "Alan"
+        - cell "Member"
+- button "Clear the caption"

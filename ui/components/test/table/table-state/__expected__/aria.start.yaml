@@ -1,0 +1,32 @@
+- button "Filter"
+- button "Clear"
+- button "Fail"
+- button "Fail otherwise"
+- button "Load"
+- button "End"
+- button "Succeed"
+- button "Drop Ada"
+- button "Lock Ada"
+- button "Drop Ada, then search"
+- button "Search once Ada goes"
+- button "Sort"
+- button "Sort back"
+- button "Sort, then load"
+- searchbox "Search"
+- region "People":
+  - table "People":
+    - caption: People
+    - rowgroup:
+      - row "Name Actions":
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "Ada Edit Ada":
+        - rowheader "Ada"
+        - cell "Edit Ada":
+          - button "Edit Ada"
+      - row "Alan Edit Alan":
+        - rowheader "Alan"
+        - cell "Edit Alan":
+          - button "Edit Alan"

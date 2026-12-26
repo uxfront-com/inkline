@@ -1,0 +1,14 @@
+- group:
+  - text: Brand color
+  - button "Choose color"
+  - textbox "Brand color"
+  - paragraph: "For example, #3b82f6"
+- button "Send"
+- button "Preset"
+- button "Clear"
+- button "Late"
+- textbox "Clipboard"
+- status: none
+- status
+- status
+- status

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"shape\":\"text\",\"lines\":2}",
+      "dom": [
+        "<div>",
+        "  <span aria-hidden=\"true\" data-shape=\"text\">",
+        "    <span data-slot=\"line\"></span>",
+        "    <span data-slot=\"line\"></span>",
+        "  </span>",
+        "</div>"
+      ],
+      "aria": [],
+      "events": {}
+    }
+  ]
+}

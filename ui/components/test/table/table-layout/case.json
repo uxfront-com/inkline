@@ -1,0 +1,7 @@
+{
+	"description": "Tables wider than a phone, in a block, a flex row and a grid, and one with a sticky header and a sticky first column.",
+	"ssr": {
+		"wide": { "props": { "scenario": "wide" } },
+		"sticky": { "props": { "scenario": "sticky" } }
+	}
+}

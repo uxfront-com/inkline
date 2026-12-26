@@ -1,0 +1,4 @@
+{
+	"description": "A Carousel whose page moves it, hides it, resizes it and adds and removes its slides, at rest and while it moves.",
+	"main": "../carousel/CarouselCase.uf.tsx"
+}

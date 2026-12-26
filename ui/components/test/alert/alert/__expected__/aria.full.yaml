@@ -1,0 +1,9 @@
+- text: "Error:"
+- heading "Payment failed" [level=3]
+- paragraph:
+  - text: Your bank declined
+  - link "the card":
+    - /url: "#card"
+  - text: .
+- button "Change card"
+- button "Close"

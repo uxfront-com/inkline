@@ -1,0 +1,15 @@
+- text: Delivery date
+- group "Delivery date":
+  - text: Start date
+  - textbox "Start date": 12/23/2026
+  - text: End date
+  - textbox "End date": 12/28/2026
+  - button "Change date, December 23 – 28, 2026"
+  - paragraph: December 23 – 28, 2026
+- button "Send"
+- button "Preset"
+- button "Another start"
+- button "Late"
+- status: 2026-12-23/2026-12-28
+- status
+- status

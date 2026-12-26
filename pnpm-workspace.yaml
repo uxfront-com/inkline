@@ -59,8 +59,8 @@ catalog:
   "@types/node": ^24.19.4
   "@types/react": ^19.3.3
   "@typescript/typescript6": ^6.0.2
-  "@unframework.dev/testing": 0.4.2
-  "@unframework.dev/visual": 0.7.6
+  "@unframework.dev/testing": 0.4.3
+  "@unframework.dev/visual": 0.7.7
   "@uxfront/layer-docs": ^0.14.0
   "@uxfront/layer-ui": ^0.2.3
   "@uxfront/oxfmt-config": ^0.2.1
@@ -69,7 +69,7 @@ catalog:
   "@uxfront/site-checks": 0.1.2
   "@uxfront/typescript-config": ^0.2.2
   "@uxfront/ui": ^0.10.4
-  "@uxfront/unframework": 0.10.3
+  "@uxfront/unframework": 0.10.4
   "@vitejs/plugin-react": ^6.1.1
   "@vitejs/plugin-vue": ^6.0.11
   "@vitest/browser-playwright": 5.1.2

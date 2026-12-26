@@ -151,6 +151,18 @@ for (const framework of FRAMEWORKS) {
 		);
 	});
 
+	await test(`${framework}: the time-picker item holds the recipes its field wears`, () => {
+		const { files } = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "time-picker.json"));
+		const paths = new Set(files.map(({ path }) => path));
+		for (const path of [
+			"components/select/styled/ISelect.styleframe.ts",
+			"components/combobox/styled/ICombobox.styleframe.ts",
+			"components/time-picker/styled/ITimePicker.styleframe.ts",
+		]) {
+			ok(paths.has(path), `${path} is missing`);
+		}
+	});
+
 	await test(`${framework}: the accordion item holds the Accordion and its section`, () => {
 		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "accordion.json"));
 		deepStrictEqual(item.meta.requires, ["accordion-item"]);

@@ -406,11 +406,15 @@ jobs:
           flags: shard-${{ matrix.shard }}
 
   component-tests:
-    name: Component Tests
+    name: Component Tests (shard ${{ matrix.shard }})
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -423,17 +427,24 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
 
-      # This job has no build artifacts, and `test:recipes` checks the registry items.
+      # This job has no build artifacts, and `test:recipes` checks the registry items. The shards
+      # don't split either step, so only the first shard runs them.
       - name: Write the registry items
+        if: ${{ matrix.shard == 1 }}
         run: pnpm --filter @inkline/components run registry
 
       - name: Check the recipe types, the barrel split and the registry items
+        if: ${{ matrix.shard == 1 }}
         run: pnpm --filter @inkline/components run test:recipes
 
       # Every case on every target, in Chromium and in a server render, compared with the
-      # expectations under ui/components/test/*/*/__expected__.
+      # expectations under ui/components/test/*/*/__expected__. Each shard runs whole cases
+      # (ui/components/scripts/case-shards.ts), since a target's screenshot is compared with the
+      # reference's from the same run.
       - name: Run the component tests on every target
-        run: pnpm --filter @inkline/components run test:targets
+        run: >-
+          pnpm --filter @inkline/components run test:targets --
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   visual:
     name: Visual
@@ -476,13 +487,15 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.timeout || 20 }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Every example and component on every target, in ui/components/preview.
-          - { site: preview, script: "preview:build" }
+          # Every example and component on every target, in ui/components/preview. It builds the seven
+          # targets one after another, and each new family makes it slower, so it has a longer limit
+          # than the other legs. Lower it once Unframework's `preview build` is faster.
+          - { site: preview, script: "preview:build", timeout: 60 }
           # One target's examples and components each, in ui/components/preview-<framework>.
           - { site: preview-react, script: "preview:build:react" }
           - { site: preview-vue, script: "preview:build:vue" }
