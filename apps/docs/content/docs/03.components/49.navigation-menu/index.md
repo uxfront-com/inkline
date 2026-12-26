@@ -79,12 +79,12 @@ We recommend the styled Navigation Menu. The other two are for the cases it does
 It's for a site's few main sections. Another component does a better job when people do
 something else:
 
-| When people                          | Use                                             |
-| ------------------------------------ | ----------------------------------------------- |
-| Move between many related pages      | A sidebar, like Inkline's `ISidebar`            |
-| See where a page sits and go back up | [Breadcrumb](/docs/components/breadcrumb)       |
-| Switch between panels of one page    | [Tabs](/docs/components/tabs)                   |
-| Pick an action, like "Rename"        | [Dropdown Menu](/docs/components/dropdown-menu) |
+| When people                          | Use                                                              |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Move between many related pages      | A sidebar, like Inkline's [`ISidebar`](/docs/components/sidebar) |
+| See where a page sits and go back up | [Breadcrumb](/docs/components/breadcrumb)                        |
+| Switch between panels of one page    | [Tabs](/docs/components/tabs)                                    |
+| Pick an action, like "Rename"        | [Dropdown Menu](/docs/components/dropdown-menu)                  |
 
 Some changes look like they need more than `INavigationMenu`, and don't, like other colors or
 CSS for one part of your app.
