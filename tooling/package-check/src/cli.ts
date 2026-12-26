@@ -274,9 +274,10 @@ function declarationProblems(root: string, manifest: Manifest): Array<string> {
 			}
 		}
 	}
-	const entries = ENTRIES.map((entry) => resolveExport(manifest.exports, entry, ["types"]))
-		.filter((target): target is string => target !== undefined)
-		.map((target) => join(target));
+	const entries = ENTRIES.flatMap((entry) => {
+		const target = resolveExport(manifest.exports, entry, ["types"]);
+		return target ? [join(target)] : [];
+	});
 	problems.push(...lostPropsProblems(sources, entries));
 	return problems;
 }
