@@ -8,8 +8,8 @@
  * like `IButtonBaseLeading`, and leaves out of the barrel. So each entry also exports the slot
  * directives of its components, under the names Unframework gives them.
  *
- * The base entry also exports the functions a family keeps outside its components, like `toast()`,
- * with their types, on every target that runs code in the page. Astro runs none, so it has none of
+ * The base entry also exports the functions a family keeps outside its components, like `toast()`
+ * and `fileOf()`, with their types, on every target that runs code in the page. Astro runs none, so it has none of
  * them. The types an app writes its data in, like the Command Palette's `Command`, are there on every
  * target.
  *
@@ -23,13 +23,18 @@ import config from "../unframework.config.ts";
 const ROOT = resolve(import.meta.dirname, "..");
 
 /** The functions the base entry exports beside the components, with their types, by module. */
-export const FUNCTIONS = [
+export const FUNCTIONS: Array<{ module: string; values: Array<string>; types: Array<string> }> = [
 	{
 		module: "./components/toast/toast",
 		values: ["toast"],
 		types: ["ToastAction", "ToastHandle", "ToastOptions", "ToastType"],
 	},
+	{ module: "./components/file-upload/files", values: ["fileOf"], types: [] },
 ];
+
+/** The line that exports the types of a module. */
+const typesLine = (module: string, types: Array<string>) =>
+	`export type { ${types.join(", ")} } from "${module}";\n`;
 
 /** The lines that export `FUNCTIONS` from a target's base entry, or none on a target with no client. */
 export function functionExports(target: string): string {
@@ -38,7 +43,7 @@ export function functionExports(target: string): string {
 	}
 	return FUNCTIONS.map(
 		({ module, values, types }) =>
-			`export { ${values.join(", ")} } from "${module}";\nexport type { ${types.join(", ")} } from "${module}";\n`,
+			`export { ${values.join(", ")} } from "${module}";\n${types.length > 0 ? typesLine(module, types) : ""}`,
 	).join("");
 }
 
@@ -47,6 +52,7 @@ export const TYPES = [
 	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
 	{ module: "./components/carousel/types", types: ["CarouselLabels", "CarouselSlide"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
+	{ module: "./components/file-upload/types", types: ["FileUploadItem", "FileUploadLabels"] },
 	{
 		module: "./components/navigation-menu/types",
 		types: [
@@ -62,9 +68,7 @@ export const TYPES = [
 
 /** The lines that export `TYPES` from the base entry. */
 export function typeExports(): string {
-	return TYPES.map(
-		({ module, types }) => `export type { ${types.join(", ")} } from "${module}";\n`,
-	).join("");
+	return TYPES.map(({ module, types }) => typesLine(module, types)).join("");
 }
 
 /** The two entries of one target's barrel. Throws on a line that is in neither. */

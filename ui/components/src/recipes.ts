@@ -33,6 +33,7 @@ export type DropdownMenuSeparatorRecipeProps = { color?: "light" | "dark" | "neu
 export type EmptyStateRecipeProps = { size?: "sm" | "md" | "lg" };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical" | "responsive"; block?: "true" | "false" | boolean };
 export type FieldRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type FileUploadRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };
 export type InputActionsRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type InputDateRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean };

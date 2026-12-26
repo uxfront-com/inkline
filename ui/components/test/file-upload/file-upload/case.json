@@ -1,0 +1,65 @@
+{
+	"description": "The File Upload in a form: empty, with files on the server, uploading, with each limit's props, headless and styled, in a Field, in a Dialog, in Persian, read-only, disabled, with attributes and an icon of its own.",
+	"ssr": {
+		"empty": { "props": { "accept": ".pdf,image/*", "required": true, "capture": "user" } },
+		"many": {
+			"props": {
+				"multiple": true,
+				"start": [
+					{ "id": "s1", "name": "contract.pdf", "size": 120000, "href": "#contract" },
+					{
+						"id": "s2",
+						"name": "plan.png",
+						"size": 4200000,
+						"image": "data:image/gif;base64,R0lGODlhAQABAAAAACw="
+					}
+				]
+			}
+		},
+		"uploads": {
+			"props": {
+				"multiple": true,
+				"start": [
+					{ "id": "a", "name": "a.txt", "size": 1, "status": "uploading", "progress": 40 },
+					{ "id": "b", "name": "b.txt", "status": "uploading" },
+					{
+						"id": "c",
+						"name": "c.txt",
+						"status": "error",
+						"error": "The connection was lost"
+					},
+					{ "id": "d", "name": "d.txt", "status": "done" }
+				]
+			}
+		},
+		"headless": {
+			"props": {
+				"scenario": "headless",
+				"start": [{ "id": "s1", "name": "contract.pdf", "size": 120000 }]
+			}
+		},
+		"field": {
+			"props": { "scenario": "field", "error": "The server didn't get it", "required": true }
+		},
+		"custom": { "props": { "scenario": "custom" } },
+		"persian": {
+			"props": {
+				"dir": "rtl",
+				"locale": "fa-IR",
+				"start": [{ "id": "s1", "name": "contract.pdf", "size": 120000 }]
+			}
+		},
+		"readonly": {
+			"props": {
+				"readonly": true,
+				"start": [{ "id": "s1", "name": "contract.pdf", "size": 120000 }]
+			}
+		},
+		"disabled": {
+			"props": {
+				"disabled": true,
+				"start": [{ "id": "s1", "name": "contract.pdf", "size": 120000 }]
+			}
+		}
+	}
+}
