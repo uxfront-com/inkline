@@ -50,6 +50,7 @@ export * from "./tabs";
 export * from "./tag";
 export * from "./tag-group";
 export * from "./textarea";
+export * from "./time-picker";
 export * from "./toast";
 export * from "./toggle";
 export * from "./tooltip";

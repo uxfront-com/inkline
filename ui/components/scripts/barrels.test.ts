@@ -59,6 +59,7 @@ await test("exports the types an app writes its data in from the base entry", ()
 			'export type { CarouselLabels, CarouselSlide } from "./components/carousel/types";\n' +
 			'export type { Command, CommandGroup } from "./components/command-palette/types";\n' +
 			'export type { FileUploadItem, FileUploadLabels } from "./components/file-upload/types";\n' +
-			'export type { StepperLabels, StepperStep } from "./components/stepper/types";\n',
+			'export type { StepperLabels, StepperStep } from "./components/stepper/types";\n' +
+			'export type { UnavailableTimes } from "./components/time-picker/types";\n',
 	);
 });

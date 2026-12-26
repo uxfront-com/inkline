@@ -34,6 +34,10 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 
 Last, the build copies the Qwik registry items from `ui/components/dist/registry/qwik/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.
 
+## Tests
+
+`pnpm --filter @inkline/qwik test` runs [`test/resume.test.ts`](./test/resume.test.ts), after a build. A Qwik page resumes from the server's markup and never runs a component's setup in the browser, which Unframework's target tests don't show, since they mount each component there. So the test renders the package's build on Qwik's server, enters a time in the Time Picker, and resumes the page. It uses Qwik's own test document, since jsdom can't match an attribute like `q:container` in a selector.
+
 ## Preview
 
 [`wrangler.json`](./wrangler.json) is the `inkline-preview-qwik` Worker, which Cloudflare Workers Builds deploys with this directory as its root. It serves the Qwik preview that `pnpm --filter @inkline/components preview:build:qwik` writes to `ui/components/preview-qwik/`: every example and component on the qwik target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
