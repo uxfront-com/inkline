@@ -1,0 +1,13 @@
+- button "Before"
+- button "Flip"
+- navigation "Main":
+  - list:
+    - listitem:
+      - button "Products"
+    - listitem:
+      - button "Support"
+    - listitem:
+      - link "Pricing":
+        - /url: "#pricing"
+- status: closed
+- button "After"

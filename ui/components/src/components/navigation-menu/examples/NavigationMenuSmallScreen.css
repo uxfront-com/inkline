@@ -1,0 +1,8 @@
+/* The list behind its button at any width, so the example shows a small screen on a wide one. For a
+   width of your own, put these two rules in a media query with it, and set `collapse="never"`. */
+.navigation-menu.navigation-menu-folded > :deep([data-slot="toggle"]) {
+	display: block;
+}
+.navigation-menu.navigation-menu-folded > :deep([data-slot="list"]:not(:popover-open)) {
+	display: none;
+}
