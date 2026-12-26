@@ -6,7 +6,7 @@ import ITable from "../styled/ITable.uf.tsx";
 import { ORDER_COLUMNS, ORDERS } from "./orders";
 
 /**
- * Forty orders in a table 20rem tall. The headers and the orders' names stay in view as the rest
+ * Forty orders in a table 31rem tall. The headers and the orders' names stay in view as the rest
  * scrolls. On a short screen the header lets go, so there's room for the rows.
  *
  * @category Components/Data Display/Table
