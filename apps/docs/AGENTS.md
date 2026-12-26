@@ -34,7 +34,7 @@ apps/docs/
 │   ├── data/site.ts          # DOCS_URL, SITE_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
-│   └── lib/inkline-embed.ts  # INKLINE_PREVIEW_ORIGIN and the embed's URL, target and messages
+│   └── lib/inkline-embed.ts  # the previews' address, and the embed's URL, target and messages
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
 ├── scripts/fetch-history.mjs # before `nuxt generate`: unshallows the clone for the sitemap's dates
@@ -297,7 +297,7 @@ Inside another component, like the `::steps` on the Installation page, open the 
 - `height-narrow` is the frame's height in pixels while it's narrower than 640px, until the example reports its own, and `height` by default. Unframework's preview stacks a playground's controls under the example in a frame that narrow, so a playground sets both: the Button's takes `:height="420" :height-narrow="1304"`. The frame's own width decides, not the window's, so a 768px window can get the wide layout and a 1024px one the narrow layout.
 - The default slot shows under the frame, like a `::framework-switcher` with the code. Nest the switcher with as many colons as the example.
 
-The frame loads from `INKLINE_PREVIEW_ORIGIN` in `app/lib/inkline-embed.ts`, the only place the preview's address appears. That's the deployed preview at `https://preview.inkline.io`, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it.
+The frame loads from its target's own preview, `https://<target>.preview.inkline.io`, like `https://vue.preview.inkline.io`. `inklinePreviewOrigin()` in `app/lib/inkline-embed.ts` builds that address, the only place it appears. The preview is the deployed one, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it.
 
 Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props. The frame says so in a note under it, so the page needs no sentence of its own.
 
