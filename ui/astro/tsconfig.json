@@ -13,6 +13,7 @@
 		"../components/dist/astro/components/carousel/types.ts",
 		"../components/dist/astro/components/command-palette/types.ts",
 		"../components/dist/astro/components/file-upload/types.ts",
+		"../components/dist/astro/components/navigation-menu/types.ts",
 		"../components/dist/astro/components/sidebar/types.ts",
 		"../components/dist/astro/components/stepper/types.ts",
 		"../components/dist/astro/components/time-picker/types.ts"
