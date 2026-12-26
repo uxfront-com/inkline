@@ -5,6 +5,7 @@ import IField from "../../field/styled/IField.uf.tsx";
 import ITimePicker from "../styled/ITimePicker.uf.tsx";
 import { german, persian } from "./labels";
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * One time in American English, in German and in Persian. `locale` sets the clock, the words for AM and PM
  * and the digits, and `labels` the Time Picker's words. The page's `dir` mirrors it.
@@ -16,7 +17,7 @@ export default function TimePickerLanguages() {
 	const time = ref("21:30");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[18rem]">
 			<div lang="en-US" dir="ltr">
 				<IField id="time-us" label="Meeting time">
 					{{

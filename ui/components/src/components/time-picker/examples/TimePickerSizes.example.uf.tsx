@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import ITimePicker from "../styled/ITimePicker.uf.tsx";
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * The same time in the five sizes, which it takes from its Field.
  *
@@ -14,7 +15,7 @@ export default function TimePickerSizes() {
 	const time = ref("09:30");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[18rem]">
 			<IField id="meeting-xs" label="Meeting time, xs" size="xs">
 				{{
 					default: (control) => (

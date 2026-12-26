@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import ITimePicker from "../styled/ITimePicker.uf.tsx";
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * A night shift, in two Time Pickers in a named group. The page says which day it ends on, since a time
  * has no date.
@@ -21,7 +22,7 @@ export default function TimePickerRange() {
 
 	return (
 		<fieldset
-			class="_width:full _max-width:[28rem] _min-width:[0] _margin:0 _padding:[0] _border-width:[0] _font-size:sm"
+			class="_width:full _max-width:[28rem] _min-width:[0] _margin:0 _padding:[0] _border-width:[0] _font-size:sm _padding-bottom:[18rem]"
 			aria-describedby="shift-note"
 		>
 			<legend class="_padding:[0] _margin-bottom:sm _font-weight:medium">Shift</legend>
