@@ -1,0 +1,25 @@
+- text: Photos
+- button "Choose files Photos": Choose files
+- text: or drop them here
+- list "Files":
+  - listitem:
+    - link "contract.pdf":
+      - /url: "#contract"
+    - text: 120 kB
+    - button "Remove contract.pdf"
+  - listitem:
+    - text: plan.png 4.2 MB
+    - button "Remove plan.png"
+- button "Send"
+- paragraph: Text files only.
+- button "Late"
+- button "Early"
+- button "Step"
+- button "Keep"
+- button "Undo"
+- button "Clear"
+- textbox "Changes"
+- button "Patch"
+- status: contract.pdf,plan.png
+- status
+- status

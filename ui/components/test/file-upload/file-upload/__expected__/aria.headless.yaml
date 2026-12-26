@@ -1,0 +1,19 @@
+- button "Choose file Photos": Choose file
+- text: or drop it here
+- list "Files":
+  - listitem:
+    - text: contract.pdf120 kB
+    - button "Remove contract.pdf"
+- button "Send"
+- paragraph: Text files only.
+- button "Late"
+- button "Early"
+- button "Step"
+- button "Keep"
+- button "Undo"
+- button "Clear"
+- textbox "Changes"
+- button "Patch"
+- status: contract.pdf
+- status
+- status

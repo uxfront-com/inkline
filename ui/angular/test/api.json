@@ -91,6 +91,8 @@
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
+      "IFileUploadBase",
+      "IFileUploadBaseIcon",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -177,6 +179,7 @@
       "ITreeViewBase",
       "ITreeViewBaseIcon",
       "ITreeViewBaseItem",
+      "fileOf",
       "toast"
     ],
     "./styled": [
@@ -258,6 +261,8 @@
       "IField",
       "IFieldDefault",
       "IFieldGroup",
+      "IFileUpload",
+      "IFileUploadIcon",
       "IHamburgerMenu",
       "IInput",
       "IInputActions",
@@ -1877,6 +1882,87 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IFileUpload": {
+      "selectors": [
+        "uf-i-file-upload"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
+      "attributes": true
+    },
+    "IFileUploadBase": {
+      "selectors": [
+        "uf-i-file-upload-base"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
       "attributes": true
     },
     "IHamburgerMenu": {
@@ -4059,6 +4145,16 @@
         "ng-template[ufIFieldDefault]"
       ]
     },
+    "IFileUploadBaseIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadBaseIcon]"
+      ]
+    },
+    "IFileUploadIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadIcon]"
+      ]
+    },
     "IInputActions": {
       "selectors": [
         "ng-template[ufIInputActions]"
@@ -4481,6 +4577,7 @@
     }
   },
   "functions": [
+    "fileOf",
     "toast"
   ]
 }

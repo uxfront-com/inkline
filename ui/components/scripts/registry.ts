@@ -74,11 +74,13 @@ const PARTS: Record<string, Array<string>> = {
  * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too. The
  * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the Color
  * Picker's and the Number Input's fields the Input's.
+ * The File Upload's are for the headless Buttons and Progress in it.
  */
 const RECIPES: Record<string, Array<string>> = {
 	IColorPicker: ["IInput"],
 	ICombobox: ["ISelect"],
 	ICommandPalette: ["IDialog"],
+	IFileUpload: ["IButton", "IProgress"],
 	ITimePicker: ["ISelect", "ICombobox"],
 	INumberInput: ["IInput"],
 	ISidebar: ["IDrawer", "ITooltip"],

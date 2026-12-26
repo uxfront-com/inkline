@@ -77,6 +77,8 @@ export default defineConfig({
 				"ui/components/src/components/date-picker/styled/IDatePicker.uf.tsx",
 				"ui/components/src/components/date-picker/examples/**",
 				"ui/components/test/date-picker/**/*.uf.tsx",
+				"ui/components/src/components/file-upload/examples/**",
+				"ui/components/test/file-upload/**/*.uf.tsx",
 				"ui/components/src/components/time-picker/styled/ITimePicker.uf.tsx",
 				"ui/components/src/components/time-picker/examples/**",
 				"ui/components/test/time-picker/**/*.uf.tsx",
@@ -110,6 +112,7 @@ export default defineConfig({
 			// `onMounted`, since Qwik makes a component's own function async for a listener.
 			files: [
 				"ui/components/src/components/date-picker/headless/IDatePickerBase.uf.tsx",
+				"ui/components/src/components/file-upload/headless/IFileUploadBase.uf.tsx",
 				"ui/components/src/components/time-picker/headless/ITimePickerBase.uf.tsx",
 				"ui/components/src/components/number-input/headless/INumberInputBase.uf.tsx",
 			],
