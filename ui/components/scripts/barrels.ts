@@ -54,6 +54,15 @@ export const TYPES = [
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
 	{ module: "./components/file-upload/types", types: ["FileUploadItem", "FileUploadLabels"] },
 	{
+		module: "./components/navigation-menu/types",
+		types: [
+			"NavigationMenuGroup",
+			"NavigationMenuItem",
+			"NavigationMenuLink",
+			"NavigationMenuSection",
+		],
+	},
+	{
 		module: "./components/sidebar/types",
 		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
 	},

@@ -41,6 +41,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
@@ -112,6 +113,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INavigationMenu",
       "INumberInput",
       "IOtpInput",
       "IPagination",
@@ -1481,6 +1483,45 @@
         "newTabLabel",
         "style",
         "target",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenu": {
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "item",
+        "items",
+        "label",
+        "menuLabel",
+        "open",
+        "size",
+        "style",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "item",
+        "items",
+        "label",
+        "menuLabel",
+        "open",
+        "size",
+        "style",
+        "toggle",
         "variant"
       ],
       "models": [],

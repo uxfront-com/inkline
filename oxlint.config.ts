@@ -39,7 +39,8 @@ export default defineConfig({
 			// parameter (UF3040). These are the files that fill the Field's scoped default slot, the
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Avatar Group's `person` and `popup`, the Select's,
 			// the Combobox's, the Command Palette's, the Tabs', the Table's, the Tree View's and the Sidebar's slots
-			// with props, the Date Picker's `popup`, the Toggle Group's `leading`, the Breadcrumb's `item` and the Carousel's `slide`.
+			// with props, the Date Picker's `popup`, the Toggle Group's `leading`,
+			// the Breadcrumb's and the Navigation Menu's `item`, and the Carousel's `slide`.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
@@ -92,6 +93,9 @@ export default defineConfig({
 				"ui/components/src/components/breadcrumb/styled/IBreadcrumb.uf.tsx",
 				"ui/components/src/components/breadcrumb/examples/**",
 				"ui/components/test/breadcrumb/**/*.uf.tsx",
+				"ui/components/src/components/navigation-menu/styled/INavigationMenu.uf.tsx",
+				"ui/components/src/components/navigation-menu/examples/**",
+				"ui/components/test/navigation-menu/**/*.uf.tsx",
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",
