@@ -4,6 +4,7 @@ import "virtual:styleframe.css";
 import IField from "../../field/styled/IField.uf.tsx";
 import ITimePicker from "../styled/ITimePicker.uf.tsx";
 
+// Room below the last field, so its list opens whole in a docs frame, which is as tall as the example.
 /**
  * A time past the last one people may pick, with its message, a disabled Time Picker, and a read-only one,
  * which people can still focus and copy.
@@ -17,7 +18,7 @@ export default function TimePickerStates() {
 	const opening = ref("09:00");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[18rem]">
 			<IField id="state-invalid" label="Pickup time">
 				{{
 					default: (control) => (
