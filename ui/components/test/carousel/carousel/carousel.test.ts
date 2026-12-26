@@ -608,6 +608,20 @@ describeTargets("carousel/carousel", () => {
 	);
 
 	it(
+		"carousel/focus-in-view: goes on once, and then leaves a list that can't rest at the slide's start",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await ready(three);
+			for (const slide of slides(view)) slide.style.scrollSnapAlign = "center";
+			await pause(RESTED);
+			const scrolls = vi.spyOn(list(view), "scrollTo");
+			inSlide(view, 4).focus({ preventScroll: true });
+			await pause(4 * RESTED);
+			expect(scrolls).toHaveBeenCalledTimes(2);
+		},
+	);
+
+	it(
 		"carousel/never-moves-alone: leaves the list where people wheel it while focus is bringing a slide in",
 		{ requires: ["interactivity"], timeout: 30_000 },
 		async () => {

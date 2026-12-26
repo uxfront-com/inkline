@@ -285,7 +285,6 @@ export function connectCarousel(
 			// They've taken hold of the list, so where a button was taking it no longer counts.
 			goal = undefined;
 			asked = false;
-			focused = false;
 		},
 		{ signal },
 	);
