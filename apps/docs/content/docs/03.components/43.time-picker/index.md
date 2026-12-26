@@ -35,6 +35,7 @@ times:
 | Recipes             | [`useTimePickerRecipe()`](/docs/components/time-picker/recipe), with the Select's and the Combobox's, from `@inkline/theme` |
 | Element             | A text `<input>`, a `<button>` that shows the times, their list and a line that says the time in words                      |
 | Value               | A time of day as `HH:mm`, with no date and no time zone                                                                     |
+| Keyboard            | The arrow keys, `Page Up`, `Page Down`, `Enter`, `Tab` and `Escape`                                                         |
 | Colors and variants | `light`, `dark` and `neutral`, the default, each as `default`, `soft` or `ghost`                                            |
 | Sizes               | `xs`, `sm`, `md`, the default, `lg` and `xl`, the same as the Input's                                                       |
 | States              | Wrong, required, read-only and disabled                                                                                     |
