@@ -1,0 +1,137 @@
+{
+	"name": "@inkline/shared",
+	"version": "0.0.0",
+	"description": "What Inkline's packages share in a page: one live region and one stack of open dialogs.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "ui/shared"
+	},
+	"files": [
+		"config/tsconfig",
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": "./src/index.ts",
+		"./config/*.json": "./config/*.json",
+		"./config/*": "./config/*.ts",
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.mts",
+				"default": "./dist/index.mjs"
+			},
+			"./config/*.json": "./config/*.json",
+			"./config/*": {
+				"types": "./dist/config/*.d.mts",
+				"default": "./dist/config/*.mjs"
+			},
+			"./package.json": "./package.json"
+		},
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@analogjs/vite-plugin-angular": "catalog:",
+		"@angular/build": "catalog:",
+		"@angular/common": "catalog:",
+		"@angular/compiler": "catalog:",
+		"@angular/compiler-cli": "catalog:",
+		"@angular/core": "catalog:",
+		"@qwik.dev/core": "catalog:",
+		"@styleframe/cli": "catalog:",
+		"@styleframe/core": "catalog:",
+		"@styleframe/loader": "catalog:",
+		"@styleframe/plugin": "catalog:",
+		"@styleframe/theme": "catalog:",
+		"@styleframe/transpiler": "catalog:",
+		"@sveltejs/vite-plugin-svelte": "catalog:",
+		"@types/node": "catalog:",
+		"@uxfront/oxlint-config": "catalog:",
+		"@uxfront/typescript-config": "catalog:",
+		"@uxfront/unframework": "catalog:",
+		"@vitejs/plugin-react": "catalog:",
+		"@vitejs/plugin-vue": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"jsdom": "catalog:",
+		"oxlint": "catalog:",
+		"styleframe": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:ts6",
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:",
+		"vitest": "catalog:"
+	},
+	"peerDependencies": {
+		"@analogjs/vite-plugin-angular": "*",
+		"@qwik.dev/core": "*",
+		"@styleframe/theme": "*",
+		"@sveltejs/vite-plugin-svelte": "*",
+		"@uxfront/oxlint-config": "*",
+		"@uxfront/typescript-config": "*",
+		"@uxfront/unframework": "*",
+		"@vitejs/plugin-react": "*",
+		"@vitejs/plugin-vue": "*",
+		"oxlint": "*",
+		"styleframe": "*",
+		"tsdown": "*",
+		"vite": "*",
+		"vite-plugin-solid": "*",
+		"vitest": "*"
+	},
+	"peerDependenciesMeta": {
+		"@analogjs/vite-plugin-angular": {
+			"optional": true
+		},
+		"@qwik.dev/core": {
+			"optional": true
+		},
+		"@styleframe/theme": {
+			"optional": true
+		},
+		"@sveltejs/vite-plugin-svelte": {
+			"optional": true
+		},
+		"@uxfront/oxlint-config": {
+			"optional": true
+		},
+		"@uxfront/typescript-config": {
+			"optional": true
+		},
+		"@uxfront/unframework": {
+			"optional": true
+		},
+		"@vitejs/plugin-react": {
+			"optional": true
+		},
+		"@vitejs/plugin-vue": {
+			"optional": true
+		},
+		"oxlint": {
+			"optional": true
+		},
+		"styleframe": {
+			"optional": true
+		},
+		"tsdown": {
+			"optional": true
+		},
+		"vite": {
+			"optional": true
+		},
+		"vite-plugin-solid": {
+			"optional": true
+		},
+		"vitest": {
+			"optional": true
+		}
+	}
+}

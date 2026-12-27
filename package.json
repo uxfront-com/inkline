@@ -25,6 +25,7 @@
 	},
 	"devDependencies": {
 		"@changesets/cli": "^3.1.0",
+		"@inkline/shared": "workspace:*",
 		"@uxfront/oxfmt-config": "catalog:",
 		"@uxfront/oxlint-config": "catalog:",
 		"@uxfront/typescript-config": "catalog:",

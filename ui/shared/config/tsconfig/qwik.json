@@ -1,0 +1,21 @@
+{
+	"extends": "./base.json",
+	"compilerOptions": {
+		// Unframework's output imports its siblings without a file extension. Under the root's `nodenext`,
+		// TypeScript can't resolve them, and tsdown writes the props they give as `any` (ui/qwik/AGENTS.md).
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
+		"jsxImportSource": "@qwik.dev/core"
+	},
+	"include": [
+		"${configDir}/src",
+		"${configDir}/test",
+		"${configDir}/*.styleframe.ts",
+		"${configDir}/.styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`). It writes the declarations through TypeScript Go,
+		// which builds only files inside a project.
+		"${configDir}/../components/dist/qwik/**/*.ts",
+		"${configDir}/../components/dist/qwik/**/*.tsx"
+	]
+}
