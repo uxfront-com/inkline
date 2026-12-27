@@ -328,11 +328,19 @@ export const useSplitterRecipe = createUseRecipe(
 
 		// Forced colors mode swaps in the system's colors, so what rests on one names its own.
 		selector(`${handle()}::before`, { [FORCED_COLORS]: { borderColor: "CanvasText" } });
-		selector(`${grip()}::before`, { [FORCED_COLORS]: { background: "ButtonText" } });
+		// Hovered and dragged too, since those rules win over the one at rest.
+		for (const state of ["", ":hover", ":active"]) {
+			selector(`${handle()}${state} > [data-slot="grip"]::before`, {
+				[FORCED_COLORS]: { background: "ButtonText" },
+			});
+		}
 		selector(ring, { [FORCED_COLORS]: { outlineColor: "Highlight" } });
 		selector(button(), { [FORCED_COLORS]: { color: "ButtonText" } });
 		selector(`${button()}::before`, {
 			[FORCED_COLORS]: { borderColor: "ButtonBorder", background: "ButtonFace" },
+		});
+		selector(`${button()}:not(${off}):hover::before`, {
+			[FORCED_COLORS]: { background: "ButtonFace" },
 		});
 		selector(`${button()}${off}`, { [FORCED_COLORS]: { color: "GrayText" } });
 		selector(`${button()}${off}::before`, { [FORCED_COLORS]: { borderColor: "GrayText" } });

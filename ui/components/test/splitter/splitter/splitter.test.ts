@@ -9,7 +9,7 @@ import {
 import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
-import { at, drag, press } from "../../slider/pointer";
+import { at, drag, emulate, press } from "../../slider/pointer";
 import {
 	align,
 	along,
@@ -40,6 +40,7 @@ const LAYOUTS = [
 	["side by side", { orientation: "horizontal", dir: "ltr" }],
 	["right to left", { orientation: "horizontal", dir: "rtl" }],
 	["one over the other", { orientation: "vertical", dir: "ltr" }],
+	["one over the other, right to left", { orientation: "vertical", dir: "rtl" }],
 ] as const;
 
 useSplitterPage();
@@ -121,14 +122,16 @@ describeTargets("splitter/splitter", () => {
 				let from = place();
 				await key(`{${on}}`);
 				await expect.poll(place).toBeGreaterThan(from + 5);
-				expect(share(root)).toBe(layout.dir === "rtl" ? 45 : 55);
+				expect(share(root)).toBe(!vertical && layout.dir === "rtl" ? 45 : 55);
 				from = place();
 				await key(`{${back}}`);
 				await expect.poll(place).toBeLessThan(from - 5);
 				expect(share(root)).toBe(50);
 				// The other two raise and lower the size, but one over the other they follow the page's direction.
+				const [more, less] =
+					layout.dir === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
 				const rest = vertical
-					? { ArrowRight: 55, ArrowLeft: 50, PageDown: 70, PageUp: 50 }
+					? { [more]: 55, [less]: 50, PageDown: 70, PageUp: 50 }
 					: { ArrowUp: 55, ArrowDown: 50, PageUp: 70, PageDown: 50 };
 				for (const [name, value] of Object.entries({ ...rest, End: 80, Home: 20 })) {
 					await key(`{${name}}`);
@@ -242,7 +245,8 @@ describeTargets("splitter/splitter", () => {
 	it("splitter/drag: follows a mouse and a finger, in each layout", interactive, async () => {
 		for (const [name, layout] of LAYOUTS) {
 			await open(layout);
-			const sign = layout.dir === "rtl" ? -1 : 1;
+			// Down is down in every language.
+			const sign = layout.orientation === "horizontal" && layout.dir === "rtl" ? -1 : 1;
 			await drag(...along(root, 5 * sign, 12 * sign));
 			await expect.poll(() => share(root), { message: name }).toBeCloseTo(62, 0);
 			expect(seen(root), name).toBe(Math.round(share(root)));
@@ -344,6 +348,35 @@ describeTargets("splitter/splitter", () => {
 			await view.unmount();
 		}
 	});
+
+	it(
+		"splitter/press-steps: each button's arrow points where it moves the handle",
+		interactive,
+		async () => {
+			/** Where the arrow's tip is from the middle of its icon, on the screen. */
+			const points = (name: "decrease" | "increase", side: "x" | "y") => {
+				const icon = part(root, name).querySelector("path") as SVGPathElement;
+				const onScreen = (x: number) => new DOMPoint(x, 12).matrixTransform(icon.getScreenCTM()!);
+				return Math.sign(onScreen(name === "decrease" ? 9 : 15)[side] - onScreen(12)[side]);
+			};
+			for (const [name, layout] of LAYOUTS) {
+				await open(layout);
+				const side = layout.orientation === "vertical" ? "y" : "x";
+				await pressGrip();
+				for (const button of ["increase", "decrease"] as const) {
+					const place = () => part(root, "handle").getBoundingClientRect()[side];
+					const from = place();
+					const way = points(button, side);
+					expect(way, `${name}, ${button}`).not.toBe(0);
+					await click(button);
+					await expect
+						.poll(() => Math.sign(Math.round(place() - from)), { message: `${name}, ${button}` })
+						.toBe(way);
+				}
+				await view.unmount();
+			}
+		},
+	);
 
 	it("splitter/press-steps: shows them for a click with no pointer", interactive, async () => {
 		await open();
@@ -478,6 +511,96 @@ describeTargets("splitter/splitter", () => {
 			await drag(...along(root, -20, -28));
 			await expect.poll(() => share(root)).toBe(20);
 			expect(root.dataset.folded).toBeUndefined();
+		},
+	);
+
+	it(
+		"splitter/folds: folds the end panel half way past its limit, and no sooner",
+		interactive,
+		async () => {
+			await open({ foldable: "end" });
+			await drag(...along(root, 20, 36));
+			await expect.poll(() => share(root)).toBe(80);
+			await settle();
+			expect(root.dataset.folded).toBeUndefined();
+			await drag(...along(root, 5, 12));
+			await expect.poll(() => root.dataset.folded).toBe("end");
+		},
+	);
+
+	it(
+		"splitter/buttons-not-stops: a button that can still fold a panel, or bring it back, is on",
+		interactive,
+		async () => {
+			for (const [foldable, value, folds, opens] of [
+				["start", 20, "decrease", "increase"],
+				["end", 80, "increase", "decrease"],
+			] as const) {
+				await open({ foldable, value });
+				await pressGrip();
+				const off = () => [folds, opens].map((name) => part(root, name).ariaDisabled);
+				expect(off(), foldable).toEqual([null, null]);
+				await click(folds);
+				await expect.poll(() => root.dataset.folded).toBe(foldable);
+				await expect.poll(off, { message: foldable }).toEqual(["true", null]);
+				await click(opens);
+				await expect.poll(() => root.dataset.folded).toBeUndefined();
+				await expect.poll(off, { message: foldable }).toEqual([null, null]);
+				await view.unmount();
+			}
+		},
+	);
+
+	it(
+		"splitter/way-back: Home and End bring a folded panel back, at a limit",
+		interactive,
+		async () => {
+			for (const foldable of ["start", "end"] as const) {
+				for (const [name, limit] of [
+					["Home", 20],
+					["End", 80],
+				] as const) {
+					await open({ foldable, folded: true });
+					inputOf(root).focus();
+					await key(`{${name}}`);
+					await expect.poll(() => root.dataset.folded, { message: name }).toBeUndefined();
+					expect(share(root)).toBe(limit);
+					await view.unmount();
+				}
+			}
+		},
+	);
+
+	it(
+		"splitter/forced-colors: keeps the grip's color while people point at it and drag it",
+		interactive,
+		async () => {
+			await open();
+			await emulate({ name: "forced-colors", value: "active" });
+			try {
+				const system = document.createElement("i");
+				system.style.background = "ButtonText";
+				view.container.append(system);
+				const wanted = getComputedStyle(system).backgroundColor;
+				const bar = () => getComputedStyle(part(root, "grip"), "::before").backgroundColor;
+				expect(bar()).toBe(wanted);
+				const heard: Array<string> = [];
+				const note = (event: Event) => {
+					const { type } = event;
+					const pressed = part(root, "handle").matches(":active");
+					heard.push(`${type}${pressed ? ", pressed" : ""}: ${bar()}`);
+				};
+				await userEvent.hover(part(root, "handle"), { force: true });
+				expect(part(root, "handle").matches(":hover")).toBe(true);
+				expect(bar()).toBe(wanted);
+				part(root, "handle").addEventListener("pointermove", note);
+				await drag(...along(root, 5, 10));
+				expect(new Set(heard)).toContain(`pointermove, pressed: ${wanted}`);
+				expect(heard.every((line) => line.endsWith(wanted))).toBe(true);
+				system.remove();
+			} finally {
+				await emulate();
+			}
 		},
 	);
 

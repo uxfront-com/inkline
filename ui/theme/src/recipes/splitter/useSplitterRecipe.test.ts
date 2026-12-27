@@ -59,10 +59,18 @@ describe("useSplitterRecipe", () => {
 		expect(own).not.toMatch(/transition|animation/);
 	});
 
-	it("splitter/forced-colors: names the system's color for what a background draws", () => {
+	it("splitter/forced-colors: names the system's color for what a background draws, in each state", () => {
 		const handle = '.splitter > [data-slot="panels"] > [data-slot="handle"]';
+		const forced = (selector: string, color: string) =>
+			`\n${selector} {\n\t@media (forced-colors: active) {\n\t\tbackground: ${color};`;
+		for (const state of ["", ":hover", ":active"]) {
+			const bar = `${handle}${state} > [data-slot="grip"]::before`;
+			expect(css).toContain(forced(bar, "ButtonText"));
+			// After the state's own color, or that one would win.
+			expect(css.lastIndexOf(`\n${bar} {`)).toBe(css.indexOf(forced(bar, "ButtonText")));
+		}
 		expect(css).toContain(
-			`\n${handle} > [data-slot="grip"]::before {\n\t@media (forced-colors: active) {\n\t\tbackground: ButtonText;`,
+			forced(`${handle} > button:not([aria-disabled="true"]):hover::before`, "ButtonFace"),
 		);
 	});
 
