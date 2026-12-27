@@ -2,7 +2,7 @@
 
 What Inkline's packages have to agree on. At run time, that's the page's one live region and its one stack of open dialogs. At build time, it's the settings the framework packages build with.
 
-A project can have two sets of components in a page, Inkline's and Inkline Pro's, and each comes in a package of its own. With a copy of the live region in each, screen readers would get two, and a dialog opened from one package wouldn't give focus back to the other.
+A project can have two sets of components in a page, Inkline's and Inkline Pro's, and each comes in its own package. With a copy of the live region in each, screen readers would get two, and a dialog opened from one package wouldn't give focus back to the other.
 
 ## Layout
 
@@ -12,12 +12,12 @@ A project can have two sets of components in a page, Inkline's and Inkline Pro's
 
 ## The page's state
 
-- **All state goes in [`src/page.ts`](./src/page.ts), never in a module's own variables.** A project can install two versions of this package. Each version has modules of its own, and both read the object at `globalThis[Symbol.for("@inkline/shared")]`.
+- **All state goes in [`src/page.ts`](./src/page.ts), never in a module's own variables.** A project can install two versions of this package. Each version loads its own modules, and both read the object at `globalThis[Symbol.for("@inkline/shared")]`.
 - **Call `pageState()` inside a function, never as a module loads.** A server that imports the package then keeps nothing for its next request.
 - **A minor version may add a field and never changes one.** An older copy may have created the object, so read a new field as possibly missing. A change to a field takes a new key and a major version.
 - **A new helper goes here when it holds state and both Inkline and Inkline Pro use it.** One without state stays in `ui/components`, and each package bundles its own copy.
 - **The main entry imports no package.** An app loads it and never needs the tools `config/` does.
-- **A tool `config/` imports goes in `peerDependenciesMeta` alone, as optional, never in `peerDependencies`.** pnpm reads the entry as an optional peer, so the settings load the versions of the repository that uses them. npm reads metadata for every optional peer in `peerDependencies`, and with these 15 listed there an app's install took 19 seconds in place of 1.
+- **A tool `config/` imports goes in `peerDependenciesMeta` alone, as optional, never in `peerDependencies`.** pnpm reads the entry as an optional peer, so the settings load the versions of the repository that uses them. npm ignores it. Listed in `peerDependencies`, the 15 tools took an app's npm install from 1 second to 19, since npm reads the metadata of each one.
 
 The components import both modules through a `.ts` file of their own, [`announcer.ts`](../components/src/announcer/announcer.ts) and [`dialog/modal.ts`](../components/src/components/dialog/modal.ts), since Unframework refuses a package's values in a `.uf.tsx` (`UF1002`).
 
