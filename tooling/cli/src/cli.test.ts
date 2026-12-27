@@ -2,7 +2,7 @@
  * Runs the command as a reader's shell does, in a child process with its input closed, on made-up
  * projects in a temporary folder.
  */
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import {
 	chmodSync,
 	existsSync,
@@ -15,14 +15,26 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
+import type { RequestListener, Server } from "node:http";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const CLI = join(import.meta.dirname, "cli.ts");
-/** A reader's environment. pnpm's `NODE_PATH` would let Node find this workspace's own packages. */
-const ENV = { ...process.env, NODE_PATH: "" };
+/**
+ * A reader's environment. pnpm's `NODE_PATH` would let Node find this workspace's own packages. Port 1
+ * is one `fetch` refuses, so no test asks the real Inkline Pro for a component.
+ */
+const ENV = {
+	...process.env,
+	NODE_PATH: "",
+	INKLINE_PRO_KEY: "",
+	INKLINE_PRO_URL: "http://127.0.0.1:1",
+};
 const VERSION = "0.4.0";
 const RUNTIME = "@styleframe/runtime@^3.2.3";
 const INSTALL_LINE = `"${RUNTIME}"`;
@@ -102,6 +114,25 @@ function inkline(args: Array<string>, cwd = root) {
 		stdio: ["ignore", "pipe", "pipe"],
 	});
 	return { status, stdout, stderr };
+}
+
+/** The same, while this process serves Inkline Pro. It returns what the command printed as one text. */
+async function inklinePro(args: Array<string>, env: Record<string, string> = {}, cwd = root) {
+	const child = spawn(process.execPath, [CLI, ...args], {
+		cwd,
+		env: { ...ENV, ...env },
+		stdio: ["ignore", "pipe", "pipe"],
+	});
+	let output = "";
+	for (const stream of [child.stdout, child.stderr]) {
+		stream.setEncoding("utf8").on("data", (text: string) => {
+			output += text;
+		});
+	}
+	const status = await new Promise<number | null>((resolve) => {
+		child.on("close", resolve);
+	});
+	return { status, output };
 }
 
 /** The project's own files, by path. */
@@ -209,12 +240,32 @@ describe("inkline add", () => {
 
 	it("writes nothing when one of the names is wrong, and lists the ones there are", () => {
 		project();
-		const { status, stderr } = inkline(["add", "button", "buton"]);
+		const { status, stderr } = inkline(["add", "button", "Buton"]);
 		expect(status).toBe(1);
 		expect(stderr).toBe(
-			`inkline: @inkline/vue ${VERSION} has no "buton". It has: button, spinner.\n`,
+			`inkline: @inkline/vue ${VERSION} has no "Buton". It has: button, spinner.\n`,
 		);
 		expect(files()).toEqual({});
+	});
+
+	it("makes no network request for a component the package has", () => {
+		project();
+		const offline = join(root, "offline.mjs");
+		write({
+			"offline.mjs": `
+import dns from "node:dns";
+import net from "node:net";
+const refuse = () => { throw new Error("a network request"); };
+globalThis.fetch = net.Socket.prototype.connect = dns.lookup = refuse;
+`,
+		});
+		const { status, stderr } = spawnSync(
+			process.execPath,
+			["--import", pathToFileURL(offline).href, CLI, "add", "button"],
+			{ cwd: root, env: ENV, encoding: "utf8" },
+		);
+		expect(stderr).toBe("");
+		expect(status).toBe(0);
 	});
 
 	it.each(["../button", "index", "constructor", "Button", ""])("refuses the name %j", (name) => {
@@ -242,6 +293,14 @@ describe("the install line", () => {
 		expect(inkline(["add", "button", "spinner"]).stdout.split("\n")).toContain(
 			`npm install ${INSTALL_LINE} "@scope/motion@^1.0.0"`,
 		);
+	});
+
+	it("comes with no registry setup for a free component", () => {
+		project();
+		const { stdout } = inkline(["add", "button"]);
+		expect(stdout).toContain(`npm install ${INSTALL_LINE}`);
+		expect(stdout).not.toContain("Inkline Pro");
+		expect(stdout).not.toContain("INKLINE_PRO_KEY");
 	});
 
 	it("isn't there when nothing is missing", () => {
@@ -311,6 +370,278 @@ describe("inkline diff", () => {
 		expect(stdout).toContain(`missing    ${join("src/inkline", SPINNER)}`);
 		expect(stdout).toContain("npx inkline add spinner");
 		expect(files()).toEqual({});
+	});
+});
+
+describe("Inkline Pro", () => {
+	/** A key no other text here holds, so a search finds each place it leaks to. */
+	const KEY = "inkline_pro_MARKED-7f3a";
+	const REVOKED = "inkline_pro_REVOKED-7f3a";
+	const TABLE = "components/table/styled/ITable.vue";
+	const PRO_PACKAGE = `@inkline-pro/vue@${VERSION}`;
+	const COPIED_TABLE = {
+		[`src/inkline/${TABLE}`]: "<template>\n\t<table />\n</template>\n",
+		[`src/inkline/${RECIPES}`]: CONTENT[RECIPES],
+	};
+	const table = {
+		...item("table", [TABLE, RECIPES]),
+		dependencies: [PRO_PACKAGE, `@inkline/vue@${VERSION}`],
+	};
+	table.files[0] = { ...table.files[0], content: COPIED_TABLE[`src/inkline/${TABLE}`] };
+
+	/** Each request, as the endpoint got it. */
+	let requests: Array<{ url: string | undefined; authorization: string | undefined }>;
+	let servers: Array<Server>;
+	beforeEach(() => {
+		requests = [];
+		servers = [];
+		project();
+	});
+	afterEach(() => {
+		for (const server of servers) {
+			server.closeAllConnections();
+			server.close();
+		}
+	});
+
+	/** Serves Inkline Pro on a free port, and returns the variable that names it. */
+	async function serve(answer: RequestListener = answerAsPro) {
+		const server = createServer((request, response) => {
+			requests.push({ url: request.url, authorization: request.headers.authorization });
+			answer(request, response);
+		});
+		servers.push(server);
+		await new Promise<void>((resolve) => {
+			server.listen(0, "127.0.0.1", resolve);
+		});
+		return { INKLINE_PRO_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}` };
+	}
+
+	/** The endpoint's own answers, in its order: the name first, then the key. */
+	const answerAsPro: RequestListener = ({ url, headers }, response) => {
+		if (url !== "/r/vue/table.json") {
+			response.writeHead(404).end();
+		} else if (headers.authorization === `Bearer ${REVOKED}`) {
+			response.writeHead(403).end(`{"error":"${headers.authorization}"}`);
+		} else if (headers.authorization === `Bearer ${KEY}`) {
+			response.end(JSON.stringify(table));
+		} else {
+			response.writeHead(401).end(`{"error":"${headers.authorization}"}`);
+		}
+	};
+
+	it("adds a component the package doesn't have, with the key in a header", async () => {
+		const env = { ...(await serve()), INKLINE_PRO_KEY: KEY };
+		const { status, output } = await inklinePro(["add", "table"], env);
+		expect(status).toBe(0);
+		expect(files()).toEqual(COPIED_TABLE);
+		expect(requests).toEqual([{ url: "/r/vue/table.json", authorization: `Bearer ${KEY}` }]);
+		expect(output).not.toContain(KEY);
+	});
+
+	it("adds a free one beside it, and asks only for the Pro one", async () => {
+		const env = { ...(await serve()), INKLINE_PRO_KEY: KEY };
+		expect((await inklinePro(["add", "table", "button", "table"], env)).status).toBe(0);
+		expect(files()).toEqual({ ...COPIED, ...COPIED_TABLE });
+		expect(requests).toHaveLength(1);
+	});
+
+	it("takes a file both carry from the installed package", async () => {
+		const older = { ...table, files: [{ ...table.files[1], content: "older\n" }] };
+		const env = await serve((_request, response) => {
+			response.end(JSON.stringify(older));
+		});
+		expect((await inklinePro(["add", "table", "button"], env)).status).toBe(0);
+		expect(files()).toEqual(COPIED);
+	});
+
+	it("shows how a copy differs from the current item", async () => {
+		const env = { ...(await serve()), INKLINE_PRO_KEY: KEY };
+		await inklinePro(["add", "table"], env);
+		const same = await inklinePro(["diff", "table"], env);
+		expect(same.status).toBe(0);
+		write({ [`src/inkline/${TABLE}`]: "<template>\n\t<table class='mine' />\n</template>\n" });
+		const { status, output } = await inklinePro(["diff", "table"], env);
+		expect(status).toBe(2);
+		expect(output).toContain("(- yours, + Inkline Pro)");
+		expect(output).toContain("    - \t<table class='mine' />\n    + \t<table />\n");
+		const kept = await inklinePro(["add", "table"], env);
+		expect(kept.status).toBe(2);
+		expect(kept.output).toContain("1 file differs from Inkline Pro, and was left alone.");
+		expect(same.output + output + kept.output).not.toContain(KEY);
+	});
+
+	it.each([
+		["no key", "", `needs a license key. Set INKLINE_PRO_KEY`],
+		["a blank key", " \n", `needs a license key. Set INKLINE_PRO_KEY`],
+		["an unknown key", `${KEY}-typo`, "the license key in INKLINE_PRO_KEY isn't valid"],
+		["a revoked key", REVOKED, "the license key in INKLINE_PRO_KEY was revoked"],
+		["a key no header can hold", `${KEY}\n${KEY}`, "INKLINE_PRO_KEY holds a space or another"],
+		["a key with a letter outside ASCII", `${KEY}é`, "INKLINE_PRO_KEY holds a space or another"],
+	])("refuses %s, and writes nothing", async (_name, key, message) => {
+		const env = { ...(await serve()), INKLINE_PRO_KEY: key };
+		for (const command of ["add", "diff"]) {
+			const { status, output } = await inklinePro([command, "button", "table"], env);
+			expect(status).toBe(1);
+			expect(output).toContain(message);
+			expect(output.trimEnd().split("\n")).toHaveLength(1);
+			expect(output).not.toMatch(/MARKED|REVOKED/);
+		}
+		expect(files()).toEqual({});
+	});
+
+	it("reads the key without the spaces around it", async () => {
+		const env = { ...(await serve()), INKLINE_PRO_KEY: ` ${KEY}\n` };
+		expect((await inklinePro(["add", "table"], env)).status).toBe(0);
+	});
+
+	it("names each component neither has, and the free ones, with or without a key", async () => {
+		const url = await serve();
+		for (const key of ["", KEY]) {
+			const env = { ...url, INKLINE_PRO_KEY: key };
+			const { status, output } = await inklinePro(["add", "tabel", "table", "buton"], env);
+			expect(status).toBe(1);
+			expect(output).toBe(
+				`inkline: @inkline/vue ${VERSION} has no "tabel" or "buton", and neither does Inkline Pro. It has: button, spinner.\n`,
+			);
+		}
+		expect(files()).toEqual({});
+	});
+
+	it.each(["index", "../table", "Table", "table.json", "a/b", "%2e", ""])(
+		"never asks for %j, which is no component's name",
+		async (name) => {
+			const { status, output } = await inklinePro(["add", name], await serve());
+			expect(status).toBe(1);
+			expect(output).toContain("It has: button, spinner.");
+			expect(requests).toEqual([]);
+		},
+	);
+
+	it("says when it can't reach the endpoint, and lists the free names", async () => {
+		const env = await serve();
+		servers[0].close();
+		const { status, output } = await inklinePro(["add", "table"], { ...env, INKLINE_PRO_KEY: KEY });
+		expect(status).toBe(1);
+		expect(output).toBe(
+			`inkline: @inkline/vue ${VERSION} has no "table", and Inkline Pro can't be reached at ${env.INKLINE_PRO_URL}: ECONNREFUSED. It has: button, spinner.\n`,
+		);
+		expect(files()).toEqual({});
+	});
+
+	it("stops waiting for an endpoint that never finishes its answer", async () => {
+		const env = await serve((_request, response) => {
+			response.write("{");
+		});
+		const { status, output } = await inklinePro(["add", "table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain("no answer in 10 seconds");
+	}, 20_000);
+
+	it("follows no redirect, which could take the key elsewhere", async () => {
+		const elsewhere = await serve();
+		const env = await serve((_request, response) => {
+			response.writeHead(302, { location: `${elsewhere.INKLINE_PRO_URL}/r/vue/table.json` }).end();
+		});
+		const { status, output } = await inklinePro(["add", "table"], { ...env, INKLINE_PRO_KEY: KEY });
+		expect(status).toBe(1);
+		expect(output).toContain(`answered 302 for "table"`);
+		expect(requests).toHaveLength(1);
+	});
+
+	it("says when the endpoint can't check the key", async () => {
+		const env = await serve((_request, response) => {
+			response.writeHead(503).end();
+		});
+		const { status, output } = await inklinePro(["add", "table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain(`answered 503 for "table". Try again`);
+	});
+
+	it.each([
+		"",
+		"<!doctype html>",
+		"null",
+		"3",
+		"[]",
+		"{}",
+		JSON.stringify({ ...table, name: "calendar" }),
+		JSON.stringify({ ...table, dependencies: [1] }),
+		JSON.stringify({ ...table, files: [] }),
+		JSON.stringify({ ...table, files: [null] }),
+		JSON.stringify({ ...table, files: [{ path: "a", target: "a" }] }),
+	])("refuses an answer that isn't the item: %s", async (body) => {
+		const env = await serve((_request, response) => {
+			response.end(body);
+		});
+		const { status, output } = await inklinePro(["add", "button", "table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain(`isn't the component "table"`);
+		expect(output).not.toContain("    at ");
+		expect(files()).toEqual({});
+	});
+
+	it("refuses an item with a file outside the project", async () => {
+		const outside = { ...table, files: [{ path: "x", target: "../x", content: "x" }] };
+		const env = await serve((_request, response) => {
+			response.end(JSON.stringify(outside));
+		});
+		const { status, output } = await inklinePro(["add", "button", "table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain("is outside the project");
+		expect(files()).toEqual({});
+	});
+
+	it.each([
+		"http://pro.example.com",
+		"http://localhost.example.com",
+		"http://127.0.0.1.example.com",
+		"ftp://localhost",
+		"pro.example.com",
+		`https://${KEY}@pro.example.com`,
+	])("sends nothing to %s", async (url) => {
+		const env = { INKLINE_PRO_URL: url, INKLINE_PRO_KEY: KEY };
+		const { status, output } = await inklinePro(["add", "table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain("INKLINE_PRO_URL isn't an address");
+		expect(output).not.toContain(KEY);
+	});
+
+	it("keeps the path of INKLINE_PRO_URL", async () => {
+		const { INKLINE_PRO_URL } = await serve();
+		await inklinePro(["add", "table"], { INKLINE_PRO_URL: `${INKLINE_PRO_URL}//pro/?a=b` });
+		expect(requests[0]?.url).toBe("//pro/r/vue/table.json");
+	});
+
+	const NPMRC = (host: string) =>
+		`@inkline-pro:registry=http://${host}/npm/\n//${host}/npm/:_authToken=\${INKLINE_PRO_KEY}\n`;
+	const PNPM = (host: string) =>
+		`@inkline-pro:registry=http://${host}/npm/\n\nAnd run this once on each machine:\npnpm config set "//${host}/npm/:_authToken" '\${INKLINE_PRO_KEY}'\n`;
+	const YARN = (host: string) =>
+		`npmScopes:\n  inkline-pro:\n    npmRegistryServer: "http://${host}/npm"\n    npmAlwaysAuth: true\n    npmAuthToken: "\${INKLINE_PRO_KEY}"\n`;
+	it.each([
+		["package-lock.json", "{}", ".npmrc", NPMRC, "npm install"],
+		["bun.lock", "", ".npmrc", NPMRC, "bun add"],
+		["yarn.lock", "# yarn lockfile v1\n", ".npmrc", NPMRC, "yarn add"],
+		["yarn.lock", "__metadata:\n  version: 8\n", ".yarnrc.yml", YARN, "yarn add"],
+		["pnpm-lock.yaml", "", ".npmrc", PNPM, "pnpm add"],
+	])(
+		"prints the registry setup for %s that holds %j",
+		async (lockfile, content, file, setup, add) => {
+			write({ [lockfile]: content, "app/package.json": `{"dependencies":{"@inkline/vue":"*"}}` });
+			const env = { ...(await serve()), INKLINE_PRO_KEY: KEY };
+			const { output } = await inklinePro(["add", "table"], env, join(root, "app"));
+			const expected = `Add this to ${join(root, file)}:\n${setup(new URL(env.INKLINE_PRO_URL).host)}`;
+			expect(output).toContain(expected);
+			expect(output.indexOf(expected)).toBeLessThan(output.indexOf(`\n${add} "${PRO_PACKAGE}"`));
+			expect(output).not.toContain(KEY);
+		},
+	);
+
+	it("prints no registry setup when the project has the Pro package", async () => {
+		project(["@inkline/vue", "@inkline-pro/vue"]);
+		const env = { ...(await serve()), INKLINE_PRO_KEY: KEY };
+		expect((await inklinePro(["add", "table"], env)).output).not.toContain("registry");
 	});
 });
 
