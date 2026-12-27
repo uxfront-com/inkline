@@ -1,0 +1,18 @@
+{
+	"extends": "./base.json",
+	"compilerOptions": {
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js",
+		"types": ["node"]
+	},
+	"include": [
+		"${configDir}/src",
+		"${configDir}/test",
+		"${configDir}/*.styleframe.ts",
+		"${configDir}/.styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`). It writes the declarations through TypeScript Go,
+		// which builds only files inside a project.
+		"${configDir}/../components/dist/solid/**/*.ts",
+		"${configDir}/../components/dist/solid/**/*.tsx"
+	]
+}

@@ -1,16 +1,3 @@
 {
-	"extends": "../../tsconfig.json",
-	"include": [
-		"src",
-		"test",
-		"scripts",
-		"*.styleframe.ts",
-		".styleframe/**/*.d.ts",
-		// The components whose declarations `scripts/declarations.ts` writes.
-		"../components/dist/svelte/**/*.ts",
-		"../components/dist/svelte/**/*.svelte"
-	],
-	"compilerOptions": {
-		"types": ["node"]
-	}
+	"extends": "@inkline/shared/config/tsconfig/svelte.json"
 }

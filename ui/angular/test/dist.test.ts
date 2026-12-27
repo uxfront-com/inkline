@@ -1,5 +1,5 @@
 import "@angular/compiler";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -30,6 +30,7 @@ interface ComponentDef {
 
 const report: ApiReport = JSON.parse(readFileSync(new URL("api.json", import.meta.url), "utf8"));
 
+const DIST = new URL("../dist/fesm2022/", import.meta.url);
 const bundles: Record<string, string> = {
 	".": "../dist/fesm2022/index.mjs",
 	"./styled": "../dist/fesm2022/styled.mjs",
@@ -48,6 +49,14 @@ for (const [entry, names] of Object.entries(report.entries)) {
 		const components = names.filter(
 			(name) => !directives.includes(name) && !functions.includes(name),
 		);
+
+		// Partial mode, as Angular libraries ship: the app's own compiler links each declaration. A full
+		// compile works only with the Angular version this package was built with.
+		it("is compiled in partial mode", () => {
+			const files = readdirSync(DIST).map((file) => readFileSync(new URL(file, DIST), "utf8"));
+			expect(files.join("")).toContain("ɵɵngDeclareComponent");
+			expect(files.join("")).not.toContain("ɵɵdefineComponent");
+		});
 
 		it.each(functions)("exports the function %s", (name) => {
 			expect(typeof module[name]).toBe("function");

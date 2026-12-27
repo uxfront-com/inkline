@@ -1,0 +1,18 @@
+{
+	"extends": "./base.json",
+	"include": [
+		"${configDir}/src",
+		"${configDir}/test",
+		"${configDir}/*.styleframe.ts",
+		"${configDir}/.styleframe/**/*.d.ts",
+		// tsdown's two entries (`tsdown.config.ts`), whose declarations vue-tsc writes.
+		"${configDir}/../components/dist/vue/**/*.ts",
+		"${configDir}/../components/dist/vue/**/*.vue"
+	],
+	"compilerOptions": {
+		"paths": {
+			"virtual:styleframe": ["${configDir}/.styleframe/styleframe.d.ts"]
+		},
+		"types": ["node"]
+	}
+}

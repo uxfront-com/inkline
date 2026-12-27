@@ -1,13 +1,14 @@
 /**
  * `pnpm run test:registry [framework...]`: adds the Button's registry item to each framework's
  * starter app, with `inkline add` and with shadcn's command, the two ways a reader does, and checks
- * that it works there. Run `pnpm run build` first. With no framework named, it checks all seven. Each
- * app goes through these steps:
+ * that it works there. Run `pnpm run build` first. With no framework named, it checks all seven. First,
+ * it loads two copies of the packed `@inkline/shared` in one page, which have to share its live region
+ * and its dialogs (`copies.ts`). Then each app goes through these steps:
  *
  * 1. **Set up.** The framework's starter, at a pinned version, is scaffolded outside the workspace
  *    and gets Styleframe (`apps.ts`). pnpm installs it with the workspace's supply-chain guard, and
- *    takes `@inkline/<framework>` and `@inkline/theme` from a local registry of the packed packages
- *    (`npm.ts`).
+ *    takes `@inkline/<framework>`, `@inkline/shared` and `@inkline/theme` from a local registry of the
+ *    packed packages (`npm.ts`).
  * 2. **Add with `inkline`.** The packed command writes the Button's item from the installed package.
  *    Every file lands where the item says, byte for byte, and no other file changes. `inkline diff`
  *    then finds no difference, and the install line the command printed runs as it is.
@@ -58,6 +59,7 @@ import type { App } from "./apps.ts";
 import { APP_DIR, APPS, RECIPE_FILE } from "./apps.ts";
 import type { RegistryItem } from "./command.ts";
 import { addButton, describe, packCommand } from "./command.ts";
+import { copiesProblems } from "./copies.ts";
 import { formServer, uploadPages, useUploads } from "./file-upload.ts";
 import type { PackedPackage } from "./npm.ts";
 import { listen, pack, startRegistry } from "./npm.ts";
@@ -92,6 +94,7 @@ const SERVER_PAGE = "server.html";
 const CONTENT_TYPES: Record<string, string> = {
 	".html": "text/html",
 	".js": "text/javascript",
+	".mjs": "text/javascript",
 	".css": "text/css",
 	".svg": "image/svg+xml",
 	".json": "application/json",
@@ -116,11 +119,12 @@ const starters = (requested.length > 0 ? requested : Object.keys(APPS)).map((fra
 const work = mkdtempSync(join(tmpdir(), "inkline-registry-check-"));
 const inkline = await packCommand(work);
 const theme = await pack("ui/theme", work);
+const shared = await pack("ui/shared", work);
 const packages: Array<PackedPackage> = [];
 for (const { framework } of starters) {
 	packages.push(await pack(`ui/${framework}`, work));
 }
-const registry = await startRegistry([theme, ...packages]);
+const registry = await startRegistry([theme, shared, ...packages]);
 /** The version of each packed package, by its name. */
 const packedVersions = Object.fromEntries(
 	[theme, ...packages].map(({ manifest }) => [manifest.name, manifest.version]),
@@ -131,6 +135,12 @@ const itemsUrl = await listen(items);
 const browser = await chromium.launch();
 const failures: Array<string> = [];
 try {
+	const copies = join(work, "copies");
+	mkdirSync(copies);
+	report(
+		"two copies of @inkline/shared",
+		await copiesProblems(browser, shared, copies, serveFiles),
+	);
 	const defaultBackground = await browserDefault(browser);
 	for (const { framework, app } of starters) {
 		const problems: Array<string> = [];
@@ -139,11 +149,7 @@ try {
 		} catch (error) {
 			problems.push((error as Error).message);
 		}
-		console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${framework}`);
-		for (const problem of problems) {
-			console.log(`  - ${problem}`);
-		}
-		failures.push(...problems);
+		report(framework, problems);
 	}
 } finally {
 	await browser.close();
@@ -158,6 +164,15 @@ try {
 if (failures.length > 0) {
 	console.error(`\n${failures.length} problem(s) in the starter apps`);
 	process.exit(1);
+}
+
+/** Prints how one part of the check went, and keeps its problems for the end. */
+function report(name: string, problems: Array<string>): void {
+	console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${name}`);
+	for (const problem of problems) {
+		console.log(`  - ${problem}`);
+	}
+	failures.push(...problems);
 }
 
 async function checkApp(

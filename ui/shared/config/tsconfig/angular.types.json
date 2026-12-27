@@ -1,0 +1,23 @@
+{
+	"extends": "./angular.lib.json",
+	// The declarations of the package's two entries, which `ngc` writes in partial mode, so each class
+	// carries the `ɵɵComponentDeclaration` an app's compiler reads.
+	"files": [
+		"${configDir}/../components/dist/angular/index.ts",
+		"${configDir}/../components/dist/angular/styled.ts"
+	],
+	"include": ["${configDir}/.styleframe/**/*.d.ts"],
+	"compilerOptions": {
+		// `ngc` refuses `emitDeclarationOnly`, so it writes everything here, and
+		// `scripts/declarations.ts` keeps only the declarations.
+		"declaration": true,
+		"rootDir": "${configDir}/../components/dist/angular",
+		"outDir": "${configDir}/dist/.ngc",
+		// The root's `allowImportingTsExtensions` needs it to emit.
+		"rewriteRelativeImportExtensions": true,
+		// tsdown bundles the declarations, and inlines the recipe types a styled class names.
+		"paths": {
+			"virtual:styleframe": ["${configDir}/.styleframe/styleframe.d.ts"]
+		}
+	}
+}

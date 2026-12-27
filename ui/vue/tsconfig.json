@@ -1,18 +1,3 @@
 {
-	"extends": "../../tsconfig.json",
-	"include": [
-		"src",
-		"test",
-		"*.styleframe.ts",
-		".styleframe/**/*.d.ts",
-		// tsdown's two entries (`tsdown.config.ts`), whose declarations vue-tsc writes.
-		"../components/dist/vue/**/*.ts",
-		"../components/dist/vue/**/*.vue"
-	],
-	"compilerOptions": {
-		"paths": {
-			"virtual:styleframe": ["./.styleframe/styleframe.d.ts"]
-		},
-		"types": ["node"]
-	}
+	"extends": "@inkline/shared/config/tsconfig/vue.json"
 }

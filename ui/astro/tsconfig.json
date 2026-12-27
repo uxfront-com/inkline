@@ -1,5 +1,5 @@
 {
-	"extends": "../../tsconfig.json",
+	"extends": "@inkline/shared/config/tsconfig/astro.json",
 	"include": [
 		"src",
 		"test",
@@ -18,8 +18,5 @@
 		"../components/dist/astro/components/splitter/types.ts",
 		"../components/dist/astro/components/stepper/types.ts",
 		"../components/dist/astro/components/time-picker/types.ts"
-	],
-	"compilerOptions": {
-		"types": ["node"]
-	}
+	]
 }
