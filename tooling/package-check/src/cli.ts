@@ -8,7 +8,8 @@
  *    lists under `functions`, like `toast`, and none for `./styled` is. Under every condition
  *    set in `exports.ts`, `.`'s import graph reaches no stylesheet, no `virtual:` module and no
  *    `@styleframe/*` package, and only bare imports the manifest lists. No declaration file names a
- *    `virtual:` module or a path outside the package. Where the framework's runtime has a server and
+ *    `virtual:` module or a path outside the package, or holds `Omit<any`, which means the build lost
+ *    some of a component's props (`declarations.ts`). Where the framework's runtime has a server and
  *    a client build, each entry resolves to the runtime's side under every condition set. Where the
  *    package exports `toast()`, `.` and `./styled` reach one copy of its store (`store.ts`).
  * 2. **Types.** The tarball and its peers, at the `catalog:` versions, go into a fresh project
@@ -37,6 +38,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 
+import { lostPropsProblems } from "./declarations.ts";
 import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
 import type { Renders } from "./fixtures.ts";
@@ -192,7 +194,7 @@ function checkManifest(report: ApiReport, manifest: Manifest, extracted: string)
 	for (const problem of baseGraphProblems([...starts], extracted, listed, serverOnly)) {
 		problems.push(`".": ${problem}`);
 	}
-	problems.push(...declarationProblems(extracted));
+	problems.push(...declarationProblems(extracted, manifest));
 	return problems;
 }
 
@@ -243,8 +245,8 @@ function baseGraphProblems(
 	return [...problems];
 }
 
-/** Declaration files that name a `virtual:` module or a path outside the package. */
-function declarationProblems(root: string): Array<string> {
+/** Declaration files that name a `virtual:` module or a path outside the package, or lost props. */
+function declarationProblems(root: string, manifest: Manifest): Array<string> {
 	const problems: Array<string> = [];
 	const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) =>
 		/\.d\.m?ts$/.test(file),
@@ -252,9 +254,11 @@ function declarationProblems(root: string): Array<string> {
 	if (files.length === 0) {
 		problems.push("the tarball holds no declaration file");
 	}
+	const sources = new Map<string, string>();
 	for (const file of files) {
 		const path = join(root, file);
 		const source = readFileSync(path, "utf8");
+		sources.set(file, source);
 		const imports = [
 			...source.matchAll(SPECIFIER),
 			...source.matchAll(/\bimport\(\s*["']([^"']+)["']/g),
@@ -270,6 +274,11 @@ function declarationProblems(root: string): Array<string> {
 			}
 		}
 	}
+	const entries = ENTRIES.flatMap((entry) => {
+		const target = resolveExport(manifest.exports, entry, ["types"]);
+		return target ? [join(target)] : [];
+	});
+	problems.push(...lostPropsProblems(sources, entries));
 	return problems;
 }
 
