@@ -66,6 +66,7 @@ export const TYPES = [
 		module: "./components/sidebar/types",
 		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
 	},
+	{ module: "./components/splitter/types", types: ["SplitterLabels"] },
 	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
 	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
 ];

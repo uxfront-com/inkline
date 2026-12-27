@@ -43,6 +43,7 @@ export * from "./sidebar";
 export * from "./skeleton";
 export * from "./slider";
 export * from "./spinner";
+export * from "./splitter";
 export * from "./stepper";
 export * from "./switch";
 export * from "./table";

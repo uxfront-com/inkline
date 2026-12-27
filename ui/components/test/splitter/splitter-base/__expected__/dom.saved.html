@@ -1,0 +1,23 @@
+<div>
+  <div class="splitter" data-orientation="horizontal" style="--splitter--end: 65; --splitter--start: 35;">
+    <div data-slot="panels">
+      <div data-slot="start">
+        <a href="#menu">
+          "Menu"
+        </a>
+      </div>
+      <div data-slot="handle">
+        <input aria-label="File list width" aria-orientation="horizontal" aria-valuetext="35%" data-slot="control" max="80" min="20" step="1" type="range" uf:value="35">
+        <span aria-hidden="true" data-slot="grip"></span>
+      </div>
+      <div data-slot="end">
+        <p>
+          "Text"
+        </p>
+      </div>
+    </div>
+  </div>
+  <p id="hint">
+    "Drag to resize"
+  </p>
+</div>

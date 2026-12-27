@@ -1,0 +1,5 @@
+- link "Menu":
+  - /url: "#menu"
+- slider "File list width": "35"
+- paragraph: Text
+- paragraph: Drag to resize

@@ -1,0 +1,5 @@
+- link "Speisekarte":
+  - /url: "#menu"
+- slider "Breite der Liste": "50"
+- paragraph: Text
+- paragraph: Drag to resize

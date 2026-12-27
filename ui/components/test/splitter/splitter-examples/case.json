@@ -1,0 +1,4 @@
+{
+	"description": "The Splitter's examples: two languages on one page, one Splitter inside another, a list that folds from the app's own button, and a size to save.",
+	"main": "../../../src/components/splitter/examples/SplitterLanguages.example.uf.tsx"
+}
