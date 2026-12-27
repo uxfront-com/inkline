@@ -12,8 +12,8 @@ one keeps what people typed, and they can go read another tab halfway through it
 back. It's written once and compiled to all seven frameworks, with the same props in each.
 
 Links to other pages aren't tabs, even when they're drawn like them. Put those in a
-`<nav>`, with `aria-current="page"` on the current one, and style them with the
-[Nav recipe](/docs/recipes/nav).
+[Navigation Menu](/docs/components/navigation-menu), which marks the current page for
+everyone.
 
 The Tabs comes in three pieces, and each one has a page in this section. The headless Tabs
 is its behavior, the Tabs recipe is its look and the styled Tabs is the two together. This
