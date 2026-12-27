@@ -109,7 +109,7 @@ The rest of `ci.yml` is parallel jobs:
 - `build`, `build-website`, `lint` and `test`.
 - `api-report`: the components' `api:check`, once per run.
 - `package-checks`: `pnpm run test:packages`, every framework package packed and checked in a fresh project.
-- `registry-checks`: `pnpm run test:registry`, the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there, and the File Upload used in Qwik's. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/`.
+- `registry-checks`: `pnpm run test:registry`, two copies of `@inkline/shared` loaded in one page, then the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there, and the File Upload used in Qwik's. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/`.
 - `command-windows`: `inkline add button` and `inkline diff button` on Windows, from the command's source.
 - `typecheck`.
 - `component-tests`: the components' `test:targets`, every case on every target, split over three shards that run side by side. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes`.

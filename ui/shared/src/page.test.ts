@@ -10,6 +10,8 @@ async function copy() {
 }
 
 const regions = () => document.querySelectorAll("[data-inkline-announcer]");
+/** The messages in the region, in order. */
+const said = () => [...(regions()[0]?.children ?? [])].map((node) => node.textContent);
 /** A component's element, in the page. */
 function button(): HTMLElement {
 	const element = document.createElement("button");
@@ -50,10 +52,19 @@ describe("the page's state", () => {
 		free.announce(button(), "Saved");
 		pro.announce(button(), "3 results");
 		vi.advanceTimersByTime(200);
-		expect([...(regions()[0]?.children ?? [])].map((node) => node.textContent)).toEqual([
-			"Saved",
-			"3 results",
-		]);
+		expect(said()).toEqual(["Saved", "3 results"]);
+	});
+
+	it("makes a copy wait for a region another one has just placed", async () => {
+		vi.useFakeTimers();
+		const [free, pro] = [await copy(), await copy()];
+		// Past the wait that a page which has just loaded would have anyway.
+		vi.advanceTimersByTime(5000);
+		free.prepareAnnouncer(button());
+		pro.announce(button(), "3 results");
+		expect(said()).toEqual([]);
+		vi.advanceTimersByTime(200);
+		expect(said()).toEqual(["3 results"]);
 	});
 
 	it("drops a message whose component left before the region settled", async () => {
@@ -63,8 +74,8 @@ describe("the page's state", () => {
 		shared.announce(element, "Saved");
 		shared.releaseAnnouncer(element);
 		vi.advanceTimersByTime(200);
-		shared.prepareAnnouncer(element);
+		shared.announce(element, "3 results");
 		vi.advanceTimersByTime(200);
-		expect(regions()[0]?.textContent).toBe("");
+		expect(said()).toEqual(["3 results"]);
 	});
 });
