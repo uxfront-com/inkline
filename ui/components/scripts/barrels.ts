@@ -11,7 +11,7 @@
  * The base entry also exports the functions a family keeps outside its components, like `toast()`
  * and `fileOf()`, with their types, on every target that runs code in the page. Astro runs none, so it has none of
  * them. The types an app writes its data in, like the Command Palette's `Command`, are there on every
- * target.
+ * target. Each family lists its own in its `family.ts`.
  *
  * `pnpm --filter @inkline/components build` runs it after `unframework build`.
  */
@@ -19,64 +19,37 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import config from "../unframework.config.ts";
+import { readFamilies } from "./families.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
-/** The functions the base entry exports beside the components, with their types, by module. */
-export const FUNCTIONS: Array<{ module: string; values: Array<string>; types: Array<string> }> = [
-	{
-		module: "./components/toast/toast",
-		values: ["toast"],
-		types: ["ToastAction", "ToastHandle", "ToastOptions", "ToastType"],
-	},
-	{ module: "./components/file-upload/files", values: ["fileOf"], types: [] },
-];
+const FAMILIES = await readFamilies();
+
+/** The components that only another component of their family renders, so neither entry exports them. */
+const INTERNAL = FAMILIES.flatMap(({ internal = [] }) => internal);
 
 /** The line that exports the types of a module. */
 const typesLine = (module: string, types: Array<string>) =>
 	`export type { ${types.join(", ")} } from "${module}";\n`;
 
-/** The lines that export `FUNCTIONS` from a target's base entry, or none on a target with no client. */
+/** The lines that export the families' functions from a target's base entry, or none on a target with no client. */
 export function functionExports(target: string): string {
 	if (target === "astro") {
 		return "";
 	}
-	return FUNCTIONS.map(
-		({ module, values, types }) =>
-			`export { ${values.join(", ")} } from "${module}";\n${types.length > 0 ? typesLine(module, types) : ""}`,
+	return FAMILIES.flatMap(({ name, functions = [] }) =>
+		functions.map(({ module, values, types }) => {
+			const path = `./components/${name}/${module}`;
+			return `export { ${values.join(", ")} } from "${path}";\n${types.length > 0 ? typesLine(path, types) : ""}`;
+		}),
 	).join("");
 }
 
-/** The types of data the base entry exports, by module. */
-export const TYPES = [
-	{ module: "./components/breadcrumb/types", types: ["BreadcrumbItem"] },
-	{ module: "./components/carousel/types", types: ["CarouselLabels", "CarouselSlide"] },
-	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
-	{ module: "./components/file-upload/types", types: ["FileUploadItem", "FileUploadLabels"] },
-	{
-		module: "./components/navigation-menu/types",
-		types: [
-			"NavigationMenuGroup",
-			"NavigationMenuItem",
-			"NavigationMenuLink",
-			"NavigationMenuSection",
-		],
-	},
-	{
-		module: "./components/sidebar/types",
-		types: ["SidebarItem", "SidebarLink", "SidebarGroup", "SidebarSection"],
-	},
-	{ module: "./components/splitter/types", types: ["SplitterLabels"] },
-	{ module: "./components/stepper/types", types: ["StepperLabels", "StepperStep"] },
-	{ module: "./components/time-picker/types", types: ["UnavailableTimes"] },
-];
-
-/** The components that only another component of their family renders, so neither entry exports them. */
-const INTERNAL = ["ISidebarPanelBase"];
-
-/** The lines that export `TYPES` from the base entry. */
+/** The lines that export the families' types of data from the base entry. */
 export function typeExports(): string {
-	return TYPES.map(({ module, types }) => typesLine(module, types)).join("");
+	return FAMILIES.map(({ name, types }) =>
+		types ? typesLine(`./components/${name}/types`, types) : "",
+	).join("");
 }
 
 /** The two entries of one target's barrel. Throws on a line that is in neither. */

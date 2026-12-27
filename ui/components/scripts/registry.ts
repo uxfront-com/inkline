@@ -18,6 +18,7 @@ import ts from "@typescript/typescript6";
 import { parse } from "yaml";
 
 import { barrelSources, componentScript, FRAMEWORKS, resolveEmitted } from "./api-report.ts";
+import { readFamilies } from "./families.ts";
 import { ROOT } from "./recipes.ts";
 
 /** Where the items go, in a folder for each framework. */
@@ -51,40 +52,11 @@ export interface RegistryItem {
 	};
 }
 
-/**
- * The parts that go with a component, which it doesn't import. People compose a menu from its items,
- * so `inkline add dropdown-menu` copies them too. A Context Menu holds the same items.
- */
-const MENU_PARTS = [
-	"IDropdownMenuItem",
-	"IDropdownMenuCheckboxItem",
-	"IDropdownMenuRadioGroup",
-	"IDropdownMenuRadioItem",
-	"IDropdownMenuGroup",
-	"IDropdownMenuSeparator",
-];
-const PARTS: Record<string, Array<string>> = {
-	IAccordion: ["IAccordionItem"],
-	IContextMenu: MENU_PARTS,
-	IDropdownMenu: MENU_PARTS,
-};
-
-/**
- * The styled components whose recipe a component wears without rendering them. The Combobox's root
- * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too. The
- * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the Color
- * Picker's and the Number Input's fields the Input's.
- * The File Upload's are for the headless Buttons and Progress in it.
- */
-const RECIPES: Record<string, Array<string>> = {
-	IColorPicker: ["IInput"],
-	ICombobox: ["ISelect"],
-	ICommandPalette: ["IDialog"],
-	IFileUpload: ["IButton", "IProgress"],
-	ITimePicker: ["ISelect", "ICombobox"],
-	INumberInput: ["IInput"],
-	ISidebar: ["IDrawer", "ITooltip"],
-};
+const FAMILIES = await readFamilies();
+/** The parts that go with each component, which it doesn't import. */
+const PARTS = Object.fromEntries(FAMILIES.flatMap(({ parts = {} }) => Object.entries(parts)));
+/** The styled components whose recipe each component wears without rendering them. */
+const RECIPES = Object.fromEntries(FAMILIES.flatMap(({ recipes = {} }) => Object.entries(recipes)));
 
 /** The items of one target's build, in name order. */
 export function buildItems(buildDir: string, dependencies: Array<string>): Array<RegistryItem> {
@@ -93,7 +65,7 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 		[...barrelSources(buildDir, ["index.ts"])].map(([name, { file }]) => [file, name]),
 	);
 	const fileOf = new Map([...styled].map(([file, name]) => [name, file]));
-	/** The file of a component that `component` names in a table above. */
+	/** The file of a component that `component` names in its `family.ts`. */
 	const named = (component: string, name: string) => {
 		const path = fileOf.get(name);
 		if (!path) {

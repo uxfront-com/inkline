@@ -83,11 +83,16 @@ export function findLibrary(project: Project, requested?: string): string {
 
 /** A command the reader can paste. The quotes keep a shell from reading the `^` of a range. */
 export function installLine(project: Project, packages: Array<string>): string {
-	const lockfile = foldersUp(project.dir)
-		.flatMap((dir) => Object.keys(ADD_COMMANDS).map((name) => join(dir, name)))
-		.find((file) => fs.existsSync(file));
+	const lockfile = findLockfile(project);
 	const command = lockfile ? ADD_COMMANDS[basename(lockfile)] : DEFAULT_ADD_COMMAND;
 	return `${command} ${packages.map((name) => `"${name}"`).join(" ")}`;
+}
+
+/** The nearest lockfile, which says what package manager the project uses. */
+export function findLockfile(project: Project): string | undefined {
+	return foldersUp(project.dir)
+		.flatMap((dir) => Object.keys(ADD_COMMANDS).map((name) => join(dir, name)))
+		.find((file) => fs.existsSync(file));
 }
 
 /** The nearest file with this name, in a folder or above it. */

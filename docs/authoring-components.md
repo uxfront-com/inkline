@@ -10,6 +10,7 @@ You'll see where the files live, how a component is put together and how to test
 ui/components/
 ├── src/components/<name>/
 │   ├── types.ts                           ← the family's props types
+│   ├── family.ts                          ← only where needed: what the build scripts can't read from its components
 │   ├── headless/I<Name>Base.uf.tsx        ← behaviour, with no styling
 │   ├── styled/I<Name>.uf.tsx              ← composes the headless parts, with the recipes
 │   ├── styled/I<Name>.styleframe.ts       ← registers the family's Styleframe recipes
