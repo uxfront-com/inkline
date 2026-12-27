@@ -28,6 +28,8 @@ Peer dependency: `react` 19.2 or newer.
 
 ## Build
 
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/react.ts), [`tsdown`](../shared/config/tsdown/react.ts) and [`tsconfig`](../shared/config/tsconfig/react.json). This package's `vite.config.ts`, `tsdown.config.ts` and `tsconfig.json` load them, so change a setting there.
+
 `vite build && tsdown`. Build `@inkline/components` first. `vite build` writes `index.js`, `styled.js` and `index.css` to `dist/`, and tsdown writes their declarations beside them, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)).
 
 Last, the build copies the React registry items from `ui/components/dist/registry/react/` to `dist/registry/`, and [docs/architecture.md](../../docs/architecture.md), "High-level flow", says what each one holds and where its files land in the project you add it to.

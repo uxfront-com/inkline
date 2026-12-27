@@ -77,6 +77,12 @@ npm trust list @inkline/<name>  # check it
 
 Keep in mind that npm expires a new trusted publisher that hasn't published within two days. So add it when the release is ready to merge, not weeks before. The first changeset then takes the package past `0.0.0`, and CI publishes it from there.
 
+`@inkline/shared` still needs both steps. Every framework package depends on it, so do them before the first release that includes it. Without them, the framework packages would publish with a dependency nobody can install.
+
+### The version of `@inkline/shared`
+
+It starts at 1.0.0, with a `major` changeset, and the framework packages depend on it with a caret range. On `0.x`, a caret range stops at the next minor, so two packages released a minor apart would each bring a copy of their own. Its `./config/*` subpaths are for Inkline's own repositories and can change in any version, so a change there is a `patch`.
+
 ### The first release of `inkline`
 
 The name `inkline` already exists on npm. It holds the command for the Vue-only Inkline, up to 2.6.1, so it needs no placeholder. The manifest in `tooling/cli` starts at that version, and its first changeset, a `major`, takes it to 3.0.0. Nothing publishes before the versions PR merges, since npm already has 2.6.1.

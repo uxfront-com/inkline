@@ -71,6 +71,8 @@ const INSTALLS: Record<string, Install> = {
 				enableGlobalCache: false,
 				npmScopes: { inkline: { npmRegistryServer: registry.url } },
 				unsafeHttpWhitelist: ["127.0.0.1"],
+				// As in the pnpm monorepo: what the workspace just packed is minutes old.
+				npmPreapprovedPackages: ["@inkline/*"],
 			}),
 		},
 		installed: ".pnp.cjs",

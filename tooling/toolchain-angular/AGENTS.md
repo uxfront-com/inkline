@@ -4,7 +4,7 @@ A private package that holds Angular's compiler stack on TypeScript 6, apart fro
 
 ## Why it exists
 
-`unframework test`, `visual` and `preview` compile the components' Angular output with Angular's compiler and `@analogjs/vite-plugin-angular`, whose emitter needs TypeScript 6's classic API. [`ui/components/unframework.config.ts`](../../ui/components/unframework.config.ts) points Unframework at this directory (`package.resolveFrom.angular`), so the tools resolve the Angular stack, and TypeScript 6, from here. Unframework's own `tests/toolchains/angular` works the same way.
+`unframework test`, `visual` and `preview` compile the components' Angular output with Angular's compiler and `@analogjs/vite-plugin-angular`, whose emitter needs TypeScript 6's classic API. [`ui/shared/config/unframework.ts`](../../ui/shared/config/unframework.ts) points Unframework at this directory (`package.resolveFrom.angular`), so the tools resolve the Angular stack, and TypeScript 6, from here. Unframework's own `tests/toolchains/angular` works the same way.
 
 ## What it holds
 

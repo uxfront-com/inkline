@@ -70,23 +70,6 @@
 		"vite-plugin-solid": "catalog:",
 		"vitest": "catalog:"
 	},
-	"peerDependencies": {
-		"@analogjs/vite-plugin-angular": "*",
-		"@qwik.dev/core": "*",
-		"@styleframe/theme": "*",
-		"@sveltejs/vite-plugin-svelte": "*",
-		"@uxfront/oxlint-config": "*",
-		"@uxfront/typescript-config": "*",
-		"@uxfront/unframework": "*",
-		"@vitejs/plugin-react": "*",
-		"@vitejs/plugin-vue": "*",
-		"oxlint": "*",
-		"styleframe": "*",
-		"tsdown": "*",
-		"vite": "*",
-		"vite-plugin-solid": "*",
-		"vitest": "*"
-	},
 	"peerDependenciesMeta": {
 		"@analogjs/vite-plugin-angular": {
 			"optional": true
