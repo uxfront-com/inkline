@@ -295,6 +295,14 @@ describe("the install line", () => {
 		);
 	});
 
+	it("comes with no registry setup for a free component", () => {
+		project();
+		const { stdout } = inkline(["add", "button"]);
+		expect(stdout).toContain(`npm install ${INSTALL_LINE}`);
+		expect(stdout).not.toContain("Inkline Pro");
+		expect(stdout).not.toContain("INKLINE_PRO_KEY");
+	});
+
 	it("isn't there when nothing is missing", () => {
 		project(["@inkline/vue", "@inkline/theme", "@styleframe/runtime"]);
 		expect(inkline(["add", "button"]).stdout).not.toContain("install");

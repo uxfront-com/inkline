@@ -132,8 +132,6 @@ function endpoint(): URL {
 		);
 	}
 	url.pathname = `${url.pathname.replace(/\/+$/, "")}/`;
-	url.search = "";
-	url.hash = "";
 	return url;
 }
 
