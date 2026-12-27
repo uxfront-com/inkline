@@ -1,10 +1,3 @@
 {
-	"extends": "@uxfront/typescript-config/tsconfig.json",
-	"compilerOptions": {
-		"strict": true,
-		"module": "nodenext",
-		"moduleResolution": "nodenext",
-		"allowImportingTsExtensions": true
-	},
-	"include": ["${configDir}/**/*"]
+	"extends": "@inkline/shared/config/tsconfig/base.json"
 }

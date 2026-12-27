@@ -28,6 +28,8 @@ Peer dependency: `solid-js` 1 or newer.
 
 ## Build
 
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/solid.ts), [`tsdown`](../shared/config/tsdown/solid.ts) and [`tsconfig`](../shared/config/tsconfig/solid.json). This package's `vite.config.ts`, `tsdown.config.ts` and `tsconfig.json` load them, so change a setting there.
+
 `vite build && vite build --mode server && tsdown`. Build `@inkline/components` first. Each entry ships twice, and both builds are hydratable:
 
 1. `vite build` compiles the components for the browser, to `index.js`, `styled.js` and `index.css`.

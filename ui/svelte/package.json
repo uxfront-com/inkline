@@ -37,6 +37,7 @@
 	},
 	"dependencies": {
 		"@floating-ui/dom": "catalog:",
+		"@inkline/shared": "workspace:^",
 		"@styleframe/runtime": "catalog:"
 	},
 	"devDependencies": {

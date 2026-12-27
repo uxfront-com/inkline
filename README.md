@@ -81,6 +81,7 @@ are under `/styled`, and their stylesheet is under `/css`.
 | [`@inkline/qwik`](./ui/qwik)       | Qwik 2 (release candidate)                                   |
 | [`@inkline/astro`](./ui/astro)     | Astro 7                                                      |
 | [`@inkline/theme`](./ui/theme)     | The Styleframe recipes, to restyle the components            |
+| [`@inkline/shared`](./ui/shared)   | What the packages share in a page, installed with them       |
 | [`inkline`](./tooling/cli)         | The command that copies a styled component into your project |
 
 Every component has a folder in [`ui/components/src/components`](./ui/components/src/components), and you can try each one on all seven frameworks in the [preview](https://preview.inkline.io).

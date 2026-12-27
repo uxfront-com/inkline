@@ -10,11 +10,11 @@ For the walkthrough, see [docs/authoring-components.md](../../docs/authoring-com
 
 ```
 ui/components/
-├── unframework.config.ts  # Targets, the Angular toolchain, the test and preview servers' Vite config
+├── unframework.config.ts  # Loads ui/shared/config/unframework.ts: targets, the Angular toolchain, the test and preview servers' Vite config
 ├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
 ├── vitest.config.ts       # `unframework test`'s cases: everything under test/, and how `--shard` splits them
-├── styleframe.config.ts   # Styleframe (design tokens) config
-├── tsconfig.json          # Type-checks the sources with Unframework's JSX types
+├── styleframe.config.ts   # Loads ui/shared/config/styleframe.ts: the Styleframe (design tokens) config
+├── tsconfig.json          # Extends ui/shared/config/tsconfig/components.json: type-checks the sources with Unframework's JSX types
 ├── wrangler.json          # The inkline-preview Worker, which serves preview/ as static assets
 ├── scripts/
 │   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
@@ -26,7 +26,7 @@ ui/components/
 │   └── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
-│   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
+│   ├── announcer/announcer.ts # Re-exports the page's one live region from @inkline/shared
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
 │   ├── list/              # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
 │   └── components/<name>/
@@ -138,8 +138,8 @@ Five rules come with it, and a build or a test fails without most of them:
 - **Import it without an extension,** like `"../../../floating/position"`. With `.ts`, Angular's build fails (`TS5097`). A type-only import keeps its `.ts`.
 - **Pass it no function from a component.** Unframework refuses a component's callback in a module call (`UF2024`), since Qwik can't serialize it. Listen to the element's own events in the component instead, as the Tooltip does with `beforetoggle`.
 - **Keep the stop function in a setup `let`,** when a component calls `startPosition` itself. A `ref` can't hold a function (`UF2021`), and `onUnmounted` can't read a template ref (`UF2026`). The Tooltip, the Popover, the Dropdown Menu, the Context Menu, the Select, the Combobox and the Navigation Menu each keep theirs in a `layer.ts`, like [the Tooltip's](./src/components/tooltip/layer.ts).
-- **`@floating-ui/dom` is in `optimizeDeps.include`** in [`unframework.config.ts`](./unframework.config.ts). Without it, Astro's first test run fails.
-- **`@floating-ui/dom` is `external`** in each framework package's `vite.config.ts`, and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
+- **`@floating-ui/dom` is in `optimizeDeps.include`** in [`ui/shared/config/unframework.ts`](../shared/config/unframework.ts). Without it, Astro's first test run fails.
+- **`@floating-ui/dom` is `external`** in each framework package's Vite settings ([`library.ts`](../shared/config/vite/library.ts)), and one of its `dependencies`. Without `external`, the build still passes, and every package ships a copy of it.
 
 On Astro, a component's setup runs on the server only, so nothing calls the module there, and [`ui/astro`](../astro/AGENTS.md) leaves it out of its build.
 
@@ -213,7 +213,7 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 
 ## What overlays and live regions share
 
-**The live region.** [`src/announcer/announcer.ts`](./src/announcer/announcer.ts) keeps the one polite live region on the page, and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results, a Time Picker's times, a Command Palette's results and pages, a Table's sort and its rows, a Pagination's new page, a Tag Group that loses a tag, a Tree View whose branch has loaded, a Carousel people move with a button or a key, a File Upload's files, a polite Alert and a polite Empty State all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region, and the ones that wait go in together, in order. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
+**The live region.** [`announcer.ts`](../shared/src/announcer.ts) in `@inkline/shared` keeps the one polite live region on the page, for every package in it. The components import it through [`src/announcer/announcer.ts`](./src/announcer/announcer.ts), and a Button that starts loading, a Textarea's count, the Toaster, a Combobox's results, a Time Picker's times, a Command Palette's results and pages, a Table's sort and its rows, a Pagination's new page, a Tag Group that loses a tag, a Tree View whose branch has loaded, a Carousel people move with a button or a key, a File Upload's files, a polite Alert and a polite Empty State all speak through it. Screen readers hear nothing outside an open modal dialog, so each call puts the region in the open `<dialog>` closest to the focused control, or the one around the component, or else in `<body>`. Each message is a node of its own, kept for 5 seconds in a region that isn't atomic, so two messages in a row are both heard. A message for a region added or moved less than 100 ms before waits out the rest, since NVDA and JAWS miss text that arrives with its region, and the ones that wait go in together, in order. So a test reads the region's text with `expect.poll`, and empties the region after each test. A component hands it one of its own elements:
 
 | Export                      | When to call it                                                                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -270,7 +270,7 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 
 **The Splitter.** The handle is a native `<input type="range">` that nobody sees, and not the APG's `separator`, since NVDA, TalkBack and VoiceOver on iOS can't move one. [`splitter/state.ts`](./src/components/splitter/state.ts) works out where a drag, a key or a press takes it, when a panel folds and what people hear, from numbers and text alone. [`splitter/layer.ts`](./src/components/splitter/layer.ts) does the rest in the page, with no framework in it, and only [`ISplitterBase`](./src/components/splitter/headless/ISplitterBase.uf.tsx) imports it, from its hooks. It asks for each change with an event on the root, and `commit` waits two ticks after the change ends, so an app that caps or refuses a size is heard first. The input takes whole numbers alone, and it's set again after every change, or it would keep a size the app refused. The two sizes are CSS variables on the root, and the recipe lays the panels out from them, folds one, stacks them and keeps the grip inside the edge, so the server's markup is right with no script. The input, the grip and the buttons come with the script, so Astro has two panels and a line. The test page has no recipe, so the cases load it through `useSplitterPage()` in [`test/splitter/page.ts`](./test/splitter/page.ts), and [`splitter-base.css`](./test/splitter/splitter-base/splitter-base.css) lays out the headless one.
 
-**The Dialog.** [`modal.ts`](./src/components/dialog/modal.ts) holds everything a modal dialog does in the page, with no framework in it, and only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
+**The Dialog.** [`modal.ts`](../shared/src/modal.ts) in `@inkline/shared` holds everything a modal dialog does in the page, with no framework in it. Only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it, through [`dialog/modal.ts`](./src/components/dialog/modal.ts). It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
 
 **The Drawer.** [`IDrawerBase`](./src/components/drawer/headless/IDrawerBase.uf.tsx) renders `IDialogBase` with `data-side`, so everything it does in the page is the Dialog's, and a fix to one is a fix to both. It has no script of its own. The edges, the slide and the safe areas are CSS in the Drawer's recipe, and both recipes style the parts through `styleOverlayParts` in the Dialog's `createOverlayRecipes.ts`. The panel slides out after it has closed, so a test that expects it off the screen waits for its `display` to be `none`.
 

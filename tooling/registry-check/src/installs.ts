@@ -16,7 +16,7 @@ import { catalogVersion, packageManager, readJson, ROOT } from "@inkline/package
 
 import type { RegistryItem } from "./command.ts";
 import { addButton, packCommand } from "./command.ts";
-import { pack } from "./npm.ts";
+import { pack, startRegistry } from "./npm.ts";
 import { run } from "./run.ts";
 
 /** The framework of the app. `test:registry` runs the command in all seven. */
@@ -26,6 +26,8 @@ const APP = "apps/web";
 const SUBFOLDER = "src/deep";
 
 const work = mkdtempSync(join(tmpdir(), "inkline-installs-check-"));
+/** Serves the packed `@inkline/shared`, which the packed framework package depends on. */
+const registry = await startRegistry([await pack("ui/shared", work)]);
 
 interface Install {
 	/** The install, as `pnpm` takes it. */
@@ -45,7 +47,13 @@ const INSTALLS: Record<string, Install> = {
 	pnpm: {
 		command: ["install"],
 		packageManager,
-		files: { "pnpm-workspace.yaml": JSON.stringify({ packages: ["apps/*"] }) },
+		files: {
+			"pnpm-workspace.yaml": JSON.stringify({
+				packages: ["apps/*"],
+				// The local registry serves what the workspace just packed.
+				minimumReleaseAgeExclude: ["@inkline/*"],
+			}),
+		},
 		installed: LINKED,
 	},
 	// Yarn 1 and Bun can serve an older tarball of the same version from their shared caches.
@@ -58,7 +66,14 @@ const INSTALLS: Record<string, Install> = {
 		files: {
 			// With an empty lockfile, the folder is a project of its own. On CI, Yarn won't write it.
 			"yarn.lock": "",
-			".yarnrc.yml": JSON.stringify({ enableImmutableInstalls: false, enableGlobalCache: false }),
+			".yarnrc.yml": JSON.stringify({
+				enableImmutableInstalls: false,
+				enableGlobalCache: false,
+				npmScopes: { inkline: { npmRegistryServer: registry.url } },
+				unsafeHttpWhitelist: ["127.0.0.1"],
+				// As in the pnpm monorepo: what the workspace just packed is minutes old.
+				npmPreapprovedPackages: ["@inkline/*"],
+			}),
 		},
 		installed: ".pnp.cjs",
 	},
@@ -96,6 +111,7 @@ try {
 		failed ||= problems.length > 0;
 	}
 } finally {
+	registry.server.close();
 	rmSync(work, { recursive: true, force: true });
 }
 process.exitCode = failed ? 1 : 0;
@@ -116,6 +132,8 @@ function setUp(root: string, tarball: string, install: Install): void {
 			dependencies: { [`@inkline/${FRAMEWORK}`]: `file:${tarball}`, vue: catalogVersion("vue") },
 		}),
 		[`${APP}/${SUBFOLDER}/index.ts`]: "",
+		// npm, pnpm, Yarn 1 and Bun read it. Yarn 4 has its own file.
+		".npmrc": `@inkline:registry=${registry.url}\n`,
 		...install.files,
 	};
 	for (const [file, content] of Object.entries(monorepo)) {

@@ -13,7 +13,8 @@
  *    a client build, each entry resolves to the runtime's side under every condition set. Where the
  *    package exports `toast()`, `.` and `./styled` reach one copy of its store (`store.ts`).
  * 2. **Types.** The tarball and its peers, at the `catalog:` versions, go into a fresh project
- *    outside the workspace, installed by pnpm with the workspace's supply-chain guard. A file
+ *    outside the workspace, installed by pnpm with the workspace's supply-chain guard. The
+ *    `@inkline/shared` it depends on is the workspace's too, packed the same way. A file
  *    generated from `api.json` imports every name from `.` and `./styled`, and fails to type-check
  *    when one is `any`. The fixture (`fixtures.ts`) adds the framework's own check.
  * 3. **Server.** The project renders a base and a styled Button on a server, and each render holds a
@@ -105,8 +106,9 @@ for (const framework of requested) {
 const failures: Array<string> = [];
 const work = mkdtempSync(join(tmpdir(), "inkline-package-check-"));
 try {
+	const shared = pack(join(ROOT, "ui/shared"), work);
 	for (const framework of requested.length > 0 ? requested : available) {
-		const problems = checkPackage(framework, join(work, framework));
+		const problems = checkPackage(framework, join(work, framework), shared);
 		console.log(`${problems.length === 0 ? "pass" : "FAIL"} @inkline/${framework}`);
 		for (const problem of problems) {
 			console.log(`  - ${problem}`);
@@ -121,14 +123,19 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
-function checkPackage(framework: string, dir: string): Array<string> {
+/** Packs a package into a folder, and returns the tarball's path. */
+function pack(packageDir: string, destination: string): string {
+	const output = run("pnpm", ["pack", "--json", "--pack-destination", destination], packageDir);
+	return resolve(destination, (JSON.parse(output) as { filename: string }).filename);
+}
+
+function checkPackage(framework: string, dir: string, shared: string): Array<string> {
 	const packageDir = join(ROOT, "ui", framework);
 	const project = join(dir, "project");
 	const extracted = join(dir, "package");
 	mkdirSync(project, { recursive: true });
 
-	const packOutput = run("pnpm", ["pack", "--json", "--pack-destination", dir], packageDir);
-	const tarball = resolve(dir, (JSON.parse(packOutput) as { filename: string }).filename);
+	const tarball = pack(packageDir, dir);
 	mkdirSync(extracted);
 	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
 	const manifest = readJson<Manifest>(join(extracted, "package.json"));
@@ -141,7 +148,7 @@ function checkPackage(framework: string, dir: string): Array<string> {
 	}
 
 	const setup = fixture(framework, manifest.name, SECRET);
-	writeProject(project, manifest.name, tarball, setup);
+	writeProject(project, manifest.name, { tarball, shared }, setup);
 	const install = attempt("pnpm", ["install"], project);
 	if (install) {
 		return [...problems, `install: ${install}`];
@@ -338,7 +345,7 @@ function checkSides(
 function writeProject(
 	project: string,
 	pkg: string,
-	tarball: string,
+	{ tarball, shared }: { tarball: string; shared: string },
 	setup: ReturnType<typeof fixture>,
 ): void {
 	const report = readJson<ApiReport>(
@@ -362,6 +369,8 @@ function writeProject(
 		"pnpm-workspace.yaml": JSON.stringify({
 			minimumReleaseAgeExclude: workspace.minimumReleaseAgeExclude,
 			allowBuilds: workspace.allowBuilds,
+			// npm has no release of it with what the package was just built on.
+			overrides: { "@inkline/shared": `file:${shared}` },
 		}),
 		"tsconfig.json": JSON.stringify(
 			setup.tsconfig ?? {

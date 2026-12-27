@@ -1,17 +1,3 @@
 {
-	"extends": "../../tsconfig.json",
-	"compilerOptions": {
-		"jsx": "react-jsx",
-		"types": ["node"]
-	},
-	"include": [
-		"src",
-		"test",
-		"*.styleframe.ts",
-		".styleframe/**/*.d.ts",
-		// tsdown's two entries (`tsdown.config.ts`). It writes the declarations through TypeScript Go,
-		// which builds only files inside a project.
-		"../components/dist/react/**/*.ts",
-		"../components/dist/react/**/*.tsx"
-	]
+	"extends": "@inkline/shared/config/tsconfig/react.json"
 }
