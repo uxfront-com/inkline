@@ -22,7 +22,8 @@ ui/components/
 │   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
-│   └── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
+│   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
+│   └── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
@@ -39,7 +40,7 @@ ui/components/
 ├── dist/<target>/         # Generated: Unframework's output for each target
 ├── dist-registry/<target>/ # Generated: the registry's build, which registry.ts reads
 ├── dist/registry/<target>/ # Generated: the registry items, <name>.json, and their index.json
-├── preview/               # Generated: the static preview that `pnpm preview:build` writes
+├── preview/               # Generated: the full static preview, which `pnpm preview:build` combines from the seven below
 └── preview-<framework>/   # Generated: one framework's static preview, from `pnpm preview:build:<framework>`
 ```
 
@@ -51,9 +52,11 @@ ui/components/
 pnpm build          # scripts/styleframe-types.ts, then unframework build, scripts/barrels.ts and pnpm registry
 pnpm registry       # the registry items alone: unframework build with unframework.registry.config.ts, then scripts/registry.ts
 pnpm dev            # unframework preview: every example and component on every target
-pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
-pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, and a shard keeps a case whole. It reads the items `pnpm registry` writes
+pnpm preview:build  # the same preview as static sites: one per target in preview-<framework>/, then all seven combined in preview/
+pnpm preview:build:<framework>  # one target's site only, in preview-<framework>/
+pnpm preview:combine  # the full preview alone, from the seven preview-<framework>/ folders
+pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, and each preview deploys to its own Worker. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
@@ -89,14 +92,22 @@ The doc comment lists the parts one per line, as ` * 1. **Name** — description
 
 `pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), when the list and the markers don't both count from 1 to n, or when a class names a left or a right side and its marker isn't in `PHYSICAL_MARKERS` there, since the diagram would break in RTL. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
 
-`pnpm preview:build` writes the preview as a static site to `preview/`, and `pnpm preview:build:<framework>` writes one framework's preview, built with `--target <framework>`, to `preview-<framework>/`. Git ignores both. Cloudflare Workers Builds deploys each to a Worker of its own, from the Git repository, and gives each pull request a preview URL on every Worker:
+`pnpm preview:build` writes eight static sites, and builds each target once. It runs the seven `preview:build:<framework>` scripts, four at a time, and each writes one framework's preview to `preview-<framework>/`. Then `pnpm preview:combine` combines the seven into the full preview, `preview/`, with a copy of each under `references/<framework>/`. A target that fails to build, or a missing folder, stops it before it writes the full preview. Git ignores all eight folders.
 
-| Worker                        | Serves                    | Wrangler config                                                        | Build                            |
-| ----------------------------- | ------------------------- | ---------------------------------------------------------------------- | -------------------------------- |
-| `inkline-preview`             | Every target side by side | [`wrangler.json`](./wrangler.json)                                     | `pnpm preview:build`             |
-| `inkline-preview-<framework>` | One target                | `ui/<framework>/wrangler.json`, like [React's](../react/wrangler.json) | `pnpm preview:build:<framework>` |
+Each site has a Worker of its own on Cloudflare:
 
-The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. Each Worker serves `main` at `https://<worker>.<subdomain>.workers.dev`, on the Cloudflare account's `workers.dev` subdomain, so React's preview is at `https://inkline-preview-react.<subdomain>.workers.dev`. Each config lives in its framework's package so that its Workers Builds project needs no `--config`: its root directory is `ui/<framework>`, and its `assets.directory` points back to `ui/components/preview-<framework>`. CI's `Build Preview` job builds all eight sites the same way on every pull request, in parallel legs, one per Worker.
+| Worker                        | Serves                    | Wrangler config                                                        | Folder                 |
+| ----------------------------- | ------------------------- | ---------------------------------------------------------------------- | ---------------------- |
+| `inkline-preview`             | Every target side by side | [`wrangler.json`](./wrangler.json)                                     | `preview/`             |
+| `inkline-preview-<framework>` | One target                | `ui/<framework>/wrangler.json`, like [React's](../react/wrangler.json) | `preview-<framework>/` |
+
+The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. The full preview is at `https://preview.inkline.io`, and each framework's at `https://<framework>.preview.inkline.io`.
+
+One Workers Build deploys all eight, from the Git repository. It's the `inkline-preview` Worker's, with `ui/components` as its root directory, and the seven framework Workers have no build of their own. On `main` it runs `pnpm preview:build`, then `pnpm preview:deploy` as its deploy command. [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) checks the Worker each site would reach with a dry run, then deploys the seven and the full preview last. One target that fails keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the check. Without the flag it deploys to production, so leave that to the Workers Build.
+
+A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job builds the eight sites the same way on every pull request, runs the dry run and keeps the full preview as the `preview` artifact.
+
+A new framework needs a `preview:build:<framework>` script, a `--reference` in `preview:combine`, a `wrangler.json` and its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts). `pnpm test:recipes` fails when they disagree.
 
 To look at one example on one target, build that framework's preview, serve `preview-<framework>/` statically and open `embed.html?example=src/components/<family>/examples/<Example>&target=<framework>` under it, like `embed.html?example=src/components/button/examples/ButtonDefault&target=react`. `pnpm visual` writes its report to `.unframework/visual/report.html`.
 

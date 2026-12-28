@@ -6,7 +6,6 @@ dist-registry/
 .live/
 .vitest/
 .unframework/
-# The static previews `preview:build` and `preview:build:<framework>` write, which `wrangler.json` and
-# `ui/<framework>/wrangler.json` deploy.
+# The static previews `preview:build` writes, which `preview:deploy` deploys.
 preview/
 preview-*/
