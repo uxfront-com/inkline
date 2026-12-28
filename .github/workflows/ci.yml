@@ -493,9 +493,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Every example and component on every target, in ui/components/preview. It builds the seven
-          # targets one after another, and each new family makes it slower, so it has a longer limit
-          # than the other legs. Lower it once Unframework's `preview build` is faster.
+          # Every example and component on every target, in ui/components/preview. It builds as many of
+          # the seven targets at once as the runner has cores, and each new family makes it slower, so
+          # it has a longer limit than the other legs.
           - { site: preview, script: "preview:build", timeout: 60 }
           # One target's examples and components each, in ui/components/preview-<framework>.
           - { site: preview-react, script: "preview:build:react" }
