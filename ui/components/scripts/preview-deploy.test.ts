@@ -17,7 +17,8 @@ import { delimiter, join } from "node:path";
 import { text } from "node:stream/consumers";
 import { test } from "node:test";
 
-import { FRAMEWORKS, type Framework } from "./api-report.ts";
+import type { Framework } from "./api-report.ts";
+import { FRAMEWORKS } from "./api-report.ts";
 import { ROOT } from "./recipes.ts";
 
 const WORKERS = [
@@ -127,7 +128,12 @@ async function run(
 			process.execPath,
 			[
 				join(ROOT, "scripts/preview-deploy.ts"),
-				...["--folder", dir, "--framework-url", url, "--retry-seconds", String(retrySeconds)],
+				"--folder",
+				dir,
+				"--framework-url",
+				url,
+				"--retry-seconds",
+				String(retrySeconds),
 				...flags,
 			],
 			{
