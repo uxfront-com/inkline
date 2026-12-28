@@ -38,7 +38,7 @@ Last, the build copies the Astro registry items from `ui/components/dist/registr
 
 ## Preview
 
-[`wrangler.json`](./wrangler.json) is the `inkline-preview-astro` Worker, which Cloudflare Workers Builds deploys with this directory as its root. It serves the Astro preview that `pnpm --filter @inkline/components preview:build:astro` writes to `ui/components/preview-astro/`: every example and component on the astro target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
+[`wrangler.json`](./wrangler.json) is the `inkline-preview-astro` Worker, which the `inkline-preview` Workers Build deploys with the other previews. It serves the Astro preview that `pnpm --filter @inkline/components preview:build:astro` writes to `ui/components/preview-astro/`: every example and component on the astro target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
 
 ## Notable target behaviour
 
