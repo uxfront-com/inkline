@@ -1,6 +1,5 @@
 import { deepStrictEqual, doesNotMatch, match, strictEqual } from "node:assert";
 import { spawn } from "node:child_process";
-import { once } from "node:events";
 import {
 	copyFileSync,
 	existsSync,
@@ -97,8 +96,10 @@ async function serve(answer: NonNullable<Setup["answer"]>) {
 		const { status = 200, header = true } = answer(framework, nth);
 		response.writeHead(status, header ? { "Access-Control-Allow-Origin": "*" } : {});
 		response.end(index(framework, []));
-	}).listen(0, "127.0.0.1");
-	await once(server, "listening");
+	});
+	await new Promise<void>((listening) => {
+		server.listen(0, "127.0.0.1", listening);
+	});
 	const { port } = server.address() as AddressInfo;
 	return { server, requests, url: `http://127.0.0.1:${port}/{framework}/` };
 }
@@ -149,13 +150,16 @@ async function run(
 				stdio: ["ignore", "ignore", "pipe"],
 			},
 		);
-		const [stderr, [status]] = await Promise.all([text(child.stderr), once(child, "close")]);
+		const exited = new Promise<number | null>((exit) => {
+			child.once("close", exit);
+		});
+		const [stderr, status] = await Promise.all([text(child.stderr), exited]);
 		const calls = readFileSync(log, "utf8")
 			.split("\n")
 			.filter(Boolean)
 			.map((line) => JSON.parse(line) as Call);
 		const copied = existsSync(join(dir, "preview/references"));
-		return { status: status as number, stderr, calls, requests, url, copied };
+		return { status, stderr, calls, requests, url, copied };
 	} finally {
 		server.close();
 		rmSync(dir, { recursive: true, force: true });

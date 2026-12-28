@@ -114,7 +114,7 @@ Two settings let the production page use a framework's site. `preview.headers` s
 
 A deploy can take a moment to reach every location, so `preview:deploy` tries a site it can't use again for up to a minute. If the site still can't be used, the script deploys the full preview anyway, then fails the build and names the framework. If none of the seven can be used, the full preview stays as it was.
 
-A pull request has no preview URL for now, since preview builds are off for `inkline-preview`. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
+A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
 
 A new framework needs a `preview:build:<framework>` script that also copies `preview.headers`, a `--reference` in `preview:combine`, a `wrangler.json`, its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts), and `<framework>.preview.inkline.io` as its Worker's domain in Cloudflare. Its name in `FRAMEWORKS` is what adds it to the production preview by URL. `pnpm test:recipes` fails when the scripts, the configs and `FRAMEWORKS` disagree, and the dry run fails when a site lacks the header.
 
