@@ -92,7 +92,7 @@ The doc comment lists the parts one per line, as ` * 1. **Name** — description
 
 `pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), when the list and the markers don't both count from 1 to n, or when a class names a left or a right side and its marker isn't in `PHYSICAL_MARKERS` there, since the diagram would break in RTL. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
 
-`pnpm preview:build` writes eight static sites, and builds each target once. It runs the seven `preview:build:<framework>` scripts, four at a time, and each writes one framework's preview to `preview-<framework>/`. Then `pnpm preview:combine` combines the seven into the full preview, `preview/`, with a copy of each under `references/<framework>/`. A target that fails to build, or a missing folder, stops it before it writes the full preview. Git ignores all eight folders.
+`pnpm preview:build` writes eight static sites, and builds each target once. It runs the seven `preview:build:<framework>` scripts, four at a time, and each writes one framework's preview to `preview-<framework>/`. Each script also copies [`preview.headers`](./preview.headers) into its folder as `_headers`, which Cloudflare reads. Then `pnpm preview:combine` combines the seven by path into the full preview, `preview/`, with a copy of each under `references/<framework>/`. A target that fails to build, or a missing folder, stops it before it writes the full preview. Git ignores all eight folders.
 
 Each site has a Worker of its own on Cloudflare:
 
@@ -103,11 +103,20 @@ Each site has a Worker of its own on Cloudflare:
 
 The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. The full preview is at `https://preview.inkline.io`, and each framework's at `https://<framework>.preview.inkline.io`.
 
-One Workers Build deploys all eight, from the Git repository. It's the `inkline-preview` Worker's, with `ui/components` as its root directory, and the seven framework Workers have no build of their own. On `main` it runs `pnpm preview:build`, then `pnpm preview:deploy` as its deploy command. [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) checks the Worker each site would reach with a dry run, then deploys the seven and the full preview last. One target that fails keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the check. Without the flag it deploys to production, so leave that to the Workers Build.
+One Workers Build deploys all eight, from the Git repository. It's the `inkline-preview` Worker's, with `ui/components` as its root directory, and the seven framework Workers have no build of their own. On `main` it runs `pnpm preview:build`, then `pnpm preview:deploy` as its deploy command. [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) first checks that the full preview will be able to read each framework's site and change its props, and which Worker each of the eight would reach, with a dry run. Then it deploys the seven, composes `preview/` again and deploys it last. One target that fails to build keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the checks. Without the flag it deploys to production, so leave that to the Workers Build.
 
-A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job builds the eight sites the same way on every pull request, runs the dry run and keeps the full preview as the `preview` artifact.
+The full preview is composed in two ways:
 
-A new framework needs a `preview:build:<framework>` script, a `--reference` in `preview:combine`, a `wrangler.json` and its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts). `pnpm test:recipes` fails when they disagree.
+- **In production, by URL.** `preview:deploy` composes it from the seven live addresses once they're deployed. The page reads each framework's `preview.json` as it loads, so it shows what each `https://<framework>.preview.inkline.io` has deployed at that moment, and holds no copies. When a site is down, the page names it and shows the others.
+- **In a pull request, in CI and on your machine, by path.** `preview:build` copies the seven sites it just built, so the full preview shows that commit's components.
+
+Two settings let the production page use a framework's site. `preview.headers` sends `Access-Control-Allow-Origin` with `preview.json`, so a page on another origin can read it. `preview.shells` in [`unframework.config.ts`](./unframework.config.ts) lists `https://preview.inkline.io`, the one page that may change an example's props and show the components.
+
+A deploy can take a moment to reach every location, so `preview:deploy` tries a site it can't use again for up to a minute. If the site still can't be used, the script deploys the full preview anyway, then fails the build and names the framework. If none of the seven can be used, the full preview stays as it was.
+
+A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
+
+A new framework needs a `preview:build:<framework>` script that also copies `preview.headers`, a `--reference` in `preview:combine`, a `wrangler.json`, its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts), and `<framework>.preview.inkline.io` as its Worker's domain in Cloudflare. Its name in `FRAMEWORKS` is what adds it to the production preview by URL. `pnpm test:recipes` fails when the scripts, the configs and `FRAMEWORKS` disagree, and the dry run fails when a site lacks the header.
 
 To look at one example on one target, build that framework's preview, serve `preview-<framework>/` statically and open `embed.html?example=src/components/<family>/examples/<Example>&target=<framework>` under it, like `embed.html?example=src/components/button/examples/ButtonDefault&target=react`. `pnpm visual` writes its report to `.unframework/visual/report.html`.
 

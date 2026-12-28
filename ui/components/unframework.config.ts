@@ -76,6 +76,12 @@ export default defineConfig({
 		// Angular's compiler stack runs on TypeScript 6, which its toolchain package keeps apart.
 		resolveFrom: { angular: "../../tooling/toolchain-angular" },
 	},
+	preview: {
+		// The full preview in production shows each framework's preview by URL, and a preview takes
+		// messages only from the pages it lists: without this, the full preview has no controls and no
+		// components.
+		shells: ["https://preview.inkline.io"],
+	},
 	// The components import their recipes from `virtual:styleframe`, and the examples the stylesheet
 	// from `virtual:styleframe.css`, which Styleframe's plugin serves to every test, visual and preview
 	// server. `@styleframe/runtime`, which the recipes import, and `@floating-ui/dom`, which places an
