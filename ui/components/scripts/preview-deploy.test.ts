@@ -1,5 +1,5 @@
 import { deepStrictEqual, doesNotMatch, match, strictEqual } from "node:assert";
-import { spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import {
 	copyFileSync,
 	existsSync,
@@ -13,7 +13,6 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
-import { text } from "node:stream/consumers";
 import { test } from "node:test";
 
 import type { Framework } from "./api-report.ts";
@@ -125,35 +124,31 @@ async function run(
 			writeFileSync(join(site, "preview.json"), index(framework, ["https://preview.inkline.io"]));
 		}
 		change?.(dir);
-		const child = spawn(
-			process.execPath,
-			[
-				join(ROOT, "scripts/preview-deploy.ts"),
-				"--folder",
-				dir,
-				"--framework-url",
-				url,
-				"--retry-seconds",
-				String(retrySeconds),
-				...flags,
-			],
-			{
-				env: {
-					...process.env,
-					PATH: `${dir}${delimiter}${process.env.PATH}`,
-					FAKE_LOG: log,
-					FAKE_PAGE: join(dir, "preview/index.html"),
-					WRANGLER_CI_OVERRIDE_NAME: "inkline-preview",
-					WRANGLER_CI_MATCH_TAG: "full-preview-tag",
-					...env,
-				},
-				stdio: ["ignore", "ignore", "pipe"],
-			},
-		);
-		const exited = new Promise<number | null>((exit) => {
-			child.once("close", exit);
+		const args = [
+			join(ROOT, "scripts/preview-deploy.ts"),
+			"--folder",
+			dir,
+			"--framework-url",
+			url,
+			"--retry-seconds",
+			String(retrySeconds),
+			...flags,
+		];
+		const scriptEnv = {
+			...process.env,
+			PATH: `${dir}${delimiter}${process.env.PATH}`,
+			FAKE_LOG: log,
+			FAKE_PAGE: join(dir, "preview/index.html"),
+			WRANGLER_CI_OVERRIDE_NAME: "inkline-preview",
+			WRANGLER_CI_MATCH_TAG: "full-preview-tag",
+			...env,
+		};
+		// The server answers in this process, so the script can't run with `spawnSync`.
+		const { status, stderr } = await new Promise<{ status: unknown; stderr: string }>((exit) => {
+			execFile(process.execPath, args, { env: scriptEnv }, (error, _stdout, stderr) => {
+				exit({ status: error ? error.code : 0, stderr });
+			});
 		});
-		const [stderr, status] = await Promise.all([text(child.stderr), exited]);
 		const calls = readFileSync(log, "utf8")
 			.split("\n")
 			.filter(Boolean)
