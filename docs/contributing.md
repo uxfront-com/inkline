@@ -114,7 +114,7 @@ The rest of `ci.yml` is parallel jobs:
 - `typecheck`.
 - `component-tests`: the components' `test:targets`, every case on every target, split over three shards that run side by side. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes`.
 - `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
-- `build-preview`: the components' build, then `preview:build`, which builds each target once and combines the seven into the full preview, as the `inkline-preview` Workers Build does. Then `preview:deploy --dry-run` checks the Worker each of the eight sites deploys to. The job keeps the full preview as its `preview` artifact.
+- `build-preview`: the components' build, then `preview:build`, which builds each target once and combines the seven by path into the full preview, so it shows the pull request's own components. Then `preview:deploy --dry-run` checks the Worker each of the eight sites deploys to, and that each framework's site lets the full preview read its index and change its props, since production composes the full preview by URL. The job keeps the full preview as its `preview` artifact.
 
 `build-website`, `lint`, `api-report`, `package-checks`, `registry-checks`, `command-windows` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual` and `build-preview` compile the components from source.
 

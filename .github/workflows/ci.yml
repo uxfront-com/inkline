@@ -480,8 +480,10 @@ jobs:
           retention-days: 7
 
   # Builds the eight preview sites as the `inkline-preview` Workers Build does: each target once, then
-  # the full preview combined from the seven. Then it dry-runs their deploys, which need no Cloudflare
-  # credentials. So a change that breaks any of them can't merge.
+  # the full preview combined by path from the seven. In production, the deploy composes the full one
+  # again by URL, once the seven are live. Then this job dry-runs their deploys, which need no
+  # Cloudflare credentials, and checks that the full preview can read and drive each framework's site.
+  # So a change that breaks any of them can't merge.
   build-preview:
     name: Build Preview
     runs-on: ubuntu-latest

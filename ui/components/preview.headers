@@ -1,0 +1,6 @@
+# Cloudflare's headers for each framework's preview, which `preview:build:<framework>` copies to
+# `preview-<framework>/_headers`. The full preview at https://preview.inkline.io reads each index from
+# another origin, as it loads. Any page may read one, since it lists only what the repository shows.
+# `preview.shells` in `unframework.config.ts` says which page may change an example's props.
+/preview.json
+  Access-Control-Allow-Origin: *
