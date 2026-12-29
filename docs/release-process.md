@@ -7,7 +7,9 @@ A release is how your change reaches the people who install Inkline from npm. In
 The packages in `ui/*` are published to npm under the `@inkline/` scope, and the command in [`tooling/cli`](../tooling/cli/AGENTS.md) as `inkline`. Two kinds of packages aren't published:
 
 - Packages with `"private": true` in their `package.json`, like `@inkline/components`. The `apps/*` packages are private, and so is every `tooling/*` package but `tooling/cli`.
-- Packages listed in `ignore` in [`.changeset/config.json`](../.changeset/config.json), which today are `website` and `@inkline/components`.
+- Packages listed in `ignore` in [`.changeset/config.json`](../.changeset/config.json), which today are `website`, `@inkline/components` and Inkline Pro's, `@inkline-pro/*`.
+
+Inkline Pro's framework packages in [`pro/`](../pro/AGENTS.md) are private and ignored until its license and its first release are ready. To publish them, take `"private": true` out of each one and `@inkline-pro/*` off the list, but keep `@inkline-pro/components` on it. From then on, a changeset releases them as it does the free ones.
 
 Changesets versions private packages too, and never tags them in Git (`privatePackages` in the same file), as Changesets 2 did. Access is `public`, set in [`.changeset/config.json`](../.changeset/config.json) as well.
 

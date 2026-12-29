@@ -26,10 +26,10 @@ jobs:
   #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
   #   Tests skip with `build`.
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
-  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website, API Report,
-  #   Package Checks, Registry Checks and Command on Windows gate on it as well as on `build`. Lint and
-  #   Unit Tests still run on a guide-only change, since oxfmt formats guides and agents-check checks
-  #   their links.
+  #   Type Check, Component Tests, Visual, Pro Components and Build Preview gate on it, and Build
+  #   Website, API Report, Package Checks, Registry Checks and Command on Windows gate on it as well as
+  #   on `build`. Lint and Unit Tests still run on a guide-only change, since oxfmt formats guides and
+  #   agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
   # a status function, a job skips whenever any job above it failed, so the jobs after `build` check
@@ -61,8 +61,8 @@ jobs:
 
       # The same, but for the jobs that read no guide. A guide is a Markdown file at the root, in
       # `docs/` or in an agent's folder, the issue templates and the README logos, or the `AGENTS.md`
-      # or `README.md` of a package under `apps/*`, `ui/` or `tooling/`. The folders' globs name a
-      # file type, so a script added there still runs the suite. A guide anywhere else, like in a new
+      # or `README.md` of a package under `apps/*`, `ui/`, `pro/` or `tooling/`. The folders' globs name
+      # a file type, so a script added there still runs the suite. A guide anywhere else, like in a new
       # top-level folder or in `apps/docs/content/`, where a Markdown file becomes a page, runs it too.
       # No heavy job reads these files: the website renders only `apps/docs/content/`, oxlint reads
       # only JS and TS, and the one test that reads `.github/assets/` runs in Unit Tests.
@@ -85,6 +85,8 @@ jobs:
             apps/*/README.md
             ui/**/AGENTS.md
             ui/**/README.md
+            pro/**/AGENTS.md
+            pro/**/README.md
             tooling/**/AGENTS.md
             tooling/**/README.md
 
@@ -108,6 +110,7 @@ jobs:
         env:
           NODE_ENV: production
 
+      # The paths meet at the root, so each job that downloads them does it there.
       - name: Upload build artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -117,6 +120,8 @@ jobs:
           path: |
             ui/*/dist
             ui/*/.styleframe
+            pro/*/dist
+            pro/*/.styleframe
 
   build-website:
     name: Build Website
@@ -137,7 +142,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       # `generate`, not `build`: the site ships as a fully prerendered static
       # bundle (docs/adrs/007-website-ships-as-a-static-site.md). Only `generate`
@@ -194,7 +199,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       - name: Run oxlint
         run: pnpm run lint
@@ -225,14 +230,15 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       - name: Check the API reports
         run: pnpm --filter @inkline/components run api:check
 
   # Packs each framework package from Build Packages' artifacts and installs it into a fresh project
   # outside the workspace, then checks its entries, its types and a server render of a base and a
-  # styled Button (tooling/package-check/src/cli.ts). The installs need the npm registry.
+  # styled Button (tooling/package-check/src/cli.ts). It also checks that Inkline Pro's packages hold
+  # no look (tooling/package-check/src/pro.ts). The installs need the npm registry.
   package-checks:
     name: Package Checks
     runs-on: ubuntu-latest
@@ -252,17 +258,17 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       - name: Check the packed packages
         run: pnpm run test:packages
 
   # Adds the Button's registry item, from Build Packages' artifacts, to each framework's starter app
   # with `inkline add` and with shadcn's command, which have to leave the same project, then builds,
-  # type-checks and renders the app, and uses the File Upload in Qwik's
-  # (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a monorepo installed by each package
-  # manager (tooling/registry-check/src/installs.ts). The starters and the installs need the npm
-  # registry.
+  # type-checks and renders the app, uses the File Upload in Qwik's, and installs and uses Inkline Pro's
+  # package with no key (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a monorepo
+  # installed by each package manager (tooling/registry-check/src/installs.ts). The starters and the
+  # installs need the npm registry.
   registry-checks:
     name: Registry Checks
     runs-on: ubuntu-latest
@@ -285,9 +291,9 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
-      # The artifacts hold only `ui/`.
+      # The artifacts hold only `ui/` and `pro/`.
       - name: Build the inkline command
         run: pnpm --filter inkline run build
 
@@ -319,7 +325,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       - name: Add and compare the Button
         shell: bash
@@ -380,7 +386,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
-          path: ui
+          path: .
 
       - name: Run tests
         # Each shard runs only part of the suite, so per-package coverage is partial. Disable the
@@ -489,6 +495,49 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Inkline Pro's components, on every target: the items its build writes, every case, and every
+  # example. They're few, so they aren't split over shards.
+  pro-components:
+    name: Pro Components
+    runs-on: ubuntu-latest
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
+
+      # This job has no build artifacts, and `test:recipes` checks the registry items.
+      - name: Write the registry items
+        run: pnpm --filter @inkline-pro/components run registry
+
+      - name: Check the registry items and the functions
+        run: pnpm --filter @inkline-pro/components run test:recipes
+
+      - name: Run the component tests on every target
+        run: pnpm --filter @inkline-pro/components run test:targets
+
+      - name: Render the examples on every target
+        run: pnpm --filter @inkline-pro/components run visual
+
+      - name: Upload the visual report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pro-visual-report
+          path: pro/components/.unframework/visual
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
   # Builds the eight preview sites as the `inkline-preview` Workers Build does: each target once, then
   # the full preview combined by path from the seven. In production, the deploy composes the full one
   # again by URL, once the seven are live. Then this job dry-runs their deploys, which need no
@@ -548,6 +597,7 @@ jobs:
       - test
       - component-tests
       - visual
+      - pro-components
       - build-preview
     if: always()
     steps:
