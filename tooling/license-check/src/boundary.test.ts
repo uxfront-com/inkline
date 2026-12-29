@@ -81,6 +81,25 @@ describe("freeProblems", () => {
 			`/* don't */ import '@inkline-pro/vue';`,
 			1,
 		],
+		["a template string's import", "ui/react/src/a.ts", "await import(`@inkline-pro/react`);", 1],
+		[
+			"a template string's path",
+			"ui/react/src/a.ts",
+			"\nawait import(`../../../pro/react/src/${name}.ts`);",
+			2,
+		],
+		[
+			"a stylesheet's address with no quotes",
+			"ui/react/src/a.css",
+			"@import url(../../../pro/react/src/a.css);",
+			1,
+		],
+		[
+			"an address with no quotes after a space",
+			"apps/docs/app/A.vue",
+			"<style>a { background: url( ../../../pro/a.svg ); }</style>",
+			1,
+		],
 		["the command's import", "tooling/cli/src/a.ts", 'await import("@inkline-pro/vue");', 1],
 		["the command's path", "tooling/cli/src/a.ts", 'import "../../../pro/vue/src/index.ts";', 1],
 	])("reports %s", (_name, file, content, line) => {
@@ -103,6 +122,15 @@ describe("freeProblems", () => {
 		write("tooling/some-check/package.json", { dependencies: { "@inkline-pro/react": "1.0.0" } });
 		write("package.json", { devDependencies: { "@inkline-pro/react": "workspace:*" } });
 		expect(freeProblems(root)).toHaveLength(2);
+	});
+
+	it("passes a template string and an address that stay in the free code", () => {
+		write("ui/react/src/a.ts", "await import(`./${name}.ts`); await import(`../b.ts`);");
+		write(
+			"ui/react/src/a.css",
+			"a { background: url(../a.svg); } b { background: url(pro/a.svg); }",
+		);
+		expect(freeProblems(root)).toEqual([]);
 	});
 
 	it("lets the checks in tooling/ name Pro, and the command print its name", () => {

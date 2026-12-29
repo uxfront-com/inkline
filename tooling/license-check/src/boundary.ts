@@ -13,11 +13,15 @@ const PLACEHOLDER = "Inkline Pro License: placeholder";
 const FREE_FOLDERS = /^(?:apps|tooling|tools|ui)\//;
 const CODE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|css|json)$/;
 
+/** How a module, path, dependency or range that could be Pro's starts. */
+const START = String.raw`(?:[a-z]+:)?(?:@inkline-pro|\.\.?\/)`;
 /**
- * A quoted module, path, dependency or range that could be Pro's. It looks for the start of one and
- * never pairs quotes, since an apostrophe earlier on the line would pair up wrongly.
+ * One of those in quotes, a template string's too. It looks for the start of one and never pairs
+ * quotes, since an apostrophe earlier on the line would pair up wrongly.
  */
-const QUOTED = /(["'])((?:[a-z]+:)?(?:@inkline-pro|\.\.?\/)[^"'\n]*)/g;
+const QUOTED = new RegExp("([\"'`])(" + START + "[^\"'`\\n]*)", "g");
+/** One in a stylesheet's `url()`, which needs no quotes. */
+const ADDRESS = new RegExp(String.raw`\b(url\(\s*)(` + START + String.raw`[^)\s]*)`, "g");
 /** A module that's loaded, in the forms JavaScript has, with a template string's quotes too. */
 const LOADED = /(?:\bfrom|\bimport|\bimport\s*\(|\brequire\s*\()\s*(["'`])([^"'`\n]+)\1/g;
 /** What a dependency's range can have before a package's name or a path. */
@@ -47,17 +51,17 @@ function isPro(value: string, file: string): boolean {
  * How a free file is read, or nothing when it may name Pro. The private packages of `tooling/` test
  * Pro, and `inkline` prints the names of its packages without loading one. No manifest may.
  */
-function patternFor(file: string): RegExp | undefined {
+function patternsFor(file: string): Array<RegExp> {
 	if (basename(file) === "package.json") {
-		return QUOTED;
+		return [QUOTED];
 	}
 	if (!FREE_FOLDERS.test(file) || !CODE.test(file)) {
-		return undefined;
+		return [];
 	}
 	if (file.startsWith("tooling/")) {
-		return file.startsWith("tooling/cli/") ? LOADED : undefined;
+		return file.startsWith("tooling/cli/") ? [LOADED] : [];
 	}
-	return QUOTED;
+	return [QUOTED, ADDRESS];
 }
 
 /** Each use of Pro in the free code, as `file:line`. */
@@ -65,18 +69,20 @@ export function freeProblems(root: string): Array<string> {
 	return repositoryFiles(root)
 		.filter((file) => !file.startsWith(`${PRO}/`))
 		.flatMap((file) => {
-			const pattern = patternFor(file);
-			if (!pattern) {
+			const patterns = patternsFor(file);
+			if (!patterns.length) {
 				return [];
 			}
 			const text = readFileSync(join(root, file), "utf8");
-			return [...text.matchAll(pattern)].flatMap(({ 2: value = "", index }) => {
-				if (!isPro(value, file)) {
-					return [];
-				}
-				const line = text.slice(0, index).split("\n").length;
-				return [`${file}:${line} uses ${value}, and the free code can't depend on ${PRO}/`];
-			});
+			return patterns
+				.flatMap((pattern) => [...text.matchAll(pattern)])
+				.flatMap(({ 2: value = "", index }) => {
+					if (!isPro(value, file)) {
+						return [];
+					}
+					const line = text.slice(0, index).split("\n").length;
+					return [`${file}:${line} uses ${value}, and the free code can't depend on ${PRO}/`];
+				});
 		});
 }
 
