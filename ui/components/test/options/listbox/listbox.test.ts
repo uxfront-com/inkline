@@ -1,8 +1,8 @@
 import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 
-import { listboxRows, listboxSections, moveHighlight } from "../../../src/list/listbox";
-import type { ListboxItem } from "../../../src/list/listbox";
+import { listboxRows, listboxSections, moveHighlight } from "../../../src/options/listbox";
+import type { ListboxItem } from "../../../src/options/listbox";
 import ListboxCase from "./ListboxCase.uf.tsx";
 
 const items: Array<ListboxItem> = [
@@ -26,7 +26,7 @@ const rowsOf = (pattern: string) =>
 		option: { value: `${index}`, label: `${index}`, disabled: letter === "d" },
 	}));
 
-describeTargets("list/listbox", () => {
+describeTargets("options/listbox", () => {
 	it("renders the harness the same everywhere", async () => {
 		const view = await mountScenario(ListboxCase, "default");
 		await view.expectParity("default");

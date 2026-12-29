@@ -29,7 +29,7 @@ ui/components/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
-│   ├── list/              # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
+│   ├── options/           # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
 │       ├── headless/I<Name>Base.uf.tsx       # Behaviour, no styling
@@ -170,7 +170,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 ## Typing to move through a list
 
-[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu, the Context Menu, the Select and the Tree View use it. The Combobox and the Time Picker don't, since letters are their text field's own. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
+[`src/options/typeahead.ts`](./src/options/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu, the Context Menu, the Select and the Tree View use it. The Combobox and the Time Picker don't, since letters are their text field's own. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
 
 | Export                                | What it does                                                                                                                                                                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -179,9 +179,9 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 | `typing()`, `reset()`                 | Whether text is being typed, so a `Space` belongs to it and doesn't run an item, and forgetting it, like on close                                                                                                                        |
 | `TYPEAHEAD_PAUSE`                     | `500`, the pause in milliseconds that starts a new search                                                                                                                                                                                |
 
-Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
+Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/options/typeahead/`](./test/options/typeahead/).
 
-[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select, the Combobox and the Command Palette. It knows nothing about the markup or focus either:
+[`src/options/listbox.ts`](./src/options/listbox.ts) holds what a list of options shares, for the Select, the Combobox and the Command Palette. It knows nothing about the markup or focus either:
 
 | Export                            | What it does                                                                                                                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -190,9 +190,9 @@ Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta
 | `listboxRows(items, base)`        | Each option in order, with its id, `<base>-option-<n>`, and its section's index                                                                                                                 |
 | `moveHighlight(rows, from, step)` | The enabled row `step` rows from `from`, skipping disabled ones and stopping at the ends. With no `from`, `1` is the first enabled row and `-1` the last                                        |
 
-A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
+A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/options/listbox/`](./test/options/listbox/).
 
-[`src/list/filtering.ts`](./src/list/filtering.ts) holds what a text field that narrows a list does in the page, for the Combobox, the Command Palette and the Time Picker. Their own suites test it:
+[`src/options/filtering.ts`](./src/options/filtering.ts) holds what a text field that narrows a list does in the page, for the Combobox, the Command Palette and the Time Picker. Their own suites test it:
 
 | Export                        | What it does                                                                                                                      |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ Its tests are in [`test/otp-input/otp-input-code/`](./test/otp-input/otp-input-c
 
 ## What a menu shares
 
-[`src/list/menu.ts`](./src/list/menu.ts) moves focus between a menu's items, runs them and closes the menu as one runs, for the Dropdown Menu and the Context Menu. It knows nothing about what opens the menu or where it goes. Each family's `layer.ts` does that part, hands it an `ItemsMenu` and closes the menu when it calls `dismiss`.
+[`src/options/menu.ts`](./src/options/menu.ts) moves focus between a menu's items, runs them and closes the menu as one runs, for the Dropdown Menu and the Context Menu. It knows nothing about what opens the menu or where it goes. Each family's `layer.ts` does that part, hands it an `ItemsMenu` and closes the menu when it calls `dismiss`.
 
 | Export                                  | What it does                                                                                                                 |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
