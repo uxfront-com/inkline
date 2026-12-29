@@ -634,7 +634,8 @@ describe("Inkline Pro", () => {
 		JSON.stringify({ updatesUntil: "2027-12-29" }),
 		JSON.stringify({ newest: "1.2.0" }),
 		JSON.stringify({ updatesUntil: 20_271_229, newest: "1.2.0" }),
-		JSON.stringify({ updatesUntil: ["2027-12-29"], newest: ["1.2.0"] }),
+		JSON.stringify({ updatesUntil: ["2027-12-29"], newest: "1.2.0" }),
+		JSON.stringify({ updatesUntil: "2027-12-29", newest: ["1.2.0"] }),
 		JSON.stringify({ updatesUntil: `2027-12-29 ${KEY}`, newest: "1.2.0" }),
 		JSON.stringify({ updatesUntil: "2027-12-29", newest: `1.2.0-${KEY}` }),
 		JSON.stringify({ updatesUntil: "2027-12-29", newest: '1.2.0"; echo MARKED; "' }),
@@ -668,6 +669,15 @@ describe("Inkline Pro", () => {
 			"inkline: Inkline Pro can't check license keys right now, and the one in INKLINE_PRO_KEY may be fine. Try again in a few minutes.\n",
 		);
 		expect(files()).toEqual({});
+	});
+
+	it("says nothing of a key on a 503 when there's none", async () => {
+		const env = await serve((_request, response) => {
+			response.writeHead(503).end();
+		});
+		const { status, output } = await inklinePro(["add", "data-table"], env);
+		expect(status).toBe(1);
+		expect(output).toContain(`answered 503 for "data-table". Try again`);
 	});
 
 	it.each([
