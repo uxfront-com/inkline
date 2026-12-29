@@ -1,0 +1,9 @@
+{
+	"description": "The styled Confirm Dialog in a page with rows to delete and a Dialog: what a question looks like, what answers it, its action, the queue, and where focus goes after.",
+	"ssr": {
+		"default": { "props": {} },
+		"options": {
+			"props": { "id": "ask", "cancelLabel": "Abbrechen", "size": "lg" }
+		}
+	}
+}

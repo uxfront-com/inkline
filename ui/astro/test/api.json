@@ -20,6 +20,7 @@
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IConfirmDialogBase",
       "IContextMenuBase",
       "IDatePickerBase",
       "IDialogBase",
@@ -96,6 +97,7 @@
       "IColorPicker",
       "ICombobox",
       "ICommandPalette",
+      "IConfirmDialog",
       "IContextMenu",
       "IDatePicker",
       "IDialog",
@@ -882,6 +884,35 @@
         "settings",
         "style",
         "text"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialog": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "errorMessage",
+        "id",
+        "size",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialogBase": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style"
       ],
       "models": [],
       "events": [],

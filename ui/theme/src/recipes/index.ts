@@ -14,6 +14,7 @@ export * from "./chip";
 export * from "./color-picker";
 export * from "./combobox";
 export * from "./command-palette";
+export * from "./confirm-dialog";
 export * from "./context-menu";
 export * from "./date-picker";
 export * from "./dialog";

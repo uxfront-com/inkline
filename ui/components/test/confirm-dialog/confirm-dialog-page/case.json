@@ -1,0 +1,4 @@
+{
+	"description": "The page that asks where no script runs, as Astro's does: a form that does it, and a link back.",
+	"ssr": { "default": { "props": {} } }
+}
