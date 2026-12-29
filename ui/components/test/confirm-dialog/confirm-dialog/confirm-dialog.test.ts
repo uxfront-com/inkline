@@ -990,6 +990,33 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		expect(warned).not.toHaveBeenCalled();
 	});
 
+	it("confirm-dialog/server answers no, runs nothing and keeps nothing", interactive, async () => {
+		const worker = new Worker(new URL("../server.ts", import.meta.url), { type: "module" });
+		cleanups.push(() => worker.terminate());
+		const asked = await new Promise<unknown>((resolve, reject) => {
+			worker.addEventListener("message", ({ data }) => resolve(data));
+			worker.addEventListener("error", () => reject(new Error("The worker failed.")));
+		});
+		expect(asked).toEqual({ documentType: "undefined", answer: false, ran: 0, left: false });
+	});
+
+	it(
+		"confirm-dialog/typed needs a title and a confirmLabel, and an await",
+		interactive,
+		async () => {
+			await layout();
+			// Each line below fails the type check without its comment.
+			const signal = AbortSignal.abort();
+			// @ts-expect-error -- It has no title.
+			await confirmDialog({ confirmLabel: "Delete project", signal });
+			// @ts-expect-error -- It has no confirmLabel.
+			await confirmDialog({ title: "Delete Atlas?", signal });
+			// @ts-expect-error -- A promise is always true.
+			const forgotten = confirmDialog({ ...ATLAS, signal }) ? "yes" : "no"; // oxlint-disable-line typescript/no-misused-promises -- It's the mistake.
+			expect(forgotten).toBe("yes");
+		},
+	);
+
 	it("confirm-dialog/role-and-name is found by its title", interactive, async () => {
 		const view = await layout();
 		const answer = ask();
