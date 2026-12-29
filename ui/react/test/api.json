@@ -1539,6 +1539,8 @@
         "ariaLabel",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size"
       ],
       "models": [
@@ -1553,7 +1555,9 @@
       "props": [
         "ariaControls",
         "ariaLabel",
-        "disabled"
+        "disabled",
+        "label",
+        "showLabel"
       ],
       "models": [
         "open"

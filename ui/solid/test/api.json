@@ -1644,6 +1644,8 @@
         "ariaLabel",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size",
         "style"
       ],
@@ -1661,6 +1663,8 @@
         "ariaControls",
         "ariaLabel",
         "disabled",
+        "label",
+        "showLabel",
         "style"
       ],
       "models": [
