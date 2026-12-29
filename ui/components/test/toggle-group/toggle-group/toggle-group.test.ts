@@ -580,10 +580,15 @@ describeTargets("toggle-group/toggle-group", () => {
 		async () => {
 			const view = await mount("form");
 			const reset = () => userEvent.click(button(view, "Reset"));
-			for (const [round, label] of [
-				[1, "Map"],
-				[2, "Table"],
+			const form = view.container.querySelector("form")!;
+			// The form has another id for a moment, and gets back the one it had, or none.
+			for (const [round, label, id] of [
+				[1, "Map", null],
+				[2, "Table", "settings"],
 			] as const) {
+				if (id !== null) {
+					form.id = id;
+				}
 				await userEvent.click(item(group(view, "View"), label));
 				await userEvent.click(item(group(view, "Other"), label));
 				await expect.poll(() => view.emitted("other")).toHaveLength(round * 2 - 1);
@@ -597,6 +602,7 @@ describeTargets("toggle-group/toggle-group", () => {
 				await expect.poll(() => view.emitted("other")).toHaveLength(round * 2);
 				await settled();
 				expect(sent(view)).toBe("view=list");
+				expect(form.getAttribute("id")).toBe(id);
 			}
 			// The app hears each change once.
 			expect(view.emitted("view")).toEqual([["map"], ["list"], ["table"], ["list"]]);
