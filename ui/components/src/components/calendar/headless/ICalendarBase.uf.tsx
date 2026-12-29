@@ -24,6 +24,7 @@ import {
 	pressedSlot,
 	say,
 } from "../layer";
+import { tellPressed } from "../pressed";
 import {
 	calendarProblems,
 	chosenRange,
@@ -159,6 +160,7 @@ export default function ICalendarBase({
 		reached.value = date;
 		if (result.value !== undefined) value.value = result.value;
 		say(element, result.say);
+		tellPressed(element, date, result.half);
 	}
 
 	function move(asked: string) {
