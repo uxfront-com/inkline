@@ -37,6 +37,7 @@
       "IFieldBase",
       "IFieldGroupBase",
       "IFileUploadBase",
+      "IFormBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -115,6 +116,7 @@
       "IField",
       "IFieldGroup",
       "IFileUpload",
+      "IForm",
       "IHamburgerMenu",
       "IInput",
       "ILink",
@@ -1431,6 +1433,40 @@
         "required",
         "size",
         "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IForm": {
+      "props": [
+        "class",
+        "errorLabel",
+        "errors",
+        "heading",
+        "headingLevel",
+        "loading",
+        "size",
+        "status",
+        "style",
+        "summary"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IFormBase": {
+      "props": [
+        "class",
+        "classes",
+        "errorLabel",
+        "errors",
+        "heading",
+        "headingLevel",
+        "loading",
+        "status",
+        "style",
+        "summary"
       ],
       "models": [],
       "events": [],

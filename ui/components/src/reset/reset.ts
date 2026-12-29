@@ -16,15 +16,20 @@ export function followReset(
 ): void {
 	const read = () => (typeof first === "string" ? control.defaultValue : control.defaultChecked);
 	const setDefault = (to: string | boolean) => {
-		if (typeof to === "string") control.defaultValue = to;
-		else control.defaultChecked = to;
+		if (typeof to === "string") {
+			control.defaultValue = to;
+		} else {
+			control.defaultChecked = to;
+		}
 	};
 	// On the window, as the reset's capture starts, so it runs before any target's own listener, like
 	// Svelte's on the document.
 	window.addEventListener(
 		"reset",
 		(event) => {
-			if (event.target !== control.form) return;
+			if (event.target !== control.form) {
+				return;
+			}
 			// The browser resets the control to its default after this event, and Svelte reads that default.
 			// For as long as the reset takes, it's the first value, so both put that one back.
 			const previous = read();
@@ -37,13 +42,18 @@ export function followReset(
 					const reset = !event.defaultPrevented && !signal.aborted;
 					if (reset) {
 						// A plain assignment, which React hears of, so it doesn't take the next edit for no change.
-						if (typeof first === "string") control.value = first;
-						else control.checked = first;
+						if (typeof first === "string") {
+							control.value = first;
+						} else {
+							control.checked = first;
+						}
 					}
 					// Only now that the control has a value of its own, or a radio's default would switch off
 					// the one that was just put back.
 					setDefault(previous);
-					if (reset) control.dispatchEvent(new CustomEvent(FORM_RESET_EVENT));
+					if (reset) {
+						control.dispatchEvent(new CustomEvent(FORM_RESET_EVENT));
+					}
 				}),
 			);
 		},
