@@ -1,8 +1,8 @@
 // What a Command Palette shows for its props and for what people have done in it, with no framework and
 // no page in it. The markup and `layer.ts` both ask here, so the list people see and the one the keys
 // move through can't differ.
-import { listboxSections } from "../../list/listbox";
-import type { ListboxItem, ListboxRow } from "../../list/listbox";
+import { listboxSections } from "../../options/listbox";
+import type { ListboxItem, ListboxRow } from "../../options/listbox";
 import { fillLabel } from "../select/value";
 import { search, tidy } from "./rank";
 import type {

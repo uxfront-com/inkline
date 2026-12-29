@@ -15,7 +15,8 @@ export default defineConfig({
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Avatar Group's `person` and `popup`, the Select's,
 			// the Combobox's, the Command Palette's, the Tabs', the Table's, the Tree View's and the Sidebar's slots
 			// with props, the Date Picker's `popup`, the Toggle Group's `leading`,
-			// the Breadcrumb's `item`, the Navigation Menu's `item` and `toggle`, and the Carousel's `slide`.
+			// the Breadcrumb's `item`, the Navigation Menu's `item` and `toggle`, the Carousel's `slide` and the
+			// List's slots.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
 				"ui/components/src/components/toast/styled/IToaster.uf.tsx",
@@ -79,10 +80,14 @@ export default defineConfig({
 				"ui/components/src/components/carousel/styled/ICarousel.uf.tsx",
 				"ui/components/src/components/carousel/examples/**",
 				"ui/components/test/carousel/**/*.uf.tsx",
+				"ui/components/src/components/list/styled/IList.uf.tsx",
+				"ui/components/src/components/list/examples/**",
+				"ui/components/test/list/**/*.uf.tsx",
 				"ui/components/src/components/color-picker/examples/**",
 				"ui/components/test/color-picker/**/*.uf.tsx",
 			],
 			rules: {
+				"typescript/no-unsafe-argument": "off",
 				"typescript/no-unsafe-assignment": "off",
 				"typescript/no-unsafe-member-access": "off",
 				"typescript/no-unsafe-call": "off",
@@ -102,9 +107,12 @@ export default defineConfig({
 			},
 		},
 		{
-			// The row a Table's `cell` slot is given is the app's own type, which an Angular template can't
-			// know, so there it's `any`.
-			files: ["ui/components/src/components/table/types.ts"],
+			// The row a Table's `cell` slot and a List's slots are given is the app's own type, which an
+			// Angular template can't know, so there it's `any`.
+			files: [
+				"ui/components/src/components/table/types.ts",
+				"ui/components/src/components/list/types.ts",
+			],
 			rules: {
 				"typescript/no-explicit-any": "off",
 			},

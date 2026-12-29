@@ -13,9 +13,9 @@ import {
 	isMenuOpen,
 	itemProblems,
 	onKeydown,
-} from "../../list/menu";
-import type { ItemsMenu } from "../../list/menu";
-import { createTypeahead } from "../../list/typeahead";
+} from "../../options/menu";
+import type { ItemsMenu } from "../../options/menu";
+import { createTypeahead } from "../../options/typeahead";
 import type { DropdownMenuCloseReason } from "./types.ts";
 
 /** The gap to the trigger when the menu's CSS sets no margin. */

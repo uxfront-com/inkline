@@ -14,10 +14,10 @@
 // wraps, since its standard asks for that.
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
 import { startPosition } from "../../floating/position";
-import { moveHighlight } from "../../list/listbox";
-import type { ListboxOption } from "../../list/listbox";
-import { createTypeahead } from "../../list/typeahead";
-import type { Typeahead } from "../../list/typeahead";
+import { moveHighlight } from "../../options/listbox";
+import type { ListboxOption } from "../../options/listbox";
+import { createTypeahead } from "../../options/typeahead";
+import type { Typeahead } from "../../options/typeahead";
 import { fillLabel } from "./value";
 
 /**

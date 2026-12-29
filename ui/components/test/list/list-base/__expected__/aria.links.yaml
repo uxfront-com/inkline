@@ -1,0 +1,19 @@
+- list "Members":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+    - text: Mathematician Owner
+    - button "Message Ada Lovelace": Message
+    - button "Remove Ada Lovelace": Remove
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+    - text: Logician Member
+    - button "Message Alan Turing": Message
+    - button "Remove Alan Turing": Remove
+  - listitem:
+    - link "Grace Hopper":
+      - /url: "#grace"
+    - text: Rear admiral Member
+    - button "Message Grace Hopper": Message
+    - button "Remove Grace Hopper": Remove

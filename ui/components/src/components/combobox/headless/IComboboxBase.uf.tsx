@@ -12,7 +12,7 @@ import {
 } from "@uxfront/unframework";
 import type { Element } from "@uxfront/unframework";
 
-import { listboxSections } from "../../../list/listbox";
+import { listboxSections } from "../../../options/listbox";
 import type { SelectOption, SelectTagItem } from "../../select/types.ts";
 import {
 	allValues,

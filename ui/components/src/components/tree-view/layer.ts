@@ -6,8 +6,8 @@
 // function returns what the component should do.
 
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
-import { createTypeahead } from "../../list/typeahead";
-import type { Typeahead } from "../../list/typeahead";
+import { createTypeahead } from "../../options/typeahead";
+import type { Typeahead } from "../../options/typeahead";
 import { focusAfter, LABELS, repeatedIds } from "./rows";
 import type { BranchStatus, TreeRow } from "./rows";
 import type { TreeViewItem, TreeViewLabels, TreeViewSelection } from "./types.ts";

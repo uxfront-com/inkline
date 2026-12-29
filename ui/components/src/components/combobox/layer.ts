@@ -13,8 +13,8 @@
 // `Space`, `Home`, `End` and the side arrows are the text field's own.
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
 import { startPosition } from "../../floating/position";
-import { countSoon, isComposing, showOption, stepOf } from "../../list/filtering";
-import { moveHighlight } from "../../list/listbox";
+import { countSoon, isComposing, showOption, stepOf } from "../../options/filtering";
+import { moveHighlight } from "../../options/listbox";
 import type { SelectItem, SelectOption } from "../select/types.ts";
 import { fillLabel, flatOptions } from "../select/value";
 import {

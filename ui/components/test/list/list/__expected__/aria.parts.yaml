@@ -1,0 +1,28 @@
+- list "Without the picture":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+    - text: Mathematician Owner
+    - button "Remove ada"
+- list "Without the description":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+    - text: Owner
+    - button "Remove ada"
+- list "Without the detail":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+    - text: Mathematician
+    - button "Remove ada"
+- list "Without the actions":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+    - text: Mathematician Owner
+- list "Without the link":
+  - listitem:
+    - text: Ada Lovelace Mathematician Owner
+    - button "Remove ada"
+- status

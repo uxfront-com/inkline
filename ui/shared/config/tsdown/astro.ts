@@ -20,7 +20,7 @@ export function tsdownConfig(dir: string): UserConfig {
 			{ from: "../components/dist/astro/recipes.ts", to: "dist" },
 			// The listbox's rows, which the Select and the Combobox draw their options and groups from on
 			// the server too.
-			{ from: "../components/dist/astro/list/listbox.ts", to: "dist/list" },
+			{ from: "../components/dist/astro/options/listbox.ts", to: "dist/options" },
 			// The Unframework helpers the components import, like `_unframework/scopeAttributes`.
 			{ from: "../components/dist/astro/_unframework", to: "dist" },
 			{ from: "./.styleframe/css/index.css", to: "dist/" },
