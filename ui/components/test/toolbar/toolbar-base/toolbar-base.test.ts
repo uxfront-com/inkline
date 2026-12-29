@@ -352,6 +352,8 @@ describeTargets("toolbar/toolbar-base", () => {
 					await settled();
 					close(panel, false);
 					await settled();
+					// Before any key, since a phone's button for the next field presses no `Tab`.
+					expect(named(view, "Print").tabIndex).toBe(0);
 					expect(await tabBack()).toBe("Print");
 					expect(await press("Tab")).toBe("After");
 					// Back on, it's a tool again, and the last one used while nothing happens to it.
@@ -387,6 +389,7 @@ describeTargets("toolbar/toolbar-base", () => {
 			// An attribute the toolbar watches, since a style alone changes no size here.
 			named(view, "Copy").hidden = true;
 			await settled();
+			expect(named(view, "Help").tabIndex).toBe(0);
 			hide(view, "panel", false);
 			focusOn(view, "before");
 			expect(await press("Tab")).toBe("Help");
