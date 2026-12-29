@@ -4,6 +4,7 @@
  * `IDatePickerBase` imports it, and only from its hooks, since Astro's package leaves the announcer out.
  */
 import { prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
+import { PRESSED } from "../calendar/pressed";
 
 /** Tells the component its calendar closed. */
 export const CLOSED = "datepickerclosed";
@@ -53,30 +54,24 @@ export function writeForm(root: HTMLElement, stops: Array<string>, dates: Array<
 	});
 }
 
-/** Two frames, by when every framework has drawn a press. */
+/** Two frames, by when a page that turns a pick down has done so. */
 const drawn = (then: () => void) =>
 	requestAnimationFrame(() => {
 		requestAnimationFrame(then);
 	});
 
+/** Safari doesn't focus a button on a press, so focus would come back to something else. */
+function onClick({ target }: MouseEvent): void {
+	(target as Element).closest<HTMLElement>('[data-slot="toggle"]')?.focus();
+}
+
 /** Closes after a pick, also of the day that's already picked, which changes nothing people could see. */
-function onClick(root: HTMLElement, { target }: MouseEvent): void {
-	const pressed = target as Element;
-	// Safari doesn't focus a button on a press, so focus would come back to something else.
-	pressed.closest<HTMLElement>('[data-slot="toggle"]')?.focus();
-	const popup = popupOf(root);
-	const day = pressed.closest(DAY);
-	// A day people can't pick keeps it open, with its reason.
-	if (!popup || !day || day.getAttribute("aria-disabled") === "true") {
+function onPressed(root: HTMLElement, { target, detail: half }: CustomEvent<string>): void {
+	// Halfway through a range it stays open, and a day people can't pick keeps it open, with its reason.
+	if (half || (target as Element).getAttribute("aria-disabled") === "true") {
 		return;
 	}
-	const calendar = day.closest('[role="group"]');
-	drawn(() => {
-		// Halfway through a range, the Calendar says so.
-		if (popup.matches(":popover-open") && !calendar?.hasAttribute("data-picking")) {
-			popup.hidePopover();
-		}
-	});
+	drawn(() => popupOf(root)?.hidePopover());
 }
 
 /** Marks the Calendar's one tab stop, which is where the Popover puts focus as it opens. */
@@ -109,7 +104,10 @@ export function connectDatePicker(root: HTMLElement, signal: AbortSignal): void 
 		},
 		capture,
 	);
-	root.addEventListener("click", (event) => onClick(root, event), { signal });
+	root.addEventListener("click", onClick, { signal });
+	root.addEventListener(PRESSED, (event) => onPressed(root, event as CustomEvent<string>), {
+		signal,
+	});
 	// On the document, since the form can be anywhere in it. The browser empties the inputs once the
 	// event is over, and the page can still stop it until then.
 	root.ownerDocument.addEventListener(

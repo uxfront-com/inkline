@@ -1,0 +1,8 @@
+{
+	"description": "The styled hamburger menu with `open` bound one way, as in a Navigation Menu.",
+	"main": "../../../src/components/hamburger-menu/styled/IHamburgerMenu.uf.tsx",
+	"ssr": {
+		"closed": { "props": { "open": false } },
+		"open": { "props": { "open": true } }
+	}
+}

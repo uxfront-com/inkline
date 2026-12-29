@@ -1,0 +1,10 @@
+{
+	"description": "The styled chat message: its markup and classes, its sides and sizes, a continued one, wide content on a phone, its focus ring, another language, forced colors and less motion.",
+	"ssr": {
+		"talk": { "props": {} },
+		"looks": { "props": { "scenario": "looks" } },
+		"wide": { "props": { "scenario": "wide" } },
+		"empty": { "props": { "scenario": "empty" } },
+		"hebrew": { "props": { "scenario": "hebrew" } }
+	}
+}

@@ -43,7 +43,7 @@ describeTargets("toggle-group/toggle-group-base", () => {
 		await view.expectParity("picked");
 	});
 
-	it("toggle-group/form-reset: says when its form was reset, once", interactive, async () => {
+	it("toggle-group/form-reset: says so once for each reset of its form", interactive, async () => {
 		const view = await mountScenario(ToggleGroupBaseCase, "default");
 		await userEvent.click(radio(view, "map"));
 		await expect.poll(() => view.emitted("view")).toEqual([["map"]]);
@@ -53,5 +53,16 @@ describeTargets("toggle-group/toggle-group-base", () => {
 		expect(radio(view, "list").checked).toBe(true);
 		expect(view.emitted("view")).toEqual([["map"], ["list"]]);
 		expect(view.emitted("reset")).toHaveLength(1);
+		const sent = () => [...new FormData(view.container.querySelector("form")!)];
+		expect(sent()).toEqual([["view", "list"]]);
+
+		await userEvent.click(radio(view, "map"));
+		await expect.poll(sent).toEqual([["view", "map"]]);
+		await press(view, "Reset");
+		await expect.poll(() => view.emitted("reset")).toHaveLength(2);
+		await settled();
+		expect(sent()).toEqual([["view", "list"]]);
+		expect(view.emitted("view")).toEqual([["map"], ["list"], ["map"], ["list"]]);
+		expect(view.emitted("reset")).toHaveLength(2);
 	});
 });

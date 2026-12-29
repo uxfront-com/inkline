@@ -1,0 +1,14 @@
+{
+	"description": "The styled hamburger menu against the Open Components rules: alone, under each name, in the three sizes, over a list, a Drawer and a Navigation Menu, with attributes of the page's own, in the seven shapes and in German and Arabic.",
+	"ssr": {
+		"plain": { "props": { "scenario": "plain" } },
+		"names": { "props": { "scenario": "names" } },
+		"sizes": { "props": { "scenario": "sizes" } },
+		"list": { "props": { "scenario": "list" } },
+		"drawer": { "props": { "scenario": "drawer" } },
+		"toggle": { "props": { "scenario": "toggle" } },
+		"root": { "props": { "scenario": "root" } },
+		"shapes": { "props": { "scenario": "shapes", "initial": true } },
+		"languages": { "props": { "scenario": "languages" } }
+	}
+}

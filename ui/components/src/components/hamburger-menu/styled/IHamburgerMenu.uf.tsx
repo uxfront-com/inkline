@@ -5,6 +5,8 @@ import IHamburgerMenuBase from "../headless/IHamburgerMenuBase.uf.tsx";
 import type { HamburgerMenuProps } from "../types.ts";
 
 export default function IHamburgerMenu({
+	label,
+	showLabel,
 	ariaLabel,
 	ariaControls,
 	disabled,
@@ -18,6 +20,8 @@ export default function IHamburgerMenu({
 		<IHamburgerMenuBase
 			class={hamburgerMenuRecipe({ color, size, animation, active: open.value ? "true" : "false" })}
 			v-model:open={open.value}
+			label={label}
+			showLabel={showLabel}
 			ariaLabel={ariaLabel}
 			ariaControls={ariaControls}
 			disabled={disabled}

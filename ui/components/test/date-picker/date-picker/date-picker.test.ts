@@ -109,6 +109,22 @@ async function closed() {
 	await frames();
 }
 
+/** Presses a day, and runs each frame it asks for before a framework can draw, as on a slow device. */
+async function pressBeforeDrawing(date: string) {
+	const real = window.requestAnimationFrame;
+	const asked: Array<FrameRequestCallback> = [];
+	window.requestAnimationFrame = (then) => asked.push(then);
+	try {
+		day(date).click();
+		while (asked.length) {
+			asked.shift()!(performance.now());
+		}
+	} finally {
+		window.requestAnimationFrame = real;
+	}
+	await new Promise((resolve) => setTimeout(resolve, 100));
+}
+
 /** The server's native field as a script finds it, with what people entered while it loaded. */
 function served(id: string, date: string) {
 	const input = document.createElement("input");
@@ -600,6 +616,35 @@ describeTargets("date-picker/date-picker", () => {
 		expect(changes()).toBe("2026-12-28/2026-12-31");
 		expect(document.activeElement).toBe(button());
 	});
+
+	it(
+		"date-picker/closes-on-pick: drawn late, a range stays open after its first press",
+		interactive,
+		async () => {
+			await mount({ range: true });
+			await open();
+			await pressBeforeDrawing("2026-12-30");
+			expect(isOpen()).toBe(true);
+			// The first day is still held, so one more press is a whole range.
+			await click(day("2026-12-31"));
+			await closed();
+			expect(value()).toBe("2026-12-30/2026-12-31");
+		},
+	);
+
+	it(
+		"date-picker/closes-on-pick: drawn late, a range closes on its second press",
+		interactive,
+		async () => {
+			await mount({ range: true });
+			await open();
+			await click(day("2026-12-30"));
+			await pressBeforeDrawing("2026-12-31");
+			await closed();
+			expect(value()).toBe("2026-12-30/2026-12-31");
+			expect(document.activeElement).toBe(button());
+		},
+	);
 
 	for (const range of [false, true]) {
 		it(

@@ -580,14 +580,21 @@ describeTargets("toggle-group/toggle-group", () => {
 		async () => {
 			const view = await mount("form");
 			const reset = () => userEvent.click(button(view, "Reset"));
-			for (const [round, label] of [
-				[1, "Map"],
-				[2, "Table"],
+			const form = view.container.querySelector("form")!;
+			// The form has another id for a moment, and gets back the one it had, or none.
+			for (const [round, label, id] of [
+				[1, "Map", null],
+				[2, "Table", "settings"],
 			] as const) {
+				if (id !== null) {
+					form.id = id;
+				}
 				await userEvent.click(item(group(view, "View"), label));
 				await userEvent.click(item(group(view, "Other"), label));
 				await expect.poll(() => view.emitted("other")).toHaveLength(round * 2 - 1);
 				await expect.poll(() => view.emitted("view")).toHaveLength(round * 2 - 1);
+				const picked = label.toLowerCase();
+				expect(sent(view)).toBe(`view=${picked}&other=${picked}`);
 				await reset();
 				await expect.poll(() => on(group(view, "View"))).toEqual(["List"]);
 				await expect.poll(() => on(group(view, "Other"))).toEqual([]);
@@ -595,6 +602,7 @@ describeTargets("toggle-group/toggle-group", () => {
 				await expect.poll(() => view.emitted("other")).toHaveLength(round * 2);
 				await settled();
 				expect(sent(view)).toBe("view=list");
+				expect(form.getAttribute("id")).toBe(id);
 			}
 			// The app hears each change once.
 			expect(view.emitted("view")).toEqual([["map"], ["list"], ["table"], ["list"]]);
@@ -657,6 +665,23 @@ describeTargets("toggle-group/toggle-group", () => {
 		await settled();
 		expect(on(group(view, "View"))).toEqual(["Map"]);
 		expect(view.emitted("view")).toEqual([["map"]]);
+		expect(sent(view)).toBe("view=map");
+	});
+
+	it("toggle-group/form-reset: keeps focus on the radio that has it", interactive, async () => {
+		const view = await mount("form");
+		await userEvent.click(item(group(view, "View"), "Map"));
+		await expect.poll(() => view.emitted("view")).toEqual([["map"]]);
+		const map = radios(group(view, "View")).find((radio) => radio.value === "map")!;
+		expect(document.activeElement).toBe(map);
+		const blurred = vi.fn<() => void>();
+		map.addEventListener("blur", blurred);
+		// From a script, since a press on Reset takes the focus itself.
+		view.container.querySelector("form")!.reset();
+		await expect.poll(() => view.emitted("view")).toEqual([["map"], ["list"]]);
+		await settled();
+		expect(document.activeElement).toBe(map);
+		expect(blurred).not.toHaveBeenCalled();
 	});
 
 	// The layout.
