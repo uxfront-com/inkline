@@ -23,6 +23,7 @@ import {
 	shows,
 	stops,
 	useNavbarPage,
+	withoutReset,
 } from "../page";
 import NavbarCase from "./NavbarCase.uf.tsx";
 
@@ -532,10 +533,13 @@ describeTargets("navbar/navbar", () => {
 		for (const value of ["no-preference", "reduce"]) {
 			await emulate({ name: "prefers-reduced-motion", value });
 			const view = await mountPage({ scenario: "page" });
-			for (const element of [bar(), ...bar().children]) {
-				const { transitionDuration, animationName } = getComputedStyle(element);
-				expect([transitionDuration, animationName]).toEqual(["0s", "none"]);
-			}
+			const motion = withoutReset(() =>
+				[bar(), ...bar().children].map((element) => {
+					const { transitionDuration, animationName } = getComputedStyle(element);
+					return [transitionDuration, animationName];
+				}),
+			);
+			expect(motion).toEqual(motion.map(() => ["0s", "none"]));
 			const height = bar().offsetHeight;
 			scrollTo(0, 1000);
 			await frames();

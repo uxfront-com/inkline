@@ -121,3 +121,14 @@ export async function withTouch(run: () => Promise<void>) {
 		await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: false });
 	}
 }
+
+/** Reads a style without the harness's reset, which takes every transition and animation away. */
+export function withoutReset<T>(read: () => T): T {
+	const reset = find("style[data-uf-determinism]") as HTMLStyleElement;
+	reset.disabled = true;
+	try {
+		return read();
+	} finally {
+		reset.disabled = false;
+	}
+}
