@@ -5,6 +5,7 @@ import type { DateRange } from "../../calendar/types.ts";
 import IField from "../../field/styled/IField.uf.tsx";
 import IDatePicker from "../styled/IDatePicker.uf.tsx";
 
+// Room below the last field, so its calendar opens whole in a frame as tall as the example.
 /**
  * The three variants, then the two colors that stay the same in both themes. `variant` and `color` style the
  * field, as they do an Input's, and the calendar keeps the theme's own colors.
@@ -16,7 +17,7 @@ export default function DatePickerVariants() {
 	const date = ref<string | DateRange>("2026-12-31");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="variant-default" label="Delivery date, default">
 				{{
 					default: (control) => (
