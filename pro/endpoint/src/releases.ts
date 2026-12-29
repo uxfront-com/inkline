@@ -18,7 +18,7 @@ export type Choice =
 	| { kind: "serve"; version: string }
 	/**
 	 * The key's updates ended before the version it asks for, or before any version with the item.
-	 * `newest` is the newest version it covers, when there's one.
+	 * `newest` is the newest version it covers that has the item, when there's one.
 	 */
 	| { kind: "ended"; updatesUntil: string; newest: string | undefined }
 	/** No such version has the item. `newest` is the newest one the key covers that does. */
@@ -47,6 +47,24 @@ export function compareVersions(a: string, b: string): number {
 		return Number(tagA === undefined) - Number(tagB === undefined);
 	}
 	return tagA === tagB ? Number(partsA[4]) - Number(partsB[4]) : tagA < tagB ? -1 : 1;
+}
+
+/**
+ * The list in `releases.json`, or none when there's no file yet. It throws on anything else, so a
+ * broken list reads as files that can't be read, and never as an item that doesn't exist.
+ */
+export function readReleases(list: unknown): Array<Release> {
+	if (list === undefined) {
+		return [];
+	}
+	const isRelease = (release: Partial<Release> | null): release is Release =>
+		typeof release?.version === "string" &&
+		typeof release.uploadedAt === "string" &&
+		Array.isArray(release.items);
+	if (!Array.isArray(list) || !list.every(isRelease)) {
+		throw new TypeError("releases.json isn't a list of releases");
+	}
+	return list;
 }
 
 /** Whether any version has an item of this name. */
@@ -84,7 +102,7 @@ export function chooseRelease(
 	const ended: Choice = {
 		kind: "ended",
 		updatesUntil: new Date(end).toISOString().slice(0, "2027-12-29".length),
-		newest: newest ?? newestOf(covered),
+		newest,
 	};
 	if (asked === undefined) {
 		return newest === undefined ? ended : { kind: "serve", version: newest };

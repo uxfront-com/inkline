@@ -60,7 +60,8 @@ A refusal is JSON with `error` and `message`. It says what's wrong and what to d
 | 503    | Polar or the bucket can't be reached                               |                          |
 
 - **A 401 for a key can't say why.** Polar gives one answer for a mistyped, a revoked and an expired key, so the message names all three.
-- **`updatesUntil` is a date, like `2027-12-29`,** and `newest` is the newest version the key covers. `inkline` writes its own message from them.
+- **`updatesUntil` is a date, like `2027-12-29`,** and `newest` is the newest version the key covers that has the item. `inkline` writes its own message from them.
+- **A 403 has no `newest` when the item came out after the key's year.** The key covers no version of that item, so the message says to renew the license.
 - **A 409 means the version was never uploaded,** or it's older than the item. `newest` is then the newest version the key covers that has the item.
 - **A 503 never calls a key wrong.** When Polar doesn't answer in 5 seconds, or answers with anything but a 200 or a 404, the message says that keys can't be checked right now.
 
@@ -83,6 +84,7 @@ A key covers every version uploaded in the year after Polar made it, and every v
 | No version                              | The newest one         | The newest one from their year                                  |
 | A version from their year, or before it | That one               | That one                                                        |
 | A later version                         | Doesn't happen         | A 403 with the day their updates ended and the newest they have |
+| An item that came out after their year  | Doesn't happen         | A 403 with the day their updates ended, and no version          |
 
 "Newest" goes by the version's number and not by its upload date, so a fix to an old line that's uploaded after a new major version doesn't become the newest.
 

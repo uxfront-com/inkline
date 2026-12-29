@@ -4,7 +4,7 @@
  */
 import type { KeyAnswer, KeySource } from "./keys.ts";
 import type { Release } from "./releases.ts";
-import { chooseRelease, hasItem } from "./releases.ts";
+import { chooseRelease, hasItem, readReleases } from "./releases.ts";
 
 /** The part of the R2 bucket the route reads. */
 export interface Files {
@@ -86,11 +86,11 @@ const REFUSALS = {
 	},
 } satisfies Record<string, Refusal>;
 
-/** A key whose year of updates ended before the version it asks for. */
+/** A key whose year of updates ended before the version it asks for, or before the item came out. */
 function ended(updatesUntil: string, newest: string | undefined): Refusal {
 	const covers =
 		newest === undefined
-			? "It covers no version of this component."
+			? "It covers no version of this component, which came out later. Renew the license to get it."
 			: `The newest version it covers is ${newest}. Install that version of the package, and ask for it with ?${VERSION_PARAMETER}=${newest}.`;
 	return {
 		status: STATUS.forbidden,
@@ -121,7 +121,7 @@ export async function answer(request: Request, files: Files, keys: KeySource): P
 
 	let releases: Array<Release>;
 	try {
-		releases = (await (await files.get(releasesPath(framework)))?.json<Array<Release>>()) ?? [];
+		releases = readReleases(await (await files.get(releasesPath(framework)))?.json());
 	} catch (error) {
 		return unavailable("files", error);
 	}

@@ -79,14 +79,26 @@ describe("chooseRelease", () => {
 		expect(choice).toEqual({ kind: "ended", updatesUntil: "2025-03-01", newest: undefined });
 	});
 
-	it("names the newest version it covers when the item came out after the year", () => {
-		const early = at("2025-02-01T00:00:00.000Z");
-		expect(chooseRelease(RELEASES, "kanban", undefined, early)).toEqual({
+	it.each([undefined, "1.0.0", "1.1.0", "9.9.9"])(
+		"names no version when the item came out after the year, asked for %s",
+		(asked) => {
+			// 1.0.0 is in the key's year, and has no kanban to install.
+			expect(chooseRelease(RELEASES, "kanban", asked, at("2025-02-01T00:00:00.000Z"))).toEqual({
+				kind: "ended",
+				updatesUntil: "2026-02-01",
+				newest: undefined,
+			});
+		},
+	);
+
+	it("names the newest version with the item, and not a newer one without it", () => {
+		const releases = [...RELEASES, { ...RELEASES[0], version: "1.2.0", items: ["data-table"] }];
+		// 1.2.0 is the newest the key covers, and kanban's newest there is 1.1.0.
+		expect(chooseRelease(releases, "kanban", "2.0.0", PAST)).toEqual({
 			kind: "ended",
-			updatesUntil: "2026-02-01",
-			newest: "1.0.0",
+			updatesUntil: "2027-02-02",
+			newest: "1.1.0",
 		});
-		expect(chooseRelease(RELEASES, "kanban", "1.0.0", early).kind).toBe("ended");
 	});
 
 	it.each([

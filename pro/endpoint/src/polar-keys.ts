@@ -6,7 +6,7 @@
  */
 import type { KeyAnswer, KeySource } from "./keys.ts";
 
-/** The Worker's settings for Polar. The token is a secret, and the rest are plain variables. */
+/** The Worker's settings for Polar. Polar's address is a plain variable, and the rest are secrets. */
 export interface PolarSettings {
 	/** An organization token with the `license_keys:write` scope. */
 	POLAR_TOKEN?: string;

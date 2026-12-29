@@ -150,10 +150,17 @@ describe("a key whose year of updates has ended", () => {
 	});
 
 	it("is refused an item that came out after its year, by name alone too", async () => {
-		for (const path of ["/r/react/kanban.json", "/r/react/kanban.json?version=1.1.0"]) {
+		for (const version of ["", "?version=1.0.0", "?version=1.1.0"]) {
+			const path = `/r/react/kanban.json${version}`;
 			const { status, body, text } = await ask(path, "Bearer early");
 			expect(status).toBe(403);
-			expect(body).toMatchObject({ updatesUntil: "2026-02-01", newest: "1.0.0" });
+			// 1.0.0 is in its year and has no kanban, so there's no version to send it to.
+			expect(body).toEqual({
+				error: "Inkline Pro",
+				message:
+					"This license key is good, and its year of updates ended on 2026-02-01. It covers no version of this component, which came out later. Renew the license to get it.",
+				updatesUntil: "2026-02-01",
+			});
 			expect(text).not.toContain(CONTENT);
 		}
 	});
@@ -165,7 +172,7 @@ describe("a key whose year of updates has ended", () => {
 		expect(body).toEqual({
 			error: "Inkline Pro",
 			message:
-				"This license key is good, and its year of updates ended on 2025-01-01. It covers no version of this component.",
+				"This license key is good, and its year of updates ended on 2025-01-01. It covers no version of this component, which came out later. Renew the license to get it.",
 			updatesUntil: "2025-01-01",
 		});
 	});
@@ -293,7 +300,11 @@ describe("an outage", () => {
 		};
 		const missing = filesOf({ "r/react/releases.json": FILES["r/react/releases.json"] ?? "" });
 		const notJson = filesOf({ "r/react/releases.json": "<html>" });
-		for (const files of [{ get: broken }, item, missing, notJson]) {
+		const notList = filesOf({ "r/react/releases.json": '{"version":"1.0.0"}' });
+		const noItems = filesOf({
+			"r/react/releases.json": '[{"version":"1.0.0","uploadedAt":"2026-01-10T00:00:00.000Z"}]',
+		});
+		for (const files of [{ get: broken }, item, missing, notJson, notList, noItems]) {
 			const { status, body } = await ask(ITEM, "Bearer good", { files });
 			expect(status).toBe(503);
 			expect(body.message).toBe(
@@ -301,7 +312,7 @@ describe("an outage", () => {
 			);
 		}
 		expect(log.mock.calls.map((call) => String(call[0]))).toEqual(
-			Array.from({ length: 4 }, () => "Can't read the files:"),
+			Array.from({ length: 6 }, () => "Can't read the files:"),
 		);
 	});
 
