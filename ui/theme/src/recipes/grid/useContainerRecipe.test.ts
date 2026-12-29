@@ -65,6 +65,13 @@ describe("useContainerRecipe", () => {
 		expect(width(":where(.layout-container.-size-full)")).toBe("100%");
 	});
 
+	it("layout/reading-width keeps the space at its sides out of the content's width", () => {
+		const { declared } = setup();
+
+		// Without it, the space is added on top, in a project with no reset of its own.
+		expect(declared(".layout-container").boxSizing).toBe("border-box");
+	});
+
 	it("layout/mirrors-in-rtl sets its sides by start and end", () => {
 		const { declared } = setup();
 		const properties = Object.keys(declared(".layout-container"));

@@ -68,6 +68,29 @@ describe("useGridRecipe", () => {
 		]);
 	});
 
+	it("takes a limit in its options, so TypeScript knows 2, 3 and 4", () => {
+		const s = styleframe();
+		useDesignTokensPreset(s);
+		// `check-types` fails here when the keys are numbers, which the types leave out.
+		const recipe = useGridRecipe(s, {
+			defaultVariants: { columns: "3" },
+			filter: { columns: ["2", "3", "4"] },
+		});
+
+		expect(recipe.defaultVariants?.columns).toBe("3");
+		expect(Object.keys(recipe.variants?.columns ?? {})).toEqual(["2", "3", "4"]);
+	});
+
+	it("takes a list's margin, padding and bullets away", () => {
+		const { declared } = setup();
+
+		expect(declared(".layout-grid")).toMatchObject({
+			margin: "0",
+			padding: "0",
+			listStyle: "none",
+		});
+	});
+
 	it("sets every token at zero specificity, so one class of yours wins", () => {
 		const { selectors, tokens } = setup();
 		const setting = selectors.filter((rule) => rule.variables.length > 0);

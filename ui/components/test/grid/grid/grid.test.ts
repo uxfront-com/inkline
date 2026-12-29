@@ -233,6 +233,13 @@ describeTargets("grid/grid", () => {
 		expect(view.container.scrollWidth).toBe(NARROW);
 	});
 
+	it("layout/long-content keeps a Container with code inside a column that would grow", async () => {
+		const view = await mount(GridCase, { props: { scenario: "track" } });
+		widen(view, NARROW);
+		expect(runsOut(view.container)).toEqual([]);
+		expect(view.container.scrollWidth).toBe(NARROW);
+	});
+
 	it("layout/columns-follow-room gives one grid 3, 2 and 1 columns in three boxes, on one screen", async () => {
 		const view = await mountScenario(GridCase, "recipe");
 		const got = [1000, 600, NARROW].map((width) => {
@@ -260,6 +267,20 @@ describeTargets("grid/grid", () => {
 			const wide = [1101, 1103, 1111, 1127, 1151, 1199, 1250];
 			expect(wide.map(tracks)).toEqual(wide.map(() => limit));
 			expect(tracks(NARROW)).toBe(1);
+			await view.unmount();
+		}
+	});
+
+	it("aside-start puts the narrower box first, and aside-end last", async () => {
+		for (const [columns, wider] of [
+			["aside-start", 1],
+			["aside-end", 0],
+		] as const) {
+			const view = await mount(GridCase, { props: { scenario: "long", columns } });
+			widen(view, 1000);
+			const widths = itemsOf(find(view, "#long")).map((item) => item.getBoundingClientRect().width);
+			expect(widths, columns).toHaveLength(2);
+			expect(widths[wider], columns).toBeGreaterThan(widths[1 - wider]! * 2);
 			await view.unmount();
 		}
 	});

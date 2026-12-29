@@ -46,9 +46,9 @@ export const useGridRecipe = createUseRecipe(
 		variants: {
 			columns: {
 				fit: {},
-				2: {},
-				3: {},
-				4: {},
+				"2": {},
+				"3": {},
+				"4": {},
 				"aside-start": {},
 				"aside-end": {},
 			},

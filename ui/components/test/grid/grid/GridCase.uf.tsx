@@ -8,8 +8,8 @@ const WIDE =
 	"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%2290%22%2F%3E";
 
 interface GridCaseProps extends Pick<GridRecipeProps, "columns" | "gap"> {
-	/** `recipe` is the three layouts, `long` two items too wide for a column, and `nested` a grid in a grid. */
-	scenario?: "recipe" | "long" | "nested" | "column";
+	/** `recipe` is the three layouts, `long` two items too wide for a column, `nested` a grid in a grid, and `column` and `track` a Container in a flex column and in a grid's. */
+	scenario?: "recipe" | "long" | "nested" | "column" | "track";
 }
 
 export default function GridCase({
@@ -69,6 +69,15 @@ export default function GridCase({
 				<div class="case-column">
 					<article class={containerRecipe({ size: "prose" })} id="short">
 						Short
+					</article>
+				</div>
+			) : null}
+			{scenario === "track" ? (
+				<div class="case-track">
+					<article class={containerRecipe({})} id="track">
+						<div class="case-code" role="region" aria-label="Code" tabindex="0">
+							{LONG}
+						</div>
 					</article>
 				</div>
 			) : null}
