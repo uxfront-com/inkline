@@ -12,7 +12,13 @@ import { ROOT } from "./recipes.ts";
 /** What the scripts have to know about a family and can't read from its components. */
 export interface FamilyLists {
 	/** The functions the base entry exports beside the components, with their types, by module. */
-	functions?: Array<{ module: string; values: Array<string>; types: Array<string> }>;
+	functions?: Array<{
+		module: string;
+		values: Array<string>;
+		types: Array<string>;
+		/** Whether they work out what a server renders, so Astro's package exports them too. */
+		onServer?: boolean;
+	}>;
 	/** The types of data the base entry exports, from the family's `types.ts`. */
 	types?: Array<string>;
 	/** The components that only another component of the family renders, so no entry exports them. */

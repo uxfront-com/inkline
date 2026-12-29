@@ -1,0 +1,12 @@
+.styleframe/
+# Unframework: the build, the registry's build, the test run's scratch and failure screenshots, and visual's run directory and specs.
+dist/
+dist-registry/
+.reports/
+.live/
+.vitest/
+.unframework/
+# The static previews `preview:build` writes, which `preview:deploy` deploys.
+preview/
+preview-*/
+.registry/

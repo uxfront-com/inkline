@@ -33,7 +33,8 @@ import { viteConfig } from "@inkline/shared/config/vite/react";
 export default viteConfig(import.meta.dirname);
 ```
 
-- **The paths are those of Inkline's layout:** `ui/<framework>` beside `ui/components`. A tsconfig file writes them from `${configDir}`, the folder of the `tsconfig.json` that extends it.
+- **The paths are those of Inkline's layout:** `ui/<framework>` beside `ui/components`, and `pro/<framework>` beside `pro/components`. A tsconfig file writes them from `${configDir}`, the folder of the `tsconfig.json` that extends it.
+- **A package with no `./styled` export has no look,** like Inkline Pro's. [`config/entries.ts`](./config/entries.ts) reads that from its `package.json`, so it gets one entry, no Styleframe plugin and no stylesheet.
 - **A setting that names one component family stays in Inkline's own file,** like the overrides in the root [`oxlint.config.ts`](../../oxlint.config.ts) and the `include` of [`ui/astro/tsconfig.json`](../astro/tsconfig.json).
 - **The tsconfig files ship from `config/tsconfig/`, at the path `extends` names.** Angular's compiler never reads a package's `exports` for them. When it can't find the file, it drops `angularCompilerOptions` with no error, and `@inkline/angular` ships compiled for one Angular version only. `test/dist.test.ts` in `ui/angular` checks for that.
 

@@ -1,7 +1,8 @@
 import react from "@vitejs/plugin-react";
 import type { UserConfig } from "vite";
 
-import { ENTRIES, EXTERNAL, recipes } from "./library.ts";
+import { entries } from "../entries.ts";
+import { EXTERNAL, recipes } from "./library.ts";
 
 /** The Vite build of a React package, from its folder. */
 export function viteConfig(dir: string): UserConfig {
@@ -13,7 +14,7 @@ export function viteConfig(dir: string): UserConfig {
 		oxc: { jsx: { runtime: "automatic", importSource: "react" } },
 		build: {
 			lib: {
-				entry: ENTRIES,
+				entry: entries(dir, "./src"),
 				formats: ["es"],
 				fileName: (_format, entryName) => `${entryName}.js`,
 				cssFileName: "index",

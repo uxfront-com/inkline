@@ -2,7 +2,8 @@
  * An npm registry that serves the packed packages of the workspace, for as long as the check runs.
  * npm holds only placeholders of them until the first release, and an item pins the versions the
  * next one publishes, like `@inkline/vue@0.3.0`. So each app takes the `@inkline` scope from here, and
- * installs those versions as it will from npm.
+ * installs those versions as it will from npm. Inkline Pro's packages come from here the same way, and
+ * nobody needs an account for them, so it refuses a request with credentials.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -36,6 +37,10 @@ export async function startRegistry(
 	packages: Array<PackedPackage>,
 ): Promise<{ url: string; server: Server }> {
 	const server = createServer((request, response) => {
+		if (request.headers.authorization !== undefined) {
+			response.writeHead(400).end("a public package needs no credentials");
+			return;
+		}
 		const path = decodeURIComponent(request.url ?? "/").slice(1);
 		const requested = packages.find(
 			({ tarball, manifest }) => path === manifest.name || path === basename(tarball),

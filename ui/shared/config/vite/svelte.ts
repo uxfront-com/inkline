@@ -2,7 +2,8 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import type { UserConfigFnObject } from "vite";
 import { defineConfig } from "vite";
 
-import { ENTRIES, EXTERNAL, recipes } from "./library.ts";
+import { entries } from "../entries.ts";
+import { EXTERNAL, recipes } from "./library.ts";
 
 /** The mode of the second build, `vite build --mode server`, which compiles the components for SSR. */
 const SERVER = "server";
@@ -22,7 +23,7 @@ export function viteConfig(dir: string): UserConfigFnObject {
 			ssr: mode === SERVER,
 			emptyOutDir: mode !== SERVER,
 			lib: {
-				entry: ENTRIES,
+				entry: entries(dir, "./src"),
 				formats: ["es"],
 				fileName: (_format, entryName) => `${entryName}.js`,
 				cssFileName: "index",

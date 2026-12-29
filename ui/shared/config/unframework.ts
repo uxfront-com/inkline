@@ -68,8 +68,11 @@ function utilityClasses(content: string): Array<string> {
 	);
 }
 
-/** The Unframework settings of a `ui/components`, from its folder. */
-export function unframeworkConfig(dir: string): UnframeworkConfig {
+/**
+ * The Unframework settings of a folder of components. `base` is the folder of the components they're
+ * built on, whose recipes their pages need too.
+ */
+export function unframeworkConfig(dir: string, base?: string): UnframeworkConfig {
 	return {
 		targets: ["react", "vue", "svelte", "solid", "angular", "qwik", "astro"],
 		srcDir: "src",
@@ -85,7 +88,9 @@ export function unframeworkConfig(dir: string): UnframeworkConfig {
 		vite: ({ target, mode }) => {
 			const plugin = styleframe({
 				entry: resolve(dir, "styleframe.config.ts"),
-				include: [resolve(dir, "src/**/*.styleframe.ts")],
+				include: [dir, ...(base ? [base] : [])].map((folder) =>
+					resolve(folder, "src/**/*.styleframe.ts"),
+				),
 				// The examples lay themselves out with utility classes, like `_gap:xs`, which the scanner
 				// finds so the stylesheet carries them. Its JSX extractor reads only `className`, and
 				// Unframework writes `class`.

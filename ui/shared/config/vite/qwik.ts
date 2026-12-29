@@ -1,7 +1,8 @@
 import { qwikVite } from "@qwik.dev/core/optimizer";
 import type { UserConfig } from "vite";
 
-import { ENTRIES, EXTERNAL, recipes } from "./library.ts";
+import { entries } from "../entries.ts";
+import { EXTERNAL, recipes } from "./library.ts";
 
 /** The Vite build of a Qwik package, from its folder. */
 export function viteConfig(dir: string): UserConfig {
@@ -12,7 +13,7 @@ export function viteConfig(dir: string): UserConfig {
 			target: "es2020",
 			outDir: "dist",
 			lib: {
-				entry: ENTRIES,
+				entry: entries(dir, "./src"),
 				formats: ["es"],
 				fileName: (format, entryName) => `${entryName}.qwik.${format === "es" ? "mjs" : "cjs"}`,
 				cssFileName: "index",

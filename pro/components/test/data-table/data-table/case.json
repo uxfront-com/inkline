@@ -1,0 +1,8 @@
+{
+	"description": "A data table that keeps its own search, sort, page and selection, with its look and without: the first page a server renders, and what people do in it.",
+	"ssr": {
+		"default": { "props": {} },
+		"selectable": { "props": { "selectable": true } },
+		"base": { "props": { "base": true, "selectable": true } }
+	}
+}

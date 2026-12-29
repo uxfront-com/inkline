@@ -1,5 +1,7 @@
 import type { UserConfig } from "tsdown";
 
+import { entries } from "../entries.ts";
+
 /**
  * The tsdown build of a Solid package, from its folder.
  *
@@ -8,10 +10,7 @@ import type { UserConfig } from "tsdown";
 export function tsdownConfig(dir: string): UserConfig {
 	return {
 		cwd: dir,
-		entry: {
-			index: "../components/dist/solid/index.ts",
-			styled: "../components/dist/solid/styled.ts",
-		},
+		entry: entries(dir, "../components/dist/solid"),
 		dts: { dtsOnly: true },
 		clean: false,
 	};

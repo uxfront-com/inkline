@@ -22,6 +22,10 @@
  *    server and renders the Toaster twice, as two requests: neither holds the text or a toast, and
  *    `toast()` stored nothing, so its handle's ID is empty. On Astro, the two give the same stack.
  *
+ * Then it packs each `@inkline-pro/<framework>`, and checks that it holds the behavior of the paid
+ * components, under their license, and none of their look (`pro.ts`). `pnpm run test:registry`
+ * installs it.
+ *
  * It exits with 1 when any stage fails, and prints what failed.
  */
 import { execFileSync } from "node:child_process";
@@ -44,6 +48,7 @@ import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
 import type { Renders } from "./fixtures.ts";
 import { fixture } from "./fixtures.ts";
+import { proProblems } from "./pro.ts";
 import {
 	catalogVersion,
 	COMMAND_TIMEOUT,
@@ -106,14 +111,15 @@ for (const framework of requested) {
 const failures: Array<string> = [];
 const work = mkdtempSync(join(tmpdir(), "inkline-package-check-"));
 try {
+	const frameworks = requested.length > 0 ? requested : available;
 	const shared = pack(join(ROOT, "ui/shared"), work);
-	for (const framework of requested.length > 0 ? requested : available) {
-		const problems = checkPackage(framework, join(work, framework), shared);
-		console.log(`${problems.length === 0 ? "pass" : "FAIL"} @inkline/${framework}`);
-		for (const problem of problems) {
-			console.log(`  - ${problem}`);
-		}
-		failures.push(...problems.map((problem) => `@inkline/${framework}: ${problem}`));
+	for (const framework of frameworks) {
+		report(`@inkline/${framework}`, checkPackage(framework, join(work, framework), shared));
+	}
+	const license = readFileSync(join(ROOT, "pro/LICENSE"), "utf8");
+	for (const framework of frameworks) {
+		const { extracted } = unpack(join(ROOT, "pro", framework), join(work, "pro", framework));
+		report(`@inkline-pro/${framework}`, proProblems(extracted, license));
 	}
 } finally {
 	rmSync(work, { recursive: true, force: true });
@@ -123,6 +129,24 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
+/** Prints how a package did, and keeps its problems for the exit. */
+function report(name: string, problems: Array<string>): void {
+	console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${name}`);
+	for (const problem of problems) {
+		console.log(`  - ${problem}`);
+	}
+	failures.push(...problems.map((problem) => `${name}: ${problem}`));
+}
+
+/** Packs a package into a folder, and unpacks the tarball beside it. */
+function unpack(packageDir: string, dir: string): { tarball: string; extracted: string } {
+	const extracted = join(dir, "package");
+	mkdirSync(extracted, { recursive: true });
+	const tarball = pack(packageDir, dir);
+	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
+	return { tarball, extracted };
+}
+
 /** Packs a package into a folder, and returns the tarball's path. */
 function pack(packageDir: string, destination: string): string {
 	const output = run("pnpm", ["pack", "--json", "--pack-destination", destination], packageDir);
@@ -130,14 +154,10 @@ function pack(packageDir: string, destination: string): string {
 }
 
 function checkPackage(framework: string, dir: string, shared: string): Array<string> {
-	const packageDir = join(ROOT, "ui", framework);
 	const project = join(dir, "project");
-	const extracted = join(dir, "package");
 	mkdirSync(project, { recursive: true });
 
-	const tarball = pack(packageDir, dir);
-	mkdirSync(extracted);
-	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
+	const { tarball, extracted } = unpack(join(ROOT, "ui", framework), dir);
 	const manifest = readJson<Manifest>(join(extracted, "package.json"));
 
 	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));

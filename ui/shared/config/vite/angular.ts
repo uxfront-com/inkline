@@ -3,7 +3,8 @@ import { resolve } from "node:path";
 import angular from "@analogjs/vite-plugin-angular";
 import type { UserConfig } from "vite";
 
-import { ENTRIES, EXTERNAL, recipes } from "./library.ts";
+import { entries } from "../entries.ts";
+import { EXTERNAL, recipes } from "./library.ts";
 
 /** The Vite build of an Angular package, from its folder. */
 export function viteConfig(dir: string): UserConfig {
@@ -36,7 +37,7 @@ export function viteConfig(dir: string): UserConfig {
 		build: {
 			target: "es2022",
 			lib: {
-				entry: ENTRIES,
+				entry: entries(dir, "./src"),
 				formats: ["es"],
 				fileName: (_format, entryName) => `fesm2022/${entryName}.mjs`,
 				cssFileName: "index",

@@ -1,5 +1,7 @@
 import type { UserConfig } from "tsdown";
 
+import { entries } from "../entries.ts";
+
 /**
  * The tsdown build of an Angular package, from its folder.
  *
@@ -9,10 +11,7 @@ import type { UserConfig } from "tsdown";
 export function tsdownConfig(dir: string): UserConfig {
 	return {
 		cwd: dir,
-		entry: {
-			index: "./dist/.ngc/index.d.ts",
-			styled: "./dist/.ngc/styled.d.ts",
-		},
+		entry: entries(dir, "./dist/.ngc", ".d.ts"),
 		dts: { dtsOnly: true, tsconfig: "tsconfig.types.json", resolver: "tsc" },
 		deps: { neverBundle: [/^@angular\//] },
 		clean: false,
