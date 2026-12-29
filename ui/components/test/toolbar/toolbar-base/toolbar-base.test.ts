@@ -459,6 +459,8 @@ describeTargets("toolbar/toolbar-base", () => {
 				expect(await press("End")).toBe("Copy");
 				named(view, "Copy").id = "faded";
 				focusOn(view, "after");
+				// An editor beside the bar can keep its key presses to itself.
+				document.activeElement!.addEventListener("keydown", (event) => event.stopPropagation());
 				rules.textContent = "#faded { visibility: hidden; }";
 				expect(await tabBack()).toBe("Print");
 				expect(await press("Tab")).toBe("After");
