@@ -4,9 +4,19 @@ export interface ConversationMessage {
 	id: number;
 	author: string;
 	status: ChatMessageStatus;
+	/** Only a reply has it: people know what they wrote, and the first message was there already. */
+	announce?: "status";
 	/** The paragraphs written so far. */
 	paragraphs: Array<string>;
 }
+
+/** What the conversation opens with. */
+export const FIRST: ConversationMessage = {
+	id: 0,
+	author: "Claude",
+	status: "done",
+	paragraphs: ["Ask me about chats and screen readers."],
+};
 
 /** How long the reply waits before its first word, and between two words, in milliseconds. */
 export const WAIT = 1200;

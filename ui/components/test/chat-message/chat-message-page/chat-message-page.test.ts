@@ -73,8 +73,8 @@ describeTargets("chat-message/chat-message-page", () => {
 		const field = find(view, "input");
 		field.focus();
 		await userEvent.keyboard("{Enter}");
-		await expect.poll(() => messages(view)).toHaveLength(2);
-		expect(messages(view).map(({ dataset }) => dataset.side)).toEqual(["end", "start"]);
+		await expect.poll(() => messages(view)).toHaveLength(3);
+		expect(messages(view).map(({ dataset }) => dataset.side)).toEqual(["start", "end", "start"]);
 		expect(last(view).dataset.status).toBe("waiting");
 		await expect.poll(() => last(view).dataset.status, NEXT).toBe("streaming");
 		await expect.poll(() => last(view).querySelectorAll("p").length, NEXT).toBe(2);
@@ -91,7 +91,7 @@ describeTargets("chat-message/chat-message-page", () => {
 		async () => {
 			const view = await mount(ChatMessageReply);
 			await press(view, "Send");
-			await expect.poll(() => messages(view)).toHaveLength(2);
+			await expect.poll(() => messages(view)).toHaveLength(3);
 			await press(view, "Stop");
 			await expect.poll(() => last(view).dataset.status).toBe("stopped");
 			// No words arrived, so there's no bubble.
@@ -180,6 +180,9 @@ describeTargets("chat-message/chat-message-page", () => {
 				);
 				const { width, height } = action.getBoundingClientRect();
 				expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
+				action.focus();
+				expect(document.activeElement).toBe(action);
+				expect(getComputedStyle(action).opacity).toBe("1");
 			}
 		} finally {
 			await touchScreen(false);

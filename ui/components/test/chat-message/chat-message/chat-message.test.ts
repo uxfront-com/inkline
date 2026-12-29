@@ -200,6 +200,13 @@ describeTargets("chat-message/chat-message", () => {
 		// In a right-to-left page the start side is the right one, and the end side the left one.
 		expect([direction("en"), avatarIsLeft("en")]).toEqual([["rtl", "ltr"], false]);
 		expect([direction("he-end"), avatarIsLeft("he-end")]).toEqual([["rtl", "rtl"], true]);
+		// The actions start where their bubble does, on the side the message is on.
+		const edges = (id: string) =>
+			["content", "actions"].map((name) => boxOf(find(view, `#${id}`), name));
+		const [english, copy] = edges("en");
+		expect(copy!.right).toBeCloseTo(english!.right, 0);
+		const [hebrew, copyHebrew] = edges("he-end");
+		expect(copyHebrew!.left).toBeCloseTo(hebrew!.left, 0);
 	});
 
 	it("chat-message/forced-colors gives each bubble an edge, and keeps each status", async () => {

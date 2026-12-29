@@ -39,7 +39,7 @@ export const button = (view: Page, name: string) =>
 	) as HTMLButtonElement;
 /** The buttons in the messages' actions, and none in a menu one of them opens. */
 export const actions = (view: Page) =>
-	[...view.container.querySelectorAll('[data-slot="actions"] button')].filter(
+	[...view.container.querySelectorAll<HTMLElement>('[data-slot="actions"] button')].filter(
 		(element) => !element.closest('[role="menu"]'),
 	);
 

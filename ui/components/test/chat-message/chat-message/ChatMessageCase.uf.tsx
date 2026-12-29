@@ -107,12 +107,14 @@ export default function ChatMessageCase({
 							{{
 								avatar: () => <IAvatar size="sm" initials="N" />,
 								default: () => "שלום",
+								actions: () => <IButton size="xs" variant="ghost" label="העתקה" />,
 							}}
 						</IChatMessage>
 						<IChatMessage id="en" author="נועה" lang="en">
 							{{
 								avatar: () => <IAvatar size="sm" initials="N" />,
 								default: () => "Hello, how are you?",
+								actions: () => <IButton size="xs" variant="ghost" label="Copy" />,
 							}}
 						</IChatMessage>
 					</div>

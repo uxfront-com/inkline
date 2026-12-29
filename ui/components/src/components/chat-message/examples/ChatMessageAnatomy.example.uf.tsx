@@ -24,8 +24,8 @@ import IChatMessage from "../styled/IChatMessage.uf.tsx";
  */
 export default function ChatMessageAnatomy() {
 	return (
-		<div inert class="_display:flex _justify-content:center _padding-inline:[3rem]">
-			<div class="_position:relative _width:[13.5rem] _padding-top:[2.25rem] _padding-bottom:[2.25rem]">
+		<div inert class="_display:flex _justify-content:center _padding-inline:[2.5rem]">
+			<div class="_position:relative _width:[12.5rem] _padding-top:[2.25rem] _padding-bottom:[2.25rem]">
 				<IChatMessage
 					class="_outline-width:[2px] _outline-style:solid _outline-color:focus _outline-offset:[4px] _border-radius:md"
 					author="Claude"
@@ -47,7 +47,7 @@ export default function ChatMessageAnatomy() {
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						1
 					</span>
-					<span class="_width:[1rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[0.75rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				</span>
 				<span
 					aria-hidden="true"
@@ -57,7 +57,7 @@ export default function ChatMessageAnatomy() {
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						2
 					</span>
-					<span class="_width:[1.5rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[0.75rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 				</span>
 				<span
 					aria-hidden="true"
@@ -94,7 +94,7 @@ export default function ChatMessageAnatomy() {
 					data-anatomy="6"
 					class="_position:absolute _top:[4.6875rem] _inset-inline-start:[12rem] _display:flex _align-items:center"
 				>
-					<span class="_width:[3.5rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[1.5rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						6
 					</span>
@@ -102,9 +102,9 @@ export default function ChatMessageAnatomy() {
 				<span
 					aria-hidden="true"
 					data-anatomy="7"
-					class="_position:absolute _top:[7rem] _inset-inline-start:[4.5rem] _display:flex _align-items:center"
+					class="_position:absolute _top:[7rem] _inset-inline-start:[5.25rem] _display:flex _align-items:center"
 				>
-					<span class="_width:[11rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[8.25rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						7
 					</span>
@@ -114,7 +114,7 @@ export default function ChatMessageAnatomy() {
 					data-anatomy="8"
 					class="_position:absolute _top:[8.6875rem] _inset-inline-start:[7.5rem] _display:flex _align-items:center"
 				>
-					<span class="_width:[8rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
+					<span class="_width:[6rem] _height:[0] _border-width:[0] _border-top-width:[1px] _border-style:solid _border-color:text" />
 					<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 						8
 					</span>

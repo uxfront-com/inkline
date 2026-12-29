@@ -6,7 +6,7 @@ import IButton from "../../button/styled/IButton.uf.tsx";
 import IField from "../../field/styled/IField.uf.tsx";
 import IInput from "../../input/styled/IInput.uf.tsx";
 import IChatMessage from "../styled/IChatMessage.uf.tsx";
-import { WAIT, WORD, WORDS, written } from "./reply";
+import { FIRST, WAIT, WORD, WORDS, written } from "./reply";
 import type { ConversationMessage } from "./reply.ts";
 
 /**
@@ -18,7 +18,7 @@ import type { ConversationMessage } from "./reply.ts";
  */
 export default function ChatMessageReply() {
 	const question = ref("Why shouldn't a chat be a live region?");
-	const messages = ref<Array<ConversationMessage>>([]);
+	const messages = ref<Array<ConversationMessage>>([FIRST]);
 	const running = computed(() => {
 		const status = messages.value.at(-1)?.status;
 		return status === "waiting" || status === "streaming";
@@ -53,7 +53,7 @@ export default function ChatMessageReply() {
 		messages.value = [
 			...messages.value,
 			{ id, author: "You", status: "done", paragraphs: [text] },
-			{ id: id + 1, author: "Claude", status: "waiting", paragraphs: [] },
+			{ id: id + 1, author: "Claude", status: "waiting", announce: "status", paragraphs: [] },
 		];
 		question.value = "";
 		words = 0;
@@ -85,7 +85,7 @@ export default function ChatMessageReply() {
 						author={message.author}
 						side={message.author === "You" ? "end" : "start"}
 						status={message.status}
-						announce={message.author === "You" ? undefined : "status"}
+						announce={message.announce}
 					>
 						{{
 							avatar: () => <IAvatar size="sm" initials={message.author.slice(0, 1)} />,
