@@ -33,9 +33,9 @@ export default function ChatMessageWide() {
 							tabindex="0"
 							role="region"
 							aria-label="Code that adds up the paid orders"
-							class="_padding:xs _border-width:[1px] _border-style:solid _border-radius:sm"
+							class="_font-family:mono _padding:xs _border-width:[1px] _border-style:solid _border-radius:sm"
 						>
-							<code>{CODE}</code>
+							<code class="_font-family:mono">{CODE}</code>
 						</pre>
 						<div
 							tabindex="0"
