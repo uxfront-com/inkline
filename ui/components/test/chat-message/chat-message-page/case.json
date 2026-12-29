@@ -1,0 +1,4 @@
+{
+	"description": "The examples that show what the page around a chat message does: stream a reply and stop it, try again with focus on the message, and name each action after its message.",
+	"main": "../../../src/components/chat-message/examples/ChatMessageStates.example.uf.tsx"
+}

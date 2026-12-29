@@ -51,6 +51,7 @@ export default defineConfig({
 				"ui/components/src/components/alert/examples/AlertErrorSummary.example.uf.tsx",
 				"ui/components/src/components/empty-state/examples/EmptyStateSearch.example.uf.tsx",
 				"ui/components/src/components/empty-state/examples/EmptyStateTable.example.uf.tsx",
+				"ui/components/src/components/chat-message/examples/ChatMessageReply.example.uf.tsx",
 				"ui/components/src/components/stepper/examples/StepperInPlace.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",

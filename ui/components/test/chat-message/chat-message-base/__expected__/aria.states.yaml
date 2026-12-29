@@ -1,0 +1,15 @@
+- article "Claude":
+  - heading "Claude" [level=3]
+  - text: Waiting for a reply
+- article "Claude":
+  - heading "Claude" [level=3]
+  - text: Half Replying
+- article "Claude":
+  - heading "Claude" [level=3]
+  - text: Half Stopped
+- article "Claude":
+  - heading "Claude" [level=3]
+  - text: Half Couldn't reply
+- article "You":
+  - heading "You" [level=3]
+  - text: Whole

@@ -1,0 +1,9 @@
+{
+	"description": "The headless chat message: who wrote it, what it says and where it stands, on the server too (`chat-message/no-script`), which parts it leaves out, and what it says out loud.",
+	"ssr": {
+		"talk": { "props": {} },
+		"bare": { "props": { "scenario": "bare" } },
+		"states": { "props": { "scenario": "states" } },
+		"levels": { "props": { "scenario": "levels" } }
+	}
+}

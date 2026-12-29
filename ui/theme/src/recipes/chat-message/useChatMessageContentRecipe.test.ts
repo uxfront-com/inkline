@@ -147,9 +147,11 @@ describe("useChatMessageContentRecipe", () => {
 			expect(lightOutline).toEqual({
 				match: { color: "light", variant: "outline" },
 				css: {
+					background: "@color.white",
 					borderColor: "@color.gray-200",
 					color: "@color.gray-700",
 					"&:dark": {
+						background: "@color.white",
 						borderColor: "@color.gray-200",
 						color: "@color.gray-700",
 					},
