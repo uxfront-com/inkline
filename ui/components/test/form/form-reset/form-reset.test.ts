@@ -22,7 +22,9 @@ async function changeAll() {
 	await userEvent.fill(field("input"), "Grace");
 	await userEvent.fill(field("otp"), "345");
 	await userEvent.click(field("checkbox"));
-	for (const value of ["a", "b", "c"]) await userEvent.click(field("checks", value));
+	for (const value of ["a", "b", "c"]) {
+		await userEvent.click(field("checks", value));
+	}
 	await userEvent.click(field("radio", "c"));
 	await userEvent.click(field("switch"));
 }

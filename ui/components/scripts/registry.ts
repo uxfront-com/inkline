@@ -83,6 +83,7 @@ const RECIPES: Record<string, Array<string>> = {
 	ICommandPalette: ["IDialog"],
 	IConfirmDialog: ["IDialog", "IButton", "ISpinner", "IAlert"],
 	IFileUpload: ["IButton", "IProgress"],
+	IForm: ["IAlert"],
 	ITimePicker: ["ISelect", "ICombobox"],
 	INumberInput: ["IInput"],
 	ISidebar: ["IDrawer", "ITooltip"],

@@ -1,0 +1,6 @@
+{
+	"description": "The styled Form with a username that a slow server checks as people leave it.",
+	"ssr": {
+		"empty": { "props": {} }
+	}
+}

@@ -1,0 +1,15 @@
+- form "Invitation":
+  - textbox "Email"
+  - group "Size":
+    - text: Size
+    - radio "Small"
+    - text: Small
+    - radio "Large"
+    - text: Large
+  - checkbox "Red"
+  - button "Send"
+  - button "Reset"
+  - status
+- button "Replace"
+- status: "0"
+- status: "0"

@@ -1,0 +1,40 @@
+{
+	"description": "The headless Form around native controls: your class, attributes and listeners on the form, errors as it arrives, its words in Dutch, a submit on its way, a status message, no summary, and two errors a developer should hear about.",
+	"ssr": {
+		"default": {
+			"props": {
+				"scenario": "default"
+			}
+		},
+		"errors": {
+			"props": {
+				"scenario": "errors"
+			}
+		},
+		"words": {
+			"props": {
+				"scenario": "words"
+			}
+		},
+		"loading": {
+			"props": {
+				"scenario": "loading"
+			}
+		},
+		"status": {
+			"props": {
+				"scenario": "status"
+			}
+		},
+		"short": {
+			"props": {
+				"scenario": "short"
+			}
+		},
+		"mistakes": {
+			"props": {
+				"scenario": "mistakes"
+			}
+		}
+	}
+}

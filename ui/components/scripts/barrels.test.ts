@@ -74,6 +74,7 @@ await test("exports the types an app writes its data in from the base entry", ()
 			'export type { CarouselLabels, CarouselSlide } from "./components/carousel/types";\n' +
 			'export type { Command, CommandGroup } from "./components/command-palette/types";\n' +
 			'export type { FileUploadItem, FileUploadLabels } from "./components/file-upload/types";\n' +
+			'export type { FormError } from "./components/form/types";\n' +
 			'export type { NavigationMenuGroup, NavigationMenuItem, NavigationMenuLink, NavigationMenuSection } from "./components/navigation-menu/types";\n' +
 			'export type { SidebarItem, SidebarLink, SidebarGroup, SidebarSection } from "./components/sidebar/types";\n' +
 			'export type { SplitterLabels } from "./components/splitter/types";\n' +
