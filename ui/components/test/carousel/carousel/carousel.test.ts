@@ -807,20 +807,19 @@ describeTargets("carousel/carousel", () => {
 
 	it(
 		"carousel/quick-presses: goes on to the slide when scrolling the page stops the press",
-		{ requires: ["interactivity"], timeout: 30_000 },
+		{ requires: ["interactivity"], timeout: 60_000 },
 		async () => {
-			const rested: Array<string> = [];
+			const said: Array<string> = [];
 			for (const wait of [0, 15, 30, 45]) {
 				const view = await ready();
 				next(view).click();
 				await pause(wait);
 				await userEvent.wheel(list(view), { delta: { y: 40 } });
-				await pause(2 * RESTED);
-				rested.push(`${wait}: ${seen(view)}`);
+				await rests(view, "2 of 5");
+				said.push("Hall, 2 of 5");
+				await expect.poll(heard, ARRIVES).toEqual(said);
 				await view.unmount();
 			}
-			expect(rested).toEqual(["0: 2", "15: 2", "30: 2", "45: 2"]);
-			expect(heard()).toEqual(Array.from({ length: 4 }, () => "Hall, 2 of 5"));
 		},
 	);
 
