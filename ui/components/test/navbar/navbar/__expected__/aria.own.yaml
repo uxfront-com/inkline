@@ -1,0 +1,5 @@
+- banner:
+  - link "Acme":
+    - /url: "#home"
+  - search:
+    - searchbox "Im Shop suchen"

@@ -40,7 +40,7 @@ export default defineConfig({
 			// Toaster's `action` and `close`, the Tag Group's `item`, `tag` and `leading`, the Avatar Group's `person` and `popup`, the Select's,
 			// the Combobox's, the Command Palette's, the Tabs', the Table's, the Tree View's and the Sidebar's slots
 			// with props, the Date Picker's `popup`, the Toggle Group's `leading`,
-			// the Breadcrumb's `item`, the Navigation Menu's `item` and `toggle`, the Carousel's `slide` and the
+			// the Breadcrumb's `item`, the Navigation Menu's `item` and `toggle`, the Navbar's `toggle`, the Carousel's `slide` and the
 			// List's slots.
 			files: [
 				"ui/components/src/components/field/styled/IField.uf.tsx",
@@ -99,6 +99,9 @@ export default defineConfig({
 				"ui/components/src/components/navigation-menu/examples/**",
 				"ui/components/test/navigation-menu/**/*.uf.tsx",
 				"ui/components/test/hamburger-menu/hamburger-menu-standard/HamburgerMenuStandardCase.uf.tsx",
+				"ui/components/src/components/navbar/styled/INavbar.uf.tsx",
+				"ui/components/src/components/navbar/examples/**",
+				"ui/components/test/navbar/**/*.uf.tsx",
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",

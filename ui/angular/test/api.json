@@ -112,6 +112,12 @@
       "IListBaseLabelContent",
       "IListBaseMedia",
       "IListBaseMeta",
+      "INavbarBase",
+      "INavbarBaseActions",
+      "INavbarBaseBrand",
+      "INavbarBaseDefault",
+      "INavbarBaseSearch",
+      "INavbarBaseToggle",
       "INavigationMenuBase",
       "INavigationMenuBaseItem",
       "INavigationMenuBaseToggle",
@@ -300,6 +306,12 @@
       "IListLabelContent",
       "IListMedia",
       "IListMeta",
+      "INavbar",
+      "INavbarActions",
+      "INavbarBrand",
+      "INavbarDefault",
+      "INavbarSearch",
+      "INavbarToggle",
       "INavigationMenu",
       "INavigationMenuItem",
       "INumberInput",
@@ -2317,6 +2329,37 @@
         "element",
         "items",
         "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbar": {
+      "selectors": [
+        "uf-i-navbar"
+      ],
+      "props": [
+        "class",
+        "color",
+        "position",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "selectors": [
+        "uf-i-navbar-base"
+      ],
+      "props": [
+        "class",
+        "position",
         "style",
         "ufAttributes",
         "ufListeners"
@@ -4544,6 +4587,56 @@
     "IListMeta": {
       "selectors": [
         "ng-template[ufIListMeta]"
+      ]
+    },
+    "INavbarActions": {
+      "selectors": [
+        "ng-template[ufINavbarActions]"
+      ]
+    },
+    "INavbarBaseActions": {
+      "selectors": [
+        "ng-template[ufINavbarBaseActions]"
+      ]
+    },
+    "INavbarBaseBrand": {
+      "selectors": [
+        "ng-template[ufINavbarBaseBrand]"
+      ]
+    },
+    "INavbarBaseDefault": {
+      "selectors": [
+        "ng-template[ufINavbarBaseDefault]"
+      ]
+    },
+    "INavbarBaseSearch": {
+      "selectors": [
+        "ng-template[ufINavbarBaseSearch]"
+      ]
+    },
+    "INavbarBaseToggle": {
+      "selectors": [
+        "ng-template[ufINavbarBaseToggle]"
+      ]
+    },
+    "INavbarBrand": {
+      "selectors": [
+        "ng-template[ufINavbarBrand]"
+      ]
+    },
+    "INavbarDefault": {
+      "selectors": [
+        "ng-template[ufINavbarDefault]"
+      ]
+    },
+    "INavbarSearch": {
+      "selectors": [
+        "ng-template[ufINavbarSearch]"
+      ]
+    },
+    "INavbarToggle": {
+      "selectors": [
+        "ng-template[ufINavbarToggle]"
       ]
     },
     "INavigationMenuBaseItem": {
