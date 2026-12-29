@@ -18,7 +18,14 @@ const DEFAULT_URL = "https://pro.inkline.io";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
 const TIMEOUT_SECONDS = 10;
-const STATUS = { ok: 200, unauthorized: 401, forbidden: 403, notFound: 404, unavailable: 503 };
+const STATUS = {
+	ok: 200,
+	unauthorized: 401,
+	forbidden: 403,
+	notFound: 404,
+	conflict: 409,
+	unavailable: 503,
+};
 
 const LABEL = "Inkline Pro";
 /** The scope of the packages a Pro component's behavior comes from. */
@@ -82,6 +89,12 @@ export async function readProItems(
 			if (covered) {
 				fail(
 					`the license key in ${KEY_VARIABLE} is good, and its updates ended on ${covered.updatesUntil}. The newest version it covers is ${library} ${covered.newest}. Install that one, then run this again:\n${installLine(project, [`${library}@${covered.newest}`])}`,
+				);
+			}
+			const newest = status === STATUS.conflict ? parseNewest(body) : undefined;
+			if (newest !== undefined) {
+				fail(
+					`${LABEL} has "${name}", but not for ${library}${version === undefined ? "" : ` ${version}`}. The newest version the license key in ${KEY_VARIABLE} covers is ${library} ${newest}. Install that one, then run this again:\n${installLine(project, [`${library}@${newest}`])}`,
 				);
 			}
 			if (status === STATUS.unavailable && key !== undefined) {
@@ -183,13 +196,20 @@ interface Covered {
 
 /** What a 403 says the key covers, or `undefined` when its body holds anything but a date and a version. */
 function parseCovered(body: string | undefined): Covered | undefined {
-	const { updatesUntil, newest } = parseBody<Covered>(body);
-	return typeof updatesUntil === "string" &&
-		DATE.test(updatesUntil) &&
-		typeof newest === "string" &&
-		VERSION.test(newest)
+	const { updatesUntil } = parseBody<Covered>(body);
+	const newest = parseNewest(body);
+	return typeof updatesUntil === "string" && DATE.test(updatesUntil) && newest !== undefined
 		? { updatesUntil, newest }
 		: undefined;
+}
+
+/**
+ * The newest version a refusal says the key covers, or `undefined` when its body holds anything but
+ * a version. A 409 carries it when the endpoint has the component, and not for the version asked.
+ */
+function parseNewest(body: string | undefined): string | undefined {
+	const { newest } = parseBody<Covered>(body);
+	return typeof newest === "string" && VERSION.test(newest) ? newest : undefined;
 }
 
 /** The item in an answer's body, or `undefined` when it holds anything else. */

@@ -656,6 +656,44 @@ describe("Inkline Pro", () => {
 		expect(files()).toEqual({});
 	});
 
+	it("says which version to install when Inkline Pro has the component for another one", async () => {
+		installPro();
+		const env = await serve((_request, response) => {
+			response.writeHead(409).end(JSON.stringify({ message: KEY, newest: "1.1.0" }));
+		});
+		write({ "pnpm-lock.yaml": "" });
+		for (const command of ["add", "diff"]) {
+			const { status, output } = await inklinePro([command, "button", "data-table"], {
+				...env,
+				INKLINE_PRO_KEY: KEY,
+			});
+			expect(status).toBe(1);
+			expect(output).toBe(
+				`inkline: Inkline Pro has "data-table", but not for @inkline-pro/vue ${PRO_VERSION}. The newest version the license key in INKLINE_PRO_KEY covers is @inkline-pro/vue 1.1.0. Install that one, then run this again:\npnpm add "@inkline-pro/vue@1.1.0"\n`,
+			);
+		}
+		expect(files()).toEqual({ "pnpm-lock.yaml": "" });
+	});
+
+	it.each(["", "{}", JSON.stringify({ newest: `1.1.0-${KEY}` }), JSON.stringify({ newest: 1 })])(
+		"repeats nothing of a 409 without a version: %s",
+		async (body) => {
+			installPro();
+			const env = await serve((_request, response) => {
+				response.writeHead(409).end(body);
+			});
+			const { status, output } = await inklinePro(["add", "data-table"], {
+				...env,
+				INKLINE_PRO_KEY: KEY,
+			});
+			expect(status).toBe(1);
+			expect(output).toBe(
+				`inkline: ${env.INKLINE_PRO_URL} answered 409 for "data-table". Try again in a few minutes.\n`,
+			);
+			expect(files()).toEqual({});
+		},
+	);
+
 	it("says when Inkline Pro can't check keys, and never that the key is wrong", async () => {
 		const env = await serve((_request, response) => {
 			response.writeHead(503).end(`{"message":"${KEY}"}`);

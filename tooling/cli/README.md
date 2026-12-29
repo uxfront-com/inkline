@@ -46,7 +46,7 @@ The command never prints your key or writes it to a file. It asks `pro.inkline.i
 
 A Pro component's behavior is in `@inkline-pro/<framework>`, a package on npm that installs without a key. When your project lacks it, the command prints the line that installs it, as for any other package.
 
-With that package installed, `inkline add` copies the files of the same version. Without it, you get the newest version your key covers. A key covers every version that's out by the end of its year of updates, and it keeps working for those after the year ends. When your installed version came out later, the command copies nothing and prints the line that installs the newest version your key covers.
+With that package installed, `inkline add` copies the files of the same version. Without it, you get the newest version your key covers. A key covers every version that's out by the end of its year of updates, and it keeps working for those after the year ends. When your installed version came out later, or Inkline Pro has no files for it, the command copies nothing and prints the line that installs the newest version your key covers.
 
 `inkline diff data-table` compares your copy with the same files, so it needs the key too.
 
