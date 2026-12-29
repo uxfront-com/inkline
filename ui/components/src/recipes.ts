@@ -22,6 +22,7 @@ export type ColorPickerThumbRecipeProps = Record<string, never>;
 export type ColorPickerTrackRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type ComboboxRecipeProps = Record<string, never>;
 export type CommandPaletteRecipeProps = Record<string, never>;
+export type ConfirmDialogRecipeProps = Record<string, never>;
 export type ContextMenuRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type DatePickerRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type DialogRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg"; fullscreen?: "true" | "false" | boolean };

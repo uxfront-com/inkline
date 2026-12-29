@@ -55,11 +55,13 @@ await test("finds an Angular module's slot directives, and not its component", (
 	deepStrictEqual(slotDirectives(source), ["IButtonBaseLeading", "IButtonBaseTrailing"]);
 });
 
-await test("exports toast(), with its types, and fileOf() from the base entry, but not on Astro", () => {
+await test("exports toast() and confirmDialog(), with their types, and fileOf() from the base entry, but not on Astro", () => {
 	deepStrictEqual(
 		functionExports("react"),
 		'export { toast } from "./components/toast/toast";\n' +
 			'export type { ToastAction, ToastHandle, ToastOptions, ToastType } from "./components/toast/toast";\n' +
+			'export { confirmDialog } from "./components/confirm-dialog/confirm";\n' +
+			'export type { ConfirmDialogOptions } from "./components/confirm-dialog/confirm";\n' +
 			'export { fileOf } from "./components/file-upload/files";\n',
 	);
 	deepStrictEqual(functionExports("astro"), "");

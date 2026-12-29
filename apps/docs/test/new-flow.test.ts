@@ -82,6 +82,7 @@ const ownItems = items.filter((item) => !PARTS.has(item));
 // An item whose page has another name: the Toaster is added on the Toast's page, the Date Picker
 // on the recipe page of its field, Input Date.
 const PAGE_NAMES: Record<string, string> = {
+	"confirm-dialog": "dialog",
 	"date-picker": "input-date",
 	toaster: "toast",
 };

@@ -20,6 +20,7 @@
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IConfirmDialogBase",
       "IContextMenuBase",
       "IDatePickerBase",
       "IDialogBase",
@@ -77,6 +78,7 @@
       "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITreeViewBase",
+      "confirmDialog",
       "fileOf",
       "toast"
     ],
@@ -98,6 +100,7 @@
       "IColorPicker",
       "ICombobox",
       "ICommandPalette",
+      "IConfirmDialog",
       "IContextMenu",
       "IDatePicker",
       "IDialog",
@@ -1055,6 +1058,39 @@
         "onopenchange",
         "onrun"
       ],
+      "attributes": true
+    },
+    "IConfirmDialog": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "errorMessage",
+        "id",
+        "size",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialogBase": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
       "attributes": true
     },
     "IContextMenu": {
@@ -3259,6 +3295,7 @@
     }
   },
   "functions": [
+    "confirmDialog",
     "fileOf",
     "toast"
   ]

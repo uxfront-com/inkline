@@ -158,6 +158,14 @@ export default defineConfig({
 			},
 		},
 		{
+			// `confirmDialog()` warns the same way, and logs what an app's callback threw. The question tells
+			// people it failed, and only the console can tell the author why.
+			files: ["ui/components/src/components/confirm-dialog/{confirm,focus}.ts"],
+			rules: {
+				"no-console": ["error", { allow: ["warn", "error"] }],
+			},
+		},
+		{
 			// When Git can't date the pages, the sitemap's build says so in its log and carries on.
 			files: ["apps/docs/server/lib/git.ts"],
 			rules: {

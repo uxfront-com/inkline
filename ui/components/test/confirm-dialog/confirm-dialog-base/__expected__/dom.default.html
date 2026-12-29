@@ -1,0 +1,24 @@
+<div class="mine">
+  <dialog aria-labelledby="confirm-dialog-title" data-size="sm" data-testid="question" id="confirm-dialog" role="alertdialog">
+    <div data-slot="header">
+      <h2 data-slot="title" id="confirm-dialog-title">
+        "Question"
+      </h2>
+    </div>
+    <div data-slot="body"></div>
+    <div data-slot="actions">
+      <button data-autofocus="" data-color="neutral" data-size="md" data-slot="cancel" data-variant="outline" type="button">
+        <span data-slot="label">
+          <span>
+            "Cancel"
+          </span>
+        </span>
+      </button>
+      <button data-color="primary" data-size="md" data-slot="confirm" data-variant="solid" type="button">
+        <span data-slot="label">
+          "Confirm"
+        </span>
+      </button>
+    </div>
+  </dialog>
+</div>
