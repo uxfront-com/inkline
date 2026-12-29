@@ -9,6 +9,7 @@ import IDrawer from "../../../src/components/drawer/styled/IDrawer.uf.tsx";
 import IHamburgerMenu from "../../../src/components/hamburger-menu/styled/IHamburgerMenu.uf.tsx";
 import INavigationMenuBase from "../../../src/components/navigation-menu/headless/INavigationMenuBase.uf.tsx";
 
+const items = [{ label: "Products", href: "#products" }];
 const sizes = ["sm", "md", "lg"] as const;
 const shapes = [
 	"close",
@@ -110,13 +111,9 @@ export default function HamburgerMenuStandardCase({
 				</nav>
 			) : null}
 			{scenario === "toggle" ? (
-				<INavigationMenuBase
-					items={[{ label: "Products", href: "#products" }]}
-					collapse="never"
-					v-model:open={open.value}
-				>
+				<INavigationMenuBase items={items} collapse="never" v-model:open={open.value}>
 					{{
-						toggle: ({ controls }: { controls: string }) => (
+						toggle: ({ controls }) => (
 							<IHamburgerMenu
 								v-model:open={shown.value}
 								showLabel={true}
