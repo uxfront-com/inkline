@@ -1,0 +1,4 @@
+{
+	"description": "The examples that show what the page around a list does: open a row beside it, load more rows and remove them, with the focus and the count that go with each.",
+	"main": "../../../src/components/list/examples/ListMore.example.uf.tsx"
+}
