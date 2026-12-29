@@ -1444,7 +1444,9 @@
         "class",
         "color",
         "disabled",
+        "label",
         "open",
+        "showLabel",
         "size",
         "style"
       ],
@@ -1458,7 +1460,9 @@
         "ariaLabel",
         "class",
         "disabled",
+        "label",
         "open",
+        "showLabel",
         "style"
       ],
       "models": [],
