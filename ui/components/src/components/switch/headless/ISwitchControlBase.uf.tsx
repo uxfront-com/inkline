@@ -1,5 +1,14 @@
-import { defineModel, isDev, onMounted, ref, useTemplateRef, watch } from "@uxfront/unframework";
+import {
+	defineModel,
+	isDev,
+	onMounted,
+	onUnmounted,
+	ref,
+	useTemplateRef,
+	watch,
+} from "@uxfront/unframework";
 
+import { followReset, FORM_RESET_EVENT } from "../../../reset/reset";
 import type { SwitchControlBaseProps } from "../types.ts";
 
 // The native toggle: an `<input type="checkbox">`, which `.switch-field` lays, invisible, over the
@@ -15,6 +24,8 @@ import type { SwitchControlBaseProps } from "../types.ts";
 // model only while the control isn't read-only, and goes back to the model's value otherwise. It writes
 // the model only when the two differ, so a parent's own change, which the first watcher copies into
 // `state`, doesn't come back to the parent as a change the control made.
+//
+// A form's reset puts back the value it was mounted with, and writes it to the model.
 //
 // In development, it warns once it's mounted when nothing names it: no label with text, no
 // `aria-label` and no `aria-labelledby`. The styled Switch always wraps the control in a `<label>`, so
@@ -34,6 +45,8 @@ export default function ISwitchControlBase({
 	const checked = defineModel<boolean>("checked", { default: false });
 	const state = ref(checked.value);
 	const control = useTemplateRef<HTMLInputElement>();
+	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
+	let resets: AbortController | undefined;
 
 	watch(
 		() => checked.value,
@@ -50,6 +63,19 @@ export default function ISwitchControlBase({
 	);
 
 	onMounted(() => {
+		const field = control.value;
+		if (field) {
+			const first = checked.value;
+			resets = new AbortController();
+			field.addEventListener(
+				FORM_RESET_EVENT,
+				() => {
+					if (checked.value !== first) checked.value = first;
+				},
+				{ signal: resets.signal },
+			);
+			followReset(field, first, resets.signal);
+		}
 		if (isDev) {
 			const el = control.value;
 			const named =
@@ -64,6 +90,8 @@ export default function ISwitchControlBase({
 			}
 		}
 	});
+
+	onUnmounted(() => resets?.abort());
 
 	return (
 		<input

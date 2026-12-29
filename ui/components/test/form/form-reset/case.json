@@ -1,0 +1,7 @@
+{
+	"description": "The Input, the OTP Input, the Checkbox, the Checkbox Group, the Radio Group and the Switch in a plain form, which put their first value back when it resets.",
+	"ssr": {
+		"bound": { "props": { "scenario": "bound" } },
+		"unbound": { "props": { "scenario": "unbound" } }
+	}
+}
