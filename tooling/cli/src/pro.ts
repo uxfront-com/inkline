@@ -5,13 +5,11 @@
  * No message here repeats the key, the endpoint's own text or an error of `fetch` that could quote a
  * header.
  */
-import fs from "node:fs";
-import { basename, dirname, join } from "node:path";
-
 import { fail } from "./fail.ts";
 import type { Installed, Item, ItemFile, Release } from "./items.ts";
+import { installedVersion } from "./items.ts";
 import type { Project } from "./project.ts";
-import { findLockfile } from "./project.ts";
+import { installLine } from "./project.ts";
 
 const KEY_VARIABLE = "INKLINE_PRO_KEY";
 const URL_VARIABLE = "INKLINE_PRO_URL";
@@ -20,19 +18,28 @@ const DEFAULT_URL = "https://pro.inkline.io";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
 const TIMEOUT_SECONDS = 10;
-const STATUS = { ok: 200, unauthorized: 401, forbidden: 403, notFound: 404 };
+const STATUS = { ok: 200, unauthorized: 401, forbidden: 403, notFound: 404, unavailable: 503 };
 
 const LABEL = "Inkline Pro";
 /** The scope of the packages a Pro component's behavior comes from. */
-export const PRO_SCOPE = "@inkline-pro";
+const SCOPE = "@inkline-pro";
 
 /** What a component's name looks like. Only a name like this becomes part of a URL. */
 const NAME = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 /** The endpoint's list of its items, at the path an item of this name would have. */
 const INDEX = "index";
 
-/** The items with these names, which the installed package doesn't have. It fails when one can't be read. */
+/** What a date looks like, like `2027-12-29`. */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** What a release's version looks like, like `1.2.0` or `2.0.0-beta.1`. No license key fits it. */
+const VERSION = /^\d+\.\d+\.\d+(?:-[a-z]+\.\d+)?$/;
+
+/**
+ * The items with these names, which the installed package doesn't have, from the release of the Pro
+ * package the project has, or from the newest one the key covers. It fails when one can't be read.
+ */
 export async function readProItems(
+	project: Project,
 	installed: Installed,
 	framework: string,
 	names: Array<string>,
@@ -43,8 +50,14 @@ export async function readProItems(
 	}
 	const url = endpoint();
 	const key = readKey();
+	const library = `${SCOPE}/${framework}`;
+	const version = installedVersion(project, library);
+	const label = version === undefined ? LABEL : `${LABEL} ${version}`;
 	const answers = await Promise.all(
-		names.map(async (name) => ({ name, ...(await ask(url, framework, name, key)) })),
+		names.map(async (name) => ({
+			name,
+			...(await ask(itemUrl(url, framework, name, version), key)),
+		})),
 	);
 
 	const failed = answers.find(({ problem }) => problem !== undefined);
@@ -56,14 +69,25 @@ export async function readProItems(
 	const missing = answers.filter(({ status }) => status === STATUS.notFound);
 	if (missing.length > 0) {
 		fail(
-			`${installed.label} has no ${quoted(missing.map(({ name }) => name))}, and neither does Inkline Pro. ${freeNames(installed)}`,
+			`${installed.label} has no ${quoted(missing.map(({ name }) => name))}, and neither does ${label}. ${freeNames(installed)}`,
 		);
 	}
 	return {
-		label: LABEL,
+		label,
 		items: answers.map(({ name, status, body }) => {
-			if (status === STATUS.unauthorized || status === STATUS.forbidden) {
-				fail(refusal(name, status, key));
+			if (status === STATUS.unauthorized) {
+				fail(refusal(name, key));
+			}
+			const covered = status === STATUS.forbidden ? parseCovered(body) : undefined;
+			if (covered) {
+				fail(
+					`the license key in ${KEY_VARIABLE} is good, and its updates ended on ${covered.updatesUntil}. The newest version it covers is ${library} ${covered.newest}. Install that one, then run this again:\n${installLine(project, [`${library}@${covered.newest}`])}`,
+				);
+			}
+			if (status === STATUS.unavailable && key !== undefined) {
+				fail(
+					`${LABEL} can't check license keys right now, and the one in ${KEY_VARIABLE} may be fine. Try again in a few minutes.`,
+				);
 			}
 			if (status !== STATUS.ok) {
 				fail(`${url.origin} answered ${status} for "${name}". Try again in a few minutes.`);
@@ -76,48 +100,6 @@ export async function readProItems(
 			);
 		}),
 	};
-}
-
-/**
- * How the project's package manager gets the Pro packages, to read above the install line. It shows
- * the key's variable, never its value.
- */
-export function registrySetup(project: Project): string {
-	const registry = new URL("npm/", endpoint());
-	const lockfile = findLockfile(project);
-	const dir = lockfile ? dirname(lockfile) : project.dir;
-	const scope = `${PRO_SCOPE}:registry=${registry.href}`;
-	const token = `//${registry.host}${registry.pathname}:_authToken`;
-	const key = `\${${KEY_VARIABLE}}`;
-
-	if (lockfile && isYarnBerry(lockfile)) {
-		return `Add this to ${join(dir, ".yarnrc.yml")}:
-npmScopes:
-  ${PRO_SCOPE.slice(1)}:
-    npmRegistryServer: "${registry.href.replace(/\/$/, "")}"
-    npmAlwaysAuth: true
-    npmAuthToken: "${key}"`;
-	}
-	// pnpm expands no variable in a project's credentials, so the key's line goes in the reader's own
-	// config.
-	if (lockfile && basename(lockfile) === "pnpm-lock.yaml") {
-		return `Add this to ${join(dir, ".npmrc")}:
-${scope}
-
-And run this once on each machine:
-pnpm config set "${token}" '${key}'`;
-	}
-	return `Add this to ${join(dir, ".npmrc")}:
-${scope}
-${token}=${key}`;
-}
-
-/** Yarn 2 and later read `.yarnrc.yml`. Only Yarn 1 opens its lockfile with this comment. */
-function isYarnBerry(lockfile: string): boolean {
-	return (
-		basename(lockfile) === "yarn.lock" &&
-		!fs.readFileSync(lockfile, "utf8").includes("# yarn lockfile v1")
-	);
 }
 
 /** The endpoint's address, with a slash at its end. */
@@ -151,14 +133,18 @@ interface Answer {
 	problem?: string;
 }
 
-async function ask(
-	url: URL,
-	framework: string,
-	name: string,
-	key: string | undefined,
-): Promise<Answer> {
+/** An item's address, at one version of the Pro package when there's one to match. */
+function itemUrl(base: URL, framework: string, name: string, version: string | undefined): URL {
+	const url = new URL(`r/${framework}/${name}.json`, base);
+	if (version !== undefined) {
+		url.searchParams.set("version", version);
+	}
+	return url;
+}
+
+async function ask(url: URL, key: string | undefined): Promise<Answer> {
 	try {
-		const response = await fetch(new URL(`r/${framework}/${name}.json`, url), {
+		const response = await fetch(url, {
 			headers: key === undefined ? {} : { authorization: `Bearer ${key}` },
 			// A redirect could send the key to another host, so it counts as a wrong answer.
 			redirect: "manual",
@@ -179,24 +165,36 @@ function problemOf(error: Error): string {
 	return code ?? "the request failed";
 }
 
-function refusal(name: string, status: number, key: string | undefined): string {
+/** Why the endpoint takes no key, or not this one. It gives one answer for every key it refuses. */
+function refusal(name: string, key: string | undefined): string {
 	if (key === undefined) {
 		return `"${name}" is part of Inkline Pro, and needs a license key. Set ${KEY_VARIABLE} to yours, and run this again.`;
 	}
-	return status === STATUS.forbidden
-		? `the license key in ${KEY_VARIABLE} was revoked, so it can't add "${name}". Set ${KEY_VARIABLE} to a current one.`
-		: `the license key in ${KEY_VARIABLE} isn't valid. Check it for typos, or whether its license has ended.`;
+	return `the license key in ${KEY_VARIABLE} was refused: it's mistyped, expired or revoked. Check ${KEY_VARIABLE}, and run this again.`;
+}
+
+/** What a key still gets once its year of updates has ended. */
+interface Covered {
+	/** The day its updates ended. */
+	updatesUntil: string;
+	/** The newest version of the Pro package it covers. */
+	newest: string;
+}
+
+/** What a 403 says the key covers, or `undefined` when its body holds anything but a date and a version. */
+function parseCovered(body: string | undefined): Covered | undefined {
+	const { updatesUntil, newest } = parseBody<Covered>(body);
+	return typeof updatesUntil === "string" &&
+		DATE.test(updatesUntil) &&
+		typeof newest === "string" &&
+		VERSION.test(newest)
+		? { updatesUntil, newest }
+		: undefined;
 }
 
 /** The item in an answer's body, or `undefined` when it holds anything else. */
 function parseItem(body: string | undefined, name: string): Item | undefined {
-	let json: unknown;
-	try {
-		json = JSON.parse(body ?? "");
-	} catch {
-		return undefined;
-	}
-	const { name: itemName, dependencies, files } = (json ?? {}) as Partial<Item>;
+	const { name: itemName, dependencies, files } = parseBody<Item>(body);
 	return itemName === name &&
 		Array.isArray(dependencies) &&
 		dependencies.every((dependency) => typeof dependency === "string") &&
@@ -205,6 +203,15 @@ function parseItem(body: string | undefined, name: string): Item | undefined {
 		files.every(isItemFile)
 		? { name, dependencies, files }
 		: undefined;
+}
+
+/** The fields in an answer's body, none of them checked. There are none when it isn't JSON. */
+function parseBody<T>(body: string | undefined): Partial<T> {
+	try {
+		return (JSON.parse(body ?? "") ?? {}) as Partial<T>;
+	} catch {
+		return {};
+	}
 }
 
 function isItemFile(file: Partial<ItemFile> | null): boolean {

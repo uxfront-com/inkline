@@ -22,7 +22,7 @@ pays for the same lesson twice.
 | [012](./012-components-compile-with-unframework.md)                   | Components compile with Unframework                                     | 2026-11-15 | Accepted   | components, build, tests  |
 | [013](./013-api-reports-are-checked-once.md)                          | The API reports are checked once, by a script                           | 2026-11-19 | Accepted   | components, ci, tests     |
 | [014](./014-the-look-is-copied-into-the-project.md)                   | The behavior ships on npm, and the look is copied into the project      | 2026-12-12 | Accepted   | packages, components, cli |
-| [015](./015-nine-families-are-pro-behind-a-license-key.md)            | Nine families are Pro, and a license key gates their install            | 2026-12-27 | Accepted   | packages, components, cli |
+| [015](./015-pro-is-built-on-the-free-families.md)                     | Every family is free, and Pro is what we build on them                  | 2026-12-29 | Accepted   | packages, components, cli |
 
 ADR-006 was superseded **in part** by ADR-008, for its Decision 1 mechanism claim and its Option D
 uniqueness claim only, and then in whole by ADR-012, with every other compiler record.

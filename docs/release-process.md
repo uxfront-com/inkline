@@ -81,7 +81,7 @@ Keep in mind that npm expires a new trusted publisher that hasn't published with
 
 ### The version of `@inkline/shared`
 
-It starts at 1.0.0, with a `major` changeset, and the framework packages depend on it with a caret range. On `0.x`, a caret range stops at the next minor, so two packages released a minor apart would each bring a copy of their own. Its `./config/*` subpaths are for Inkline's own repositories and can change in any version, so a change there is a `patch`.
+It starts at 1.0.0, with a `major` changeset, and the framework packages depend on it with a caret range. On `0.x`, a caret range stops at the next minor, so two packages released a minor apart would each bring a copy of their own. Its `./config/*` subpaths are for Inkline's own packages and can change in any version, so a change there is a `patch`.
 
 ### The first release of `inkline`
 

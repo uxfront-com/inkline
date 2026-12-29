@@ -14,7 +14,7 @@ import { isSame, readCopies, withLf } from "./files.ts";
 import type { Release } from "./items.ts";
 import { findInstalled, readItems } from "./items.ts";
 import { lineDiff } from "./line-diff.ts";
-import { PRO_SCOPE, readProItems, registrySetup } from "./pro.ts";
+import { readProItems } from "./pro.ts";
 import type { Project } from "./project.ts";
 import { findLibrary, findProject, installLine } from "./project.ts";
 
@@ -105,7 +105,7 @@ async function readReleases(
 	return [
 		readItems(project, library, installed, free),
 		...(others.length > 0
-			? [await readProItems(installed, library.replace("@inkline/", ""), others)]
+			? [await readProItems(project, installed, library.replace("@inkline/", ""), others)]
 			: []),
 	];
 }
@@ -167,12 +167,6 @@ function add(
 			.flatMap(({ dependencies }) => dependencies)
 			.filter((dependency) => !project.packages.has(packageName(dependency))),
 	);
-	if ([...missing].some((dependency) => dependency.startsWith(`${PRO_SCOPE}/`))) {
-		console.log(
-			"\nInkline Pro's packages come from its own registry, and need your key there too.",
-		);
-		console.log(registrySetup(project));
-	}
 	if (missing.size > 0) {
 		console.log("\nYour project lacks a package these files need, and won't build until you run:");
 		console.log(installLine(project, [...missing]));
