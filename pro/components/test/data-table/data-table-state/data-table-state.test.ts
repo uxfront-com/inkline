@@ -139,8 +139,28 @@ describeTargets("data-table/data-table-state", () => {
 			const { view, table } = await open();
 			expect(table.search().getAttribute("aria-label")).toBe("Bestellungen suchen");
 			expect(view.container.querySelectorAll("th i")).toHaveLength(4);
+			// A search that leaves nothing says so in the page's words, and not with its `empty` slot.
 			await userEvent.fill(table.search(), "niemand");
+			await expect
+				.poll(() => view.container.querySelector('[data-slot="no-match"]')?.textContent)
+				.toContain("Keine Treffer");
+			expect(view.container.querySelector("em")).toBeNull();
+			await table.press("Suche leeren");
+			await expect.poll(table.names).toHaveLength(5);
+			await table.press("None");
 			await expect.poll(() => view.container.querySelector("em")?.textContent).toBe("Nichts");
+		});
+
+		it(`starts a new order on its first page, ${look}`, interactive, async () => {
+			const { table, state } = await open();
+			await table.press("Total");
+			await expect.poll(state).toBe("|total ascending|1|o3");
+		});
+
+		it(`moves to the last page when the rows of its page go, ${look}`, interactive, async () => {
+			const { table, state } = await open();
+			await table.press("None");
+			await expect.poll(state).toBe("|customer descending|1|o3");
 		});
 	}
 });

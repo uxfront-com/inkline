@@ -76,13 +76,31 @@ describeTargets("data-table/data-table", () => {
 				await userEvent.fill(table.search(), "ada");
 				await expectSaid(said, ["1 rows", "46 rows"]);
 				await userEvent.fill(table.search(), "nobody");
-				await expectSaid(said, ["1 rows", "46 rows", "Nothing to show"]);
+				await expectSaid(said, ["1 rows", "46 rows", "Nothing matches your search"]);
 				await userEvent.fill(table.search(), "");
-				await expectSaid(said, ["1 rows", "46 rows", "Nothing to show", "50 rows"]);
+				await expectSaid(said, ["1 rows", "46 rows", "Nothing matches your search", "50 rows"]);
 				// The same search to the eye says nothing.
 				await userEvent.fill(table.search(), "  ");
-				await expectSaid(said, ["1 rows", "46 rows", "Nothing to show", "50 rows"]);
+				await expectSaid(said, ["1 rows", "46 rows", "Nothing matches your search", "50 rows"]);
 				stop();
+			},
+		);
+
+		it(
+			`no match: says so, and Clear search brings the rows back with focus in the search, ${look}`,
+			interactive,
+			async () => {
+				const { view, table } = await open();
+				await table.type("nobody");
+				await expect
+					.poll(() => view.container.querySelector('[data-slot="no-match"]')?.textContent)
+					.toContain("Nothing matches your search");
+				await expect(view.container).toHaveNoAxeViolations();
+				table.button("Clear search").element().focus();
+				await userEvent.keyboard("{Enter}");
+				await expect.poll(table.names).toHaveLength(10);
+				expect(table.search().value).toBe("");
+				expect(document.activeElement).toBe(table.search());
 			},
 		);
 

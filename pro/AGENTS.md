@@ -24,9 +24,22 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 
 [`headless/data.ts`](./components/src/components/data-table/headless/data.ts) works out what the table shows, with no DOM in it: the search, the order, the page and the selection. The base and the look both call it.
 
-- **Its controls appear once a script runs.** A server's page, and Astro's, has the first page of rows and nothing to press. So the page moves when the controls come in, unless the look keeps their height.
+- **Its controls appear once a script runs.** A server's page, and Astro's, has the first page of rows and nothing to press. The look's toolbar is there from the start, with the title and the row count, and keeps the search's room, so no row moves when the controls come in. On Astro that room stays empty where the frame is narrow.
 - **One voice.** The free Table says when rows come, go, load or fail. The frame, `IDataTableRootBase`, says only what a search left, so nobody hears it twice.
+- **The page follows what people do.** A new search or a new order starts on its first page, and a page past the last one becomes the last, unless the app sets a page at the same time. `pageAfter()` decides, for the base and the look.
+- **A search with no match isn't an empty table.** It says `noMatchLabel` with a button that clears the search and gives it focus. The `empty` slot is for a table with no rows and no search.
 - **Don't read the selection in the table's own template.** Give it to `IDataTableBulkBase`. On Qwik, a slot called beside the table redraws all of it on each press, and some rows' boxes keep their old state.
+
+### Its look
+
+[`styled/IDataTable.styleframe.ts`](./components/src/components/data-table/styled/IDataTable.styleframe.ts) holds the look's recipe, `dataTableRecipe`, which lays out every part by its `data-slot` and reads the theme's tokens. Pro has no theme package, so a Pro recipe is written in its family's `*.styleframe.ts` file, and its item carries it.
+
+- **The recipe's props are typed in the family's `types.ts`,** as `DataTableRecipeProps`. A project's `recipes.ts` belongs to the free components. `styled/IDataTable.styleframe.test.ts` fails when the line differs from the one Styleframe declares, and `test:recipes` runs it.
+- **The bar of bulk actions takes the title's place.** Both sit in the toolbar's row of the frame's grid, so no row moves, and the search stays in sight. The bar comes before the toolbar in the markup, so `Tab` reaches its actions before the search.
+- **The frame follows its own width,** with a container query, and not the screen's. Under 36rem, the search goes under the title, and Previous and Next show only their arrows.
+- **The table's caption is hidden from sight,** since the title shows the same words. The title is hidden from screen readers, and the caption still names the table.
+- **Write no `{target}` in a styled file,** like `${target}` in a template string. The item's build fills that word in with the package's name, and its test fails on one that's left.
+- **A layout test loads the stylesheet,** since the test page has none: [`test/data-table/data-table-look/`](./components/test/data-table/data-table-look/) is the model.
 
 ## The endpoint
 
@@ -42,7 +55,7 @@ Its logic takes what it reads as arguments, so each file has tests with no Worke
 
 ```bash
 pnpm --filter @inkline-pro/components build          # every target, then the registry items in dist/registry/<framework>
-pnpm --filter @inkline-pro/components test:recipes   # the item build and data.ts, after a build
+pnpm --filter @inkline-pro/components test:recipes   # the item build, data.ts and each recipe's types, after a build
 pnpm --filter @inkline-pro/components test:targets   # every case on every target
 pnpm --filter @inkline-pro/components visual         # every example on every target
 pnpm --filter @inkline-pro/components dev            # the preview, which never exits

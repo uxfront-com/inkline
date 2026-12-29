@@ -1,5 +1,13 @@
 <div>
-  <div>
+  <div class="-size-md data-table" data-size="md">
+    <div data-slot="toolbar">
+      <div aria-hidden="true" data-slot="title">
+        "Orders"
+        <span data-slot="count">
+          "50"
+        </span>
+      </div>
+    </div>
     <div class="-color-neutral -size-md -variant-line table" data-size="md">
       <div aria-labelledby="orders-caption" data-slot="scroll" role="region" tabindex="0">
         <table data-slot="table" id="orders">
