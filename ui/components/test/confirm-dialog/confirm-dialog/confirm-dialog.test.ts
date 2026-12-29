@@ -1017,6 +1017,18 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		},
 	);
 
+	it("confirm-dialog/role-and-name is found by its title", interactive, async () => {
+		const view = await layout();
+		const answer = ask();
+		await asked();
+		await expect.element(view.getByRole("alertdialog", { name: "Delete Atlas?" })).toBeVisible();
+		await expect.element(view.locator).toHaveNoAxeViolations();
+		await userEvent.keyboard("{Escape}");
+		await answer;
+		await noQuestion();
+		expect(view.getByRole("alertdialog").query()).toBeNull();
+	});
+
 	it("confirm-dialog/described has its description, or nothing", interactive, async () => {
 		await layout();
 		for (const description of [ATLAS.description, undefined]) {
