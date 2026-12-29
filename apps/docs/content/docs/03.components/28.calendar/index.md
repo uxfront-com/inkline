@@ -12,8 +12,8 @@ zone. Inkline's Calendar has a key for every move, gives a reason for each day p
 pick and hands you the date as text, like `2026-12-23`.
 
 It's written once and compiled to all seven frameworks, with the same props in each. On Astro it
-shows dates, and people pick one from the browser's own date field or from another framework's
-Calendar.
+shows dates, and people pick one with the [Date Picker](/docs/components/date-picker), which is
+the browser's own date field there, or with another framework's Calendar.
 
 The Calendar comes in three pieces, and each one has a page in this section. The headless
 Calendar is its behavior, the Calendar recipe is its look and the styled Calendar is the two
@@ -81,11 +81,12 @@ lists them.
 
 A calendar is for dates people look up. Other dates are quicker without one:
 
-| What people do                                     | Use                                                                              |
-| -------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Pick a day or a range by looking at the month      | The Calendar                                                                     |
-| Give a date they know by heart, like a birthday    | An `<input type="date">`, with the [Input recipe](/docs/components/input/recipe) |
-| Pick one of a few dates, like three delivery slots | The [Radio Group](/docs/components/radio-group)                                  |
+| What people do                                       | Use                                                                              |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Pick a day or a range by looking at the month        | The Calendar                                                                     |
+| Give a date in a form, by typing or by looking it up | The [Date Picker](/docs/components/date-picker)                                  |
+| Give a date they know by heart, like a birthday      | An `<input type="date">`, with the [Input recipe](/docs/components/input/recipe) |
+| Pick one of a few dates, like three delivery slots   | The [Radio Group](/docs/components/radio-group)                                  |
 
 The standard has the reasons, under
 [Calendar or something else?](https://opencomponents.dev/docs/components/calendar/ux#calendar-or-something-else).
