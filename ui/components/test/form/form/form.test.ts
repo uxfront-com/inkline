@@ -29,6 +29,12 @@ const settle = (time = 250) =>
 const send = () => userEvent.click(button("Send"));
 const failed = () => expect.poll(() => document.activeElement === summary()).toBe(true);
 
+/** Types in a field in no time, for what has to happen in the same task. */
+function type(selector: string, value: string) {
+	$(selector).value = value;
+	$(selector).dispatchEvent(new Event("input", { bubbles: true }));
+}
+
 /** Fills in every field, so the form passes its check. */
 async function fill(name = "Ada") {
 	await userEvent.fill($("#name"), name);
@@ -508,6 +514,115 @@ describeTargets("form/form", () => {
 			await expect.poll(() => text("#state")).toBe("||Acme");
 			expect([$("#name").value, $("#company").value]).toEqual(["", "Acme"]);
 		}
+	});
+
+	it("form/reset drops the check of the control people just left", interactive, async () => {
+		const view = await mount(FormCase);
+		/** Goes on from a field with an error to Reset, before the check of what's typed can run. */
+		const ways: Array<[string, () => Promise<void>]> = [
+			["mouse", async () => userEvent.click(button("Reset"))],
+			[
+				"keyboard",
+				() => {
+					button("Reset").focus();
+					return userEvent.keyboard("{Enter}");
+				},
+			],
+			// What `Enter` does, with no time at all in between.
+			[
+				"at once",
+				async () => {
+					button("Reset").focus();
+					button("Reset").click();
+				},
+			],
+			// A page's own shortcut, while they're still typing.
+			[
+				"typing",
+				async () => {
+					type("#email", "abc");
+					$<HTMLFormElement>("#form").reset();
+				},
+			],
+		];
+		for (const [way, reset] of ways) {
+			await userEvent.fill($("#email"), "a");
+			await userEvent.tab();
+			await expect.poll(() => text("#email-error"), { message: way }).not.toBe("");
+			await userEvent.click($("#email"));
+			await userEvent.keyboard("b");
+			await settle();
+			const before = checks();
+			await reset();
+			await settle();
+			expect(text("#email-error"), way).toBe("");
+			if (way !== "keyboard") {
+				expect(checks(), way).toBe(before);
+			}
+			// On Solid, the error brought a new control, whose first value is what people had typed.
+			if (view.target !== "solid") {
+				expect($("#email").value, way).toBe("");
+			}
+		}
+	});
+
+	it("form/reset starts over in the control people are still in", interactive, async () => {
+		await mount(FormCase);
+		const reset = () => $<HTMLFormElement>("#form").reset();
+		await userEvent.fill($("#name"), "Ada");
+		await userEvent.tab();
+		await expect.poll(checks).toBe("name");
+		await userEvent.click($("#name"));
+		reset();
+		await settle();
+		await userEvent.tab();
+		await settle();
+		expect(checks()).toBe("name");
+		// What they type next is checked once they leave it, as soon as the control has its first value
+		// back, in the second task.
+		await userEvent.click($("#company"));
+		reset();
+		await settle(0);
+		await settle(0);
+		type("#company", "Other");
+		await settle();
+		await userEvent.tab();
+		await expect.poll(checks).toBe("name company");
+		await userEvent.click($("#email"));
+		await userEvent.keyboard("a");
+		reset();
+		await settle();
+		await userEvent.keyboard("b");
+		await userEvent.tab();
+		await expect.poll(checks).toBe("name company email");
+	});
+
+	it("form/reset asks for no check of what the page fills in then", interactive, async () => {
+		await mount(FormCase);
+		const fillIn = async () => {
+			// Once the control has its first value back, or that would win.
+			await settle(0);
+			await settle(0);
+			$("#note").value = "By noon";
+		};
+		$("#form").addEventListener("reset", () => void fillIn());
+		await userEvent.click($("#note"));
+		$<HTMLFormElement>("#form").reset();
+		await settle();
+		expect($("#note").value).toBe("By noon");
+		await userEvent.tab();
+		await settle();
+		expect(checks()).toBe("");
+	});
+
+	it("form/reset keeps the check when the page cancels it", interactive, async () => {
+		await mount(FormCase);
+		$("#form").addEventListener("reset", (event) => event.preventDefault());
+		await userEvent.fill($("#email"), "a");
+		button("Reset").focus();
+		button("Reset").click();
+		await expect.poll(checks).toBe("email");
+		await expect.poll(() => text("#email-error")).not.toBe("");
 	});
 
 	it("form/target-size makes each link 24px tall, and a button keeps its width", async () => {

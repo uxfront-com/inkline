@@ -169,6 +169,34 @@ describeTargets("form/form-base", () => {
 		expect(text("#submits")).toBe("0");
 	});
 
+	it("form/one-submit holds a second one the browser sends itself", interactive, async () => {
+		// The answer lands in the frame, so this page stays.
+		const { element } = plainForm('<input name="email" value="a"><iframe name="answer"></iframe>');
+		element.action = "about:blank";
+		element.target = "answer";
+		let submits = 0;
+		element.addEventListener("submit", (event) => {
+			submits += 1;
+			// The test page cancels every submit it hears of, and this one has to be the browser's.
+			event.stopPropagation();
+		});
+		element.requestSubmit();
+		element.requestSubmit();
+		await settle();
+		element.requestSubmit();
+		expect(submits).toBe(1);
+		// A download never leaves the page either, so people can send again.
+		await expect
+			.poll(
+				() => {
+					element.requestSubmit();
+					return submits;
+				},
+				{ timeout: 3000 },
+			)
+			.toBe(2);
+	});
+
 	it("form/error-summary has none for a short form that arrives with field errors", async () => {
 		await mountScenario(FormBaseCase, "short");
 		// An error about the whole form still brings it up.

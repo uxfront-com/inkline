@@ -38,6 +38,8 @@ interface Visit {
 	value: string;
 	/** Whether people changed it since then. */
 	changed: boolean;
+	/** The form's last reset by then. A later one takes back what people changed. */
+	reset?: Event;
 }
 
 interface FormState {
@@ -48,8 +50,10 @@ interface FormState {
 	locked: boolean;
 	/** The Form moves focus itself, so people haven't left the control they're in. */
 	moving: boolean;
-	/** The control people are in, and what it held as they reached it or last sent the form. */
+	/** The control people are in, and what it held as they reached it, or last sent or reset the form. */
 	visit?: Visit;
+	/** The last reset, which a listener may still cancel. */
+	reset?: Event;
 }
 const forms = new WeakMap<HTMLFormElement, FormState>();
 
@@ -223,16 +227,25 @@ function startVisit(form: HTMLFormElement, state: FormState, target: EventTarget
 	const name = nameAt(form, target);
 	if (name === state.visit?.name) return;
 	state.visit =
-		name === undefined ? undefined : { name, value: valueOf(form, name), changed: false };
+		name === undefined
+			? undefined
+			: { name, value: valueOf(form, name), changed: false, reset: state.reset };
 }
 
-function restartVisit(form: HTMLFormElement, { visit }: FormState): void {
+function restartVisit(form: HTMLFormElement, { visit, reset }: FormState): void {
 	if (!visit) return;
 	visit.value = valueOf(form, visit.name);
 	visit.changed = false;
+	visit.reset = reset;
 }
 
-function leave(form: HTMLFormElement, state: FormState, { name, value }: Visit): void {
+/** Whether the form was reset since this visit began, so there's nothing left of it to check. */
+const isUndone = ({ reset }: FormState, visit: Visit) =>
+	!!reset && reset !== visit.reset && !reset.defaultPrevented;
+
+function leave(form: HTMLFormElement, state: FormState, visit: Visit): void {
+	if (isUndone(state, visit)) return;
+	const { name, value } = visit;
 	if (state.visit?.name === name) {
 		// They're back in it already, so it's one visit.
 		state.visit.value = value;
@@ -255,12 +268,22 @@ async function change(form: HTMLFormElement, state: FormState, target: EventTarg
 	if (visit) visit.changed = true;
 	// The app's own state, and a control that draws its value from it, come first.
 	await nextTask(state);
-	if (state.stop.signal.aborted) return;
+	if (state.stop.signal.aborted || (visit && isUndone(state, visit))) return;
 	const value = valueOf(form, name);
 	// Its `change`, right after an `input` that was checked already.
 	if (visit?.value === value) return;
 	const taken = tell(form, state, CHANGED_EVENT, { name, left: false } satisfies FormChanged);
 	if (taken && visit) visit.value = value;
+}
+
+/** Clears the errors, and starts over in the control people are in, once it's back to its first value. */
+async function clear(form: HTMLFormElement, state: FormState): Promise<void> {
+	tell(form, state, CLEARED_EVENT);
+	restartVisit(form, state);
+	// And again after the control's own reset, then the app's state and what's drawn from it.
+	await nextTask(state);
+	await nextTask(state);
+	if (state.visit && !state.visit.changed) restartVisit(form, state);
 }
 
 /* The page's events */
@@ -380,9 +403,10 @@ export function connectForm(form: HTMLFormElement, rendered: () => Promise<void>
 		"reset",
 		(event) => {
 			if (event.target !== form) return;
+			state.reset = event;
 			// Once every listener has had its say.
 			setTimeout(() => {
-				if (!event.defaultPrevented) tell(form, state, CLEARED_EVENT);
+				if (!event.defaultPrevented) void clear(form, state);
 			});
 		},
 		{ capture: true, signal },

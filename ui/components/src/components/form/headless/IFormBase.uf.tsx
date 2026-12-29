@@ -185,7 +185,7 @@ export default function IFormBase({
 		el.addEventListener(
 			CLEARED_EVENT,
 			() => {
-				errors.value = [];
+				if (errors.value.length > 0) errors.value = [];
 			},
 			{ signal },
 		);
