@@ -18,12 +18,7 @@ export default function ToggleGroupBaseCase() {
 	const format = ref<string | Array<string>>(["bold"]);
 	watch(
 		() => view.value,
-		(next) => {
-			// Svelte's radios say `null` as their form resets, before the first value is back.
-			if (next) {
-				emit("view", next);
-			}
-		},
+		(next) => emit("view", next),
 	);
 	watch(
 		() => format.value,
