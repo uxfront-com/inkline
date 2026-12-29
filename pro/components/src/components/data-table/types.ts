@@ -138,8 +138,8 @@ export interface DataTableRootBaseProps {
 
 /**
  * The props of the look's recipe, as Styleframe declares them for `dataTableRecipe`. They're written
- * here, since a project's `recipes.ts` belongs to the free components, and
- * `styled/IDataTable.styleframe.test.ts` fails when the two differ.
+ * here, since a project's `recipes.ts` belongs to the free components, and the recipe's test fails
+ * when the two differ.
  */
 export type DataTableRecipeProps = { size?: "sm" | "md" | "lg" };
 
