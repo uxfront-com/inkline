@@ -1,7 +1,11 @@
 import type { HamburgerMenuRecipeProps } from "../../recipes.ts";
 
 export interface HamburgerMenuBaseProps {
-	/** Accessible name for the icon-only toggle; sets `aria-label`. */
+	/** The button's name, the same open and closed, since `aria-expanded` says which one it is. `"Menu"` by default. */
+	label?: string;
+	/** Shows the name beside the bars. */
+	showLabel?: boolean;
+	/** The older name for `label`, which wins when both are set. */
 	ariaLabel?: string;
 	/** Id of the region the toggle shows and hides; sets `aria-controls`. */
 	ariaControls?: string;

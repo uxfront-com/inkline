@@ -8,7 +8,7 @@ export default function HamburgerMenuDisabled() {
 	const open = ref(false);
 	return (
 		<div>
-			<IHamburgerMenu ariaLabel="Toggle menu" disabled={true} v-model:open={open.value} />
+			<IHamburgerMenu disabled={true} v-model:open={open.value} />
 		</div>
 	);
 }
