@@ -91,6 +91,12 @@ export async function readProItems(
 					`the license key in ${KEY_VARIABLE} is good, and its updates ended on ${covered.updatesUntil}. The newest version it covers is ${library} ${covered.newest}. Install that one, then run this again:\n${installLine(project, [`${library}@${covered.newest}`])}`,
 				);
 			}
+			const ended = status === STATUS.forbidden ? parseEnded(body) : undefined;
+			if (ended !== undefined) {
+				fail(
+					`the license key in ${KEY_VARIABLE} is good, and its updates ended on ${ended}. "${name}" came out after that, so the key covers no version of it. Renew your license to get it.`,
+				);
+			}
 			const newest = status === STATUS.conflict ? parseNewest(body) : undefined;
 			if (newest !== undefined) {
 				fail(
@@ -200,6 +206,17 @@ function parseCovered(body: string | undefined): Covered | undefined {
 	const newest = parseNewest(body);
 	return typeof updatesUntil === "string" && DATE.test(updatesUntil) && newest !== undefined
 		? { updatesUntil, newest }
+		: undefined;
+}
+
+/**
+ * The day a 403 says the key's updates ended, when it names no version at all: the component came
+ * out later, so there's none to install. `undefined` when its body holds anything else.
+ */
+function parseEnded(body: string | undefined): string | undefined {
+	const { updatesUntil, newest } = parseBody<Covered>(body);
+	return typeof updatesUntil === "string" && DATE.test(updatesUntil) && newest === undefined
+		? updatesUntil
 		: undefined;
 }
 

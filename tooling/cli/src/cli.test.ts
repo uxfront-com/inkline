@@ -631,7 +631,7 @@ describe("Inkline Pro", () => {
 		"null",
 		"3",
 		"{}",
-		JSON.stringify({ updatesUntil: "2027-12-29" }),
+		JSON.stringify({ updatesUntil: "2027-12-29", newest: null }),
 		JSON.stringify({ newest: "1.2.0" }),
 		JSON.stringify({ updatesUntil: 20_271_229, newest: "1.2.0" }),
 		JSON.stringify({ updatesUntil: ["2027-12-29"], newest: "1.2.0" }),
@@ -653,6 +653,24 @@ describe("Inkline Pro", () => {
 		expect(output).toBe(
 			`inkline: ${env.INKLINE_PRO_URL} answered 403 for "data-table". Try again in a few minutes.\n`,
 		);
+		expect(files()).toEqual({});
+	});
+
+	it("says a key past its year covers no version of a component that came out later", async () => {
+		installPro();
+		const env = await serve((_request, response) => {
+			response.writeHead(403).end(JSON.stringify({ message: KEY, updatesUntil: "2027-12-29" }));
+		});
+		for (const command of ["add", "diff"]) {
+			const { status, output } = await inklinePro([command, "button", "data-table"], {
+				...env,
+				INKLINE_PRO_KEY: KEY,
+			});
+			expect(status).toBe(1);
+			expect(output).toBe(
+				'inkline: the license key in INKLINE_PRO_KEY is good, and its updates ended on 2027-12-29. "data-table" came out after that, so the key covers no version of it. Renew your license to get it.\n',
+			);
+		}
 		expect(files()).toEqual({});
 	});
 
