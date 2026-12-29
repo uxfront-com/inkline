@@ -38,6 +38,9 @@
       "ICarouselBaseNext",
       "ICarouselBasePrevious",
       "ICarouselBaseSlide",
+      "IChatMessageBase",
+      "IChatMessageBaseActions",
+      "IChatMessageBaseAvatar",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -226,6 +229,10 @@
       "ICarouselNext",
       "ICarouselPrevious",
       "ICarouselSlide",
+      "IChatMessage",
+      "IChatMessageActions",
+      "IChatMessageAvatar",
+      "IChatMessageDefault",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -869,6 +876,60 @@
       "models": [
         "value"
       ],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessage": {
+      "selectors": [
+        "uf-i-chat-message"
+      ],
+      "props": [
+        "announce",
+        "author",
+        "class",
+        "color",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "side",
+        "size",
+        "status",
+        "style",
+        "time",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessageBase": {
+      "selectors": [
+        "uf-i-chat-message-base"
+      ],
+      "props": [
+        "announce",
+        "author",
+        "class",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "status",
+        "style",
+        "time",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
       "events": [],
       "attributes": true
     },
@@ -4031,6 +4092,31 @@
     "ICarouselSlide": {
       "selectors": [
         "ng-template[ufICarouselSlide]"
+      ]
+    },
+    "IChatMessageActions": {
+      "selectors": [
+        "ng-template[ufIChatMessageActions]"
+      ]
+    },
+    "IChatMessageAvatar": {
+      "selectors": [
+        "ng-template[ufIChatMessageAvatar]"
+      ]
+    },
+    "IChatMessageBaseActions": {
+      "selectors": [
+        "ng-template[ufIChatMessageBaseActions]"
+      ]
+    },
+    "IChatMessageBaseAvatar": {
+      "selectors": [
+        "ng-template[ufIChatMessageBaseAvatar]"
+      ]
+    },
+    "IChatMessageDefault": {
+      "selectors": [
+        "ng-template[ufIChatMessageDefault]"
       ]
     },
     "ICheckboxGroupBaseOptions": {
