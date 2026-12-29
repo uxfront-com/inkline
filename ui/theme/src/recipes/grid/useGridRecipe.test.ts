@@ -91,6 +91,19 @@ describe("useGridRecipe", () => {
 		});
 	});
 
+	it("keeps a token your project has already set", () => {
+		const s = styleframe();
+		useDesignTokensPreset(s);
+		const names = ["layout-grid.column-width", "layout-grid.gap", "layout-grid.columns"];
+		for (const name of names) {
+			s.variable(name, "1px");
+		}
+		useGridRecipe(s);
+
+		const kept = s.root.variables.filter(({ name }) => names.includes(name));
+		expect(kept.map(({ value }) => value)).toEqual(names.map(() => "1px"));
+	});
+
 	it("sets every token at zero specificity, so one class of yours wins", () => {
 		const { selectors, tokens } = setup();
 		const setting = selectors.filter((rule) => rule.variables.length > 0);

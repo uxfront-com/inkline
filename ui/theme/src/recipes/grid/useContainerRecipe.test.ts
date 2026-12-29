@@ -43,8 +43,21 @@ describe("useContainerRecipe", () => {
 		]);
 	});
 
+	it("keeps a token your project has already set", () => {
+		const s = styleframe();
+		useDesignTokensPreset(s);
+		const names = ["layout-container.max-width", "layout-container.padding"];
+		for (const name of names) {
+			s.variable(name, "1px");
+		}
+		useContainerRecipe(s);
+
+		const kept = s.root.variables.filter(({ name }) => names.includes(name));
+		expect(kept.map(({ value }) => value)).toEqual(names.map(() => "1px"));
+	});
+
 	it("sets every token at zero specificity, so one class of yours wins", () => {
-		const { selectors } = setup();
+		const { selectors, tokens } = setup();
 		const setting = selectors.filter((rule) => rule.variables.length > 0);
 
 		expect(setting.map(({ query }) => query)).toEqual([
@@ -52,6 +65,11 @@ describe("useContainerRecipe", () => {
 			":where(.layout-container.-size-prose)",
 			":where(.layout-container.-size-md)",
 			":where(.layout-container.-size-full)",
+		]);
+		// A Container in a Container sets its own, or it would take the outer one's.
+		expect(Object.keys(tokens(":where(.layout-container)"))).toEqual([
+			"layout-container.max-width",
+			"layout-container.padding",
 		]);
 	});
 
