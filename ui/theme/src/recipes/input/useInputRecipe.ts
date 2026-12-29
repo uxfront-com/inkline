@@ -1,4 +1,4 @@
-import { createFieldRecipe } from "./createFieldRecipe";
+import { createFieldRecipe, FIELD_TOUCH_REACH } from "./createFieldRecipe";
 
 /**
  * Input wrapper recipe. The `.input` class sits on a wrapper element that
@@ -36,12 +36,17 @@ export const useInputRecipe = createFieldRecipe(
 		// line, and a transparent 10px border above and below, pulled back by a
 		// negative margin, adds the rest without moving anything. The
 		// padding-box clip keeps the browser's autofill color off that border.
+		// Forced colors paint a transparent border, so there it's padding.
 		selector(".input-field", {
 			"@media (any-pointer: coarse)": {
 				fontSize: "max(1em, 1rem)",
 				marginBlock: "calc(@spacing * -0.625)",
-				borderBlock: "calc(@spacing * 0.625) solid transparent",
+				borderBlock: `${FIELD_TOUCH_REACH} solid transparent`,
 				backgroundClip: "padding-box",
+			},
+			"@media (any-pointer: coarse) and (forced-colors: active)": {
+				borderBlockWidth: "0",
+				paddingBlock: FIELD_TOUCH_REACH,
 			},
 		});
 	},
