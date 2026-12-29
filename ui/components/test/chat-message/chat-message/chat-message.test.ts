@@ -12,7 +12,7 @@ const PHONE = 320;
 useRecipes();
 afterEach(async () => {
 	await emulate();
-	document.documentElement.classList.remove("dark-theme");
+	document.documentElement.style.overflowWrap = "";
 	if (window.innerWidth === PHONE) {
 		await page.viewport(1024, 768);
 	}
@@ -117,6 +117,8 @@ describeTargets("chat-message/chat-message", () => {
 	});
 
 	it("chat-message/fits-screen fits a phone with a long word, code, a table and a picture", async () => {
+		// The theme's own base styles wrap long words, and a page of yours may leave them out.
+		document.documentElement.style.overflowWrap = "normal";
 		await page.viewport(PHONE, 800);
 		const view = await mountScenario(ChatMessageCase, "wide");
 		// The frame takes a moment to reach its new width.

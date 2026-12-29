@@ -46,6 +46,7 @@ export default function ChatMessageBaseCase({
 	const arrived = ref(false);
 	const reached = ref(false);
 	const none = ref("");
+	const space = ref(" ");
 	const message = useTemplateRef<HTMLElement>();
 
 	function add() {
@@ -131,7 +132,7 @@ export default function ChatMessageBaseCase({
 						{none.value}
 					</IChatMessageBase>
 					<IChatMessageBase author="Claude" status="failed">
-						{" "}
+						{space.value}
 					</IChatMessageBase>
 					<IChatMessageBase author="Claude" status="failed">
 						<p>{none.value}</p>
