@@ -33,6 +33,7 @@ export * from "./link";
 export * from "./list";
 export * from "./media";
 export * from "./nav";
+export * from "./navbar";
 export * from "./number-input";
 export * from "./otp";
 export * from "./page-hero";

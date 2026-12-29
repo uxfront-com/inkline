@@ -44,6 +44,7 @@
       "IInputSuffixBase",
       "ILinkBase",
       "IListBase",
+      "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
@@ -123,6 +124,7 @@
       "IInput",
       "ILink",
       "IList",
+      "INavbar",
       "INavigationMenu",
       "INumberInput",
       "IOtpInput",
@@ -1762,6 +1764,33 @@
         "renderLabelContent",
         "renderMedia",
         "renderMeta"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbar": {
+      "props": [
+        "actions",
+        "brand",
+        "children",
+        "color",
+        "position",
+        "renderToggle",
+        "search"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "props": [
+        "actions",
+        "brand",
+        "children",
+        "position",
+        "renderToggle",
+        "search"
       ],
       "models": [],
       "events": [],

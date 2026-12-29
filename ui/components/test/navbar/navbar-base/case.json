@@ -1,0 +1,8 @@
+{
+	"description": "The headless Navbar with no stylesheet: its parts in one order however they're written, its own search button, and what it warns about.",
+	"ssr": {
+		"plain": { "props": {} },
+		"sticky": { "props": { "position": "sticky" } },
+		"none": { "props": { "scenario": "none" } }
+	}
+}
