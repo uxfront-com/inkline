@@ -18,7 +18,7 @@ export default function GridCase({
 	gap = "md",
 }: GridCaseProps) {
 	return (
-		<div>
+		<div class="case-page">
 			{scenario === "recipe" ? (
 				<div>
 					<article class={containerRecipe({ size: "prose" })} id="article">

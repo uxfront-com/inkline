@@ -1,4 +1,9 @@
 /* What the case's own markup needs around the two recipes. */
+
+/* A page without Inkline's global styles, which wrap long words themselves. */
+.case-page {
+	overflow-wrap: normal;
+}
 .case-code {
 	overflow-x: auto;
 	white-space: pre;

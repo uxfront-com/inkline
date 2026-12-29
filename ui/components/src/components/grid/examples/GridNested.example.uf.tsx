@@ -15,44 +15,46 @@ const CARDS =
  */
 export default function GridNested() {
 	return (
-		<div class={gridRecipe({ columns: "2", gap: "lg" })}>
-			<section aria-labelledby="names">
-				<h2 id="names">Long names</h2>
-				<ul role="list" class={gridRecipe({ columnWidth: "sm", gap: "sm" })}>
-					<li class="_display:flex">
-						<ICard
-							size="sm"
-							class="_width:full"
-							heading="Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunterbeamten"
-							href="#company"
-						/>
-					</li>
-					<li class="_display:flex">
-						<ICard size="sm" class="_width:full" heading="Jacquard loom" href="#jacquard-loom" />
-					</li>
-				</ul>
-			</section>
-			<section aria-labelledby="pictures">
-				<h2 id="pictures">Wide pictures</h2>
-				<div class={gridRecipe({ columnWidth: "sm", gap: "sm" })}>
-					<figure class="_margin:[0]">
-						<img src={CARDS} alt="A punched card with three holes" width="900" height="300" />
-					</figure>
-					<svg
-						viewBox="0 0 150 50"
-						width="900"
-						role="img"
-						aria-label="Three gears of different sizes"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="4"
-					>
-						<circle cx="25" cy="25" r="16" />
-						<circle cx="70" cy="25" r="20" />
-						<circle cx="118" cy="25" r="12" />
-					</svg>
-				</div>
-			</section>
+		<div class="_width:full">
+			<div class={gridRecipe({ columns: "2", gap: "lg" })}>
+				<section aria-labelledby="names">
+					<h2 id="names">Long names</h2>
+					<ul role="list" class={gridRecipe({ columnWidth: "sm", gap: "sm" })}>
+						<li class="_display:flex">
+							<ICard
+								size="sm"
+								class="_width:full"
+								heading="Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunterbeamten"
+								href="#company"
+							/>
+						</li>
+						<li class="_display:flex">
+							<ICard size="sm" class="_width:full" heading="Jacquard loom" href="#jacquard-loom" />
+						</li>
+					</ul>
+				</section>
+				<section aria-labelledby="pictures">
+					<h2 id="pictures">Wide pictures</h2>
+					<div class={gridRecipe({ columnWidth: "sm", gap: "sm" })}>
+						<figure class="_margin:[0]">
+							<img src={CARDS} alt="A punched card with three holes" width="900" height="300" />
+						</figure>
+						<svg
+							viewBox="0 0 150 50"
+							width="900"
+							role="img"
+							aria-label="Three gears of different sizes"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="4"
+						>
+							<circle cx="25" cy="25" r="16" />
+							<circle cx="70" cy="25" r="20" />
+							<circle cx="118" cy="25" r="12" />
+						</svg>
+					</div>
+				</section>
+			</div>
 		</div>
 	);
 }

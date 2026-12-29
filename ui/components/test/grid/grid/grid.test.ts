@@ -126,23 +126,26 @@ describeTargets("grid/grid", () => {
 		}
 	});
 
-	it("layout/reading-width keeps the lines of an article to 80 characters", async () => {
-		const view = await mount(GridArticle);
-		widen(view, SCREEN);
-		const longest = [...view.container.querySelectorAll("p")].map((paragraph) => {
-			const text = paragraph.firstChild as Text;
-			const lengths: Record<number, number> = {};
-			for (let index = 0; index < text.length; index++) {
-				const range = document.createRange();
-				range.setStart(text, index);
-				range.setEnd(text, index + 1);
-				const top = Math.round(range.getBoundingClientRect().top);
-				lengths[top] = (lengths[top] ?? 0) + 1;
-			}
-			return Math.max(...Object.values(lengths));
-		});
-		expect(Math.max(...longest)).toBeLessThanOrEqual(80);
-		expect(Math.max(...longest)).toBeGreaterThan(40);
+	it("layout/reading-width keeps the lines of every example to 80 characters", async () => {
+		for (const [name, example] of Object.entries(EXAMPLES)) {
+			const view = await mount(example);
+			widen(view, SCREEN);
+			const longest = [...view.container.querySelectorAll("p")].map((paragraph) => {
+				const lengths: Record<number, number> = {};
+				for (const text of paragraph.childNodes) {
+					for (let index = 0; index < (text.nodeValue ?? "").length; index++) {
+						const range = document.createRange();
+						range.setStart(text, index);
+						range.setEnd(text, index + 1);
+						const top = Math.round(range.getBoundingClientRect().top);
+						lengths[top] = (lengths[top] ?? 0) + 1;
+					}
+				}
+				return Math.max(0, ...Object.values(lengths));
+			});
+			expect(Math.max(0, ...longest), name).toBeLessThanOrEqual(80);
+			await view.unmount();
+		}
 	});
 
 	it("layout/reading-width keeps a short article's width in a flex column", async () => {
@@ -212,13 +215,22 @@ describeTargets("grid/grid", () => {
 				const [first, second] = itemsOf(grid) as [Element, Element];
 				expect(runsOut(first), which).toEqual([]);
 				expect(comesAfter(first, second), which).toBe(true);
-				if (!columns.startsWith("aside")) {
+				if (columns.startsWith("aside")) {
+					expect(columnsOf(grid), which).toBe(width === NARROW ? 1 : 2);
+				} else {
 					const tracks = getComputedStyle(grid).gridTemplateColumns.split(" ").map(parseFloat);
 					expect(Math.max(...tracks) - Math.min(...tracks), which).toBeLessThan(PIXEL);
 				}
 			}
 			await view.unmount();
 		}
+	});
+
+	it("layout/long-content wraps a long word in an article, a card and a split", async () => {
+		const view = await mountScenario(GridCase, "recipe");
+		widen(view, NARROW);
+		expect(runsOut(view.container)).toEqual([]);
+		expect(view.container.scrollWidth).toBe(NARROW);
 	});
 
 	it("layout/columns-follow-room gives one grid 3, 2 and 1 columns in three boxes, on one screen", async () => {

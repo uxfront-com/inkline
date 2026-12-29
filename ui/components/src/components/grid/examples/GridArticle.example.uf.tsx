@@ -18,7 +18,9 @@ export default function GridArticle() {
 				In 1842, Luigi Menabrea wrote about a machine that nobody had built. Ada Lovelace translated
 				his paper from French, and added notes of her own that ran to three times its length.
 			</p>
-			<img src={ENGINE} alt="" width="960" height="360" />
+			<p>
+				<img src={ENGINE} alt="" width="960" height="360" />
+			</p>
 			<p>
 				The last one, Note G, lists the steps the machine would take to work out Bernoulli numbers,
 				one operation to a line. She saw that it could work on more than numbers, as long as someone

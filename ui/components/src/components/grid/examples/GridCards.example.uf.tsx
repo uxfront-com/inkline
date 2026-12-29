@@ -45,14 +45,16 @@ const projects = [
  */
 export default function GridCards() {
 	return (
-		<ul role="list" class={gridRecipe({})}>
-			{projects.map((project) => (
-				<li key={project.href} class="_display:flex">
-					<ICard heading={project.name} href={project.href} class="_width:full">
-						<p>{project.text}</p>
-					</ICard>
-				</li>
-			))}
-		</ul>
+		<div class="_width:full">
+			<ul role="list" class={gridRecipe({})}>
+				{projects.map((project) => (
+					<li key={project.href} class="_display:flex">
+						<ICard heading={project.name} href={project.href} class="_width:full">
+							<p>{project.text}</p>
+						</ICard>
+					</li>
+				))}
+			</ul>
+		</div>
 	);
 }
