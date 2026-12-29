@@ -167,6 +167,12 @@ describeTargets("navbar/navbar", () => {
 		}
 	});
 
+	it("sizes a link in the actions like the main links beside it", async () => {
+		await mountPage({});
+		const size = (slot: string) => getComputedStyle(find("a[href]", part(slot))).fontSize;
+		expect(size("actions")).toBe(size("navigation"));
+	});
+
 	it("navbar/search-shows in the bar from 640px, and behind one button under it", async () => {
 		const view = await mountPage({});
 		for (const width of [FOLD, FOLD - 1]) {

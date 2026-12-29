@@ -60,13 +60,7 @@ export default function NavbarAnatomy() {
 								</form>
 							),
 							actions: () => (
-								<ILink
-									class="_font-size:sm"
-									variant="standalone"
-									color="neutral"
-									label="Cart"
-									href="#cart"
-								/>
+								<ILink variant="standalone" color="neutral" label="Cart" href="#cart" />
 							),
 						}}
 					</INavbar>
@@ -83,7 +77,7 @@ export default function NavbarAnatomy() {
 					<span
 						aria-hidden="true"
 						data-anatomy="2"
-						class="_position:absolute _inset-inline-start:[2.375rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
+						class="_position:absolute _inset-inline-start:[2.5rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
 					>
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 							2
@@ -93,7 +87,7 @@ export default function NavbarAnatomy() {
 					<span
 						aria-hidden="true"
 						data-anatomy="3"
-						class="_position:absolute _inset-inline-start:[7.5rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
+						class="_position:absolute _inset-inline-start:[7.75rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
 					>
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 							3
@@ -103,7 +97,7 @@ export default function NavbarAnatomy() {
 					<span
 						aria-hidden="true"
 						data-anatomy="4"
-						class="_position:absolute _inset-inline-start:[11.5rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
+						class="_position:absolute _inset-inline-start:[11.75rem] _bottom:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
 					>
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
 							4
@@ -113,7 +107,7 @@ export default function NavbarAnatomy() {
 					<span
 						aria-hidden="true"
 						data-anatomy="5"
-						class="_position:absolute _inset-inline-start:[4.625rem] _top:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
+						class="_position:absolute _inset-inline-start:[4.75rem] _top:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
 					>
 						<span class="_flex-shrink:[0] _width:[0] _height:[1.125rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">
@@ -123,7 +117,7 @@ export default function NavbarAnatomy() {
 					<span
 						aria-hidden="true"
 						data-anatomy="6"
-						class="_position:absolute _inset-inline-start:[11.125rem] _top:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
+						class="_position:absolute _inset-inline-start:[11.375rem] _top:[calc(100%_-_0.625rem)] _flex-direction:column _display:flex _align-items:center"
 					>
 						<span class="_flex-shrink:[0] _width:[0] _height:[1.125rem] _border-width:[0] _border-inline-start-width:[1px] _border-style:solid _border-color:text" />
 						<span class="_display:flex _align-items:center _justify-content:center _flex-shrink:[0] _width:[1.25rem] _height:[1.25rem] _border-width:[1px] _border-style:solid _border-color:text _border-radius:full _background-color:text _color:text-inverted _font-size:2xs _font-weight:semibold _line-height:[1] _font-variant-numeric:tabular-nums">

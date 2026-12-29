@@ -118,13 +118,7 @@ export default function NavbarLanguages() {
 								</IButton>
 							),
 							actions: () => (
-								<ILink
-									class="_font-size:sm"
-									variant="standalone"
-									color="neutral"
-									label={text.cart}
-									href="#cart"
-								/>
+								<ILink variant="standalone" color="neutral" label={text.cart} href="#cart" />
 							),
 						}}
 					</INavbar>

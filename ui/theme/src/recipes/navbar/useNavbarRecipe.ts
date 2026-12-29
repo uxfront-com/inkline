@@ -216,12 +216,19 @@ export const useNavbarRecipe = createUseRecipe(
 			color: "inherit",
 		});
 
+		// A plain link is as large as the Navigation Menu's links beside it.
 		selector(actions, {
+			fontSize: theme("font-size.sm", "0.875rem"),
 			display: "flex",
 			flexWrap: "wrap",
 			alignItems: "center",
 			gap: "0.5rem",
 			marginInlineStart: "auto",
+		});
+		// At that size, a link's own line is a hair under the smallest target.
+		selector(`${actions} a`, {
+			minWidth: "1.5rem",
+			minHeight: "1.5rem",
 		});
 		// The search has already taken the room before them.
 		selector(`${search} ~ [data-slot="actions"]`, {

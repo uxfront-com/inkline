@@ -39,13 +39,7 @@ export default function NavbarAccount() {
 					),
 					actions: () => (
 						<>
-							<ILink
-								class="_font-size:sm"
-								variant="standalone"
-								color="neutral"
-								label="Cart"
-								href="#cart"
-							/>
+							<ILink variant="standalone" color="neutral" label="Cart" href="#cart" />
 							<IButton
 								label="Account"
 								variant="outline"

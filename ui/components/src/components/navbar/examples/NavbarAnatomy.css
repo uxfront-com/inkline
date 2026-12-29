@@ -21,7 +21,7 @@
 	outline-offset: 2px;
 }
 .navbar.navbar-anatomy > :deep([data-slot="brand"]) {
-	width: 4.5rem;
+	width: 4.75rem;
 	outline: none;
 }
 .navbar.navbar-anatomy > :deep([data-slot="navigation"]) {
@@ -31,7 +31,7 @@
 	width: 2.25rem;
 }
 .navbar.navbar-anatomy > :deep([data-slot="search"]) {
-	width: 9rem;
+	width: 9.25rem;
 }
 .navbar.navbar-anatomy > :deep([data-slot="actions"]) {
 	width: 3rem;

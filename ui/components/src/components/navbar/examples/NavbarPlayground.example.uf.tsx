@@ -47,15 +47,7 @@ export default function NavbarPlayground() {
 							/>
 						</form>
 					),
-					actions: () => (
-						<ILink
-							class="_font-size:sm"
-							variant="standalone"
-							color="neutral"
-							label="Cart"
-							href="#cart"
-						/>
-					),
+					actions: () => <ILink variant="standalone" color="neutral" label="Cart" href="#cart" />,
 				}}
 			</INavbar>
 			<div class="_display:grid _gap:md _padding:md">
