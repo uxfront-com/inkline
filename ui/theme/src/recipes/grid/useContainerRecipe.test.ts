@@ -81,7 +81,8 @@ describe("useContainerRecipe", () => {
 
 	it("sets no color", () => {
 		const { selectors } = setup();
-		const kebab = (name: string) => name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+		const kebab = (name: string) =>
+			name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 		const properties = selectors.flatMap((rule) => Object.keys(rule.declarations).map(kebab));
 
 		expect(properties.length).toBeGreaterThan(0);
