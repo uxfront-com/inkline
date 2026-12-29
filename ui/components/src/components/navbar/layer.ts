@@ -96,10 +96,14 @@ function onKeydown(bar: HTMLElement, event: KeyboardEvent): void {
 	search.hidePopover();
 }
 
-/** The open search covers the top of the page, so it goes once focus is anywhere else. */
+/**
+ * The open search covers the top of the page, so it goes once focus is anywhere else. Safari focuses no
+ * button on a press, and gives focus to what's around it instead. That can be around the bar too, and
+ * the search stays then, or the click would open it again.
+ */
 function onFocusin(bar: HTMLElement, { target }: FocusEvent): void {
-	if (!isIn(partOf(bar, "search"), target) && !isIn(partOf(bar, "search-toggle"), target))
-		closeSearch(bar);
+	if (isIn(partOf(bar, "search"), target) || isIn(partOf(bar, "search-toggle"), target)) return;
+	if (!(target as Element).contains(bar)) closeSearch(bar);
 }
 
 /** Once its button is gone, the search is back in the bar. */

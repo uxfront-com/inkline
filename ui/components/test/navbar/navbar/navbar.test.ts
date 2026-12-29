@@ -167,6 +167,19 @@ describeTargets("navbar/navbar", () => {
 		}
 	});
 
+	it("navbar/text-contrast gives a plain link the bar's color, under the pointer too", async () => {
+		for (const color of ["neutral", "light", "dark"] as const) {
+			const view = await mountPage({ scenario: "empty", ready: true, color });
+			const link = find("a[href]", part("actions"));
+			expect(getComputedStyle(link).color).toBe(getComputedStyle(bar()).color);
+			await userEvent.hover(link);
+			expect(link.matches(":hover")).toBe(true);
+			expect(getComputedStyle(link).color).toBe(getComputedStyle(bar()).color);
+			await userEvent.unhover(link);
+			await view.unmount();
+		}
+	});
+
 	it("sizes a link in the actions like the main links beside it", async () => {
 		await mountPage({});
 		const size = (slot: string) => getComputedStyle(find("a[href]", part(slot))).fontSize;
@@ -321,6 +334,46 @@ describeTargets("navbar/navbar", () => {
 			await press("{Escape}");
 			expect(focused()).toBe(searchButton());
 			await view.unmount();
+		},
+	);
+
+	it(
+		"navbar/search-focus closes on a second press inside something that takes focus",
+		interactive,
+		async () => {
+			await resize(PHONE);
+			const view = await mountPage({});
+			const around = bar().parentElement!;
+			around.tabIndex = -1;
+			await openSearch();
+			// Safari focuses no button on a press. What's around it takes focus, and then the click comes.
+			around.focus();
+			await frames();
+			expect(isOpen(), "still open as the press starts").toBe(true);
+			searchButton().click();
+			await frames();
+			expect(isOpen(), "closed as it ends").toBe(false);
+			await view.unmount();
+		},
+	);
+
+	it(
+		"navbar/search-focus leaves nothing listening on the page once the bar is gone",
+		interactive,
+		async () => {
+			await resize(PHONE);
+			const view = await mountPage({});
+			const old = bar();
+			await view.unmount();
+			document.body.append(old);
+			const outside = document.createElement("button");
+			document.body.append(outside);
+			part("search", old).showPopover();
+			outside.focus();
+			await frames();
+			expect(isOpen(old)).toBe(true);
+			old.remove();
+			outside.remove();
 		},
 	);
 

@@ -117,6 +117,12 @@ describe("navbar contrast", () => {
 			const { background, text, link } = look(color, theme);
 			atLeast(TEXT, text, background);
 			atLeast(TEXT, link, background);
+			// The global preset colors a plain link from these, at rest and under the pointer.
+			const [bar] = bodies(".navbar");
+			for (const name of ["--link--color", "--link--hover--color"]) {
+				const value = new RegExp(`${name}: ([^;]+);`).exec(bar!)?.[1];
+				atLeast(TEXT, painted(value ?? `no ${name}`, background, text, theme), background);
+			}
 		},
 	);
 

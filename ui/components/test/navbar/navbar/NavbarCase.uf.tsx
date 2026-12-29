@@ -76,7 +76,7 @@ export default function NavbarCase({
 				</INavbar>
 			) : null}
 			{scenario === "empty" ? (
-				<INavbar>
+				<INavbar color={color}>
 					{{
 						brand: () => <a href="#home">Acme</a>,
 						search: () => (

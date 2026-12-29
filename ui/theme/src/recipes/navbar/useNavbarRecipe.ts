@@ -141,6 +141,10 @@ export const useNavbarRecipe = createUseRecipe(
 			borderBlockEnd: "1px solid @navbar.border-color",
 			background: "@navbar.background",
 			color: "@navbar.color",
+			// Styleframe's global preset colors a plain link from these two, and its color is too faint on a
+			// dark bar. The Link sets its own.
+			"--link--color": "currentColor",
+			"--link--hover--color": "currentColor",
 			// The open search hangs from the bar. With the scope, two bars on a page each get their own.
 			anchorName: "--navbar",
 			anchorScope: "--navbar",
