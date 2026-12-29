@@ -14,9 +14,9 @@ import {
 	isMenuOpen,
 	itemOf,
 	itemProblems,
-} from "../../list/menu";
-import type { ItemsMenu } from "../../list/menu";
-import { createTypeahead } from "../../list/typeahead";
+} from "../../options/menu";
+import type { ItemsMenu } from "../../options/menu";
+import { createTypeahead } from "../../options/typeahead";
 import type { ContextMenuCloseReason } from "./types.ts";
 
 /**

@@ -1,0 +1,8 @@
+- list "Shopping":
+  - listitem:
+    - link "Milk":
+      - /url: "#/milk"
+  - listitem:
+    - link "Bread":
+      - /url: "#/bread"
+- status

@@ -1,7 +1,7 @@
 // What a Combobox makes of what people typed, with no framework and no page in it: which options
 // match, which one the text names and what the panel shows. The markup and `layer.ts` both ask here,
 // so the list people see and the one the keys move through can't differ.
-import type { ListboxRow, ListboxSection } from "../../list/listbox";
+import type { ListboxRow, ListboxSection } from "../../options/listbox";
 import type { SelectItem, SelectOption } from "../select/types.ts";
 import { flatOptions, pickedOptions } from "../select/value";
 

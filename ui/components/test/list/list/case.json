@@ -1,0 +1,13 @@
+{
+	"description": "The styled list: its markup, what a press on each part of a row does, the keyboard path, a router's link and a button as the label, each part left out, rows that change, and how it fits a small phone.",
+	"ssr": {
+		"links": { "props": {} },
+		"plain": { "props": { "scenario": "plain" } },
+		"buttons": { "props": { "scenario": "buttons" } },
+		"router": { "props": { "scenario": "router" } },
+		"groups": { "props": { "scenario": "groups" } },
+		"slots": { "props": { "scenario": "slots" } },
+		"parts": { "props": { "scenario": "parts" } },
+		"long": { "props": { "scenario": "long" } }
+	}
+}

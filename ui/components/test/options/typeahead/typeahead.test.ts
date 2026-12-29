@@ -1,7 +1,7 @@
 import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { afterEach, expect, vi } from "vitest";
 
-import { createTypeahead, TYPEAHEAD_PAUSE } from "../../../src/list/typeahead";
+import { createTypeahead, TYPEAHEAD_PAUSE } from "../../../src/options/typeahead";
 import TypeaheadCase from "./TypeaheadCase.uf.tsx";
 
 const labels = ["Edit", "Duplicate", "Delete", "Download", "Archive"];
@@ -10,7 +10,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-describeTargets("list/typeahead", () => {
+describeTargets("options/typeahead", () => {
 	it("renders the harness the same everywhere", async () => {
 		const view = await mountScenario(TypeaheadCase, "default");
 		await view.expectParity("default");

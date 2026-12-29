@@ -1,0 +1,10 @@
+- list "Members":
+  - listitem:
+    - button "AL"
+    - link "Ada Lovelace, AL":
+      - /url: "#ada"
+    - link "Team of ada":
+      - /url: "#team"
+    - button "Owner"
+    - button "Remove ada"
+- status

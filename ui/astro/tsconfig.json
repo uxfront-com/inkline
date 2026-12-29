@@ -14,6 +14,7 @@
 		"../components/dist/astro/components/command-palette/types.ts",
 		"../components/dist/astro/components/file-upload/types.ts",
 		"../components/dist/astro/components/form/types.ts",
+		"../components/dist/astro/components/list/types.ts",
 		"../components/dist/astro/components/navigation-menu/types.ts",
 		"../components/dist/astro/components/sidebar/types.ts",
 		"../components/dist/astro/components/splitter/types.ts",

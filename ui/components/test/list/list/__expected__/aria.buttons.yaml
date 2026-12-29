@@ -1,0 +1,8 @@
+- list "Shopping":
+  - listitem:
+    - button "Milk"
+    - button "Remove Milk": Remove
+  - listitem:
+    - button "Bread"
+    - button "Remove Bread": Remove
+- status
