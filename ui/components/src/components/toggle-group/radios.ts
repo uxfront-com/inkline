@@ -37,15 +37,18 @@ export function connectReset(root: HTMLElement): AbortController {
 			for (const radio of radios) radio.name = `${APART}:${name}`;
 			// A `form` that names no form leaves a control with none.
 			for (const radio of radios) radio.setAttribute("form", "");
-			// After the reset, and after the microtasks that follow a reset button's click.
-			setTimeout(() => {
-				for (const radio of radios) radio.removeAttribute("form");
-				for (const radio of radios) radio.name = name;
-				// A cancelled reset leaves the group as it was.
-				if (!event.defaultPrevented && !listening.signal.aborted) {
-					root.dispatchEvent(new CustomEvent(RESET_EVENT));
-				}
-			});
+			// After the reset, and after the timeout Svelte sets while the event is sent, in which it empties
+			// the radios it finds in the form. The second timeout always ends after Svelte's.
+			setTimeout(() =>
+				setTimeout(() => {
+					for (const radio of radios) radio.removeAttribute("form");
+					for (const radio of radios) radio.name = name;
+					// A cancelled reset leaves the group as it was.
+					if (!event.defaultPrevented && !listening.signal.aborted) {
+						root.dispatchEvent(new CustomEvent(RESET_EVENT));
+					}
+				}),
+			);
 		},
 		{ capture: true, signal: listening.signal },
 	);
