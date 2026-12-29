@@ -1,0 +1,5 @@
+/* The ring on the list, which takes focus once the toolbar has gone. */
+.toolbar-selection-list:focus-visible {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 4px;
+}

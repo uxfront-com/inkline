@@ -1,0 +1,8 @@
+{
+	"description": "The styled Toolbar with every kind of tool it supports, between two buttons, as a row, a column and right to left.",
+	"ssr": {
+		"default": { "props": {} },
+		"rtl": { "props": { "scenario": "rtl" } },
+		"vertical": { "props": { "scenario": "vertical" } }
+	}
+}

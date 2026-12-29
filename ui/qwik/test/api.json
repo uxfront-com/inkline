@@ -79,6 +79,8 @@
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
+      "IToolbarBase",
+      "IToolbarSeparatorBase",
       "ITooltipBase",
       "ITreeViewBase",
       "confirmDialog",
@@ -148,6 +150,8 @@
       "ITimePicker",
       "IToaster",
       "IToggleGroup",
+      "IToolbar",
+      "IToolbarSeparator",
       "ITooltip",
       "ITreeView"
     ]
@@ -3361,6 +3365,51 @@
       "events": [
         "onSelectedChange$"
       ],
+      "attributes": true
+    },
+    "IToolbar": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "default$",
+        "label",
+        "orientation",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarBase": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparator": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparatorBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ITooltip": {

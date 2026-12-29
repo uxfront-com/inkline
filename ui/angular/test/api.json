@@ -197,6 +197,8 @@
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
+      "IToolbarBase",
+      "IToolbarSeparatorBase",
       "ITooltipBase",
       "ITooltipBasePointer",
       "ITreeViewBase",
@@ -369,6 +371,9 @@
       "IToaster",
       "IToggleGroup",
       "IToggleGroupLeading",
+      "IToolbar",
+      "IToolbarDefault",
+      "IToolbarSeparator",
       "ITooltip",
       "ITreeView",
       "ITreeViewIcon",
@@ -3849,6 +3854,68 @@
       "events": [],
       "attributes": true
     },
+    "IToolbar": {
+      "selectors": [
+        "uf-i-toolbar"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarBase": {
+      "selectors": [
+        "uf-i-toolbar-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparator": {
+      "selectors": [
+        "uf-i-toolbar-separator"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparatorBase": {
+      "selectors": [
+        "uf-i-toolbar-separator-base"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -5032,6 +5099,11 @@
     "IToggleGroupLeading": {
       "selectors": [
         "ng-template[ufIToggleGroupLeading]"
+      ]
+    },
+    "IToolbarDefault": {
+      "selectors": [
+        "ng-template[ufIToolbarDefault]"
       ]
     },
     "ITooltipBasePointer": {
