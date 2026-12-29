@@ -78,7 +78,7 @@ It's for the top of a site. Another component does a better job when people do s
 | ------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Go between a site's main pages                          | [Navigation Menu](/docs/components/navigation-menu), inside the Navbar |
 | Move between many related pages                         | [Sidebar](/docs/components/sidebar)                                    |
-| Change something with a few tools, like bold and italic | [Toolbar](/docs/components/toolbar)                                    |
+| Change something with a few tools, like bold and italic | [Toolbar](/docs/components/toolbar/styled)                             |
 | Switch between panels of one page                       | [Tabs](/docs/components/tabs)                                          |
 
 Some changes look like they need more than `INavbar`, and don't, like other colors or CSS for one
