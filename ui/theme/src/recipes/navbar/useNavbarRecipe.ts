@@ -231,6 +231,7 @@ export const useNavbarRecipe = createUseRecipe(
 		});
 		// At that size, a link's own line is a hair under the smallest target.
 		selector(`${actions} a`, {
+			alignContent: "center",
 			minWidth: "1.5rem",
 			minHeight: "1.5rem",
 		});

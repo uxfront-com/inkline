@@ -180,6 +180,16 @@ describeTargets("navbar/navbar", () => {
 		}
 	});
 
+	it("lines up a plain link's text with the middle of the bar", async () => {
+		const view = await mountPage({ scenario: "empty", ready: true });
+		const text = document.createRange();
+		text.selectNodeContents(find("a[href]", part("actions")));
+		const middle = ({ top, height }: DOMRect) => top + height / 2;
+		const box = middle(part("actions").getBoundingClientRect());
+		expect(Math.abs(middle(text.getBoundingClientRect()) - box)).toBeLessThanOrEqual(0.5);
+		await view.unmount();
+	});
+
 	it("sizes a link in the actions like the main links beside it", async () => {
 		await mountPage({});
 		const size = (slot: string) => getComputedStyle(find("a[href]", part(slot))).fontSize;
