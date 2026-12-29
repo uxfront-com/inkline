@@ -6,8 +6,12 @@ import DataTableLookCase from "./DataTableLookCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
 
-/** A frame as wide as a desktop's page, and as a phone's. */
-const WIDTHS = [1200, 358];
+/**
+ * A frame as wide as a desktop's page, one where the bar of bulk actions and the search have less
+ * room than both ask for, and one as wide as a phone's page. The page keeps 8px on each side of the
+ * frame.
+ */
+const WIDTHS = [1200, 600, 358];
 
 // The test page loads no styles, and these tests measure what the recipe lays out. Spec files share
 // a page, so the stylesheet leaves with the last test here.
@@ -20,8 +24,8 @@ beforeAll(async () => {
 afterAll(() => sheet?.remove());
 
 describeTargets("data-table/data-table-look", () => {
-	const open = async (width: number) => {
-		const view = await mount(DataTableLookCase);
+	const open = async (width: number, props: { count?: number; loading?: boolean } = {}) => {
+		const view = await mount(DataTableLookCase, { props });
 		const table = tableIn(view);
 		await expect.poll(() => table.all('input[type="search"]')).toHaveLength(1);
 		view.container.style.width = `${width}px`;
@@ -56,6 +60,9 @@ describeTargets("data-table/data-table-look", () => {
 				const rows = box('[data-slot="row"]');
 				const title = box('[data-slot="title"]');
 				const search = box('[data-slot="search"]');
+				// With no row selected, the bar is out of sight and the title in it.
+				expect(getComputedStyle(part('[data-slot="bulk"]')).display).toBe("none");
+				expect(getComputedStyle(part('[data-slot="title"]')).visibility).toBe("visible");
 				await table.check(1);
 				await expect.poll(table.bulk).toContain("1 selected");
 				await wait();
@@ -66,6 +73,16 @@ describeTargets("data-table/data-table-look", () => {
 				expect(box('[data-slot="search"]')).toEqual(search);
 				expect(bar.right <= search.left || bar.bottom <= search.top).toBe(true);
 				expect(getComputedStyle(part('[data-slot="title"]')).visibility).toBe("hidden");
+				// Each action keeps its words whole and its own place, and the bar scrolls to the rest.
+				const actions = table.all('[data-slot="bulk"] button');
+				expect(actions).toHaveLength(3);
+				for (const [index, action] of actions.entries()) {
+					expect(action.scrollWidth).toBeLessThanOrEqual(action.clientWidth);
+					const before = actions[index - 1]?.getBoundingClientRect();
+					expect(before === undefined || before.right <= action.getBoundingClientRect().left).toBe(
+						true,
+					);
+				}
 			},
 		);
 
@@ -78,6 +95,41 @@ describeTargets("data-table/data-table-look", () => {
 			expect(box('[data-slot="row"]')).toEqual(rows);
 		});
 	}
+
+	it("shows the table's name once, and the count only with rows", interactive, async () => {
+		const { part, table } = await open(1200);
+		// The caption names the table for a screen reader, and takes no room in sight.
+		const caption = part("caption span").getBoundingClientRect();
+		expect(part("caption").textContent.trim()).toBe("Orders");
+		expect(Math.max(caption.width, caption.height)).toBeLessThanOrEqual(1);
+		expect(table.all('[data-slot="count"]').map((count) => count.textContent.trim())).toEqual([
+			"50",
+		]);
+		const none = await open(1200, { count: 0 });
+		expect(none.part('[data-slot="title"]').textContent.trim()).toBe("Orders");
+		expect(none.table.all('[data-slot="count"]')).toHaveLength(0);
+	});
+
+	it(
+		"keeps the ring and the line still for people who ask for less motion",
+		interactive,
+		async () => {
+			// The test browser prefers reduced motion.
+			expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true);
+			const first = await open(1200, { count: 0, loading: true });
+			const ring = getComputedStyle(
+				first.part('[data-slot="message"][data-state="loading"] [data-slot="content"]'),
+				"::before",
+			);
+			expect(ring.width).toBe("24px");
+			expect(ring.animationName).toBe("none");
+			const more = await open(1200, { loading: true });
+			const line = getComputedStyle(more.part(".table[data-loading]"), "::before");
+			expect(line.height).toBe("2px");
+			expect(line.animationName).toBe("none");
+			expect(line.backgroundSize).toBe("100% 100%");
+		},
+	);
 
 	it("keeps the pages on one line in a frame as wide as a phone", interactive, async () => {
 		const { table, part } = await open(358);

@@ -55,7 +55,7 @@ export const dataTableRecipe = createUseRecipe(
 			"count.color": "@color.text-weak",
 			"bulk.background": "color-mix(in srgb, @color.primary 12%, @color.background)",
 			"progress.color": "@color.primary",
-			// The search is this wide where there's room, and half the frame where there isn't.
+			// The search is this wide where there's room, and half the toolbar where there isn't.
 			"search.width": "20rem",
 			// The room a message gets above and below it, so a table with no rows keeps its shape.
 			"message.padding-block": "2.5rem",
@@ -163,7 +163,9 @@ export const dataTableRecipe = createUseRecipe(
 		selector('.data-table [data-slot="toolbar"] > [data-slot="search"]', {
 			flex: "0 1 @data-table.search.width",
 			minWidth: "0",
-			[NARROW]: { flex: "none" },
+			// Half the toolbar at most, which is the room the bar of bulk actions leaves it.
+			maxWidth: "50%",
+			[NARROW]: { flex: "none", maxWidth: "none" },
 		});
 		// The field fills its place.
 		selector('.data-table [data-slot="search"] .input', {
@@ -189,7 +191,13 @@ export const dataTableRecipe = createUseRecipe(
 			alignSelf: "start",
 			justifySelf: "start",
 			boxSizing: "border-box",
-			display: "flex",
+			// A column as wide as each part, and the count's takes what's left. A part keeps its width, so
+			// the bar scrolls before an action's words are cut, on Angular too, where an action sits in
+			// an element of its own.
+			display: "grid",
+			gridAutoFlow: "column",
+			gridTemplateColumns: "minmax(max-content, 1fr)",
+			gridAutoColumns: "max-content",
 			alignItems: "center",
 			gap: "0.5rem",
 			maxWidth: "calc(100% - min(@data-table.search.width, 50%) - 3 * @data-table.padding)",
@@ -209,7 +217,6 @@ export const dataTableRecipe = createUseRecipe(
 		});
 		selector('.data-table [data-slot="bulk"][data-empty]', { display: "none" });
 		selector('.data-table [data-slot="bulk"] > [data-slot="selected"]', {
-			marginInlineEnd: "auto",
 			paddingInlineEnd: "0.5rem",
 			fontWeight: "@font-weight.medium",
 			fontVariantNumeric: "tabular-nums",
