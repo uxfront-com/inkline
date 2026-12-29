@@ -11,7 +11,7 @@ const WATCH = 1000;
 /** Where focus went last when its asker was gone, so a question asked right after can still choose its own place. */
 const standsIn: { element: Element | null } = { element: null };
 
-export const nextFrame = () =>
+const nextFrame = () =>
 	new Promise((resolve) => {
 		requestAnimationFrame(resolve);
 	});

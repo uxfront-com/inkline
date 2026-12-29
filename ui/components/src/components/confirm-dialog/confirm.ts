@@ -175,7 +175,6 @@ export async function accept(question: Question): Promise<void> {
 			}
 			return;
 		}
-		question.busy = false;
 	}
 	drop(question);
 	question.answer(true);

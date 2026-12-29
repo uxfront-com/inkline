@@ -3,7 +3,7 @@
 	"ssr": {
 		"default": { "props": {} },
 		"options": {
-			"props": { "id": "ask", "cancelLabel": "Abbrechen", "size": "lg" }
+			"props": { "id": "ask", "cancelLabel": "Abbrechen", "errorMessage": "Fehler.", "size": "lg" }
 		}
 	}
 }

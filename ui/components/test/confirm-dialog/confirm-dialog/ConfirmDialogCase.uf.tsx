@@ -3,6 +3,7 @@
 // - Each row has three buttons that ask to delete it. `after-<file>` deletes it once the answer is in,
 //   `during-<file>` deletes it in `onConfirm`, and `next-<file>` does too, with focus for the next row.
 // - `edit` opens a Dialog, and its `discard` button asks over it. `said` has the answer.
+// - `leave`, in the same Dialog, asks too, and closes the Dialog on a yes.
 //
 // `host` and `second` render a Confirm Dialog each, so a test can take one away.
 import { ref } from "@uxfront/unframework";
@@ -74,6 +75,13 @@ export default function ConfirmDialogCase({
 		said.value = yes ? "yes" : "no";
 	}
 
+	async function leave() {
+		const yes = await confirmDialog({ title: "Discard changes?", confirmLabel: "Discard changes" });
+		if (yes) {
+			editing.value = false;
+		}
+	}
+
 	return (
 		<main>
 			<h1>Files</h1>
@@ -113,7 +121,14 @@ export default function ConfirmDialogCase({
 					editing.value = false;
 				}}
 			>
-				{{ actions: () => <IButton id="discard" label="Discard" onClick={() => discard()} /> }}
+				{{
+					actions: () => (
+						<>
+							<IButton id="discard" label="Discard" onClick={() => discard()} />
+							<IButton id="leave" label="Leave" onClick={() => leave()} />
+						</>
+					),
+				}}
 			</IDialog>
 			<p id="said">{said.value}</p>
 			{host ? (

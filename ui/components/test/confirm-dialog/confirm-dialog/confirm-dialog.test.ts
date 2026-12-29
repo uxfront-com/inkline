@@ -409,11 +409,12 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		interactive,
 		async () => {
 			await layout();
+			const third = slowAction();
 			const onConfirm = vi
 				.fn<() => Promise<void>>()
 				.mockRejectedValueOnce(new Error("503"))
 				.mockRejectedValueOnce(new Error("503"))
-				.mockResolvedValueOnce();
+				.mockImplementationOnce(third.run);
 			const answer = ask({ onConfirm, errorMessage: "Atlas is still here. Try again." });
 			await asked();
 			await userEvent.click(yes());
@@ -430,6 +431,9 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 			await expect.poll(() => question().querySelector('[role="alert"]') !== first).toBe(true);
 			await expect.poll(alertText).toContain("Atlas is still here.");
 			await userEvent.click(yes());
+			// The old error leaves as the action runs again.
+			await expect.poll(() => question().querySelector('[role="alert"]')).toBeNull();
+			third.works();
 			expect(await answer).toBe(true);
 			expect(onConfirm).toHaveBeenCalledTimes(3);
 		},
@@ -458,6 +462,34 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 			await noQuestion();
 		}
 		expect(logged).toHaveBeenCalledWith("[confirmDialog] errorMessage failed:", expect.any(Error));
+	});
+
+	it("draws an open question again when the component's words change", interactive, async () => {
+		// With props from the start: Qwik's test adapter mounts a case that had none all over again.
+		const view = await layout("options");
+		const action = slowAction();
+		const answer = ask({ cancelLabel: undefined, onConfirm: action.run });
+		await asked();
+		await userEvent.click(yes());
+		await expect
+			.poll(() => question().querySelector("[data-inkline-announcer]")?.textContent)
+			.toBe("Working");
+		// It empties itself a while later, which the capture below shouldn't depend on.
+		question().querySelector("[data-inkline-announcer]")?.replaceChildren();
+		action.fails();
+		await expect.poll(alertText).toContain("Fehler.");
+		expect(no().textContent?.trim()).toBe("Abbrechen");
+		await view.rerender({
+			id: "ask",
+			cancelLabel: "Zurück",
+			size: "lg",
+			errorMessage: "Das hat nicht geklappt.",
+		});
+		await expect.poll(() => no().textContent?.trim()).toBe("Zurück");
+		await expect.poll(alertText).toContain("Das hat nicht geklappt.");
+		await view.expectParity("other-words");
+		await userEvent.click(no());
+		expect(await answer).toBe(false);
 	});
 
 	it("confirm-dialog/destructive-look adds a color to the words", interactive, async () => {
@@ -669,6 +701,46 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		expect(editor.open).toBe(true);
 		await expect.poll(focused).toBe("discard");
 	});
+
+	it(
+		"confirm-dialog/return-focus goes back past a Dialog that closes on a yes",
+		interactive,
+		async () => {
+			await layout();
+			const editor = document.querySelector<HTMLDialogElement>("dialog#editor")!;
+			await pressEnterOn("edit");
+			await expect.poll(() => editor.matches(":modal")).toBe(true);
+			await pressEnterOn("leave");
+			await asked("Discard changes?");
+			await userEvent.click(yes());
+			await noQuestion();
+			await expect.poll(() => editor.open).toBe(false);
+			await expect.poll(focused).toBe("edit");
+			// It stays there as the look for a lost focus goes on.
+			await wait(100);
+			expect(focused()).toBe("edit");
+		},
+	);
+
+	it(
+		"confirm-dialog/always-answers when the browser closes it as its action runs",
+		interactive,
+		async () => {
+			await layout();
+			for (const works of [true, false]) {
+				const action = slowAction();
+				const answer = ask({ onConfirm: action.run });
+				await asked();
+				await userEvent.click(yes());
+				question().close();
+				// The browser's `close` event comes a task later.
+				await wait(50);
+				await noQuestion();
+				(works ? action.works : action.fails)();
+				expect(await soFar(answer)).toBe(works);
+			}
+		},
+	);
 
 	it("confirm-dialog/always-answers says no when the last one leaves", interactive, async () => {
 		const view = await layout();
@@ -932,19 +1004,48 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		},
 	);
 
-	it("confirm-dialog/return-focus leaves focus alone once people press", interactive, async () => {
+	it(
+		"confirm-dialog/return-focus leaves focus alone once people press or type",
+		interactive,
+		async () => {
+			await layout();
+			for (const [file, event] of [
+				["a", new PointerEvent("pointerdown", { bubbles: true })],
+				["b", new KeyboardEvent("keydown", { key: "Shift", bubbles: true })],
+			] as const) {
+				byId(`after-${file}`).focus();
+				const answer = ask();
+				await asked();
+				await userEvent.keyboard("{Escape}");
+				await answer;
+				await expect.poll(focused).toBe(`after-${file}`);
+				await wait(50);
+				document.body.dispatchEvent(event);
+				row(file)!.remove();
+				await wait(200);
+				expect(document.activeElement, event.type).toBe(document.body);
+			}
+		},
+	);
+
+	it("confirm-dialog/return-focus keeps the page where it was", interactive, async () => {
 		await layout();
-		byId("after-a").focus();
-		const answer = ask();
+		const { button } = lonelyButton({ onConfirm: () => (button.disabled = true) });
+		// Far below `main`, which takes the focus.
+		button.style.marginBlock = "3000px";
+		cleanups.push(() => window.scrollTo({ top: 0, behavior: "instant" }));
+		await pressEnterOn("lonely");
 		await asked();
-		await userEvent.keyboard("{Escape}");
-		await answer;
-		await expect.poll(focused).toBe("after-a");
-		await wait(50);
-		document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-		row("a")!.remove();
-		await wait(200);
-		expect(document.activeElement).toBe(document.body);
+		// Now, since the Dialog scrolls the page as it opens.
+		button.scrollIntoView({ block: "center", behavior: "instant" });
+		const { scrollY } = window;
+		expect(scrollY).toBeGreaterThan(1000);
+		// A pointer would scroll to the button first.
+		yes().click();
+		await expect.poll(focused).toBe("main");
+		// A page that scrolls smoothly takes a moment to show it.
+		await wait(100);
+		expect(window.scrollY).toBe(scrollY);
 	});
 
 	it(
@@ -988,6 +1089,17 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 		await userEvent.keyboard("{Escape}");
 		await answer;
 		expect(warned).not.toHaveBeenCalled();
+	});
+
+	it("lets go of a signal once it has an answer", interactive, async () => {
+		await layout();
+		const { signal } = new AbortController();
+		const removed = vi.spyOn(signal, "removeEventListener");
+		const answer = ask({ signal });
+		await asked();
+		await userEvent.click(no());
+		await answer;
+		expect(removed).toHaveBeenCalledWith("abort", expect.any(Function));
 	});
 
 	it("confirm-dialog/server answers no, runs nothing and keeps nothing", interactive, async () => {

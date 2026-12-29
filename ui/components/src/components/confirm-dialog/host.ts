@@ -1,6 +1,7 @@
 // What a Confirm Dialog does in the page, with no framework in it: which question it shows, what a press
 // answers, and one question closing before the next one opens. `IConfirmDialogBase` hands it the
 // `<dialog>`, hears about each change from an event on that element, and draws what `currentView()` gives.
+import { closeDialog } from "../dialog/modal";
 import {
 	accept,
 	addHost,
@@ -13,7 +14,7 @@ import {
 	withdraw,
 } from "./confirm";
 import type { Question } from "./confirm.ts";
-import { dialogClosed, keepFocus, nextFrame } from "./focus";
+import { dialogClosed, keepFocus } from "./focus";
 import type { ConfirmDialogView } from "./types.ts";
 
 /** Fires on the `<dialog>` when what it shows has changed. */
@@ -37,6 +38,8 @@ interface Host {
 	pressed: boolean;
 	/** One question is closing, and the next one waits for it. */
 	changing: boolean;
+	/** Goes on to the next question, once the framework has drawn this one closed. */
+	onDrawnClosed: (() => void) | undefined;
 	controller: AbortController;
 }
 
@@ -56,6 +59,7 @@ export function connectHost(element: HTMLDialogElement, words: HostWords): Abort
 		view: undefined,
 		pressed: false,
 		changing: false,
+		onDrawnClosed: undefined,
 		controller,
 	};
 	connected.set(element, host);
@@ -90,6 +94,11 @@ export function updateWords(element: HTMLDialogElement, words: HostWords): void 
 		host.words = words;
 		render(element, host);
 	}
+}
+
+/** The component has drawn itself closed. */
+export function drawnClosed(element: HTMLDialogElement): void {
+	connected.get(element)?.onDrawnClosed?.();
 }
 
 /**
@@ -144,8 +153,16 @@ function render(element: HTMLDialogElement, host: Host): void {
 	if (before && before !== question) {
 		host.question = undefined;
 		host.changing = true;
+		// Now, and not as the framework draws it, since the code that asked may close a Dialog under this
+		// one. That Dialog gives focus back as it closes, which does nothing while this one is still open.
+		closeDialog(element);
+		// Heard before the next one opens. React draws two changes at once when it can, so it would skip the
+		// closed one and go from one open question to the next, and the dialog would stay closed.
+		const drawn = new Promise<void>((resolve) => {
+			host.onDrawnClosed = resolve;
+		});
 		show(element, host, undefined);
-		void showNext(element, host, before);
+		void showNext(element, host, before, drawn);
 		return;
 	}
 	if (!question) {
@@ -159,12 +176,15 @@ function render(element: HTMLDialogElement, host: Host): void {
 	show(element, host, viewOf(question, host.words));
 }
 
-async function showNext(element: HTMLDialogElement, host: Host, before: Question): Promise<void> {
+async function showNext(
+	element: HTMLDialogElement,
+	host: Host,
+	before: Question,
+	drawn: Promise<void>,
+): Promise<void> {
 	await dialogClosed(element);
 	void keepFocus(before);
-	// When the browser closed the dialog itself, React hasn't drawn it closed yet. It would skip that and
-	// go from one open question to the next, and the dialog would stay closed.
-	await nextFrame();
+	await drawn;
 	host.changing = false;
 	if (connected.has(element)) {
 		render(element, host);

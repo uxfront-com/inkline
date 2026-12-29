@@ -15,6 +15,7 @@ import {
 	connectHost,
 	currentView,
 	disconnectHost,
+	drawnClosed,
 	onCloseRequest,
 	updateWords,
 	VIEW_CHANGE,
@@ -45,6 +46,8 @@ export default function IConfirmDialogBase({
 	const open = ref(false);
 	// The question that shows, or the last one that did, so its text doesn't change as it closes.
 	const question = ref<ConfirmDialogView | undefined>(undefined);
+	// Counts what `host.ts` says, since two changes drawn at once can leave `open` as it was.
+	const changes = ref(0);
 	const cancel = useTemplateRef<HTMLSpanElement>();
 	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
 	let element: HTMLDialogElement | undefined;
@@ -61,6 +64,7 @@ export default function IConfirmDialogBase({
 				const view = currentView(el);
 				if (view) question.value = view;
 				open.value = view !== undefined;
+				changes.value += 1;
 			},
 			{ signal },
 		);
@@ -70,6 +74,14 @@ export default function IConfirmDialogBase({
 		() => [cancelLabel, errorMessage],
 		() => {
 			if (element) updateWords(element, { cancelLabel, errorMessage });
+		},
+		{ flush: "post" },
+	);
+
+	watch(
+		changes,
+		() => {
+			if (element && !open.value) drawnClosed(element);
 		},
 		{ flush: "post" },
 	);
