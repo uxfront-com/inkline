@@ -5,6 +5,7 @@ import IButton from "../../button/styled/IButton.uf.tsx";
 import type { DateRange } from "../../calendar/types.ts";
 import IDatePicker from "../styled/IDatePicker.uf.tsx";
 
+// Room below the field, so its calendar opens whole in a frame as tall as the example.
 /**
  * Buttons of the page's own that set a range, beside the Date Picker, which writes both dates.
  *
@@ -15,7 +16,7 @@ export default function DatePickerPresets() {
 	const period = ref<string | DateRange>({ start: "2026-12-15", end: "2026-12-21" });
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[28rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[28rem] _padding-bottom:[24rem]">
 			<div class="_display:flex _flex-wrap:wrap _gap:xs">
 				<IButton
 					label="Last 7 days"
