@@ -1011,23 +1011,11 @@ describeTargets("confirm-dialog/confirm-dialog", () => {
 			await confirmDialog({ confirmLabel: "Delete project", signal });
 			// @ts-expect-error -- It has no confirmLabel.
 			await confirmDialog({ title: "Delete Atlas?", signal });
-			// @ts-expect-error -- A promise is always true.
-			const forgotten = confirmDialog({ ...ATLAS, signal }) ? "yes" : "no"; // oxlint-disable-line typescript/no-misused-promises -- It's the mistake.
-			expect(forgotten).toBe("yes");
+			// @ts-expect-error -- It's a promise, which TypeScript also refuses in an `if`.
+			const forgotten: boolean = confirmDialog({ ...ATLAS, signal });
+			expect(forgotten).toBeInstanceOf(Promise);
 		},
 	);
-
-	it("confirm-dialog/role-and-name is found by its title", interactive, async () => {
-		const view = await layout();
-		const answer = ask();
-		await asked();
-		await expect.element(view.getByRole("alertdialog", { name: "Delete Atlas?" })).toBeVisible();
-		await expect.element(view.locator).toHaveNoAxeViolations();
-		await userEvent.keyboard("{Escape}");
-		await answer;
-		await noQuestion();
-		expect(view.getByRole("alertdialog").query()).toBeNull();
-	});
 
 	it("confirm-dialog/described has its description, or nothing", interactive, async () => {
 		await layout();

@@ -16,7 +16,7 @@ import IDialog from "../../dialog/styled/IDialog.uf.tsx";
 /**
  * The parts of a large question whose action failed.
  *
- * 1. **Backdrop** — The `::backdrop` behind the question. It dims the page, and a press on it answers nothing.
+ * 1. **Backdrop** — What dims the page behind the question. A press on it answers nothing.
  * 2. **Panel** — The `<dialog>`, with the `alertdialog` role. It's the Dialog's own panel.
  * 3. **Title** — The `<h2>` that asks, like "Delete Atlas?". It names the question.
  * 4. **Description** — Optional. What happens if people say yes, in a sentence or two.
