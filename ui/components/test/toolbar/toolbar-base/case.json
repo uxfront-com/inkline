@@ -1,0 +1,8 @@
+{
+	"description": "The headless Toolbar: its name, its attributes, plain HTML tools, controls it doesn't support, and a bar that's hidden or taken away.",
+	"ssr": {
+		"default": { "props": {} },
+		"named": { "props": { "scenario": "named" } },
+		"vertical": { "props": { "scenario": "vertical" } }
+	}
+}

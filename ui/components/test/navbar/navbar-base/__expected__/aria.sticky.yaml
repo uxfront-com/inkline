@@ -1,0 +1,9 @@
+- banner:
+  - link "Acme":
+    - /url: "#home"
+  - navigation "Main":
+    - link "Pricing":
+      - /url: "#pricing"
+  - button "Search"
+  - link "Cart":
+    - /url: "#cart"

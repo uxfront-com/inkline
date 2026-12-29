@@ -1,0 +1,50 @@
+/* Every part at once, at a fixed size, so each marker's line knows where its part is. A plain stylesheet,
+   since a *.styleframe.ts file here would ship in every package's CSS. */
+.navbar.navbar-anatomy {
+	--navbar--gap: 0.75rem 0.5rem;
+	--navbar--padding-block: 0.75rem;
+	--navbar--padding-inline: 0.75rem;
+
+	align-content: center;
+	width: 14.5rem;
+	height: 6.75rem;
+	border: 1px solid var(--navbar--border-color);
+}
+.navbar.navbar-anatomy > :deep([data-slot]) {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	height: 2.25rem;
+	margin: 0;
+	outline: 1px dashed var(--color--text);
+	outline-offset: 2px;
+}
+.navbar.navbar-anatomy > :deep([data-slot="brand"]) {
+	width: 4.75rem;
+	outline: none;
+}
+.navbar.navbar-anatomy > :deep([data-slot="navigation"]) {
+	width: 4.75rem;
+}
+.navbar.navbar-anatomy > :deep([data-slot="search-toggle"]) {
+	width: 2.25rem;
+}
+.navbar.navbar-anatomy > :deep([data-slot="search"]) {
+	width: 9.25rem;
+}
+.navbar.navbar-anatomy > :deep([data-slot="actions"]) {
+	width: 3rem;
+}
+/* The field is as narrow as its part here, or it would cover the one beside it. */
+.navbar-anatomy :deep(form),
+.navbar-anatomy :deep(.input) {
+	width: 100%;
+	min-width: 0;
+}
+/* The focus ring, as the recipe draws it on `:focus-visible`, since focusing the link would take focus
+   from the page. */
+.navbar-anatomy :deep([data-slot="brand"] a) {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}

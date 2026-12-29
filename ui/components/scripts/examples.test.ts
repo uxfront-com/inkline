@@ -29,6 +29,7 @@ const NO_ANATOMY: Record<string, string> = {
 	IDropdownMenuRadioItem: "drawn in DropdownMenuAnatomy",
 	IDropdownMenuGroup: "drawn in DropdownMenuAnatomy, as the radio group's heading",
 	IDropdownMenuSeparator: "drawn in DropdownMenuAnatomy",
+	IToolbarSeparator: "drawn in ToolbarAnatomy",
 };
 
 /** The anatomy example of the styled component in `file`, which may not exist. */

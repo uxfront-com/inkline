@@ -1,0 +1,3 @@
+- banner:
+  - link "Acme":
+    - /url: "#home"

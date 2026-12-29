@@ -45,6 +45,7 @@
       "IInputSuffixBase",
       "ILinkBase",
       "IListBase",
+      "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
@@ -79,6 +80,8 @@
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
+      "IToolbarBase",
+      "IToolbarSeparatorBase",
       "ITooltipBase",
       "ITreeViewBase",
       "confirmDialog",
@@ -125,6 +128,7 @@
       "IInput",
       "ILink",
       "IList",
+      "INavbar",
       "INavigationMenu",
       "INumberInput",
       "IOtpInput",
@@ -148,6 +152,8 @@
       "ITimePicker",
       "IToaster",
       "IToggleGroup",
+      "IToolbar",
+      "IToolbarSeparator",
       "ITooltip",
       "ITreeView"
     ]
@@ -1988,6 +1994,39 @@
       "events": [],
       "attributes": true
     },
+    "INavbar": {
+      "props": [
+        "actions$",
+        "brand$",
+        "class",
+        "color",
+        "default$",
+        "position",
+        "ref",
+        "search$",
+        "style",
+        "toggle$"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "props": [
+        "actions$",
+        "brand$",
+        "class",
+        "default$",
+        "position",
+        "ref",
+        "search$",
+        "style",
+        "toggle$"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "INavigationMenu": {
       "props": [
         "class",
@@ -3375,6 +3414,51 @@
       "events": [
         "onSelectedChange$"
       ],
+      "attributes": true
+    },
+    "IToolbar": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "default$",
+        "label",
+        "orientation",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarBase": {
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "ref",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparator": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparatorBase": {
+      "props": [
+        "class",
+        "style"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ITooltip": {

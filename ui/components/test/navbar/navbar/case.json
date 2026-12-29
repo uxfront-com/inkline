@@ -1,0 +1,8 @@
+{
+	"description": "The styled Navbar on a page: with every part, with one, with a button of the page's own, with an account menu, over a long page and with every kind of control in it.",
+	"ssr": {
+		"full": { "props": {} },
+		"bare": { "props": { "scenario": "bare" } },
+		"own": { "props": { "scenario": "own" } }
+	}
+}

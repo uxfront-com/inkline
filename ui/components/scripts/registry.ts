@@ -67,6 +67,7 @@ const PARTS: Record<string, Array<string>> = {
 	IAccordion: ["IAccordionItem"],
 	IContextMenu: MENU_PARTS,
 	IDropdownMenu: MENU_PARTS,
+	IToolbar: ["IToolbarSeparator"],
 };
 
 /**
@@ -75,7 +76,7 @@ const PARTS: Record<string, Array<string>> = {
  * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the Color
  * Picker's and the Number Input's fields the Input's.
  * The File Upload's are for the headless Buttons and Progress in it, and the Confirm Dialog's for the
- * headless Dialog, Buttons, Spinner and Alert in it.
+ * headless Dialog, Buttons, Spinner and Alert in it. The Toolbar's recipe draws its separator too.
  */
 const RECIPES: Record<string, Array<string>> = {
 	IColorPicker: ["IInput"],
@@ -87,6 +88,7 @@ const RECIPES: Record<string, Array<string>> = {
 	ITimePicker: ["ISelect", "ICombobox"],
 	INumberInput: ["IInput"],
 	ISidebar: ["IDrawer", "ITooltip"],
+	IToolbarSeparator: ["IToolbar"],
 };
 
 /** The items of one target's build, in name order. */

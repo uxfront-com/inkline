@@ -1,0 +1,29 @@
+/* A stand-in for a page that scrolls. It's as tall as a screen a bar stays on, since the frame around an
+   embed is only as tall as its content. On a page of your own, the recipe does what's here. */
+.navbar-page {
+	box-sizing: border-box;
+	width: 60rem;
+	max-width: 100%;
+	height: 32rem;
+	overflow: auto;
+	border: 1px solid var(--color--gray-200);
+	scroll-padding-top: calc(var(--navbar--height, 7rem) + 0.5rem);
+}
+[data-theme="dark"] .navbar-page {
+	border-color: var(--color--gray-700);
+}
+.navbar-page:has(input:focus-within) {
+	scroll-padding-top: 0;
+}
+.navbar-page:focus-visible {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}
+/* The links follow the bar when only the bar's `color` changes. In an app, give both the same one. */
+.navbar-page :deep(.navigation-menu) {
+	--navigation-menu--color: currentColor;
+	--navigation-menu--hover--background: color-mix(in srgb, currentColor 8%, transparent);
+	--navigation-menu--active--background: color-mix(in srgb, currentColor 14%, transparent);
+	--navigation-menu--panel--background: var(--navbar--background);
+	--navigation-menu--panel--border-color: var(--navbar--border-color);
+}
