@@ -12,6 +12,7 @@
       "ICalendarBase",
       "ICardBase",
       "ICarouselBase",
+      "IChatMessageBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -96,6 +97,7 @@
       "ICalendar",
       "ICard",
       "ICarousel",
+      "IChatMessage",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -642,6 +644,57 @@
       "events": [
         "onValueChange$"
       ],
+      "attributes": true
+    },
+    "IChatMessage": {
+      "props": [
+        "actions$",
+        "announce",
+        "author",
+        "avatar$",
+        "class",
+        "color",
+        "continued",
+        "datetime",
+        "default$",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "ref",
+        "side",
+        "size",
+        "status",
+        "style",
+        "time",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessageBase": {
+      "props": [
+        "actions$",
+        "announce",
+        "author",
+        "avatar$",
+        "class",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "ref",
+        "status",
+        "style",
+        "time"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ICheckbox": {
@@ -1692,6 +1745,9 @@
         "class",
         "color",
         "disabled",
+        "label",
+        "ref",
+        "showLabel",
         "size",
         "style"
       ],
@@ -1709,6 +1765,9 @@
         "ariaLabel",
         "class",
         "disabled",
+        "label",
+        "ref",
+        "showLabel",
         "style"
       ],
       "models": [

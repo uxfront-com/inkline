@@ -1,5 +1,13 @@
 import { createUseRecipe } from "@styleframe/theme";
 
+const FORCED_COLORS = "@media (forced-colors: active)";
+
+/** The bars: one element draws the middle one, and its pseudo-elements the other two. */
+const bars = ["", "::before", "::after"].map((part) => `.hamburger-menu-inner${part}`);
+
+/** Some of the button's own color, for what's behind it under the pointer. */
+const mixed = (strength: number) => `color-mix(in srgb, currentColor ${strength}%, transparent)`;
+
 /**
  * Hamburger menu toggle button recipe.
  * Renders a three-bar icon button that animates into a different glyph
@@ -342,6 +350,54 @@ export const useHamburgerMenuRecipe = createUseRecipe(
 			transitionDuration: "0.1s, 0.22s",
 			transitionTimingFunction: "ease-out, cubic-bezier(0.215, 0.61, 0.355, 1)",
 			transitionDelay: "0s, 0.12s",
+		});
+
+		// The word beside the bars. A project that replaces the default tokens may not define its size.
+		const theme = (name: string, fallback: string) =>
+			s.root.variables.some((v) => v.name === name) ? `@${name}` : fallback;
+		selector(".hamburger-menu", { gap: "0.5rem" });
+		for (const [size, token, fallback] of [
+			["sm", "font-size.xs", "0.75rem"],
+			["md", "font-size.sm", "0.875rem"],
+			["lg", "font-size.md", "1rem"],
+		] as const) {
+			selector(`.hamburger-menu.-${size} [data-slot="label"]`, {
+				fontFamily: "inherit",
+				fontSize: theme(token, fallback),
+				fontWeight: theme("font-weight.medium", "500"),
+				lineHeight: "1.25",
+			});
+		}
+
+		// The pointer changes what's behind the bars. The base fades the whole button, and a focused one
+		// would lose its ring's contrast with it, so this takes the fade back.
+		selector(".hamburger-menu:hover:not(:disabled)", {
+			opacity: "1",
+			borderRadius: theme("border-radius.sm", "0.25rem"),
+			"@media (hover: hover)": { background: mixed(8) },
+		});
+		selector(".hamburger-menu:active:not(:disabled)", {
+			borderRadius: theme("border-radius.sm", "0.25rem"),
+			background: mixed(12),
+		});
+
+		// On touch screens, every size gets a hit area of at least 44 × 44px.
+		selector(".hamburger-menu::before", {
+			"@media (any-pointer: coarse)": {
+				content: '""',
+				position: "absolute",
+				inset: "min(0px, calc((100% - 2.75rem) / 2))",
+			},
+		});
+
+		// The bars still change shape, at once. The animations' own rules are stronger than this one.
+		selector(bars.join(", "), {
+			"@media (prefers-reduced-motion: reduce)": { transition: "none !important" },
+			// Forced colors mode takes backgrounds away, and the bars are backgrounds.
+			[FORCED_COLORS]: { forcedColorAdjust: "none", background: "ButtonText" },
+		});
+		selector(bars.map((bar) => `.hamburger-menu:disabled ${bar}`).join(", "), {
+			[FORCED_COLORS]: { background: "GrayText" },
 		});
 	},
 );

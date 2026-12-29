@@ -60,7 +60,7 @@ apps/docs/
         │                        # styled, headless and recipe pages
         └── 04.recipes/          # .navigation.yml, 00.index, then one page per
                                  # @inkline/theme recipe whose component hasn't shipped,
-                                 # 02.hamburger-menu to 44.chat-message
+                                 # 02.hamburger-menu to 45.grid
 ```
 
 ## Shared and local

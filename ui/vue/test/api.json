@@ -12,6 +12,7 @@
       "ICalendarBase",
       "ICardBase",
       "ICarouselBase",
+      "IChatMessageBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
@@ -96,6 +97,7 @@
       "ICalendar",
       "ICard",
       "ICarousel",
+      "IChatMessage",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
@@ -522,6 +524,46 @@
       "models": [
         "value"
       ],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessage": {
+      "props": [
+        "announce",
+        "author",
+        "color",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "side",
+        "size",
+        "status",
+        "time",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessageBase": {
+      "props": [
+        "announce",
+        "author",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "status",
+        "time"
+      ],
+      "models": [],
       "events": [],
       "attributes": true
     },
@@ -1335,6 +1377,8 @@
         "ariaLabel",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size"
       ],
       "models": [
@@ -1347,7 +1391,9 @@
       "props": [
         "ariaControls",
         "ariaLabel",
-        "disabled"
+        "disabled",
+        "label",
+        "showLabel"
       ],
       "models": [
         "open"

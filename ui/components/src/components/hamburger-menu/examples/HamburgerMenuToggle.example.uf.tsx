@@ -10,11 +10,7 @@ export default function HamburgerMenuToggle() {
 	const open = ref(false);
 	return (
 		<div>
-			<IHamburgerMenu
-				ariaControls="primary-nav"
-				ariaLabel="Toggle navigation"
-				v-model:open={open.value}
-			/>
+			<IHamburgerMenu ariaControls="primary-nav" v-model:open={open.value} />
 			{open.value ? (
 				<nav id="primary-nav">
 					<a href="#home">Home</a>

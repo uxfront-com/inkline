@@ -1,10 +1,14 @@
 import { styleframe } from "@styleframe/core";
-import { useDarkModifier } from "@styleframe/theme";
+import type { Selector } from "@styleframe/core";
+import { useDarkModifier, useDesignTokensPreset } from "@styleframe/theme";
 
+import { expectKeyframesRegistered } from "../../__tests__/expectKeyframesRegistered";
 import { useChatMessageRecipe } from "./index";
 
 function createInstance() {
 	const s = styleframe();
+	// The parts inside it are styled with the design tokens.
+	useDesignTokensPreset(s);
 	for (const name of ["display", "flexDirection", "alignItems", "justifyContent", "gap", "width"]) {
 		s.utility(name, ({ value }) => ({ [name]: value }));
 	}
@@ -131,6 +135,37 @@ describe("useChatMessageRecipe", () => {
 
 			expect(recipe.defaultVariants?.side).toBeUndefined();
 			expect(recipe.defaultVariants?.color).toBe("neutral");
+		});
+	});
+
+	describe("the parts inside it", () => {
+		function setup() {
+			const s = createInstance();
+			useChatMessageRecipe(s);
+			const selectors = s.root.children.filter(
+				(child): child is Selector => child.type === "selector",
+			);
+			return { s, selectors };
+		}
+
+		it("should set every token at zero specificity, so one class of yours wins", () => {
+			const setting = setup().selectors.filter((rule) => rule.variables.length > 0);
+
+			// The defaults twice, two sizes, twelve bubbles in both themes and `ghost`.
+			expect(setting).toHaveLength(29);
+			expect(setting.filter(({ query }) => !/^:where\(.*\)$/.test(query))).toEqual([]);
+		});
+
+		it("should take away the padding of ghost at every size", () => {
+			const queries = setup().selectors.map(({ query }) => query);
+			const ghost = queries.indexOf(":where(.chat-message.-variant-ghost)");
+
+			expect(ghost).toBeGreaterThan(queries.indexOf(":where(.chat-message.-size-sm)"));
+			expect(ghost).toBeGreaterThan(queries.indexOf(":where(.chat-message.-size-lg)"));
+		});
+
+		it("should register the waiting sign's keyframes", () => {
+			expectKeyframesRegistered(setup().s, "chat-message-pulse");
 		});
 	});
 });
