@@ -102,6 +102,7 @@ export default defineConfig({
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",
+				"ui/components/test/toolbar/toolbar-closed-panel/ToolbarClosedPanelCase.uf.tsx",
 				"ui/components/src/components/carousel/styled/ICarousel.uf.tsx",
 				"ui/components/src/components/carousel/examples/**",
 				"ui/components/test/carousel/**/*.uf.tsx",

@@ -25,8 +25,8 @@ export default function ToolbarClosedPanelCase({ scenario = "tabs" }: ToolbarClo
 			{scenario === "tabs" ? (
 				<ITabs id="closed" label="Views" tabs={tabs} v-model:value={tab.value}>
 					{{
-						panel: () => (
-							<IToolbar label="Message">
+						panel: (scope) => (
+							<IToolbar label={`${scope.tab.label} tools`}>
 								<IButton label="Move" />
 								<IButton label="Delete" disabled={isOff.value} />
 								<IButton label="Copy" />
