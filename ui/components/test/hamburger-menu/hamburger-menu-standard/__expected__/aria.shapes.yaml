@@ -1,0 +1,8 @@
+- button "close" [expanded]
+- button "arrow-up" [expanded]
+- button "arrow-down" [expanded]
+- button "arrow-left" [expanded]
+- button "arrow-right" [expanded]
+- button "minus" [expanded]
+- button "plus" [expanded]
+- button "Turn"
