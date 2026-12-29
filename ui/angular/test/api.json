@@ -2092,6 +2092,8 @@
         "class",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size",
         "style",
         "ufAttributes",
@@ -2112,6 +2114,8 @@
         "ariaLabel",
         "class",
         "disabled",
+        "label",
+        "showLabel",
         "style",
         "ufAttributes",
         "ufListeners"

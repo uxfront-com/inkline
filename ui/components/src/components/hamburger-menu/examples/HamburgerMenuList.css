@@ -1,0 +1,17 @@
+.hamburger-menu-links {
+	box-sizing: border-box;
+	min-width: 12rem;
+	padding: 0.5rem;
+	border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	border-radius: 0.5rem;
+	list-style: none;
+}
+/* Under its button. A browser without `position-area` shows it in the middle of the screen. */
+@supports (position-area: bottom) {
+	.hamburger-menu-links {
+		inset: auto;
+		margin: 0.25rem 0 0;
+		position-area: self-block-end span-self-inline-end;
+		position-try-fallbacks: flip-block;
+	}
+}
