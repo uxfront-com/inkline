@@ -390,6 +390,15 @@ describeTargets("toolbar/toolbar-base", () => {
 			hide(view, "panel", false);
 			focusOn(view, "before");
 			expect(await press("Tab")).toBe("Help");
+
+			// `hidden` counts there too, even where a style still draws the tool.
+			focusOn(view, "before");
+			hide(view, "panel");
+			await settled();
+			named(view, "Help").style.display = "inline-flex";
+			named(view, "Help").hidden = true;
+			await settled();
+			expect(named(view, "Print").tabIndex).toBe(0);
 		},
 	);
 
@@ -613,7 +622,12 @@ describeTargets("toolbar/toolbar-base", () => {
 			await userEvent.keyboard("{End}{Enter>}");
 			named(view, "Copy").hidden = true;
 			await expect.poll(at).toBe("Print");
+			let releases = 0;
+			named(view, "Print").addEventListener("keyup", () => {
+				releases += 1;
+			});
 			await userEvent.keyboard("{/Enter}");
+			expect(releases).toBe(0);
 			expect(isTaken()).toBe(false);
 		},
 	);
@@ -737,6 +751,68 @@ describeTargets("toolbar/toolbar-base", () => {
 		expect(unobserve).toHaveBeenCalledWith(tool);
 		unobserve.mockRestore();
 	});
+
+	it("toolbar/arrow-keys: passes by a tool that only a style hides", interactive, async () => {
+		const view = await mountScenario(ToolbarBaseCase, "default");
+		await ready(view);
+		const copy = named(view, "Copy");
+		focusOn(view, "before");
+		await press("Tab");
+		copy.style.visibility = "hidden";
+		expect(await press("End")).toBe("Print");
+		copy.style.visibility = "";
+		expect(await press("End")).toBe("Copy");
+		await press("Home");
+		copy.style.display = "inline-flex";
+		copy.hidden = true;
+		expect(await press("End")).toBe("Print");
+	});
+
+	it(
+		"toolbar/one-tab-stop: a radio group's stop follows focus out of the bar, not out of the window",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(view, radio("On", 'name="align" checked') + radio("Off", 'name="align"'));
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Off");
+			const on = barOf(view).querySelector<HTMLInputElement>("input:checked")!;
+			expect(on.tabIndex).toBe(-1);
+			// Another window takes focus: the event comes, and the radio is still the active element.
+			document.activeElement!.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+			await settled();
+			expect(on.tabIndex).toBe(-1);
+			// At once, so a script that moves focus out and back in lands on the radio that's on.
+			focusOn(view, "after");
+			expect(on.tabIndex).toBe(0);
+		},
+	);
+
+	it(
+		"toolbar/keeps-focus: hands focus on once, and never after people left the page",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			// Some browsers send no event as an element with focus is removed.
+			const mute = (event: Event) => event.stopImmediatePropagation();
+			window.addEventListener("focusout", mute, true);
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Copy");
+			named(view, "Copy").remove();
+			focusOn(view, "after");
+			await settled();
+			(document.activeElement as HTMLElement).blur();
+			named(view, "Help").hidden = true;
+			await settled();
+			window.removeEventListener("focusout", mute, true);
+			expect(at()).toBe("nothing");
+		},
+	);
 
 	it("toolbar/dev-warnings: knows which controls don't belong in it", () => {
 		const root = document.createElement("div");
