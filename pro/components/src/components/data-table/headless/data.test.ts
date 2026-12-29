@@ -114,6 +114,12 @@ await test("sort: puts numbers before text in a column with both, and keeps ties
 await test("sort: leaves the rows alone for a column that isn't there, and never changes the app's list", () => {
 	const rows = [row("b", "b"), row("a", "a")];
 	deepStrictEqual(ids(rows, by("gone")), ["b", "a"]);
+	// A field the rows have, with no column to show its order.
+	const hidden = [
+		{ ...row("b"), rank: 2 },
+		{ ...row("a"), rank: 1 },
+	];
+	deepStrictEqual(ids(hidden, by("rank")), ["b", "a"]);
 	deepStrictEqual(ids(rows, by("name")), ["a", "b"]);
 	deepStrictEqual(
 		rows.map(({ id }) => id),
@@ -145,7 +151,9 @@ await test("page: takes 10 rows for a size that isn't one, and all of them for I
 	for (const pageSize of [0, -5, 0.5, Number.NaN]) {
 		deepStrictEqual([view(many(23), { pageSize }).pages], [3], String(pageSize));
 	}
-	strictEqual(ids(many(23), { pageSize: 4.9 }).length, 4);
+	// A size between two numbers is the lower one on every page, and in the count of pages.
+	deepStrictEqual(ids(many(23), { pageSize: 4.9, page: 2 }), ["r4", "r5", "r6", "r7"]);
+	strictEqual(view(many(23), { pageSize: 4.9 }).pages, 6);
 	const all = view(many(23), { pageSize: Number.POSITIVE_INFINITY });
 	deepStrictEqual([all.rows.length, all.pages], [23, 1]);
 });

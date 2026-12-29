@@ -2,7 +2,8 @@
 // page's own buttons to change them and the rows. `Load` starts loading, `Arrive` brings 53 orders
 // while it loads, and `End` ends it. `Fail` ends in a failure. `Search` sets the search alone, and
 // `Restore` a search and a page of it at once, as from an address. `Remove` drops the selected
-// orders and keeps the selection, as a page that forgets to clear it does.
+// orders and keeps the selection, as a page that forgets to clear it does. `Move` drops them and
+// puts focus on `Load`, and `Drop` drops them from outside the table.
 
 import { ref } from "@uxfront/unframework";
 
@@ -23,17 +24,25 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 	function remove(ids: Array<string>) {
 		rows.value = rows.value.filter((row) => !ids.includes(row.id));
 	}
+	function move(ids: Array<string>) {
+		remove(ids);
+		document.querySelector<HTMLElement>("[data-elsewhere]")?.focus();
+	}
 
 	return (
 		<div>
 			<button
 				type="button"
+				data-elsewhere
 				onClick={() => {
 					error.value = "";
 					loading.value = true;
 				}}
 			>
 				Load
+			</button>
+			<button type="button" onClick={() => remove(selected.value)}>
+				Drop
 			</button>
 			<button
 				type="button"
@@ -101,9 +110,14 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 				>
 					{{
 						bulk: (scope) => (
-							<button type="button" onClick={() => remove(scope.selected)}>
-								Remove
-							</button>
+							<>
+								<button type="button" onClick={() => remove(scope.selected)}>
+									Remove
+								</button>
+								<button type="button" onClick={() => move(scope.selected)}>
+									Move
+								</button>
+							</>
 						),
 						errorContent: ({ message }) => <strong>{message}</strong>,
 						empty: () => <em>Nichts</em>,
@@ -131,9 +145,14 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 				>
 					{{
 						bulk: (scope) => (
-							<button type="button" onClick={() => remove(scope.selected)}>
-								Remove
-							</button>
+							<>
+								<button type="button" onClick={() => remove(scope.selected)}>
+									Remove
+								</button>
+								<button type="button" onClick={() => move(scope.selected)}>
+									Move
+								</button>
+							</>
 						),
 						errorContent: ({ message }) => <strong>{message}</strong>,
 						empty: () => <em>Nichts</em>,

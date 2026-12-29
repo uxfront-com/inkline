@@ -110,6 +110,31 @@ describeTargets("data-table/data-table-state", () => {
 			},
 		);
 
+		it(`leaves focus where the page puts it as the bar goes, ${look}`, interactive, async () => {
+			const { table } = await open();
+			table.button("Move").element().focus();
+			await userEvent.keyboard("{Enter}");
+			await expect.poll(table.bulk).toBeUndefined();
+			await wait();
+			expect(document.activeElement).toBe(table.button("Load").element());
+		});
+
+		it(`takes no focus for a bar people had left, ${look}`, interactive, async () => {
+			const { table } = await open();
+			const remove = table.button("Remove").element();
+			remove.focus();
+			remove.blur();
+			await wait();
+			// From a script, so the press moves no focus.
+			table
+				.button("Drop")
+				.element()
+				.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+			await expect.poll(table.bulk).toBeUndefined();
+			await wait();
+			expect(document.activeElement).toBe(document.body);
+		});
+
 		it(`uses the page's words and slots, ${look}`, interactive, async () => {
 			const { view, table } = await open();
 			expect(table.search().getAttribute("aria-label")).toBe("Bestellungen suchen");
