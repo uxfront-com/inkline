@@ -1,7 +1,6 @@
 import {
 	defineModel,
 	defineSlots,
-	isDev,
 	nextTick,
 	onMounted,
 	ref,
@@ -75,18 +74,6 @@ export default function IToggleGroup({
 			root.value?.addEventListener("change", () => {
 				picks.value += 1;
 			});
-		}
-		if (isDev) {
-			const element = root.value;
-			if (
-				iconOnly &&
-				element?.querySelector('[data-slot="item"]:not(:has([data-slot="leading"] > *))')
-			) {
-				console.warn(
-					"[IToggleGroup] is `iconOnly` and an item has nothing in `leading`, so it looks empty: give each one an icon.",
-					element,
-				);
-			}
 		}
 	});
 
