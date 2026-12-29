@@ -21,7 +21,7 @@ together. This page shows how they fit, and helps you pick the one you need.
 Here's the styled Date Picker with the two dates of a stay. Type in either one, or press the
 button for the calendar:
 
-::inkline-example{example="date-picker/DatePickerRange" title="A stay, typed or picked" :height="158" :height-narrow="221"}
+::inkline-example{example="date-picker/DatePickerRange" title="A stay, typed or picked" :height="542" :height-narrow="605"}
 ::
 
 ## At a glance
