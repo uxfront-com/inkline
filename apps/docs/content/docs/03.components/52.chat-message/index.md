@@ -31,7 +31,7 @@ Here's the styled Chat Message, in a chat between two people:
 | Headless  | [`IChatMessageBase`](/docs/components/chat-message/headless), from `@inkline/<framework>`                            |
 | Recipe    | [`useChatMessageRecipe()`](/docs/components/chat-message/recipe) and three more for its parts, from `@inkline/theme` |
 | Element   | An `<article>`, named by its author and its time                                                                     |
-| Keyboard  | None of its own. `Tab` reaches the links in its content and then its actions                                         |
+| Keyboard  | None of its own. The `Tab` key reaches the links in its content and then its actions                                 |
 | Colors    | `neutral`, the default, `light` and `dark`                                                                           |
 | Variants  | `subtle`, the default, `soft`, `solid`, `outline` and `ghost`                                                        |
 | Sizes     | `sm`, `md`, the default, and `lg`                                                                                    |
