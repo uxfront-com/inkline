@@ -29,7 +29,7 @@ ui/components/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
-│   ├── list/              # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
+│   ├── options/           # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
 │       ├── headless/I<Name>Base.uf.tsx       # Behaviour, no styling
@@ -170,7 +170,7 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 
 ## Typing to move through a list
 
-[`src/list/typeahead.ts`](./src/list/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu, the Context Menu, the Select and the Tree View use it. The Combobox and the Time Picker don't, since letters are their text field's own. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
+[`src/options/typeahead.ts`](./src/options/typeahead.ts) holds what's been typed, so people type the start of a label and land on it. The Dropdown Menu, the Context Menu, the Select and the Tree View use it. The Combobox and the Time Picker don't, since letters are their text field's own. It knows nothing about the list, so each component passes its own labels, and moves focus or the active option itself.
 
 | Export                                | What it does                                                                                                                                                                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -179,9 +179,9 @@ On React, `onBeforetoggle` and `onToggle` in a template never fire unless the el
 | `typing()`, `reset()`                 | Whether text is being typed, so a `Space` belongs to it and doesn't run an item, and forgetting it, like on close                                                                                                                        |
 | `TYPEAHEAD_PAUSE`                     | `500`, the pause in milliseconds that starts a new search                                                                                                                                                                                |
 
-Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/list/typeahead/`](./test/list/typeahead/).
+Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta`, so a shortcut reaches the page. Its tests are in [`test/options/typeahead/`](./test/options/typeahead/).
 
-[`src/list/listbox.ts`](./src/list/listbox.ts) holds what a list of options shares, for the Select, the Combobox and the Command Palette. It knows nothing about the markup or focus either:
+[`src/options/listbox.ts`](./src/options/listbox.ts) holds what a list of options shares, for the Select, the Combobox and the Command Palette. It knows nothing about the markup or focus either:
 
 | Export                            | What it does                                                                                                                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -190,9 +190,9 @@ Call `find` only for a single printable character with no `Ctrl`, `Alt` or `Meta
 | `listboxRows(items, base)`        | Each option in order, with its id, `<base>-option-<n>`, and its section's index                                                                                                                 |
 | `moveHighlight(rows, from, step)` | The enabled row `step` rows from `from`, skipping disabled ones and stopping at the ends. With no `from`, `1` is the first enabled row and `-1` the last                                        |
 
-A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/list/listbox/`](./test/list/listbox/).
+A listbox and a menu move differently, so keep them apart. The Select's highlight stops at the ends, where the Dropdown Menu's focus wraps. `PageUp` and `PageDown` move the Select's highlight ten rows. A letter on the Select's closed field opens its panel on the option it lands on. The Select keeps focus on its button and points at the highlighted option with `aria-activedescendant`, where the Dropdown Menu moves focus to each item. The Combobox keeps focus in its text field the same way, and highlights nothing while people type. Its tests are in [`test/options/listbox/`](./test/options/listbox/).
 
-[`src/list/filtering.ts`](./src/list/filtering.ts) holds what a text field that narrows a list does in the page, for the Combobox, the Command Palette and the Time Picker. Their own suites test it:
+[`src/options/filtering.ts`](./src/options/filtering.ts) holds what a text field that narrows a list does in the page, for the Combobox, the Command Palette and the Time Picker. Their own suites test it:
 
 | Export                        | What it does                                                                                                                      |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ Its tests are in [`test/otp-input/otp-input-code/`](./test/otp-input/otp-input-c
 
 ## What a menu shares
 
-[`src/list/menu.ts`](./src/list/menu.ts) moves focus between a menu's items, runs them and closes the menu as one runs, for the Dropdown Menu and the Context Menu. It knows nothing about what opens the menu or where it goes. Each family's `layer.ts` does that part, hands it an `ItemsMenu` and closes the menu when it calls `dismiss`.
+[`src/options/menu.ts`](./src/options/menu.ts) moves focus between a menu's items, runs them and closes the menu as one runs, for the Dropdown Menu and the Context Menu. It knows nothing about what opens the menu or where it goes. Each family's `layer.ts` does that part, hands it an `ItemsMenu` and closes the menu when it calls `dismiss`.
 
 | Export                                  | What it does                                                                                                                 |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -253,6 +253,8 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 **The Combobox.** [`combobox/layer.ts`](./src/components/combobox/layer.ts) does what a Combobox does in the page, with no framework in it: the keys, the highlight, settling the text, the form's reset and the messages. Only [`IComboboxBase`](./src/components/combobox/headless/IComboboxBase.uf.tsx) imports it. It changes nothing the component draws, and tells it with an event on the root for the value, the text, the highlight and a new value. [`combobox/match.ts`](./src/components/combobox/match.ts) says which options match, for the markup and the keys alike, so it goes to every target, Astro included. Its data, its options' markup and its look are the Select's, from `select/value.ts` and the Select's recipe, which its root wears with its own. So `RECIPES` in [`scripts/registry.ts`](./scripts/registry.ts) sends the Select's recipe file along with it.
 
 **The Alert.** [`alert/spoken.ts`](./src/components/alert/spoken.ts) reads what a polite Alert says from what it shows, each block as a sentence of its own, with no framework in it. It leaves out what's folded in a closed `<details>`. [`IAlertBase`](./src/components/alert/headless/IAlertBase.uf.tsx) and [`IEmptyStateBase`](./src/components/empty-state/headless/IEmptyStateBase.uf.tsx) call it only from `onMounted`, so each speaks once, as it appears. The Chat Message calls it through [`chat-message/announcement.ts`](./src/components/chat-message/announcement.ts), after it mounts too, each time a message is finished. An `assertive` one doesn't use the region: `role="alert"` on its content does the job without a script. The Alert never removes itself or moves focus, since both are the app's to do.
+
+**The List.** [`IList`](./src/components/list/styled/IList.uf.tsx) writes each row itself, as [`IListBase`](./src/components/list/headless/IListBase.uf.tsx) does, and hands it over through the headless `item` slot, since a slot can't be handed on. So a change to a row goes in both, and a case holds the two to the same markup. The `<li>` belongs to the headless one, because a component for a row would put Angular's host element between the list and its items. When a page gives it new objects for the same rows, as a refetch does, Solid keeps each `<li>` and builds what's in it again. [`list/focus.ts`](./src/components/list/focus.ts) gives focus back to the control people were on, with no framework in it, and only `IListBase` imports it. The List never moves focus to another row, and has no live region: [`ListMore`](./src/components/list/examples/ListMore.example.uf.tsx) and [`ListRemoval`](./src/components/list/examples/ListRemoval.example.uf.tsx) show what an app does after a load and a removal. Its recipe takes the color of the text around it, so [`listContrast.test.ts`](../theme/src/recipes/list/listContrast.test.ts) measures it on every Card too.
 
 **The Empty State.** A polite one says its heading and its text through the Alert's `spoken.ts`, never its actions. New words in one that's showing aren't said, so an app gives a second search that finds nothing a key of its own. In a Table's `empty` slot it has no `announce`, since the Table says `emptyLabel`. It never moves focus: [`EmptyStateFocus`](./src/components/empty-state/examples/EmptyStateFocus.example.uf.tsx) shows both moves an app makes. Its own recipe keeps it centered in the part of a wide Table people see, by where the message sticks, so the Table's recipe has nothing about it. Don't make the Table's scroll region a size container for that: a parent as wide as what's in it would shrink the Table to nothing.
 

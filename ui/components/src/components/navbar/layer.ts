@@ -3,7 +3,7 @@
 // field, closes it once people are done with it, and tells the page how tall a bar that stays is.
 //
 // The stylesheet decides where the search folds, so a breakpoint of the page's own works too.
-import { isComposing } from "../../list/filtering";
+import { isComposing } from "../../options/filtering";
 
 /** On the page, how tall a bar that stays is, which the recipe's `scroll-padding-top` reads. */
 const HEIGHT = "--navbar--height";

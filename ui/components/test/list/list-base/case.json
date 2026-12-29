@@ -1,0 +1,8 @@
+{
+	"description": "The headless list: the same rows the styled one draws, the attributes and listeners that land on it, and the focus it keeps as its rows change.",
+	"ssr": {
+		"links": { "props": {} },
+		"plain": { "props": { "scenario": "plain" } },
+		"item": { "props": { "scenario": "item" } }
+	}
+}

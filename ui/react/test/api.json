@@ -43,6 +43,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IListBase",
       "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
@@ -122,6 +123,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IList",
       "INavbar",
       "INavigationMenu",
       "INumberInput",
@@ -1723,6 +1725,45 @@
         "target",
         "trailing",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IList": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "divided",
+        "element",
+        "items",
+        "label",
+        "ref",
+        "renderActions",
+        "renderDescription",
+        "renderLabelContent",
+        "renderMedia",
+        "renderMeta",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IListBase": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "element",
+        "items",
+        "label",
+        "ref",
+        "renderActions",
+        "renderDescription",
+        "renderItem",
+        "renderLabelContent",
+        "renderMedia",
+        "renderMeta"
       ],
       "models": [],
       "events": [],

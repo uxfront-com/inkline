@@ -6,7 +6,7 @@
  */
 import { prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
 import { startPosition } from "../../floating/position";
-import { countSoon, isComposing, showOption, stepOf } from "../../list/filtering";
+import { countSoon, isComposing, showOption, stepOf } from "../../options/filtering";
 
 /** Tells the component which time is highlighted, or `""` for none. */
 export const HIGHLIGHT = "timepickerhighlight";

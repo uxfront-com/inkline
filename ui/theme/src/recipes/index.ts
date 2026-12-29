@@ -30,6 +30,7 @@ export * from "./hamburger-menu";
 export * from "./input";
 export * from "./input-date";
 export * from "./link";
+export * from "./list";
 export * from "./media";
 export * from "./nav";
 export * from "./navbar";

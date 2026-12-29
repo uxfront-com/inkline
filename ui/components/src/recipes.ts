@@ -45,6 +45,7 @@ export type InputPrefixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" }
 export type InputRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft" | "ghost"; size?: "xs" | "sm" | "md" | "lg" | "xl"; invalid?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean; readonly?: "true" | "false" | boolean };
 export type InputSuffixRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type LinkRecipeProps = { variant?: "inline" | "standalone"; color?: "primary" | "neutral" };
+export type ListRecipeProps = { size?: "sm" | "md" | "lg"; divided?: "true" | "false" | boolean };
 export type NavbarRecipeProps = { color?: "light" | "dark" | "neutral" };
 export type NavigationMenuRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "ghost" | "link"; size?: "sm" | "md" | "lg" };
 export type NumberInputRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

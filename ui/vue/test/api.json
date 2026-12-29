@@ -43,6 +43,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IListBase",
       "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
@@ -122,6 +123,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IList",
       "INavbar",
       "INavigationMenu",
       "INumberInput",
@@ -1489,6 +1491,32 @@
         "newTabLabel",
         "target",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IList": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "divided",
+        "element",
+        "items",
+        "label",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IListBase": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "element",
+        "items",
+        "label"
       ],
       "models": [],
       "events": [],
