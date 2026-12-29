@@ -16,6 +16,7 @@ const CHECKS = { name: checkName, email: checkEmail };
  * its field. The summary, its links and each field's error are in the server's markup, so they work with
  * no script. With one, focus goes to the summary, unless something else has it.
  *
+ * @requires interactivity
  * @category Components/Forms/Form
  */
 export default function FormServer() {
