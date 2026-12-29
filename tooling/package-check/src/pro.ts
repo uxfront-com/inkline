@@ -16,6 +16,10 @@ const COMPONENT = /\bI[A-Z][a-z]\w*/g;
 /** What's in the name of a component with no look, or of its slot's directive. */
 const BASE = /Base(?=[A-Z_]|$)/;
 const STYLESHEET = /\.(?:css|scss|sass|less|styl)$/;
+/** The folder a component's look is built in, as `styled/IDataTable.astro` is. */
+const LOOK_FOLDER = /(?:^|[\\/])styled[\\/]/;
+/** The styles a component's file can hold itself. */
+const STYLE_BLOCK = /<style[\s>]/;
 const RECIPE_FILE = /^(?:recipes|styleframe)\.|\.styleframe\./;
 /** What a recipe, or a component that wears one, imports. */
 const RECIPE_IMPORT = /["'](?:virtual:styleframe|@styleframe\/)/;
@@ -53,6 +57,12 @@ function lookProblems(source: string, path: string): Array<string> {
 	const problems: Array<string> = [];
 	if (STYLESHEET.test(path)) {
 		problems.push(`${path} is a stylesheet`);
+	}
+	if (LOOK_FOLDER.test(path)) {
+		problems.push(`${path} is in a folder of looks`);
+	}
+	if (STYLE_BLOCK.test(source)) {
+		problems.push(`${path} holds a style block`);
 	}
 	if (RECIPE_FILE.test(basename(path)) || RECIPE_IMPORT.test(source)) {
 		problems.push(`${path} holds a recipe`);

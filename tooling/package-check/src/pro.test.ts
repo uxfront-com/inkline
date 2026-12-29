@@ -89,6 +89,19 @@ describe("proProblems()", () => {
 		]);
 	});
 
+	it("reports a file in a folder of looks, whatever it names", () => {
+		expect(problemsWith({ "dist/components/grid/styled/Grid.astro": "<table></table>" })).toEqual([
+			"dist/components/grid/styled/Grid.astro is in a folder of looks",
+		]);
+	});
+
+	it.each([
+		["dist/Grid.astro", "<table></table>\n<style>\n\ttable { color: red; }\n</style>"],
+		["dist/Grid.vue", '<template><table /></template><style scoped lang="scss"></style>'],
+	])("reports a style block in %s", (file, content) => {
+		expect(problemsWith({ [file]: content })).toEqual([`${file} holds a style block`]);
+	});
+
 	it.each([
 		["an item", "dist/registry/grid.json", `{ "name": "grid", "type": "registry:item" }`],
 		[

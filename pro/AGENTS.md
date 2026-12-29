@@ -14,7 +14,7 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 ## Rules
 
 - **Free code never uses Pro.** `@inkline/license-check` fails on an import of `@inkline-pro/*`, a path into `pro/` or a dependency on it from a free package. The other way is fine.
-- **A Pro package has no look.** Every component it exports has `Base` in its name. `pnpm run test:packages` fails on a styled component, a recipe, a stylesheet or a registry item anywhere in its tarball.
+- **A Pro package has no look.** Every component it exports has `Base` in its name. `pnpm run test:packages` fails on a styled component, a recipe, a stylesheet, a style block, a `styled/` folder or a registry item anywhere in its tarball.
 - **What a look needs from `headless/` goes in `functions` in the family's `family.ts`.** The package then exports it, and the item imports it from there. The item's build fails on a plain module of `headless/` that isn't listed. Set `onServer: true` when a server's render needs it, or Astro's item can't have it.
 - **Import a free component from its source,** like `../../../../../../ui/components/src/components/table/styled/ITable.uf.tsx`. The build turns that into `@inkline/<framework>`. Import only components this way: Unframework refuses a plain module from outside `src/` (`UF7002`), so Pro keeps its own types.
 - **Add a component as a new folder** in `components/src/components/`, under a name no free family has. No script names one, so none needs an edit.
