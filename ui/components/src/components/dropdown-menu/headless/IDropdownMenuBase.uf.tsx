@@ -13,7 +13,7 @@ import {
 } from "@uxfront/unframework";
 import type { Element, InjectionKey, Ref } from "@uxfront/unframework";
 
-import { isMenuOpen } from "../../../list/menu";
+import { isMenuOpen } from "../../../options/menu";
 import { connectMenu, disconnectMenu, menuCloseReason, menuProblems, setMenuOpen } from "../layer";
 import type { DropdownMenuBaseProps } from "../types.ts";
 
