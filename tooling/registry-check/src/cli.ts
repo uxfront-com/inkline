@@ -25,6 +25,10 @@
  * 7. **Use the File Upload,** on Qwik only (`file-upload.ts`). The app adds it with `inkline`, and in
  *    the built app and in Vite's dev server, the headless and the copied one each take two files, list
  *    them, return them from `fileOf` and send them with a form.
+ * 8. **Use Inkline Pro.** `@inkline-pro/<framework>` installs from the local registry with no license
+ *    key and no credentials, which that registry refuses. Its Data Table takes the Button's place, the
+ *    app builds and type-checks, and the table renders on the server and searches in the browser
+ *    (`pro.ts`).
  *
  * It needs the npm registry and Playwright's Chromium. It exits with 1 when any step fails, and
  * prints what failed. Set `KEEP_APPS=1` to keep the apps, in the folder it prints.
@@ -63,6 +67,7 @@ import { copiesProblems } from "./copies.ts";
 import { formServer, uploadPages, useUploads } from "./file-upload.ts";
 import type { PackedPackage } from "./npm.ts";
 import { listen, pack, startRegistry } from "./npm.ts";
+import { dataTableProblems, PRO_PAGES } from "./pro.ts";
 import { run } from "./run.ts";
 import { differences, readTree, restoreTree } from "./tree.ts";
 
@@ -122,7 +127,7 @@ const theme = await pack("ui/theme", work);
 const shared = await pack("ui/shared", work);
 const packages: Array<PackedPackage> = [];
 for (const { framework } of starters) {
-	packages.push(await pack(`ui/${framework}`, work));
+	packages.push(await pack(`ui/${framework}`, work), await pack(`pro/${framework}`, work));
 }
 const registry = await startRegistry([theme, shared, ...packages]);
 /** The version of each packed package, by its name. */
@@ -255,7 +260,39 @@ async function checkApp(
 	if (framework === "qwik") {
 		problems.push(...(await checkFileUpload(app, project)));
 	}
+	problems.push(...(await checkPro(framework, app, project)));
 	return problems;
+}
+
+/** Installs Inkline Pro's package in the app the steps before left, with no key, and uses it. */
+async function checkPro(framework: string, app: App, project: string): Promise<Array<string>> {
+	const library = `@inkline-pro/${framework}`;
+	await run("pnpm", ["add", `${library}@${packedVersions[library]}`], project);
+	const page = PRO_PAGES[framework];
+	if (!page) {
+		throw new Error(`no page of ${library} for the starter app`);
+	}
+	write(project, page);
+	for (const command of app.build) {
+		await run("pnpm", ["exec", ...command], project);
+	}
+	const { url, serverPage, stop } = await serve(app, project);
+	try {
+		const problems = await dataTableProblems(browser, {
+			page: url,
+			server: `${url}/${serverPage}`,
+			// Astro's components run no code in the page.
+			live: framework !== "astro",
+		});
+		if (problems.length === 0) {
+			console.log(
+				`${framework}: ${library} installed with INKLINE_PRO_KEY unset and no registry credentials, and the app built`,
+			);
+		}
+		return problems;
+	} finally {
+		stop();
+	}
 }
 
 /** Adds the File Upload to the Qwik app the Button's steps left, and uses it in both servers. */
@@ -302,11 +339,15 @@ function pnpmFiles(overrides: Record<string, string> = {}): Record<string, strin
 		"package.json": JSON.stringify({ private: true, packageManager }),
 		"pnpm-workspace.yaml": JSON.stringify({
 			// The local registry serves what the workspace just packed.
-			minimumReleaseAgeExclude: [...workspace.minimumReleaseAgeExclude, "@inkline/*"],
+			minimumReleaseAgeExclude: [
+				...workspace.minimumReleaseAgeExclude,
+				"@inkline/*",
+				"@inkline-pro/*",
+			],
 			allowBuilds: workspace.allowBuilds,
 			overrides,
 		}),
-		".npmrc": `@inkline:registry=${registry.url}\n`,
+		".npmrc": `@inkline:registry=${registry.url}\n@inkline-pro:registry=${registry.url}\n`,
 	};
 }
 
