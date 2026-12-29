@@ -6,7 +6,7 @@ import ChatMessageBaseCase from "../chat-message-base/ChatMessageBaseCase.uf.tsx
 import { messages, part } from "../page";
 // The `ssr:` projects hold every target's server to this one file, so what's in it is what people get
 // with no script on each of them.
-const SERVER = "./__expected__/ssr.states.html";
+const SERVER = "test/chat-message/no-script/__expected__/ssr.states.html";
 
 const read = (container: HTMLElement) =>
 	messages({ container }).map((message) =>
