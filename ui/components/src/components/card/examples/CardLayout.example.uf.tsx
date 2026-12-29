@@ -12,7 +12,7 @@ const NOTE_G =
 
 // Each card sits in an `<li>` of the list's own, which is valid HTML on every framework. A flex
 // `<li>` makes the cards in a row one height, and the body takes the spare height, so their actions
-// line up.
+// line up. `role="list"` keeps it a list in Safari, which drops the role from one without bullets.
 /**
  * A list of linked cards in a grid, one height per row, with their actions lined up.
  *
@@ -20,7 +20,10 @@ const NOTE_G =
  */
 export default function CardLayout() {
 	return (
-		<ul class="_display:grid _grid-template-columns:[repeat(auto-fill,minmax(min(16rem,100%),1fr))] _gap:md _margin:[0] _padding:[0] _list-style-type:none">
+		<ul
+			role="list"
+			class="_display:grid _grid-template-columns:[repeat(auto-fill,minmax(min(16rem,100%),1fr))] _gap:md _margin:[0] _padding:[0] _list-style-type:none"
+		>
 			<li class="_display:flex">
 				<ICard heading="Analytical Engine" href="#analytical-engine">
 					{{

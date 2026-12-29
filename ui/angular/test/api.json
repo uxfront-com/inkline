@@ -105,6 +105,13 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "IListBase",
+      "IListBaseActions",
+      "IListBaseDescription",
+      "IListBaseItem",
+      "IListBaseLabelContent",
+      "IListBaseMedia",
+      "IListBaseMeta",
       "INavigationMenuBase",
       "INavigationMenuBaseItem",
       "INavigationMenuBaseToggle",
@@ -289,6 +296,12 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "IList",
+      "IListActions",
+      "IListDescription",
+      "IListLabelContent",
+      "IListMedia",
+      "IListMeta",
       "INavigationMenu",
       "INavigationMenuItem",
       "INumberInput",
@@ -2272,6 +2285,46 @@
         "ufAttributes",
         "ufListeners",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IList": {
+      "selectors": [
+        "uf-i-list"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "current",
+        "divided",
+        "element",
+        "items",
+        "label",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IListBase": {
+      "selectors": [
+        "uf-i-list-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "current",
+        "element",
+        "items",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [],
       "events": [],
@@ -4503,6 +4556,61 @@
     "ILinkTrailing": {
       "selectors": [
         "ng-template[ufILinkTrailing]"
+      ]
+    },
+    "IListActions": {
+      "selectors": [
+        "ng-template[ufIListActions]"
+      ]
+    },
+    "IListBaseActions": {
+      "selectors": [
+        "ng-template[ufIListBaseActions]"
+      ]
+    },
+    "IListBaseDescription": {
+      "selectors": [
+        "ng-template[ufIListBaseDescription]"
+      ]
+    },
+    "IListBaseItem": {
+      "selectors": [
+        "ng-template[ufIListBaseItem]"
+      ]
+    },
+    "IListBaseLabelContent": {
+      "selectors": [
+        "ng-template[ufIListBaseLabelContent]"
+      ]
+    },
+    "IListBaseMedia": {
+      "selectors": [
+        "ng-template[ufIListBaseMedia]"
+      ]
+    },
+    "IListBaseMeta": {
+      "selectors": [
+        "ng-template[ufIListBaseMeta]"
+      ]
+    },
+    "IListDescription": {
+      "selectors": [
+        "ng-template[ufIListDescription]"
+      ]
+    },
+    "IListLabelContent": {
+      "selectors": [
+        "ng-template[ufIListLabelContent]"
+      ]
+    },
+    "IListMedia": {
+      "selectors": [
+        "ng-template[ufIListMedia]"
+      ]
+    },
+    "IListMeta": {
+      "selectors": [
+        "ng-template[ufIListMeta]"
       ]
     },
     "INavigationMenuBaseItem": {
