@@ -93,19 +93,22 @@ export default function ITextareaControlBase({
 					// that reads it, like Svelte, changes the text before the page can cancel it.
 					const previous = field.defaultValue;
 					field.defaultValue = field.value;
-					// After the reset, and after the microtasks that follow a reset button's click.
-					setTimeout(() => {
-						field.defaultValue = previous;
-						// A cancelled reset leaves the text as it was.
-						if (event.defaultPrevented) return;
-						// Through the prototype's setter, so a target that tracks the value it set
-						// itself, like React, sees the change.
-						Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
-							field,
-							first,
-						);
-						field.dispatchEvent(new Event("input", { bubbles: true }));
-					});
+					// After the reset, and after the timeout Svelte sets while the event is sent, in
+					// which it reads the default value. The second timeout always ends after Svelte's.
+					setTimeout(() =>
+						setTimeout(() => {
+							field.defaultValue = previous;
+							// A cancelled reset leaves the text as it was.
+							if (event.defaultPrevented) return;
+							// Through the prototype's setter, so a target that tracks the value it set
+							// itself, like React, sees the change.
+							Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
+								field,
+								first,
+							);
+							field.dispatchEvent(new Event("input", { bubbles: true }));
+						}),
+					);
 				},
 				{ capture: true, signal: resets.signal },
 			);

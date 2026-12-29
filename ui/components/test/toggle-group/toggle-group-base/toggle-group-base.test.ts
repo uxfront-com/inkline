@@ -11,6 +11,12 @@ const radio = (view: View, value: string) =>
 	view.container.querySelector<HTMLInputElement>(`input[value="${value}"]`)!;
 const press = (view: View, name: string) => userEvent.click(view.getByRole("button", { name }));
 
+/** Two frames and a task, enough for anything that was going to happen to have happened. */
+const settled = () =>
+	new Promise((resolve) =>
+		requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve))),
+	);
+
 describeTargets("toggle-group/toggle-group-base", () => {
 	it("renders the parts with no class, and names items from a slot or a label", async () => {
 		const view = await mountScenario(ToggleGroupBaseCase, "default");
@@ -42,8 +48,10 @@ describeTargets("toggle-group/toggle-group-base", () => {
 		await userEvent.click(radio(view, "map"));
 		await expect.poll(() => view.emitted("view")).toEqual([["map"]]);
 		await press(view, "Reset");
-		await expect.poll(() => view.emitted("view")).toEqual([["map"], ["list"]]);
-		expect(view.emitted("reset")).toHaveLength(1);
+		await expect.poll(() => view.emitted("reset")).toHaveLength(1);
+		await settled();
 		expect(radio(view, "list").checked).toBe(true);
+		expect(view.emitted("view")).toEqual([["map"], ["list"]]);
+		expect(view.emitted("reset")).toHaveLength(1);
 	});
 });

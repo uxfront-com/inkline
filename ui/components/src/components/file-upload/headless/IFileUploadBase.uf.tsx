@@ -137,15 +137,20 @@ export default function IFileUploadBase({
 		const first = copyOf(files.value);
 		current = files.value;
 
+		// Counts the changes, to tell the latest one. The lists can't: Svelte keeps a proxy of the one it's given.
+		let changes = 0;
+
 		// These are in here, and not in the component, since Qwik makes a component's function async for a
 		// listener, and the form could be sent before it.
 		const change = (next: Array<FileUploadItem>) => {
+			changes += 1;
+			const turn = changes;
 			current = next;
 			fillInput(el, next);
 			files.value = next;
 			// The app can turn a change down, and then nothing here has changed.
 			drawn(() => {
-				if (signal.aborted || current !== next) return;
+				if (signal.aborted || turn !== changes) return;
 				current = files.value;
 				fillInput(el, current);
 			});
