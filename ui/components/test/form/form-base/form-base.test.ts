@@ -4,6 +4,14 @@ import type { MockInstance } from "vitest";
 import { userEvent } from "vitest/browser";
 
 import IFormBase from "../../../src/components/form/headless/IFormBase.uf.tsx";
+import {
+	canTakeFocus,
+	CHANGED_EVENT,
+	connectForm,
+	disconnectForm,
+	focusProblem,
+} from "../../../src/components/form/layer";
+import type { FormChanged } from "../../../src/components/form/layer.ts";
 import type { FormError, FormProps } from "../../../src/components/form/types";
 import FormBaseCase from "./FormBaseCase.uf.tsx";
 
@@ -32,6 +40,34 @@ const settle = () =>
 	new Promise((done) => {
 		setTimeout(done, 200);
 	});
+
+let plain: HTMLFormElement | undefined;
+afterEach(() => {
+	if (plain) {
+		disconnectForm(plain);
+		plain.remove();
+		plain = undefined;
+	}
+});
+/** A form in plain HTML, so nothing but the Form's own module moves focus or hears a change. */
+function plainForm(html: string, before?: (element: HTMLFormElement) => void) {
+	const element = document.createElement("form");
+	element.innerHTML = html;
+	document.body.append(element);
+	before?.(element);
+	const checked: Array<string> = [];
+	element.addEventListener(CHANGED_EVENT, (event) => {
+		const { name, left } = (event as CustomEvent<FormChanged>).detail;
+		if (left) {
+			checked.push(name);
+		}
+	});
+	connectForm(element, () => Promise.resolve());
+	plain = element;
+	const control = (name: string) => element.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
+	return { checked, control, element };
+}
+const TWO = '<input name="a"><input name="b">';
 
 describeTargets("form/form-base", () => {
 	it("form/deterministic-dom renders the same on every target", interactive, async () => {
@@ -209,5 +245,121 @@ describeTargets("form/form-base", () => {
 		const props: FormProps = { size: "sm", loading: true, heading: "Problem", headingLevel: 3 };
 		expect(wrong.message).toBeUndefined();
 		expect(Object.keys(props)).toEqual(["size", "loading", "heading", "headingLevel"]);
+	});
+
+	it("form/check-late takes a control people come straight back to as one visit", async () => {
+		const { checked, control } = plainForm(TWO);
+		control("a").focus();
+		control("a").value = "x";
+		control("b").focus();
+		control("a").focus();
+		await settle();
+		expect(checked).toEqual([]);
+		control("b").focus();
+		await expect.poll(() => checked).toEqual(["a"]);
+	});
+
+	it("form/check-late checks nothing while a submit is on its way", async () => {
+		const { checked, control, element } = plainForm(TWO);
+		element.dataset["loading"] = "";
+		control("a").focus();
+		control("a").value = "x";
+		control("b").focus();
+		await settle();
+		expect(checked).toEqual([]);
+	});
+
+	it("form/check-late waits while people are in another window", async () => {
+		const { checked, control } = plainForm(TWO);
+		control("a").focus();
+		control("a").value = "x";
+		const away = vi.spyOn(document, "hasFocus").mockReturnValue(false);
+		control("a").dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+		await settle();
+		expect(checked).toEqual([]);
+		away.mockRestore();
+		control("b").focus();
+		await expect.poll(() => checked).toEqual(["a"]);
+	});
+
+	it("form/check-late knows the control people were in before the script ran", async () => {
+		const { checked, control } = plainForm(TWO, (element) =>
+			element.querySelector("input")!.focus(),
+		);
+		control("a").value = "x";
+		control("b").focus();
+		await expect.poll(() => checked).toEqual(["a"]);
+	});
+
+	it("form/clears-fixed checks a value once, though change follows input", async () => {
+		const { control, element } = plainForm(TWO);
+		let asked = 0;
+		element.addEventListener(CHANGED_EVENT, (event) => {
+			event.preventDefault();
+			asked += 1;
+		});
+		control("a").focus();
+		control("a").value = "x";
+		control("a").dispatchEvent(new Event("input", { bubbles: true }));
+		await settle();
+		control("a").dispatchEvent(new Event("change", { bubbles: true }));
+		control("b").focus();
+		await settle();
+		expect(asked).toBe(1);
+	});
+
+	it("form/check-late takes a button beside two controls for neither", async () => {
+		const { checked, control, element } = plainForm(
+			`<fieldset>${TWO}<button type="button">Swap</button></fieldset><input name="c">`,
+		);
+		element.querySelector("button")!.focus();
+		control("a").value = "x";
+		control("c").focus();
+		await settle();
+		expect(checked).toEqual([]);
+	});
+
+	it("form/check-late takes a file field nobody filled for unchanged", async () => {
+		const { checked, control } = plainForm('<input name="cv" type="file"><input name="b">');
+		control("cv").focus();
+		await settle();
+		control("b").focus();
+		await settle();
+		expect(checked).toEqual([]);
+	});
+
+	it("form/moves-focus goes by the page's order, with the label in sight", async () => {
+		const { control, element } = plainForm(
+			`<label for="a" style="display: block; margin-block-end: 200px">A</label>
+			<input id="a" name="a"><input name="b"><div style="block-size: 3000px"></div>`,
+		);
+		window.scrollTo(0, document.documentElement.scrollHeight);
+		focusProblem(element, [
+			{ name: "b", message: "Fix b" },
+			{ name: "a", message: "Fix a" },
+		]);
+		expect(document.activeElement).toBe(control("a"));
+		expect(element.querySelector("label")!.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+		window.scrollTo(0, 0);
+	});
+
+	it("form/error-summary isn't another component's summary", () => {
+		const { control, element } = plainForm(
+			'<div data-slot="summary" tabindex="-1">Step 1 of 3</div><input name="a">',
+		);
+		focusProblem(element, [{ name: "a", message: "Fix a" }]);
+		expect(document.activeElement).toBe(control("a"));
+	});
+
+	it("form/error-summary leaves focus to an address that points into the page", () => {
+		const place = document.createElement("div");
+		place.id = "place";
+		document.body.append(place);
+		(document.activeElement as HTMLElement | null)?.blur();
+		expect(canTakeFocus()).toBe(true);
+		location.hash = "place";
+		expect(canTakeFocus()).toBe(false);
+		location.hash = "";
+		place.remove();
 	});
 });

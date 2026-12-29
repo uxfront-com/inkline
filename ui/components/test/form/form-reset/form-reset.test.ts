@@ -2,6 +2,7 @@ import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
+import { followReset } from "../../../src/reset/reset";
 import FormResetCase from "./FormResetCase.uf.tsx";
 
 const interactive = { requires: ["interactivity"] } as const;
@@ -30,6 +31,25 @@ async function changeAll() {
 }
 
 describeTargets("form/form-reset", () => {
+	it("form/reset sends the first value right away, and keeps the markup's own", async () => {
+		const plain = document.createElement("form");
+		plain.innerHTML = '<input name="a" value="markup"><input name="b" type="checkbox">';
+		document.body.append(plain);
+		const [text, box] = plain.querySelectorAll("input");
+		const stop = new AbortController();
+		followReset(text!, "first", stop.signal);
+		followReset(box!, true, stop.signal);
+		text!.value = "changed";
+		plain.reset();
+		// A framework reads the control in the same task, so it can't hold the markup's value even then.
+		expect([text!.value, box!.checked]).toEqual(["first", true]);
+		await settle();
+		expect([text!.value, box!.checked]).toEqual(["first", true]);
+		expect([text!.defaultValue, box!.defaultChecked]).toEqual(["markup", false]);
+		stop.abort();
+		plain.remove();
+	});
+
 	it("form/reset puts every bound value back, in the page's state too", interactive, async () => {
 		await mountScenario(FormResetCase, "bound");
 		const before = sent();

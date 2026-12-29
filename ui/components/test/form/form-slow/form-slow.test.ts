@@ -24,4 +24,12 @@ describeTargets("form/form-slow", () => {
 		await userEvent.click($("#next"));
 		await expect.poll(() => text("#user-error"), { timeout: 5000 }).toBe("This username is taken");
 	});
+
+	it("form/moves-focus once loading ends, for a save with no submit", interactive, async () => {
+		await mount(SlowCase);
+		await userEvent.click($("#save"));
+		await expect
+			.poll(() => document.activeElement?.getAttribute("data-slot"), { timeout: 5000 })
+			.toBe("summary");
+	});
 });
