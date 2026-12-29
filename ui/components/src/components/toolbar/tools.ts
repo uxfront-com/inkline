@@ -370,6 +370,18 @@ export function connectToolbar(root: HTMLElement): void {
 		{ signal },
 	);
 
+	// `visibility`, or a rule in a stylesheet, can hide the stop with no event, no new size and no new
+	// attribute, and `Tab` would then pass the bar by. So it looks again before the browser moves focus.
+	root.ownerDocument.addEventListener(
+		"keydown",
+		(event) => {
+			if (event.key === "Tab") {
+				refresh();
+			}
+		},
+		{ signal, capture: true },
+	);
+
 	mutations.observe(root, {
 		subtree: true,
 		childList: true,

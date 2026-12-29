@@ -444,6 +444,44 @@ describeTargets("toolbar/toolbar-base", () => {
 		},
 	);
 
+	it(
+		"toolbar/one-tab-stop: Tab reaches the bar whatever hid its last tool, and comes back in reach after",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			// Rules in a stylesheet change no attribute and no size, so nothing tells the toolbar.
+			const rules = document.createElement("style");
+			document.head.append(rules);
+			try {
+				focusOn(view, "before");
+				await press("Tab");
+				expect(await press("End")).toBe("Copy");
+				named(view, "Copy").id = "faded";
+				focusOn(view, "after");
+				rules.textContent = "#faded { visibility: hidden; }";
+				expect(await tabBack()).toBe("Print");
+				expect(await press("Tab")).toBe("After");
+
+				// The same in a closed panel, where the tool can't be told from the panel.
+				rules.textContent = "";
+				await tabBack();
+				expect(await press("End")).toBe("Copy");
+				focusOn(view, "after");
+				rules.textContent = '[data-test="panel"] { visibility: hidden; }';
+				await settled();
+				rules.textContent += "#faded { visibility: hidden; }";
+				named(view, "Help").hidden = true;
+				await settled();
+				rules.textContent = "#faded { visibility: hidden; }";
+				expect(await tabBack()).toBe("Print");
+				expect(await press("Tab")).toBe("After");
+			} finally {
+				rules.remove();
+			}
+		},
+	);
+
 	it("toolbar/arrow-keys: works with `display: contents` on the bar", interactive, async () => {
 		const view = await mountScenario(ToolbarBaseCase, "default");
 		await ready(view);
