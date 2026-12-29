@@ -7,8 +7,8 @@ import {
 	mountScenario,
 } from "@unframework.dev/testing";
 import type { View } from "@unframework.dev/testing";
-import { expect } from "vitest";
-import { page } from "vitest/browser";
+import { expect, vi } from "vitest";
+import { page, userEvent } from "vitest/browser";
 
 import {
 	connectToolbar,
@@ -362,9 +362,14 @@ describeTargets("toolbar/toolbar-base", () => {
 					focusOn(view, "before");
 					close(panel, true);
 					await settled();
+					// Another tool goes, and the last one used stays.
+					named(view, "Help").hidden = true;
+					await settled();
 					close(panel, false);
 					await settled();
 					expect(await press("Tab")).toBe("Copy");
+					named(view, "Help").hidden = false;
+					await settled();
 				}
 			},
 		);
@@ -385,6 +390,48 @@ describeTargets("toolbar/toolbar-base", () => {
 			hide(view, "panel", false);
 			focusOn(view, "before");
 			expect(await press("Tab")).toBe("Help");
+		},
+	);
+
+	it(
+		"toolbar/plain-tools: every kind of native control that needs no arrow keys is a tool",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			const kinds = ["checkbox", "button", "submit", "reset"];
+			add(
+				view,
+				kinds.map((type) => `<input type="${type}" aria-label="${type}">`).join("") +
+					'<select aria-label="select"><option>A</option><option>B</option></select>',
+			);
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("select");
+			expect(await pressEach("ArrowLeft", 5)).toEqual([...[...kinds].reverse(), "Copy"]);
+			expect(barOf(view).querySelector("select")!.value).toBe("A");
+		},
+	);
+
+	it(
+		"toolbar/tools-keep-their-keys: a tool whose menu or list is open has the arrow keys",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			for (const opens of ['role="combobox"', 'aria-haspopup="menu"', 'aria-haspopup="listbox"']) {
+				add(view, `<button aria-expanded="true" ${opens}>Opens</button>`);
+				await settled();
+				const tool = barOf(view).lastElementChild!;
+				focusOn(view, "before");
+				await press("Tab");
+				expect(await press("End")).toBe("Opens");
+				expect(await press("ArrowLeft"), opens).toBe("Opens");
+				tool.setAttribute("aria-expanded", "false");
+				expect(await press("ArrowLeft"), opens).toBe("Copy");
+				tool.remove();
+			}
 		},
 	);
 
@@ -429,6 +476,7 @@ describeTargets("toolbar/toolbar-base", () => {
 				view,
 				radio("One", 'name="size" form="first"') +
 					radio("Elsewhere", 'name="size" form="second"') +
+					radio("Weight", 'name="weight" form="first"') +
 					radio("Two", 'name="size" form="first"') +
 					radio("Alone", "") +
 					radio("Alone too", ""),
@@ -443,7 +491,13 @@ describeTargets("toolbar/toolbar-base", () => {
 			await press("End");
 			expect(at()).toBe("Alone too");
 			expect(await press("ArrowDown")).toBe("Alone too");
-			expect(await pressEach("ArrowLeft", 4)).toEqual(["Alone", "Two", "Elsewhere", "One"]);
+			expect(await pressEach("ArrowLeft", 5)).toEqual([
+				"Alone",
+				"Two",
+				"Weight",
+				"Elsewhere",
+				"One",
+			]);
 			expect(await pressEach("ArrowDown", 2)).toEqual(["Two", "One"]);
 			expect(await press("ArrowUp")).toBe("Two");
 		},
@@ -485,6 +539,204 @@ describeTargets("toolbar/toolbar-base", () => {
 			}
 		},
 	);
+
+	it(
+		"toolbar/one-tab-stop: goes out from a radio whose group has a disabled one that's on",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(view, radio("On", 'name="align" checked disabled') + radio("Off", 'name="align"'));
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Off");
+			expect(await tabBack()).toBe("Before");
+		},
+	);
+
+	it(
+		"toolbar/return-focus: comes back to the radio that's on after the focused one went",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			const align = 'name="align"';
+			add(view, radio("On", `${align} checked`) + radio("Between", align) + radio("Off", align));
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Off");
+			document.activeElement!.remove();
+			focusOn(view, "after");
+			await settled();
+			expect(at()).toBe("After");
+			expect(await tabBack()).toBe("On");
+		},
+	);
+
+	it(
+		"toolbar/plain-tools: what a tool opens holds no tools, even while it's open",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(view, '<div popover="manual"><button>In the layer</button></div>');
+			barOf(view).querySelector<HTMLElement>("[popover]")!.showPopover();
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Copy");
+			expect(barOf(view).querySelector("[popover] button")!.hasAttribute("tabindex")).toBe(false);
+		},
+	);
+
+	it(
+		"toolbar/held-keys: a key that's let go is forgotten, so the next one to come up is the tool's",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			/** Lets `Enter` go on what has focus, as after a press that began outside the bar. */
+			const isTaken = () => {
+				const init = { key: "Enter", code: "Enter", bubbles: true, cancelable: true };
+				return !document.activeElement!.dispatchEvent(new KeyboardEvent("keyup", init));
+			};
+			focusOn(view, "before");
+			await press("Tab");
+			await press("Enter");
+			named(view, "Cut").hidden = true;
+			await expect.poll(at).toBe("Help");
+			expect(isTaken()).toBe(false);
+
+			// Still down as focus moves: its own release is taken, and the one after isn't.
+			await userEvent.keyboard("{End}{Enter>}");
+			named(view, "Copy").hidden = true;
+			await expect.poll(at).toBe("Print");
+			await userEvent.keyboard("{/Enter}");
+			expect(isTaken()).toBe(false);
+		},
+	);
+
+	it(
+		"toolbar/tools-keep-their-keys: a tool hears only the keys the toolbar leaves it",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			const heard: Array<string> = [];
+			named(view, "Cut").addEventListener("keydown", ({ key }) => heard.push(key));
+			focusOn(view, "before");
+			await press("Tab");
+			await press("ArrowDown");
+			await press("ArrowRight");
+			expect(at()).toBe("Help");
+			expect(heard).toEqual(["ArrowDown"]);
+		},
+	);
+
+	it(
+		"toolbar/moving-changes-nothing: Enter on the radio that's on presses nothing",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(view, radio("On", 'name="align" checked'));
+			let clicks = 0;
+			barOf(view).lastElementChild!.addEventListener("click", () => {
+				clicks += 1;
+			});
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("On");
+			await press("Enter");
+			expect(clicks).toBe(0);
+		},
+	);
+
+	it(
+		"toolbar/return-focus: a tool that's clicked without focus, as in Safari, is the last one used",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			named(view, "Copy").click();
+			expect(named(view, "Copy").tabIndex).toBe(0);
+			expect(named(view, "Cut").tabIndex).toBe(-1);
+		},
+	);
+
+	it(
+		"toolbar/one-tab-stop: hears each attribute that makes a tool or takes one away",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			const cut = named(view, "Cut");
+			const stop = (name: string) => expect.poll(() => named(view, name).tabIndex).toBe(0);
+			await stop("Cut");
+			for (const [attribute, value] of [
+				["aria-hidden", "true"],
+				["inert", ""],
+				["disabled", ""],
+				["hidden", ""],
+			] as const) {
+				cut.click();
+				cut.setAttribute(attribute, value);
+				await stop("Help");
+				cut.removeAttribute(attribute);
+				await expect.poll(() => cut.getAttribute("tabindex")).toBe("-1");
+				cut.click();
+				await stop("Cut");
+			}
+			named(view, "Help").focus();
+			focusOn(view, "after");
+			await stop("Help");
+			named(view, "Help").removeAttribute("href");
+			await stop("Print");
+
+			add(view, '<input type="text" value="Turns into a button">');
+			const input = barOf(view).lastElementChild!;
+			await settled();
+			expect(input.hasAttribute("tabindex")).toBe(false);
+			input.setAttribute("type", "button");
+			await expect.poll(() => input.getAttribute("tabindex")).toBe("-1");
+			input.setAttribute("tabindex", "-1");
+		},
+	);
+
+	it(
+		"toolbar/plain-tools: writes nothing once it's taken away, whatever was on its way",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			const root = await ready(view);
+			const cut = named(view, "Cut");
+			cut.focus();
+			cut.blur();
+			disconnectToolbar(root);
+			await settled();
+			expect(cut.hasAttribute("tabindex")).toBe(false);
+			cut.style.display = "none";
+			named(view, "Copy").hidden = true;
+			await settled();
+			expect(named(view, "Help").hasAttribute("tabindex")).toBe(false);
+		},
+	);
+
+	it("toolbar/plain-tools: stops watching a tool that went", interactive, async () => {
+		const view = await mountScenario(ToolbarBaseCase, "default");
+		await ready(view);
+		const unobserve = vi.spyOn(ResizeObserver.prototype, "unobserve");
+		add(view, "<button>Goes</button>");
+		const tool = barOf(view).lastElementChild!;
+		await settled();
+		tool.remove();
+		await settled();
+		expect(unobserve).toHaveBeenCalledWith(tool);
+		unobserve.mockRestore();
+	});
 
 	it("toolbar/dev-warnings: knows which controls don't belong in it", () => {
 		const root = document.createElement("div");

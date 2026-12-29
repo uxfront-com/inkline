@@ -213,9 +213,7 @@ export function connectToolbar(root: HTMLElement): void {
 		}
 
 		const lost = focused && !tools.includes(focused) ? focused : undefined;
-		// A tool can also lose focus because the whole bar went out of sight. It's still a tool then, so
-		// people come back to it once the bar shows again.
-		if (lost || (focused && !isVisible(focused))) {
+		if (lost) {
 			focused = undefined;
 		}
 		writeTabindexes();
@@ -352,7 +350,7 @@ export function connectToolbar(root: HTMLElement): void {
 			// One that's gone is settled first, and it hands focus on.
 			const tool = event.target;
 			setTimeout(() => {
-				if (!signal.aborted && focused === tool && root.ownerDocument.activeElement !== tool) {
+				if (!signal.aborted && root.ownerDocument.activeElement !== tool) {
 					refresh();
 					if (focused === tool) {
 						leave();
