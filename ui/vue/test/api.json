@@ -42,6 +42,7 @@
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
@@ -119,6 +120,7 @@
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "INavbar",
       "INavigationMenu",
       "INumberInput",
       "IOtpInput",
@@ -1441,6 +1443,23 @@
         "newTabLabel",
         "target",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbar": {
+      "props": [
+        "color",
+        "position"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "props": [
+        "position"
       ],
       "models": [],
       "events": [],

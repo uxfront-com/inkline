@@ -1,4 +1,4 @@
-import { describeTargets, it } from "@unframework.dev/testing";
+import { describeTargets, it, mount } from "@unframework.dev/testing";
 import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
@@ -14,8 +14,9 @@ import {
 	findAll,
 	field,
 	frames,
+	hasPart,
 	isOpen,
-	mountPage,
+	fillPage,
 	nameOf,
 	part,
 	PHONE,
@@ -56,7 +57,7 @@ const sections = (bar: HTMLElement) =>
 /** Everything in a bar to go to or press, but for the buttons that open its folded parts. */
 const links = (bar: HTMLElement) => [...list(bar).querySelectorAll("a")];
 const actions = (bar: HTMLElement) =>
-	part("actions", bar)
+	hasPart("actions", bar)
 		? [...part("actions", bar).querySelectorAll<HTMLElement>("a, button")].filter(shows)
 		: [];
 
@@ -79,8 +80,10 @@ describeTargets("navbar/navbar-examples", () => {
 	for (const [name, example] of Object.entries(examples)) {
 		it(`navbar/wraps fits ${name} on a phone, and reaches all of it by keyboard and by touch`, async () => {
 			await resize(PHONE);
-			const view = await mountPage(example);
-			for (const bar of findAll(".navbar")) fits(bar, `${name}, closed`);
+			const view = await fillPage(await mount(example));
+			for (const bar of findAll(".navbar")) {
+				fits(bar, `${name}, closed`);
+			}
 			if (name === PICTURE) {
 				expect(stops(document.body)).toEqual([]);
 				await view.unmount();
@@ -107,16 +110,20 @@ async function reachByKeyboard(bar: HTMLElement, name: string) {
 	for (let step = 0; step < 24 && bar.contains(focused()); step++) {
 		const here = focused();
 		seen.add(here);
-		if (here === last) break;
+		if (here === last) {
+			break;
+		}
 		if (sections(bar).includes(here)) {
 			await userEvent.keyboard("{Enter}");
 			await frames();
 			fits(list(bar), `${name}, a section open`);
 		}
-		if (part("search", bar) && here === searchButton(bar)) {
+		if (hasPart("search", bar) && here === searchButton(bar)) {
 			await userEvent.keyboard("{Enter}");
 			await frames();
-			if (scripted()) seen.add(focused());
+			if (scripted()) {
+				seen.add(focused());
+			}
 			opensBelow(bar, `${name}, by keyboard`);
 		}
 		await userEvent.keyboard("{Tab}");
@@ -125,11 +132,13 @@ async function reachByKeyboard(bar: HTMLElement, name: string) {
 	for (const one of [...links(bar), ...actions(bar)]) {
 		expect(seen.has(one), `${name}: Tab reaches ${nameOf(one)}`).toBe(true);
 	}
-	if (part("search", bar)) {
+	if (hasPart("search", bar)) {
 		expect(seen.has(field(bar)), `${name}: Tab reaches the field`).toBe(true);
 	}
 	focused().blur();
-	for (const open of findAll(":popover-open")) open.hidePopover();
+	for (const open of findAll(":popover-open")) {
+		open.hidePopover();
+	}
 	await frames();
 }
 
@@ -138,11 +147,15 @@ async function reachByTouch(bar: HTMLElement, name: string) {
 	const tapped: Array<string> = [];
 	const note = (event: Event) => {
 		tapped.push(nameOf((event.target as Element).closest("a, button")));
-		if ((event.target as Element).closest("a")) event.preventDefault();
+		if ((event.target as Element).closest("a")) {
+			event.preventDefault();
+		}
 	};
 	bar.addEventListener("click", note, true);
 	for (const link of links(bar)) {
-		if (!shows(list(bar))) await tap(menuButton(bar));
+		if (!shows(list(bar))) {
+			await tap(menuButton(bar));
+		}
 		await expect.poll(() => shows(list(bar))).toBe(true);
 		if (!shows(link)) {
 			await tap(
@@ -156,9 +169,11 @@ async function reachByTouch(bar: HTMLElement, name: string) {
 		const section = link.closest<HTMLElement>('[data-slot="panel"]:popover-open');
 		section?.hidePopover();
 	}
-	for (const open of findAll(":popover-open")) open.hidePopover();
+	for (const open of findAll(":popover-open")) {
+		open.hidePopover();
+	}
 	await frames();
-	if (part("search", bar)) {
+	if (hasPart("search", bar)) {
 		await tap(searchButton(bar));
 		opensBelow(bar, `${name}, by touch`);
 		await tap(field(bar));
@@ -172,6 +187,8 @@ async function reachByTouch(bar: HTMLElement, name: string) {
 	}
 	bar.removeEventListener("click", note, true);
 	focused().blur();
-	for (const open of findAll(":popover-open")) open.hidePopover();
+	for (const open of findAll(":popover-open")) {
+		open.hidePopover();
+	}
 	await frames();
 }

@@ -66,7 +66,9 @@ describeTargets("navbar/navbar-base", () => {
 				const view = await mount(NavbarBaseCase, { props: { scenario } });
 				await frames();
 				expect(warnings(), scenario).toHaveLength(text ? 1 : 0);
-				if (text) expect(warnings()[0]).toContain(text);
+				if (text) {
+					expect(warnings()[0]).toContain(text);
+				}
 				await view.unmount();
 			}
 			warn.mockRestore();

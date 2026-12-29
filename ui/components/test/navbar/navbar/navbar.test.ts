@@ -1,4 +1,4 @@
-import { describeTargets, it, mountScenario } from "@unframework.dev/testing";
+import { describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
 import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -11,7 +11,7 @@ import {
 	frames,
 	interactive,
 	isOpen,
-	mountPage,
+	fillPage,
 	nameOf,
 	part,
 	PHONE,
@@ -43,10 +43,15 @@ const press = async (keys: string) => {
 async function openSearch() {
 	searchButton().focus({ preventScroll: true });
 	await press("{Enter}");
-	if (!scripted()) await press("{Tab}");
+	if (!scripted()) {
+		await press("{Tab}");
+	}
 	expect(isOpen()).toBe(true);
 	expect(focused()).toBe(field());
 }
+
+const mountPage = async (props: Parameters<typeof NavbarCase>[0]) =>
+	fillPage(await mount(NavbarCase, { props }));
 
 describeTargets("navbar/navbar", () => {
 	it("navbar/deterministic-dom renders each scenario the same on every target", async () => {
@@ -59,7 +64,7 @@ describeTargets("navbar/navbar", () => {
 	});
 
 	it("navbar/landmarks is the page's banner, with its search as a landmark", async () => {
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		expect(bar().tagName).toBe("HEADER");
 		await expect.element(page.getByRole("banner")).toBeInTheDocument();
 		await expect.element(page.getByRole("search").getByRole("searchbox")).toBeInTheDocument();
@@ -68,11 +73,11 @@ describeTargets("navbar/navbar", () => {
 	});
 
 	it("navbar/attributes, navbar/data-attributes: carries your attributes, its props and its parts' names", async () => {
-		const view = await mountPage(NavbarCase, { position: "sticky", color: "dark" });
+		const view = await mountPage({ position: "sticky", color: "dark" });
 		expect(bar().id).toBe("top");
 		expect(bar().classList).toContain("navbar");
 		expect(bar().classList).toContain("shop-bar");
-		expect({ ...bar().dataset }).toMatchObject({
+		expect(bar().dataset).toMatchObject({
 			testid: "bar",
 			position: "sticky",
 			color: "dark",
@@ -83,7 +88,7 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/plain-parts takes a Navigation Menu as it is, with its own Menu button", async () => {
 		await resize(PHONE);
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		const menu = part("navigation").querySelector<HTMLElement>('[data-slot="toggle"] button')!;
 		menu.focus();
 		await press("{Enter}");
@@ -94,16 +99,16 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/optional-parts renders no part without a slot, and leaves no room for an empty one", async () => {
 		await resize(PHONE);
-		const bare = await mountPage(NavbarCase, { scenario: "bare" });
+		const bare = await mountPage({ scenario: "bare" });
 		expect(parts()).toEqual(["brand"]);
 		await bare.unmount();
 		// React and Solid leave an empty part out, and the rest keep an element the recipe hides.
 		const seen = () =>
 			[...bar().children].filter(shows).map((child) => (child as HTMLElement).dataset.slot);
-		const empty = await mountPage(NavbarCase, { scenario: "empty" });
+		const empty = await mountPage({ scenario: "empty" });
 		expect(seen()).toEqual(["brand"]);
 		await empty.unmount();
-		const filled = await mountPage(NavbarCase, { scenario: "empty", ready: true });
+		const filled = await mountPage({ scenario: "empty", ready: true });
 		expect(seen()).toEqual(["brand", "search-toggle", "actions"]);
 		await filled.unmount();
 	});
@@ -113,7 +118,7 @@ describeTargets("navbar/navbar", () => {
 			for (const width of [SCREEN.width, 600, PHONE.width]) {
 				document.documentElement.dir = dir;
 				await resize({ width, height: SCREEN.height });
-				const view = await mountPage(NavbarCase, { scenario: "account" });
+				const view = await mountPage({ scenario: "account" });
 				const all = stops();
 				const wide = width >= FOLD;
 				expect(all.map(nameOf)).toEqual(
@@ -125,7 +130,9 @@ describeTargets("navbar/navbar", () => {
 				for (const [index, one] of all.entries()) {
 					expect(focused()).toBe(one);
 					const next = all[index + 1];
-					if (!next) break;
+					if (!next) {
+						break;
+					}
 					const from = one.getBoundingClientRect();
 					const to = next.getBoundingClientRect();
 					const after = dir === "ltr" ? to.left >= from.right : to.right <= from.left;
@@ -145,7 +152,7 @@ describeTargets("navbar/navbar", () => {
 	it("navbar/solid, navbar/edge, navbar/target-size: has a background, a line and room to press", async () => {
 		await resize(PHONE);
 		for (const color of ["neutral", "light", "dark"] as const) {
-			const view = await mountPage(NavbarCase, { color });
+			const view = await mountPage({ color });
 			const look = getComputedStyle(bar());
 			expect(look.backgroundColor).not.toMatch(/transparent|, 0\)|\/ 0\)/);
 			expect(look.borderBlockEnd).toMatch(/^1px solid/);
@@ -160,7 +167,7 @@ describeTargets("navbar/navbar", () => {
 	});
 
 	it("navbar/search-shows in the bar from 640px, and behind one button under it", async () => {
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		for (const width of [FOLD, FOLD - 1]) {
 			await resize({ width, height: SCREEN.height });
 			expect(shows(field()), `the field at ${width}px`).toBe(width >= FOLD);
@@ -171,13 +178,13 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/search-name is Search, open and closed, or yours", async () => {
 		await resize(PHONE);
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		await expect.element(page.getByRole("button", { name: "Search", exact: true })).toBeVisible();
 		await openSearch();
 		await expect.element(page.getByRole("button", { name: "Search", exact: true })).toBeVisible();
 		await view.unmount();
 
-		const own = await mountPage(NavbarCase, { scenario: "own" });
+		const own = await mountPage({ scenario: "own" });
 		expect(part("search-toggle").querySelectorAll("button")).toHaveLength(1);
 		expect(nameOf(searchButton())).toBe("Suche");
 		await openSearch();
@@ -188,7 +195,7 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/search-focus goes from the button to the field, the form's button and the first action", async () => {
 		await resize(PHONE);
-		const view = await mountPage(NavbarCase, { scenario: "page" });
+		const view = await mountPage({ scenario: "page" });
 		await openSearch();
 		const open = part("search").getBoundingClientRect();
 		expect(Math.abs(open.top - bottom()), "right under the bar").toBeLessThanOrEqual(1);
@@ -199,7 +206,9 @@ describeTargets("navbar/navbar", () => {
 		expect(isOpen()).toBe(true);
 		await press("{Tab}");
 		expect(nameOf(focused())).toBe("Cart");
-		if (scripted()) expect(isOpen(), "closed once focus has left it").toBe(false);
+		if (scripted()) {
+			expect(isOpen(), "closed once focus has left it").toBe(false);
+		}
 		await press("{Tab}{Tab}");
 		expect(focused().className).toBe("row");
 		expect(shows(field()), "gone once focus is in the page").toBe(false);
@@ -208,7 +217,7 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/search-focus gives focus back to the button on Escape and on a second press", async () => {
 		await resize(PHONE);
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		await openSearch();
 		await press("{Escape}");
 		expect(isOpen()).toBe(false);
@@ -227,7 +236,7 @@ describeTargets("navbar/navbar", () => {
 		interactive,
 		async () => {
 			await resize(PHONE);
-			const view = await mountPage(NavbarCase, {});
+			const view = await mountPage({});
 			await openSearch();
 			await press("speakers");
 			// These cancel a word people are composing. Safari's has `isComposing` false and this `keyCode`.
@@ -272,7 +281,7 @@ describeTargets("navbar/navbar", () => {
 		interactive,
 		async () => {
 			await resize(PHONE);
-			const view = await mountPage(NavbarCase, {});
+			const view = await mountPage({});
 			// A router that loads no page.
 			const stay = (event: Event) => event.preventDefault();
 			document.addEventListener("submit", stay);
@@ -297,7 +306,7 @@ describeTargets("navbar/navbar", () => {
 		interactive,
 		async () => {
 			await resize(PHONE);
-			const view = await mountPage(NavbarCase, {});
+			const view = await mountPage({});
 			// A click from a script moves no focus, like one in Safari.
 			searchButton().click();
 			await frames();
@@ -311,12 +320,12 @@ describeTargets("navbar/navbar", () => {
 	it("navbar/focus-not-covered keeps what has focus below it, up and down a long page", async () => {
 		for (const size of [SCREEN, PHONE]) {
 			await resize(size);
-			const view = await mountPage(NavbarCase, { scenario: "page" });
+			const view = await mountPage({ scenario: "page" });
 			const rows = findAll(".row");
 			rows.at(-1)!.focus();
 			await frames();
 			expect(bar().getBoundingClientRect().top, "it stays at the top").toBe(0);
-			for (const row of rows.slice(0, -1).toReversed()) {
+			for (const row of [...rows].reverse().slice(1)) {
 				await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
 				expect(focused()).toBe(row);
 				expect(row.getBoundingClientRect().top, nameOf(row)).toBeGreaterThanOrEqual(bottom());
@@ -332,7 +341,7 @@ describeTargets("navbar/navbar", () => {
 	});
 
 	it("navbar/leaves-room scrolls away on a screen under 480px tall", async () => {
-		const view = await mountPage(NavbarCase, { scenario: "page" });
+		const view = await mountPage({ scenario: "page" });
 		for (const size of [SHORT, { width: SCREEN.width, height: 479 }]) {
 			await resize(size);
 			scrollTo(0, DOWN);
@@ -346,7 +355,7 @@ describeTargets("navbar/navbar", () => {
 	it("navbar/headings-clear shows the heading of a link below it, from the page and from the bar", async () => {
 		for (const size of [SCREEN, PHONE]) {
 			await resize(size);
-			const view = await mountPage(NavbarCase, { scenario: "page" });
+			const view = await mountPage({ scenario: "page" });
 			for (const link of [find(".row"), part("brand").querySelector("a")!]) {
 				scrollTo(0, 0);
 				link.focus();
@@ -369,16 +378,20 @@ describeTargets("navbar/navbar", () => {
 			["controls", SCREEN],
 		] as const) {
 			await resize(size);
-			const view = await mountPage(NavbarCase, { scenario });
+			const view = await mountPage({ scenario });
 			const moved: Array<string> = [];
 			const check = async (what: string) => {
 				await frames();
-				if (Math.abs(scrollY - DOWN) >= 1) moved.push(`${what}: ${scrollY}`);
+				if (Math.abs(scrollY - DOWN) >= 1) {
+					moved.push(`${what}: ${scrollY}`);
+				}
 				scrollTo(0, DOWN);
 				await frames();
 			};
 			// With no size of its own, it would make the bar taller or shorter with the first letter.
-			Object.assign(find("[contenteditable]")?.style ?? {}, { width: "8rem", height: "2rem" });
+			for (const editable of findAll("[contenteditable]")) {
+				Object.assign(editable.style, { width: "8rem", height: "2rem" });
+			}
 			await frames();
 			scrollTo(0, DOWN);
 			await frames();
@@ -394,7 +407,9 @@ describeTargets("navbar/navbar", () => {
 				}
 				const next = all[index + 1];
 				// A date and a time have stops of their own inside, before the next control.
-				if (!next || one.matches('[type="date"], [type="time"]')) continue;
+				if (!next || one.matches('[type="date"], [type="time"]')) {
+					continue;
+				}
 				await userEvent.keyboard("{Tab}");
 				expect(focused()).toBe(next);
 				await check(`Tab to ${nameOf(next)}`);
@@ -423,7 +438,7 @@ describeTargets("navbar/navbar", () => {
 				[PHONE, ["Menu", "Me"]],
 			] as const) {
 				await resize(size);
-				const view = await mountPage(NavbarCase, { scenario: "page" });
+				const view = await mountPage({ scenario: "page" });
 				for (const name of openers) {
 					scrollTo(0, DOWN);
 					await frames();
@@ -431,7 +446,9 @@ describeTargets("navbar/navbar", () => {
 					opener.focus();
 					await press("{Enter}");
 					const key = name === "Me" ? "{ArrowDown}" : "{Tab}";
-					if (!focused().closest(":popover-open")) await press(key);
+					if (!focused().closest(":popover-open")) {
+						await press(key);
+					}
 					expect(focused().closest(":popover-open"), `focus is in ${name}`).not.toBeNull();
 					expect(scrollY, `${name} opens`).toBe(DOWN);
 					await press(key);
@@ -450,7 +467,7 @@ describeTargets("navbar/navbar", () => {
 		interactive,
 		async () => {
 			const token = () => document.documentElement.style.getPropertyValue("--navbar--height");
-			const view = await mountPage(NavbarCase, { position: "static" });
+			const view = await mountPage({ position: "static" });
 			await frames();
 			expect(token()).toBe("");
 			await view.rerender({ position: "sticky" });
@@ -471,7 +488,7 @@ describeTargets("navbar/navbar", () => {
 
 	it("navbar/before-script works with no script: its links, its form and the search's button", async () => {
 		await resize(PHONE);
-		const view = await mountPage(NavbarCase, {});
+		const view = await mountPage({});
 		const hrefs = ["#home", "#products", "#headphones", "#heading", "#cart"];
 		expect([...bar().querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual(
 			hrefs,
@@ -488,7 +505,9 @@ describeTargets("navbar/navbar", () => {
 		await press("{Escape}");
 		const reached = new Set<string>();
 		for (const size of [PHONE, SCREEN]) {
-			for (const open of findAll(":popover-open")) open.hidePopover();
+			for (const open of findAll(":popover-open")) {
+				open.hidePopover();
+			}
 			await resize(size);
 			stops()[0]!.focus();
 			while (bar().contains(focused())) {
@@ -498,9 +517,13 @@ describeTargets("navbar/navbar", () => {
 					await press("{Enter}");
 				}
 				await press("{Tab}");
-				if (focused() === here || focused() === stops()[0]) break;
+				if (focused() === here || focused() === stops()[0]) {
+					break;
+				}
 			}
-			for (const href of hrefs) expect(reached).toContain(`${size.width} ${href}`);
+			for (const href of hrefs) {
+				expect(reached).toContain(`${size.width} ${href}`);
+			}
 		}
 		await view.unmount();
 	});
@@ -508,7 +531,7 @@ describeTargets("navbar/navbar", () => {
 	it("navbar/no-motion never animates or hides, whether or not people ask for less motion", async () => {
 		for (const value of ["no-preference", "reduce"]) {
 			await emulate({ name: "prefers-reduced-motion", value });
-			const view = await mountPage(NavbarCase, { scenario: "page" });
+			const view = await mountPage({ scenario: "page" });
 			for (const element of [bar(), ...bar().children]) {
 				const { transitionDuration, animationName } = getComputedStyle(element);
 				expect([transitionDuration, animationName]).toEqual(["0s", "none"]);

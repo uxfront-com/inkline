@@ -1,5 +1,5 @@
-import type { NotAFunction, Props, View } from "@unframework.dev/testing";
-import { currentTarget, mount } from "@unframework.dev/testing";
+import type { View } from "@unframework.dev/testing";
+import { currentTarget } from "@unframework.dev/testing";
 import type {} from "@vitest/browser-playwright";
 import { afterAll, afterEach, beforeAll, expect } from "vitest";
 import { cdp, page } from "vitest/browser";
@@ -17,7 +17,7 @@ export const scripted = () => currentTarget() !== "astro";
 
 /** Two frames, enough for what a script or a scroll changed to be on the screen. */
 export const frames = () =>
-	new Promise((resolve) => {
+	new Promise<number>((resolve) => {
 		requestAnimationFrame(() => requestAnimationFrame(resolve));
 	});
 
@@ -47,12 +47,8 @@ export function useNavbarPage() {
 	});
 }
 
-/** Mounts it from edge to edge, as in a page, since the test page's own box grows with what's in it. */
-export async function mountPage<P extends Props>(
-	component: NotAFunction<unknown> | ((props: P) => unknown),
-	props?: P,
-): Promise<View> {
-	const view = await mount(component as never, props ? ({ props } as never) : undefined);
+/** Gives what a test mounted the page from edge to edge, since the test page's own box grows with it. */
+export async function fillPage(view: View): Promise<View> {
 	Object.assign(view.container.style, {
 		display: "block",
 		width: "auto",
@@ -64,14 +60,22 @@ export async function mountPage<P extends Props>(
 	return view;
 }
 
-export const find = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+/** The first element in `of` that matches, which has to be there. */
+export function find(selector: string, of: ParentNode = document): HTMLElement {
+	const found = of.querySelector<HTMLElement>(selector);
+	if (!found) {
+		throw new Error(`Nothing matches ${selector}`);
+	}
+	return found;
+}
 export const findAll = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
 export const bar = () => find("header");
 /** One part of a bar. */
-export const part = (slot: string, of = bar()) =>
-	of.querySelector<HTMLElement>(`:scope > [data-slot="${slot}"]`)!;
-export const searchButton = (of = bar()) => part("search-toggle", of).querySelector("button")!;
-export const field = (of = bar()) => part("search", of).querySelector("input")!;
+export const part = (slot: string, of = bar()) => find(`:scope > [data-slot="${slot}"]`, of);
+export const hasPart = (slot: string, of = bar()) =>
+	of.querySelector(`:scope > [data-slot="${slot}"]`) !== null;
+export const searchButton = (of = bar()) => find("button", part("search-toggle", of));
+export const field = (of = bar()) => find("input", part("search", of)) as HTMLInputElement;
 export const isOpen = (of = bar()) => part("search", of).matches(":popover-open");
 export const shows = (element: Element) => element.checkVisibility({ visibilityProperty: true });
 export const nameOf = (element: Element | null) =>
