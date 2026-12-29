@@ -1,7 +1,8 @@
 import vue from "@vitejs/plugin-vue";
 import type { UserConfig } from "vite";
 
-import { ENTRIES, EXTERNAL, recipes } from "./library.ts";
+import { entries } from "../entries.ts";
+import { EXTERNAL, recipes } from "./library.ts";
 
 /** The Vite build of a Vue package, from its folder. */
 export function viteConfig(dir: string): UserConfig {
@@ -10,7 +11,7 @@ export function viteConfig(dir: string): UserConfig {
 		plugins: [vue(), recipes(dir)],
 		build: {
 			lib: {
-				entry: ENTRIES,
+				entry: entries(dir, "./src"),
 				formats: ["es"],
 				fileName: (_format, entryName) => `${entryName}.js`,
 				cssFileName: "index",

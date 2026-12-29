@@ -5,18 +5,21 @@
  * plugin, so `pnpm --filter @inkline/components build` runs this first.
  *
  * It loads the configuration as `scripts/recipes.ts` does, and fails when Styleframe's transpiler
- * returns no files. Run it with `node scripts/styleframe-types.ts` from `ui/components`.
+ * returns no files. Run it with `node scripts/styleframe-types.ts` from `ui/components`. Folders
+ * named after it take the place of `ui/components`: the first gets the declarations, of the recipes
+ * in all of them. `pro/components` names itself and the free components its own are built on.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
 import { ROOT, transpileTypes } from "./recipes.ts";
 
-export const TYPES_DIR = join(ROOT, ".styleframe");
-
 /** Writes the declarations to `outDir`, and returns the names of the files it wrote. */
-export async function writeStyleframeTypes(outDir = TYPES_DIR): Promise<Array<string>> {
-	const files = await transpileTypes();
+export async function writeStyleframeTypes(
+	outDir: string,
+	folders?: [string, ...Array<string>],
+): Promise<Array<string>> {
+	const files = await transpileTypes(folders);
 	if (files.length === 0) {
 		throw new Error("Styleframe's transpiler wrote no type declarations");
 	}
@@ -28,7 +31,9 @@ export async function writeStyleframeTypes(outDir = TYPES_DIR): Promise<Array<st
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
-	const names = await writeStyleframeTypes();
-	const dir = relative(process.cwd(), TYPES_DIR);
+	const [folder = ROOT, ...bases] = process.argv.slice(2).map((path) => resolve(path));
+	const outDir = join(folder, ".styleframe");
+	const names = await writeStyleframeTypes(outDir, [folder, ...bases]);
+	const dir = relative(process.cwd(), outDir);
 	console.log(`Wrote ${names.map((name) => join(dir, name)).join(", ")}`);
 }

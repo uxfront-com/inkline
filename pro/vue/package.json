@@ -1,0 +1,47 @@
+{
+	"name": "@inkline-pro/vue",
+	"version": "0.0.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "pro/vue"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vite build && tsdown"
+	},
+	"dependencies": {
+		"@inkline/shared": "workspace:^"
+	},
+	"devDependencies": {
+		"@inkline-pro/components": "workspace:*",
+		"@inkline/vue": "workspace:*",
+		"@types/node": "catalog:",
+		"@vitejs/plugin-vue": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:ts6",
+		"vite": "catalog:",
+		"vue": "catalog:",
+		"vue-tsc": "catalog:"
+	},
+	"peerDependencies": {
+		"@inkline/vue": ">=0.3.0",
+		"vue": ">=3"
+	}
+}

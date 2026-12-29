@@ -5,7 +5,7 @@
  *    module like the Date Picker's `fieldClass.ts`, import their recipe functions from
  *    `virtual:styleframe`, which only a build with Styleframe's Vite plugin resolves. This points
  *    each of those imports at `dist/styleframe.js`, the recipe module `vite build` emits. It fails
- *    when it rewrote no file.
+ *    when it rewrote no file. A package with no look, like Inkline Pro's, has none to rewrite.
  * 2. **Prune.** Unframework copies each plain module a component imports into every target's output,
  *    and an `.astro` file runs no client code, so it imports only some of them. This deletes the ones
  *    in `dist/components/` that nothing imports, like the Tooltip's `layer.ts`.
@@ -13,12 +13,15 @@
  *    project installing the package couldn't resolve: a `virtual:` one, or a relative one with no
  *    file behind it. Bare specifiers, like `astro/types`, are the package's dependencies.
  *
- * `pnpm --filter @inkline/astro build` runs it last.
+ * `pnpm --filter @inkline/astro build` runs it last, from the package's own folder, and so does
+ * Inkline Pro's.
  */
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
-const DIST = resolve(import.meta.dirname, "../dist");
+import { hasStyled } from "../../shared/config/entries.ts";
+
+const DIST = resolve("dist");
 const RECIPES_MODULE = join(DIST, "styleframe.js");
 const VIRTUAL_RECIPES = /(\bfrom\s*)(["'])virtual:styleframe\2/g;
 /** Static and side-effect imports, `export … from`, and dynamic `import()`. */
@@ -27,7 +30,8 @@ const SCANNED = /\.(?:astro|ts|mts|mjs|js)$/;
 /** Vite's order for an extensionless relative path. */
 const EXTENSIONS = ["", ".mjs", ".js", ".mts", ".ts"];
 
-if (!existsSync(RECIPES_MODULE)) {
+const styled = hasStyled(process.cwd());
+if (styled && !existsSync(RECIPES_MODULE)) {
 	throw new Error(`${RECIPES_MODULE} doesn't exist: run \`vite build && tsdown\` first`);
 }
 
@@ -48,7 +52,7 @@ for (const file of files.filter((file) => /\.(?:astro|ts)$/.test(file))) {
 		rewritten++;
 	}
 }
-if (rewritten === 0) {
+if (styled && rewritten === 0) {
 	throw new Error(`no component in ${DIST} imports \`virtual:styleframe\`: nothing to rewrite`);
 }
 

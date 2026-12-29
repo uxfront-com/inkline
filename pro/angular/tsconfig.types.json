@@ -1,0 +1,5 @@
+{
+	"extends": "@inkline/shared/config/tsconfig/angular.types.json",
+	// The package has one entry, with no look beside it.
+	"files": ["${configDir}/../components/dist/angular/index.ts"]
+}

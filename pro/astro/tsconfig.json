@@ -1,0 +1,6 @@
+{
+	"extends": "@inkline/shared/config/tsconfig/astro.json",
+	// tsdown's entry (`tsdown.config.ts`) and what it exports. TypeScript Go writes the declarations,
+	// and builds only files inside a project.
+	"include": ["src", "../components/dist/astro/**/*.ts"]
+}

@@ -18,7 +18,7 @@ ui/components/
 ├── tsconfig.json          # Extends ui/shared/config/tsconfig/components.json: type-checks the sources with Unframework's JSX types
 ├── wrangler.json          # The inkline-preview Worker, which serves preview/ as static assets
 ├── scripts/
-│   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files
+│   ├── recipes.ts         # Writes src/recipes.ts from the *.styleframe.ts files. Pro's build runs this folder's scripts too
 │   ├── styleframe-types.ts # Writes .styleframe/, the types of virtual:styleframe
 │   ├── families.ts        # Reads each family's family.ts, for barrels.ts and registry.ts
 │   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in

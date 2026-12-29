@@ -1,0 +1,17 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			// The registry's items pin the versions in the packages' manifests, and take a range from the
+			// `catalog:` (`scripts/items.ts`). So a version bump alone has to build them again.
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				".env*",
+				"$TURBO_ROOT$/ui/*/package.json",
+				"$TURBO_ROOT$/pro/*/package.json",
+				"$TURBO_ROOT$/pnpm-workspace.yaml"
+			]
+		}
+	}
+}

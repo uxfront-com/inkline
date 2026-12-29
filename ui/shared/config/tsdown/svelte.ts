@@ -1,5 +1,7 @@
 import type { UserConfig } from "tsdown";
 
+import { entries } from "../entries.ts";
+
 /**
  * The tsdown build of a Svelte package, from its folder.
  *
@@ -9,10 +11,7 @@ import type { UserConfig } from "tsdown";
 export function tsdownConfig(dir: string): UserConfig {
 	return {
 		cwd: dir,
-		entry: {
-			index: "./dist/.svelte2tsx/index.d.ts",
-			styled: "./dist/.svelte2tsx/styled.d.ts",
-		},
+		entry: entries(dir, "./dist/.svelte2tsx", ".d.ts"),
 		dts: { dtsOnly: true, resolver: "tsc" },
 		deps: { neverBundle: [/^svelte($|\/)/] },
 		clean: false,

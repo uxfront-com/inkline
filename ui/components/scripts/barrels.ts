@@ -10,54 +10,62 @@
  *
  * The base entry also exports the functions a family keeps outside its components, like `toast()`,
  * `confirmDialog()` and `fileOf()`, with their types, on every target that runs code in the page. Astro
- * runs none, so it has none of them. The types an app writes its data in, like the Command Palette's
+ * runs none, so it has only those a family says it needs `onServer`. The types an app writes its data in, like the Command Palette's
  * `Command`, are there on every target. Each family lists its own in its `family.ts`.
  *
- * `pnpm --filter @inkline/components build` runs it after `unframework build`.
+ * `pnpm --filter @inkline/components build` runs it after `unframework build`. A folder named after
+ * the script takes the place of `ui/components`, like `pro/components`.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import config from "../unframework.config.ts";
+import { FRAMEWORKS } from "./api-report.ts";
+import type { Family } from "./families.ts";
 import { readFamilies } from "./families.ts";
-
-const ROOT = resolve(import.meta.dirname, "..");
-
-const FAMILIES = await readFamilies();
-
-/** The components that only another component of their family renders, so neither entry exports them. */
-const INTERNAL = FAMILIES.flatMap(({ internal = [] }) => internal);
+import { ROOT } from "./recipes.ts";
 
 /** The line that exports the types of a module. */
-const typesLine = (module: string, types: Array<string>) =>
+export const typesLine = (module: string, types: Array<string>) =>
 	`export type { ${types.join(", ")} } from "${module}";\n`;
 
-/** The lines that export the families' functions from a target's base entry, or none on a target with no client. */
-export function functionExports(target: string): string {
-	if (target === "astro") {
-		return "";
-	}
-	return FAMILIES.flatMap(({ name, functions = [] }) =>
-		functions.map(({ module, values, types }) => {
-			const path = `./components/${name}/${module}`;
-			return `export { ${values.join(", ")} } from "${path}";\n${types.length > 0 ? typesLine(path, types) : ""}`;
-		}),
-	).join("");
+/**
+ * The lines that export the families' functions from a target's base entry. On a target with no
+ * client, they're only the ones a server needs.
+ */
+export function functionExports(target: string, families: Array<Family>): string {
+	return families
+		.flatMap(({ name, functions = [] }) =>
+			functions
+				.filter(({ onServer }) => onServer || target !== "astro")
+				.map(({ module, values, types }) => {
+					const path = `./components/${name}/${module}`;
+					return `export { ${values.join(", ")} } from "${path}";\n${types.length > 0 ? typesLine(path, types) : ""}`;
+				}),
+		)
+		.join("");
 }
 
 /** The lines that export the families' types of data from the base entry. */
-export function typeExports(): string {
-	return FAMILIES.map(({ name, types }) =>
-		types ? typesLine(`./components/${name}/types`, types) : "",
-	).join("");
+export function typeExports(families: Array<Family>): string {
+	return families
+		.map(({ name, types }) => (types ? typesLine(`./components/${name}/types`, types) : ""))
+		.join("");
 }
 
-/** The two entries of one target's barrel. Throws on a line that is in neither. */
-export function splitBarrel(barrel: string, file = "index.ts"): { index: string; styled: string } {
+/**
+ * The two entries of one target's barrel, without the components that only another component of their
+ * family renders. Throws on a line that is in neither.
+ */
+export function splitBarrel(
+	barrel: string,
+	families: Array<Family>,
+	file = "index.ts",
+): { index: string; styled: string } {
+	const hidden = families.flatMap(({ internal = [] }) => internal);
 	const index: Array<string> = [];
 	const styled: Array<string> = [];
 	for (const line of barrel.split("\n")) {
-		if (line.trim() === "" || INTERNAL.some((name) => line.includes(` as ${name} `))) {
+		if (line.trim() === "" || hidden.some((name) => line.includes(` as ${name} `))) {
 			continue;
 		}
 		if (line.includes("/headless/")) {
@@ -92,8 +100,10 @@ function withSlotDirectives(entry: string, dir: string): string {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
-	for (const target of config.targets ?? []) {
-		const dir = join(ROOT, config.outDir ?? "dist", target);
+	const root = resolve(process.argv[2] ?? ROOT);
+	const families = await readFamilies(join(root, "src/components"));
+	for (const target of FRAMEWORKS) {
+		const dir = join(root, "dist", target);
 		const file = join(dir, "index.ts");
 		if (!existsSync(file)) {
 			throw new Error(`${file} doesn't exist: run \`unframework build\` first`);
@@ -102,9 +112,9 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 		if (existsSync(join(dir, "styled.ts"))) {
 			continue;
 		}
-		const { index, styled } = splitBarrel(readFileSync(file, "utf8"), file);
+		const { index, styled } = splitBarrel(readFileSync(file, "utf8"), families, file);
 		const entries = {
-			[file]: index + functionExports(target) + typeExports(),
+			[file]: index + functionExports(target, families) + typeExports(families),
 			[join(dir, "styled.ts")]: styled,
 		};
 		for (const [path, entry] of Object.entries(entries)) {

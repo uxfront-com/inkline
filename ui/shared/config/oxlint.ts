@@ -12,7 +12,13 @@ export const oxlintConfig = {
 	// This list is also what `check-types` (CI's Type Check job) honours: `oxlint -A all` turns every
 	// lint rule off but still type-checks, and it reads `ignorePatterns` to choose the file set.
 	// Anything ignored here is invisible to the gate, so keep the entries file-scoped.
-	ignorePatterns: [...vue.ignorePatterns, ".context/**", "ui/**/.styleframe/**"],
+	ignorePatterns: [
+		...vue.ignorePatterns,
+		".context/**",
+		"ui/**/.styleframe/**",
+		"pro/**/.styleframe/**",
+		"pro/components/.registry/**",
+	],
 	options: { typeAware: true, typeCheck: true },
 	rules: {
 		// It flags each explicit `Record<string, T>` and written-out return type. Inkline's records are
@@ -29,7 +35,7 @@ export const oxlintConfig = {
 			// A component's source keeps the form its author wrote, since Unframework compiles it to seven
 			// outputs that follow it, and the docs pages quote the examples as they are. So a style rule
 			// doesn't rewrite them, as in Unframework's own config.
-			files: ["ui/components/src/components/**"],
+			files: ["{ui,pro}/components/src/components/**"],
 			rules: {
 				// The compiler must keep lowering the braceless `if` that authors write.
 				curly: "off",
@@ -40,7 +46,7 @@ export const oxlintConfig = {
 		{
 			// Command-line scripts: what they print to the console is their output.
 			files: [
-				"ui/components/scripts/**",
+				"{ui,pro}/components/scripts/**",
 				"tooling/cli/src/cli.ts",
 				"tooling/package-check/src/cli.ts",
 				"tooling/registry-check/src/cli.ts",
@@ -52,7 +58,7 @@ export const oxlintConfig = {
 		},
 		{
 			// A component warns its author in development, under `isDev`, which a production build drops.
-			files: ["ui/components/src/components/**/*.uf.tsx"],
+			files: ["{ui,pro}/components/src/components/**/*.uf.tsx"],
 			rules: {
 				"no-console": ["error", { allow: ["warn"] }],
 			},
