@@ -447,6 +447,16 @@ jobs:
           pnpm --filter @inkline/components run test:targets --
           --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
+      # The tests of what Firefox does differently (ui/components/vitest.firefox.config.ts). They
+      # take under a minute, so only the first shard runs them.
+      - name: Install Playwright Firefox
+        if: ${{ matrix.shard == 1 }}
+        run: pnpm --filter @inkline/components exec playwright install --with-deps firefox
+
+      - name: Run the Firefox tests
+        if: ${{ matrix.shard == 1 }}
+        run: pnpm --filter @inkline/components run test:firefox
+
   visual:
     name: Visual
     runs-on: ubuntu-latest

@@ -47,9 +47,10 @@ Inkline's compiler packages were removed once the components moved to Unframewor
 
 ## Testing
 
-Seven checks cover the components and the command that copies them:
+Eight checks cover the components and the command that copies them:
 
 - **`pnpm --filter @inkline/components test:targets`** runs `unframework test`: every case under [`ui/components/test/`](../ui/components/test/) on every target, in Chromium and in a server render. A case's spec mounts a component, or a harness parent that fills its slots or binds its models, acts through `view.user` and checks the ARIA tree, axe-core and the component's own states. Each `expectParity` compares the target's DOM, ARIA tree, steps, geometry and pixels with what Vue, the reference, wrote under the case's `__expected__/`.
+- **`pnpm --filter @inkline/components test:firefox`** runs the tests of what Firefox does differently in Firefox, on every target but Astro. Today that's the Toggle Group's reset tests, and [`vitest.firefox.config.ts`](../ui/components/vitest.firefox.config.ts) lists them.
 - **`pnpm --filter @inkline/components visual`** runs `unframework visual`: every `*.example.uf.tsx` on every target, with its geometry and pixels compared with Vue's in the same run.
 - **`pnpm --filter @inkline/components test:recipes`** checks that `src/recipes.ts` is current, that the barrel split and the API report's diff work, that each registry item holds everything its files import, that a shard of the component tests keeps each case whole, that no example sets an inline style, and that each styled component has a numbered anatomy example.
 - **`pnpm --filter @inkline/components api:check`** builds each framework package's API report from its build, the names each entry exports, each component's props, models and events and the functions it exports beside them, like `toast`, with its selector and the slot directives on Angular, and compares it with the committed [`test/api.json`](../ui/react/test/api.json). When one differs, it prints the lines that differ and fails. CI runs it once, in the API Report job, and `api:update` writes the reports again ([ADR-013](./adrs/013-api-reports-are-checked-once.md)).
