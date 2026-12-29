@@ -1,0 +1,15 @@
+- article "Ada":
+  - heading "Ada" [level=2]
+  - text: Two
+- article "Ada":
+  - heading "Ada" [level=3]
+  - text: Three
+- article "Ada":
+  - heading "Ada" [level=4]
+  - text: Four
+- article "Ada":
+  - heading "Ada" [level=5]
+  - text: Five
+- article "Ada":
+  - heading "Ada" [level=6]
+  - text: Six
