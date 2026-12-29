@@ -26,6 +26,10 @@ const protocol = () => cdp() as Protocol;
 export const emulate = (...features: Array<MediaFeature>) =>
 	protocol().send("Emulation.setEmulatedMedia", { features });
 
+/** Moves the mouse in the page's corner, which gets a browser that has stopped drawing to draw again. */
+export const stir = () =>
+	protocol().send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 0, y: 0 });
+
 /** Vitest scales the page it runs in to fit its window, so a point in the page needs the same scale. */
 function onScreen({ x, y }: Point): Point {
 	const frame = window.frameElement?.getBoundingClientRect();
