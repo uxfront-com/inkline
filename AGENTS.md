@@ -37,14 +37,14 @@ Run every command from the repository's root, where pnpm switches to the version
 
 ```bash
 pnpm install --frozen-lockfile   # install the workspace, and the website's postinstall runs `nuxt prepare`
-pnpm --filter @inkline/components exec playwright install chromium   # once: `test:targets`, `visual` and `test:registry` drive Playwright's Chromium
+pnpm --filter @inkline/components exec playwright install chromium firefox   # once: `test:targets`, `visual` and `test:registry` drive Playwright's Chromium, and `test:firefox` its Firefox
 rm -rf node_modules/.vitest-cache && pnpm run ready && pnpm run check-types && pnpm --filter @inkline/components visual && pnpm --filter @inkline/components preview:build && pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the gate
 ```
 
-The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets` and `api:check`, then `test:packages`, `test:registry` and `test:installs`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
+The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets`, `test:firefox` and `api:check`, then `test:packages`, `test:registry` and `test:installs`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
-- CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes`.
+- CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes` and `test:firefox`.
 - Cloudflare Workers Builds builds the website (the `inkline` Worker) for every PR, as a check of its own. It builds the full component preview (`inkline-preview`) too while preview builds are on for that Worker ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview").
 - CI's `Build Preview` job also runs `preview:deploy --dry-run`, which checks the Worker each preview deploys to, and that the full preview can read and drive each framework's.
 - A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other nine jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.

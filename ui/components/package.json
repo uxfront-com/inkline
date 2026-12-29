@@ -22,6 +22,7 @@
 		"preview:deploy": "node scripts/preview-deploy.ts",
 		"test:recipes": "node --test scripts/examples.test.ts scripts/recipes.test.ts scripts/barrels.test.ts scripts/styleframe-types.test.ts scripts/api-report.test.ts scripts/registry.test.ts scripts/case-shards.test.ts scripts/preview-deploy.test.ts",
 		"test:targets": "UF_FRAMES=real unframework test",
+		"test:firefox": "UF_FRAMES=real vitest run --config vitest.firefox.config.ts",
 		"visual": "unframework visual"
 	},
 	"dependencies": {

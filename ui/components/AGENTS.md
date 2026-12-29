@@ -13,6 +13,7 @@ ui/components/
 ├── unframework.config.ts  # Targets, the Angular toolchain, the test and preview servers' Vite config
 ├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
 ├── vitest.config.ts       # `unframework test`'s cases: everything under test/, and how `--shard` splits them
+├── vitest.firefox.config.ts # `test:firefox`'s run: which files and tests run in Firefox
 ├── styleframe.config.ts   # Styleframe (design tokens) config
 ├── tsconfig.json          # Type-checks the sources with Unframework's JSX types
 ├── wrangler.json          # The inkline-preview Worker, which serves preview/ as static assets
@@ -58,12 +59,13 @@ pnpm preview:combine  # the full preview alone, from the seven preview-<framewor
 pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
 pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, and each preview deploys to its own Worker. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
+pnpm test:firefox   # the tests of what Firefox does differently, on every target but Astro, in Firefox
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
 pnpm api:update     # writes each framework package's test/api.json from its build
 ```
 
-`test:targets` and `visual` drive Playwright's Chromium: install it once with `pnpm exec playwright install chromium`. When a component's output changes on purpose, run `pnpm test:targets --update`, then review every file it writes under `test/*/*/__expected__/`. Those files are what every target is held to.
+`test:targets` and `visual` drive Playwright's Chromium, and `test:firefox` drives its Firefox. Install both once with `pnpm exec playwright install chromium firefox`. When a component's output changes on purpose, run `pnpm test:targets --update`, then review every file it writes under `test/*/*/__expected__/`. Those files are what every target is held to.
 
 While you work on one family, narrow the run:
 
@@ -79,6 +81,7 @@ pnpm visual --target react                         # one target's examples, comp
 - A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
 - `test:targets` sets `UF_FRAMES=real`, so the pages run the browser's own animation frames. `@unframework.dev/testing` 0.4.0 runs them on a frame clock by default, and under it the cases that check the live region after a Button starts loading or a Textarea's form resets capture an empty region on every target. A bare `unframework test` runs the clock.
 - `pnpm test:targets -- --shard=<index>/<count>` runs one part of the cases, as CI does. [`scripts/case-shards.ts`](./scripts/case-shards.ts) splits them by case, where Vitest's own split can separate a target from the reference it's compared with, which skips the comparison and still passes.
+- `test:firefox` runs only the files and the test names in [`vitest.firefox.config.ts`](./vitest.firefox.config.ts), today the Toggle Group's `toggle-group/form-reset` tests, and `test:targets` runs them in Chromium too. The other tests compare a render with Chromium's, so they'd fail in Firefox. It fails when no test ran on a target, so a renamed test can't turn it off. `-t "<name>"` runs other tests by name, from the same files.
 
 ## Examples and the preview
 
@@ -120,7 +123,7 @@ A new framework needs a `preview:build:<framework>` script that also copies `pre
 
 To look at one example on one target, build that framework's preview, serve `preview-<framework>/` statically and open `embed.html?example=src/components/<family>/examples/<Example>&target=<framework>` under it, like `embed.html?example=src/components/button/examples/ButtonDefault&target=react`. `pnpm visual` writes its report to `.unframework/visual/report.html`.
 
-This package has no `test` script, so the repository's `pnpm run test` doesn't run the browser tests. `pnpm run ready` runs `test:recipes`, `test:targets` and `api:check` after it.
+This package has no `test` script, so the repository's `pnpm run test` doesn't run the browser tests. `pnpm run ready` runs `test:recipes`, `test:targets`, `test:firefox` and `api:check` after it.
 
 ## Headless and styled
 
@@ -277,7 +280,7 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 
 **The Table.** [`ITableBase`](./src/components/table/headless/ITableBase.uf.tsx) draws the whole `<table>` itself, since Angular wraps each component in a host element, and one around a `<tr>` or a `<td>` would break the table. So what goes in a cell comes through the `cell` slot. [`table/data.ts`](./src/components/table/data.ts) works out what it shows and says from its props, with no DOM in it, and Astro's markup reads it too, so it never imports the live region. [`table/focus.ts`](./src/components/table/focus.ts) does the rest in the page: it moves focus to the table when the control people were on has gone, and measures whether the region scrolls and what the sticky cells cover, and it cancels a press on the header's checkbox while there are no rows to select. The table never sorts its rows. A sort is said once its rows are there, so `settle` keeps the last one people heard. What a watcher reads is a `computed`, since Solid makes a new, untracked computation each time code outside the markup reads a prop the page gave a condition. `ITable` and `ITableBase` keep the same selection code, because a check box in a slot can't bind the other component's list.
 
-**The Toggle Group.** Each radio binds `value` itself, as the Radio Group's do. A copy of it, kept in step by watchers, loses picks on React when the view the group changes is slow to draw. [`toggle-group/radios.ts`](./src/components/toggle-group/radios.ts) turns the page's value back on after a pick it refused, and takes the radios out of their form while it resets, then fires `formReset`, so the first value comes back the same way on every target and the app hears one change.
+**The Toggle Group.** Each radio binds `value` itself, as the Radio Group's do. A copy of it, kept in step by watchers, loses picks on React when the view the group changes is slow to draw. [`toggle-group/radios.ts`](./src/components/toggle-group/radios.ts) turns the page's value back on after a pick it refused, and takes the radios out of their form while it resets, then fires `formReset`, so the first value comes back the same way on every target and the app hears one change. They go back by naming their form, through an id it has only for that moment, since Firefox leaves a radio with no form when only its `form` attribute goes. Moving them in the page would lose focus.
 
 **The Navigation Menu.** The list and every panel are `popover="auto"` elements, and the browser opens them from `popovertarget`, so every link is in reach on Astro and before a script runs. [`navigation-menu/layer.ts`](./src/components/navigation-menu/layer.ts) does the rest in the page, with no framework in it: it places what's open, keeps `aria-expanded` on the sections' buttons, opens a section in place in the folded list, and closes what focus has left or a followed link was in. Only [`INavigationMenuBase`](./src/components/navigation-menu/headless/INavigationMenuBase.uf.tsx) imports it, and only from its hooks. [`navigation-menu/view.ts`](./src/components/navigation-menu/view.ts) turns `items` into what the markup draws, and goes to every target, Astro included. Two things to keep:
 

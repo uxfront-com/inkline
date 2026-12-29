@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"ready": "pnpm run build && pnpm run check && pnpm run test && pnpm --filter @inkline/components test:recipes && pnpm --filter @inkline/components test:targets && pnpm --filter @inkline/components api:check && pnpm run test:packages && pnpm run test:registry && pnpm run test:installs",
+		"ready": "pnpm run build && pnpm run check && pnpm run test && pnpm --filter @inkline/components test:recipes && pnpm --filter @inkline/components test:targets && pnpm --filter @inkline/components test:firefox && pnpm --filter @inkline/components api:check && pnpm run test:packages && pnpm run test:registry && pnpm run test:installs",
 		"build": "turbo run build",
 		"dev": "turbo run dev --filter=website",
 		"test": "turbo run test",

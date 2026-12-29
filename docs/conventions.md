@@ -55,7 +55,7 @@ Tests live next to their source as `<file>.test.ts`. For example:
 
 You run every test with `pnpm run test` from the repository's root, and one package's tests with `pnpm --filter <pkg> test`, which runs `vitest run`. Coverage comes from `@vitest/coverage-v8`.
 
-**Exception: the component tests.** `ui/components` runs its tests with Unframework, which runs Vitest in Chromium on every target. Each component's case is a directory under [`ui/components/test/`](../ui/components/test/), with its spec, a harness parent and its expectations, and you run them with `test:targets`, not with `test`. See [`ui/components/AGENTS.md`](../ui/components/AGENTS.md).
+**Exception: the component tests.** `ui/components` runs its tests with Unframework, which runs Vitest in Chromium on every target. Each component's case is a directory under [`ui/components/test/`](../ui/components/test/), with its spec, a harness parent and its expectations, and you run them with `test:targets`, not with `test`. [`ui/components/AGENTS.md`](../ui/components/AGENTS.md) has the commands, and `test:firefox`, which runs a few of them in Firefox too.
 
 **Exception: the framework packages.** Each framework package keeps its API report (`test/api.json`) and the tests of its build in [`ui/<framework>/test/`](../ui/react/test/), since they test the package's build, not one module. `pnpm --filter @inkline/components api:check` checks the reports. See [`ui/react/AGENTS.md`](../ui/react/AGENTS.md).
 
