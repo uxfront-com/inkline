@@ -33,6 +33,8 @@ export interface CarouselLayer {
 const SCROLL_PAUSE = 150;
 /** A smooth scroll can take this long to start on a busy page. After that, it isn't coming. */
 const SCROLL_START = 500;
+/** A page that's stuck draws nothing, and its scroll waits too, so a scroll ends only after these frames. */
+const STILL_FRAMES = 2;
 
 const isRtl = (list: HTMLElement) => getComputedStyle(list).direction === "rtl";
 /** How far the list has scrolled. The browser counts down from 0 where the page reads right to left. */
@@ -78,9 +80,10 @@ export function connectCarousel(
 	let toward: string | undefined;
 	/** The scroll on its way comes from a button or a key, so its end is announced. */
 	let asked = false;
-	/** Focus moved into a slide during this scroll, so its end is checked. */
-	let focused = false;
+	/** The scroll on its way can stop short, and then goes on to its slide, once for each press or move. */
+	let goesAgain = false;
 	let ending: ReturnType<typeof setTimeout> | undefined;
+	let frame = 0;
 	let view: View = { from: 0, to: 0, atStart: true, atEnd: false, fits: true };
 	/** Focus is on a button or on the list. Neither goes while people are on it, even once every slide fits. */
 	let held = false;
@@ -109,29 +112,44 @@ export function connectCarousel(
 		show();
 	}
 
-	/** Runs `finish` once the list has been still for this long. */
-	function finishIn(delay: number) {
+	function stopWaiting() {
 		clearTimeout(ending);
-		ending = setTimeout(finish, delay);
+		cancelAnimationFrame(frame);
+		ending = undefined;
+	}
+	/** Runs `finish` once the page has drawn this many frames. A scroll event in one of them starts over. */
+	function finishAfter(frames: number) {
+		frame = requestAnimationFrame(() => {
+			if (frames > 1) {
+				finishAfter(frames - 1);
+			} else {
+				finish();
+			}
+		});
+	}
+	/** Runs `finish` once the list has been still for this long, and for a few frames. */
+	function finishIn(delay: number) {
+		stopWaiting();
+		ending = setTimeout(() => finishAfter(STILL_FRAMES), delay);
 	}
 	/**
-	 * The browser scrolls to what takes focus too, only as far as it needs, and that can stop a scroll on
-	 * its way with the slide cut off. This goes on to the slide, once for each move of focus, and says
-	 * whether it did.
+	 * A scroll can stop on its way, with a slide cut off: the browser scrolls to what takes focus too, only
+	 * as far as it needs, and people can scroll the page. This goes on to the slide, once for each press,
+	 * move or page wheel, and says whether it did.
 	 */
 	function goesOn() {
-		const cutShort = focused && goal !== undefined && !isSamePlace(goal, scrolledBy(list));
-		focused = false;
+		const cutShort = goesAgain && goal !== undefined && !isSamePlace(goal, scrolledBy(list));
 		if (!cutShort) {
 			return false;
 		}
 		goal = undefined;
-		return scrollTo(values.indexOf(toward ?? ""), true);
+		const went = scrollTo(values.indexOf(toward ?? ""), true);
+		goesAgain = false;
+		return went;
 	}
 	/** The scroll has ended, so this is where the Carousel is. */
 	function finish() {
-		clearTimeout(ending);
-		ending = undefined;
+		stopWaiting();
 		if (goesOn()) {
 			return;
 		}
@@ -172,6 +190,7 @@ export function connectCarousel(
 		}
 		const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 		goal = place;
+		goesAgain = true;
 		finishIn(SCROLL_START);
 		list.scrollTo({
 			left: isRtl(list) ? -place : place,
@@ -271,10 +290,14 @@ export function connectCarousel(
 	);
 	list.addEventListener(
 		"wheel",
-		() => {
-			// Going on would pull the list back from under them. The wheel can be scrolling the page, though, so
-			// a press on its way still counts, and is still said.
-			focused = false;
+		(event) => {
+			if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+				// They've taken hold of the list, so going on would pull it back from under them.
+				goal = undefined;
+				asked = false;
+			}
+			// The wheel scrolls the page, and that can stop a press on its way each time.
+			goesAgain = goal !== undefined;
 		},
 		{ passive: true, signal },
 	);
@@ -313,7 +336,7 @@ export function connectCarousel(
 				goTo(index, true);
 			}
 			// Even when a press was bringing the slide in already.
-			focused = goal !== undefined;
+			goesAgain = goal !== undefined;
 		},
 		{ signal },
 	);
@@ -371,7 +394,7 @@ export function connectCarousel(
 		},
 		disconnect() {
 			controller.abort();
-			clearTimeout(ending);
+			stopWaiting();
 			sizes.disconnect();
 			releaseAnnouncer(root);
 		},
