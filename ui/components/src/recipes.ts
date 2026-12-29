@@ -37,6 +37,7 @@ export type EmptyStateRecipeProps = { size?: "sm" | "md" | "lg" };
 export type FieldGroupRecipeProps = { orientation?: "horizontal" | "vertical" | "responsive"; block?: "true" | "false" | boolean };
 export type FieldRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };
 export type FileUploadRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "default" | "soft"; size?: "xs" | "sm" | "md" | "lg" | "xl" };
+export type FormRecipeProps = { size?: "sm" | "md" | "lg" };
 export type GridRecipeProps = { columns?: "2" | "3" | "4" | "fit" | "aside-start" | "aside-end"; columnWidth?: "sm" | "md" | "lg"; gap?: "none" | "sm" | "md" | "lg" };
 export type HamburgerMenuRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg"; animation?: "close" | "arrow-up" | "arrow-down" | "arrow-left" | "arrow-right" | "minus" | "plus"; active?: "true" | "false" | boolean };
 export type InputActionsRecipeProps = { size?: "xs" | "sm" | "md" | "lg" | "xl" };

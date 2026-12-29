@@ -3,10 +3,12 @@ import {
 	defineModel,
 	isDev,
 	onMounted,
+	onUnmounted,
 	useTemplateRef,
 	watch,
 } from "@uxfront/unframework";
 
+import { followReset, FORM_RESET_EVENT } from "../../../reset/reset";
 import { settleCode } from "../code";
 import type { OtpInputControlBaseProps } from "../types.ts";
 
@@ -15,6 +17,8 @@ import type { OtpInputControlBaseProps } from "../types.ts";
 // typing, paste, undo, autofill and screen readers meet one ordinary text field.
 //
 // It has no `maxlength`, which would cut `123 456` before the space comes out, and no `pattern`.
+//
+// A form's reset puts back the value it was mounted with, and writes it to the model.
 //
 // In development, it warns once it's mounted when nothing names it: no label with text, no
 // `aria-label` and no `aria-labelledby`.
@@ -35,8 +39,23 @@ export default function IOtpInputControlBase({
 	// The code, with no spaces or dashes, a model, so a parent can bind it.
 	const value = defineModel<string>("value", { default: "" });
 	const control = useTemplateRef<HTMLInputElement>();
+	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
+	let resets: AbortController | undefined;
 
 	onMounted(() => {
+		const field = control.value;
+		if (field) {
+			const first = value.value;
+			resets = new AbortController();
+			field.addEventListener(
+				FORM_RESET_EVENT,
+				() => {
+					if (value.value !== first) value.value = first;
+				},
+				{ signal: resets.signal },
+			);
+			followReset(field, first, resets.signal);
+		}
 		const el = control.value;
 		if (el) settleCode(el, value.value, el.value);
 		if (isDev) {
@@ -58,6 +77,8 @@ export default function IOtpInputControlBase({
 		},
 		{ flush: "post" },
 	);
+
+	onUnmounted(() => resets?.abort());
 
 	return (
 		<input

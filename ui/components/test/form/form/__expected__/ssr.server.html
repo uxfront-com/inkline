@@ -1,0 +1,204 @@
+<div>
+  <form action="/invite" class="-size-md form" data-size="md" id="form" method="post" novalidate="">
+    <div aria-label="There's a problem" class="-size-md -variant-subtle alert" data-slot="summary" data-type="error" role="group" tabindex="-1">
+      <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9ZM15 9l-6 6M9 9l6 6"></path>
+      </svg>
+      <div data-slot="content" role="alert">
+        <span data-slot="type">
+          "Error:"
+        </span>
+        <h2 data-slot="heading">
+          "There's a problem"
+        </h2>
+        <div data-slot="body">
+          <ul>
+            <li>
+              <span>
+                "This event is full"
+              </span>
+            </li>
+            <li>
+              <a data-name="name" href="#name">
+                "Enter your name"
+              </a>
+            </li>
+            <li>
+              <a data-name="delivery" href="#delivery">
+                "Pick a delivery"
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="name" id="name-label">
+        "Name"
+      </label>
+      <div class="_align-items:[center] _background:color.white _border-bottom-color:error _border-color:error _border-radius:md _border-style:border-style.solid _border-width:thin _box-shadow:9e5d93e _color:text _dark:background:color.gray-900 _dark:border-bottom-color:error _dark:border-color:error _dark:color:white _dark:hover-capable:hover:border-bottom-color:error _dark:hover-capable:hover:border-color:error _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-bottom-color:error _hover-capable:hover:border-color:error _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+        <input aria-describedby="name-error" aria-invalid="true" class="input-field" data-slot="control" id="name" name="name" type="text" value="">
+      </div>
+      <p data-slot="error" id="name-error">
+        "Enter your name"
+      </p>
+    </div>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="email" id="email-label">
+        "Email"
+      </label>
+      <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+        <input class="input-field" data-slot="control" id="email" name="email" required="" type="email" value="">
+      </div>
+    </div>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="password" id="password-label">
+        "Password"
+      </label>
+      <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+        <input class="input-field" data-slot="control" id="password" name="password" type="password" value="">
+      </div>
+    </div>
+    <fieldset aria-describedby="delivery-error" aria-invalid="true" aria-labelledby="delivery-legend" class="_border-width:[0] _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _margin:[0] _min-width:[0] _padding:[0] radio-group" data-orientation="vertical" data-size="md" id="delivery" role="radiogroup">
+      <legend data-slot="legend" id="delivery-legend">
+        "Delivery"
+      </legend>
+      <p data-slot="error" id="delivery-error">
+        "Pick a delivery"
+      </p>
+      <div data-slot="options">
+        <label class="_align-items:[center] _box-sizing:[border-box] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _min-height:[2.25rem] _user-select:[none] radio" data-size="md" data-slot="radio">
+          <input class="_-webkit-appearance:[none] _appearance:[none] _background-color:white _background-position:[center] _background-repeat:[no-repeat] _background-size:[contain] _border-color:gray-450 _border-radius:full _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:background-image:ac9f638 _checked:border-color:primary _color:gray-900 _cursor:[pointer] _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:color:white _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:-webkit-appearance:[auto] _forced-colors:appearance:[auto] _forced-colors:checked:background-image:[none] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _height:[1rem] _margin:[0] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] radio-field" data-slot="control" name="delivery" type="radio" value="post">
+          <span class="radio-label" data-slot="label">
+            "Post"
+          </span>
+        </label>
+        <label class="_align-items:[center] _box-sizing:[border-box] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _min-height:[2.25rem] _user-select:[none] radio" data-size="md" data-slot="radio">
+          <input class="_-webkit-appearance:[none] _appearance:[none] _background-color:white _background-position:[center] _background-repeat:[no-repeat] _background-size:[contain] _border-color:gray-450 _border-radius:full _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:background-image:ac9f638 _checked:border-color:primary _color:gray-900 _cursor:[pointer] _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:color:white _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:-webkit-appearance:[auto] _forced-colors:appearance:[auto] _forced-colors:checked:background-image:[none] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _height:[1rem] _margin:[0] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] radio-field" data-slot="control" name="delivery" type="radio" value="pickup">
+          <span class="radio-label" data-slot="label">
+            "Pick up"
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="-size-md _border-width:[0] _color:text _display:[flex] _flex-direction:[column] _gap-y:0.75 _margin:[0] _min-width:[0] _padding:[0] checkbox-group" data-orientation="vertical" data-size="md" id="days">
+      <legend data-slot="legend">
+        "Days"
+      </legend>
+      <div data-slot="options">
+        <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+          <input class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" name="days" type="checkbox" value="mon">
+          <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+            <path d="M4 8h8" data-mark="dash"></path>
+          </svg>
+          <span class="checkbox-label" data-slot="label">
+            "Monday"
+          </span>
+        </label>
+        <label class="_align-items:[flex-start] _before:height:[1.5rem] _before:inset-inline-start:425a3d1 _before:position:[absolute] _before:top:66732f1 _before:width:[1.5rem] _color:text _cursor:[pointer] _display:[inline-flex] _font-size:sm _gap:0.5 _line-height:normal _padding-block:8df254b _position:[relative] _user-select:[none] checkbox" data-size="md">
+          <input class="-size-md _-webkit-appearance:[none] _appearance:[none] _aria-invalid:border-color:error _aria-invalid:box-shadow:9e5d93e _aria-invalid:checked:border-color:error _aria-invalid:indeterminate:border-color:error _aria-readonly:background-clip:[padding-box] _aria-readonly:border-style:border-style.dashed _aria-readonly:cursor:[default] _background-color:white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-sizing:[border-box] _checked:background-color:primary _checked:border-color:primary _contrast-more:border-color:text _cursor:[pointer] _dark:aria-invalid:border-color:error _dark:background-color:gray-900 _dark:border-color:gray-500 _dark:checked:background-color:primary _dark:checked:border-color:primary _dark:contrast-more:border-color:text _dark:forced-colors:checked:background-color:[Highlight] _dark:forced-colors:checked:border-color:[Highlight] _dark:forced-colors:disabled:border-color:[GrayText] _dark:forced-colors:disabled:checked:background-color:[GrayText] _dark:forced-colors:disabled:checked:border-color:[GrayText] _dark:forced-colors:disabled:indeterminate:background-color:[GrayText] _dark:forced-colors:disabled:indeterminate:border-color:[GrayText] _dark:forced-colors:indeterminate:background-color:[Highlight] _dark:forced-colors:indeterminate:border-color:[Highlight] _dark:indeterminate:background-color:primary _dark:indeterminate:border-color:primary _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _display:[inline-block] _flex-shrink:[0] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _forced-colors:checked:background-color:[Highlight] _forced-colors:checked:border-color:[Highlight] _forced-colors:disabled:border-color:[GrayText] _forced-colors:disabled:checked:background-color:[GrayText] _forced-colors:disabled:checked:border-color:[GrayText] _forced-colors:disabled:indeterminate:background-color:[GrayText] _forced-colors:disabled:indeterminate:border-color:[GrayText] _forced-colors:disabled:opacity:[1] _forced-colors:focus-visible:outline-color:[Highlight] _forced-colors:indeterminate:background-color:[Highlight] _forced-colors:indeterminate:border-color:[Highlight] _height:[1rem] _indeterminate:background-color:primary _indeterminate:border-color:primary _margin-block:a1f2ce5 _position:[relative] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _width:[1rem] checkbox-field" data-slot="box" name="days" type="checkbox" value="tue">
+          <svg aria-hidden="true" data-slot="indicator" viewBox="0 0 16 16">
+            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" data-mark="check"></path>
+            <path d="M4 8h8" data-mark="dash"></path>
+          </svg>
+          <span class="checkbox-label" data-slot="label">
+            "Tuesday"
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="plan" id="plan-label">
+        "Plan"
+      </label>
+      <div class="-color-neutral -size-md -variant-default select" data-native="" data-size="md" data-state="closed">
+        <select data-slot="control" id="plan" name="plan">
+          <option disabled="" hidden="" selected="" value=""></option>
+          <option value="a">
+            "Plan A"
+          </option>
+          <option value="b">
+            "Plan B"
+          </option>
+        </select>
+        <button aria-controls="plan-panel" aria-expanded="false" aria-haspopup="listbox" aria-hidden="true" role="combobox" tabindex="-1" type="button">
+          <span data-placeholder="" data-slot="value"></span>
+        </button>
+        <span aria-hidden="true" data-slot="arrow">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </span>
+        <div data-slot="panel" id="plan-panel" popover="auto" role="listbox">
+          <div role="none">
+            <div aria-selected="false" data-slot="option" id="plan-option-0" role="option">
+              <span aria-hidden="true" data-slot="icon"></span>
+              <span data-slot="option-label">
+                "Plan A"
+              </span>
+              <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </div>
+            <div aria-selected="false" data-slot="option" id="plan-option-1" role="option">
+              <span aria-hidden="true" data-slot="icon"></span>
+              <span data-slot="option-label">
+                "Plan B"
+              </span>
+              <svg aria-hidden="true" data-slot="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="note" id="note-label">
+        "Note"
+      </label>
+      <p data-slot="hint" id="note-hint">
+        "You can skip it"
+      </p>
+      <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+        <input aria-describedby="note-hint" class="input-field" data-slot="control" id="note" name="note" type="text" value="">
+      </div>
+    </div>
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="company" id="company-label">
+        "Company"
+      </label>
+      <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="md">
+        <input class="input-field" data-slot="control" id="company" name="company" type="text" value="Acme">
+      </div>
+    </div>
+    <button class="_active:background:color.gray-200 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:color.white _aria-disabled:active:color:text _aria-disabled:background:color.white _aria-disabled:color:text _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-pressed:background:color.gray-200 _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:aria-disabled:active:background:color.gray-900 _dark:aria-disabled:active:color:white _dark:aria-disabled:background:color.gray-900 _dark:aria-disabled:color:white _dark:aria-expanded:background:color.gray-750 _dark:aria-pressed:background:color.gray-750 _dark:background:color.gray-900 _dark:border-color:gray-450 _dark:color:white _dark:disabled:background:color.gray-900 _dark:disabled:color:white _dark:hover-capable:hover:background:color.gray-800 _dark:hover-capable:hover:color:white _data-loading:cursor:[progress] _disabled:background:color.white _disabled:color:text _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="neutral" data-size="md" data-variant="solid" type="submit">
+      <span data-slot="label">
+        "Send"
+      </span>
+    </button>
+    <button class="_active:background:color.gray-200 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:color.white _aria-disabled:active:color:text _aria-disabled:background:color.white _aria-disabled:color:text _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-pressed:background:color.gray-200 _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:aria-disabled:active:background:color.gray-900 _dark:aria-disabled:active:color:white _dark:aria-disabled:background:color.gray-900 _dark:aria-disabled:color:white _dark:aria-expanded:background:color.gray-750 _dark:aria-pressed:background:color.gray-750 _dark:background:color.gray-900 _dark:border-color:gray-450 _dark:color:white _dark:disabled:background:color.gray-900 _dark:disabled:color:white _dark:hover-capable:hover:background:color.gray-800 _dark:hover-capable:hover:color:white _data-loading:cursor:[progress] _disabled:background:color.white _disabled:color:text _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="neutral" data-size="md" data-variant="solid" type="reset">
+      <span data-slot="label">
+        "Reset"
+      </span>
+    </button>
+    <p data-slot="status" role="status"></p>
+  </form>
+  <button id="toggle" type="button">
+    "Toggle"
+  </button>
+  <button id="full" type="button">
+    "Fill the event"
+  </button>
+  <output id="heard">
+    "0"
+  </output>
+  <output id="sent">
+    "0"
+  </output>
+  <output id="checks"></output>
+  <output id="state">
+    "||Acme"
+  </output>
+</div>

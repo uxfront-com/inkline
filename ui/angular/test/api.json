@@ -97,6 +97,7 @@
       "IFieldGroupBase",
       "IFileUploadBase",
       "IFileUploadBaseIcon",
+      "IFormBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -294,6 +295,8 @@
       "IFieldGroup",
       "IFileUpload",
       "IFileUploadIcon",
+      "IForm",
+      "IFormDefault",
       "IHamburgerMenu",
       "IInput",
       "IInputActions",
@@ -2108,6 +2111,58 @@
         "remove",
         "retry",
         "ufCancel"
+      ],
+      "attributes": true
+    },
+    "IForm": {
+      "selectors": [
+        "uf-i-form"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "size",
+        "status",
+        "style",
+        "summary",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "check"
+      ],
+      "attributes": true
+    },
+    "IFormBase": {
+      "selectors": [
+        "uf-i-form-base"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "status",
+        "style",
+        "summary",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "check"
       ],
       "attributes": true
     },
@@ -4564,6 +4619,11 @@
     "IFileUploadIcon": {
       "selectors": [
         "ng-template[ufIFileUploadIcon]"
+      ]
+    },
+    "IFormDefault": {
+      "selectors": [
+        "ng-template[ufIFormDefault]"
       ]
     },
     "IInputActions": {

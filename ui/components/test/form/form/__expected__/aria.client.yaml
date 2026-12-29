@@ -1,0 +1,34 @@
+- text: Name
+- textbox "Name"
+- text: Email
+- textbox "Email"
+- text: Password
+- textbox "Password"
+- radiogroup "Delivery":
+  - text: Delivery
+  - radio "Post"
+  - text: Post
+  - radio "Pick up"
+  - text: Pick up
+- group "Days":
+  - text: Days
+  - checkbox "Monday"
+  - text: Monday
+  - checkbox "Tuesday"
+  - text: Tuesday
+- text: Plan
+- combobox "Plan"
+- text: Note
+- paragraph: Optional
+- textbox "Note"
+- text: Company
+- textbox "Company": Acme
+- button "Send"
+- button "Reset"
+- status
+- button "Toggle"
+- button "Fill the event"
+- status: "0"
+- status: "0"
+- status
+- status: "||Acme"

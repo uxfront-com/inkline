@@ -55,6 +55,8 @@ export default defineConfig({
 				"ui/components/src/components/chat-message/examples/ChatMessageReply.example.uf.tsx",
 				"ui/components/src/components/stepper/examples/StepperInPlace.example.uf.tsx",
 				"ui/components/test/field/**/*.uf.tsx",
+				"ui/components/src/components/form/examples/**",
+				"ui/components/test/form/**/*.uf.tsx",
 				"ui/components/src/components/slider/examples/SliderForm.example.uf.tsx",
 				"ui/components/test/slider/slider-field/SliderFieldCase.uf.tsx",
 				"ui/components/src/components/tag-group/styled/ITagGroup.uf.tsx",

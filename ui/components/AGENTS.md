@@ -29,6 +29,7 @@ ui/components/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
 │   ├── floating/position.ts # Places an overlay beside its trigger, for every family that has one
+│   ├── reset/reset.ts     # Puts a native control back to its first value when its form resets
 │   ├── options/           # What a list of options shares: the typeahead, the listbox's rows and highlight, and a text field that narrows it
 │   └── components/<name>/
 │       ├── types.ts                          # The family's props types
@@ -243,6 +244,16 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 | `prepareAnnouncer(element)` | Before there's something to say, like on focus, since screen readers miss a region that arrives with its text                                                            |
 | `announce(element, text)`   | When there's something to say                                                                                                                                            |
 | `releaseAnnouncer(element)` | In `onUnmounted`, and for the old element after registering a new one in its place, like the Button's label when it becomes a link. The last to leave removes the region |
+
+**The Form.** The app checks and fills in `errors`, and the Form shows them, so it holds no values and no rules. [`form/layer.ts`](./src/components/form/layer.ts) does what it does in the page, with no framework in it: it holds a second submit, tells which control people have changed and left, and moves focus. Only [`IFormBase`](./src/components/form/headless/IFormBase.uf.tsx) imports it, and it hears from it through events on the `<form>` (`UF2024`). It finds a control by its `name` in `form.elements`, and never by a component's class, so any control that a form sends works, and one that isn't Inkline's too. Three rules hold in it:
+
+- **Its `submit` listener is on the window, in the capture phase,** so a second submit is dropped before any framework hears it, Qwik included.
+- **Focus is on the summary, a named group, and the alert is inside it.** With both on one element, JAWS skipped the errors. The alert goes once people have read it, or each fix would be read out.
+- **It waits for the app's answer in tasks, never a fixed time.** A target can still have to draw what the listener set.
+
+On Solid, a Field draws its control again when its error changes, so focus and what a page doesn't bind are lost, and a reset goes back to what the new control started with. The Form's cases record it with `view.target === "solid"`. Take those branches out once Unframework keeps the control. The controls it has to work with are in [`test/form/form-controls/`](./test/form/form-controls/), so add a new one there.
+
+**A form's reset.** The browser puts a native control back to what the markup said and tells no framework. [`src/reset/reset.ts`](./src/reset/reset.ts) puts it back to the value it was mounted with, and fires `FORM_RESET_EVENT` on it, where the component writes its model. The Input, the Checkbox, the Switch, the Radio and the OTP Input use it, and a new control around one native input should too. A reset that a listener cancels changes nothing. Its tests are in [`test/form/form-reset/`](./test/form/form-reset/).
 
 **The Toaster.** [`toast/toast.ts`](./src/components/toast/toast.ts) holds every toast in the page and the `toast()` function each package exports, outside any component, so a call from anywhere reaches the Toaster in the layout. [`toast/stack.ts`](./src/components/toast/stack.ts) does what a Toaster does in the page, with no framework in it, and moves its stack and the live region into the modal `<dialog>` on top while one is open. Only the stack's `<section>` moves, never the component's root. Types a component uses go in `types.ts`, never `stack.ts`, or Astro's package build fails on the announcer import.
 

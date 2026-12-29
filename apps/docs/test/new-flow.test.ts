@@ -80,8 +80,10 @@ const PARTS = new Set([
 	"toolbar-separator",
 ]);
 const ownItems = items.filter((item) => !PARTS.has(item));
-// An item whose page has another name: the Toaster is added on the Toast's page.
+// An item whose page has another name: the Toaster is added on the Toast's page, and the Form on the
+// Field's until it has its own.
 const PAGE_NAMES: Record<string, string> = {
+	form: "field",
 	toaster: "toast",
 };
 

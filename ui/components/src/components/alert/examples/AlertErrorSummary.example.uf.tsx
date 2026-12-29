@@ -11,8 +11,8 @@ const EMAIL_ERROR = "Enter an email address, like name@example.com";
 
 /**
  * A form after a failed submit, with a summary that links to each field that's wrong. Sending it
- * again with errors moves focus to the summary, which reads it, so it has no `announce`. The alert
- * that says it worked is polite.
+ * again with errors moves focus to the summary, and `announce="assertive"` says what's in it. The
+ * alert that says it worked is polite.
  *
  * @title Error summary
  * @category Components/Feedback/Alert
@@ -50,6 +50,7 @@ export default function AlertErrorSummary() {
 						nameError.value && emailError.value ? "There are 2 problems" : "There's a problem"
 					}
 					headingLevel={3}
+					announce="assertive"
 					role="group"
 					aria-label={
 						nameError.value && emailError.value ? "There are 2 problems" : "There's a problem"

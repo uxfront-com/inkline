@@ -1,0 +1,48 @@
+- group "There's a problem":
+  - alert:
+    - text: "Error:"
+    - heading "There's a problem" [level=2]
+    - list:
+      - listitem: This event is full
+      - listitem:
+        - link "Enter your name":
+          - /url: "#name"
+      - listitem:
+        - link "Pick a delivery":
+          - /url: "#delivery"
+- text: Name
+- textbox "Name" [invalid]
+- paragraph: Enter your name
+- text: Email
+- textbox "Email"
+- text: Password
+- textbox "Password"
+- radiogroup "Delivery" [invalid]:
+  - text: Delivery
+  - paragraph: Pick a delivery
+  - radio "Post"
+  - text: Post
+  - radio "Pick up"
+  - text: Pick up
+- group "Days":
+  - text: Days
+  - checkbox "Monday"
+  - text: Monday
+  - checkbox "Tuesday"
+  - text: Tuesday
+- text: Plan
+- combobox "Plan"
+- text: Note
+- paragraph: You can skip it
+- textbox "Note"
+- text: Company
+- textbox "Company": Acme
+- button "Send"
+- button "Reset"
+- status
+- button "Toggle"
+- button "Fill the event"
+- status: "0"
+- status: "0"
+- status
+- status: "||Acme"

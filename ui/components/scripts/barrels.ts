@@ -58,6 +58,7 @@ export const TYPES = [
 	{ module: "./components/carousel/types", types: ["CarouselLabels", "CarouselSlide"] },
 	{ module: "./components/command-palette/types", types: ["Command", "CommandGroup"] },
 	{ module: "./components/file-upload/types", types: ["FileUploadItem", "FileUploadLabels"] },
+	{ module: "./components/form/types", types: ["FormError"] },
 	{ module: "./components/list/types", types: ["ListItem"] },
 	{
 		module: "./components/navigation-menu/types",
