@@ -1,0 +1,9 @@
+/* What the case's own markup needs around the two recipes. */
+.case-code {
+	overflow-x: auto;
+	white-space: pre;
+}
+.case-column {
+	display: flex;
+	flex-direction: column;
+}

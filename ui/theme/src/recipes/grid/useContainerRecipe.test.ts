@@ -1,0 +1,90 @@
+import { styleframe } from "@styleframe/core";
+import type { Selector } from "@styleframe/core";
+import { useDesignTokensPreset } from "@styleframe/theme";
+
+import { useContainerRecipe } from "./index";
+
+/** Every property that takes a color, but not `auto-fill` or another value that only looks like one. */
+const COLORS = /(^|-)(color|background|fill|stroke)(-|$)|^(border|outline)|shadow$/;
+
+function setup() {
+	const s = styleframe();
+	useDesignTokensPreset(s);
+	const recipe = useContainerRecipe(s);
+	const selectors = s.root.children.filter((child): child is Selector => child.type === "selector");
+	const rules = (query: string) => selectors.filter((rule) => rule.query === query);
+	return {
+		recipe,
+		selectors,
+		declared: (query: string) =>
+			Object.assign({}, ...rules(query).map((rule) => rule.declarations)) as Record<
+				string,
+				unknown
+			>,
+		tokens: (query: string) =>
+			Object.fromEntries(
+				rules(query).flatMap((rule) => rule.variables.map(({ name, value }) => [name, value])),
+			),
+	};
+}
+
+describe("useContainerRecipe", () => {
+	it("has a size, and lg is the default", () => {
+		const { recipe } = setup();
+
+		expect(recipe.name).toBe("layout-container");
+		expect(recipe.variants).toEqual({ size: { prose: {}, md: {}, lg: {}, full: {} } });
+		expect(recipe.defaultVariants).toEqual({ size: "lg" });
+		expect(recipe.compoundVariants?.map(({ className }) => className)).toEqual([
+			"-size-prose",
+			"-size-md",
+			"-size-lg",
+			"-size-full",
+		]);
+	});
+
+	it("sets every token at zero specificity, so one class of yours wins", () => {
+		const { selectors } = setup();
+		const setting = selectors.filter((rule) => rule.variables.length > 0);
+
+		expect(setting.map(({ query }) => query)).toEqual([
+			":where(.layout-container)",
+			":where(.layout-container.-size-prose)",
+			":where(.layout-container.-size-md)",
+			":where(.layout-container.-size-full)",
+		]);
+	});
+
+	it("layout/relative-widths gives each size a width that follows the text or the room", () => {
+		const { tokens } = setup();
+		const width = (query: string) => tokens(query)["layout-container.max-width"];
+
+		expect(width(":where(.layout-container)")).toBe("80rem");
+		expect(width(":where(.layout-container.-size-prose)")).toBe("50ch");
+		expect(width(":where(.layout-container.-size-md)")).toBe("48rem");
+		expect(width(":where(.layout-container.-size-full)")).toBe("100%");
+	});
+
+	it("layout/mirrors-in-rtl sets its sides by start and end", () => {
+		const { declared } = setup();
+		const properties = Object.keys(declared(".layout-container"));
+
+		expect(properties).toEqual(expect.arrayContaining(["marginInline", "paddingInline"]));
+		expect(properties.filter((name) => /left|right/i.test(name))).toEqual([]);
+	});
+
+	it("shrinks a picture at zero specificity, so one with a size of its own keeps it", () => {
+		const { declared } = setup();
+
+		expect(declared(":where(.layout-container img)")).toEqual({ maxWidth: "100%", height: "auto" });
+	});
+
+	it("sets no color", () => {
+		const { selectors } = setup();
+		const kebab = (name: string) => name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+		const properties = selectors.flatMap((rule) => Object.keys(rule.declarations).map(kebab));
+
+		expect(properties.length).toBeGreaterThan(0);
+		expect(properties.filter((name) => COLORS.test(name))).toEqual([]);
+	});
+});

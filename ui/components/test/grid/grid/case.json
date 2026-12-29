@@ -1,0 +1,8 @@
+{
+	"description": "The Container's and the Grid's recipes, on markup of the case's own and in their examples: columns that follow the room, long content, larger text, the order on screen, and lists.",
+	"ssr": {
+		"recipe": { "props": {} },
+		"long": { "props": { "scenario": "long", "columns": "3" } },
+		"nested": { "props": { "scenario": "nested" } }
+	}
+}

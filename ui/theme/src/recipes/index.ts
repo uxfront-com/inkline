@@ -25,6 +25,7 @@ export * from "./empty-state";
 export * from "./field";
 export * from "./field-group";
 export * from "./file-upload";
+export * from "./grid";
 export * from "./hamburger-menu";
 export * from "./input";
 export * from "./input-date";
