@@ -1,6 +1,6 @@
-- searchbox "Search Orders"
 - text: 1 selected
 - button "Archive"
+- searchbox "Search Orders"
 - table "Orders":
   - caption: Orders
   - rowgroup:

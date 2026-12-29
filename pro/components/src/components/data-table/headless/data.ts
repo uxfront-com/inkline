@@ -56,6 +56,31 @@ export function viewOf<Row extends DataTableRow>({
 	};
 }
 
+/** Where people are in the rows: what they searched for, the order, and their page of how many. */
+export interface DataTablePlace {
+	/** The search, as it's compared. */
+	query: string;
+	/** The sorted column and its direction, or nothing. */
+	sort: string;
+	page: number;
+	pages: number;
+}
+
+/** The order as one word, so two can be compared. */
+export function sortText(sort: DataTableSort | undefined): string {
+	return sort ? `${sort.key} ${sort.direction}` : "";
+}
+
+/**
+ * The page to be on after a change. A new search or a new order starts on its first page, unless the
+ * app moves to a page of it at the same time. A page past the last one, like after rows have gone,
+ * becomes the last.
+ */
+export function pageAfter(from: Omit<DataTablePlace, "pages">, to: DataTablePlace): number {
+	const restarted = (to.query !== from.query || to.sort !== from.sort) && to.page === from.page;
+	return restarted ? 1 : Math.min(to.page, to.pages);
+}
+
 /** The ids selected that still have a row, each one time. */
 export function selectedIn(selected: Array<string>, rows: Array<DataTableRow>): Array<string> {
 	const there = new Set(rows.map((row) => row.id));

@@ -2,7 +2,15 @@ import { deepStrictEqual, strictEqual } from "node:assert";
 import { test } from "node:test";
 
 import type { DataTableQuery, DataTableRow, DataTableSort } from "../types.ts";
-import { fill, searchMessage, selectedIn, tableColumns, viewOf } from "./data.ts";
+import {
+	fill,
+	pageAfter,
+	searchMessage,
+	selectedIn,
+	sortText,
+	tableColumns,
+	viewOf,
+} from "./data.ts";
 import type { SearchState } from "./data.ts";
 
 type Row = DataTableRow & Partial<Record<string, unknown>>;
@@ -200,4 +208,32 @@ await test("what people hear: the frame says a search's count only where the Tab
 	// Nothing new to say.
 	strictEqual(said({ query: "a", count: 3 }, { query: "ab", count: 3 }), "");
 	strictEqual(said({}, { count: 51 }), "");
+});
+
+await test("a new search or a new order starts on its first page, unless the page moves with it", () => {
+	const at = (query: string, sort: string, page: number, pages = 9) => ({
+		query,
+		sort,
+		page,
+		pages,
+	});
+	strictEqual(pageAfter(at("", "", 3), at("ada", "", 3)), 1);
+	strictEqual(pageAfter(at("", "", 3), at("", "name ascending", 3)), 1);
+	strictEqual(pageAfter(at("", "name ascending", 3), at("", "name descending", 3)), 1);
+	// The app sets a search, or an order, and a page of it at once, as from an address.
+	strictEqual(pageAfter(at("", "", 3), at("ada", "", 2)), 2);
+	strictEqual(pageAfter(at("", "", 3), at("", "name ascending", 4)), 4);
+	strictEqual(pageAfter(at("", "", 3), at("", "", 4)), 4);
+});
+
+await test("a page past the last one becomes the last", () => {
+	const at = (page: number, pages: number) => ({ query: "", sort: "", page, pages });
+	strictEqual(pageAfter(at(5, 9), at(5, 2)), 2);
+	strictEqual(pageAfter(at(5, 9), at(5, 1)), 1);
+	strictEqual(pageAfter(at(2, 9), at(2, 9)), 2);
+});
+
+await test("says an order as one word, and none as nothing", () => {
+	strictEqual(sortText({ key: "name", direction: "descending" }), "name descending");
+	strictEqual(sortText(undefined), "");
 });

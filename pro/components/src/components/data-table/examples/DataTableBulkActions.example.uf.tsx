@@ -3,24 +3,11 @@ import { ref } from "@uxfront/unframework";
 import "virtual:styleframe.css";
 import IButton from "../../../../../../ui/components/src/components/button/styled/IButton.uf.tsx";
 import IDataTable from "../styled/IDataTable.uf.tsx";
-import type { DataTableColumn } from "../types.ts";
-
-const COLUMNS: Array<DataTableColumn> = [
-	{ key: "customer", label: "Customer" },
-	{ key: "status", label: "Status" },
-	{ key: "total", label: "Total", align: "end" },
-];
-const CUSTOMERS = ["Ada", "Grace", "Alan", "Zoë", "Linus", "Margaret"];
-const ORDERS = Array.from({ length: 24 }, (_, index) => ({
-	id: `order-${index + 1}`,
-	customer: `${CUSTOMERS[index % CUSTOMERS.length]} ${index + 1}`,
-	status: index % 3 === 0 ? "Paid" : "Open",
-	total: ((index + 1) * 37) % 100,
-}));
+import { COLUMNS, ORDERS } from "./orders";
 
 /**
- * Orders people search, sort, page through and select. The rows they select stay selected on other
- * pages and in other searches, and `bulk` holds what they can do with them.
+ * Orders people select for the actions in `bulk`. The rows they select stay selected on other pages
+ * and in other searches. The bar takes the title's place, so the rows stay where they are.
  *
  * @category Components/Data Display/Data Table
  * @requires interactivity
@@ -35,7 +22,7 @@ export default function DataTableBulkActions() {
 
 	return (
 		<IDataTable
-			id="orders"
+			id="orders-bulk"
 			caption="Orders"
 			columns={COLUMNS}
 			rows={ORDERS.filter((order) => !archived.value.includes(order.id))}

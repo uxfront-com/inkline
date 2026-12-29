@@ -1,0 +1,6 @@
+{
+	"description": "The styled data table's layout, with the recipe's stylesheet in the page: the bar of bulk actions over the title, the room the toolbar keeps, and the pages on a phone.",
+	"ssr": {
+		"default": { "props": {} }
+	}
+}

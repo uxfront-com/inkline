@@ -4,7 +4,15 @@ export default {
 	functions: [
 		{
 			module: "headless/data",
-			values: ["fill", "searchText", "selectedIn", "tableColumns", "viewOf"],
+			values: [
+				"fill",
+				"pageAfter",
+				"searchText",
+				"selectedIn",
+				"sortText",
+				"tableColumns",
+				"viewOf",
+			],
 			types: [],
 			// The page a server renders is worked out with them.
 			onServer: true,

@@ -10,7 +10,7 @@ import type {
 	DataTableRow,
 	DataTableSort,
 } from "../types.ts";
-import { fill, searchText, selectedIn, tableColumns, viewOf } from "./data";
+import { fill, pageAfter, searchText, selectedIn, sortText, tableColumns, viewOf } from "./data";
 import IDataTableBulkBase from "./IDataTableBulkBase.uf.tsx";
 import IDataTableRootBase from "./IDataTableRootBase.uf.tsx";
 
@@ -42,6 +42,8 @@ export default function IDataTableBase<Row extends DataTableRow>({
 	emptyLabel = "Nothing to show",
 	loadingLabel = "Loading",
 	loadedLabel = "{count} rows",
+	noMatchLabel = "Nothing matches your search",
+	clearSearchLabel = "Clear search",
 	previousLabel = "Previous",
 	nextLabel = "Next",
 	pageLabel = "Page {page}",
@@ -58,7 +60,7 @@ export default function IDataTableBase<Row extends DataTableRow>({
 		cell?(props: { row: DataTableCellRow<Row>; column: DataTableColumn; value: string }): Element;
 		/** A header's content, in place of its label. In a sortable column, it goes in the button. */
 		header?(props: { column: DataTableColumn }): Element;
-		/** What the table shows with no rows, in place of `emptyLabel`. */
+		/** What the table shows with no rows and no search, in place of `emptyLabel`. */
 		empty?(): Element;
 		/** What it shows after a failure, in place of the message, like the message and "Try again". */
 		errorContent?(props: { message: string }): Element;
@@ -78,21 +80,32 @@ export default function IDataTableBase<Row extends DataTableRow>({
 	);
 	const shown = computed(() => tableColumns(columns, live.value));
 	const chosen = computed(() => selectedIn(selected.value, rows));
-	const place = computed(() => ({ query: searchText(query.value), page: page.value }));
-	let known = { query: searchText(query.value), page: page.value };
+	const searching = computed(() => searchText(query.value) !== "");
+	const place = computed(() => ({
+		query: searchText(query.value),
+		sort: sortText(sort.value),
+		page: page.value,
+		pages: view.value.pages,
+	}));
+	let known = { query: searchText(query.value), sort: sortText(sort.value), page: page.value };
 
 	onMounted(() => {
 		live.value = true;
 	});
-	// A new search starts on its first page, unless the app moves to a page of it at the same time.
+	// Where a search, an order or new rows leave the page people were on.
 	watch(
 		() => place.value,
 		(next) => {
-			const stale = next.query !== known.query && next.page === known.page;
+			const target = pageAfter(known, next);
 			known = next;
-			if (stale && next.page !== 1) page.value = 1;
+			if (target !== next.page) page.value = target;
 		},
 	);
+	// The button that clears the search goes with it, so the search takes its focus.
+	function clearSearch() {
+		query.value = "";
+		document.getElementById(`${id}-search`)?.focus();
+	}
 
 	return (
 		<IDataTableRootBase
@@ -131,7 +144,7 @@ export default function IDataTableBase<Row extends DataTableRow>({
 				selectAllLabel={selectAllLabel}
 				ascendingLabel={ascendingLabel}
 				descendingLabel={descendingLabel}
-				emptyLabel={emptyLabel}
+				emptyLabel={searching.value ? noMatchLabel : emptyLabel}
 				loadingLabel={loadingLabel}
 				loadedLabel={fill(loadedLabel, "count", String(view.value.count))}
 				v-model:sort={sort.value}
@@ -145,7 +158,20 @@ export default function IDataTableBase<Row extends DataTableRow>({
 						</>
 					),
 					header: (scope) => <>{slots.header?.({ column: scope.column }) ?? scope.column.label}</>,
-					empty: () => <>{slots.empty?.() ?? emptyLabel}</>,
+					empty: () => (
+						<>
+							{searching.value ? (
+								<div data-slot="no-match">
+									<span>{noMatchLabel}</span>
+									<button type="button" onClick={clearSearch}>
+										{clearSearchLabel}
+									</button>
+								</div>
+							) : (
+								(slots.empty?.() ?? emptyLabel)
+							)}
+						</>
+					),
 					errorContent: (scope) => (
 						<>{slots.errorContent?.({ message: scope.message }) ?? scope.message}</>
 					),

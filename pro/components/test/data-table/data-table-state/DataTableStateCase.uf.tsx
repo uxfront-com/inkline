@@ -1,7 +1,7 @@
 // A Data Table whose search, sort, page and selection the page holds, in its own words, with the
 // page's own buttons to change them and the rows. `Load` starts loading, `Arrive` brings 53 orders
 // while it loads, and `End` ends it. `Fail` ends in a failure. `Search` sets the search alone, and
-// `Restore` a search and a page of it at once, as from an address. `Remove` drops the selected
+// `Restore` a search and a page of it at once, as from an address. `None` takes every order away. `Remove` drops the selected
 // orders and keeps the selection, as a page that forgets to clear it does. `Move` drops them and
 // puts focus on `Load`, and `Drop` drops them from outside the table.
 
@@ -86,6 +86,14 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 			>
 				Restore
 			</button>
+			<button
+				type="button"
+				onClick={() => {
+					rows.value = [];
+				}}
+			>
+				None
+			</button>
 			<output>
 				{`${query.value}|${sort.value?.key} ${sort.value?.direction}|${page.value}|${selected.value.join(" ")}`}
 			</output>
@@ -103,6 +111,8 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 					selectedLabel="{count} ausgewählt"
 					loadedLabel="{count} Zeilen"
 					loadingLabel="Lädt"
+					noMatchLabel="Keine Treffer"
+					clearSearchLabel="Suche leeren"
 					v-model:query={query.value}
 					v-model:sort={sort.value}
 					v-model:page={page.value}
@@ -138,6 +148,8 @@ export default function DataTableStateCase({ base = false }: { base?: boolean })
 					selectedLabel="{count} ausgewählt"
 					loadedLabel="{count} Zeilen"
 					loadingLabel="Lädt"
+					noMatchLabel="Keine Treffer"
+					clearSearchLabel="Suche leeren"
 					v-model:query={query.value}
 					v-model:sort={sort.value}
 					v-model:page={page.value}

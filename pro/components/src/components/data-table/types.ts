@@ -90,8 +90,15 @@ export interface DataTableBaseProps<Row extends DataTableRow> {
 	ascendingLabel?: string;
 	/** The same, for a sort the other way round. */
 	descendingLabel?: string;
-	/** What the table says with no rows, `"Nothing to show"` by default. The `empty` slot takes its place. */
+	/**
+	 * What the table says with no rows and no search, `"Nothing to show"` by default. The `empty` slot
+	 * takes its place.
+	 */
 	emptyLabel?: string;
+	/** What it says when a search leaves no rows, above the button that clears it. */
+	noMatchLabel?: string;
+	/** The word on that button. `"Clear search"` by default. */
+	clearSearchLabel?: string;
 	/** What it says while the first rows load, and announces whenever some do. `"Loading"` by default. */
 	loadingLabel?: string;
 	/**
@@ -129,5 +136,11 @@ export interface DataTableRootBaseProps {
 	loadedLabel?: string;
 }
 
-/** The styled table's props, which are the base's until it has a look of its own. */
+/**
+ * The props of the look's recipe, as Styleframe declares them for `dataTableRecipe`. They're written
+ * here, since a project's `recipes.ts` belongs to the free components, and
+ * `styled/IDataTable.styleframe.test.ts` fails when the two differ.
+ */
+export type DataTableRecipeProps = { size?: "sm" | "md" | "lg" };
+
 export type DataTableProps<Row extends DataTableRow> = DataTableBaseProps<Row>;
