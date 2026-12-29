@@ -36,17 +36,19 @@ Lines with a `-` are yours, and lines with a `+` are the package's. The command 
 
 ## Inkline Pro
 
-Some components, like the Table, are part of Inkline Pro and need a license key. Put your key in the `INKLINE_PRO_KEY` environment variable, then add one like any other:
+Inkline Pro is a paid set of components built on the free ones, like the Data Table. Copying one needs a license key. Put your key in the `INKLINE_PRO_KEY` environment variable, then add one like any other:
 
 ```bash
-npx inkline add table
+npx inkline add data-table
 ```
 
 The command never prints your key or writes it to a file. It asks `pro.inkline.io` only for a component your Inkline package doesn't have, and sends the key nowhere else.
 
-A Pro component's behavior is in `@inkline-pro/<framework>`, and your package manager needs the key to install it. When your project lacks that package, the command prints the lines for npm, pnpm, Yarn or Bun, above the one that installs it. They hold `${INKLINE_PRO_KEY}` in place of your key, so the config file is safe to commit.
+A Pro component's behavior is in `@inkline-pro/<framework>`, a package on npm that installs without a key. When your project lacks it, the command prints the line that installs it, as for any other package.
 
-`inkline diff table` compares your copy with the current Pro component, so it needs the key too.
+With that package installed, `inkline add` copies the files of the same version. Without it, you get the newest version your key covers. A key covers every version that's out by the end of its year of updates, and it keeps working for those after the year ends. When your installed version came out later, the command copies nothing and prints the line that installs the newest version your key covers.
+
+`inkline diff data-table` compares your copy with the same files, so it needs the key too.
 
 ## Files you already have
 

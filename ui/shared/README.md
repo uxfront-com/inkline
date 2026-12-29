@@ -6,4 +6,4 @@ Every `@inkline/<framework>` package depends on it, so your package manager inst
 
 If your project ends up with two versions of it, they still share the same live region and the same dialogs.
 
-`@inkline/shared/config/*` holds the build settings of Inkline's own repositories. They can change in any version, so don't build your project on them.
+`@inkline/shared/config/*` holds the build settings of Inkline's own packages. They can change in any version, so don't build your project on them.

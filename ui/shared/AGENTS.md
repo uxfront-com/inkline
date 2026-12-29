@@ -17,13 +17,13 @@ A project can have two sets of components in a page, Inkline's and Inkline Pro's
 - **A minor version may add a field and never changes one.** An older copy may have created the object, so read a new field as possibly missing. A change to a field takes a new key and a major version.
 - **A new helper goes here when it holds state and both Inkline and Inkline Pro use it.** One without state stays in `ui/components`, and each package bundles its own copy.
 - **The main entry imports no package.** An app loads it and never needs the tools `config/` does.
-- **A tool `config/` imports goes in `peerDependenciesMeta` alone, as optional, never in `peerDependencies`.** pnpm reads the entry as an optional peer, so the settings load the versions of the repository that uses them. npm ignores it. Listed in `peerDependencies`, the 15 tools took an app's npm install from 1 second to 19, since npm reads the metadata of each one.
+- **A tool `config/` imports goes in `peerDependenciesMeta` alone, as optional, never in `peerDependencies`.** pnpm reads the entry as an optional peer, so the settings load the versions of the package that uses them. npm ignores it. Listed in `peerDependencies`, the 15 tools took an app's npm install from 1 second to 19, since npm reads the metadata of each one.
 
 The components import both modules through a `.ts` file of their own, [`announcer.ts`](../components/src/announcer/announcer.ts) and [`dialog/modal.ts`](../components/src/components/dialog/modal.ts), since Unframework refuses a package's values in a `.uf.tsx` (`UF1002`).
 
 ## The build settings
 
-`@inkline/shared/config/*` is for Inkline's own repositories, and **it can change in any version**, a patch included. Don't build your own project on it.
+`@inkline/shared/config/*` is for Inkline's own packages, Inkline Pro's included, and **it can change in any version**, a patch included. Don't build your own project on it.
 
 Each Vite, tsdown and Unframework file exports a function that takes the folder of the package it builds:
 
