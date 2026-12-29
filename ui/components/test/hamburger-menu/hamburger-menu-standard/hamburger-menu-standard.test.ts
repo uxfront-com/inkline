@@ -32,7 +32,18 @@ afterAll(() => sheet?.remove());
 
 const emulate = (name: string, value: string) =>
 	cdp().send("Emulation.setEmulatedMedia", { features: [{ name, value }] });
+
+/** The harness stops every transition on the page, which would hide whether the recipe does. */
+const withMotionReset = (on: boolean) => {
+	const resets = Array.from(document.styleSheets).filter((sheet) =>
+		Array.from(sheet.cssRules).some((rule) => rule.cssText.includes("caret-color: transparent")),
+	);
+	expect(resets).toHaveLength(1);
+	resets[0]!.disabled = !on;
+};
+
 afterEach(async () => {
+	withMotionReset(true);
 	await cdp().send("Emulation.setEmulatedMedia", { features: [] });
 	await cdp().send("Emulation.setTouchEmulationEnabled", { enabled: false });
 	document.documentElement.style.removeProperty("font-size");
@@ -339,8 +350,13 @@ describeTargets("hamburger-menu/hamburger-menu-standard", () => {
 		"hamburger-menu/reduced-motion: every shape changes with no transition",
 		interactive,
 		async () => {
-			await emulate("prefers-reduced-motion", "reduce");
 			const view = await mount(HamburgerMenuStandardCase, { props: { scenario: "shapes" } });
+			withMotionReset(false);
+			await emulate("prefers-reduced-motion", "no-preference");
+			for (const one of buttons()) {
+				expect(getComputedStyle(barsOf(one), "::before").transitionProperty).not.toBe("none");
+			}
+			await emulate("prefers-reduced-motion", "reduce");
 			const still = () => {
 				for (const one of buttons()) {
 					for (const part of BARS) {
