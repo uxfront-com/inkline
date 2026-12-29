@@ -186,7 +186,8 @@ describeTargets("navbar/navbar", () => {
 		text.selectNodeContents(find("a[href]", part("actions")));
 		const middle = ({ top, height }: DOMRect) => top + height / 2;
 		const box = middle(part("actions").getBoundingClientRect());
-		expect(Math.abs(middle(text.getBoundingClientRect()) - box)).toBeLessThanOrEqual(0.5);
+		// Each system rounds the font's own box its own way, by less than a pixel.
+		expect(Math.abs(middle(text.getBoundingClientRect()) - box)).toBeLessThanOrEqual(1);
 		await view.unmount();
 	});
 
