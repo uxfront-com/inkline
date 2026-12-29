@@ -68,6 +68,7 @@
 		"vite-plugin-solid": "catalog:",
 		"vitest": "catalog:unframework",
 		"vue": "catalog:",
+		"wrangler": "catalog:",
 		"yaml": "catalog:"
 	}
 }

@@ -98,6 +98,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                         |
 | `README.md`                                                         | README            |                                                                       |
 | `ui/theme/README.md`                                                | README            |                                                                       |
+| `pro/endpoint/README.md`                                            | README            |                                                                       |
 
 The structure check also reads this table, for the names only Inkline's headings capitalize:
 
@@ -379,6 +380,9 @@ The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `ni
 On Cloudflare, set the `inkline` Worker's build command to `pnpm run generate`. [`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). Workers Builds sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
 
 - It writes `dist/` with a `_headers` file built from `routeRules`, so the security headers and the `/_nuxt/**` cache carry over.
+
+`wrangler` is a dev dependency here, from the `catalog:`. Workers Builds deploys with `npx wrangler`, which takes the workspace's own once any package there installs one, so without the dependency it finds no command.
+
 - A `nitro:init` hook drops the `/* /404.html 404` line it writes to `_redirects`, since Workers rejects 404 as a redirect status and fails the deploy.
 - Keep `NITRO_PRESET` off the `inkline` Worker. `nuxt generate` passes it as an override that wins over `nitro.preset`, and Vercel relies on exactly that.
 - The pin applies only under `WORKERS_CI`, so the local and CI `generate` keep writing `.output/public`, which `test:build` reads.

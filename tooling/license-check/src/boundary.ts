@@ -20,8 +20,8 @@ const START = String.raw`(?:[a-z]+:)?(?:@inkline-pro|\.\.?\/)`;
  * quotes, since an apostrophe earlier on the line would pair up wrongly.
  */
 const QUOTED = new RegExp("([\"'`])(" + START + "[^\"'`\\n]*)", "g");
-/** One in a stylesheet's `url()`, which needs no quotes. */
-const ADDRESS = new RegExp(String.raw`\b(url\(\s*)(` + START + String.raw`[^)\s]*)`, "g");
+/** One in a stylesheet's `url()`, which needs no quotes and reads the same in capitals. */
+const ADDRESS = new RegExp(String.raw`\b(url\(\s*)(` + START + String.raw`[^)\s]*)`, "gi");
 /** A module that's loaded, in the forms JavaScript has, with a template string's quotes too. */
 const LOADED = /(?:\bfrom|\bimport|\bimport\s*\(|\brequire\s*\()\s*(["'`])([^"'`\n]+)\1/g;
 /** What a dependency's range can have before a package's name or a path. */

@@ -127,9 +127,16 @@ export default defineConfig({
 		},
 		{
 			// Command-line scripts: what they print to the console is their output.
-			files: ["apps/docs/scripts/**"],
+			files: ["apps/docs/scripts/**", "pro/endpoint/scripts/**"],
 			rules: {
 				"no-console": "off",
+			},
+		},
+		{
+			// The Worker's log is its console. It writes one line when Polar or the bucket fails.
+			files: ["pro/endpoint/src/routes.ts"],
+			rules: {
+				"no-console": ["error", { allow: ["error"] }],
 			},
 		},
 		{

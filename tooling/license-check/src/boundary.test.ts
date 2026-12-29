@@ -95,6 +95,13 @@ describe("freeProblems", () => {
 			1,
 		],
 		[
+			"an address in capitals",
+			"ui/react/src/a.css",
+			"a {\n\tbackground: URL(../../../pro/a.svg);\n}",
+			2,
+		],
+		["an import's address in mixed case", "ui/react/src/a.css", "@import Url(@inkline-pro/a);", 1],
+		[
 			"an address with no quotes after a space",
 			"apps/docs/app/A.vue",
 			"<style>a { background: url( ../../../pro/a.svg ); }</style>",
@@ -128,7 +135,7 @@ describe("freeProblems", () => {
 		write("ui/react/src/a.ts", "await import(`./${name}.ts`); await import(`../b.ts`);");
 		write(
 			"ui/react/src/a.css",
-			"a { background: url(../a.svg); } b { background: url(pro/a.svg); }",
+			"a { background: url(../a.svg); } b { background: url(pro/a.svg); } c { background: URL(../b.svg); }",
 		);
 		expect(freeProblems(root)).toEqual([]);
 	});
