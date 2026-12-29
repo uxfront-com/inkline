@@ -1,4 +1,5 @@
-// A Toolbar in a Tabs panel and one in an Accordion item. The app turns Delete off while they're closed.
+// A Toolbar in each Tabs panel, or in an Accordion item. The app turns Delete off while the first one
+// is closed.
 import { ref } from "@uxfront/unframework";
 
 import IAccordion from "../../../src/components/accordion/styled/IAccordion.uf.tsx";
@@ -24,16 +25,13 @@ export default function ToolbarClosedPanelCase({ scenario = "tabs" }: ToolbarClo
 			{scenario === "tabs" ? (
 				<ITabs id="closed" label="Views" tabs={tabs} v-model:value={tab.value}>
 					{{
-						panel: (scope: { tab: { value: string } }) =>
-							scope.tab.value === "edit" ? (
-								<IToolbar label="Message">
-									<IButton label="Move" />
-									<IButton label="Delete" disabled={isOff.value} />
-									<IButton label="Copy" />
-								</IToolbar>
-							) : (
-								<p>Preview</p>
-							),
+						panel: () => (
+							<IToolbar label="Message">
+								<IButton label="Move" />
+								<IButton label="Delete" disabled={isOff.value} />
+								<IButton label="Copy" />
+							</IToolbar>
+						),
 					}}
 				</ITabs>
 			) : (
