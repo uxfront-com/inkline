@@ -23,7 +23,7 @@ export default function AlertBaseCase({
 		| "slot"
 		| "later"
 		| "empty";
-	kind?: "polite" | "assertive" | "quiet" | "two" | "rich" | "translated";
+	kind?: "polite" | "assertive" | "quiet" | "two" | "rich" | "folded" | "translated";
 }) {
 	const emit = defineEmits<{ close: []; focus: [] }>();
 	const shown = ref(false);
@@ -154,6 +154,19 @@ export default function AlertBaseCase({
 					announce="polite"
 					typeLabels={{ error: "خطأ" }}
 				/>
+			) : null}
+			{scenario === "later" && shown.value && kind === "folded" ? (
+				<IAlertBase type="error" heading="Import failed" announce="polite">
+					<details>
+						<summary>What happened</summary>
+						Line 12
+						<p>The file has no header.</p>
+					</details>
+					<details open>
+						<summary>What to do</summary>
+						<p>Add one.</p>
+					</details>
+				</IAlertBase>
 			) : null}
 			{scenario === "later" && shown.value && kind === "rich" ? (
 				<IAlertBase type="error" heading="Couldn't import 2 files" announce="polite">
