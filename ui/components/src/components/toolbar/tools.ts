@@ -14,10 +14,13 @@ const LAYER = '[popover], dialog, [role="menu"], [role="listbox"], [role="dialog
 const OPEN =
 	'[aria-expanded="true"]:is([role="combobox"], [aria-haspopup="menu"], [aria-haspopup="listbox"])';
 
-function inLayer(root: HTMLElement, element: Element) {
-	const layer = element.closest(LAYER);
-	return layer !== null && layer !== root && root.contains(layer);
+/** Whether the element or something around it matches, up to the toolbar and without it. */
+function isInside(root: HTMLElement, element: Element, selector: string) {
+	const match = element.closest(selector);
+	return match !== null && match !== root && root.contains(match);
 }
+
+const inLayer = (root: HTMLElement, element: Element) => isInside(root, element, LAYER);
 
 const isRadio = (element: Element | undefined): element is HTMLInputElement =>
 	element?.matches('input[type="radio"]') ?? false;
@@ -31,6 +34,22 @@ const inGroup = (radio: HTMLInputElement, other: Element) =>
 // its focus away all the same.
 const isVisible = (element: HTMLElement) =>
 	!element.closest("[hidden]") && element.checkVisibility({ visibilityProperty: true });
+
+// While the bar itself isn't drawn, like in a closed panel, no tool is visible. What hides a tool in
+// the bar still counts, and what hides the bar doesn't. `visibility` is inherited, so a tool says
+// something of its own only when it differs from the bar.
+function isHiddenByItself(root: HTMLElement, element: HTMLElement) {
+	if (isInside(root, element, "[hidden]")) {
+		return true;
+	}
+	for (let one: HTMLElement | null = element; one && one !== root; one = one.parentElement) {
+		if (getComputedStyle(one).display === "none") {
+			return true;
+		}
+	}
+	const { visibility } = getComputedStyle(element);
+	return visibility !== "visible" && visibility !== getComputedStyle(root).visibility;
+}
 
 // An open native <select> keeps focus too. Browsers without `:open` don't say.
 const hasOpenList = (tool: HTMLElement) =>
@@ -78,8 +97,11 @@ export function connectToolbar(root: HTMLElement): void {
 		own.has(element) ? own.get(element) : element.getAttribute("tabindex");
 
 	function isTool(element: HTMLElement) {
+		// Around the bar, these turn all of it off for a while, and it keeps its tools.
 		if (
-			element.matches(':disabled, [aria-hidden="true"], [aria-hidden="true"] *, [inert], [inert] *')
+			element.matches(":disabled") ||
+			isInside(root, element, '[aria-hidden="true"]') ||
+			isInside(root, element, "[inert]")
 		) {
 			return false;
 		}
@@ -89,7 +111,7 @@ export function connectToolbar(root: HTMLElement): void {
 		return (
 			tabindex !== "-1" &&
 			(tabindex === "0" || !element.matches("a:not([href])")) &&
-			isVisible(element)
+			(isVisible(root) ? isVisible(element) : !isHiddenByItself(root, element))
 		);
 	}
 
@@ -184,13 +206,6 @@ export function connectToolbar(root: HTMLElement): void {
 			}
 		}
 
-		// A bar that's hidden as a whole, like in a closed tab panel, keeps what it knows, so people come
-		// back to the last tool they used once it shows again.
-		if (!isVisible(root)) {
-			focused = undefined;
-			return;
-		}
-
 		const before = tools;
 		tools = candidates.filter(isTool);
 		if (!current || !tools.includes(current)) {
@@ -198,7 +213,9 @@ export function connectToolbar(root: HTMLElement): void {
 		}
 
 		const lost = focused && !tools.includes(focused) ? focused : undefined;
-		if (lost) {
+		// A tool can also lose focus because the whole bar went out of sight. It's still a tool then, so
+		// people come back to it once the bar shows again.
+		if (lost || (focused && !isVisible(focused))) {
 			focused = undefined;
 		}
 		writeTabindexes();

@@ -10,7 +10,11 @@ import type { View } from "@unframework.dev/testing";
 import { expect } from "vitest";
 import { page } from "vitest/browser";
 
-import { connectToolbar, disconnectToolbar } from "../../../src/components/toolbar/tools";
+import {
+	connectToolbar,
+	disconnectToolbar,
+	unsupported,
+} from "../../../src/components/toolbar/tools";
 import {
 	act,
 	at,
@@ -35,6 +39,37 @@ const named = (view: View, name: string) =>
 	)!;
 const warnings = (text: string) =>
 	capturedConsole().filter(({ message }) => message.includes(text));
+
+/** Adds plain HTML tools at the end of the bar. */
+const add = (view: View, html: string) => barOf(view).insertAdjacentHTML("beforeend", html);
+const radio = (name: string, attributes: string) =>
+	`<input type="radio" aria-label="${name}" ${attributes}>`;
+/** The ways a page closes the panel around a bar. Only some of them change a tool's size. */
+const CLOSINGS: Record<string, (panel: HTMLElement, isClosed: boolean) => void> = {
+	hidden: (panel, isClosed) => {
+		panel.hidden = isClosed;
+	},
+	"display: none": (panel, isClosed) => {
+		panel.style.display = isClosed ? "none" : "";
+	},
+	"visibility: hidden": (panel, isClosed) => {
+		panel.style.visibility = isClosed ? "hidden" : "";
+	},
+	"content-visibility: hidden": (panel, isClosed) => {
+		panel.style.contentVisibility = isClosed ? "hidden" : "";
+	},
+	inert: (panel, isClosed) => {
+		panel.inert = isClosed;
+	},
+	"aria-hidden": (panel, isClosed) => {
+		panel.ariaHidden = isClosed ? "true" : null;
+	},
+};
+/** Long enough for the toolbar to take in a change of size. */
+const settled = () =>
+	new Promise<void>((resolve) => {
+		requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve)));
+	});
 
 describeTargets("toolbar/toolbar-base", () => {
 	it("renders the same on every target once its keys work", interactive, async () => {
@@ -285,6 +320,206 @@ describeTargets("toolbar/toolbar-base", () => {
 			expect(at()).toBe("Cut");
 		},
 	);
+
+	for (const [way, close] of Object.entries(CLOSINGS)) {
+		it(
+			`toolbar/one-tab-stop: Tab reaches a bar whose tools changed while its panel was closed with ${way}`,
+			interactive,
+			async () => {
+				const view = await mountScenario(ToolbarBaseCase, "default");
+				await ready(view);
+				const panel = view.container.querySelector<HTMLElement>('[data-test="panel"]')!;
+				const copy = named(view, "Copy") as HTMLButtonElement;
+				const turnsOff: Array<(isOff: boolean) => void> = [
+					(isOff) => {
+						copy.disabled = isOff;
+					},
+					(isOff) => {
+						copy.hidden = isOff;
+					},
+					(isOff) => {
+						copy.style.display = isOff ? "none" : "";
+					},
+				];
+				for (const turnOff of turnsOff) {
+					focusOn(view, "before");
+					await press("Tab");
+					expect(await press("End")).toBe("Copy");
+					focusOn(view, "after");
+					close(panel, true);
+					await settled();
+					turnOff(true);
+					await settled();
+					close(panel, false);
+					await settled();
+					expect(await tabBack()).toBe("Print");
+					expect(await press("Tab")).toBe("After");
+					// Back on, it's a tool again, and the last one used while nothing happens to it.
+					turnOff(false);
+					await settled();
+					await tabBack();
+					expect(await press("End")).toBe("Copy");
+					focusOn(view, "before");
+					close(panel, true);
+					await settled();
+					close(panel, false);
+					await settled();
+					expect(await press("Tab")).toBe("Copy");
+				}
+			},
+		);
+	}
+
+	it(
+		"toolbar/one-tab-stop: a tool that `visibility` hides in a closed panel isn't the stop",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			hide(view, "panel");
+			await settled();
+			named(view, "Cut").style.visibility = "hidden";
+			// An attribute the toolbar watches, since a style alone changes no size here.
+			named(view, "Copy").hidden = true;
+			await settled();
+			hide(view, "panel", false);
+			focusOn(view, "before");
+			expect(await press("Tab")).toBe("Help");
+		},
+	);
+
+	it("toolbar/arrow-keys: works with `display: contents` on the bar", interactive, async () => {
+		const view = await mountScenario(ToolbarBaseCase, "default");
+		await ready(view);
+		barOf(view).style.display = "contents";
+		focusOn(view, "before");
+		expect(await press("Tab")).toBe("Cut");
+		expect(await pressEach("ArrowRight", 2)).toEqual(["Help", "Print"]);
+		expect(await press("Tab")).toBe("After");
+		expect(await tabBack()).toBe("Print");
+	});
+
+	it(
+		"toolbar/arrow-keys: passes by a tool that's inert or hidden from screen readers",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(
+				view,
+				'<button aria-hidden="true">A</button><span aria-hidden="true"><button>B</button></span>' +
+					"<button inert>C</button><span inert><button>D</button></span><button>Last</button>",
+			);
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Last");
+			expect(await press("ArrowLeft")).toBe("Copy");
+			expect(await press("ArrowRight")).toBe("Last");
+		},
+	);
+
+	it(
+		"toolbar/arrow-keys: the other two arrows stay in a radio's own group",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(
+				view,
+				radio("One", 'name="size" form="first"') +
+					radio("Elsewhere", 'name="size" form="second"') +
+					radio("Two", 'name="size" form="first"') +
+					radio("Alone", "") +
+					radio("Alone too", ""),
+			);
+			view.container.insertAdjacentHTML(
+				"beforeend",
+				'<form id="first"></form><form id="second"></form>',
+			);
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			await press("End");
+			expect(at()).toBe("Alone too");
+			expect(await press("ArrowDown")).toBe("Alone too");
+			expect(await pressEach("ArrowLeft", 4)).toEqual(["Alone", "Two", "Elsewhere", "One"]);
+			expect(await pressEach("ArrowDown", 2)).toEqual(["Two", "One"]);
+			expect(await press("ArrowUp")).toBe("Two");
+		},
+	);
+
+	it(
+		"toolbar/return-focus: comes back to the radio that's on after focus went to nothing",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			add(view, radio("On", 'name="align" checked') + radio("Off", 'name="align"'));
+			await settled();
+			focusOn(view, "before");
+			await press("Tab");
+			expect(await press("End")).toBe("Off");
+			(document.activeElement as HTMLElement).blur();
+			await settled();
+			focusOn(view, "before");
+			expect(await press("Tab")).toBe("On");
+			expect(await press("Tab")).toBe("After");
+		},
+	);
+
+	it(
+		"toolbar/tools-keep-their-keys: a key with Control, Alt or Command isn't the toolbar's",
+		interactive,
+		async () => {
+			const view = await mountScenario(ToolbarBaseCase, "default");
+			await ready(view);
+			focusOn(view, "before");
+			await press("Tab");
+			for (const modifier of ["ctrlKey", "altKey", "metaKey"]) {
+				const init = { key: "ArrowRight", code: "ArrowRight", bubbles: true, cancelable: true };
+				const event = new KeyboardEvent("keydown", { ...init, [modifier]: true });
+				named(view, "Cut").dispatchEvent(event);
+				expect(event.defaultPrevented, modifier).toBe(false);
+				expect(at(), modifier).toBe("Cut");
+			}
+		},
+	);
+
+	it("toolbar/dev-warnings: knows which controls don't belong in it", () => {
+		const root = document.createElement("div");
+		const count = (html: string) => {
+			root.innerHTML = html;
+			return unsupported(root).length;
+		};
+		for (const html of [
+			"<textarea></textarea>",
+			"<p contenteditable></p>",
+			'<p contenteditable="plaintext-only"></p>',
+			'<p role="slider"></p>',
+			'<p role="spinbutton"></p>',
+			"<input>",
+			'<input type="text">',
+			'<input type="range">',
+		]) {
+			expect(count(html), html).toBe(1);
+		}
+		for (const html of [
+			"<button></button><a href='#'></a><select></select>",
+			'<p contenteditable="false"></p>',
+			...["radio", "checkbox", "button", "submit", "reset", "hidden"].map(
+				(type) => `<input type="${type}">`,
+			),
+			// What a tool opens can hold anything.
+			"<div popover><input></div>",
+			"<dialog><input></dialog>",
+			'<div role="menu"><input></div>',
+			'<div role="listbox"><input></div>',
+			'<div role="dialog"><input></div>',
+		]) {
+			expect(count(html), html).toBe(0);
+		}
+	});
 
 	it("toolbar/dev-warnings: warns when it has no name", interactive, async () => {
 		allowConsole(/has no name/, "the case gives it none");
