@@ -98,6 +98,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                         |
 | `README.md`                                                         | README            |                                                                       |
 | `ui/theme/README.md`                                                | README            |                                                                       |
+| `pro/endpoint/README.md`                                            | README            |                                                                       |
 
 The structure check also reads this table, for the names only Inkline's headings capitalize:
 

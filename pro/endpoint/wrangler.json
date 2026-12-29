@@ -1,0 +1,13 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "inkline-pro-endpoint",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "pro.inkline.io", "custom_domain": true }],
+	"r2_buckets": [{ "binding": "FILES", "bucket_name": "inkline-pro" }],
+	"vars": { "POLAR_URL": "https://api.polar.sh" },
+	"secrets": { "required": ["POLAR_TOKEN", "POLAR_ORGANIZATION_ID", "POLAR_BENEFIT_IDS"] },
+	"observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

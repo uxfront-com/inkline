@@ -8,6 +8,7 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 
 - [`components/`](./components/) (`@inkline-pro/components`, private) has the sources, laid out as in [`ui/components`](../ui/components/AGENTS.md), whose rules hold here too. Its build runs the scripts of `ui/components` on this folder.
 - `<framework>/` (`@inkline-pro/<framework>`) is one package per framework, built as its `ui/<framework>` is, with the same settings from [`ui/shared/config/`](../ui/shared/AGENTS.md). Each exports `.` and `./package.json` only.
+- [`endpoint/`](./endpoint/README.md) (`@inkline-pro/endpoint`, private) is the Worker at `pro.inkline.io`. It serves the items that `components/` builds to a license key, and asks Polar whether the key is good. Its README has the routes, each answer and the steps to deploy and to upload a release.
 
 `dist/`, `dist-registry/`, `.registry/` and `.styleframe/` are generated, so never edit them.
 
@@ -27,6 +28,16 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 - **One voice.** The free Table says when rows come, go, load or fail. The frame, `IDataTableRootBase`, says only what a search left, so nobody hears it twice.
 - **Don't read the selection in the table's own template.** Give it to `IDataTableBulkBase`. On Qwik, a slot called beside the table redraws all of it on each press, and some rows' boxes keep their old state.
 
+## The endpoint
+
+Its logic takes what it reads as arguments, so each file has tests with no Worker in them. [`src/releases.ts`](./endpoint/src/releases.ts) picks the version a key gets, [`src/polar-keys.ts`](./endpoint/src/polar-keys.ts) asks Polar, [`src/cached-keys.ts`](./endpoint/src/cached-keys.ts) keeps a good answer for one hour, and [`src/routes.ts`](./endpoint/src/routes.ts) has the route and every refusal.
+
+- **Never deploy it, and never upload to the live bucket.** Both are the maintainer's, with the steps in its README.
+- **No test calls Polar, and no real id goes in the repository.** [`scripts/local.ts`](./endpoint/scripts/local.ts) starts the Worker on Cloudflare's local runtime with a stand-in for Polar. `tooling/registry-check` can start the same one.
+- **Never log the key or the address,** and keep only the key's SHA-256. A test looks for every key it sent in the log, the cache and the bucket.
+- **A refusal's fields are a contract with `inkline`.** A 403 carries `updatesUntil`, like `2027-12-29`, and `newest`. A 409 carries `newest`. [`tooling/cli/src/pro.ts`](../tooling/cli/src/pro.ts) reads them by those names, and takes nothing else from the body.
+- **An uploaded version never changes.** A key keeps the versions of its year for good, so `release:upload` stops on a file that differs.
+
 ## Commands
 
 ```bash
@@ -35,4 +46,6 @@ pnpm --filter @inkline-pro/components test:recipes   # the item build and data.t
 pnpm --filter @inkline-pro/components test:targets   # every case on every target
 pnpm --filter @inkline-pro/components visual         # every example on every target
 pnpm --filter @inkline-pro/components dev            # the preview, which never exits
+pnpm --filter @inkline-pro/endpoint test             # the endpoint: its logic, then the Worker on Cloudflare's local runtime
+pnpm --filter @inkline-pro/endpoint release:upload   # the built items, to the local bucket
 ```
