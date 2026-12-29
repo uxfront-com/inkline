@@ -270,8 +270,9 @@ describeTargets("list/list", () => {
 			const view = await mountScenario(ListCase, scenario);
 			for (const [index, row] of rows(view).entries()) {
 				const own = all(view, control)[index]!;
-				expect(onTop(row, 0.01, 0.05)).toBe(own);
-				expect(onTop(row, scenario === "router" ? 0.99 : 0.5, 0.95)).toBe(own);
+				// Past the row's round corners, which aren't part of it, however narrow the font makes the row.
+				expect(onTop(row, 0.1, 0.05)).toBe(own);
+				expect(onTop(row, scenario === "router" ? 0.9 : 0.5, 0.95)).toBe(own);
 			}
 			expect(all(view, '[data-slot="link"]')).toEqual([]);
 			await view.unmount();
