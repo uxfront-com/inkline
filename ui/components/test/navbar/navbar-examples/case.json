@@ -1,0 +1,4 @@
+{
+	"description": "The Navbar's examples on a phone, by keyboard and by touch.",
+	"main": "../../../src/components/navbar/examples/NavbarColors.example.uf.tsx"
+}

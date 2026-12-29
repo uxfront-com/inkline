@@ -1,0 +1,13 @@
+/* How the playground's line of text looks, which its tools change. */
+.toolbar-playground-text[data-marks~="bold"] {
+	font-weight: 700;
+}
+.toolbar-playground-text[data-marks~="italic"] {
+	font-style: italic;
+}
+.toolbar-playground-text[data-alignment="center"] {
+	text-align: center;
+}
+.toolbar-playground-text[data-alignment="right"] {
+	text-align: right;
+}

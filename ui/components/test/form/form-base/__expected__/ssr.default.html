@@ -1,0 +1,36 @@
+<div>
+  <form action="/invite" aria-label="Invitation" class="mine" data-testid="invite" id="form" novalidate="">
+    <input aria-label="Email" id="email" name="email" required="" type="email">
+    <fieldset id="size-group">
+      <legend>
+        "Size"
+      </legend>
+      <label>
+        <input name="size" type="radio" value="s">
+        " Small"
+      </label>
+      <label>
+        <input name="size" type="radio" value="l">
+        " Large"
+      </label>
+    </fieldset>
+    <input aria-label="Red" name="color" type="checkbox" value="red">
+    <input name="event" type="hidden" value="42">
+    <button id="send" name="how" type="submit" value="now">
+      "Send"
+    </button>
+    <button id="reset" type="reset">
+      "Reset"
+    </button>
+    <p data-slot="status" role="status"></p>
+  </form>
+  <button id="replace" type="button">
+    "Replace"
+  </button>
+  <output id="submits">
+    "0"
+  </output>
+  <output id="count">
+    "0"
+  </output>
+</div>

@@ -97,6 +97,7 @@
       "IFieldGroupBase",
       "IFileUploadBase",
       "IFileUploadBaseIcon",
+      "IFormBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -112,6 +113,12 @@
       "IListBaseLabelContent",
       "IListBaseMedia",
       "IListBaseMeta",
+      "INavbarBase",
+      "INavbarBaseActions",
+      "INavbarBaseBrand",
+      "INavbarBaseDefault",
+      "INavbarBaseSearch",
+      "INavbarBaseToggle",
       "INavigationMenuBase",
       "INavigationMenuBaseItem",
       "INavigationMenuBaseToggle",
@@ -191,6 +198,8 @@
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
+      "IToolbarBase",
+      "IToolbarSeparatorBase",
       "ITooltipBase",
       "ITooltipBasePointer",
       "ITreeViewBase",
@@ -286,6 +295,8 @@
       "IFieldGroup",
       "IFileUpload",
       "IFileUploadIcon",
+      "IForm",
+      "IFormDefault",
       "IHamburgerMenu",
       "IInput",
       "IInputActions",
@@ -300,6 +311,12 @@
       "IListLabelContent",
       "IListMedia",
       "IListMeta",
+      "INavbar",
+      "INavbarActions",
+      "INavbarBrand",
+      "INavbarDefault",
+      "INavbarSearch",
+      "INavbarToggle",
       "INavigationMenu",
       "INavigationMenuItem",
       "INumberInput",
@@ -357,6 +374,9 @@
       "IToaster",
       "IToggleGroup",
       "IToggleGroupLeading",
+      "IToolbar",
+      "IToolbarDefault",
+      "IToolbarSeparator",
       "ITooltip",
       "ITreeView",
       "ITreeViewIcon",
@@ -2094,6 +2114,58 @@
       ],
       "attributes": true
     },
+    "IForm": {
+      "selectors": [
+        "uf-i-form"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "size",
+        "status",
+        "style",
+        "summary",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "check"
+      ],
+      "attributes": true
+    },
+    "IFormBase": {
+      "selectors": [
+        "uf-i-form-base"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "status",
+        "style",
+        "summary",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "check"
+      ],
+      "attributes": true
+    },
     "IHamburgerMenu": {
       "selectors": [
         "uf-i-hamburger-menu"
@@ -2317,6 +2389,37 @@
         "element",
         "items",
         "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbar": {
+      "selectors": [
+        "uf-i-navbar"
+      ],
+      "props": [
+        "class",
+        "color",
+        "position",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "selectors": [
+        "uf-i-navbar-base"
+      ],
+      "props": [
+        "class",
+        "position",
         "style",
         "ufAttributes",
         "ufListeners"
@@ -3806,6 +3909,68 @@
       "events": [],
       "attributes": true
     },
+    "IToolbar": {
+      "selectors": [
+        "uf-i-toolbar"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarBase": {
+      "selectors": [
+        "uf-i-toolbar-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "label",
+        "orientation",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparator": {
+      "selectors": [
+        "uf-i-toolbar-separator"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparatorBase": {
+      "selectors": [
+        "uf-i-toolbar-separator-base"
+      ],
+      "props": [
+        "class",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ITooltip": {
       "selectors": [
         "uf-i-tooltip"
@@ -4456,6 +4621,11 @@
         "ng-template[ufIFileUploadIcon]"
       ]
     },
+    "IFormDefault": {
+      "selectors": [
+        "ng-template[ufIFormDefault]"
+      ]
+    },
     "IInputActions": {
       "selectors": [
         "ng-template[ufIInputActions]"
@@ -4544,6 +4714,56 @@
     "IListMeta": {
       "selectors": [
         "ng-template[ufIListMeta]"
+      ]
+    },
+    "INavbarActions": {
+      "selectors": [
+        "ng-template[ufINavbarActions]"
+      ]
+    },
+    "INavbarBaseActions": {
+      "selectors": [
+        "ng-template[ufINavbarBaseActions]"
+      ]
+    },
+    "INavbarBaseBrand": {
+      "selectors": [
+        "ng-template[ufINavbarBaseBrand]"
+      ]
+    },
+    "INavbarBaseDefault": {
+      "selectors": [
+        "ng-template[ufINavbarBaseDefault]"
+      ]
+    },
+    "INavbarBaseSearch": {
+      "selectors": [
+        "ng-template[ufINavbarBaseSearch]"
+      ]
+    },
+    "INavbarBaseToggle": {
+      "selectors": [
+        "ng-template[ufINavbarBaseToggle]"
+      ]
+    },
+    "INavbarBrand": {
+      "selectors": [
+        "ng-template[ufINavbarBrand]"
+      ]
+    },
+    "INavbarDefault": {
+      "selectors": [
+        "ng-template[ufINavbarDefault]"
+      ]
+    },
+    "INavbarSearch": {
+      "selectors": [
+        "ng-template[ufINavbarSearch]"
+      ]
+    },
+    "INavbarToggle": {
+      "selectors": [
+        "ng-template[ufINavbarToggle]"
       ]
     },
     "INavigationMenuBaseItem": {
@@ -4939,6 +5159,11 @@
     "IToggleGroupLeading": {
       "selectors": [
         "ng-template[ufIToggleGroupLeading]"
+      ]
+    },
+    "IToolbarDefault": {
+      "selectors": [
+        "ng-template[ufIToolbarDefault]"
       ]
     },
     "ITooltipBasePointer": {

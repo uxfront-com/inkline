@@ -1,0 +1,15 @@
+- heading "Page tools" [level=2]
+- button "Before"
+- toolbar "Page tools":
+  - button "Cut"
+  - link "Help":
+    - /url: "#help"
+  - separator
+  - link "Print" [disabled]
+  - text: Not a link
+  - button "Clear"
+  - button "Copy"
+- button "After"
+- button "Take the bar away or bring it back"
+- button "Add or remove Print"
+- text: The editor

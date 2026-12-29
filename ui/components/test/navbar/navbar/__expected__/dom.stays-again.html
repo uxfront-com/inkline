@@ -1,0 +1,86 @@
+<div>
+  <header class="-color-neutral navbar shop-bar" data-color="neutral" data-position="sticky" data-testid="bar" id="top" style="--navbar--min-height: 104px;">
+    <div data-slot="brand">
+      <a href="#home">
+        "Acme"
+      </a>
+    </div>
+    <div data-slot="navigation">
+      <nav aria-label="Main" class="-color-neutral -size-md -variant-ghost navigation-menu" data-collapse="sm" data-color="neutral" data-size="md" data-variant="ghost">
+        <div data-slot="toggle">
+          <button aria-controls="uf-id-1" aria-expanded="false" aria-label="Menu" class="-close -md _align-items:[center] _background:[transparent] _border-color:[transparent] _border-style:[none] _border-width:[0] _color:gray-900 _cursor:[pointer] _dark:color:white _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[inline-flex] _focus-visible:border-radius:sm _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _hover:opacity:[0.8] _justify-content:[center] _outline:[none] _padding-bottom:0.5 _padding-left:0.5 _padding-right:0.5 _padding-top:0.5 _position:[relative] _transition-duration:[150ms] _transition-property:[opacity] _transition-timing-function:ease-in-out _user-select:[none] hamburger-menu" popovertarget="uf-id-1" type="button">
+            <span aria-hidden="true" class="hamburger-menu-inner"></span>
+          </button>
+        </div>
+        <ul data-slot="list" id="uf-id-1" popover="auto" role="list">
+          <li data-slot="item">
+            <button aria-expanded="false" data-slot="trigger" popovertarget="uf-id-2" type="button">
+              "Products"
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                <path d="m4 6 4 4 4-4"></path>
+              </svg>
+            </button>
+            <div data-slot="panel" id="uf-id-2" popover="auto" tabindex="-1">
+              <div data-slot="group">
+                <ul data-slot="links" role="list">
+                  <li>
+                    <a data-variant="standalone" href="#products">
+                      <span data-slot="label">
+                        "All products"
+                      </span>
+                    </a>
+                  </li>
+                  <li>
+                    <a data-variant="standalone" href="#headphones">
+                      <span data-slot="label">
+                        "Headphones"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li data-slot="item">
+            <a data-variant="standalone" href="#heading">
+              <span data-slot="label">
+                "Pricing"
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div data-slot="search-toggle">
+      <button aria-controls="uf-id-3" class="_active:background:color.gray-200 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:[transparent] _aria-disabled:active:color:text _aria-disabled:background:[transparent] _aria-disabled:color:text _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-pressed:background:color.gray-200 _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:aria-disabled:active:background:[transparent] _dark:aria-disabled:active:color:gray-200 _dark:aria-disabled:background:[transparent] _dark:aria-disabled:color:gray-200 _dark:aria-expanded:background:color.gray-750 _dark:aria-pressed:background:color.gray-750 _dark:color:gray-200 _dark:disabled:background:[transparent] _dark:disabled:color:gray-200 _dark:hover-capable:hover:background:color.gray-800 _dark:hover-capable:hover:color:gray-200 _data-loading:cursor:[progress] _disabled:background:[transparent] _disabled:color:text _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2.25 _min-width:2.25 _outline:[none] _padding-bottom:0.5 _padding-inline:0.75 _padding-top:0.5 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="neutral" data-icon-only="" data-size="md" data-variant="ghost" popovertarget="uf-id-3" type="button">
+        <span aria-hidden="true" data-slot="leading">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 16 16">
+            <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.5-1.5L14 14"></path>
+          </svg>
+        </span>
+        <span data-slot="label">
+          "Search"
+        </span>
+      </button>
+    </div>
+    <div data-slot="search" id="uf-id-3" popover="auto" role="search">
+      <form action="/search" class="_display:flex _gap:sm">
+        <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:sm _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:xs _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2rem] _outline:[none] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-size="sm">
+          <input aria-label="Search the shop" class="input-field" data-slot="control" name="q" type="search" uf:value="">
+        </div>
+        <button class="_active:background:color.gray-200 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:color.white _aria-disabled:active:color:text _aria-disabled:background:color.white _aria-disabled:color:text _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-pressed:background:color.gray-200 _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:aria-disabled:active:background:color.gray-900 _dark:aria-disabled:active:color:white _dark:aria-disabled:background:color.gray-900 _dark:aria-disabled:color:white _dark:aria-expanded:background:color.gray-750 _dark:aria-pressed:background:color.gray-750 _dark:background:color.gray-900 _dark:border-color:gray-450 _dark:color:white _dark:disabled:background:color.gray-900 _dark:disabled:color:white _dark:hover-capable:hover:background:color.gray-800 _dark:hover-capable:hover:color:white _data-loading:cursor:[progress] _disabled:background:color.white _disabled:color:text _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2 _min-width:2 _outline:[none] _padding-bottom:0.375 _padding-inline:0.625 _padding-top:0.375 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="neutral" data-size="sm" data-variant="solid" type="submit">
+          <span data-slot="label">
+            "Go"
+          </span>
+        </button>
+      </form>
+    </div>
+    <div data-slot="actions">
+      <a class="-color-neutral -variant-standalone link" data-color="neutral" data-variant="standalone" href="#cart">
+        <span data-slot="label">
+          "Cart"
+        </span>
+      </a>
+    </div>
+  </header>
+</div>

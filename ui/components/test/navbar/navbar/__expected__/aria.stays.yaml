@@ -1,0 +1,15 @@
+- banner:
+  - link "Acme":
+    - /url: "#home"
+  - navigation "Main":
+    - list:
+      - listitem:
+        - button "Products"
+      - listitem:
+        - link "Pricing":
+          - /url: "#heading"
+  - search:
+    - searchbox "Search the shop"
+    - button "Go"
+  - link "Cart":
+    - /url: "#cart"

@@ -1,0 +1,7 @@
+{
+	"description": "The styled Form around text fields, a Radio Group, a Checkbox Group and a Select: as people first see it, and as a server renders it with errors.",
+	"ssr": {
+		"client": { "props": { "scenario": "client" } },
+		"server": { "props": { "scenario": "server" } }
+	}
+}

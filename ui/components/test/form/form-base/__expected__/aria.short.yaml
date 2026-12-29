@@ -1,0 +1,27 @@
+- form "Invitation":
+  - group "There's a problem":
+    - alert:
+      - text: "Error:"
+      - heading "There's a problem" [level=2]
+      - list:
+        - listitem:
+          - link "Enter an email address":
+            - /url: "#email"
+        - listitem:
+          - link "Pick a size":
+            - /url: "#size-group"
+        - listitem: This event is full
+  - textbox "Email"
+  - group "Size":
+    - text: Size
+    - radio "Small"
+    - text: Small
+    - radio "Large"
+    - text: Large
+  - checkbox "Red"
+  - button "Send"
+  - button "Reset"
+  - status
+- button "Replace"
+- status: "0"
+- status: "3"

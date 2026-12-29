@@ -205,6 +205,15 @@ for (const framework of FRAMEWORKS) {
 		deepStrictEqual(own.meta.requires, ["dropdown-menu"]);
 	});
 
+	await test(`${framework}: the toolbar item holds its separator, and each has the look`, () => {
+		const item = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "toolbar.json"));
+		deepStrictEqual(item.meta.requires, ["toolbar-separator"]);
+		const own = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "toolbar-separator.json"));
+		for (const { files } of [item, own]) {
+			ok(files.some(({ target }) => target.endsWith("/toolbar/styled/IToolbar.styleframe.ts")));
+		}
+	});
+
 	await test(`${framework}: the context-menu item holds the menu and the Dropdown Menu's six parts`, () => {
 		const { files, meta } = readJson<RegistryItem>(
 			join(REGISTRY_DIR, framework, "context-menu.json"),

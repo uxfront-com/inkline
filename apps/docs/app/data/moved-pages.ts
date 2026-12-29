@@ -32,6 +32,7 @@ export const MOVED_PAGES: Record<string, string> = {
 	"/recipes/hamburger-menu": "/components/hamburger-menu/recipe",
 	"/recipes/input": "/components/input/recipe",
 	"/recipes/input-date": "/components/date-picker/recipe",
+	"/recipes/media": "/components/list/recipe",
 	"/recipes/modal": "/components/dialog/recipe",
 	"/recipes/nav": "/components/navigation-menu/recipe",
 	"/recipes/otp": "/components/otp-input/recipe",

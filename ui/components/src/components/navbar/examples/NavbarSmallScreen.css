@@ -1,0 +1,15 @@
+/* The search and the links behind their buttons at any width, so the example shows a small screen on a
+   wide one. For a width of your own, put these rules in a media query with it, and set
+   `collapse="never"` on the Navigation Menu. */
+.navbar.navbar-folded {
+	--navbar--gap: 0.5rem;
+}
+.navbar.navbar-folded > :deep([data-slot="search-toggle"]),
+.navbar-folded :deep(.navigation-menu.navigation-menu-folded > [data-slot="toggle"]) {
+	display: block;
+}
+.navbar.navbar-folded > :deep([data-slot="search"]:not(:popover-open)),
+.navbar-folded
+	:deep(.navigation-menu.navigation-menu-folded > [data-slot="list"]:not(:popover-open)) {
+	display: none;
+}

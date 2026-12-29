@@ -1,0 +1,68 @@
+<div>
+  <form action="/invite" aria-label="Invitation" class="mine" data-testid="invite" id="form" novalidate="">
+    <div aria-label="There's a problem" data-slot="summary" data-type="error" role="group" tabindex="-1">
+      <svg aria-hidden="true" data-slot="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9ZM15 9l-6 6M9 9l6 6"></path>
+      </svg>
+      <div data-slot="content" role="alert">
+        <span data-slot="type">
+          "Error:"
+        </span>
+        <h2 data-slot="heading">
+          "There's a problem"
+        </h2>
+        <div data-slot="body">
+          <ul>
+            <li>
+              <a data-name="email" href="#email">
+                "Enter an email address"
+              </a>
+            </li>
+            <li>
+              <a data-name="size" href="#size-group">
+                "Pick a size"
+              </a>
+            </li>
+            <li>
+              <span>
+                "This event is full"
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <input aria-label="Email" id="email" name="email" required="" type="email">
+    <fieldset id="size-group">
+      <legend>
+        "Size"
+      </legend>
+      <label>
+        <input name="size" type="radio" value="s">
+        " Small"
+      </label>
+      <label>
+        <input name="size" type="radio" value="l">
+        " Large"
+      </label>
+    </fieldset>
+    <input aria-label="Red" name="color" type="checkbox" value="red">
+    <input name="event" type="hidden" value="42">
+    <button id="send" name="how" type="submit" value="now">
+      "Send"
+    </button>
+    <button id="reset" type="reset">
+      "Reset"
+    </button>
+    <p data-slot="status" role="status"></p>
+  </form>
+  <button id="replace" type="button">
+    "Replace"
+  </button>
+  <output id="submits">
+    "0"
+  </output>
+  <output id="count">
+    "3"
+  </output>
+</div>

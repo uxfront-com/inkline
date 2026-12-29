@@ -1,0 +1,4 @@
+{
+	"description": "The Toolbar's examples: all eight at a phone's width, the bar that comes with a selection, and Undo and Redo.",
+	"main": "../../../src/components/toolbar/examples/ToolbarLanguages.example.uf.tsx"
+}

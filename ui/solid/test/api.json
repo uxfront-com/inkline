@@ -37,6 +37,7 @@
       "IFieldBase",
       "IFieldGroupBase",
       "IFileUploadBase",
+      "IFormBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -44,6 +45,7 @@
       "IInputSuffixBase",
       "ILinkBase",
       "IListBase",
+      "INavbarBase",
       "INavigationMenuBase",
       "INumberInputBase",
       "IOtpInputBase",
@@ -78,6 +80,8 @@
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
+      "IToolbarBase",
+      "IToolbarSeparatorBase",
       "ITooltipBase",
       "ITreeViewBase",
       "confirmDialog",
@@ -119,10 +123,12 @@
       "IField",
       "IFieldGroup",
       "IFileUpload",
+      "IForm",
       "IHamburgerMenu",
       "IInput",
       "ILink",
       "IList",
+      "INavbar",
       "INavigationMenu",
       "INumberInput",
       "IOtpInput",
@@ -146,6 +152,8 @@
       "ITimePicker",
       "IToaster",
       "IToggleGroup",
+      "IToolbar",
+      "IToolbarSeparator",
       "ITooltip",
       "ITreeView"
     ]
@@ -1689,6 +1697,49 @@
       ],
       "attributes": true
     },
+    "IForm": {
+      "props": [
+        "children",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "size",
+        "status",
+        "style",
+        "summary"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "onCheck",
+        "onErrorsChange"
+      ],
+      "attributes": true
+    },
+    "IFormBase": {
+      "props": [
+        "children",
+        "classes",
+        "errorLabel",
+        "heading",
+        "headingLevel",
+        "loading",
+        "status",
+        "style",
+        "summary"
+      ],
+      "models": [
+        "errors"
+      ],
+      "events": [
+        "onCheck",
+        "onErrorsChange"
+      ],
+      "attributes": true
+    },
     "IHamburgerMenu": {
       "props": [
         "animation",
@@ -1891,6 +1942,35 @@
         "onFocusIn",
         "onFocusOut"
       ],
+      "attributes": true
+    },
+    "INavbar": {
+      "props": [
+        "actions",
+        "brand",
+        "children",
+        "color",
+        "position",
+        "search",
+        "style",
+        "toggle"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavbarBase": {
+      "props": [
+        "actions",
+        "brand",
+        "children",
+        "position",
+        "search",
+        "style",
+        "toggle"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "INavigationMenu": {
@@ -3212,6 +3292,46 @@
       "events": [
         "onSelectedChange"
       ],
+      "attributes": true
+    },
+    "IToolbar": {
+      "props": [
+        "ariaLabelledby",
+        "children",
+        "label",
+        "orientation",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarBase": {
+      "props": [
+        "ariaLabelledby",
+        "children",
+        "label",
+        "orientation",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparator": {
+      "props": [
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IToolbarSeparatorBase": {
+      "props": [
+        "style"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "ITooltip": {

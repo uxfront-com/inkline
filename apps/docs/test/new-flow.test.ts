@@ -66,8 +66,8 @@ const items = entries.get("react")!["./styled"]!.map((name) =>
 		.replaceAll(/(?<!^)([A-Z])/g, "-$1")
 		.toLowerCase(),
 );
-// The Accordion's and the Checkbox Group's items and the Dropdown Menu's parts come with the component
-// they go in, so they have no page of their own.
+// The Accordion's and the Checkbox Group's items, the Dropdown Menu's parts and the Toolbar's separator
+// come with the component they go in, so they have no page of their own.
 const PARTS = new Set([
 	"accordion-item",
 	"checkbox-group-item",
@@ -77,12 +77,13 @@ const PARTS = new Set([
 	"dropdown-menu-radio-group",
 	"dropdown-menu-radio-item",
 	"dropdown-menu-separator",
+	"toolbar-separator",
 ]);
 const ownItems = items.filter((item) => !PARTS.has(item));
-// An item whose page has another name: the Toaster is added on the Toast's page, and the List on
-// the Card's until it has its own.
+// An item whose page has another name: the Toaster is added on the Toast's page, and the Form on the
+// Field's until it has its own.
 const PAGE_NAMES: Record<string, string> = {
-	list: "card",
+	form: "field",
 	toaster: "toast",
 };
 

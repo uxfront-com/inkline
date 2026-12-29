@@ -1,0 +1,33 @@
+<div>
+  <header class="mine" data-position="static">
+    <div data-slot="brand">
+      <a href="#home">
+        "Acme"
+      </a>
+    </div>
+    <div data-slot="navigation">
+      <nav aria-label="Main">
+        <a href="#pricing">
+          "Pricing"
+        </a>
+      </nav>
+    </div>
+    <div data-slot="search-toggle">
+      <button aria-controls="uf-id-1" aria-label="Search" popovertarget="uf-id-1" type="button">
+        <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+          <path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10Zm3.5-1.5L14 14"></path>
+        </svg>
+      </button>
+    </div>
+    <div data-slot="search" id="uf-id-1" popover="auto" role="search">
+      <form action="/search">
+        <input aria-label="Search the shop" name="q" type="search">
+      </form>
+    </div>
+    <div data-slot="actions">
+      <a href="#cart">
+        "Cart"
+      </a>
+    </div>
+  </header>
+</div>

@@ -1,0 +1,6 @@
+{
+	"description": "The styled Form around every form control: an Input, a Textarea, a Number Input, an OTP Input, a Checkbox, a Checkbox Group, a Radio Group, a Switch, a Select, a Combobox, a Toggle Group, a Slider, a Date Picker, a Time Picker, a Color Picker and a File Upload.",
+	"ssr": {
+		"all": { "props": {} }
+	}
+}
