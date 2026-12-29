@@ -62,6 +62,7 @@
       "ICommandPaletteBaseCommand",
       "ICommandPaletteBaseIcon",
       "ICommandPaletteControlBase",
+      "IConfirmDialogBase",
       "IContextMenuBase",
       "IDatePickerBase",
       "IDatePickerBaseIcon",
@@ -185,6 +186,7 @@
       "ITreeViewBase",
       "ITreeViewBaseIcon",
       "ITreeViewBaseItem",
+      "confirmDialog",
       "fileOf",
       "toast"
     ],
@@ -240,6 +242,7 @@
       "ICommandPalette",
       "ICommandPaletteCommand",
       "ICommandPaletteIcon",
+      "IConfirmDialog",
       "IContextMenu",
       "IContextMenuDefault",
       "IDatePicker",
@@ -1303,6 +1306,47 @@
         "openChange",
         "run"
       ],
+      "attributes": true
+    },
+    "IConfirmDialog": {
+      "selectors": [
+        "uf-i-confirm-dialog"
+      ],
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialogBase": {
+      "selectors": [
+        "uf-i-confirm-dialog-base"
+      ],
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IContextMenu": {
@@ -4726,6 +4770,7 @@
     }
   },
   "functions": [
+    "confirmDialog",
     "fileOf",
     "toast"
   ]

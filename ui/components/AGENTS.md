@@ -13,6 +13,7 @@ ui/components/
 ├── unframework.config.ts  # Loads ui/shared/config/unframework.ts: targets, the Angular toolchain, the test and preview servers' Vite config
 ├── unframework.registry.config.ts # The registry's build: each styled component imports its base from @inkline/<framework>
 ├── vitest.config.ts       # `unframework test`'s cases: everything under test/, and how `--shard` splits them
+├── vitest.firefox.config.ts # `test:firefox`'s run: which files and tests run in Firefox
 ├── styleframe.config.ts   # Loads ui/shared/config/styleframe.ts: the Styleframe (design tokens) config
 ├── tsconfig.json          # Extends ui/shared/config/tsconfig/components.json: type-checks the sources with Unframework's JSX types
 ├── wrangler.json          # The inkline-preview Worker, which serves preview/ as static assets
@@ -23,7 +24,8 @@ ui/components/
 │   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
-│   └── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
+│   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
+│   └── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # Re-exports the page's one live region from @inkline/shared
@@ -41,7 +43,7 @@ ui/components/
 ├── dist/<target>/         # Generated: Unframework's output for each target
 ├── dist-registry/<target>/ # Generated: the registry's build, which registry.ts reads
 ├── dist/registry/<target>/ # Generated: the registry items, <name>.json, and their index.json
-├── preview/               # Generated: the static preview that `pnpm preview:build` writes
+├── preview/               # Generated: the full static preview, which `pnpm preview:build` combines from the seven below
 └── preview-<framework>/   # Generated: one framework's static preview, from `pnpm preview:build:<framework>`
 ```
 
@@ -53,16 +55,19 @@ ui/components/
 pnpm build          # scripts/styleframe-types.ts, then unframework build, scripts/barrels.ts and pnpm registry
 pnpm registry       # the registry items alone: unframework build with unframework.registry.config.ts, then scripts/registry.ts
 pnpm dev            # unframework preview: every example and component on every target
-pnpm preview:build  # unframework preview build: the same preview as a static site in preview/
-pnpm preview:build:<framework>  # the same, for one target only, in preview-<framework>/
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, and a shard keeps a case whole. It reads the items `pnpm registry` writes
+pnpm preview:build  # the same preview as static sites: one per target in preview-<framework>/, then all seven combined in preview/
+pnpm preview:build:<framework>  # one target's site only, in preview-<framework>/
+pnpm preview:combine  # the full preview alone, from the seven preview-<framework>/ folders
+pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, and each preview deploys to its own Worker. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
+pnpm test:firefox   # the tests of what Firefox does differently, on every target but Astro, in Firefox
 pnpm visual         # unframework visual: every example on every target, compared with the reference
 pnpm api:check      # each framework package's API, from its build, compared with its test/api.json
 pnpm api:update     # writes each framework package's test/api.json from its build
 ```
 
-`test:targets` and `visual` drive Playwright's Chromium: install it once with `pnpm exec playwright install chromium`. When a component's output changes on purpose, run `pnpm test:targets --update`, then review every file it writes under `test/*/*/__expected__/`. Those files are what every target is held to.
+`test:targets` and `visual` drive Playwright's Chromium, and `test:firefox` drives its Firefox. Install both once with `pnpm exec playwright install chromium firefox`. When a component's output changes on purpose, run `pnpm test:targets --update`, then review every file it writes under `test/*/*/__expected__/`. Those files are what every target is held to.
 
 While you work on one family, narrow the run:
 
@@ -78,6 +83,7 @@ pnpm visual --target react                         # one target's examples, comp
 - A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
 - `test:targets` sets `UF_FRAMES=real`, so the pages run the browser's own animation frames. `@unframework.dev/testing` 0.4.0 runs them on a frame clock by default, and under it the cases that check the live region after a Button starts loading or a Textarea's form resets capture an empty region on every target. A bare `unframework test` runs the clock.
 - `pnpm test:targets -- --shard=<index>/<count>` runs one part of the cases, as CI does. [`scripts/case-shards.ts`](./scripts/case-shards.ts) splits them by case, where Vitest's own split can separate a target from the reference it's compared with, which skips the comparison and still passes.
+- `test:firefox` runs only the files and the test names in [`vitest.firefox.config.ts`](./vitest.firefox.config.ts), today the Toggle Group's `toggle-group/form-reset` tests, and `test:targets` runs them in Chromium too. The other tests compare a render with Chromium's, so they'd fail in Firefox. It fails when no test ran on a target, so a renamed test can't turn it off. `-t "<name>"` runs other tests by name, from the same files.
 
 ## Examples and the preview
 
@@ -91,18 +97,35 @@ The doc comment lists the parts one per line, as ` * 1. **Name** — description
 
 `pnpm test:recipes` fails when a styled component has no anatomy example and no reason in `NO_ANATOMY` in [`scripts/examples.test.ts`](./scripts/examples.test.ts), when the list and the markers don't both count from 1 to n, or when a class names a left or a right side and its marker isn't in `PHYSICAL_MARKERS` there, since the diagram would break in RTL. [`ButtonAnatomy`](./src/components/button/examples/ButtonAnatomy.example.uf.tsx) is the model, and `docs/authoring-components.md`, "Examples", says how to draw one.
 
-`pnpm preview:build` writes the preview as a static site to `preview/`, and `pnpm preview:build:<framework>` writes one framework's preview, built with `--target <framework>`, to `preview-<framework>/`. Git ignores both. Cloudflare Workers Builds deploys each to a Worker of its own, from the Git repository, and gives each pull request a preview URL on every Worker:
+`pnpm preview:build` writes eight static sites, and builds each target once. It runs the seven `preview:build:<framework>` scripts, four at a time, and each writes one framework's preview to `preview-<framework>/`. Each script also copies [`preview.headers`](./preview.headers) into its folder as `_headers`, which Cloudflare reads. Then `pnpm preview:combine` combines the seven by path into the full preview, `preview/`, with a copy of each under `references/<framework>/`. A target that fails to build, or a missing folder, stops it before it writes the full preview. Git ignores all eight folders.
 
-| Worker                        | Serves                    | Wrangler config                                                        | Build                            |
-| ----------------------------- | ------------------------- | ---------------------------------------------------------------------- | -------------------------------- |
-| `inkline-preview`             | Every target side by side | [`wrangler.json`](./wrangler.json)                                     | `pnpm preview:build`             |
-| `inkline-preview-<framework>` | One target                | `ui/<framework>/wrangler.json`, like [React's](../react/wrangler.json) | `pnpm preview:build:<framework>` |
+Each site has a Worker of its own on Cloudflare:
 
-The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. Each Worker serves `main` at `https://<worker>.<subdomain>.workers.dev`, on the Cloudflare account's `workers.dev` subdomain, so React's preview is at `https://inkline-preview-react.<subdomain>.workers.dev`. Each config lives in its framework's package so that its Workers Builds project needs no `--config`: its root directory is `ui/<framework>`, and its `assets.directory` points back to `ui/components/preview-<framework>`. CI's `Build Preview` job builds all eight sites the same way on every pull request, in parallel legs, one per Worker.
+| Worker                        | Serves                    | Wrangler config                                                        | Folder                 |
+| ----------------------------- | ------------------------- | ---------------------------------------------------------------------- | ---------------------- |
+| `inkline-preview`             | Every target side by side | [`wrangler.json`](./wrangler.json)                                     | `preview/`             |
+| `inkline-preview-<framework>` | One target                | `ui/<framework>/wrangler.json`, like [React's](../react/wrangler.json) | `preview-<framework>/` |
+
+The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. The full preview is at `https://preview.inkline.io`, and each framework's at `https://<framework>.preview.inkline.io`.
+
+One Workers Build deploys all eight, from the Git repository. It's the `inkline-preview` Worker's, with `ui/components` as its root directory, and the seven framework Workers have no build of their own. On `main` it runs `pnpm preview:build`, then `pnpm preview:deploy` as its deploy command. [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) first checks that the full preview will be able to read each framework's site and change its props, and which Worker each of the eight would reach, with a dry run. Then it deploys the seven, composes `preview/` again and deploys it last. One target that fails to build keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the checks. Without the flag it deploys to production, so leave that to the Workers Build.
+
+The full preview is composed in two ways:
+
+- **In production, by URL.** `preview:deploy` composes it from the seven live addresses once they're deployed. The page reads each framework's `preview.json` as it loads, so it shows what each `https://<framework>.preview.inkline.io` has deployed at that moment, and holds no copies. When a site is down, the page names it and shows the others.
+- **In a pull request, in CI and on your machine, by path.** `preview:build` copies the seven sites it just built, so the full preview shows that commit's components.
+
+Two settings let the production page use a framework's site. `preview.headers` sends `Access-Control-Allow-Origin` with `preview.json`, so a page on another origin can read it. `preview.shells` in [`unframework.config.ts`](./unframework.config.ts) lists `https://preview.inkline.io`, the one page that may change an example's props and show the components.
+
+A deploy can take a moment to reach every location, so `preview:deploy` tries a site it can't use again for up to a minute. If the site still can't be used, the script deploys the full preview anyway, then fails the build and names the framework. If none of the seven can be used, the full preview stays as it was.
+
+A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
+
+A new framework needs a `preview:build:<framework>` script that also copies `preview.headers`, a `--reference` in `preview:combine`, a `wrangler.json`, its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts), and `<framework>.preview.inkline.io` as its Worker's domain in Cloudflare. Its name in `FRAMEWORKS` is what adds it to the production preview by URL. `pnpm test:recipes` fails when the scripts, the configs and `FRAMEWORKS` disagree, and the dry run fails when a site lacks the header.
 
 To look at one example on one target, build that framework's preview, serve `preview-<framework>/` statically and open `embed.html?example=src/components/<family>/examples/<Example>&target=<framework>` under it, like `embed.html?example=src/components/button/examples/ButtonDefault&target=react`. `pnpm visual` writes its report to `.unframework/visual/report.html`.
 
-This package has no `test` script, so the repository's `pnpm run test` doesn't run the browser tests. `pnpm run ready` runs `test:recipes`, `test:targets` and `api:check` after it.
+This package has no `test` script, so the repository's `pnpm run test` doesn't run the browser tests. `pnpm run ready` runs `test:recipes`, `test:targets`, `test:firefox` and `api:check` after it.
 
 ## Headless and styled
 
@@ -110,6 +133,8 @@ Every family ships in two layers:
 
 - **`headless/I<Name>Base.uf.tsx`**: structure, slots, props, models and events, with no design tokens and no recipe classes. This is what a consumer swaps in to ship their own styling.
 - **`styled/I<Name>.uf.tsx`**: composes the family's headless parts and gives each the class its recipe returns, imported from `virtual:styleframe`. A parent's `class` falls through to a component's root element.
+
+One folder has recipes and no component: [`src/components/grid/`](./src/components/grid/). Its two `*.styleframe.ts` files put the Container's and the Grid's recipes in each package's stylesheet, and its examples put their classes on plain elements. It has no `headless/` or `styled/`, so nothing in it reaches a barrel, the registry or an API report.
 
 One styled component composes all of a family's parts: [`src/components/input/`](./src/components/input/) is the model, where [`styled/IInput.uf.tsx`](./src/components/input/styled/IInput.uf.tsx) composes the shell, the control, the leading and trailing parts and the actions.
 
@@ -257,7 +282,7 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 
 **The Table.** [`ITableBase`](./src/components/table/headless/ITableBase.uf.tsx) draws the whole `<table>` itself, since Angular wraps each component in a host element, and one around a `<tr>` or a `<td>` would break the table. So what goes in a cell comes through the `cell` slot. [`table/data.ts`](./src/components/table/data.ts) works out what it shows and says from its props, with no DOM in it, and Astro's markup reads it too, so it never imports the live region. [`table/focus.ts`](./src/components/table/focus.ts) does the rest in the page: it moves focus to the table when the control people were on has gone, and measures whether the region scrolls and what the sticky cells cover, and it cancels a press on the header's checkbox while there are no rows to select. The table never sorts its rows. A sort is said once its rows are there, so `settle` keeps the last one people heard. What a watcher reads is a `computed`, since Solid makes a new, untracked computation each time code outside the markup reads a prop the page gave a condition. `ITable` and `ITableBase` keep the same selection code, because a check box in a slot can't bind the other component's list.
 
-**The Toggle Group.** Each radio binds `value` itself, as the Radio Group's do. A copy of it, kept in step by watchers, loses picks on React when the view the group changes is slow to draw. [`toggle-group/radios.ts`](./src/components/toggle-group/radios.ts) turns the page's value back on after a pick it refused, and takes the radios out of their form while it resets, then fires `formReset`, so the first value comes back the same way on every target and the app hears one change.
+**The Toggle Group.** Each radio binds `value` itself, as the Radio Group's do. A copy of it, kept in step by watchers, loses picks on React when the view the group changes is slow to draw. [`toggle-group/radios.ts`](./src/components/toggle-group/radios.ts) turns the page's value back on after a pick it refused, and takes the radios out of their form while it resets, then fires `formReset`, so the first value comes back the same way on every target and the app hears one change. They go back by naming their form, through an id it has only for that moment, since Firefox leaves a radio with no form when only its `form` attribute goes. Moving them in the page would lose focus.
 
 **The Navigation Menu.** The list and every panel are `popover="auto"` elements, and the browser opens them from `popovertarget`, so every link is in reach on Astro and before a script runs. [`navigation-menu/layer.ts`](./src/components/navigation-menu/layer.ts) does the rest in the page, with no framework in it: it places what's open, keeps `aria-expanded` on the sections' buttons, opens a section in place in the folded list, and closes what focus has left or a followed link was in. Only [`INavigationMenuBase`](./src/components/navigation-menu/headless/INavigationMenuBase.uf.tsx) imports it, and only from its hooks. [`navigation-menu/view.ts`](./src/components/navigation-menu/view.ts) turns `items` into what the markup draws, and goes to every target, Astro included. Two things to keep:
 
@@ -270,7 +295,9 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 
 **The Splitter.** The handle is a native `<input type="range">` that nobody sees, and not the APG's `separator`, since NVDA, TalkBack and VoiceOver on iOS can't move one. [`splitter/state.ts`](./src/components/splitter/state.ts) works out where a drag, a key or a press takes it, when a panel folds and what people hear, from numbers and text alone. [`splitter/layer.ts`](./src/components/splitter/layer.ts) does the rest in the page, with no framework in it, and only [`ISplitterBase`](./src/components/splitter/headless/ISplitterBase.uf.tsx) imports it, from its hooks. It asks for each change with an event on the root, and `commit` waits two ticks after the change ends, so an app that caps or refuses a size is heard first. The input takes whole numbers alone, and it's set again after every change, or it would keep a size the app refused. The two sizes are CSS variables on the root, and the recipe lays the panels out from them, folds one, stacks them and keeps the grip inside the edge, so the server's markup is right with no script. The input, the grip and the buttons come with the script, so Astro has two panels and a line. The test page has no recipe, so the cases load it through `useSplitterPage()` in [`test/splitter/page.ts`](./test/splitter/page.ts), and [`splitter-base.css`](./test/splitter/splitter-base/splitter-base.css) lays out the headless one.
 
-**The Dialog.** [`modal.ts`](../shared/src/modal.ts) in `@inkline/shared` holds everything a modal dialog does in the page, with no framework in it. Only [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) imports it, through [`dialog/modal.ts`](./src/components/dialog/modal.ts). It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
+**The Dialog.** [`modal.ts`](../shared/src/modal.ts) in `@inkline/shared` holds everything a modal dialog does in the page, with no framework in it. [`IDialogBase`](./src/components/dialog/headless/IDialogBase.uf.tsx) is what connects it, through [`dialog/modal.ts`](./src/components/dialog/modal.ts). The Confirm Dialog also calls its `closeDialog()`. It reads what it needs from the `<dialog>` and asks to close with an event on that element, since Qwik can't hand a component's function to a module.
+
+**The Confirm Dialog.** [`confirm-dialog/confirm.ts`](./src/components/confirm-dialog/confirm.ts) holds every question that waits for an answer and the `confirmDialog()` function each package but Astro's exports, outside any component, so a call from anywhere reaches the Confirm Dialog in the layout. It keeps the callbacks, and the component gets only text and flags. [`confirm-dialog/host.ts`](./src/components/confirm-dialog/host.ts) does what one does in the page: which question shows, what a press answers, and one question closing before the next one opens. It closes the `<dialog>` itself, before the answer, since the code that asked may close a Dialog under it on a yes, and that Dialog can't give focus back while the question is still open. The next one waits until the component says it has drawn itself closed, or React goes from one open question to the next without closing the dialog. [`confirm-dialog/focus.ts`](./src/components/confirm-dialog/focus.ts) looks for a lost focus for a second after an answer, since the row that asked often leaves after it, and it's the Open Components reference's own, so fix a bug in it there too. The error is a list of at most one, with a key for each failure, so a second one is a new alert and is announced too. The Dialog isn't [`IConfirmDialogBase`](./src/components/confirm-dialog/headless/IConfirmDialogBase.uf.tsx)'s root, since a root component's props join its own: a `title` from outside would replace the question's. The Dialog, the Buttons, the Spinner and the Alert are the headless ones, and [`styled/partClasses.ts`](./src/components/confirm-dialog/styled/partClasses.ts) calls their recipes for its `classes`, so the registry lists all four under `IConfirmDialog` in `RECIPES`.
 
 **The Drawer.** [`IDrawerBase`](./src/components/drawer/headless/IDrawerBase.uf.tsx) renders `IDialogBase` with `data-side`, so everything it does in the page is the Dialog's, and a fix to one is a fix to both. It has no script of its own. The edges, the slide and the safe areas are CSS in the Drawer's recipe, and both recipes style the parts through `styleOverlayParts` in the Dialog's `createOverlayRecipes.ts`. The panel slides out after it has closed, so a test that expects it off the screen waits for its `display` to be `none`.
 

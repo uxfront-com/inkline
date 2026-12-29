@@ -6,6 +6,7 @@ import IField from "../../field/styled/IField.uf.tsx";
 import IDatePicker from "../styled/IDatePicker.uf.tsx";
 import { german, persian } from "./labels";
 
+// Room below the last field, so its calendar opens whole in a frame as tall as the example.
 /**
  * One date in British English, in German and in Persian, which has months of its own. `locale` sets the
  * order people type it in, the digits and the names, and `labels` the Date Picker's words. The page's `dir`
@@ -18,7 +19,7 @@ export default function DatePickerLanguages() {
 	const date = ref<string | DateRange>("2026-12-23");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<div lang="en-GB" dir="ltr">
 				<IField id="date-gb" label="Delivery date">
 					{{

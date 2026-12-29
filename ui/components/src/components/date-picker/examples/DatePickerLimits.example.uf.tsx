@@ -10,6 +10,7 @@ const closed: Array<UnavailableDates> = [
 	{ start: "2026-12-25", end: "2026-12-26", reason: "Closed for the holidays" },
 ];
 
+// Room below the field, so its calendar opens whole in a frame as tall as the example.
 /**
  * A first and a last date, and closed days with their reasons. A date outside them can still be typed, and
  * the line under the field says why it can't be used.
@@ -21,7 +22,7 @@ export default function DatePickerLimits() {
 	const date = ref<string | DateRange>("");
 
 	return (
-		<div class="_width:full _max-width:[20rem]">
+		<div class="_width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="limits" label="Delivery date" hint="We deliver from December 22 to January 15.">
 				{{
 					default: (control) => (

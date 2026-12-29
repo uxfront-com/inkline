@@ -19,8 +19,8 @@ export function viteConfig(dir: string): UserConfig {
 				// development warnings before an app can run them. This defines it as itself, so the app's
 				// build decides. It runs after Analog's plugin, so this value wins, and only in a build,
 				// since Vitest can't load a define that names itself. A module can't read `isDev`, so
-				// `toast()` reads `process.env.NODE_ENV`, which Angular's builds don't write: it's written here
-				// as the answer to `ngDevMode`, which the app's build gives.
+				// `toast()` and `confirmDialog()` read `process.env.NODE_ENV`, which Angular's builds don't
+				// write: it's written here as the answer to `ngDevMode`, which the app's build gives.
 				name: "inkline:keep-ng-dev-mode",
 				apply: "build",
 				enforce: "post",

@@ -8,10 +8,10 @@
  * like `IButtonBaseLeading`, and leaves out of the barrel. So each entry also exports the slot
  * directives of its components, under the names Unframework gives them.
  *
- * The base entry also exports the functions a family keeps outside its components, like `toast()`
- * and `fileOf()`, with their types, on every target that runs code in the page. Astro runs none, so it has none of
- * them. The types an app writes its data in, like the Command Palette's `Command`, are there on every
- * target. Each family lists its own in its `family.ts`.
+ * The base entry also exports the functions a family keeps outside its components, like `toast()`,
+ * `confirmDialog()` and `fileOf()`, with their types, on every target that runs code in the page. Astro
+ * runs none, so it has none of them. The types an app writes its data in, like the Command Palette's
+ * `Command`, are there on every target. Each family lists its own in its `family.ts`.
  *
  * `pnpm --filter @inkline/components build` runs it after `unframework build`.
  */

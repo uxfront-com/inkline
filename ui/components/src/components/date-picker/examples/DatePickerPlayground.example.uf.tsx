@@ -6,6 +6,7 @@ import IField from "../../field/styled/IField.uf.tsx";
 import IDatePicker from "../styled/IDatePicker.uf.tsx";
 
 // `value` is bound, since an example has to look the same whenever it's built.
+// Room below the field, so its calendar opens whole in a frame as tall as the example.
 /**
  * A Date Picker for a delivery date, in a form that sends it as `delivery`, with every other prop left to
  * its default. The browser marks its own today.
@@ -17,7 +18,7 @@ export default function DatePickerPlayground() {
 	const date = ref<string | DateRange>("");
 
 	return (
-		<form class="_width:full _max-width:[20rem]">
+		<form class="_width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="playground" label="Delivery date">
 				{{
 					default: (control) => (

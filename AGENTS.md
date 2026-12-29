@@ -38,15 +38,16 @@ Run every command from the repository's root, where pnpm switches to the version
 
 ```bash
 pnpm install --frozen-lockfile   # install the workspace, and the website's postinstall runs `nuxt prepare`
-pnpm --filter @inkline/components exec playwright install chromium   # once: `test:targets`, `visual` and `test:registry` drive Playwright's Chromium
-rm -rf node_modules/.vitest-cache && pnpm run ready && pnpm run check-types && pnpm --filter @inkline/components visual && pnpm --filter @inkline/components preview:build && (for f in react vue svelte solid angular qwik astro; do pnpm --filter @inkline/components "preview:build:$f" || exit 1; done) && pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the gate
+pnpm --filter @inkline/components exec playwright install chromium firefox   # once: `test:targets`, `visual` and `test:registry` drive Playwright's Chromium, and `test:firefox` its Firefox
+rm -rf node_modules/.vitest-cache && pnpm run ready && pnpm run check-types && pnpm --filter @inkline/components visual && pnpm --filter @inkline/components preview:build && pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the gate
 ```
 
-The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets` and `api:check`, then `test:packages`, `test:registry` and `test:installs`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
+The gate is everything CI runs on a pull request that your machine can run. `pnpm run ready` builds, checks, tests and then runs the components' `test:recipes`, `test:targets`, `test:firefox` and `api:check`, then `test:packages`, `test:registry` and `test:installs`. The rest of the line adds what `ready` leaves out: the type check, `visual`, the eight previews and the website. A few things stay with CI:
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
-- CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes`.
-- Cloudflare Workers Builds builds the website (the `inkline` Worker) and the component preview (`inkline-preview`) for every PR, each as a check of its own.
+- CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes` and `test:firefox`.
+- Cloudflare Workers Builds builds the website (the `inkline` Worker) for every PR, as a check of its own. It builds the full component preview (`inkline-preview`) too while preview builds are on for that Worker ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview").
+- CI's `Build Preview` job also runs `preview:deploy --dry-run`, which checks the Worker each preview deploys to, and that the full preview can read and drive each framework's.
 - A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other nine jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
 - The `Command on Windows` job runs the `inkline` command's source on Windows.
 - [`lighthouse.yml`](./.github/workflows/lighthouse.yml) audits the website each night, not on PRs ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "SEO and Lighthouse checks").
@@ -93,7 +94,7 @@ What catches people out:
   | `ui/components/dist-registry/`, `ui/components/dist/registry/`                                                  | `pnpm --filter @inkline/components registry`, which `build` runs too |
   | `apps/docs/public/r/`                                                                                           | `pnpm --filter website registry`, which `generate` runs              |
   | `ui/components/src/recipes.ts`                                                                                  | `node scripts/recipes.ts` in `ui/components`                         |
-  | `ui/components/preview/`, `ui/components/preview-<framework>/`                                                  | `preview:build` and `preview:build:<framework>` there                |
+  | `ui/components/preview/`, `ui/components/preview-<framework>/`                                                  | `preview:build` there, or `preview:build:<framework>` for one        |
   | `ui/<framework>/dist/`, `ui/<framework>/.styleframe/`, `ui/theme/dist/`, `ui/shared/dist/`, `tooling/cli/dist/` | `pnpm run build`                                                     |
   | `coverage/`                                                                                                     | `pnpm run test -- --coverage`                                        |
 
@@ -134,7 +135,7 @@ The website deploys to Vercel and Cloudflare Workers Builds ([`apps/docs/AGENTS.
 - **PRs merge by squash**, so the PR title becomes the commit.
 - **The PR body follows the [template](./.github/pull_request_template.md)**: Summary, Related issues, Type of change, Test plan and Checklist. A PR that rewrites `__expected__/` files with `--update` says why.
 - **`main` requires `CI Success`** and one code-owner approval, given after the last push.
-- **Two deploy checks run beside CI:** `Workers Builds: inkline` and `Workers Builds: inkline-preview`. Neither is required, and a red one is a failed build of that Worker.
+- **Deploy checks run beside CI:** `Workers Builds: inkline`, and `Workers Builds: inkline-preview` while preview builds are on for that Worker. Neither is required, and a red one is a failed build of that Worker.
 
 ## Where to look next
 

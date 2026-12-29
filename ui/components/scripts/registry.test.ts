@@ -134,6 +134,20 @@ for (const framework of FRAMEWORKS) {
 		}
 	});
 
+	// Unframework compiles `isDev` to `process.env.NODE_ENV` on some targets, and an app without Node's
+	// types fails its type check on that.
+	await test(`${framework}: no item needs Node's types`, () => {
+		for (const name of expected) {
+			const { files } = readJson<RegistryItem>(join(REGISTRY_DIR, framework, `${name}.json`));
+			for (const { target, content } of files) {
+				ok(
+					!/\bprocess\.\w/.test(content),
+					`${name}: ${target} reads \`process\`: move its \`isDev\` warning into the headless base`,
+				);
+			}
+		}
+	});
+
 	await test(`${framework}: an item names the other items it carries`, () => {
 		const requires = (name: string) =>
 			readJson<RegistryItem>(join(REGISTRY_DIR, framework, `${name}.json`)).meta.requires;

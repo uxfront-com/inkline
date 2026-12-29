@@ -5,6 +5,7 @@ import type { DateRange } from "../../calendar/types.ts";
 import IField from "../../field/styled/IField.uf.tsx";
 import IDatePicker from "../styled/IDatePicker.uf.tsx";
 
+// Room below the last field, so its calendar opens whole in a frame as tall as the example.
 /**
  * A date past the last one people may pick, with its message, a disabled Date Picker, and a read-only one,
  * which people can still focus and copy.
@@ -18,7 +19,7 @@ export default function DatePickerStates() {
 	const ordered = ref<string | DateRange>("2026-12-21");
 
 	return (
-		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem]">
+		<div class="_display:flex _flex-direction:column _gap:md _width:full _max-width:[20rem] _padding-bottom:[24rem]">
 			<IField id="state-invalid" label="Delivery date">
 				{{
 					default: (control) => (

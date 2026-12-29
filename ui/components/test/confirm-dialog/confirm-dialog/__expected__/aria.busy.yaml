@@ -1,0 +1,23 @@
+- main:
+  - heading "Files" [level=1]
+  - list "Files":
+    - listitem:
+      - button "Delete a"
+      - button "Delete a slowly"
+      - button "Delete a and go on"
+    - listitem:
+      - button "Delete b"
+      - button "Delete b slowly"
+      - button "Delete b and go on"
+    - listitem:
+      - button "Delete c"
+      - button "Delete c slowly"
+      - button "Delete c and go on"
+  - button "Edit"
+  - paragraph
+  - alertdialog "Delete Atlas?":
+    - heading "Delete Atlas?" [level=2]
+    - paragraph: This deletes the project and its 12 files. You can't undo it.
+    - button "Keep project"
+    - button "Delete project" [disabled]
+    - status: Working
