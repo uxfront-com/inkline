@@ -1,0 +1,31 @@
+- button "Before"
+- toolbar "Text formatting":
+  - button "Undo"
+  - button "Redo"
+  - button "Paste" [disabled]
+  - button "Never" [disabled]
+  - separator
+  - group "Text style":
+    - button "Bold" [pressed]
+    - button "Italic"
+  - radiogroup "Alignment":
+    - radio "Left"
+    - text: Left
+    - radio "Center" [checked]
+    - text: Center
+    - radio "Right"
+    - text: Right
+  - separator
+  - button "More"
+  - combobox "Font": Sans
+  - checkbox "Rulers"
+  - text: Rulers
+  - button "Link"
+  - link "Help":
+    - /url: "#help"
+- button "After"
+- button "Add or remove Redo"
+- button "Turn Undo off or on"
+- button "Add a font"
+- status: bold center sans false
+- status: 0 undone, 0 redone,

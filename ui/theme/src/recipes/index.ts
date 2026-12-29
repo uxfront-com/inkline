@@ -55,5 +55,6 @@ export * from "./textarea";
 export * from "./time-picker";
 export * from "./toast";
 export * from "./toggle";
+export * from "./toolbar";
 export * from "./tooltip";
 export * from "./tree-view";
