@@ -1,7 +1,8 @@
 import { describeTargets, it, mount, mountScenario } from "@unframework.dev/testing";
-import { afterEach, expect, vi } from "vitest";
+import { afterEach, expect, onTestFinished, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
+import { stir } from "../../slider/pointer";
 import {
 	changes,
 	control,
@@ -27,6 +28,8 @@ import CarouselCase from "./CarouselCase.uf.tsx";
 const interactive = { requires: ["interactivity"] } as const;
 /** A busy page can hold a scroll up for longer than the second a poll waits by default. */
 const ARRIVES = { timeout: 5000 };
+/** A list that stalls on the way and then has to be still takes longer. */
+const COMES_TO_REST = { timeout: 10_000 };
 const PHONE = 320;
 const FIVE = ["1 of 5", "2 of 5", "3 of 5", "4 of 5", "5 of 5"];
 
@@ -42,17 +45,86 @@ const three = { look: "case-three", total: 8 };
 
 async function ready(props: Record<string, unknown> = {}) {
 	const view = await mount(CarouselCase, { props: { ...one, ...props } });
-	await expect.poll(() => count(view)).toBeTruthy();
+	await expect.poll(() => count(view), ARRIVES).toBeTruthy();
 	return view;
 }
 const next = (view: Page) => part(view, "next");
 const previous = (view: Page) => part(view, "previous");
 const isOff = (button: HTMLElement) => button.getAttribute("aria-disabled") === "true";
-/** Reaches a place, and gives the scroll's end time to come. */
+/**
+ * Comes to rest at a place, and stays there. The list is at rest once it has been still for a few frames
+ * too, since a scroll waits while a busy page draws nothing. Chromium can stop drawing after a long stall
+ * until some input comes, so after a second of that this moves the mouse in the page's corner.
+ */
 async function rests(view: Page, place: string) {
-	await expect.poll(() => count(view)).toBe(place);
-	await pause(RESTED);
-	expect(count(view)).toBe(place);
+	let at = list(view).scrollLeft;
+	let since = performance.now();
+	let drawn = 0;
+	let drew = since;
+	let frame = 0;
+	const draw = () => {
+		drawn++;
+		drew = performance.now();
+		frame = requestAnimationFrame(draw);
+	};
+	draw();
+	try {
+		await expect
+			.poll(async () => {
+				if (performance.now() - drew > 1000) {
+					await stir();
+				}
+				const now = list(view).scrollLeft;
+				if (now !== at) {
+					at = now;
+					since = performance.now();
+					drawn = 0;
+				}
+				return performance.now() - since >= RESTED && drawn > 5 && count(view);
+			}, COMES_TO_REST)
+			.toBe(place);
+	} finally {
+		cancelAnimationFrame(frame);
+	}
+}
+
+/** Holds every frame for 200 ms, longer than the pause that ends a scroll. */
+function slowly() {
+	let slow = true;
+	const hold = () => {
+		if (!slow) {
+			return;
+		}
+		const end = performance.now() + 200;
+		while (performance.now() < end) {
+			// The frame waits.
+		}
+		requestAnimationFrame(hold);
+	};
+	requestAnimationFrame(hold);
+	onTestFinished(() => {
+		slow = false;
+	});
+}
+
+/** Gives the page no frame of its own, as while it's stuck. Each call of what this returns gives it one. */
+function holdFrames() {
+	let held = new Map<number, FrameRequestCallback>();
+	let id = 0;
+	vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+		held.set(++id, callback);
+		return id;
+	});
+	vi.spyOn(window, "cancelAnimationFrame").mockImplementation((frame) => {
+		held.delete(frame);
+	});
+	return () => {
+		const frame = held;
+		held = new Map();
+		for (const callback of frame.values()) {
+			callback(performance.now());
+		}
+	};
 }
 
 describeTargets("carousel/carousel", () => {
@@ -175,8 +247,10 @@ describeTargets("carousel/carousel", () => {
 			next(view).click();
 			next(view).click();
 			await rests(view, "4 of 5");
+			await expect.poll(heard, ARRIVES).toEqual(["Garden, 4 of 5"]);
+			await expect.poll(() => value(view), ARRIVES).toBe("s4");
+			await pause(RESTED);
 			expect(heard()).toEqual(["Garden, 4 of 5"]);
-			expect(value(view)).toBe("s4");
 		},
 	);
 
@@ -657,13 +731,117 @@ describeTargets("carousel/carousel", () => {
 		{ requires: ["interactivity"], timeout: 30_000 },
 		async () => {
 			const view = await mount(CarouselCase, { props: { look: "case-one" } });
-			await expect.poll(() => count(view)).toBeTruthy();
+			await expect.poll(() => count(view), ARRIVES).toBeTruthy();
 			part(view, "next").click();
 			await pause(30);
 			await userEvent.wheel(list(view), { delta: { y: 40 } });
 			part(view, "next").click();
-			await pause(2 * RESTED);
+			await rests(view, "3 of 5");
 			expect(seen(view)).toBe("3");
+		},
+	);
+
+	it(
+		"carousel/quick-presses: says no slide on the way on a page that draws slowly",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await ready();
+			slowly();
+			for (const wait of [40, 120]) {
+				next(view).click();
+				await pause(wait);
+				previous(view).click();
+				await rests(view, "1 of 5");
+			}
+			expect(heard()).toEqual([]);
+			expect(changes(view)).toBe("");
+		},
+	);
+
+	it(
+		"carousel/quick-presses: ends a press only once the page has drawn the list at rest for two frames",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await ready();
+			const draw = holdFrames();
+			const reported = async () => {
+				await pause(50);
+				return [changes(view), ...heard()];
+			};
+			next(view).click();
+			await expect.poll(() => seen(view), ARRIVES).toBe("2");
+			await pause(RESTED);
+			expect(await reported()).toEqual([""]);
+			draw();
+			expect(await reported()).toEqual([""]);
+			// The list moves again, so the frame before doesn't count.
+			list(view).dispatchEvent(new Event("scroll"));
+			draw();
+			expect(await reported()).toEqual([""]);
+			await expect
+				.poll(() => {
+					draw();
+					return value(view);
+				}, ARRIVES)
+				.toBe("s2");
+			await expect.poll(heard, ARRIVES).toEqual(["Hall, 2 of 5"]);
+		},
+	);
+
+	it(
+		"carousel/quick-presses: says nothing of a press once people wheel the list sideways",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			for (const wheel of [{ deltaX: 40 }, { deltaY: 40, shiftKey: true }]) {
+				const view = await ready();
+				next(view).click();
+				list(view).dispatchEvent(new WheelEvent("wheel", wheel));
+				await rests(view, "2 of 5");
+				await expect.poll(() => value(view), ARRIVES).toBe("s2");
+				await pause(RESTED);
+				expect(heard()).toEqual([]);
+				await view.unmount();
+			}
+		},
+	);
+
+	it(
+		"carousel/quick-presses: goes on to the slide when scrolling the page stops the press",
+		{ requires: ["interactivity"], timeout: 60_000 },
+		async () => {
+			const said: Array<string> = [];
+			for (const wait of [0, 15, 30, 45]) {
+				const view = await ready();
+				next(view).click();
+				await pause(wait);
+				await userEvent.wheel(list(view), { delta: { y: 40 } });
+				await rests(view, "2 of 5");
+				said.push("Hall, 2 of 5");
+				await expect.poll(heard, ARRIVES).toEqual(said);
+				await view.unmount();
+			}
+		},
+	);
+
+	it(
+		"carousel/quick-presses: goes on to the slide when people keep scrolling the page after the press",
+		{ requires: ["interactivity"], timeout: 30_000 },
+		async () => {
+			const view = await ready();
+			const scrolls = vi.spyOn(list(view), "scrollTo");
+			next(view).click();
+			// Each wheel comes just after a scroll has started, which is when it can stop one.
+			let wheels = 0;
+			const end = performance.now() + 2500;
+			while (performance.now() < end) {
+				if (wheels < 3 && scrolls.mock.calls.length > wheels) {
+					wheels++;
+					await userEvent.wheel(list(view), { delta: { y: 40 } });
+				}
+				await pause(5);
+			}
+			await rests(view, "2 of 5");
+			await expect.poll(heard, ARRIVES).toEqual(["Hall, 2 of 5"]);
 		},
 	);
 });
