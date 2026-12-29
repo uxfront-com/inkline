@@ -32,6 +32,8 @@ export const useColorPickerTrackRecipe = createUseRecipe(
 	(s) => {
 		s.selector(".color-picker-track", {
 			touchAction: "none",
+			// The colors are what people are here to see, so forced colors leaves them.
+			forcedColorAdjust: "none",
 			background:
 				"linear-gradient(to bottom, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%))",
 		});

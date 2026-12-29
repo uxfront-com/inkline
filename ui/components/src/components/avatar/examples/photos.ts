@@ -1,8 +1,8 @@
-// The photos of the Avatar's examples, the same as the Open Components Avatar page's: drawings in
+// The photos of the Avatar's examples, and of the Avatar Group's, the same as the Open Components Avatar page's: drawings in
 // data URLs, so no example shows a real person or loads an image of its own.
 
 /** A drawn portrait. `hue` picks its colors, in OKLCH. */
-function portrait(hue: number): string {
+export function portrait(hue: number): string {
 	const drawing =
 		`<rect width="80" height="80" fill="oklch(88% 0.06 ${hue})"/>` +
 		`<path d="M10 80c0-18 13-27 30-27s30 9 30 27Z" fill="oklch(50% 0.13 ${hue})"/>` +

@@ -1,0 +1,12 @@
+- group: Step 3 of 8 Donaudampfschifffahrtsgesellschaft
+- list "Steps":
+  - listitem:
+    - button "1 Eligibility and residence , done"
+  - listitem:
+    - button "2 Personal details and contacts , done"
+  - listitem: 3 Donaudampfschifffahrtsgesellschaft , current step
+  - listitem: 4 Employment history, last five years , not done yet
+  - listitem: 5 Income, savings and investments , not done yet
+  - listitem: 6 Supporting documents to upload , not done yet
+  - listitem: 7 Declarations and consent forms , not done yet
+  - listitem: 8 Review everything and submit , not done yet

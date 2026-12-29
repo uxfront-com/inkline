@@ -1,0 +1,24 @@
+- navigation "Workspace":
+  - button "Menu"
+  - button "Sidebar" [expanded]
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: "#home"
+    - listitem:
+      - link "Inbox 3 unread":
+        - /url: "#inbox"
+  - paragraph: Workspace
+  - list "Workspace":
+    - listitem:
+      - group:
+        - text: Reports
+        - list:
+          - listitem:
+            - link "Sales New":
+              - /url: "#sales"
+          - listitem:
+            - link "Traffic":
+              - /url: "#traffic"
+    - listitem:
+      - group: Settings

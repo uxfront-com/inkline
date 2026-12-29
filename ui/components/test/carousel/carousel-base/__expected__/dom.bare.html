@@ -1,0 +1,41 @@
+<div>
+  <div aria-label="Photos of the flat" data-size="md" role="group">
+    <div data-slot="header">
+      <div data-slot="controls">
+        <span data-slot="count">
+          "1 of 3"
+        </span>
+        <button aria-label="Previous" data-slot="previous" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <button aria-label="Next" data-slot="next" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <ul aria-label="Slides" data-slot="list" role="list" tabindex="0">
+      <li data-slot="slide">
+        <a href="#kitchen">
+          "Kitchen"
+        </a>
+      </li>
+      <li data-slot="slide">
+        <a href="#hall">
+          "Hall"
+        </a>
+      </li>
+      <li data-slot="slide">
+        <a href="#garden">
+          "Garden"
+        </a>
+      </li>
+    </ul>
+  </div>
+  <p id="hint">
+    "Taken in May"
+  </p>
+</div>

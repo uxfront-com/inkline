@@ -1,6 +1,6 @@
 // The Select's value and the text it shows, with no framework in it, so the markup reads the same on
 // every target, Astro included. Unframework refuses a helper function inside a component's file.
-import type { ListboxRow, ListboxSection } from "../../list/listbox";
+import type { ListboxRow, ListboxSection } from "../../options/listbox";
 import type { SelectItem, SelectOption, SelectTagItem } from "./types.ts";
 
 /** How many values the control reads out one by one, before it reads a count instead. */

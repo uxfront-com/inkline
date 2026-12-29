@@ -1,0 +1,22 @@
+- list "Team":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#mine-ada"
+      - img "Ada Lovelace": AL
+  - listitem:
+    - link "Grace Hopper":
+      - /url: "#mine-grace"
+      - img "Grace Hopper": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#mine-alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#mine-katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#mine-edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"

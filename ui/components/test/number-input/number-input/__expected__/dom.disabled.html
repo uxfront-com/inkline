@@ -1,0 +1,46 @@
+<div dir="ltr">
+  <form id="form">
+    <label for="amount">
+      "Quantity"
+    </label>
+    <div class="-size-md _box-sizing:[border-box] _min-width:[0] _width:[100%] number-input" data-size="md">
+      <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-slot="field">
+        <button aria-controls="amount" aria-label="Decrease Quantity" data-slot="decrease" disabled="" tabindex="-1" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14"></path>
+          </svg>
+        </button>
+        <input aria-describedby="amount-message" autocomplete="off" class="input-field" data-slot="control" disabled="" id="amount" type="text" uf:value="5">
+        <span aria-hidden="true" class="_align-items:[center] _color:2db796d _display:[inline-flex] _flex-shrink:[0] _font-size:sm _gap:0.375 _padding-inline-start:0.5 _user-select:[none] _white-space:[nowrap] input-suffix" data-slot="trailing">
+          <span></span>
+        </span>
+        <button aria-controls="amount" aria-label="Increase Quantity" data-slot="increase" disabled="" tabindex="-1" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+      </div>
+      <p data-slot="message" id="amount-message" lang="en-US"></p>
+    </div>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <button id="outside" type="button">
+    "Outside"
+  </button>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <output id="value">
+    "number:5"
+  </output>
+  <output id="commits"></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

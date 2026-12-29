@@ -1,0 +1,4 @@
+{
+	"description": "The Carousel's examples: two languages on a narrow page, thumbnails that set its value, and slides that all fit.",
+	"main": "../../../src/components/carousel/examples/CarouselPicker.example.uf.tsx"
+}

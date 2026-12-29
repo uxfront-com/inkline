@@ -29,7 +29,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "vite build --mode lib && tsdown && cp -R ../components/dist/registry/qwik dist/registry"
+		"build": "vite build --mode lib && tsdown && cp -R ../components/dist/registry/qwik dist/registry",
+		"test": "vitest run"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "catalog:",

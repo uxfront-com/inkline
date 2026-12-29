@@ -1,0 +1,14 @@
+- article "Ada 10:41":
+  - heading "Ada" [level=3]
+  - time: 10:41
+  - paragraph: Is it ready?
+  - button "Copy Ada's message from 10:41": Copy
+- article "Ada 10:42":
+  - heading "Ada" [level=3]
+  - time: 10:42
+  - paragraph: No rush.
+- article "Du":
+  - heading "Du" [level=4]
+  - text: Bearbeitet
+  - paragraph: Fast.
+  - text: Angehalten

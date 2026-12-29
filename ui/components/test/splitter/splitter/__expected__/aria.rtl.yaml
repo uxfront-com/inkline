@@ -1,0 +1,13 @@
+- button "70"
+- button "95"
+- button "fold"
+- status: 50 folded
+- status
+- status
+- form "Files":
+  - paragraph:
+    - link "Menu":
+      - /url: "#menu"
+    - text: and the hours we open on weekdays
+  - slider "File list width": "100"
+  - button "Send"

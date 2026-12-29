@@ -1,0 +1,7 @@
+{
+	"description": "The headless Confirm Dialog: its markup with no classes, the classes of its parts, and attributes and listeners on the dialog.",
+	"ssr": {
+		"default": { "props": {} },
+		"classes": { "props": { "dressed": true } }
+	}
+}

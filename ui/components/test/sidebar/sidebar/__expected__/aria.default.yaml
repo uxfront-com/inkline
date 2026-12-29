@@ -1,0 +1,32 @@
+- button "Fold"
+- button "Go to Billing"
+- button "Swap the Drawer"
+- status: "unfolded, groups: , closed"
+- navigation "Workspace":
+  - button "Sidebar" [expanded]
+  - text: Acme
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: "#home"
+      - button "More for Home": …
+    - listitem:
+      - link "Inbox 3 unread":
+        - /url: "#inbox"
+      - button "More for Inbox": …
+  - paragraph: Workspace
+  - list "Workspace":
+    - listitem:
+      - group:
+        - text: Reports
+        - list:
+          - listitem:
+            - link "Sales New":
+              - /url: "#sales"
+          - listitem:
+            - link "Traffic":
+              - /url: "#traffic"
+    - listitem:
+      - group: Settings
+  - link "Account":
+    - /url: "#account"

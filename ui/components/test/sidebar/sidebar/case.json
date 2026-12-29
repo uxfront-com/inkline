@@ -1,0 +1,17 @@
+{
+	"description": "The styled sidebar in an app that stores what it says: its markup, the rail, the groups, a small screen's Drawer, a route and the mirrored side.",
+	"ssr": {
+		"default": { "props": {} },
+		"folded": { "props": { "folded": true } },
+		"page": {
+			"props": {
+				"drawer": false,
+				"collapsible": false,
+				"start": "#home",
+				"color": "dark",
+				"variant": "soft",
+				"size": "lg"
+			}
+		}
+	}
+}

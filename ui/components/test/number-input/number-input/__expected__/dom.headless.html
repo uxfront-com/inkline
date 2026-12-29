@@ -1,0 +1,41 @@
+<div dir="ltr">
+  <form id="form">
+    <div data-size="md">
+      <div data-slot="field">
+        <button aria-controls="amount" aria-label="Decrease Quantity" data-slot="decrease" tabindex="-1" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14"></path>
+          </svg>
+        </button>
+        <input aria-describedby="amount-message" aria-label="Quantity" autocomplete="off" class="input-field" data-slot="control" id="amount" type="text" uf:value="5">
+        <button aria-controls="amount" aria-label="Increase Quantity" data-slot="increase" tabindex="-1" type="button">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+        <input data-slot="value" name="amount" type="hidden" value="5">
+      </div>
+      <p data-slot="message" id="amount-message" lang="en-US"></p>
+    </div>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <button id="outside" type="button">
+    "Outside"
+  </button>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <output id="value">
+    "number:5"
+  </output>
+  <output id="commits"></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

@@ -2,10 +2,10 @@
   "version": 1,
   "steps": [
     {
-      "action": "click getByRole('button', { name: 'Toggle menu' })",
+      "action": "click getByRole('button', { name: 'Menu' })",
       "dom": [
         "<div>",
-        "  <button aria-controls=\"menu\" aria-expanded=\"true\" aria-label=\"Toggle menu\" type=\"button\" uf:focused=\"\">",
+        "  <button aria-controls=\"menu\" aria-expanded=\"true\" aria-label=\"Menu\" type=\"button\" uf:focused=\"\">",
         "    <span aria-hidden=\"true\" class=\"hamburger-menu-inner\"></span>",
         "  </button>",
         "  <nav aria-label=\"Main\" id=\"menu\">",
@@ -16,7 +16,7 @@
         "</div>"
       ],
       "aria": [
-        "- button \"Toggle menu\" [expanded]",
+        "- button \"Menu\" [expanded]",
         "- navigation \"Main\":",
         "  - link \"Home\":",
         "    - /url: \"#home\""

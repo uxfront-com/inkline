@@ -79,8 +79,10 @@ const PARTS = new Set([
 	"dropdown-menu-separator",
 ]);
 const ownItems = items.filter((item) => !PARTS.has(item));
-// An item whose page has another name: the Toaster is added on the Toast's page.
+// An item whose page has another name: the Toaster is added on the Toast's page, and the List on
+// the Card's until it has its own.
 const PAGE_NAMES: Record<string, string> = {
+	list: "card",
 	toaster: "toast",
 };
 

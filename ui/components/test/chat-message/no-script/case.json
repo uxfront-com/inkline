@@ -1,0 +1,7 @@
+{
+	"description": "What people get with no script, and on Astro: the server's markup has each message's author, its content and its status.",
+	"main": "../chat-message-base/ChatMessageBaseCase.uf.tsx",
+	"ssr": {
+		"states": { "props": { "scenario": "states" } }
+	}
+}

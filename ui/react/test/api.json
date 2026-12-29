@@ -5,17 +5,23 @@
       "IAccordionItemBase",
       "IAlertBase",
       "IAvatarBase",
+      "IAvatarGroupBase",
       "IBadgeBase",
       "IBreadcrumbBase",
       "IButtonBase",
       "ICalendarBase",
       "ICardBase",
+      "ICarouselBase",
+      "IChatMessageBase",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
+      "IColorPickerBase",
+      "IColorPickerPanelBase",
       "IComboboxBase",
       "ICommandPaletteBase",
       "ICommandPaletteControlBase",
+      "IConfirmDialogBase",
       "IContextMenuBase",
       "IDatePickerBase",
       "IDialogBase",
@@ -27,14 +33,19 @@
       "IDropdownMenuRadioGroupBase",
       "IDropdownMenuRadioItemBase",
       "IDropdownMenuSeparatorBase",
+      "IEmptyStateBase",
       "IFieldBase",
       "IFieldGroupBase",
+      "IFileUploadBase",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
       "IInputPrefixBase",
       "IInputSuffixBase",
       "ILinkBase",
+      "IListBase",
+      "INavigationMenuBase",
+      "INumberInputBase",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -46,9 +57,12 @@
       "IRadioFieldBase",
       "IRadioGroupBase",
       "ISelectBase",
+      "ISidebarBase",
       "ISkeletonBase",
       "ISliderBase",
       "ISpinnerBase",
+      "ISplitterBase",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -59,12 +73,15 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "ITimePickerBase",
       "IToasterBase",
       "IToggleGroupBase",
       "IToggleGroupButtonBase",
       "IToggleGroupRadioBase",
       "ITooltipBase",
       "ITreeViewBase",
+      "confirmDialog",
+      "fileOf",
       "toast"
     ],
     "./styled": [
@@ -72,16 +89,21 @@
       "IAccordionItem",
       "IAlert",
       "IAvatar",
+      "IAvatarGroup",
       "IBadge",
       "IBreadcrumb",
       "IButton",
       "ICalendar",
       "ICard",
+      "ICarousel",
+      "IChatMessage",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
       "ICombobox",
       "ICommandPalette",
+      "IConfirmDialog",
       "IContextMenu",
       "IDatePicker",
       "IDialog",
@@ -93,26 +115,35 @@
       "IDropdownMenuRadioGroup",
       "IDropdownMenuRadioItem",
       "IDropdownMenuSeparator",
+      "IEmptyState",
       "IField",
       "IFieldGroup",
+      "IFileUpload",
       "IHamburgerMenu",
       "IInput",
       "ILink",
+      "IList",
+      "INavigationMenu",
+      "INumberInput",
       "IOtpInput",
       "IPagination",
       "IPopover",
       "IProgress",
       "IRadioGroup",
       "ISelect",
+      "ISidebar",
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "ISplitter",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITabs",
       "ITag",
       "ITagGroup",
       "ITextarea",
+      "ITimePicker",
       "IToaster",
       "IToggleGroup",
       "ITooltip",
@@ -243,6 +274,52 @@
         "srcset",
         "status",
         "statusLabel"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "renderPerson",
+        "restLabel",
+        "shape",
+        "size",
+        "total",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "renderPerson",
+        "renderPopup",
+        "restLabel",
+        "size",
+        "total"
       ],
       "models": [],
       "events": [],
@@ -478,6 +555,97 @@
       "events": [],
       "attributes": true
     },
+    "ICarousel": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "color",
+        "heading",
+        "label",
+        "labels",
+        "locale",
+        "next",
+        "previous",
+        "renderSlide",
+        "size",
+        "slides"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ICarouselBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "heading",
+        "label",
+        "labels",
+        "locale",
+        "next",
+        "previous",
+        "renderSlide",
+        "size",
+        "slides"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IChatMessage": {
+      "props": [
+        "actions",
+        "announce",
+        "author",
+        "avatar",
+        "children",
+        "color",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "side",
+        "size",
+        "status",
+        "time",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessageBase": {
+      "props": [
+        "actions",
+        "announce",
+        "author",
+        "avatar",
+        "children",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "status",
+        "time"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ICheckbox": {
       "props": [
         "ariaDescribedby",
@@ -590,6 +758,93 @@
       ],
       "events": [
         "onCheckedChange"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "swatches",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "icon",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "popup",
+        "readonly",
+        "required",
+        "size",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "props": [
+        "alpha",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "icon",
+        "id",
+        "labels",
+        "locale",
+        "size",
+        "swatches"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
       ],
       "attributes": true
     },
@@ -779,6 +1034,36 @@
         "onRun",
         "onTextChange"
       ],
+      "attributes": true
+    },
+    "IConfirmDialog": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "classes",
+        "close",
+        "closeLabel",
+        "errorMessage",
+        "id",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialogBase": {
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "classes",
+        "close",
+        "closeLabel",
+        "errorMessage",
+        "id",
+        "size"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IContextMenu": {
@@ -1142,6 +1427,33 @@
       "events": [],
       "attributes": true
     },
+    "IEmptyState": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "heading",
+        "headingLevel",
+        "media",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyStateBase": {
+      "props": [
+        "actions",
+        "announce",
+        "children",
+        "heading",
+        "headingLevel",
+        "media"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IField": {
       "props": [
         "control",
@@ -1200,6 +1512,76 @@
       "events": [],
       "attributes": true
     },
+    "IFileUpload": {
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "onCancel",
+        "onFilesChange",
+        "onRemove",
+        "onRetry"
+      ],
+      "attributes": true
+    },
+    "IFileUploadBase": {
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "classes",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "onCancel",
+        "onFilesChange",
+        "onRemove",
+        "onRetry"
+      ],
+      "attributes": true
+    },
     "IHamburgerMenu": {
       "props": [
         "animation",
@@ -1207,6 +1589,8 @@
         "ariaLabel",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size"
       ],
       "models": [
@@ -1221,7 +1605,9 @@
       "props": [
         "ariaControls",
         "ariaLabel",
-        "disabled"
+        "disabled",
+        "label",
+        "showLabel"
       ],
       "models": [
         "open"
@@ -1340,6 +1726,164 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IList": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "divided",
+        "element",
+        "items",
+        "label",
+        "ref",
+        "renderActions",
+        "renderDescription",
+        "renderLabelContent",
+        "renderMedia",
+        "renderMeta",
+        "size"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IListBase": {
+      "props": [
+        "ariaLabelledby",
+        "current",
+        "element",
+        "items",
+        "label",
+        "ref",
+        "renderActions",
+        "renderDescription",
+        "renderItem",
+        "renderLabelContent",
+        "renderMedia",
+        "renderMeta"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenu": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "renderItem",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "props": [
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "renderItem",
+        "renderToggle",
+        "size",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "INumberInput": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "color",
+        "decimals",
+        "decreaseIcon",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon",
+        "labels",
+        "largeStep",
+        "leading",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "trailing",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "decimals",
+        "decreaseIcon",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "increaseIcon",
+        "labels",
+        "largeStep",
+        "leading",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "trailing"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onValueChange"
+      ],
       "attributes": true
     },
     "IOtpInput": {
@@ -1722,6 +2266,71 @@
       ],
       "attributes": true
     },
+    "ISidebar": {
+      "props": [
+        "bar",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "footer",
+        "header",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "renderAction",
+        "renderIcon",
+        "size",
+        "toggleLabel",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange",
+        "onExpandedChange",
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "props": [
+        "bar",
+        "classes",
+        "close",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "footer",
+        "header",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "renderAction",
+        "renderIcon",
+        "size",
+        "toggleLabel"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [
+        "onCollapsedChange",
+        "onExpandedChange",
+        "onOpenChange"
+      ],
+      "attributes": true
+    },
     "ISkeleton": {
       "props": [
         "lines",
@@ -1819,6 +2428,91 @@
       "props": [],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "ISplitter": {
+      "props": [
+        "color",
+        "end",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "start",
+        "step"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onFoldedChange",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ISplitterBase": {
+      "props": [
+        "end",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "start",
+        "step"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "onCommit",
+        "onFoldedChange",
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IStepper": {
+      "props": [
+        "ariaLabelledby",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "props": [
+        "ariaLabelledby",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
       "attributes": true
     },
     "ISwitch": {
@@ -2157,6 +2851,70 @@
       "events": [],
       "attributes": true
     },
+    "ITimePicker": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
+    "ITimePickerBase": {
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "classes",
+        "disabled",
+        "form",
+        "icon",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "unavailable"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "onValueChange"
+      ],
+      "attributes": true
+    },
     "IToaster": {
       "props": [
         "actionHint",
@@ -2335,6 +3093,8 @@
     }
   },
   "functions": [
+    "confirmDialog",
+    "fileOf",
     "toast"
   ]
 }

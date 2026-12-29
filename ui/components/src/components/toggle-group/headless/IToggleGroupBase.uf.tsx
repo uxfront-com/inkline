@@ -43,6 +43,17 @@ export default function IToggleGroupBase({
 					element,
 				);
 			}
+			// Only the styled group has `iconOnly`, but `inkline add` copies its file into apps, where
+			// `isDev` fails the type check without Node's types. So the check is here.
+			if (
+				element?.hasAttribute("data-icon-only") &&
+				element.querySelector('[data-slot="item"]:not(:has([data-slot="leading"] > *))')
+			) {
+				console.warn(
+					"[IToggleGroup] is `iconOnly` and an item has nothing in `leading`, so it looks empty: give each one an icon.",
+					element,
+				);
+			}
 		}
 	});
 	onUnmounted(() => listening?.abort());

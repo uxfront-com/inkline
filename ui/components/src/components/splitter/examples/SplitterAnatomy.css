@@ -1,0 +1,4 @@
+/* The same sizes with every pointer, since the diagram's markers are measured from them. */
+.splitter-anatomy {
+	--splitter--grip--size: 2.75rem;
+}

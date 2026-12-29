@@ -1,0 +1,7 @@
+- heading "Bestellung" [level=2]
+- list "Bestellung":
+  - listitem:
+    - button "1 Warenkorb , erledigt, aktueller Schritt"
+  - listitem:
+    - button "2 Adresse , freiwillig, bitte korrigieren"
+  - listitem: 3 Zahlung , noch offen

@@ -1,0 +1,10 @@
+- group "Saturation and brightness":
+  - slider "Saturation": "76"
+  - slider "Brightness": "96"
+- slider "Hue": "217"
+- slider "Opacity": "50"
+- group "Swatches":
+  - button "Leaf"
+- status: "#3b82f680"
+- status
+- status

@@ -1,4 +1,4 @@
-import { deepStrictEqual } from "node:assert";
+import { deepStrictEqual, doesNotMatch } from "node:assert";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { glob } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
@@ -29,7 +29,6 @@ const NO_ANATOMY: Record<string, string> = {
 	IDropdownMenuRadioItem: "drawn in DropdownMenuAnatomy",
 	IDropdownMenuGroup: "drawn in DropdownMenuAnatomy, as the radio group's heading",
 	IDropdownMenuSeparator: "drawn in DropdownMenuAnatomy",
-	IHamburgerMenu: "no Open Components page yet",
 };
 
 /** The anatomy example of the styled component in `file`, which may not exist. */
@@ -143,4 +142,14 @@ await test("PHYSICAL_MARKERS lists only markers with a physical side", () => {
 			.map((number) => `${example} ${number}`);
 	});
 	deepStrictEqual(stale, [], "Remove these entries from PHYSICAL_MARKERS");
+});
+
+// A prop an example sets gets no control in its playground, and a photo covers the avatar's color and
+// variant, so with a `src` those controls change nothing and the photo can't be changed either.
+await test("the Avatar's playground leaves the photo to its control", () => {
+	const source = readFileSync(
+		"src/components/avatar/examples/AvatarPlayground.example.uf.tsx",
+		"utf8",
+	);
+	doesNotMatch(source, /\ssrc=/, "Show a photo in AvatarDefault, not in AvatarPlayground");
 });

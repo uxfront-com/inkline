@@ -1,0 +1,8 @@
+- list "Teams":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+- button "+1 more person": "+1"

@@ -1,0 +1,18 @@
+- group: Step 2 of 4 Address Payment, needs a fix Gift note, needs a fix
+- list "Done":
+  - listitem: 1 Cart , done
+  - listitem:
+    - button "2 Address , done, current step"
+  - listitem:
+    - button "3 Payment , needs a fix"
+  - listitem:
+    - button "4 Gift note , optional, needs a fix"
+- group: Step 3 of 4 Payment Payment, needs a fix Gift note, needs a fix
+- list "Failed":
+  - listitem: 1 Cart , done
+  - listitem:
+    - button "2 Address , done"
+  - listitem:
+    - button "3 Payment , needs a fix, current step"
+  - listitem:
+    - button "4 Gift note , optional, needs a fix"

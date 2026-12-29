@@ -1,0 +1,13 @@
+/* The card in the looks example, whose color the groups on it take for their ring. A plain
+   stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.avatar-group-card {
+	--avatar-group--ring--color: var(--color--primary-100);
+
+	background-color: var(--color--primary-100);
+}
+
+:is(.dark-theme, [data-theme="dark"]) .avatar-group-card {
+	--avatar-group--ring--color: var(--color--primary-800);
+
+	background-color: var(--color--primary-800);
+}

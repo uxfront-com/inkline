@@ -11,8 +11,8 @@
 // Focus stays in the text field, `aria-activedescendant` follows the highlight, and letters, `Space`,
 // `Home`, `End` and the side arrows are the text field's own.
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
-import { countSoon, isComposing, showOption, stepOf } from "../../list/filtering";
-import { moveHighlight } from "../../list/listbox";
+import { countSoon, isComposing, showOption, stepOf } from "../../options/filtering";
+import { moveHighlight } from "../../options/listbox";
 import { CLOSE_REQUEST, closeDialog, closeRequest } from "../dialog/modal";
 import { tidy } from "./rank";
 import { parseShortcut, pressesShortcut } from "./shortcut";

@@ -1,0 +1,22 @@
+- list "Team":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+243 more people": "+243"

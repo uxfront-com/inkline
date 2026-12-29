@@ -1,0 +1,9 @@
+{
+	"description": "The headless Navigation Menu with no stylesheet, so its list is always behind its button: its defaults, a name from a heading, a button of the page's own, the current page twice and what it warns about.",
+	"ssr": {
+		"plain": { "props": {} },
+		"named": { "props": { "scenario": "named" } },
+		"mine": { "props": { "scenario": "mine" } },
+		"twice": { "props": { "scenario": "twice" } }
+	}
+}

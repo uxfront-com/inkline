@@ -1,0 +1,10 @@
+{
+	"description": "The styled Splitter with its recipe: dragging, the keys, the two buttons, folding, focus, what it says and what the app controls.",
+	"ssr": {
+		"default": { "props": {} },
+		"light": { "props": { "color": "light", "value": 35 } },
+		"rtl": {
+			"props": { "dir": "rtl", "orientation": "vertical", "foldable": "end", "folded": true }
+		}
+	}
+}

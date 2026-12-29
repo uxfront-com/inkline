@@ -1,0 +1,200 @@
+<div class="app">
+  <button id="fold" type="button">
+    "Fold"
+  </button>
+  <button id="go" type="button">
+    "Go to Billing"
+  </button>
+  <button id="swap" type="button">
+    "Swap the Drawer"
+  </button>
+  <output id="state">
+    "folded, groups: , closed"
+  </output>
+  <nav aria-label="Workspace" class="_background:color.white _border-color:gray-200 _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-700 _dark:color:white _display:[flex] _flex-direction:[column] _flex-shrink:[0] _font-size:sm _height:[100%] _line-height:normal _overflow:[hidden] _width:sidebar.width mine sidebar" data-collapsed="" data-color="neutral" data-drawer="" data-size="md" id="app">
+    <div data-slot="bar">
+      <button aria-expanded="false" aria-haspopup="dialog" aria-label="Menu" data-slot="open" type="button">
+        <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+          <path d="M2 4h12M2 8h12M2 12h12"></path>
+        </svg>
+      </button>
+      <strong>
+        "Acme"
+      </strong>
+    </div>
+    <div data-slot="panel">
+      <div class="_align-items:[center] _display:[flex] _flex-shrink:[0] _gap:0.5 _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 sidebar-header" data-slot="header">
+        <button aria-expanded="false" aria-label="Sidebar" data-slot="toggle" id="app-toggle" type="button">
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="M2.5 3.5h11v9h-11zM6.5 3.5v9"></path>
+          </svg>
+        </button>
+        <b data-slot="label">
+          "Acme"
+        </b>
+      </div>
+      <div class="_display:[flex] _flex-direction:[column] _flex-grow:[1] _flex-shrink:[1] _gap:0.5 _min-height:[0] _overflow-x:[hidden] _overflow-y:[auto] _padding-bottom:0.5 _padding-left:0.5 _padding-right:0.5 _padding-top:0.5 sidebar-content" data-slot="content">
+        <div class="_display:[flex] _flex-direction:[column] _gap:0.25 _min-width:[0] _padding-bottom:0.5 _padding-top:0.5 _position:[relative] _width:[100%] sidebar-group" data-slot="section">
+          <ul class="_display:[flex] _flex-direction:[column] _gap:0.25 _list-style:[none] _margin-bottom:[0] _margin-top:[0] _min-width:[0] _padding-left:[0] _width:[100%] sidebar-menu" data-slot="list" role="list">
+            <li data-slot="item">
+              <a class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-button" data-slot="link" href="#home" id="app-home">
+                <span aria-hidden="true" data-slot="icon">
+                  <i data-icon="home">
+                    "*"
+                  </i>
+                </span>
+                <span data-slot="label">
+                  "Home"
+                </span>
+              </a>
+              <span class="_align-items:[center] _background:[transparent] _border-radius:sm _border-width:[0] _color:text-weak _cursor:[pointer] _dark:color:gray-400 _dark:hover:background:color.gray-800 _dark:hover:color:gray-200 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[inline-flex] _flex-shrink:[0] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _height:1.5 _hover:background:color.gray-100 _hover:color:text _inset-inline-end:[0.5rem] _justify-content:[center] _outline:[none] _position:[absolute] _top:[50%] _transform:[translateY(-50%)] _transition-duration:[150ms] _transition-property:cf62b7b _transition-timing-function:ease-in-out _width:1.5 sidebar-menu-action" data-slot="action">
+                <button aria-label="More for Home" type="button">
+                  "…"
+                </button>
+              </span>
+              <span aria-hidden="true" class="-placement-end _align-items:[center] _background:color.gray-900 _border-color:gray-800 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-shadow:sm _color:text-inverted _dark:background:color.gray-900 _dark:border-color:gray-800 _dark:color:text _display:[inline-flex] _font-size:xs _font-weight:medium _forced-colors:background:[Canvas] _forced-colors:border-color:[CanvasText] _forced-colors:color:[CanvasText] _line-height:normal _max-width:[32ch] _overflow-wrap:[anywhere] _padding-bottom:0.25 _padding-left:0.5 _padding-right:0.5 _padding-top:0.25 _z-index:z-index.tooltip tooltip" data-placement="end" data-state="closed" id="app-home-tooltip">
+                "Home"
+              </span>
+            </li>
+            <li data-slot="item">
+              <a class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-button" data-slot="link" href="#inbox" id="app-inbox">
+                <span aria-hidden="true" data-slot="icon">
+                  <i data-icon="inbox">
+                    "*"
+                  </i>
+                </span>
+                <span data-slot="label">
+                  "Inbox"
+                </span>
+                <span class="_align-items:[center] _background:color.gray-100 _border-radius:sm _color:text-weak _dark:background:color.gray-800 _dark:color:gray-400 _display:[inline-flex] _flex-shrink:[0] _font-size:xs _font-variant-numeric:[tabular-nums] _font-weight:medium _height:1.25 _inset-inline-end:[0.5rem] _justify-content:[center] _min-width:1.25 _padding-left:0.375 _padding-right:0.375 _pointer-events:[none] _position:[absolute] _top:[50%] _transform:[translateY(-50%)] sidebar-menu-badge" data-slot="badge">
+                  <span aria-hidden="true">
+                    " 3"
+                  </span>
+                  <span data-slot="badge-label">
+                    " 3 unread"
+                  </span>
+                </span>
+              </a>
+              <span class="_align-items:[center] _background:[transparent] _border-radius:sm _border-width:[0] _color:text-weak _cursor:[pointer] _dark:color:gray-400 _dark:hover:background:color.gray-800 _dark:hover:color:gray-200 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[inline-flex] _flex-shrink:[0] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _height:1.5 _hover:background:color.gray-100 _hover:color:text _inset-inline-end:[0.5rem] _justify-content:[center] _outline:[none] _position:[absolute] _top:[50%] _transform:[translateY(-50%)] _transition-duration:[150ms] _transition-property:cf62b7b _transition-timing-function:ease-in-out _width:1.5 sidebar-menu-action" data-slot="action">
+                <button aria-label="More for Inbox" type="button">
+                  "…"
+                </button>
+              </span>
+              <span aria-hidden="true" class="-placement-end _align-items:[center] _background:color.gray-900 _border-color:gray-800 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-shadow:sm _color:text-inverted _dark:background:color.gray-900 _dark:border-color:gray-800 _dark:color:text _display:[inline-flex] _font-size:xs _font-weight:medium _forced-colors:background:[Canvas] _forced-colors:border-color:[CanvasText] _forced-colors:color:[CanvasText] _line-height:normal _max-width:[32ch] _overflow-wrap:[anywhere] _padding-bottom:0.25 _padding-left:0.5 _padding-right:0.5 _padding-top:0.25 _z-index:z-index.tooltip tooltip" data-placement="end" data-state="closed" id="app-inbox-tooltip">
+                "Inbox, 3 unread"
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="_display:[flex] _flex-direction:[column] _gap:0.25 _min-width:[0] _padding-bottom:0.5 _padding-top:0.5 _position:[relative] _width:[100%] sidebar-group" data-slot="section">
+          <p class="_align-items:[center] _color:gray-600 _dark:color:gray-400 _display:[flex] _flex-shrink:[0] _font-size:xs _font-weight:medium _line-height:tight _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _white-space:[nowrap] sidebar-group-label" data-slot="heading" id="app-section-1">
+            "Workspace"
+          </p>
+          <ul aria-labelledby="app-section-1" class="_display:[flex] _flex-direction:[column] _gap:0.25 _list-style:[none] _margin-bottom:[0] _margin-top:[0] _min-width:[0] _padding-left:[0] _width:[100%] sidebar-menu" data-slot="list" role="list">
+            <li data-slot="item">
+              <details data-slot="group">
+                <summary aria-current="true" class="_active:background:color.gray-200 _align-items:[center] _background:color.gray-100 _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:background:color.gray-750 _dark:color:white _dark:focus:background:color.gray-700 _dark:hover:background:color.gray-700 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-150 _font-size:sm _font-weight:medium _gap:0.5 _hover:background:color.gray-150 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-button" data-group="reports" data-slot="trigger" id="app-reports">
+                  <span aria-hidden="true" data-slot="icon">
+                    <i data-icon="reports">
+                      "*"
+                    </i>
+                  </span>
+                  <span data-slot="label">
+                    "Reports"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul class="_border-inline-start-color:gray-200 _border-inline-start-style:border-style.solid _border-inline-start-width:thin _dark:border-inline-start-color:gray-700 _display:[flex] _flex-direction:[column] _gap:0.25 _list-style:[none] _margin-bottom:[0] _margin-inline-start:0.625 _margin-top:0.125 _min-width:[0] _padding-inline-start:0.75 sidebar-menu-sub" data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a aria-current="page" class="_active:background:color.gray-200 _align-items:[center] _background:color.gray-100 _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:background:color.gray-750 _dark:color:white _dark:focus:background:color.gray-700 _dark:hover:background:color.gray-700 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-150 _font-size:sm _font-weight:medium _gap:0.5 _hover:background:color.gray-150 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-sub-button" data-slot="link" href="#sales" id="app-sales">
+                      <span data-slot="label">
+                        "Sales"
+                      </span>
+                      <span class="_align-items:[center] _background:color.gray-100 _border-radius:sm _color:text-weak _dark:background:color.gray-800 _dark:color:gray-400 _display:[inline-flex] _flex-shrink:[0] _font-size:xs _font-variant-numeric:[tabular-nums] _font-weight:medium _height:1.25 _inset-inline-end:[0.5rem] _justify-content:[center] _min-width:1.25 _padding-left:0.375 _padding-right:0.375 _pointer-events:[none] _position:[absolute] _top:[50%] _transform:[translateY(-50%)] sidebar-menu-badge" data-slot="badge">
+                        <span>
+                          " New"
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-sub-button" data-slot="link" href="#traffic" id="app-traffic">
+                      <span data-slot="label">
+                        "Traffic"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+              <span aria-hidden="true" class="-placement-end _align-items:[center] _background:color.gray-900 _border-color:gray-800 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-shadow:sm _color:text-inverted _dark:background:color.gray-900 _dark:border-color:gray-800 _dark:color:text _display:[inline-flex] _font-size:xs _font-weight:medium _forced-colors:background:[Canvas] _forced-colors:border-color:[CanvasText] _forced-colors:color:[CanvasText] _line-height:normal _max-width:[32ch] _overflow-wrap:[anywhere] _padding-bottom:0.25 _padding-left:0.5 _padding-right:0.5 _padding-top:0.25 _z-index:z-index.tooltip tooltip" data-placement="end" data-state="closed" id="app-reports-tooltip">
+                "Reports"
+              </span>
+            </li>
+            <li data-slot="item">
+              <details data-slot="group">
+                <summary class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-button" data-group="settings" data-slot="trigger" id="app-settings">
+                  <span aria-hidden="true" data-slot="icon">
+                    <i data-icon="settings">
+                      "*"
+                    </i>
+                  </span>
+                  <span data-slot="label">
+                    "Settings"
+                  </span>
+                  <svg aria-hidden="true" data-slot="chevron" fill="none" height="16" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                    <path d="m4 6 4 4 4-4"></path>
+                  </svg>
+                </summary>
+                <ul class="_border-inline-start-color:gray-200 _border-inline-start-style:border-style.solid _border-inline-start-width:thin _dark:border-inline-start-color:gray-700 _display:[flex] _flex-direction:[column] _gap:0.25 _list-style:[none] _margin-bottom:[0] _margin-inline-start:0.625 _margin-top:0.125 _min-width:[0] _padding-inline-start:0.75 sidebar-menu-sub" data-slot="sublist" role="list">
+                  <li data-slot="item">
+                    <a class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-sub-button" data-slot="link" href="#members" id="app-members">
+                      <span data-slot="label">
+                        "Members"
+                      </span>
+                    </a>
+                  </li>
+                  <li data-slot="item">
+                    <a class="_active:background:color.gray-200 _align-items:[center] _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:color:gray-200 _dark:focus:background:color.gray-800 _dark:hover:background:color.gray-800 _disabled:cursor:[not-allowed] _disabled:opacity:[0.5] _disabled:pointer-events:[none] _display:[flex] _focus-visible:outline-color:primary _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _focus:background:color.gray-100 _font-size:sm _font-weight:normal _gap:0.5 _hover:background:color.gray-100 _justify-content:[flex-start] _line-height:normal _outline:[none] _overflow:[hidden] _padding-bottom:0.375 _padding-left:0.625 _padding-right:0.625 _padding-top:0.375 _position:[relative] _text-align:[start] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] _white-space:[nowrap] _width:[100%] sidebar-menu-sub-button" data-slot="link" href="#billing" id="app-billing">
+                      <span data-slot="label">
+                        "Billing"
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </details>
+              <span aria-hidden="true" class="-placement-end _align-items:[center] _background:color.gray-900 _border-color:gray-800 _border-radius:sm _border-style:border-style.solid _border-width:thin _box-shadow:sm _color:text-inverted _dark:background:color.gray-900 _dark:border-color:gray-800 _dark:color:text _display:[inline-flex] _font-size:xs _font-weight:medium _forced-colors:background:[Canvas] _forced-colors:border-color:[CanvasText] _forced-colors:color:[CanvasText] _line-height:normal _max-width:[32ch] _overflow-wrap:[anywhere] _padding-bottom:0.25 _padding-left:0.5 _padding-right:0.5 _padding-top:0.25 _z-index:z-index.tooltip tooltip" data-placement="end" data-state="closed" id="app-settings-tooltip">
+                "Settings"
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="_display:[flex] _flex-direction:[column] _flex-shrink:[0] _gap:0.5 _margin-top:[auto] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 sidebar-footer" data-slot="footer">
+        <a href="#account" id="account">
+          "Account"
+        </a>
+      </div>
+    </div>
+    <dialog aria-labelledby="app-drawer-title" class="_background:color.white _border-color:gray-200 _border-inline-end-width:thin _border-style:border-style.solid _border-width:[0] _bottom:[0] _box-shadow:lg _color:text _dark:background:color.gray-900 _dark:border-color:gray-700 _dark:color:white _display:[flex] _flex-direction:[column] _inset-inline-start:[0] _line-height:normal _max-width:[100vw] _overflow:[hidden] _position:[fixed] _top:[0] _width:[16rem] _z-index:[1000] drawer" data-side="start" data-size="sm" id="app-drawer">
+      <div data-slot="header">
+        <h2 data-slot="title" id="app-drawer-title">
+          "Workspace"
+        </h2>
+        <button class="_active:background:color.gray-200 _align-items:[center] _any-pointer-coarse:before:inset:abd02d0 _any-pointer-coarse:before:position:[absolute] _aria-disabled:active:background:[transparent] _aria-disabled:active:color:text _aria-disabled:background:[transparent] _aria-disabled:color:text _aria-disabled:cursor:[not-allowed] _aria-disabled:opacity:[0.75] _aria-expanded:background:color.gray-200 _aria-pressed:background:color.gray-200 _background:[transparent] _border-color:[transparent] _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _cursor:[pointer] _dark:active:background:color.gray-750 _dark:aria-disabled:active:background:[transparent] _dark:aria-disabled:active:color:gray-200 _dark:aria-disabled:background:[transparent] _dark:aria-disabled:color:gray-200 _dark:aria-expanded:background:color.gray-750 _dark:aria-pressed:background:color.gray-750 _dark:color:gray-200 _dark:disabled:background:[transparent] _dark:disabled:color:gray-200 _dark:hover-capable:hover:background:color.gray-800 _dark:hover-capable:hover:color:gray-200 _data-loading:cursor:[progress] _disabled:background:[transparent] _disabled:color:text _disabled:cursor:[not-allowed] _disabled:opacity:[0.75] _display:[inline-flex] _focus-visible:outline-color:focus _focus-visible:outline-offset:[2px] _focus-visible:outline-style:[solid] _focus-visible:outline-width:[2px] _font-size:sm _font-weight:medium _forced-colors:focus-visible:outline-color:[Highlight] _gap:0.375 _hover-capable:hover:background:color.gray-100 _hover-capable:hover:color:text _hover-capable:hover:text-decoration-line:[none] _justify-content:[center] _line-height:normal _min-height:2 _min-width:2 _outline:[none] _padding-bottom:0.375 _padding-inline:0.625 _padding-top:0.375 _position:[relative] _text-align:[center] _text-decoration:[none] _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out _user-select:[none] button" data-color="neutral" data-icon-only="" data-size="sm" data-slot="close" data-variant="ghost" type="button">
+          <span aria-hidden="true" data-slot="leading">
+            <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </span>
+          <span data-slot="label">
+            "Close"
+          </span>
+        </button>
+      </div>
+      <div data-slot="body"></div>
+    </dialog>
+  </nav>
+</div>

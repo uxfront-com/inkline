@@ -1,0 +1,12 @@
+- text: Pickup time
+- paragraph: We open at nine.
+- combobox "Pickup time" [invalid]: 10:30 AM
+- button "Show times"
+- paragraph: Team meeting
+- button "Send"
+- button "Preset"
+- button "Late"
+- button "Lock"
+- status: 10:30
+- status
+- status

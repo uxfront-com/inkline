@@ -11,6 +11,9 @@
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
+      "IAvatarGroupBase",
+      "IAvatarGroupBasePerson",
+      "IAvatarGroupBasePopup",
       "IBadgeBase",
       "IBadgeBaseLeading",
       "IBreadcrumbBase",
@@ -30,10 +33,23 @@
       "ICardBaseFooter",
       "ICardBaseHeadingContent",
       "ICardBaseMedia",
+      "ICarouselBase",
+      "ICarouselBaseHeading",
+      "ICarouselBaseNext",
+      "ICarouselBasePrevious",
+      "ICarouselBaseSlide",
+      "IChatMessageBase",
+      "IChatMessageBaseActions",
+      "IChatMessageBaseAvatar",
       "ICheckboxBase",
       "ICheckboxControlBase",
       "ICheckboxGroupBase",
       "ICheckboxGroupBaseOptions",
+      "IColorPickerBase",
+      "IColorPickerBaseIcon",
+      "IColorPickerBasePopup",
+      "IColorPickerPanelBase",
+      "IColorPickerPanelBaseIcon",
       "IComboboxBase",
       "IComboboxBaseArrow",
       "IComboboxBaseGroupLabel",
@@ -49,6 +65,7 @@
       "ICommandPaletteBaseCommand",
       "ICommandPaletteBaseIcon",
       "ICommandPaletteControlBase",
+      "IConfirmDialogBase",
       "IContextMenuBase",
       "IDatePickerBase",
       "IDatePickerBaseIcon",
@@ -71,9 +88,15 @@
       "IDropdownMenuRadioGroupBaseHeading",
       "IDropdownMenuRadioItemBase",
       "IDropdownMenuSeparatorBase",
+      "IEmptyStateBase",
+      "IEmptyStateBaseActions",
+      "IEmptyStateBaseDefault",
+      "IEmptyStateBaseMedia",
       "IFieldBase",
       "IFieldBaseDefault",
       "IFieldGroupBase",
+      "IFileUploadBase",
+      "IFileUploadBaseIcon",
       "IHamburgerMenuBase",
       "IInputBase",
       "IInputControlBase",
@@ -82,6 +105,21 @@
       "ILinkBase",
       "ILinkBaseLeading",
       "ILinkBaseTrailing",
+      "IListBase",
+      "IListBaseActions",
+      "IListBaseDescription",
+      "IListBaseItem",
+      "IListBaseLabelContent",
+      "IListBaseMedia",
+      "IListBaseMeta",
+      "INavigationMenuBase",
+      "INavigationMenuBaseItem",
+      "INavigationMenuBaseToggle",
+      "INumberInputBase",
+      "INumberInputBaseDecreaseIcon",
+      "INumberInputBaseIncreaseIcon",
+      "INumberInputBaseLeading",
+      "INumberInputBaseTrailing",
       "IOtpInputBase",
       "IOtpInputControlBase",
       "IPaginationBase",
@@ -106,10 +144,21 @@
       "ISelectBaseSeparator",
       "ISelectBaseTag",
       "ISelectBaseTagItem",
+      "ISidebarBase",
+      "ISidebarBaseAction",
+      "ISidebarBaseBar",
+      "ISidebarBaseClose",
+      "ISidebarBaseFooter",
+      "ISidebarBaseHeader",
+      "ISidebarBaseIcon",
       "ISkeletonBase",
       "ISliderBase",
       "ISliderBaseParts",
       "ISpinnerBase",
+      "ISplitterBase",
+      "ISplitterBaseEnd",
+      "ISplitterBaseStart",
+      "IStepperBase",
       "ISwitchBase",
       "ISwitchControlBase",
       "ISwitchLabelBase",
@@ -134,6 +183,8 @@
       "ITextareaBase",
       "ITextareaControlBase",
       "ITextareaCountBase",
+      "ITimePickerBase",
+      "ITimePickerBaseIcon",
       "IToasterBase",
       "IToasterBaseAction",
       "IToasterBaseClose",
@@ -145,6 +196,8 @@
       "ITreeViewBase",
       "ITreeViewBaseIcon",
       "ITreeViewBaseItem",
+      "confirmDialog",
+      "fileOf",
       "toast"
     ],
     "./styled": [
@@ -156,6 +209,8 @@
       "IAlertActions",
       "IAlertDefault",
       "IAvatar",
+      "IAvatarGroup",
+      "IAvatarGroupPerson",
       "IAvatarIcon",
       "IAvatarImage",
       "IBadge",
@@ -176,9 +231,20 @@
       "ICardFooter",
       "ICardHeadingContent",
       "ICardMedia",
+      "ICarousel",
+      "ICarouselHeading",
+      "ICarouselNext",
+      "ICarouselPrevious",
+      "ICarouselSlide",
+      "IChatMessage",
+      "IChatMessageActions",
+      "IChatMessageAvatar",
+      "IChatMessageDefault",
       "ICheckbox",
       "ICheckboxGroup",
       "ICheckboxGroupItem",
+      "IColorPicker",
+      "IColorPickerIcon",
       "ICombobox",
       "IComboboxArrow",
       "IComboboxGroupLabel",
@@ -190,6 +256,7 @@
       "ICommandPalette",
       "ICommandPaletteCommand",
       "ICommandPaletteIcon",
+      "IConfirmDialog",
       "IContextMenu",
       "IContextMenuDefault",
       "IDatePicker",
@@ -210,9 +277,15 @@
       "IDropdownMenuRadioGroupDefault",
       "IDropdownMenuRadioItem",
       "IDropdownMenuSeparator",
+      "IEmptyState",
+      "IEmptyStateActions",
+      "IEmptyStateDefault",
+      "IEmptyStateMedia",
       "IField",
       "IFieldDefault",
       "IFieldGroup",
+      "IFileUpload",
+      "IFileUploadIcon",
       "IHamburgerMenu",
       "IInput",
       "IInputActions",
@@ -221,6 +294,19 @@
       "ILink",
       "ILinkLeading",
       "ILinkTrailing",
+      "IList",
+      "IListActions",
+      "IListDescription",
+      "IListLabelContent",
+      "IListMedia",
+      "IListMeta",
+      "INavigationMenu",
+      "INavigationMenuItem",
+      "INumberInput",
+      "INumberInputDecreaseIcon",
+      "INumberInputIncreaseIcon",
+      "INumberInputLeading",
+      "INumberInputTrailing",
       "IOtpInput",
       "IPagination",
       "IPopover",
@@ -235,9 +321,19 @@
       "ISelectSelected",
       "ISelectSeparator",
       "ISelectTag",
+      "ISidebar",
+      "ISidebarAction",
+      "ISidebarBar",
+      "ISidebarFooter",
+      "ISidebarHeader",
+      "ISidebarIcon",
       "ISkeleton",
       "ISlider",
       "ISpinner",
+      "ISplitter",
+      "ISplitterEnd",
+      "ISplitterStart",
+      "IStepper",
       "ISwitch",
       "ITable",
       "ITableCell",
@@ -256,6 +352,8 @@
       "ITagLeading",
       "ITagRemove",
       "ITextarea",
+      "ITimePicker",
+      "ITimePickerIcon",
       "IToaster",
       "IToggleGroup",
       "IToggleGroupLeading",
@@ -424,6 +522,63 @@
         "status",
         "statusLabel",
         "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroup": {
+      "selectors": [
+        "uf-i-avatar-group"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "color",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "shape",
+        "size",
+        "style",
+        "total",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAvatarGroupBase": {
+      "selectors": [
+        "uf-i-avatar-group-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "closeLabel",
+        "countHref",
+        "label",
+        "max",
+        "people",
+        "peopleLabel",
+        "personLabel",
+        "plain",
+        "restLabel",
+        "size",
+        "style",
+        "total",
         "ufAttributes",
         "ufListeners"
       ],
@@ -690,6 +845,107 @@
       "events": [],
       "attributes": true
     },
+    "ICarousel": {
+      "selectors": [
+        "uf-i-carousel"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ICarouselBase": {
+      "selectors": [
+        "uf-i-carousel-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaLabelledby",
+        "class",
+        "label",
+        "labels",
+        "locale",
+        "size",
+        "slides",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessage": {
+      "selectors": [
+        "uf-i-chat-message"
+      ],
+      "props": [
+        "announce",
+        "author",
+        "class",
+        "color",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "side",
+        "size",
+        "status",
+        "style",
+        "time",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IChatMessageBase": {
+      "selectors": [
+        "uf-i-chat-message-base"
+      ],
+      "props": [
+        "announce",
+        "author",
+        "class",
+        "continued",
+        "datetime",
+        "dir",
+        "edited",
+        "headingLevel",
+        "labels",
+        "lang",
+        "status",
+        "style",
+        "time",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "ICheckbox": {
       "selectors": [
         "uf-i-checkbox"
@@ -832,6 +1088,108 @@
       "models": [],
       "events": [
         "checkedChange"
+      ],
+      "attributes": true
+    },
+    "IColorPicker": {
+      "selectors": [
+        "uf-i-color-picker"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerBase": {
+      "selectors": [
+        "uf-i-color-picker-base"
+      ],
+      "props": [
+        "alpha",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "form",
+        "id",
+        "inline",
+        "labels",
+        "locale",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IColorPickerPanelBase": {
+      "selectors": [
+        "uf-i-color-picker-panel-base"
+      ],
+      "props": [
+        "alpha",
+        "class",
+        "classes",
+        "disabled",
+        "eyedropper",
+        "id",
+        "labels",
+        "locale",
+        "size",
+        "style",
+        "swatches",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
       ],
       "attributes": true
     },
@@ -1022,6 +1380,47 @@
         "openChange",
         "run"
       ],
+      "attributes": true
+    },
+    "IConfirmDialog": {
+      "selectors": [
+        "uf-i-confirm-dialog"
+      ],
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IConfirmDialogBase": {
+      "selectors": [
+        "uf-i-confirm-dialog-base"
+      ],
+      "props": [
+        "busyLabel",
+        "cancelLabel",
+        "class",
+        "classes",
+        "errorMessage",
+        "id",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IContextMenu": {
@@ -1497,6 +1896,41 @@
       "events": [],
       "attributes": true
     },
+    "IEmptyState": {
+      "selectors": [
+        "uf-i-empty-state"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IEmptyStateBase": {
+      "selectors": [
+        "uf-i-empty-state-base"
+      ],
+      "props": [
+        "announce",
+        "class",
+        "heading",
+        "headingLevel",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
     "IField": {
       "selectors": [
         "uf-i-field"
@@ -1579,6 +2013,87 @@
       "events": [],
       "attributes": true
     },
+    "IFileUpload": {
+      "selectors": [
+        "uf-i-file-upload"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
+      "attributes": true
+    },
+    "IFileUploadBase": {
+      "selectors": [
+        "uf-i-file-upload-base"
+      ],
+      "props": [
+        "accept",
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "capture",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "locale",
+        "maxFiles",
+        "maxSize",
+        "multiple",
+        "name",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "files"
+      ],
+      "events": [
+        "remove",
+        "retry",
+        "ufCancel"
+      ],
+      "attributes": true
+    },
     "IHamburgerMenu": {
       "selectors": [
         "uf-i-hamburger-menu"
@@ -1590,6 +2105,8 @@
         "class",
         "color",
         "disabled",
+        "label",
+        "showLabel",
         "size",
         "style",
         "ufAttributes",
@@ -1610,6 +2127,8 @@
         "ariaLabel",
         "class",
         "disabled",
+        "label",
+        "showLabel",
         "style",
         "ufAttributes",
         "ufListeners"
@@ -1764,6 +2283,177 @@
       ],
       "models": [],
       "events": [],
+      "attributes": true
+    },
+    "IList": {
+      "selectors": [
+        "uf-i-list"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "current",
+        "divided",
+        "element",
+        "items",
+        "label",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IListBase": {
+      "selectors": [
+        "uf-i-list-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "current",
+        "element",
+        "items",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenu": {
+      "selectors": [
+        "uf-i-navigation-menu"
+      ],
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "INavigationMenuBase": {
+      "selectors": [
+        "uf-i-navigation-menu-base"
+      ],
+      "props": [
+        "class",
+        "collapse",
+        "color",
+        "current",
+        "items",
+        "label",
+        "menuLabel",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "variant"
+      ],
+      "models": [
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "INumberInput": {
+      "selectors": [
+        "uf-i-number-input"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "INumberInputBase": {
+      "selectors": [
+        "uf-i-number-input-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "decimals",
+        "disabled",
+        "form",
+        "grouping",
+        "id",
+        "labels",
+        "largeStep",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "placeholder",
+        "readonly",
+        "required",
+        "size",
+        "step",
+        "steppers",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
       "attributes": true
     },
     "IOtpInput": {
@@ -2216,6 +2906,67 @@
       "events": [],
       "attributes": true
     },
+    "ISidebar": {
+      "selectors": [
+        "uf-i-sidebar"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "color",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "variant"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ISidebarBase": {
+      "selectors": [
+        "uf-i-sidebar-base"
+      ],
+      "props": [
+        "class",
+        "classes",
+        "closeLabel",
+        "collapsible",
+        "current",
+        "drawer",
+        "id",
+        "items",
+        "label",
+        "openLabel",
+        "size",
+        "style",
+        "toggleLabel",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "collapsed",
+        "expanded",
+        "open"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "ISkeleton": {
       "selectors": [
         "uf-i-skeleton"
@@ -2349,6 +3100,107 @@
         "ufListeners"
       ],
       "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "ISplitter": {
+      "selectors": [
+        "uf-i-splitter"
+      ],
+      "props": [
+        "class",
+        "color",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "ISplitterBase": {
+      "selectors": [
+        "uf-i-splitter-base"
+      ],
+      "props": [
+        "class",
+        "foldable",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "orientation",
+        "step",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "folded",
+        "value"
+      ],
+      "events": [
+        "commit"
+      ],
+      "attributes": true
+    },
+    "IStepper": {
+      "selectors": [
+        "uf-i-stepper"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IStepperBase": {
+      "selectors": [
+        "uf-i-stepper-base"
+      ],
+      "props": [
+        "ariaLabelledby",
+        "class",
+        "color",
+        "label",
+        "labels",
+        "orientation",
+        "size",
+        "steps",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [
+        "value"
+      ],
       "events": [],
       "attributes": true
     },
@@ -2750,6 +3602,79 @@
       "events": [],
       "attributes": true
     },
+    "ITimePicker": {
+      "selectors": [
+        "uf-i-time-picker"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "color",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "ufPassed",
+        "unavailable",
+        "variant"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "ITimePickerBase": {
+      "selectors": [
+        "uf-i-time-picker-base"
+      ],
+      "props": [
+        "ariaDescribedby",
+        "ariaInvalid",
+        "ariaLabel",
+        "ariaLabelledby",
+        "class",
+        "classes",
+        "disabled",
+        "form",
+        "id",
+        "interval",
+        "labels",
+        "locale",
+        "max",
+        "min",
+        "name",
+        "openAt",
+        "readonly",
+        "required",
+        "size",
+        "style",
+        "ufAttributes",
+        "ufListeners",
+        "unavailable"
+      ],
+      "models": [
+        "value"
+      ],
+      "events": [],
+      "attributes": true
+    },
     "IToaster": {
       "selectors": [
         "uf-i-toaster"
@@ -3026,6 +3951,21 @@
         "ng-template[ufIAvatarBaseImage]"
       ]
     },
+    "IAvatarGroupBasePerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePerson]"
+      ]
+    },
+    "IAvatarGroupBasePopup": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupBasePopup]"
+      ]
+    },
+    "IAvatarGroupPerson": {
+      "selectors": [
+        "ng-template[ufIAvatarGroupPerson]"
+      ]
+    },
     "IAvatarIcon": {
       "selectors": [
         "ng-template[ufIAvatarIcon]"
@@ -3171,9 +4111,94 @@
         "ng-template[ufICardMedia]"
       ]
     },
+    "ICarouselBaseHeading": {
+      "selectors": [
+        "ng-template[ufICarouselBaseHeading]"
+      ]
+    },
+    "ICarouselBaseNext": {
+      "selectors": [
+        "ng-template[ufICarouselBaseNext]"
+      ]
+    },
+    "ICarouselBasePrevious": {
+      "selectors": [
+        "ng-template[ufICarouselBasePrevious]"
+      ]
+    },
+    "ICarouselBaseSlide": {
+      "selectors": [
+        "ng-template[ufICarouselBaseSlide]"
+      ]
+    },
+    "ICarouselHeading": {
+      "selectors": [
+        "ng-template[ufICarouselHeading]"
+      ]
+    },
+    "ICarouselNext": {
+      "selectors": [
+        "ng-template[ufICarouselNext]"
+      ]
+    },
+    "ICarouselPrevious": {
+      "selectors": [
+        "ng-template[ufICarouselPrevious]"
+      ]
+    },
+    "ICarouselSlide": {
+      "selectors": [
+        "ng-template[ufICarouselSlide]"
+      ]
+    },
+    "IChatMessageActions": {
+      "selectors": [
+        "ng-template[ufIChatMessageActions]"
+      ]
+    },
+    "IChatMessageAvatar": {
+      "selectors": [
+        "ng-template[ufIChatMessageAvatar]"
+      ]
+    },
+    "IChatMessageBaseActions": {
+      "selectors": [
+        "ng-template[ufIChatMessageBaseActions]"
+      ]
+    },
+    "IChatMessageBaseAvatar": {
+      "selectors": [
+        "ng-template[ufIChatMessageBaseAvatar]"
+      ]
+    },
+    "IChatMessageDefault": {
+      "selectors": [
+        "ng-template[ufIChatMessageDefault]"
+      ]
+    },
     "ICheckboxGroupBaseOptions": {
       "selectors": [
         "ng-template[ufICheckboxGroupBaseOptions]"
+      ]
+    },
+    "IColorPickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerBaseIcon]"
+      ]
+    },
+    "IColorPickerBasePopup": {
+      "selectors": [
+        "ng-template[ufIColorPickerBasePopup]"
+      ]
+    },
+    "IColorPickerIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerIcon]"
+      ]
+    },
+    "IColorPickerPanelBaseIcon": {
+      "selectors": [
+        "ng-template[ufIColorPickerPanelBaseIcon]"
       ]
     },
     "IComboboxArrow": {
@@ -3381,6 +4406,36 @@
         "ng-template[ufIDropdownMenuRadioGroupDefault]"
       ]
     },
+    "IEmptyStateActions": {
+      "selectors": [
+        "ng-template[ufIEmptyStateActions]"
+      ]
+    },
+    "IEmptyStateBaseActions": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseActions]"
+      ]
+    },
+    "IEmptyStateBaseDefault": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseDefault]"
+      ]
+    },
+    "IEmptyStateBaseMedia": {
+      "selectors": [
+        "ng-template[ufIEmptyStateBaseMedia]"
+      ]
+    },
+    "IEmptyStateDefault": {
+      "selectors": [
+        "ng-template[ufIEmptyStateDefault]"
+      ]
+    },
+    "IEmptyStateMedia": {
+      "selectors": [
+        "ng-template[ufIEmptyStateMedia]"
+      ]
+    },
     "IFieldBaseDefault": {
       "selectors": [
         "ng-template[ufIFieldBaseDefault]"
@@ -3389,6 +4444,16 @@
     "IFieldDefault": {
       "selectors": [
         "ng-template[ufIFieldDefault]"
+      ]
+    },
+    "IFileUploadBaseIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadBaseIcon]"
+      ]
+    },
+    "IFileUploadIcon": {
+      "selectors": [
+        "ng-template[ufIFileUploadIcon]"
       ]
     },
     "IInputActions": {
@@ -3424,6 +4489,116 @@
     "ILinkTrailing": {
       "selectors": [
         "ng-template[ufILinkTrailing]"
+      ]
+    },
+    "IListActions": {
+      "selectors": [
+        "ng-template[ufIListActions]"
+      ]
+    },
+    "IListBaseActions": {
+      "selectors": [
+        "ng-template[ufIListBaseActions]"
+      ]
+    },
+    "IListBaseDescription": {
+      "selectors": [
+        "ng-template[ufIListBaseDescription]"
+      ]
+    },
+    "IListBaseItem": {
+      "selectors": [
+        "ng-template[ufIListBaseItem]"
+      ]
+    },
+    "IListBaseLabelContent": {
+      "selectors": [
+        "ng-template[ufIListBaseLabelContent]"
+      ]
+    },
+    "IListBaseMedia": {
+      "selectors": [
+        "ng-template[ufIListBaseMedia]"
+      ]
+    },
+    "IListBaseMeta": {
+      "selectors": [
+        "ng-template[ufIListBaseMeta]"
+      ]
+    },
+    "IListDescription": {
+      "selectors": [
+        "ng-template[ufIListDescription]"
+      ]
+    },
+    "IListLabelContent": {
+      "selectors": [
+        "ng-template[ufIListLabelContent]"
+      ]
+    },
+    "IListMedia": {
+      "selectors": [
+        "ng-template[ufIListMedia]"
+      ]
+    },
+    "IListMeta": {
+      "selectors": [
+        "ng-template[ufIListMeta]"
+      ]
+    },
+    "INavigationMenuBaseItem": {
+      "selectors": [
+        "ng-template[ufINavigationMenuBaseItem]"
+      ]
+    },
+    "INavigationMenuBaseToggle": {
+      "selectors": [
+        "ng-template[ufINavigationMenuBaseToggle]"
+      ]
+    },
+    "INavigationMenuItem": {
+      "selectors": [
+        "ng-template[ufINavigationMenuItem]"
+      ]
+    },
+    "INumberInputBaseDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseDecreaseIcon]"
+      ]
+    },
+    "INumberInputBaseIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseIncreaseIcon]"
+      ]
+    },
+    "INumberInputBaseLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseLeading]"
+      ]
+    },
+    "INumberInputBaseTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputBaseTrailing]"
+      ]
+    },
+    "INumberInputDecreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputDecreaseIcon]"
+      ]
+    },
+    "INumberInputIncreaseIcon": {
+      "selectors": [
+        "ng-template[ufINumberInputIncreaseIcon]"
+      ]
+    },
+    "INumberInputLeading": {
+      "selectors": [
+        "ng-template[ufINumberInputLeading]"
+      ]
+    },
+    "INumberInputTrailing": {
+      "selectors": [
+        "ng-template[ufINumberInputTrailing]"
       ]
     },
     "IPopoverBaseBody": {
@@ -3531,9 +4706,84 @@
         "ng-template[ufISelectTag]"
       ]
     },
+    "ISidebarAction": {
+      "selectors": [
+        "ng-template[ufISidebarAction]"
+      ]
+    },
+    "ISidebarBar": {
+      "selectors": [
+        "ng-template[ufISidebarBar]"
+      ]
+    },
+    "ISidebarBaseAction": {
+      "selectors": [
+        "ng-template[ufISidebarBaseAction]"
+      ]
+    },
+    "ISidebarBaseBar": {
+      "selectors": [
+        "ng-template[ufISidebarBaseBar]"
+      ]
+    },
+    "ISidebarBaseClose": {
+      "selectors": [
+        "ng-template[ufISidebarBaseClose]"
+      ]
+    },
+    "ISidebarBaseFooter": {
+      "selectors": [
+        "ng-template[ufISidebarBaseFooter]"
+      ]
+    },
+    "ISidebarBaseHeader": {
+      "selectors": [
+        "ng-template[ufISidebarBaseHeader]"
+      ]
+    },
+    "ISidebarBaseIcon": {
+      "selectors": [
+        "ng-template[ufISidebarBaseIcon]"
+      ]
+    },
+    "ISidebarFooter": {
+      "selectors": [
+        "ng-template[ufISidebarFooter]"
+      ]
+    },
+    "ISidebarHeader": {
+      "selectors": [
+        "ng-template[ufISidebarHeader]"
+      ]
+    },
+    "ISidebarIcon": {
+      "selectors": [
+        "ng-template[ufISidebarIcon]"
+      ]
+    },
     "ISliderBaseParts": {
       "selectors": [
         "ng-template[ufISliderBaseParts]"
+      ]
+    },
+    "ISplitterBaseEnd": {
+      "selectors": [
+        "ng-template[ufISplitterBaseEnd]"
+      ]
+    },
+    "ISplitterBaseStart": {
+      "selectors": [
+        "ng-template[ufISplitterBaseStart]"
+      ]
+    },
+    "ISplitterEnd": {
+      "selectors": [
+        "ng-template[ufISplitterEnd]"
+      ]
+    },
+    "ISplitterStart": {
+      "selectors": [
+        "ng-template[ufISplitterStart]"
       ]
     },
     "ITableBaseCell": {
@@ -3666,6 +4916,16 @@
         "ng-template[ufITagRemove]"
       ]
     },
+    "ITimePickerBaseIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerBaseIcon]"
+      ]
+    },
+    "ITimePickerIcon": {
+      "selectors": [
+        "ng-template[ufITimePickerIcon]"
+      ]
+    },
     "IToasterBaseAction": {
       "selectors": [
         "ng-template[ufIToasterBaseAction]"
@@ -3708,6 +4968,8 @@
     }
   },
   "functions": [
+    "confirmDialog",
+    "fileOf",
     "toast"
   ]
 }

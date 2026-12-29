@@ -1,0 +1,13 @@
+/* The headless Carousel has no CSS, so this is the page's own, which makes its list scroll. */
+[role="group"][data-size] {
+	width: 300px;
+}
+[role="group"][data-size] > [data-slot="list"] {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+[role="group"][data-size] > [data-slot="list"] > [data-slot="slide"] {
+	flex: 0 0 260px;
+	scroll-snap-align: start;
+}

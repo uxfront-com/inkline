@@ -13,8 +13,8 @@
 // `Space`, `Home`, `End` and the side arrows are the text field's own.
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../announcer/announcer";
 import { startPosition } from "../../floating/position";
-import { countSoon, isComposing, showOption, stepOf } from "../../list/filtering";
-import { moveHighlight } from "../../list/listbox";
+import { countSoon, isComposing, showOption, stepOf } from "../../options/filtering";
+import { moveHighlight } from "../../options/listbox";
 import type { SelectItem, SelectOption } from "../select/types.ts";
 import { fillLabel, flatOptions } from "../select/value";
 import {
@@ -218,14 +218,17 @@ export function connectCombobox(root: HTMLElement, settings: ComboboxSettings): 
 	// the same handler: Chromium hides its message on any later change of focus.
 	select.addEventListener("focus", () => input.focus(), { signal });
 
-	// A form's reset fires before it resets its controls, so this waits until it's done.
+	// A form's reset fires before it resets its controls, so this waits until it's done. Svelte reads the
+	// controls in a timeout it sets while the event is sent, and the second timeout always ends after it.
 	window.addEventListener(
 		"reset",
 		(event) => {
 			if (event.target !== select.form) return;
-			setTimeout(() => {
-				if (!event.defaultPrevented && !signal.aborted) reset(state);
-			});
+			setTimeout(() =>
+				setTimeout(() => {
+					if (!event.defaultPrevented && !signal.aborted) reset(state);
+				}),
+			);
 		},
 		{ signal, capture: true },
 	);

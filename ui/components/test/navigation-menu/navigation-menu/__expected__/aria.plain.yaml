@@ -1,0 +1,11 @@
+- button "Before"
+- navigation "Main":
+  - list:
+    - listitem:
+      - button "Products"
+    - listitem:
+      - button "Support"
+    - listitem:
+      - link "Pricing":
+        - /url: "#pricing"
+- button "After"

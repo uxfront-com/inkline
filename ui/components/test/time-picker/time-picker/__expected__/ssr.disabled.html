@@ -1,0 +1,33 @@
+<div dir="ltr">
+  <form id="form">
+    <label for="time">
+      "Pickup time"
+    </label>
+    <p id="hint">
+      "We open at nine."
+    </p>
+    <div class="_box-sizing:[border-box] _color:text _min-width:[0] _width:[100%] time-picker" data-size="md">
+      <div class="-color-neutral -size-md -variant-default combobox select" data-slot="field" data-state="closed">
+        <input aria-describedby="time-message" autocapitalize="off" autocomplete="off" data-slot="control" disabled="" id="time" name="time" spellcheck="false" type="time" value="09:30">
+      </div>
+      <p data-slot="message" id="time-message" lang="en-US"></p>
+    </div>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <button id="lock" type="button">
+    "Lock"
+  </button>
+  <output id="value">
+    "09:30"
+  </output>
+  <output id="values"></output>
+</div>

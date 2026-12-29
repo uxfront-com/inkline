@@ -1,0 +1,6 @@
+/* Stacked, both panels show, so there's nothing to hide. */
+@container (width < 30rem) {
+	.splitter-fold-files.button {
+		display: none;
+	}
+}

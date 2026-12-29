@@ -1,0 +1,21 @@
+- group:
+  - text: Brand color
+  - textbox "Brand color": "#16a34a"
+  - paragraph: vibrant green
+  - group "Saturation and brightness":
+    - slider "Saturation": "87"
+    - slider "Brightness": "64"
+  - slider "Hue": "142"
+  - slider "Opacity": "100"
+  - group "Swatches":
+    - button "Leaf" [pressed]
+    - button "Clay"
+- button "Send"
+- button "Preset"
+- button "Clear"
+- button "Late"
+- textbox "Clipboard"
+- status: "#16a34a"
+- status
+- status
+- status

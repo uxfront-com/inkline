@@ -1,0 +1,83 @@
+<div>
+  <h2 id="order">
+    "Bestellung"
+  </h2>
+  <div class="-color-neutral -orientation-vertical -size-lg stepper" data-color="neutral" data-orientation="vertical" data-size="lg">
+    <details data-slot="summary">
+      <summary data-slot="trigger">
+        <span data-slot="count">
+          "Schritt 1 von 3"
+        </span>
+        " "
+        <span data-slot="name">
+          "Warenkorb"
+        </span>
+        <span data-slot="problem">
+          "Adresse, bitte korrigieren"
+        </span>
+      </summary>
+    </details>
+    <ol aria-labelledby="order" data-slot="list" role="list">
+      <li data-current="" data-slot="step" data-status="done">
+        <button aria-current="step" data-slot="control" type="button">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "1"
+              </span>
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" width="16">
+                <path d="m3.5 8.5 3 3 6-7"></path>
+              </svg>
+            </span>
+            <span data-slot="label">
+              "Warenkorb"
+            </span>
+            <span data-slot="state">
+              ", erledigt, aktueller Schritt"
+            </span>
+          </span>
+        </button>
+      </li>
+      <li data-optional="" data-slot="step" data-status="error">
+        <button data-slot="control" type="button">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "2"
+              </span>
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" width="16">
+                <path d="M8 3v6m0 3v.5"></path>
+              </svg>
+            </span>
+            <span data-slot="label">
+              "Adresse"
+            </span>
+            <span data-slot="state">
+              ", freiwillig, bitte korrigieren"
+            </span>
+            <span aria-hidden="true" data-slot="note">
+              "freiwillig, bitte korrigieren"
+            </span>
+          </span>
+        </button>
+      </li>
+      <li data-slot="step" data-status="todo">
+        <span data-slot="control">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "3"
+              </span>
+            </span>
+            <span data-slot="label">
+              "Zahlung"
+            </span>
+            <span data-slot="state">
+              ", noch offen"
+            </span>
+          </span>
+        </span>
+      </li>
+    </ol>
+  </div>
+</div>

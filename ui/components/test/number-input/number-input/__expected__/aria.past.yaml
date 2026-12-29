@@ -1,0 +1,12 @@
+- text: Quantity
+- button "Decrease Quantity"
+- textbox "Quantity" [invalid]: "12"
+- button "Increase Quantity" [disabled]
+- paragraph: Enter 8 or less
+- button "Send"
+- button "Outside"
+- button "Preset"
+- button "Late"
+- status: number:12
+- status
+- status

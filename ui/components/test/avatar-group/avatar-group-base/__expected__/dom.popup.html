@@ -1,0 +1,33 @@
+<div>
+  <div>
+    <ul aria-label="Team" data-slot="list" role="list">
+      <li data-slot="item" style="--avatar-group--level: 2;">
+        <a data-slot="link" href="#ada">
+          <span aria-label="Ada Lovelace" role="img">
+            <span data-slot="initials">
+              "AL"
+            </span>
+          </span>
+        </a>
+      </li>
+      <li data-slot="item" style="--avatar-group--level: 1;">
+        <span aria-label="Grace Hopper, Busy" data-status="busy" role="img">
+          <span data-slot="initials">
+            "GH"
+          </span>
+          <span data-slot="status">
+            <svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="0 0 16 16">
+              <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM3.5 6.25h9v3.5h-9Z"></path>
+            </svg>
+          </span>
+        </span>
+      </li>
+    </ul>
+    <button aria-haspopup="dialog" aria-label="+3 more people" data-slot="count" popovertarget="uf-id-1" type="button">
+      "+3"
+    </button>
+    <div aria-label="Hidden people" class="my-panel" id="uf-id-1" popover="auto" role="dialog">
+      "Alan Turing and two more"
+    </div>
+  </div>
+</div>

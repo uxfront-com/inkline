@@ -40,7 +40,7 @@ Last, the build copies the Svelte registry items from `ui/components/dist/regist
 
 ## Preview
 
-[`wrangler.json`](./wrangler.json) is the `inkline-preview-svelte` Worker, which Cloudflare Workers Builds deploys with this directory as its root. It serves the Svelte preview that `pnpm --filter @inkline/components preview:build:svelte` writes to `ui/components/preview-svelte/`: every example and component on the svelte target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
+[`wrangler.json`](./wrangler.json) is the `inkline-preview-svelte` Worker, which the `inkline-preview` Workers Build deploys with the other previews. It serves the Svelte preview that `pnpm --filter @inkline/components preview:build:svelte` writes to `ui/components/preview-svelte/`: every example and component on the svelte target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
 
 ## See also
 

@@ -42,7 +42,7 @@ const heard = () =>
 	);
 const show = (view: View) => userEvent.click(view.getByRole("button", { name: "Show" }));
 
-type Kind = "polite" | "assertive" | "quiet" | "two" | "rich" | "translated";
+type Kind = "polite" | "assertive" | "quiet" | "two" | "rich" | "folded" | "translated";
 /** Mounts the page and shows the alert `kind` names. */
 async function showLater(kind: Kind) {
 	const view = await mount(AlertBaseCase, { props: { scenario: "later", kind } });
@@ -200,6 +200,17 @@ describeTargets("alert/alert-base", () => {
 				.toEqual([
 					"Error: Couldn't import 2 files. Fix these files: report.csv. notes.txt. Or skip them? Pay with Visa.",
 				]);
+		},
+	);
+
+	it(
+		"alert/announce-polite leaves out what's folded in a closed <details>, and not its summary",
+		interactive,
+		async () => {
+			await showLater("folded");
+			await expect
+				.poll(heard)
+				.toEqual(["Error: Import failed. What happened. What to do. Add one."]);
 		},
 	);
 

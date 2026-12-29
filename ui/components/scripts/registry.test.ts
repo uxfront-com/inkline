@@ -134,6 +134,20 @@ for (const framework of FRAMEWORKS) {
 		}
 	});
 
+	// Unframework compiles `isDev` to `process.env.NODE_ENV` on some targets, and an app without Node's
+	// types fails its type check on that.
+	await test(`${framework}: no item needs Node's types`, () => {
+		for (const name of expected) {
+			const { files } = readJson<RegistryItem>(join(REGISTRY_DIR, framework, `${name}.json`));
+			for (const { target, content } of files) {
+				ok(
+					!/\bprocess\.\w/.test(content),
+					`${name}: ${target} reads \`process\`: move its \`isDev\` warning into the headless base`,
+				);
+			}
+		}
+	});
+
 	await test(`${framework}: an item names the other items it carries`, () => {
 		const requires = (name: string) =>
 			readJson<RegistryItem>(join(REGISTRY_DIR, framework, `${name}.json`)).meta.requires;
@@ -149,6 +163,18 @@ for (const framework of FRAMEWORKS) {
 			files.some(({ path }) => path === "components/select/styled/ISelect.styleframe.ts"),
 			"ISelect.styleframe.ts is missing",
 		);
+	});
+
+	await test(`${framework}: the time-picker item holds the recipes its field wears`, () => {
+		const { files } = readJson<RegistryItem>(join(REGISTRY_DIR, framework, "time-picker.json"));
+		const paths = new Set(files.map(({ path }) => path));
+		for (const path of [
+			"components/select/styled/ISelect.styleframe.ts",
+			"components/combobox/styled/ICombobox.styleframe.ts",
+			"components/time-picker/styled/ITimePicker.styleframe.ts",
+		]) {
+			ok(paths.has(path), `${path} is missing`);
+		}
 	});
 
 	await test(`${framework}: the accordion item holds the Accordion and its section`, () => {

@@ -1,0 +1,3 @@
+- heading "Shop" [level=2]
+- navigation "Shop":
+  - button "Menu"

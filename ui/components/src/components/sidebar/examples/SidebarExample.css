@@ -1,0 +1,16 @@
+/* A stand-in for an app's page: the sidebar beside the content, and over it on a small screen. A plain
+   stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.sidebar-example {
+	display: flex;
+	width: 45rem;
+	max-width: 100%;
+	height: 24rem;
+}
+@media (width < 48rem) {
+	.sidebar-example {
+		display: block;
+		height: auto;
+		/* Room for the Drawer, since the frame around an embed is as tall as its content. */
+		min-height: 24rem;
+	}
+}

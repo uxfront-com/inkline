@@ -1,0 +1,16 @@
+- text: Photos
+- list "Files":
+  - listitem: contract.pdf 120 kB
+- button "Send"
+- paragraph: Text files only.
+- button "Late"
+- button "Early"
+- button "Step"
+- button "Keep"
+- button "Undo"
+- button "Clear"
+- textbox "Changes"
+- button "Patch"
+- status: contract.pdf
+- status
+- status

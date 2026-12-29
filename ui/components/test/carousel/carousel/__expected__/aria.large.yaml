@@ -1,0 +1,34 @@
+- button "fourth"
+- button "last"
+- button "unknown"
+- button "hide"
+- button "wide"
+- button "before"
+- button "after"
+- button "drop first"
+- button "drop last"
+- button "drop second"
+- status
+- status
+- group "Photos":
+  - heading "Photos" [level=2]
+  - text: 1 of 5
+  - button "Previous" [disabled]
+  - button "Next"
+  - list "Slides":
+    - listitem:
+      - link "Kitchen":
+        - /url: "#s1"
+    - listitem:
+      - link "Hall":
+        - /url: "#s2"
+    - listitem:
+      - link "Bathroom":
+        - /url: "#s3"
+    - listitem:
+      - link "Garden":
+        - /url: "#s4"
+    - listitem:
+      - link "Attic":
+        - /url: "#s5"
+- button "end"

@@ -1,0 +1,62 @@
+<div dir="ltr">
+  <form id="form">
+    <fieldset>
+      <label for="color">
+        "Brand color"
+      </label>
+      <div class="-size-md _box-sizing:[border-box] _color:text _font-size:sm _line-height:normal _min-width:[0] _width:[100%] color-picker-field" data-inline="" data-size="md">
+        <div class="_align-items:[center] _background:color.white _border-color:gray-450 _border-radius:md _border-style:border-style.solid _border-width:thin _color:text _dark:background:color.gray-900 _dark:border-color:gray-500 _dark:color:white _dark:hover-capable:hover:border-color:gray-450 _display:[inline-flex] _focus-within:outline-color:focus _focus-within:outline-offset:[2px] _focus-within:outline-style:[solid] _focus-within:outline-width:[2px] _font-family:[inherit] _font-size:sm _font-weight:normal _forced-colors:focus-within:outline-color:[Highlight] _hover-capable:hover:border-color:gray-500 _line-height:normal _min-height:[2.25rem] _outline:[none] _padding-bottom:0.5 _padding-left:0.75 _padding-right:0.75 _padding-top:0.5 _transition-duration:[150ms] _transition-property:f102251 _transition-timing-function:ease-in-out input" data-slot="field">
+          <span aria-hidden="true" data-slot="preview" style="--color-picker--swatch: #16a34a;"></span>
+          <input aria-describedby="color-message" autocomplete="off" class="input-field" data-slot="control" id="color" spellcheck="false" type="text" uf:value="#16a34a">
+          <input data-slot="value" name="color" type="hidden" value="#16a34a">
+        </div>
+        <p data-slot="message" id="color-message" lang="en-US">
+          "vibrant green"
+        </p>
+        <div data-size="md" data-slot="panel" style="--color-picker--color: #16a34a; --color-picker--hue: 142.12765957446808; --color-picker--x: 86.50306748466258%; --color-picker--y: 36.078431372549026%;">
+          <div class="_align-items:[flex-start] _display:[flex] _gap:1 _position:[relative] color-picker" data-slot="surfaces">
+            <div aria-label="Saturation and brightness" class="_border-radius:md _height:10.5 _position:[relative] _width:10.5 color-picker-selector" data-slot="square" role="group">
+              <input aria-label="Saturation" aria-valuetext="87%, vibrant green" data-autofocus="" data-channel="saturation" form="" id="color-saturation" max="100" min="0" type="range" uf:value="87">
+              <input aria-label="Brightness" aria-orientation="vertical" aria-valuetext="64%, vibrant green" data-channel="brightness" form="" id="color-brightness" max="100" min="0" type="range" uf:value="64">
+              <span aria-hidden="true" class="_border-radius:full _cursor:[pointer] _height:1 _position:[absolute] _width:1 color-picker-thumb" data-slot="thumb"></span>
+            </div>
+            <div class="_border-radius:full _height:10.5 _position:[relative] _width:0.5 color-picker-track" data-orientation="vertical" data-slot="hue" style="--slider--end: 0.394444; --slider--start: 0;">
+              <input aria-label="Hue" aria-orientation="vertical" aria-valuetext="142°, very light vibrant green" data-slot="control" id="color-hue" max="360" min="0" step="1" type="range" uf:value="142">
+              <span aria-hidden="true" class="_border-radius:full _cursor:[pointer] _height:1 _position:[absolute] _width:1 color-picker-thumb" data-slot="thumb"></span>
+            </div>
+            <div class="_border-radius:full _height:10.5 _position:[relative] _width:0.5 color-picker-track" data-orientation="vertical" data-slot="opacity" style="--slider--end: 1; --slider--start: 0;">
+              <input aria-label="Opacity" aria-orientation="vertical" aria-valuetext="100%, vibrant green" data-slot="control" id="color-opacity" max="100" min="0" step="1" type="range" uf:value="100">
+              <span aria-hidden="true" class="_border-radius:full _cursor:[pointer] _height:1 _position:[absolute] _width:1 color-picker-thumb" data-slot="thumb"></span>
+            </div>
+          </div>
+          <div aria-label="Swatches" data-slot="swatches" role="group">
+            <button aria-label="Leaf" aria-pressed="true" data-color="#16a34a" data-slot="swatch" style="--color-picker--swatch: #16a34a;" type="button"></button>
+            <button aria-label="Clay" aria-pressed="false" data-color="#ea580c" data-slot="swatch" style="--color-picker--swatch: #ea580c;" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="clear" type="button">
+    "Clear"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <textarea aria-label="Clipboard" id="clipboard" uf:value=""></textarea>
+  <output id="value">
+    "#16a34a"
+  </output>
+  <output id="values"></output>
+  <output id="commits"></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

@@ -1,0 +1,40 @@
+<div dir="rtl">
+  <button data-test="to-70" type="button">
+    "70"
+  </button>
+  <button data-test="to-95" type="button">
+    "95"
+  </button>
+  <button data-test="fold" type="button">
+    "fold"
+  </button>
+  <output data-test="value">
+    "50 folded"
+  </output>
+  <output data-test="saved"></output>
+  <output data-test="inner"></output>
+  <form aria-label="Files">
+    <div class="-color-neutral splitter" data-folded="end" data-orientation="vertical" style="--splitter--end: 50; --splitter--start: 50;">
+      <div data-slot="panels">
+        <div data-slot="start">
+          <p>
+            <a href="#menu">
+              "Menu"
+            </a>
+            " and the hours we open on weekdays"
+          </p>
+        </div>
+        <div data-slot="handle"></div>
+        <div data-slot="end">
+          <label>
+            "Note "
+            <input data-test="note">
+          </label>
+        </div>
+      </div>
+    </div>
+    <button type="submit">
+      "Send"
+    </button>
+  </form>
+</div>

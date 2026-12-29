@@ -76,6 +76,12 @@ export default defineConfig({
 		// Angular's compiler stack runs on TypeScript 6, which its toolchain package keeps apart.
 		resolveFrom: { angular: "../../tooling/toolchain-angular" },
 	},
+	preview: {
+		// The full preview in production shows each framework's preview by URL, and a preview takes
+		// messages only from the pages it lists: without this, the full preview has no controls and no
+		// components.
+		shells: ["https://preview.inkline.io"],
+	},
 	// The components import their recipes from `virtual:styleframe`, and the examples the stylesheet
 	// from `virtual:styleframe.css`, which Styleframe's plugin serves to every test, visual and preview
 	// server. `@styleframe/runtime`, which the recipes import, and `@floating-ui/dom`, which places an
@@ -108,17 +114,21 @@ export default defineConfig({
 	// Inkline's typeface is the system font stack, so the family Chromium draws with depends on the
 	// platform: San Francisco on macOS, and DejaVu Sans or Liberation Sans on Linux, CI included.
 	// Arabic text, like the Button's languages example, falls back to SF Arabic on macOS, and DejaVu
-	// Sans has Arabic letters on Linux. Chinese text, like the Avatar's initials, falls back to PingFang
+	// Sans has Arabic letters on Linux. Hebrew text, in the Chat Message's languages example, falls back
+	// to SF Hebrew on macOS, and on Linux to DejaVu Sans, Liberation Sans or FreeSans, which Playwright
+	// installs with Chromium. Chinese text, like the Avatar's initials, falls back to PingFang
 	// on macOS, which Chromium also names in Chinese, and on Linux to one of the fonts Playwright
 	// installs with Chromium. An OTP Input's code is in the system's monospace font: Menlo on macOS, and
 	// Liberation Mono or DejaVu Sans Mono on Linux.
 	liveFonts: [
 		".SF NS",
 		".SF Arabic",
+		".SF Hebrew",
 		"PingFang SC",
 		"蘋方-簡",
 		"DejaVu Sans",
 		"Liberation Sans",
+		"FreeSans",
 		"WenQuanYi Zen Hei",
 		"IPAGothic",
 		"Unifont",

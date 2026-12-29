@@ -1,0 +1,38 @@
+<div dir="ltr">
+  <form id="form">
+    <div class="-size-md _color:text _display:[flex] _flex-direction:[column] _gap:0.75 _min-width:[0] field" data-control="text" data-size="md">
+      <label data-slot="label" for="time" id="time-label">
+        "Pickup time"
+      </label>
+      <p data-slot="hint" id="time-hint">
+        "We open at nine."
+      </p>
+      <div class="_box-sizing:[border-box] _color:text _min-width:[0] _width:[100%] time-picker" data-size="md">
+        <div class="-color-neutral -size-md -variant-default combobox select" data-slot="field" data-state="closed">
+          <input aria-describedby="time-hint time-error time-message" aria-invalid="true" autocapitalize="off" autocomplete="off" data-slot="control" id="time" name="time" spellcheck="false" type="time" value="">
+        </div>
+        <p data-slot="message" id="time-message" lang="en-US"></p>
+      </div>
+      <p data-slot="error" id="time-error">
+        "Choose a pickup time"
+      </p>
+    </div>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <button id="lock" type="button">
+    "Lock"
+  </button>
+  <output id="value">
+    "none"
+  </output>
+  <output id="values"></output>
+</div>

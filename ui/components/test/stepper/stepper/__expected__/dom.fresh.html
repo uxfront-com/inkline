@@ -1,0 +1,94 @@
+<div>
+  <div class="-color-primary -orientation-horizontal -size-md stepper" data-color="primary" data-orientation="horizontal" data-size="md">
+    <details data-slot="summary">
+      <summary data-slot="trigger">
+        <span data-slot="count">
+          "Step 3 of 4"
+        </span>
+        " "
+        <span data-slot="name">
+          "three"
+        </span>
+      </summary>
+    </details>
+    <ol aria-label="Steps" data-slot="list" role="list">
+      <li data-slot="step" data-status="done">
+        <button data-slot="control" type="button">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "1"
+              </span>
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" width="16">
+                <path d="m3.5 8.5 3 3 6-7"></path>
+              </svg>
+            </span>
+            <span data-slot="label">
+              "one"
+            </span>
+            <span data-slot="state">
+              ", done"
+            </span>
+          </span>
+        </button>
+      </li>
+      <li data-slot="step" data-status="done">
+        <button data-slot="control" type="button">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "2"
+              </span>
+              <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" width="16">
+                <path d="m3.5 8.5 3 3 6-7"></path>
+              </svg>
+            </span>
+            <span data-slot="label">
+              "two"
+            </span>
+            <span data-slot="state">
+              ", done"
+            </span>
+          </span>
+        </button>
+      </li>
+      <li data-current="" data-slot="step" data-status="todo">
+        <button aria-current="step" data-slot="control" type="button">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "3"
+              </span>
+            </span>
+            <span data-slot="label">
+              "three"
+            </span>
+            <span data-slot="state">
+              ", current step"
+            </span>
+          </span>
+        </button>
+      </li>
+      <li data-slot="step" data-status="todo">
+        <span data-slot="control">
+          <span data-slot="content">
+            <span data-slot="marker">
+              <span data-slot="number">
+                "4"
+              </span>
+            </span>
+            <span data-slot="label">
+              "four"
+            </span>
+            <span data-slot="state">
+              ", not done yet"
+            </span>
+          </span>
+        </span>
+      </li>
+    </ol>
+  </div>
+  <output>
+    "three"
+  </output>
+</div>

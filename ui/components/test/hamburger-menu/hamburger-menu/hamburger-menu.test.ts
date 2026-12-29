@@ -8,10 +8,10 @@ describeTargets("hamburger-menu/hamburger-menu", () => {
 		const view = await mountScenario(HamburgerMenuCase, "closed");
 		await view.expectParity("closed");
 		await expect.element(view.locator).toHaveAriaTree(`
-      - button "Toggle menu"
+      - button "Menu"
     `);
 		await expect.element(view.locator).toHaveNoAxeViolations();
-		const toggle = view.getByRole("button", { name: "Toggle menu" });
+		const toggle = view.getByRole("button", { name: "Menu" });
 		await expect.element(toggle).toHaveAttribute("aria-controls", "menu");
 		await expect.element(toggle).toHaveAttribute("type", "button");
 	});
@@ -28,7 +28,7 @@ describeTargets("hamburger-menu/hamburger-menu", () => {
 	it("toggles the model on a click, Enter and Space", { requires: ["interactivity"] }, async () => {
 		const view = await mountScenario(HamburgerMenuCase, "closed");
 		await view.expectParity("closed-2");
-		const toggle = view.getByRole("button", { name: "Toggle menu" });
+		const toggle = view.getByRole("button", { name: "Menu" });
 		await view.user.click(toggle);
 		await view.expectParity("clicked");
 		await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
@@ -45,7 +45,7 @@ describeTargets("hamburger-menu/hamburger-menu", () => {
 	it("disables the toggle", { requires: ["interactivity"] }, async () => {
 		const view = await mountScenario(HamburgerMenuCase, "disabled");
 		await view.expectParity("disabled");
-		const toggle = view.getByRole("button", { name: "Toggle menu" });
+		const toggle = view.getByRole("button", { name: "Menu" });
 		await expect.element(toggle).toBeDisabled();
 		// A disabled toggle takes no click, so the test tabs to where it would be focusable and presses
 		// Enter and Space, which would toggle it if it weren't disabled.

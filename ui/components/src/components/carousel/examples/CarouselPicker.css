@@ -1,0 +1,35 @@
+/* A plain stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. The class wins
+   over the recipe's tokens, which it sets at zero specificity. */
+.carousel-picker {
+	--carousel--slide--width: 100%;
+}
+.carousel-thumbnails {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0.75rem 0 0;
+	padding: 0 0.25rem;
+	list-style: none;
+}
+.carousel-thumbnail {
+	display: block;
+	width: 4.5rem;
+	padding: 0.1875rem;
+	border: 2px solid transparent;
+	border-radius: 0.5rem;
+	background: none;
+	cursor: pointer;
+}
+.carousel-thumbnail[aria-current] {
+	border-color: var(--color--text);
+}
+.carousel-thumbnail:focus-visible {
+	outline: 2px solid var(--color--focus);
+	outline-offset: 2px;
+}
+/* A transparent border shows in forced colors mode, so the others take the page's color there. */
+@media (forced-colors: active) {
+	.carousel-thumbnail:not([aria-current]) {
+		border-color: Canvas;
+	}
+}

@@ -1,0 +1,11 @@
+- text: Quantity
+- button "Decrease Quantity"
+- textbox "Quantity"
+- button "Increase Quantity"
+- button "Send"
+- button "Outside"
+- button "Preset"
+- button "Late"
+- status: "null"
+- status
+- status

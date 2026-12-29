@@ -1,0 +1,71 @@
+<div dir="ltr">
+  <form id="form">
+    <fieldset>
+      <div data-size="md">
+        <div data-slot="field">
+          <button aria-expanded="false" aria-haspopup="dialog" aria-label="Change color, vibrant blue" data-slot="toggle" popovertarget="color-popup" style="--color-picker--swatch: #3b82f6;" type="button"></button>
+          <input aria-describedby="color-message" aria-label="Brand color" autocomplete="off" class="input-field" data-slot="control" id="color" spellcheck="false" type="text" uf:value="#3b82f6">
+          <div aria-labelledby="color-popup-title" data-placement="bottom" data-state="closed" id="color-popup" popover="auto" role="dialog">
+            <div data-slot="header">
+              <p data-slot="title" id="color-popup-title">
+                "Choose color"
+              </p>
+              <button data-icon-only="" data-slot="close" popovertarget="color-popup" popovertargetaction="hide" type="button">
+                <span aria-hidden="true" data-slot="leading">
+                  <svg fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="1em">
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                  </svg>
+                </span>
+                <span data-slot="label">
+                  "Close"
+                </span>
+              </button>
+            </div>
+            <div data-slot="body">
+              <div data-size="md" data-slot="panel" style="--color-picker--color: #3b82f6; --color-picker--hue: 217.21925133689842; --color-picker--x: 76.01626016260164%; --color-picker--y: 3.529411764705884%;">
+                <div data-slot="surfaces">
+                  <div aria-label="Saturation and brightness" data-slot="square" role="group">
+                    <input aria-label="Saturation" aria-valuetext="76%, vibrant blue" data-autofocus="" data-channel="saturation" form="" id="color-saturation" max="100" min="0" type="range" uf:value="76">
+                    <input aria-label="Brightness" aria-orientation="vertical" aria-valuetext="96%, vibrant blue" data-channel="brightness" form="" id="color-brightness" max="100" min="0" type="range" uf:value="96">
+                    <span aria-hidden="true" data-slot="thumb"></span>
+                  </div>
+                  <div data-orientation="vertical" data-slot="hue" style="--slider--end: 0.602778; --slider--start: 0;">
+                    <input aria-label="Hue" aria-orientation="vertical" aria-valuetext="217°, vibrant blue" data-slot="control" id="color-hue" max="360" min="0" step="1" type="range" uf:value="217">
+                    <span aria-hidden="true" data-slot="thumb"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span aria-hidden="true" data-slot="arrow"></span>
+          </div>
+          <input data-slot="value" name="color" type="hidden" value="#3b82f6">
+        </div>
+        <p data-slot="message" id="color-message" lang="en-US">
+          "vibrant blue"
+        </p>
+      </div>
+    </fieldset>
+    <button id="send" type="submit">
+      "Send"
+    </button>
+  </form>
+  <form id="other"></form>
+  <button id="preset" type="button">
+    "Preset"
+  </button>
+  <button id="clear" type="button">
+    "Clear"
+  </button>
+  <button id="late" type="button">
+    "Late"
+  </button>
+  <textarea aria-label="Clipboard" id="clipboard" uf:value=""></textarea>
+  <output id="value">
+    "#3b82f6"
+  </output>
+  <output id="values"></output>
+  <output id="commits"></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="1" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

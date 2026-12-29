@@ -1,0 +1,87 @@
+<div>
+  <h2 id="shop">
+    "Shop"
+  </h2>
+  <nav aria-label="" aria-labelledby="shop" data-collapse="md">
+    <div data-slot="toggle">
+      <button aria-controls="uf-id-1" aria-expanded="false" aria-label="Menu" popovertarget="uf-id-1" type="button">
+        <span aria-hidden="true" class="hamburger-menu-inner"></span>
+      </button>
+    </div>
+    <ul data-slot="list" id="uf-id-1" popover="auto" role="list">
+      <li data-slot="item">
+        <button aria-expanded="false" data-slot="trigger" popovertarget="uf-id-2" type="button">
+          "Products"
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div data-slot="panel" id="uf-id-2" popover="auto" tabindex="-1">
+          <div data-slot="group">
+            <ul data-slot="links" role="list">
+              <li>
+                <a data-variant="standalone" href="#products">
+                  <span data-slot="label">
+                    "All products"
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div data-slot="group">
+            <p data-slot="group-label" id="uf-id-3">
+              "Sound"
+            </p>
+            <ul aria-labelledby="uf-id-3" data-slot="links" role="list">
+              <li>
+                <a data-variant="standalone" href="#headphones">
+                  <span data-slot="label">
+                    "Headphones"
+                  </span>
+                </a>
+                <p data-slot="description">
+                  "Over and in ear"
+                </p>
+              </li>
+              <li>
+                <a data-variant="standalone" href="#speakers">
+                  <span data-slot="label">
+                    "Speakers"
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li data-slot="item">
+        <button aria-expanded="false" data-slot="trigger" popovertarget="uf-id-4" type="button">
+          "Support"
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+            <path d="m4 6 4 4 4-4"></path>
+          </svg>
+        </button>
+        <div data-slot="panel" id="uf-id-4" popover="auto" tabindex="-1">
+          <div data-slot="group">
+            <ul data-slot="links" role="list">
+              <li>
+                <a data-variant="standalone" href="#help">
+                  <span data-slot="label">
+                    "Help center"
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li data-slot="item">
+        <a data-variant="standalone" href="#pricing">
+          <span data-slot="label">
+            "Pricing"
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

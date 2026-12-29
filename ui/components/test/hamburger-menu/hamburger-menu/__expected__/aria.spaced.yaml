@@ -1,4 +1,4 @@
-- button "Toggle menu" [expanded]
+- button "Menu" [expanded]
 - navigation "Main":
   - link "Home":
     - /url: "#home"

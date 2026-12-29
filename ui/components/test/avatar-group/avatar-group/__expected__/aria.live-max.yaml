@@ -1,0 +1,23 @@
+- list "Team":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+- button "+246 more people": "+246"
+- button "Invite"
+- button "Ada Lovelace leaves"
+- button "Grace Hopper leaves"
+- button "Alan Turing leaves"
+- button "Katherine Johnson leaves"
+- button "Edsger Dijkstra leaves"
+- button "Margaret Hamilton leaves"
+- button "Linus Torvalds leaves"
+- button "Mary Jackson leaves"
+- button "Three stay"
+- button "Tim joins"
+- button "The first moves to the end"
+- button "Everyone leaves"

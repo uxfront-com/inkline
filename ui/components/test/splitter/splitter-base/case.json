@@ -1,0 +1,10 @@
+{
+	"description": "The headless Splitter: its markup before the script and after it, at a size the app saved, folded, one panel over the other, and with the page's own words and attributes.",
+	"ssr": {
+		"default": { "props": {} },
+		"saved": { "props": { "value": 35 } },
+		"folded": { "props": { "value": 35, "folded": true, "foldable": "start" } },
+		"vertical": { "props": { "orientation": "vertical" } },
+		"custom": { "props": { "custom": true } }
+	}
+}

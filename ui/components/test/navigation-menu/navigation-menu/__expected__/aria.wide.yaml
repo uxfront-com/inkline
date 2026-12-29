@@ -1,0 +1,20 @@
+- button "Before"
+- navigation "Main":
+  - list:
+    - listitem:
+      - button "Products"
+    - listitem:
+      - button "Solutions"
+    - listitem:
+      - button "Resources"
+    - listitem:
+      - button "Company"
+    - listitem:
+      - button "Partners"
+    - listitem:
+      - button "Developers"
+    - listitem:
+      - button "Community"
+    - listitem:
+      - button "Support"
+- button "After"

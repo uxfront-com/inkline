@@ -1,0 +1,9 @@
+{
+	"description": "The headless Carousel: its markup before the script and after it, named by a heading or a label, with the page's own words, icons and attributes.",
+	"ssr": {
+		"default": { "props": {} },
+		"large": { "props": { "size": "lg" } },
+		"bare": { "props": { "bare": true } },
+		"custom": { "props": { "custom": true } }
+	}
+}

@@ -1,0 +1,8 @@
+- list "Team":
+  - listitem:
+    - link "Ada Lovelace":
+      - /url: "#ada"
+      - img "Ada Lovelace": AL
+  - listitem:
+    - img "Grace Hopper, Busy": GH
+- button "+3 more people": "+3"

@@ -1,0 +1,26 @@
+{
+	"description": "The Time Picker in a form: empty, with a time, headless and styled, in a Field, in Persian, read-only, disabled, past a limit, with taken times, with attributes and an icon of its own.",
+	"ssr": {
+		"empty": { "props": {} },
+		"time": {
+			"props": { "start": "21:30", "min": "09:00", "max": "22:00", "required": true }
+		},
+		"headless": { "props": { "scenario": "headless", "start": "21:30" } },
+		"field": { "props": { "scenario": "field", "error": "Choose a pickup time" } },
+		"custom": { "props": { "scenario": "custom" } },
+		"persian": { "props": { "locale": "fa-IR", "start": "21:30", "dir": "rtl" } },
+		"readonly": { "props": { "readonly": true, "start": "09:30" } },
+		"disabled": { "props": { "disabled": true, "start": "09:30" } },
+		"limits": {
+			"props": {
+				"start": "10:30",
+				"min": "09:00",
+				"max": "12:00",
+				"unavailable": [
+					{ "start": "10:00", "end": "11:00", "reason": "Team meeting" },
+					{ "start": "11:30" }
+				]
+			}
+		}
+	}
+}

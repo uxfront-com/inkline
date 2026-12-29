@@ -1,0 +1,13 @@
+{
+	"description": "The headless Color Picker's panel on its own: with a color, and with an opacity and swatches.",
+	"ssr": {
+		"default": { "props": {} },
+		"alpha": {
+			"props": {
+				"start": "#3b82f680",
+				"alpha": true,
+				"swatches": [{ "value": "#16a34a", "label": "Leaf" }]
+			}
+		}
+	}
+}

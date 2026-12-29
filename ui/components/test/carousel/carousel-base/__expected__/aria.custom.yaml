@@ -1,0 +1,12 @@
+- group "Fotos der Wohnung":
+  - text: 1 von 3
+  - button "Zurück"
+  - button "Weiter"
+  - list "Bilder":
+    - listitem:
+      - paragraph: Kitchen
+    - listitem:
+      - paragraph: Hall
+    - listitem:
+      - paragraph: Garden
+- paragraph: Taken in May

@@ -2,19 +2,21 @@
 import { describe, expect, it } from "vitest";
 
 import {
-	INKLINE_PREVIEW_ORIGIN,
 	embedTheme,
 	inklineEmbedUrl,
 	inklineExampleId,
+	inklinePreviewOrigin,
 	inklineTarget,
 	readResizeMessage,
 	themeMessage,
 	themeOnReady,
 } from "../app/lib/inkline-embed.ts";
 
-describe("INKLINE_PREVIEW_ORIGIN", () => {
-	it("is Inkline's preview host", () => {
-		expect(INKLINE_PREVIEW_ORIGIN).toBe("https://preview.inkline.io");
+describe("inklinePreviewOrigin", () => {
+	it("is the target's own preview, for each of the docs' seven", () => {
+		for (const target of ["react", "vue", "svelte", "solid", "angular", "qwik", "astro"]) {
+			expect(inklinePreviewOrigin(target)).toBe(`https://${target}.preview.inkline.io`);
+		}
 	});
 });
 
@@ -64,7 +66,7 @@ describe("inklineEmbedUrl", () => {
 		const url = new URL(
 			inklineEmbedUrl({ example: "button/ButtonVariants", target: "vue", theme: "dark" }),
 		);
-		expect(url.origin).toBe(INKLINE_PREVIEW_ORIGIN);
+		expect(url.origin).toBe("https://vue.preview.inkline.io");
 		expect(url.pathname).toBe("/embed.html");
 		expect(Object.fromEntries(url.searchParams)).toEqual({
 			example: "src/components/button/examples/ButtonVariants",
@@ -83,6 +85,7 @@ describe("inklineEmbedUrl", () => {
 				controls: true,
 			}),
 		);
+		expect(url.origin).toBe("https://react.preview.inkline.io");
 		expect(url.searchParams.get("controls")).toBe("true");
 		expect(url.searchParams.get("theme")).toBe("light");
 		expect(url.searchParams.get("resize")).toBe("true");
@@ -103,28 +106,39 @@ describe("readResizeMessage", () => {
 	const frame = { name: "this embed's window" };
 	const resize = (height: unknown) => ({ type: "unframework:embed", kind: "resize", height });
 	const event = (overrides: Partial<{ origin: string; source: unknown; data: unknown }> = {}) => ({
-		origin: INKLINE_PREVIEW_ORIGIN,
+		origin: "https://vue.preview.inkline.io",
 		source: frame,
 		data: resize(240),
 		...overrides,
 	});
 
 	it("reads the height the embed reports", () => {
-		expect(readResizeMessage(event(), frame)).toBe(240);
+		expect(readResizeMessage(event(), frame, "vue")).toBe(240);
 	});
 
 	it("ignores a message from another origin", () => {
-		expect(readResizeMessage(event({ origin: "https://example.com" }), frame)).toBeUndefined();
+		expect(
+			readResizeMessage(event({ origin: "https://example.com" }), frame, "vue"),
+		).toBeUndefined();
+	});
+
+	it("ignores a message from another framework's preview, or from the one with every framework", () => {
+		for (const origin of ["https://react.preview.inkline.io", "https://preview.inkline.io"]) {
+			expect(readResizeMessage(event({ origin }), frame, "vue")).toBeUndefined();
+		}
+		expect(readResizeMessage(event(), frame, "react")).toBeUndefined();
 	});
 
 	it("ignores a message from another window, like a second embed on the page", () => {
-		expect(readResizeMessage(event({ source: { name: "another embed" } }), frame)).toBeUndefined();
-		expect(readResizeMessage(event({ source: null }), null)).toBeUndefined();
+		expect(
+			readResizeMessage(event({ source: { name: "another embed" } }), frame, "vue"),
+		).toBeUndefined();
+		expect(readResizeMessage(event({ source: null }), null, "vue")).toBeUndefined();
 	});
 
 	it("ignores a height that isn't a finite positive number", () => {
 		for (const height of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, "240", undefined]) {
-			expect(readResizeMessage(event({ data: resize(height) }), frame)).toBeUndefined();
+			expect(readResizeMessage(event({ data: resize(height) }), frame, "vue")).toBeUndefined();
 		}
 	});
 
@@ -133,13 +147,18 @@ describe("readResizeMessage", () => {
 			readResizeMessage(
 				event({ data: { type: "unframework:embed", kind: "theme", theme: "dark" } }),
 				frame,
+				"vue",
 			),
 		).toBeUndefined();
 		expect(
-			readResizeMessage(event({ data: { type: "other", kind: "resize", height: 240 } }), frame),
+			readResizeMessage(
+				event({ data: { type: "other", kind: "resize", height: 240 } }),
+				frame,
+				"vue",
+			),
 		).toBeUndefined();
-		expect(readResizeMessage(event({ data: "resize" }), frame)).toBeUndefined();
-		expect(readResizeMessage(event({ data: null }), frame)).toBeUndefined();
+		expect(readResizeMessage(event({ data: "resize" }), frame, "vue")).toBeUndefined();
+		expect(readResizeMessage(event({ data: null }), frame, "vue")).toBeUndefined();
 	});
 });
 

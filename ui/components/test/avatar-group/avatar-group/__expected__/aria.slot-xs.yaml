@@ -1,0 +1,17 @@
+- list "Team":
+  - listitem:
+    - button "Ada Lovelace":
+      - img "Ada Lovelace": AL
+  - listitem:
+    - button "Grace Hopper":
+      - img "Grace Hopper": GH
+  - listitem:
+    - button "Alan Turing":
+      - img "Alan Turing": AT
+  - listitem:
+    - button "Katherine Johnson":
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - button "Edsger Dijkstra":
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"

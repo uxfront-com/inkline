@@ -1,0 +1,10 @@
+- group: Step 3 of 4 three
+- list "Steps":
+  - listitem:
+    - button "1 one , done"
+  - listitem:
+    - button "2 two , done"
+  - listitem:
+    - button "3 three , current step"
+  - listitem: 4 four , not done yet
+- status: three

@@ -1,0 +1,31 @@
+{
+	"description": "The Color Picker in a form: with a color and empty, with its opacity, in the page with swatches, headless and styled, in a Field, in German, read-only, disabled, and with attributes and an icon of its own.",
+	"ssr": {
+		"color": { "props": { "start": "#3b82f6" } },
+		"empty": { "props": { "required": true } },
+		"alpha": { "props": { "start": "#3b82f680", "alpha": true } },
+		"inline": {
+			"props": {
+				"start": "#16a34a",
+				"inline": true,
+				"alpha": true,
+				"swatches": [
+					{ "value": "#16a34a", "label": "Leaf" },
+					{ "value": "#ea580c", "label": "Clay" }
+				]
+			}
+		},
+		"headless": { "props": { "scenario": "headless", "start": "#3b82f6" } },
+		"field": { "props": { "scenario": "field", "start": "#fde047", "error": "Too light" } },
+		"custom": { "props": { "scenario": "custom", "start": "#3b82f6" } },
+		"german": {
+			"props": {
+				"start": "#3b82f6",
+				"locale": "de-DE",
+				"labels": { "open": "Farbe wählen", "words": { "vibrant": "kräftiges", "blue": "Blau" } }
+			}
+		},
+		"readonly": { "props": { "readonly": true, "start": "#3b82f6" } },
+		"disabled": { "props": { "disabled": true, "start": "#3b82f6" } }
+	}
+}

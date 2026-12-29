@@ -8,7 +8,7 @@ function createInstance() {
 	for (const name of [
 		"position",
 		"top",
-		"right",
+		"insetInlineEnd",
 		"transform",
 		"pointerEvents",
 		"display",
@@ -48,7 +48,7 @@ describe("useSidebarMenuBadgeRecipe", () => {
 		expect(recipe.base).toEqual({
 			position: "absolute",
 			top: "50%",
-			right: "0.5rem",
+			insetInlineEnd: "0.5rem",
 			transform: "translateY(-50%)",
 			pointerEvents: "none",
 			display: "inline-flex",

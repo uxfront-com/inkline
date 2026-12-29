@@ -38,6 +38,8 @@ export const useColorPickerSelectorRecipe = createUseRecipe(
 
 		s.selector(".color-picker-selector", {
 			touchAction: "none",
+			// The colors are what people are here to see, so forced colors leaves them.
+			forcedColorAdjust: "none",
 			background:
 				"linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--color-picker--hue, 0) 100% 50%))",
 		});

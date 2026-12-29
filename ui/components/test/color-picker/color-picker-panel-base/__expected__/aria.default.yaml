@@ -1,0 +1,7 @@
+- group "Saturation and brightness":
+  - slider "Saturation": "76"
+  - slider "Brightness": "96"
+- slider "Hue": "217"
+- status: "#3b82f6"
+- status
+- status

@@ -1,0 +1,4 @@
+/* The same sizes with every pointer, since the diagram's markers are measured from them. */
+.carousel-anatomy {
+	--carousel--control--size: 2.75rem;
+}

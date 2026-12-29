@@ -1,0 +1,29 @@
+- button "fourth"
+- button "last"
+- button "unknown"
+- button "hide"
+- button "wide"
+- button "before"
+- button "after"
+- button "drop first"
+- button "drop last"
+- button "drop second"
+- status
+- status
+- group "Photos":
+  - heading "Photos" [level=2]
+  - text: ۱ از ۵
+  - button "قبلی" [disabled]
+  - button "بعدی"
+  - list "اسلایدها":
+    - listitem:
+      - textbox "Kitchen"
+    - listitem:
+      - textbox "Hall"
+    - listitem:
+      - textbox "Bathroom"
+    - listitem:
+      - textbox "Garden"
+    - listitem:
+      - textbox "Attic"
+- button "end"

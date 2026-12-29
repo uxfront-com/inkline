@@ -1,0 +1,13 @@
+- group:
+  - button "Change color, vibrant blue"
+  - textbox "Brand color": "#3b82f6"
+  - paragraph: vibrant blue
+- button "Send"
+- button "Preset"
+- button "Clear"
+- button "Late"
+- textbox "Clipboard"
+- status: "#3b82f6"
+- status
+- status
+- status

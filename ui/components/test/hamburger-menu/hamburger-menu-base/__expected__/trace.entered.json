@@ -5,13 +5,13 @@
       "action": "keyboard \"{Enter}\"",
       "dom": [
         "<div>",
-        "  <button aria-controls=\"menu\" aria-expanded=\"false\" aria-label=\"Toggle menu\" type=\"button\" uf:focused=\"\">",
+        "  <button aria-controls=\"menu\" aria-expanded=\"false\" aria-label=\"Menu\" type=\"button\" uf:focused=\"\">",
         "    <span aria-hidden=\"true\" class=\"hamburger-menu-inner\"></span>",
         "  </button>",
         "</div>"
       ],
       "aria": [
-        "- button \"Toggle menu\""
+        "- button \"Menu\""
       ],
       "events": {
         "toggle": [

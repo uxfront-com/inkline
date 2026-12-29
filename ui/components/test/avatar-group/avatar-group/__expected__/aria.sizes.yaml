@@ -1,0 +1,170 @@
+- list "Links, xs":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Faces, xs":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Links, sm":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Faces, sm":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Links, md":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Faces, md":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Links, lg":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Faces, lg":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Links, xl":
+  - listitem:
+    - link "Ada Lovelace, Away":
+      - /url: "#ada"
+      - img "Ada Lovelace, Away": AL
+  - listitem:
+    - link "Grace Hopper, In a call":
+      - /url: "#grace"
+      - img "Grace Hopper, In a call": GH
+  - listitem:
+    - link "Alan Turing":
+      - /url: "#alan"
+      - img "Alan Turing": AT
+  - listitem:
+    - link "Katherine Johnson":
+      - /url: "#katherine"
+      - img "Katherine Johnson": KJ
+  - listitem:
+    - link "Edsger Dijkstra":
+      - /url: "#edsger"
+      - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
+- list "Faces, xl":
+  - listitem:
+    - img "Ada Lovelace, Away": AL
+  - listitem:
+    - img "Grace Hopper, In a call": GH
+  - listitem:
+    - img "Alan Turing": AT
+  - listitem:
+    - img "Katherine Johnson": KJ
+  - listitem:
+    - img "Edsger Dijkstra": ED
+- button "+3 more people": "+3"
