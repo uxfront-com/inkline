@@ -1,11 +1,12 @@
 import { existsSync } from "node:fs";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { LANDING_FRAMEWORKS, LANDING_PATHS } from "./app/data/frameworks";
 import { MOVED_PAGES } from "./app/data/moved-pages";
+import { oldSiteRules } from "./app/data/old-site";
 import { SITE_DESCRIPTION, SITE_URL } from "./app/data/site";
-import { SECURITY_HEADERS } from "./server/lib/headers";
+import { NEXT_HOST_HEADERS, SECURITY_HEADERS } from "./server/lib/headers";
 
 // The frameworks' URL segments, in the order of `docsTheme.frameworks`.
 const FRAMEWORK_VALUES = LANDING_FRAMEWORKS.map(({ value }) => value);
@@ -132,11 +133,10 @@ export default defineNuxtConfig({
 	},
 
 	routeRules: {
-		// The first framework's introduction. `react` is the first value in
-		// `docsTheme.frameworks` (app/app.config.ts): reorder that list, change this.
-		"/docs": {
-			redirect: "/docs/react/getting-started",
-		},
+		// The URLs of the site that was on inkline.io before this one, and `/docs`,
+		// which both sites have. The rules alone redirect them: only `/docs` is
+		// prerendered below, since no docs page is built outside a framework.
+		...oldSiteRules(),
 		// A page that moved for good, like a recipe page merged into its component's
 		// page, so old links land on the new one.
 		...Object.fromEntries(
@@ -241,6 +241,14 @@ export default defineNuxtConfig({
 					.split("\n")
 					.filter((line) => line && !/\s404$/.test(line));
 				await (rules.length ? writeFile(file, rules.join("\n")) : rm(file));
+			});
+			// Route rules match paths only, so the block for one host is added to the
+			// _headers file the Cloudflare preset wrote. No other preset writes one.
+			nitro.hooks.hook("compiled", async () => {
+				const file = join(nitro.options.output.dir, "_headers");
+				if (existsSync(file)) {
+					await appendFile(file, `\n${NEXT_HOST_HEADERS}\n`);
+				}
 			});
 		},
 	},
