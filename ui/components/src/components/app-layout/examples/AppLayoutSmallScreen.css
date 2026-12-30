@@ -33,3 +33,7 @@
 	border-inline-end-width: 0;
 	border-block-end-width: 1px;
 }
+/* The Sidebar's panel is as wide as the box, as it is under 48rem. */
+.app-layout-small :deep(nav.sidebar [data-slot="panel"]) {
+	width: auto;
+}
