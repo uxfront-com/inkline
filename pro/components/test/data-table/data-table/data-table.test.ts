@@ -37,7 +37,7 @@ describeTargets("data-table/data-table", () => {
 			await expect(view.container).toHaveNoAxeViolations();
 			await table.check(1);
 			await expect.poll(table.bulk).toContain("1 selected");
-			// On Solid, the free styled Table draws a row's box again as it's checked, and takes its focus.
+			// The expected files have the focus in the search field.
 			table.search().focus();
 			await view.expectParity(`${look}-bulk`);
 			await expect(view.container).toHaveNoAxeViolations();

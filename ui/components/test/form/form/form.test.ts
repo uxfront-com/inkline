@@ -498,7 +498,7 @@ describeTargets("form/form", () => {
 	});
 
 	it("form/reset drops the check of the control people just left", interactive, async () => {
-		const view = await mount(FormCase);
+		await mount(FormCase);
 		/** Goes on from a field with an error to Reset, before the check of what's typed can run. */
 		const ways: Array<[string, () => Promise<void>]> = [
 			["mouse", async () => userEvent.click(button("Reset"))],
@@ -540,10 +540,7 @@ describeTargets("form/form", () => {
 			if (way !== "keyboard") {
 				expect(checks(), way).toBe(before);
 			}
-			// On Solid, the error brought a new control, whose first value is what people had typed.
-			if (view.target !== "solid") {
-				expect($("#email").value, way).toBe("");
-			}
+			expect($("#email").value, way).toBe("");
 		}
 	});
 
