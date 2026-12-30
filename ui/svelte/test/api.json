@@ -4,6 +4,7 @@
       "IAccordionBase",
       "IAccordionItemBase",
       "IAlertBase",
+      "IAppLayoutBase",
       "IAvatarBase",
       "IAvatarGroupBase",
       "IBadgeBase",
@@ -92,6 +93,7 @@
       "IAccordion",
       "IAccordionItem",
       "IAlert",
+      "IAppLayout",
       "IAvatar",
       "IAvatarGroup",
       "IBadge",
@@ -265,6 +267,46 @@
       "events": [
         "onclose"
       ],
+      "attributes": true
+    },
+    "IAppLayout": {
+      "props": [
+        "aside",
+        "asideLabel",
+        "children",
+        "class",
+        "footer",
+        "footerAnchor",
+        "header",
+        "scroll",
+        "sidebar",
+        "skipLabel",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IAppLayoutBase": {
+      "props": [
+        "aside",
+        "asideLabel",
+        "children",
+        "class",
+        "footer",
+        "footerAnchor",
+        "header",
+        "scroll",
+        "sidebar",
+        "skipLabel",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
       "attributes": true
     },
     "IAvatar": {

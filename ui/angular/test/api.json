@@ -8,6 +8,11 @@
       "IAlertBaseActions",
       "IAlertBaseClose",
       "IAlertBaseDefault",
+      "IAppLayoutBase",
+      "IAppLayoutBaseAside",
+      "IAppLayoutBaseFooter",
+      "IAppLayoutBaseHeader",
+      "IAppLayoutBaseSidebar",
       "IAvatarBase",
       "IAvatarBaseIcon",
       "IAvatarBaseImage",
@@ -217,6 +222,12 @@
       "IAlert",
       "IAlertActions",
       "IAlertDefault",
+      "IAppLayout",
+      "IAppLayoutAside",
+      "IAppLayoutDefault",
+      "IAppLayoutFooter",
+      "IAppLayoutHeader",
+      "IAppLayoutSidebar",
       "IAvatar",
       "IAvatarGroup",
       "IAvatarGroupPerson",
@@ -499,6 +510,42 @@
       "events": [
         "ufClose"
       ],
+      "attributes": true
+    },
+    "IAppLayout": {
+      "selectors": [
+        "uf-i-app-layout"
+      ],
+      "props": [
+        "asideLabel",
+        "class",
+        "footerAnchor",
+        "scroll",
+        "skipLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IAppLayoutBase": {
+      "selectors": [
+        "uf-i-app-layout-base"
+      ],
+      "props": [
+        "asideLabel",
+        "class",
+        "footerAnchor",
+        "scroll",
+        "skipLabel",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
       "attributes": true
     },
     "IAvatar": {
@@ -4104,6 +4151,51 @@
     "IAlertDefault": {
       "selectors": [
         "ng-template[ufIAlertDefault]"
+      ]
+    },
+    "IAppLayoutAside": {
+      "selectors": [
+        "ng-template[ufIAppLayoutAside]"
+      ]
+    },
+    "IAppLayoutBaseAside": {
+      "selectors": [
+        "ng-template[ufIAppLayoutBaseAside]"
+      ]
+    },
+    "IAppLayoutBaseFooter": {
+      "selectors": [
+        "ng-template[ufIAppLayoutBaseFooter]"
+      ]
+    },
+    "IAppLayoutBaseHeader": {
+      "selectors": [
+        "ng-template[ufIAppLayoutBaseHeader]"
+      ]
+    },
+    "IAppLayoutBaseSidebar": {
+      "selectors": [
+        "ng-template[ufIAppLayoutBaseSidebar]"
+      ]
+    },
+    "IAppLayoutDefault": {
+      "selectors": [
+        "ng-template[ufIAppLayoutDefault]"
+      ]
+    },
+    "IAppLayoutFooter": {
+      "selectors": [
+        "ng-template[ufIAppLayoutFooter]"
+      ]
+    },
+    "IAppLayoutHeader": {
+      "selectors": [
+        "ng-template[ufIAppLayoutHeader]"
+      ]
+    },
+    "IAppLayoutSidebar": {
+      "selectors": [
+        "ng-template[ufIAppLayoutSidebar]"
       ]
     },
     "IAvatarBaseIcon": {

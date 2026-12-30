@@ -1,0 +1,39 @@
+/* What the frame and the Sidebar do under 48rem, in a box as wide as a phone, since a media query reads
+   the whole screen. */
+.app-layout-example.app-layout-small-screen {
+	width: 20rem;
+	margin-inline: auto;
+}
+.app-layout.app-layout-small {
+	grid-template:
+		"header" auto
+		"sidebar" auto
+		"main" 1fr
+		"aside" auto
+		"footer" auto
+		/ minmax(0, 1fr);
+}
+/* One class more than the recipe's own rules for these parts. */
+.app-layout.app-layout-box.app-layout-small[data-scroll]:not([data-footer="frame"])
+	> :deep(:is([data-slot="sidebar"], [data-slot="aside"])) {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+}
+.app-layout.app-layout-small[data-scroll] > :deep([data-slot="aside"]) {
+	border-inline-start: 0;
+	border-block-start: 1px solid var(--app-layout--aside--border-color);
+}
+.app-layout-small :deep(nav.sidebar) {
+	position: static;
+	width: auto;
+	height: auto;
+	max-height: none;
+	border-inline-end-width: 0;
+	border-block-end-width: 1px;
+}
+/* The Sidebar's panel is as wide as the box, as it is under 48rem. */
+.app-layout-small :deep(nav.sidebar [data-slot="panel"]) {
+	width: auto;
+}

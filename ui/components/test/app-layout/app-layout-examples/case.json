@@ -1,0 +1,4 @@
+{
+	"description": "The App Layout's examples: one main and one name each, the skip link, a phone's width, the first paint and no script.",
+	"main": "../../../src/components/app-layout/examples/AppLayoutFolded.example.uf.tsx"
+}

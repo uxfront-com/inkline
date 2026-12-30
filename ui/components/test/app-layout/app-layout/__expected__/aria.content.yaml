@@ -1,0 +1,39 @@
+- link "Skip to content":
+  - /url: "#uf-id-1"
+- banner:
+  - link "Acme":
+    - /url: "#heading"
+  - link "Help":
+    - /url: "#help"
+- navigation "Workspace":
+  - button "Sidebar" [expanded]
+  - list:
+    - listitem:
+      - link "Inbox":
+        - /url: "#inbox"
+    - listitem:
+      - link "Orders":
+        - /url: "#orders"
+    - listitem:
+      - link "Team":
+        - /url: "#team"
+    - listitem:
+      - link "Settings":
+        - /url: "#settings"
+- main:
+  - heading "Orders" [level=1]
+  - paragraph:
+    - link "Row 0":
+      - /url: "#heading"
+  - paragraph:
+    - link "Row 1":
+      - /url: "#heading"
+  - heading "Heading" [level=2]
+  - paragraph: Line 0
+  - paragraph: Line 1
+- complementary "Details":
+  - paragraph: The order people picked.
+  - button "Edit"
+- contentinfo:
+  - link "Terms":
+    - /url: "#terms"
