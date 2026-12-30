@@ -17,9 +17,6 @@ import type { PaginationProps } from "../types.ts";
  *
  * With an `href` like `"/orders?page={page}"`, every page is a link. Without one, it's a button that
  * changes `page` in place, and screen readers hear the new page.
- *
- * The links fill `String(href)`, since Solid's `<Show>` doesn't tell TypeScript that `href` is set
- * inside it, and the copied file has to pass a strict project's type check.
  */
 export default function IPagination({
 	pages,
@@ -79,7 +76,7 @@ export default function IPagination({
 							page={row.value.page - 1}
 							label={previousLabel}
 							disabled={row.value.atStart}
-							href={fillPage(String(href), row.value.page - 1, row.value.pages)}
+							href={fillPage(href, row.value.page - 1, row.value.pages)}
 						/>
 					)}
 				</li>
@@ -122,7 +119,7 @@ export default function IPagination({
 										label={String(entry.page)}
 										ariaLabel={fillPage(pageLabel, entry.page, row.value.pages)}
 										current={entry.page === row.value.page}
-										href={fillPage(String(href), entry.page, row.value.pages)}
+										href={fillPage(href, entry.page, row.value.pages)}
 									/>
 								)}
 							</>
@@ -155,7 +152,7 @@ export default function IPagination({
 							page={row.value.page + 1}
 							label={nextLabel}
 							disabled={row.value.atEnd}
-							href={fillPage(String(href), row.value.page + 1, row.value.pages)}
+							href={fillPage(href, row.value.page + 1, row.value.pages)}
 						/>
 					)}
 				</li>
