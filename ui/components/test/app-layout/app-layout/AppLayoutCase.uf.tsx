@@ -19,7 +19,8 @@ const many: Array<number> = [...Array(40).keys()];
 /**
  * `full` has a Navbar, a Sidebar, an end panel and a footer around a page, which is `long` when it has
  * to scroll. `plain` has a header and a `<nav>` of the app's own, and one side panel. `bare` has only
- * the page. In `empty`, the end panel and the footer wait for `ready`.
+ * the page. In `empty`, the end panel and the footer wait for `ready`. With `details`, the end panel of
+ * `full` is longer than a phone's screen.
  */
 export default function AppLayoutCase({
 	scenario = "full",
@@ -29,6 +30,7 @@ export default function AppLayoutCase({
 	folded = false,
 	long = false,
 	ready = false,
+	details = false,
 }: {
 	scenario?: "full" | "plain" | "bare" | "empty";
 	scroll?: "page" | "content";
@@ -37,6 +39,7 @@ export default function AppLayoutCase({
 	folded?: boolean;
 	long?: boolean;
 	ready?: boolean;
+	details?: boolean;
 }) {
 	const collapsed = ref(folded);
 
@@ -106,6 +109,9 @@ export default function AppLayoutCase({
 							<div>
 								<p>The order people picked.</p>
 								<button type="button">Edit</button>
+								{(details ? many : []).map((row) => (
+									<p key={row}>{`Detail ${row}`}</p>
+								))}
 							</div>
 						),
 						footer: () => <a href="#terms">Terms</a>,

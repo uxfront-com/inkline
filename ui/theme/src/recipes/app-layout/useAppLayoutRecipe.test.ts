@@ -241,6 +241,19 @@ describe("useAppLayoutRecipe", () => {
 		expect(render()).toMatch(/@media \(forced-colors: active\) \{\n\t\toutline-color: Highlight;/);
 	});
 
+	it("app-layout/edges gives the end panel's line the text's own color for people who ask for more contrast", () => {
+		expect(inside(bodyOf(".app-layout"), "(prefers-contrast: more)")).toContain(
+			"--app-layout--aside--border-color: currentColor;",
+		);
+	});
+
+	it("app-layout/end-panel-below holds the end panel to two fifths of a small screen where the content scrolls", () => {
+		const content = bodyOf('.app-layout[data-scroll="content"]');
+		expect(inside(content, `${SMALL} and ${TALL}`)).toContain(
+			"grid-template-rows: auto auto minmax(0, 1fr) fit-content(40%) auto;",
+		);
+	});
+
 	it("shows the skip link only while it has focus or is pressed, and leaves no room for an empty part", () => {
 		expect(bodyOf(`${part("skip-link")}:not(:focus, :active)`)).toContain("clip-path: inset(50%);");
 		expect(

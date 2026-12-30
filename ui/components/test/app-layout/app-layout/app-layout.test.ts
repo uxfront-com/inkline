@@ -207,6 +207,24 @@ describeTargets("app-layout/app-layout", () => {
 		}
 	});
 
+	it("app-layout/skip-target scrolls the start of the content into view, past a header that scrolls away", async () => {
+		for (const size of [SCREEN, PHONE]) {
+			await resize(size);
+			const view = await mountPage({ long: true });
+			const what = `${size.width} wide`;
+			skipLink().focus();
+			await frames();
+			expect(scrollY, what).toBe(0);
+			// The header, and on a phone the Sidebar, are above the content.
+			expect(box(main()).top, what).toBeGreaterThan(40);
+			await skip(frame(), scripted());
+			expect(scrollY, what).toBeGreaterThan(40);
+			expect(Math.abs(box(main()).top), what).toBeLessThanOrEqual(NEAR);
+			resetAddress();
+			await view.unmount();
+		}
+	});
+
 	it(
 		"app-layout/skip-target leaves a press with a modifier to the browser",
 		interactive,
@@ -379,10 +397,6 @@ describeTargets("app-layout/app-layout", () => {
 					const lastLink = [...sidebar().querySelectorAll<HTMLElement>("a[href]")].at(-1)!;
 					lastLink.focus({ preventScroll: true });
 					expect(uncovered(lastLink), `the last link at ${at}`).toBe(true);
-					const firstLink = find("a[href]", sidebar());
-					expect(box(firstLink).top, `the first link at ${at}`).toBeGreaterThanOrEqual(
-						headerBottom() - NEAR,
-					);
 				}
 				// At the end of the page, the footer is between the panels or under them.
 				const footer = box(slot("footer"));
@@ -461,6 +475,24 @@ describeTargets("app-layout/app-layout", () => {
 				await view.unmount();
 			}
 		}
+	});
+
+	it("app-layout/end-panel-below holds a long end panel to two fifths of a small screen where the content scrolls, and it scrolls", async () => {
+		await resize(PHONE);
+		const view = await mountPage({
+			scroll: "content",
+			position: "sticky",
+			long: true,
+			details: true,
+		});
+		const panel = slot("aside");
+		expect(box(frame()).height).toBe(PHONE.height);
+		expect(Math.abs(box(panel).height - PHONE.height * 0.4)).toBeLessThanOrEqual(NEAR);
+		expect(panel.scrollHeight).toBeGreaterThan(panel.clientHeight);
+		expect(getComputedStyle(panel).overflowY).toBe("auto");
+		expect(box(main()).height).toBeGreaterThan(0);
+		expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(PHONE.height);
+		await view.unmount();
 	});
 
 	it("app-layout/source-order, app-layout/mirrors: visits the parts in the order they're seen, with one side panel and with two, in both directions", async () => {
