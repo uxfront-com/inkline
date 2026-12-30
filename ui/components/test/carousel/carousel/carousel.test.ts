@@ -828,18 +828,27 @@ describeTargets("carousel/carousel", () => {
 		{ requires: ["interactivity"], timeout: 30_000 },
 		async () => {
 			const view = await ready();
-			const scrolls = vi.spyOn(list(view), "scrollTo");
-			next(view).click();
-			// Each wheel comes just after a scroll has started, which is when it can stop one.
-			let wheels = 0;
-			const end = performance.now() + 2500;
-			while (performance.now() < end) {
-				if (wheels < 3 && scrolls.mock.calls.length > wheels) {
-					wheels++;
-					await userEvent.wheel(list(view), { delta: { y: 40 } });
+			const element = list(view);
+			const scrollTo = element.scrollTo.bind(element) as (options: ScrollToOptions) => void;
+			const stops = 3;
+			let stopped = 0;
+			const scrolls = vi.spyOn(element, "scrollTo").mockImplementation(((
+				options: ScrollToOptions,
+			) => {
+				scrollTo(options);
+				if (stopped === stops) {
+					return;
 				}
-				await pause(5);
-			}
+				stopped++;
+				// The wheel comes with the stop, since a busy page can hold a real one up until the press is over.
+				// Both wait for the Carousel to finish starting the scroll, or it would miss the wheel.
+				queueMicrotask(() => {
+					scrollTo({ left: element.scrollLeft, behavior: "instant" });
+					element.dispatchEvent(new WheelEvent("wheel", { deltaY: 40 }));
+				});
+			}) as typeof element.scrollTo);
+			next(view).click();
+			await expect.poll(() => scrolls.mock.calls.length, COMES_TO_REST).toBe(stops + 1);
 			await rests(view, "2 of 5");
 			await expect.poll(heard, ARRIVES).toEqual(["Hall, 2 of 5"]);
 		},
