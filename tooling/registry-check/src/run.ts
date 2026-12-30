@@ -22,3 +22,9 @@ export async function run(
 		throw commandError(command, args, error);
 	}
 }
+
+/** Everything a command printed before `run` failed, where the error's message holds only the end. */
+export function wholeOutput(error: Error): string {
+	const { stdout = "", stderr = "" } = error.cause as { stdout?: string; stderr?: string };
+	return `${stdout}\n${stderr}`;
+}

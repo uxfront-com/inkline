@@ -35,7 +35,8 @@
  *    key, and change no file. With a key, `inkline` writes the item's files and its install line
  *    runs, and shadcn's command, through the registry in `components.json`, leaves the same project.
  *    The app builds and type-checks, the styled table renders with its look, a search leaves the
- *    right rows and says their count, and the build fails once `@inkline-pro/<framework>` is gone.
+ *    right rows and says their count, and once `@inkline-pro/<framework>` is gone the build fails and
+ *    names it.
  * 10. **Use a key past its year,** on React only. Its year of updates ends between two uploads.
  *    `inkline add data-table` writes the first version. With the later package installed, it writes
  *    nothing, says when the updates ended and names the first version.
@@ -79,7 +80,7 @@ import type { PackedPackage } from "./npm.ts";
 import { listen, pack, packAs, startRegistry } from "./npm.ts";
 import { dataTablePage, dataTableProblems } from "./pro.ts";
 import { ITEM, KEY_VARIABLE, NAMESPACE, startRoute } from "./route.ts";
-import { run } from "./run.ts";
+import { run, wholeOutput } from "./run.ts";
 import type { Tree } from "./tree.ts";
 import { differences, readTree, restoreTree } from "./tree.ts";
 
@@ -348,9 +349,9 @@ async function checkRoute(
 		problems.push(`with no key, \`inkline add ${ITEM}\` ${describe(refused)}`);
 	}
 	const shadcnRefused = await failure(run("pnpm", shadcnAdd, project, route.env()));
-	if (!shadcnRefused?.includes(KEY_VARIABLE)) {
+	if (!shadcnRefused?.message.includes(KEY_VARIABLE)) {
 		problems.push(
-			`with no key, shadcn's \`add ${NAMESPACE}/${ITEM}\` ${shadcnRefused ?? "didn't fail"}`,
+			`with no key, shadcn's \`add ${NAMESPACE}/${ITEM}\` ${shadcnRefused?.message ?? "didn't fail"}`,
 		);
 	}
 	problems.push(
@@ -402,12 +403,15 @@ async function checkRoute(
 	}
 	await run("pnpm", ["remove", library], project);
 	// The app built a moment ago, and the package is all that changed.
-	if ((await failure(build(app, project))) === undefined) {
+	const broken = await failure(build(app, project));
+	if (!broken) {
 		problems.push(`the app still builds without ${library}`);
+	} else if (!wholeOutput(broken).includes(library)) {
+		problems.push(`without ${library}, the build failed and didn't name it: ${broken.message}`);
 	}
 	if (problems.length === 0) {
 		console.log(
-			`${framework}: \`inkline add ${ITEM}\` wrote the item's ${item.files.length} files with ${KEY_VARIABLE} set, the app built and rendered it, and it no longer builds without ${library}`,
+			`${framework}: \`inkline add ${ITEM}\` wrote the item's ${item.files.length} files with ${KEY_VARIABLE} set, the app built, passed its type check and rendered it, and the build without ${library} failed and named it`,
 		);
 	}
 	if (framework === ENDED_YEAR_APP) {
@@ -474,12 +478,12 @@ async function build(app: App, project: string): Promise<void> {
 }
 
 /** What a command failed with, or nothing when it didn't fail. */
-async function failure(command: Promise<unknown>): Promise<string | undefined> {
+async function failure(command: Promise<unknown>): Promise<Error | undefined> {
 	try {
 		await command;
 		return undefined;
 	} catch (error) {
-		return (error as Error).message;
+		return error as Error;
 	}
 }
 
