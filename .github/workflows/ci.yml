@@ -411,7 +411,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 30
+    # The slowest shard takes 26 minutes, and `apt` can hold each of its two browser installs for over
+    # 9 more when Ubuntu's package servers are slow.
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
