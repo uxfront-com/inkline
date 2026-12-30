@@ -386,7 +386,11 @@ async function checkRoute(
 		);
 	}
 
-	await build(app, project);
+	const unbuilt = await failure(build(app, project));
+	if (unbuilt) {
+		// With what the two commands left, which may be why.
+		return [...problems, unbuilt.message];
+	}
 	const { url, serverPage, stop } = await serve(app, project);
 	try {
 		problems.push(
