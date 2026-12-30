@@ -85,11 +85,12 @@ describe("the old site's URLs", () => {
 		}
 	});
 
+	// For each page that redirects, Nuxt adds a rule for its `_payload.json` too.
 	it("stays within Cloudflare's limits, with the moved pages' rules", () => {
-		const paths = Object.keys(oldSiteRules());
-		const patterns = paths.filter((path) => path.includes("*"));
-		const moved = Object.keys(MOVED_PAGES).length * LANDING_FRAMEWORKS.length;
-		expect(paths.length - patterns.length + moved).toBeLessThanOrEqual(MAX_EXACT_RULES);
+		const patterns = Object.keys(oldSiteRules()).filter((path) => path.includes("*"));
+		const oldPages = Object.keys(OLD_PAGES).length;
+		const movedPages = Object.keys(MOVED_PAGES).length * LANDING_FRAMEWORKS.length;
+		expect(oldPages * 3 + movedPages * 2).toBeLessThanOrEqual(MAX_EXACT_RULES);
 		expect(patterns.length).toBeLessThanOrEqual(MAX_PATTERN_RULES);
 	});
 });

@@ -146,18 +146,22 @@ interface RedirectRule {
 	redirect: { to: string; statusCode: 301 };
 }
 
+/** A permanent redirect, as a route rule. */
+const permanent = (to: string): RedirectRule => ({ redirect: { to, statusCode: 301 } });
+
 /**
  * The route rules that redirect the old site's URLs. Each listed page has one
  * rule without a trailing slash and one with it, since Cloudflare matches a
  * rule's exact path and the old site served every page with the slash.
  */
 export function oldSiteRules(): Record<string, RedirectRule> {
-	const rule = (to: string): RedirectRule => ({ redirect: { to, statusCode: 301 } });
-	return Object.fromEntries([
-		...Object.entries(OLD_PAGES).flatMap(([from, to]) => [
-			[from, rule(to)],
-			[`${from}/`, rule(to)],
-		]),
-		...Object.entries(OLD_SECTIONS).map(([section, to]) => [`${section}/**`, rule(to)]),
-	]);
+	const rules: Record<string, RedirectRule> = {};
+	for (const [from, to] of Object.entries(OLD_PAGES)) {
+		rules[from] = permanent(to);
+		rules[`${from}/`] = permanent(to);
+	}
+	for (const [section, to] of Object.entries(OLD_SECTIONS)) {
+		rules[`${section}/**`] = permanent(to);
+	}
+	return rules;
 }

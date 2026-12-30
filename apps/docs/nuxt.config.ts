@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { LANDING_FRAMEWORKS, LANDING_PATHS } from "./app/data/frameworks";
 import { MOVED_PAGES } from "./app/data/moved-pages";
-import { oldSiteRules } from "./app/data/old-site";
+import { OLD_PAGES, oldSiteRules } from "./app/data/old-site";
 import { SITE_DESCRIPTION, SITE_URL } from "./app/data/site";
 import { NEXT_HOST_HEADERS, SECURITY_HEADERS } from "./server/lib/headers";
 
@@ -134,8 +134,7 @@ export default defineNuxtConfig({
 
 	routeRules: {
 		// The URLs of the site that was on inkline.io before this one, and `/docs`,
-		// which both sites have. The rules alone redirect them: only `/docs` is
-		// prerendered below, since no docs page is built outside a framework.
+		// which both sites have. Only `/docs` is prerendered (`prerender.ignore` below).
 		...oldSiteRules(),
 		// A page that moved for good, like a recipe page merged into its component's
 		// page, so old links land on the new one.
@@ -177,6 +176,10 @@ export default defineNuxtConfig({
 				...MOVED_REDIRECTS.map(([from]) => from),
 				...LANDING_PATHS,
 			],
+			// Nuxt adds a page for every redirect rule, and prerenders it. The old
+			// site's URLs need none, since the rules alone redirect them. Each entry
+			// ignores every path that starts with it.
+			ignore: Object.keys(OLD_PAGES).filter((path) => path !== "/docs"),
 			failOnError: true,
 		},
 		vercel: {
