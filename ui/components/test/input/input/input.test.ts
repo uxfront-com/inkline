@@ -1,10 +1,35 @@
 import { capturedConsole, describeTargets, it, mountScenario } from "@unframework.dev/testing";
-import { expect } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, vi } from "vitest";
+import { cdp } from "vitest/browser";
 
 import InputCase from "./InputCase.uf.tsx";
 
 /** The field around a control: its root, which carries `data-size`. */
 const rootOf = (control: Element) => control.closest("[data-size]") as HTMLElement;
+
+/** The parts of Chrome's own protocol these tests use, since the types name none of its methods. */
+interface Protocol {
+	send(
+		method: "Emulation.setEmulatedMedia",
+		params: { features: Array<{ name: string; value: string }> },
+	): Promise<void>;
+	send(method: "Emulation.setTouchEmulationEnabled", params: { enabled: boolean }): Promise<void>;
+}
+const chromium = () => cdp() as Protocol;
+
+/** Gives the page a finger for a pointer, or takes it back. */
+async function touch(enabled: boolean) {
+	await chromium().send("Emulation.setTouchEmulationEnabled", { enabled });
+	await vi.waitFor(() => expect(matchMedia("(any-pointer: coarse)").matches).toBe(enabled));
+}
+
+/** Turns forced colors on or off, with Chromium's own emulation. */
+async function forcedColors(active: boolean) {
+	await chromium().send("Emulation.setEmulatedMedia", {
+		features: [{ name: "forced-colors", value: active ? "active" : "none" }],
+	});
+	await vi.waitFor(() => expect(matchMedia("(forced-colors: active)").matches).toBe(active));
+}
 
 /** The class the recipe's `invalid` axis gives the root: its error border. */
 const INVALID_BORDER = "_border-color:error";
@@ -345,4 +370,54 @@ describeTargets("input/input", () => {
 			expect(capturedConsole().filter((entry) => entry.level === "warn")).toEqual([]);
 		},
 	);
+
+	describe("with the stylesheet", () => {
+		// The test page loads no styles. Spec files share a page, so the stylesheet leaves with the last test here.
+		let sheet: Element | null = null;
+		beforeAll(async () => {
+			await import("virtual:styleframe.css");
+			sheet = document.querySelector('style[data-vite-dev-id*="virtual:styleframe.css"]');
+			expect(sheet).not.toBeNull();
+		});
+		afterAll(() => sheet?.remove());
+		afterEach(async () => {
+			await forcedColors(false);
+			await touch(false);
+		});
+
+		it("input/target-size keeps the 44px hit area on a touch screen in forced colors, with no border to paint", async () => {
+			await touch(true);
+			const view = await mountScenario(InputCase, "sizes");
+			const controls = ["Extra small", "Small", "Medium", "Large", "Extra large"].map((name) =>
+				view.getByRole("textbox", { name }).element(),
+			);
+			const px = (value: string) => Number.parseFloat(value);
+			// The hit area's height, where its text starts and how tall the field around it is.
+			const measure = () =>
+				controls.map((control) => {
+					const style = getComputedStyle(control);
+					const box = control.getBoundingClientRect();
+					return {
+						height: box.height,
+						text: box.top + px(style.borderTopWidth) + px(style.paddingTop),
+						field: rootOf(control).getBoundingClientRect().height,
+					};
+				});
+			const plain = measure();
+			await forcedColors(true);
+			// Forced colors paint a transparent border, so the input has none there.
+			for (const control of controls) {
+				const { borderTopWidth, borderBottomWidth } = getComputedStyle(control);
+				expect([borderTopWidth, borderBottomWidth], rootOf(control).dataset.size).toEqual([
+					"0px",
+					"0px",
+				]);
+			}
+			const forced = measure();
+			for (const [index, { height }] of forced.entries()) {
+				expect(height, rootOf(controls[index]!).dataset.size).toBeGreaterThanOrEqual(44);
+			}
+			expect(forced).toEqual(plain);
+		});
+	});
 });

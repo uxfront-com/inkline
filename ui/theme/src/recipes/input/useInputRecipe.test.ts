@@ -624,6 +624,15 @@ describe("Open Components rules", () => {
 		expect(output).toContain("border-block: calc(var(--spacing) * 0.625) solid transparent;");
 	});
 
+	it("input/forced-colors gives a finger its room without a border, which it would paint", () => {
+		const { s } = createPresetInstance();
+
+		// The padding is as tall as the border it stands in for, so the hit area stays 44px.
+		expect(consumeCSS(s.root, s.options)).toMatch(
+			/@media \(any-pointer: coarse\) and \(forced-colors: active\) \{\s*border-block-width: 0;\s*padding-block: calc\(var\(--spacing\) \* 0\.625\);/,
+		);
+	});
+
 	it("input/no-zoom-on-focus sets the input's text to at least 16px on touch screens", () => {
 		const { s } = createPresetInstance();
 
