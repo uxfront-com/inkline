@@ -36,6 +36,6 @@ INKLINE_PRO_URL=http://localhost:8787 INKLINE_PRO_KEY=<a test key> node <checkou
 ```bash
 pnpm --filter inkline build   # tsdown: dist/cli.mjs, for Node 22 and later
 pnpm --filter inkline test    # vitest run: each command in a child process, on made-up projects and a stub of Inkline Pro's endpoint
-pnpm run test:registry        # after a build: `inkline add` and shadcn's `add` leave the same project, in all seven starter apps
+pnpm run test:registry        # after a build: `inkline add` and shadcn's `add` leave the same project, in all seven starter apps, for the Button and, from a local endpoint with a key, for Pro's Data Table
 pnpm run test:installs        # after a build: npm, pnpm, Yarn 1, Yarn 4 and Bun, from a subfolder of a monorepo
 ```

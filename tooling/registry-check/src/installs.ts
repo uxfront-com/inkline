@@ -15,7 +15,7 @@ import { dirname, join } from "node:path";
 import { catalogVersion, packageManager, readJson, ROOT } from "@inkline/package-check/project";
 
 import type { RegistryItem } from "./command.ts";
-import { addButton, packCommand } from "./command.ts";
+import { addItem, packCommand } from "./command.ts";
 import { pack, startRegistry } from "./npm.ts";
 import { run } from "./run.ts";
 
@@ -99,7 +99,7 @@ try {
 					`the install didn't write ${install.installed}, so this checks another layout`,
 				);
 			}
-			const added = await addButton(inkline, item, { root, project: APP, cwd: SUBFOLDER });
+			const added = await addItem(inkline, item, { root, project: APP, cwd: SUBFOLDER });
 			problems.push(...added.problems);
 		} catch (error) {
 			problems.push((error as Error).message);

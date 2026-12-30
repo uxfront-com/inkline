@@ -219,15 +219,7 @@ describeTargets("table/table-state", () => {
 			run(view, "Drop Ada");
 			await expect.poll(() => names(view)).toEqual(["Alan"]);
 			await wait(SETTLED);
-			if (view.target === "solid") {
-				// A known gap: the page's new list has a new object for Alan, and Solid calls a slot again when
-				// one of its props changes, which renders a new button. The table then takes the focus.
-				// Unframework's Solid output would need to pass the slot's props as getters. This fails
-				// once it does, so the gap can be closed.
-				expect(document.activeElement).toBe(tableOf(view));
-			} else {
-				expect(document.activeElement).toBe(button(view, "Edit Alan"));
-			}
+			expect(document.activeElement).toBe(button(view, "Edit Alan"));
 		},
 	);
 });

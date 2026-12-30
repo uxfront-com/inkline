@@ -46,7 +46,7 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 Its logic takes what it reads as arguments, so each file has tests with no Worker in them. [`src/releases.ts`](./endpoint/src/releases.ts) picks the version a key gets, [`src/polar-keys.ts`](./endpoint/src/polar-keys.ts) asks Polar, [`src/cached-keys.ts`](./endpoint/src/cached-keys.ts) keeps a good answer for one hour, and [`src/routes.ts`](./endpoint/src/routes.ts) has the route and every refusal.
 
 - **Never deploy it, and never upload to the live bucket.** Both are the maintainer's, with the steps in its README.
-- **No test calls Polar, and no real id goes in the repository.** [`scripts/local.ts`](./endpoint/scripts/local.ts) starts the Worker on Cloudflare's local runtime with a stand-in for Polar. `tooling/registry-check` can start the same one.
+- **No test calls Polar, and no real id goes in the repository.** [`scripts/local.ts`](./endpoint/scripts/local.ts) starts the Worker on Cloudflare's local runtime with a stand-in for Polar. `pnpm run test:registry` starts the same one, uploads the built items to it and adds the Data Table to each starter app with a key.
 - **Never log the key or the address,** and keep only the key's SHA-256. A test looks for every key it sent in the log, the cache and the bucket.
 - **A refusal's fields are a contract with `inkline`.** A 403 carries `updatesUntil`, like `2027-12-29`, and `newest`. A 409 carries `newest`. [`tooling/cli/src/pro.ts`](../tooling/cli/src/pro.ts) reads them by those names, and takes nothing else from the body.
 - **An uploaded version never changes.** A key keeps the versions of its year for good, so `release:upload` stops on a file that differs.

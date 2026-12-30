@@ -266,9 +266,11 @@ jobs:
   # Adds the Button's registry item, from Build Packages' artifacts, to each framework's starter app
   # with `inkline add` and with shadcn's command, which have to leave the same project, then builds,
   # type-checks and renders the app, uses the File Upload in Qwik's, and installs and uses Inkline Pro's
-  # package with no key (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a monorepo
-  # installed by each package manager (tooling/registry-check/src/installs.ts). The starters and the
-  # installs need the npm registry.
+  # package with no key. It also starts Inkline Pro's endpoint on Cloudflare's local runtime, and adds
+  # the Data Table to each app with a license key, by both commands
+  # (tooling/registry-check/src/cli.ts). Then runs `inkline add` in a monorepo installed by each
+  # package manager (tooling/registry-check/src/installs.ts). The starters and the installs need the
+  # npm registry.
   registry-checks:
     name: Registry Checks
     runs-on: ubuntu-latest
