@@ -1,0 +1,16 @@
+- link "Skip to content":
+  - /url: "#uf-id-1"
+- banner:
+  - link "Acme":
+    - /url: "#home"
+- navigation "Sections":
+  - link "One":
+    - /url: "#one"
+- main:
+  - link "More":
+    - /url: "#more"
+- complementary "Details":
+  - button "Edit"
+- contentinfo:
+  - link "Terms":
+    - /url: "#terms"

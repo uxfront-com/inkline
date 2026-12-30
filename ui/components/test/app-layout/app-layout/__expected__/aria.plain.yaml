@@ -1,0 +1,15 @@
+- link "Zum Inhalt springen":
+  - /url: "#uf-id-1"
+- banner:
+  - link "Acme":
+    - /url: "#home"
+- navigation "Sections":
+  - link "One":
+    - /url: "#one"
+- main:
+  - paragraph:
+    - link "More":
+      - /url: "#more"
+- contentinfo:
+  - link "Terms":
+    - /url: "#terms"
