@@ -1,5 +1,6 @@
 import { createUseRecipe } from "@styleframe/theme";
 
+import { FIELD_TOUCH_REACH } from "../input/createFieldRecipe";
 import { numberInputColors, numberInputSizes } from "./numberInputLook";
 
 const DARK = ':is(.dark-theme, [data-theme="dark"])';
@@ -112,6 +113,10 @@ export const useNumberInputRecipe = createUseRecipe(
 			// A number runs left to right in every language, so the minus of -5 stays before it.
 			direction: "ltr",
 			textAlign: "left",
+			// In forced colors the Input's touch border is padding, which goes on top of the number's own.
+			[`${COARSE} and (forced-colors: active)`]: {
+				paddingBlock: `calc(@number-input.padding-block + ${FIELD_TOUCH_REACH})`,
+			},
 		});
 		selector(`.number-input:dir(rtl) .input[data-slot="field"] > [data-slot="control"]`, {
 			textAlign: "right",
