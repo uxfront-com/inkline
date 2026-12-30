@@ -93,6 +93,13 @@ describe("useNumberInputRecipe", () => {
 		);
 	});
 
+	it("number-input/forced-colors keeps the number's hit area on a touch screen, as padding", () => {
+		const { css } = render();
+		expect(blocks(css, `${FIELD} > [data-slot="control"]`)).toMatch(
+			/@media \(any-pointer: coarse\) and \(forced-colors: active\) \{\s*padding-block: calc\(var\(--number-input--padding-block\) \+ calc\(var\(--spacing\) \* 0\.625\)\);/,
+		);
+	});
+
 	it("leaves no token unread in a value", () => {
 		const { css } = render();
 		const own = css.slice(css.indexOf(":where(.number-input)"));

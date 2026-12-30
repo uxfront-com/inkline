@@ -10,6 +10,12 @@ import type { RecipeConfig } from "@styleframe/theme";
 export const FIELD_MUTED_TEXT = "color-mix(in srgb, currentColor 75%, transparent)";
 
 /**
+ * How far the input's hit area reaches above and below its 24px line on a touch screen, which makes
+ * it 44px tall.
+ */
+export const FIELD_TOUCH_REACH = "calc(@spacing * 0.625)";
+
+/**
  * The shared field surface as a compound-variant array: the nine color×variant
  * combinations plus the `invalid` and `disabled` state overrides, and
  * optionally the `readonly` state. Extracted so sibling recipes can paint the
