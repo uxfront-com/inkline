@@ -1,0 +1,16 @@
+/* A box stands in for the screen: the frame is as tall as the box here, where it's as tall as the screen
+   in an app. It's as tall as a screen a header stays on, since the frame around an embed is only as tall
+   as its content. A plain stylesheet, since a *.styleframe.ts file here would ship in every package's CSS. */
+.app-layout-example {
+	box-sizing: border-box;
+	width: 60rem;
+	max-width: 100%;
+	border: 1px solid var(--color--gray-300);
+}
+[data-theme="dark"] .app-layout-example {
+	border-color: var(--color--gray-700);
+}
+.app-layout.app-layout-box {
+	--app-layout--height: 36rem;
+	--app-layout--aside--width: 14rem;
+}
