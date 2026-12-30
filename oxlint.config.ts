@@ -79,6 +79,8 @@ export default defineConfig({
 				"ui/components/src/components/navbar/styled/INavbar.uf.tsx",
 				"ui/components/src/components/navbar/examples/**",
 				"ui/components/test/navbar/**/*.uf.tsx",
+				"ui/components/src/components/app-layout/examples/**",
+				"ui/components/test/app-layout/**/*.uf.tsx",
 				"ui/components/src/components/tree-view/styled/ITreeView.uf.tsx",
 				"ui/components/src/components/tree-view/examples/**",
 				"ui/components/test/tree-view/**/*.uf.tsx",

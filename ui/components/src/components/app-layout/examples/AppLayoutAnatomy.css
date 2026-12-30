@@ -1,0 +1,40 @@
+/* Every part's box, and the skip link as it is with focus. A plain stylesheet, since a *.styleframe.ts
+   file here would ship in every package's CSS. */
+.app-layout.app-layout-anatomy {
+	--app-layout--height: 20rem;
+	--app-layout--aside--width: 11rem;
+
+	outline: 1px dashed var(--color--text);
+	outline-offset: 4px;
+}
+/* A part stays where it is here, so its marker does, and nothing clips the marker. */
+.app-layout.app-layout-box.app-layout-anatomy[data-scroll]
+	> :deep([data-slot]:not([data-slot="skip-link"])) {
+	position: relative;
+	inset-block-start: auto;
+	z-index: auto;
+	align-self: stretch;
+	height: auto;
+	overflow: visible;
+}
+/* Over what's in the part, since a Sidebar paints over an outline of its part. */
+.app-layout.app-layout-box.app-layout-anatomy[data-scroll]
+	> :deep([data-slot]:not([data-slot="skip-link"]))::after {
+	content: "";
+	position: absolute;
+	inset: 3px;
+	border: 1px dashed var(--color--text);
+	pointer-events: none;
+}
+/* The skip link and its focus ring, as the recipe draws them on `:focus-visible`, since focusing the
+   link would take focus from the page. */
+.app-layout.app-layout-anatomy[data-scroll] > :deep([data-slot="skip-link"]) {
+	width: auto;
+	height: auto;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid transparent;
+	overflow: visible;
+	clip-path: none;
+	outline: 2px solid var(--app-layout--focus--color);
+	outline-offset: 2px;
+}

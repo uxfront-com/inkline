@@ -280,6 +280,8 @@ describeTargets("form/form", () => {
 		await mount(FormCase);
 		await fill();
 		await userEvent.fill($("#email"), "bad");
+		// Leaving the group for the field owes its check, which lands a task and a render later.
+		await expect.poll(checks).toContain("days");
 		const before = checks();
 		$("#toggle").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
 		$("#toggle").focus();

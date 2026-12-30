@@ -1,0 +1,10 @@
+{
+	"description": "The styled App Layout around a page: with the Navbar, the Sidebar, an end panel and a footer, with a header and a nav of the app's own, with only the page, and with parts that wait.",
+	"ssr": {
+		"full": { "props": {} },
+		"folded": { "props": { "folded": true } },
+		"content": { "props": { "scroll": "content", "footerAnchor": "frame" } },
+		"plain": { "props": { "scenario": "plain" } },
+		"bare": { "props": { "scenario": "bare" } }
+	}
+}

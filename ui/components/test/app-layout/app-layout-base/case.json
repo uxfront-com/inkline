@@ -1,0 +1,8 @@
+{
+	"description": "The headless App Layout with no stylesheet: its parts in one order however they're written, the skip link, and what it says about itself.",
+	"ssr": {
+		"plain": { "props": {} },
+		"none": { "props": { "scenario": "none" } },
+		"content": { "props": { "scenario": "content" } }
+	}
+}
