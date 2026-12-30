@@ -1,5 +1,5 @@
 // The page's long timers, held still, so a slow machine can't run one before a test looks.
-import { onTestFinished } from "vitest";
+import { onTestFinished, vi } from "vitest";
 
 /** The shortest timer that's held, in milliseconds. Frameworks and the harness need the shorter ones. */
 const LONG = 1000;
@@ -16,28 +16,34 @@ interface HeldTimer {
  * ahead of it.
  */
 export function holdLongTimers(): { advance: (ms: number) => void } {
-	const { setTimeout: startTimer, clearTimeout: stopTimer } = window;
+	const startTimer = window.setTimeout.bind(window);
+	const stopTimer = window.clearTimeout.bind(window);
 	const held = new Map<number, HeldTimer>();
 	let now = 0;
 	// The browser's own ids are positive, so a held timer's never matches one.
 	let lastId = 0;
 
-	window.setTimeout = ((handler: TimerHandler, delay = 0, ...args: Array<unknown>) => {
-		if (typeof handler !== "function" || delay < LONG) {
+	const hold = (handler: (...args: Array<unknown>) => void, delay = 0, ...args: Array<unknown>) => {
+		if (delay < LONG) {
 			return startTimer(handler, delay, ...args);
 		}
 		lastId -= 1;
 		held.set(lastId, { due: now + delay, run: () => handler(...args) });
 		return lastId;
-	}) as typeof window.setTimeout;
-	window.clearTimeout = ((id?: number) => {
+	};
+	const letGo = (id?: number) => {
 		if (id === undefined || !held.delete(id)) {
 			stopTimer(id);
 		}
-	}) as typeof window.clearTimeout;
+	};
+	const spies = [
+		vi.spyOn(window, "setTimeout").mockImplementation(hold as typeof window.setTimeout),
+		vi.spyOn(window, "clearTimeout").mockImplementation(letGo as typeof window.clearTimeout),
+	];
 	onTestFinished(() => {
-		window.setTimeout = startTimer;
-		window.clearTimeout = stopTimer;
+		for (const spy of spies) {
+			spy.mockRestore();
+		}
 	});
 
 	return {
