@@ -24,6 +24,8 @@
  * 7. **Use the File Upload,** on Qwik only (`file-upload.ts`). The app adds it with `inkline`, and in
  *    the built app and in Vite's dev server, the headless and the copied one each take two files, list
  *    them, return them from `fileOf` and send them with a form.
+ * 8. **Type-check the List,** on Qwik only. The app adds it with `inkline`, then builds and
+ *    type-checks with the copied files in it.
  *
  * It needs the npm registry and Playwright's Chromium. It exits with 1 when any step fails, and
  * prints what failed. Set `KEEP_APPS=1` to keep the apps, in the folder it prints.
@@ -238,7 +240,8 @@ async function checkApp(
 		}
 	}
 	if (framework === "qwik") {
-		problems.push(...(await checkFileUpload(app, project)));
+		const uploadProblems = await checkFileUpload(app, project);
+		problems.push(...uploadProblems, ...(await checkList(app, project)));
 	}
 	return problems;
 }
@@ -276,6 +279,27 @@ async function checkFileUpload(app: App, project: string): Promise<Array<string>
 		);
 	}
 	return problems;
+}
+
+/**
+ * Adds the List to the Qwik app and type-checks it there. Its root is a generic component that
+ * renders one of two tags, and its `ref` was once typed for the first alone.
+ */
+async function checkList(app: App, project: string): Promise<Array<string>> {
+	const added = await inkline(["add", "list"], project);
+	if (added.status !== 0) {
+		return [`\`inkline add list\` ${describe(added)}`];
+	}
+	try {
+		for (const command of app.build) {
+			await run("pnpm", ["exec", ...command], project);
+		}
+	} catch (error) {
+		// Returned, not thrown, so what the steps before found is still printed.
+		return [(error as Error).message];
+	}
+	console.log("qwik: the app builds and type-checks with the List");
+	return [];
 }
 
 // ---------------------------------------------------------------------------------------------------

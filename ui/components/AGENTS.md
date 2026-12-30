@@ -251,7 +251,7 @@ Its tests are in [`test/context-menu/`](./test/context-menu/), and they press th
 - **Focus is on the summary, a named group, and the alert is inside it.** With both on one element, JAWS skipped the errors. The alert goes once people have read it, or each fix would be read out.
 - **It waits for the app's answer in tasks, never a fixed time.** A target can still have to draw what the listener set.
 
-On Solid, a Field draws its control again when its error changes, so focus and what a page doesn't bind are lost, and a reset goes back to what the new control started with. The Form's cases record it with `view.target === "solid"`. Take those branches out once Unframework keeps the control. The controls it has to work with are in [`test/form/form-controls/`](./test/form/form-controls/), so add a new one there.
+The controls it has to work with are in [`test/form/form-controls/`](./test/form/form-controls/), so add a new one there.
 
 **A form's reset.** The browser puts a native control back to what the markup said and tells no framework. [`src/reset/reset.ts`](./src/reset/reset.ts) puts it back to the value it was mounted with, and fires `FORM_RESET_EVENT` on it, where the component writes its model. The Input, the Checkbox, the Switch, the Radio and the OTP Input use it, and a new control around one native input should too. A reset that a listener cancels changes nothing. Its tests are in [`test/form/form-reset/`](./test/form/form-reset/).
 
