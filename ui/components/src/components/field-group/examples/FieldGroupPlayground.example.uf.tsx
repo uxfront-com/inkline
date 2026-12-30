@@ -17,6 +17,7 @@ const currencies = [
  * column on a phone and a row from there up.
  *
  * @requires interactivity
+ * @controls IFieldGroup.orientation
  * @category Components/Forms/Field Group
  */
 export default function FieldGroupPlayground() {
