@@ -1,6 +1,6 @@
-// Keeps focus on a row's control when its row is drawn again, with no framework in it. Solid builds
-// every row again when the page hands it new objects for the same rows, as a refetch does, and the
-// control people were on goes with the old row. Only `IListBase` imports it.
+// Keeps focus on a row's control when it's drawn again, with no framework in it. When the page hands
+// Solid new objects for the same rows, as a refetch does, it builds a slot that takes its props apart
+// in its parameters again, and the control people were on goes. Only `IListBase` imports it.
 //
 // A row that has left the list is the page's to handle, since only the page knows what comes next.
 

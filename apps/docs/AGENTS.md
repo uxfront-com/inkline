@@ -31,6 +31,7 @@ apps/docs/
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
 │   ├── data/moved-pages.ts   # MOVED_PAGES: old docs paths that redirect to their new page
+│   ├── data/old-site.ts      # OLD_PAGES: the previous inkline.io site's URLs, and where each goes
 │   ├── data/site.ts          # DOCS_URL, SITE_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
@@ -38,6 +39,7 @@ apps/docs/
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
 ├── scripts/fetch-history.mjs # before `nuxt generate`: unshallows the clone for the sitemap's dates
+├── scripts/check-redirects.mjs # asks a host for each old inkline.io URL, and prints each failure
 ├── server/
 │   ├── routes/sitemap.xml.ts # the homepage, the landing pages, then getDocsSitemapEntries(),
 │   │                         # each dated by Git
@@ -47,7 +49,8 @@ apps/docs/
 ├── test/                     # brand palette, embed helpers, embedded example ids, versions,
 │                             # frameworks, git, mark, raw copies, the Button's contract and
 │                             # its page's snippets, the add commands and the copied imports
-│                             # (new-flow), the Installation page's setup (installation);
+│                             # (new-flow), the Installation page's setup (installation), the
+│                             # old site's redirects (old-site), next.inkline.io's noindex (headers);
 │                             # site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
@@ -66,7 +69,7 @@ apps/docs/
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, color mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect in `nuxt.config.ts` and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The moved pages' redirects in `nuxt.config.ts`, from `app/data/moved-pages.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect, now in `app/data/old-site.ts`, and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The redirects in `nuxt.config.ts` of the moved pages, from `app/data/moved-pages.ts`, and of the old site, from `app/data/old-site.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
 - **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
@@ -260,7 +263,7 @@ Keep the frontmatter `description` to 134 characters or fewer. The layer adds a 
 
 The URL decides the framework: `/docs/vue/components/button` shows the Vue slot of every `::framework-switcher` on the page, before any script runs. The layer names the framework in each copy's title and meta description, so the title reads "Button for Vue - Inkline" and no two copies share a description. A page can set its own text for one framework under `seo.frameworks` in its frontmatter ("Titles and descriptions" in the layer's README).
 
-The Framework select above the sidebar (in the header's menu below 768px) goes to the same page under the framework the reader picks. localStorage only remembers the last pick. Each built page carries only its framework's slot. The seven frameworks, in Inkline's order, are `docsTheme.frameworks` in `app/app.config.ts`, and the first one, React, is the one `/docs` and the homepage link to: reorder the list, and change the `/docs` redirect in `nuxt.config.ts` with it.
+The Framework select above the sidebar (in the header's menu below 768px) goes to the same page under the framework the reader picks. localStorage only remembers the last pick. Each built page carries only its framework's slot. The seven frameworks, in Inkline's order, are `docsTheme.frameworks` in `app/app.config.ts`, and the first one, React, is the one `/docs` and the homepage link to: reorder the list, and change the `/docs` redirect in `app/data/old-site.ts` with it.
 
 Each slot holds that framework's code, like the Button page's usage sample:
 
@@ -345,7 +348,8 @@ pnpm --filter website dev   # nuxt dev with HMR
 pnpm --filter website generate     # static prerender → .output/public
 pnpm --filter website test         # source tests: the brand palette, the embed helpers, the embedded
                                    # example ids, the versions, the landing pages' entries, the sitemap's Git dates,
-                                   # and the add commands, imports and setup the pages show. It needs a build first
+                                   # the add commands, imports and setup the pages show, and the old site's redirects.
+                                   # It needs a build first
 pnpm --filter website test:build   # after generate: the files the deploy needs, the Version select, no assistant,
                                    # the registry items, framework URLs, titles, links, the sitemap, the markdown twins
                                    # and the landing pages with their share image
@@ -380,8 +384,15 @@ On Cloudflare, set the `inkline` Worker's build command to `pnpm run generate`. 
 
 - It writes `dist/` with a `_headers` file built from `routeRules`, so the security headers and the `/_nuxt/**` cache carry over.
 - A `nitro:init` hook drops the `/* /404.html 404` line it writes to `_redirects`, since Workers rejects 404 as a redirect status and fails the deploy.
+- The same hook adds a block to `_headers` that sends `X-Robots-Tag: noindex` on `next.inkline.io` only (`NEXT_HOST_HEADERS` in `server/lib/headers.ts`), so that host stays out of search. It names the host, so it never applies to `inkline.io`.
 - Keep `NITRO_PRESET` off the `inkline` Worker. `nuxt generate` passes it as an override that wins over `nitro.preset`, and Vercel relies on exactly that.
 - The pin applies only under `WORKERS_CI`, so the local and CI `generate` keep writing `.output/public`, which `test:build` reads.
+
+The URLs of the site that was on `inkline.io` before this one redirect with a 301, from the map in [`app/data/old-site.ts`](./app/data/old-site.ts). To add one, add its line to `OLD_PAGES`, with no trailing slash: `oldSiteRules()` makes a rule for both forms, since Cloudflare matches a rule's exact path. A path the map doesn't list goes to its section's page in `OLD_SECTIONS`. The old legal pages, in `OLD_PAGES_WITHOUT_REDIRECT`, answer 404 until they have a page to go to. Cloudflare takes 2,000 exact rules and 100 pattern rules, which `test/old-site.test.ts` counts. To check a deployed site, from this folder:
+
+```bash
+node scripts/check-redirects.mjs https://next.inkline.io   # one line per failure, and exits 1 on any
+```
 
 The `/` → `/llms.txt` negotiation is Vercel-only, so on Cloudflare `/` always serves the homepage. The Worker's root directory, build and deploy commands and variables live in the Cloudflare dashboard, not in the repo.
 

@@ -1,18 +1,24 @@
 <div>
-  <ul aria-label="People" class="-size-md list" data-size="md" role="list">
+  <ul aria-label="Members" class="-size-md list" data-size="md" id="styled" role="list">
     <li data-slot="item">
       <div data-slot="content">
         <div data-slot="label">
-          <a data-slot="link" href="#ada">
-            "Ada"
-          </a>
+          "Bob Stone"
+        </div>
+        <div data-slot="description">
+          "Editor"
         </div>
       </div>
     </li>
+  </ul>
+  <ul aria-label="Members, unstyled" id="headless" role="list">
     <li data-slot="item">
       <div data-slot="content">
         <div data-slot="label">
-          "Bob"
+          "Bob Stone"
+        </div>
+        <div data-slot="description">
+          "Editor"
         </div>
       </div>
     </li>

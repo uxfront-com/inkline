@@ -373,7 +373,7 @@ describeTargets("form/form", () => {
 			`form/server-errors keeps one as people type while it's sent, with the summary ${withSummary ? "on" : "off"}`,
 			interactive,
 			async () => {
-				const view = await mount(FormCase, { props: { summary: withSummary } });
+				await mount(FormCase, { props: { summary: withSummary } });
 				await fill("taken");
 				await userEvent.click($("#email"));
 				await userEvent.keyboard("m{Enter}");
@@ -390,13 +390,7 @@ describeTargets("form/form", () => {
 					// Their new value hasn't been sent, so leaving it asks for a check.
 					expect(document.activeElement).toBe($("#email"));
 					await userEvent.keyboard("{Tab}");
-					if (view.target === "solid") {
-						// The known gap below: the error brings a new control, which nobody has typed in.
-						await settle();
-						expect(checks()).toBe(asked);
-					} else {
-						await expect.poll(checks).toBe(`${asked} email`.trim());
-					}
+					await expect.poll(checks).toBe(`${asked} email`.trim());
 				}
 			},
 		);
@@ -416,7 +410,7 @@ describeTargets("form/form", () => {
 	});
 
 	it("form/keeps-values keeps every value after each kind of failure", interactive, async () => {
-		const view = await mount(FormCase);
+		await mount(FormCase);
 		await fill();
 		await userEvent.fill($("#note"), "By noon");
 		await userEvent.fill($("#email"), "bad");
@@ -452,16 +446,8 @@ describeTargets("form/form", () => {
 		await send();
 		await expect.poll(status).toBe("Check your connection, then send it again");
 		expect(held()).toEqual(values("offline", "ada@example.org"));
-		if (view.target === "solid") {
-			// A known gap: Solid calls the Field's slot again when its error or hint changes, which renders
-			// a new control, so text the page doesn't bind is lost. Unframework's Solid output would need
-			// to keep the control. This fails once it does, so the gap can be closed.
-			expect($("#note").value).toBe("");
-			expect($("#email")).not.toBe(element);
-		} else {
-			expect($("#note").value).toBe("By noon");
-			expect($("#email")).toBe(element);
-		}
+		expect($("#note").value).toBe("By noon");
+		expect($("#email")).toBe(element);
 	});
 
 	it(
@@ -495,7 +481,7 @@ describeTargets("form/form", () => {
 	});
 
 	it("form/reset puts every value back, and clears the errors", interactive, async () => {
-		const view = await mount(FormCase);
+		await mount(FormCase);
 		await userEvent.fill($("#name"), "Ada");
 		await userEvent.fill($("#company"), "Other");
 		await userEvent.click($('[name="delivery"][value="post"]'));
@@ -507,19 +493,12 @@ describeTargets("form/form", () => {
 		expect(text("#email-error")).toBe("");
 		await expect.poll(() => $('[name="delivery"][value="post"]').checked).toBe(false);
 		await expect.poll(() => $("#note").value).toBe("");
-		if (view.target === "solid") {
-			// The same known gap as above: the errors brought new controls, whose first value is what
-			// people had typed.
-			await settle();
-			expect(text("#state")).toBe("Ada||Other");
-		} else {
-			await expect.poll(() => text("#state")).toBe("||Acme");
-			expect([$("#name").value, $("#company").value]).toEqual(["", "Acme"]);
-		}
+		await expect.poll(() => text("#state")).toBe("||Acme");
+		expect([$("#name").value, $("#company").value]).toEqual(["", "Acme"]);
 	});
 
 	it("form/reset drops the check of the control people just left", interactive, async () => {
-		const view = await mount(FormCase);
+		await mount(FormCase);
 		/** Goes on from a field with an error to Reset, before the check of what's typed can run. */
 		const ways: Array<[string, () => Promise<void>]> = [
 			["mouse", async () => userEvent.click(button("Reset"))],
@@ -561,10 +540,7 @@ describeTargets("form/form", () => {
 			if (way !== "keyboard") {
 				expect(checks(), way).toBe(before);
 			}
-			// On Solid, the error brought a new control, whose first value is what people had typed.
-			if (view.target !== "solid") {
-				expect($("#email").value, way).toBe("");
-			}
+			expect($("#email").value, way).toBe("");
 		}
 	});
 

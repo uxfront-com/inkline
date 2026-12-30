@@ -53,8 +53,9 @@ export default function IList<Item extends ListItem>({
 							<div data-slot="media">{slots.media?.({ item: scope.item })}</div>
 						) : null}
 						<div data-slot="content">
-							<div data-slot="label">
-								{scope.item.href ? (
+							{/* Each branch has its own element: Solid reads a bare label in a branch once, and never again. */}
+							{scope.item.href ? (
+								<div data-slot="label">
 									<a
 										data-slot="link"
 										href={scope.item.href}
@@ -62,10 +63,12 @@ export default function IList<Item extends ListItem>({
 									>
 										{slots.labelContent?.({ item: scope.item }) ?? scope.item.label}
 									</a>
-								) : (
-									(slots.labelContent?.({ item: scope.item }) ?? scope.item.label)
-								)}
-							</div>
+								</div>
+							) : (
+								<div data-slot="label">
+									{slots.labelContent?.({ item: scope.item }) ?? scope.item.label}
+								</div>
+							)}
 							{slots.description || scope.item.description ? (
 								<div data-slot="description">
 									{slots.description?.({ item: scope.item }) ?? scope.item.description}

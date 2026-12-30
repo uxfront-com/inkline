@@ -159,11 +159,6 @@ overrides:
   # uses jest-dom, so its optional peer stays uninstalled, as in Unframework's own workspace.
   "vite-plugin-solid>@testing-library/jest-dom": "-"
   "@nuxt/vite-builder>vite": "^8.3.2"
-  # Unframework 0.12.4 compiles Solid with target-solid 0.7.8. From 0.7.6 on, a slot or a text that's
-  # all a branch holds is read once, so `IList` keeps a row's old label and the Navigation Menu marks
-  # the old page. This is the version before. Take it out once a release passes
-  # `ui/solid/test/slot-updates.test.ts` and the `list/list-relabel` case without it.
-  "@unframework.dev/target-solid": 0.7.5
 peerDependencyRules:
   allowAny:
     - vite

@@ -226,7 +226,6 @@ overrides:
   '@inkline/toolchain-angular>vite': 8.4.0
   vite-plugin-solid>@testing-library/jest-dom: '-'
   '@nuxt/vite-builder>vite': ^8.3.2
-  '@unframework.dev/target-solid': 0.7.5
 
 packageExtensionsChecksum: sha256-ju25IH09TcDC1g0OzGOELI+tecuSOO/X1k2KtOBlYao=
 
@@ -8136,14 +8135,6 @@ packages:
   '@unframework.dev/cli@0.5.7':
     resolution: {integrity: sha512-8CNDCPEz1LcxfiV+wC471JiVoAUHET8HD0/zzg4szXKtZgfGpAJRXDJrxdaqlkmUn6KPjm9fEiWxGpxtYkXGEA==}
 
-  '@unframework.dev/codegen@0.11.0':
-    resolution: {integrity: sha512-aCFjwTHtY2bSGsddzlFpVzE1T5JgzZc62g3LpQTwVWDjGeYcFenMHm1oI8We+kjexytlXsVKHxn8Ap5qLI8oZw==}
-    peerDependencies:
-      vite: 8.4.0
-    peerDependenciesMeta:
-      vite:
-        optional: true
-
   '@unframework.dev/codegen@0.11.1':
     resolution: {integrity: sha512-9DRwT8h8zhUGnlkWvY8N500H2V5ZLWAT1mA1injtEd3g8xxhq4FXk9+OOjuLwAtM1lbp5KKAYQ5rY0KDsdmJNw==}
     peerDependencies:
@@ -8154,9 +8145,6 @@ packages:
 
   '@unframework.dev/compiler@0.7.5':
     resolution: {integrity: sha512-nZXkqGTr0kNtNQn5NfCqdpYI1/WiK0dBjHdC7oeWtSGUahTQRfSwaCEqSU87hkwLJTsFW2ajcg1bAXiHNP0IgQ==}
-
-  '@unframework.dev/diagnostics@0.9.0':
-    resolution: {integrity: sha512-OIGu3AZl7wZkIhmxfbq4TtQaotAYID4I6ctDeBif708BIpKLY1Iz0Ae8+svyWzS37g6+oqSiD+nxX8kTQBR67A==}
 
   '@unframework.dev/diagnostics@0.9.1':
     resolution: {integrity: sha512-AqHxWOnEtdQtPrGYhY9lW+BpI37WHvOmODTq+ryi+92K3ane4c6IMSpDW1Jz3KcmhPCd1GzfKipyPxhVw95SlA==}
@@ -8182,8 +8170,8 @@ packages:
   '@unframework.dev/target-solid2@0.6.9':
     resolution: {integrity: sha512-QN/PWoeReg/2J6hmSO9icG8ZLwCvuLAed1OdFP0HVMlP4oRLsDllXyLuXtCZ5L+ELBqVWsq3bKeawx/G5gpnLg==}
 
-  '@unframework.dev/target-solid@0.7.5':
-    resolution: {integrity: sha512-pe9dTV3pBmn2gkkes1icEsMMqeKiu526MdmwfHSIzsvwvp+byK06p3QEZQExfkUj7Y3zIY5uu47WdTbMGIdsNw==}
+  '@unframework.dev/target-solid@0.7.8':
+    resolution: {integrity: sha512-s0Mg25wR/J3vWj4Yi574opeiERcaD6tLrGwn0AwaRc58CbDHkU62eU/JgNjZKMSpQG+XCS/XIhAsb0bXZLnNLA==}
 
   '@unframework.dev/target-svelte@0.8.3':
     resolution: {integrity: sha512-m9P7x5A2SDuNtcViB1sglRucrjInbXatXvHJHwwTZrUMROXa+0C2mzBaoSLGyqzlqexlGwoAyWHE+XNCIxdABg==}
@@ -22545,28 +22533,6 @@ snapshots:
       - vite-plus
       - vitest
 
-  '@unframework.dev/codegen@0.11.0(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))':
-    dependencies:
-      '@jridgewell/gen-mapping': 0.3.13
-      '@jridgewell/remapping': 2.3.5
-      '@jridgewell/trace-mapping': 0.3.31
-      '@oxc-project/types': 0.160.0
-      '@standard-schema/spec': 1.1.0
-      '@unframework.dev/diagnostics': 0.9.0
-      '@unframework.dev/ir': 0.10.0
-      '@unframework.dev/parser': 0.1.2
-      magic-string: 1.4.5
-      oxc-codegen: 0.160.0
-      oxfmt: 0.80.0(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))
-      postcss: 8.5.33
-      postcss-selector-parser: 7.1.6
-    optionalDependencies:
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - '@astrojs/compiler-rs'
-      - svelte
-      - vite-plus
-
   '@unframework.dev/codegen@0.11.1(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
@@ -22600,7 +22566,7 @@ snapshots:
       '@unframework.dev/target-astro': 0.8.2(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-qwik': 0.8.5(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-react': 0.8.6(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
-      '@unframework.dev/target-solid': 0.7.5(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
+      '@unframework.dev/target-solid': 0.7.8(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-solid2': 0.6.9(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-svelte': 0.8.3(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-vue': 0.6.3(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
@@ -22611,8 +22577,6 @@ snapshots:
       - vite
       - vite-plus
       - vitest
-
-  '@unframework.dev/diagnostics@0.9.0': {}
 
   '@unframework.dev/diagnostics@0.9.1': {}
 
@@ -22673,9 +22637,9 @@ snapshots:
       - vite
       - vite-plus
 
-  '@unframework.dev/target-solid@0.7.5(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))':
+  '@unframework.dev/target-solid@0.7.8(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))':
     dependencies:
-      '@unframework.dev/codegen': 0.11.0(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
+      '@unframework.dev/codegen': 0.11.1(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/ir': 0.10.0
     transitivePeerDependencies:
       - '@astrojs/compiler-rs'
@@ -22714,7 +22678,7 @@ snapshots:
       '@unframework.dev/target-astro': 0.8.2(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-qwik': 0.8.5(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-react': 0.8.6(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
-      '@unframework.dev/target-solid': 0.7.5(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
+      '@unframework.dev/target-solid': 0.7.8(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-solid2': 0.6.9(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-svelte': 0.8.3(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
       '@unframework.dev/target-vue': 0.6.3(@astrojs/compiler-rs@0.5.3)(svelte@5.63.0(@typescript-eslint/types@8.74.0))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.22.4)(yaml@2.9.1))
