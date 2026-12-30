@@ -372,7 +372,11 @@ async function checkRoute(
 
 	restoreTree(project, start);
 	await run("pnpm", ["install"], project);
-	await run("pnpm", shadcnAdd, project, env);
+	const unadded = await failure(run("pnpm", shadcnAdd, project, env));
+	if (unadded) {
+		// With what `inkline add` did with the same key.
+		return [...problems, unadded.message];
+	}
 	const count = problems.length;
 	problems.push(
 		...differences(ours, readTree(project)).map(
