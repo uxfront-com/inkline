@@ -56,11 +56,13 @@ export default function ICheckboxControlBase({
 			state.value = next;
 		},
 	);
+	// It reads the live value, which the watcher above has just put right, so keep the two in this order.
+	// React hands a watcher the last render's value, which looks like a press when `checked` changes twice.
 	watch(
 		() => state.value,
-		(next) => {
+		() => {
 			if (readonly) state.value = checked.value;
-			else if (next !== checked.value) checked.value = next;
+			else if (state.value !== checked.value) checked.value = state.value;
 		},
 	);
 
