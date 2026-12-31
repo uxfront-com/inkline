@@ -31,7 +31,7 @@
 		"@uxfront/typescript-config": "catalog:",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
-		"oxlint-tsgolint": "catalog:",
+		"tsrs": "catalog:",
 		"turbo": "catalog:"
 	},
 	"engines": {

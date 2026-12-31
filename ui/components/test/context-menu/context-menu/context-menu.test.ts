@@ -1295,7 +1295,7 @@ describeTargets("context-menu/context-menu", () => {
 				}
 			}
 			const watchers: Array<Watcher> = [];
-			const browser = globalThis as { CloseWatcher?: typeof Watcher };
+			const browser = globalThis as { CloseWatcher?: unknown };
 			const native = browser.CloseWatcher;
 			browser.CloseWatcher = Watcher;
 			try {

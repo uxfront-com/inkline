@@ -76,7 +76,7 @@ That runs `pnpm run build && pnpm run check && pnpm run test`, then four of the 
 
 Then `pnpm run test:packages` packs each framework package, installs it into a fresh project and checks its entries, its types and a server render. It also checks that Inkline Pro's packages hold no look. Next is `pnpm run test:registry`, which adds the Button to each framework's starter app with `inkline add` and with shadcn's command, compares the two, then builds, type-checks and renders the app, on Qwik uses the File Upload there and type-checks the List, and installs and uses Inkline Pro's package with no key. Last is `pnpm run test:installs`, which runs `inkline add` in a monorepo installed by each package manager. All three need the npm registry.
 
-The rest of the gate adds the type check, `visual` for both folders of components, the eight previews and the website, which CI also runs. `pnpm run check` covers formatting with Oxfmt and linting with OXLint, which also type-checks through `oxlint-tsgolint`. `test:targets` and `test:registry` need Playwright's Chromium, and `test:firefox` needs its Firefox. Install both once with `pnpm --filter @inkline/components exec playwright install chromium firefox`.
+The rest of the gate adds the type check, `visual` for both folders of components, the eight previews and the website, which CI also runs. `pnpm run check` covers formatting with Oxfmt and linting with OXLint, which also type-checks through `tsrs`. `test:targets` and `test:registry` need Playwright's Chromium, and `test:firefox` needs its Firefox. Install both once with `pnpm --filter @inkline/components exec playwright install chromium firefox`.
 
 When you need only part of the gate while you work, run `pnpm run check`, `pnpm run lint`, `pnpm run format:check`, `pnpm run check-types` or `pnpm run test` on its own. CI runs the same commands, as "Continuous integration" below lists.
 
@@ -91,7 +91,7 @@ That's the one supported way to type-check, and it's the command CI's `typecheck
 - **The build isn't optional.** Package types resolve through each package's `exports` into `dist/`. So a check without a build type-checks the code as it was _before_ your change, and reports **success**. That really happened, and it's why this script exists. `pnpm run typecheck` builds first, and Turbo caches the build, so it costs little when nothing changed.
 - **`tsc` from the repository's root isn't the gate, and isn't even TypeScript.** There's no root TypeScript install, so `npx tsc` reaches past the repository and resolves an unrelated `tsc` package from npm. It exits non-zero, so nobody can mistake it for a pass. Its message is about npx, not your code, so ignore it and run the script above.
 
-To run the real compiler on a single package, run it from inside that package, where the package's own TypeScript and tsconfig resolve: `cd <pkg> && node_modules/.bin/tsc --noEmit -p tsconfig.json`.
+To run the real compiler on a single package, run `tsrs`, the Rust port of TypeScript 7, against that package's tsconfig: `pnpm -C <pkg> exec tsrs --noEmit --fast`.
 
 ## Continuous integration
 
