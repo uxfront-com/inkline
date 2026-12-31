@@ -157,5 +157,51 @@ describeTargets("data-table/data-table", () => {
 				await expect.poll(table.boxes).toBe("-xooooooooo");
 			},
 		);
+
+		it(
+			`keeps a page's selection through a new order from another page, ${look}`,
+			interactive,
+			async () => {
+				const { view, table } = await open();
+				await table.check(0);
+				await expect.poll(table.bulk).toContain("10 selected");
+				await table.press("Page 2");
+				await expect.poll(() => table.names()[0]).toBe("Ada 11");
+				await userEvent.click(table.button("Total"));
+				await wait();
+				let changes = 0;
+				const observer = new MutationObserver((records) => {
+					changes += records.length;
+				});
+				observer.observe(view.container, { attributes: true, childList: true, subtree: true });
+				await wait();
+				observer.disconnect();
+				expect(changes).toBe(0);
+				expect(table.bulk()).toContain("10 selected");
+			},
+		);
+
+		it(`keeps part of a page's selection through a new order, ${look}`, interactive, async () => {
+			const { view, table } = await open();
+			await table.press("Page 2");
+			await expect.poll(() => table.names()[0]).toBe("Ada 11");
+			await table.check(0);
+			await expect.poll(table.bulk).toContain("10 selected");
+			await table.check(3);
+			await expect.poll(table.bulk).toMatch(/^9 selected/);
+			await userEvent.click(table.button("Total"));
+			await wait();
+			const kept = [11, 12, 14, 15, 16, 17, 18, 19, 20];
+			// The first page of the new order has some of them, so the header's box is mixed.
+			const row = (name: string) => (kept.includes(Number(name.split(" ")[1])) ? "x" : "o");
+			const rows = table.names().map(row).join("");
+			expect(rows).toContain("x");
+			expect(table.boxes()).toBe(`-${rows}`);
+			expect(table.bulk()).toMatch(/^9 selected/);
+			await table.press("Archive");
+			await expect
+				.poll(() => view.container.querySelector("output")!.textContent.trim().split(" ").sort())
+				.toEqual(kept.map((n) => `o${n}`));
+		});
 	}
 });

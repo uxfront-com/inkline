@@ -64,11 +64,13 @@ export default function ITable<Row extends TableRow>({
 			if (!sameIds(next, shown.value)) shown.value = next;
 		},
 	);
+	// It reads the live value, which the watcher above has just put right, so keep the two in this order.
+	// React hands a watcher the last render's value, which looks like a press when the rows change twice.
 	watch(
 		() => shown.value,
-		(next) => {
-			if (!sameIds(next, chosen.value))
-				selected.value = selectShown(selected.value, page.value, next);
+		() => {
+			if (!sameIds(shown.value, chosen.value))
+				selected.value = selectShown(selected.value, page.value, shown.value);
 		},
 	);
 	// The header's box. A model binds only to a ref, so this one follows the rows, and writes them when pressed.
@@ -79,14 +81,15 @@ export default function ITable<Row extends TableRow>({
 			everyRow.value = next;
 		},
 	);
+	// It reads the live value too, so it also stays below the watcher that copies.
 	watch(
 		() => everyRow.value,
-		(next) => {
-			if (next !== every.value)
+		() => {
+			if (everyRow.value !== every.value)
 				selected.value = selectShown(
 					selected.value,
 					page.value,
-					next ? page.value.map((row) => row.id) : [],
+					everyRow.value ? page.value.map((row) => row.id) : [],
 				);
 		},
 	);
