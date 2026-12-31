@@ -1,0 +1,21 @@
+{
+	"extends": "./angular.json",
+	"include": [
+		"${configDir}/src/**/*.ts",
+		"${configDir}/../components/dist/angular/**/*.ts",
+		"${configDir}/.styleframe/**/*.d.ts"
+	],
+	"compilerOptions": {
+		// Unframework's output imports its siblings without a file extension. Under `nodenext`, Analog
+		// can't resolve them, and the Angular compiler skips every styled component (ui/angular/AGENTS.md).
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"noEmit": false,
+		// Analog writes a library's declarations by default, as files that re-export sources outside
+		// the package. `ngc` and tsdown write them instead (`tsconfig.types.json`).
+		"declaration": false
+	},
+	"angularCompilerOptions": {
+		"compilationMode": "partial"
+	}
+}

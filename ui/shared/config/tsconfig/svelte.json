@@ -1,0 +1,16 @@
+{
+	"extends": "./base.json",
+	"include": [
+		"${configDir}/src",
+		"${configDir}/test",
+		"${configDir}/scripts",
+		"${configDir}/*.styleframe.ts",
+		"${configDir}/.styleframe/**/*.d.ts",
+		// The components whose declarations `scripts/declarations.ts` writes.
+		"${configDir}/../components/dist/svelte/**/*.ts",
+		"${configDir}/../components/dist/svelte/**/*.svelte"
+	],
+	"compilerOptions": {
+		"types": ["node"]
+	}
+}

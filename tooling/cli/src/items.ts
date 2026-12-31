@@ -1,6 +1,7 @@
 /**
  * The registry items, read from the `@inkline/<framework>` the project has installed. So a copied
  * file and the base component it imports come from one release, and reading one needs no network.
+ * `pro.ts` reads the items this package doesn't have.
  */
 import { createRequire } from "node:module";
 
@@ -23,38 +24,54 @@ export interface Item {
 	files: Array<ItemFile>;
 }
 
+/** Items from one source. */
 export interface Release {
-	/** The package and its version, as the messages name it, like `@inkline/vue 0.4.0`. */
+	/** The source as the messages name it, like `@inkline/vue 0.4.0`. */
 	label: string;
 	items: Array<Item>;
+}
+
+/** The project's installed package. */
+export interface Installed {
+	/** The package and its version, as the messages name it, like `@inkline/vue 0.4.0`. */
+	label: string;
+	/** The name of each item it has. */
+	names: Array<string>;
 }
 
 /** What Node's resolver says when a package or one of its files isn't there. */
 const NOT_FOUND = new Set(["MODULE_NOT_FOUND", "ERR_PACKAGE_PATH_NOT_EXPORTED"]);
 
-/** The items with these names, from the release of `library` the project has installed. */
-export function readItems(project: Project, library: string, names: Array<string>): Release {
-	const manifest = resolveInstalled(project, `${library}/package.json`);
-	if (!manifest) {
+/** What the project has installed of `library`. */
+export function findInstalled(project: Project, library: string): Installed {
+	const version = installedVersion(project, library);
+	if (version === undefined) {
 		fail(
 			`${project.manifest} lists ${library}, and it isn't installed. Run your package manager's install first.`,
 		);
 	}
-	const label = `${library} ${readJson<{ version: string }>(manifest).version}`;
+	const label = `${library} ${version}`;
 	const index = resolveInstalled(project, `${library}/registry/index.json`);
 	if (!index) {
 		fail(`${label} has no components to add. Update ${library} to its latest version.`);
 	}
-	const available = readJson<{ items: Array<{ name: string }> }>(index).items.map(
-		({ name }) => name,
-	);
-	// Only a name the index lists becomes part of a path.
-	const unknown = names.filter((name) => !available.includes(name));
-	if (unknown.length > 0) {
-		fail(
-			`${label} has no ${unknown.map((name) => `"${name}"`).join(" or ")}. It has: ${available.join(", ")}.`,
-		);
-	}
+	const { items } = readJson<{ items: Array<{ name: string }> }>(index);
+	return { label, names: items.map(({ name }) => name) };
+}
+
+/** The version of a package the project has installed, or `undefined` when it has none. */
+export function installedVersion(project: Project, name: string): string | undefined {
+	const manifest = resolveInstalled(project, `${name}/package.json`);
+	return manifest && readJson<{ version: string }>(manifest).version;
+}
+
+/** The items with these names, each of which the installed package lists. */
+export function readItems(
+	project: Project,
+	library: string,
+	{ label }: Installed,
+	names: Array<string>,
+): Release {
 	return {
 		label,
 		items: names.map((name) => {

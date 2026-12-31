@@ -28,13 +28,15 @@ Peer dependencies: `@angular/core` and `@angular/common` 22.
 
 `pnpm --filter @inkline/angular test` runs three tests. Build the package first, since all of them read `dist/`:
 
-- `test/dist.test.ts` loads `dist/` with Angular's JIT compiler and checks that each component `api.json` lists carries its selector, an input for every prop and model, and an output for every event and model. It also checks each slot directive's selector. A component the compiler skipped still gets a definition in JIT, but with no inputs, so the input check is the one that catches it.
+- `test/dist.test.ts` loads `dist/` with Angular's JIT compiler and checks that each component `api.json` lists carries its selector, an input for every prop and model, and an output for every event and model. It also checks each slot directive's selector, and that the bundles are compiled in partial mode. A component the compiler skipped still gets a definition in JIT, but with no inputs, so the input check is the one that catches it.
 - `test/render.test.ts` server-renders the built `IButton` and `IButtonBase` with `label="Save"` and `[id]="'save'"`, and checks that each `<button>` has both.
 - `test/dev-checks.test.ts` renders the built `ISwitch` in jsdom and checks that it warns only when nothing names it. It also bundles each entry the way an app does, with `test/bundle-as-app.ts`, and checks that `ngDevMode: "false"` drops every warning.
 
 ## Build
 
-`vite build`, with Analog's Angular plugin compiling the components in partial mode ([`tsconfig.lib.json`](./tsconfig.lib.json) sets `compilationMode: "partial"`), as Angular libraries ship. The consuming app's Angular compiler links the declarations. The bundles go to `dist/fesm2022/`, because Analog's optimiser links only paths that match `/fesm20/`, and the stylesheet to `dist/index.css`. Build `@inkline/components` first.
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/angular.ts), [`tsdown`](../shared/config/tsdown/angular.ts) and [`tsconfig`](../shared/config/tsconfig/angular.json). This package's `vite.config.ts`, `tsdown.config.ts` and three `tsconfig` files load them, so change a setting there.
+
+`vite build`, with Analog's Angular plugin compiling the components in partial mode ([`angular.lib.json`](../shared/config/tsconfig/angular.lib.json), which `tsconfig.lib.json` extends, sets `compilationMode: "partial"`), as Angular libraries ship. The consuming app's Angular compiler links the declarations. The bundles go to `dist/fesm2022/`, because Analog's optimiser links only paths that match `/fesm20/`, and the stylesheet to `dist/index.css`. Build `@inkline/components` first.
 
 The declarations come next, in two steps. `ngc -p tsconfig.types.json` compiles the components in partial mode again, to `dist/.ngc/`, so each class's declaration carries the `ɵɵComponentDeclaration` an app's compiler reads. tsdown then bundles the declarations into `dist/index.d.mts` and `dist/styled.d.mts`, with the recipe types a styled class names inlined ([`tsdown.config.ts`](./tsdown.config.ts)), and the build deletes `dist/.ngc/`. `tsconfig.lib.json` turns off the declarations Analog writes, since they re-export sources outside the package.
 

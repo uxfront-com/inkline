@@ -3,7 +3,7 @@ import fs from "node:fs";
 import nodePath from "node:path";
 
 import { fail } from "./fail.ts";
-import type { Item, ItemFile } from "./items.ts";
+import type { ItemFile, Release } from "./items.ts";
 
 export interface Copy {
 	/** Where the file lands. */
@@ -12,7 +12,9 @@ export interface Copy {
 	label: string;
 	/** The name of the first item that carries it. */
 	item: string;
-	/** What the installed package has. */
+	/** Where that item comes from, as the messages name it, like `@inkline/vue 0.4.0`. */
+	source: string;
+	/** What the item has. */
 	content: string;
 	/** What the project has, when the file is there. */
 	current: string | undefined;
@@ -25,17 +27,23 @@ export interface Place {
 	path: string | undefined;
 }
 
-/** Each file of the items and the project's copy of it. A file two items share comes once. */
-export function readCopies(items: Array<Item>, place: Place): Array<Copy> {
+/**
+ * Each file of the items and the project's copy of it. A file two items share comes once, from the
+ * first release that has it.
+ */
+export function readCopies(releases: Array<Release>, place: Place): Array<Copy> {
 	const copies = new Map<string, Copy>();
-	for (const item of items) {
-		for (const file of item.files) {
+	for (const { label: source, items } of releases) {
+		for (const { item, file } of items.flatMap(({ name, files }) =>
+			files.map((file) => ({ item: name, file })),
+		)) {
 			const destination = destinationOf(file, place);
 			if (!copies.has(destination)) {
 				copies.set(destination, {
 					destination,
 					label: nodePath.relative(place.project, destination),
-					item: item.name,
+					item,
+					source,
 					content: file.content,
 					current: readCurrent(destination),
 				});

@@ -1,0 +1,7 @@
+{
+	"description": "A data table whose search, sort, page and selection its page holds, in the page's words, while rows load, fail and go.",
+	"ssr": {
+		"default": { "props": {} },
+		"base": { "props": { "base": true } }
+	}
+}

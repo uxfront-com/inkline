@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * `inkline add` and `inkline diff`: copy Inkline's styled components into a project, and show what
- * differs between the copies and the installed package. It asks nothing, stores nothing in the
- * project and runs no package manager.
+ * differs between the copies and where they come from: the installed package, or Inkline Pro. It asks
+ * nothing, stores nothing in the project and runs no package manager.
  */
 import fs from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -12,8 +12,9 @@ import { CommandError, fail } from "./fail.ts";
 import type { Copy } from "./files.ts";
 import { isSame, readCopies, withLf } from "./files.ts";
 import type { Release } from "./items.ts";
-import { readItems } from "./items.ts";
+import { findInstalled, readItems } from "./items.ts";
 import { lineDiff } from "./line-diff.ts";
+import { readProItems } from "./pro.ts";
 import type { Project } from "./project.ts";
 import { findLibrary, findProject, installLine } from "./project.ts";
 
@@ -24,13 +25,16 @@ const OLD_COMMANDS = new Set(["init", "generate"]);
 
 const USAGE = `Usage:
   inkline add <component...> [options]    Copy components into your project
-  inkline diff <component...> [options]   Show what differs from the installed package
+  inkline diff <component...> [options]   Show what differs from the current version
 
 Options:
   --path <dir>         Put the files in this folder, from the current one. The default is src/inkline
   --framework <name>   Pick a package, when your project lists several @inkline/<framework>
   --overwrite          With add, replace the files that differ
   --help               Show this
+
+Environment:
+  INKLINE_PRO_KEY      Your license key, for the components of Inkline Pro
 
 Exit codes:
   0   add: every file is written or already identical. diff: every file is identical
@@ -44,7 +48,7 @@ interface Options {
 }
 
 try {
-	process.exitCode = main(process.argv.slice(2));
+	process.exitCode = await main(process.argv.slice(2));
 } catch (error) {
 	if (!(error instanceof CommandError)) {
 		throw error;
@@ -53,7 +57,7 @@ try {
 	process.exitCode = EXIT.failed;
 }
 
-function main(args: Array<string>): number {
+async function main(args: Array<string>): Promise<number> {
 	const [first = ""] = args;
 	if (OLD_COMMANDS.has(first)) {
 		fail(`\`inkline ${first}\` is a command of Inkline 2. Run it with \`npx inkline@2 ${first}\`.`);
@@ -77,14 +81,33 @@ function main(args: Array<string>): number {
 	}
 
 	const project = findProject(process.cwd());
-	const release = readItems(project, findLibrary(project, options.framework), names);
-	const copies = readCopies(release.items, {
+	const library = findLibrary(project, options.framework);
+	const releases = await readReleases(project, library, names);
+	const copies = readCopies(releases, {
 		project: project.dir,
 		path: options.path === undefined ? undefined : resolve(options.path),
 	});
-	return command === "add"
-		? add(project, release, copies, options)
-		: diff(release, copies, options);
+	return command === "add" ? add(project, releases, copies, options) : diff(copies, options);
+}
+
+/**
+ * The items with these names: the installed package's, then Inkline Pro's for the names it doesn't
+ * have. That order makes a file both carry come from the package the project runs.
+ */
+async function readReleases(
+	project: Project,
+	library: string,
+	names: Array<string>,
+): Promise<Array<Release>> {
+	const installed = findInstalled(project, library);
+	const free = names.filter((name) => installed.names.includes(name));
+	const others = [...new Set(names.filter((name) => !installed.names.includes(name)))];
+	return [
+		readItems(project, library, installed, free),
+		...(others.length > 0
+			? [await readProItems(project, installed, library.replace("@inkline/", ""), others)]
+			: []),
+	];
 }
 
 function readArgs(args: Array<string>) {
@@ -108,7 +131,7 @@ function readArgs(args: Array<string>) {
 
 function add(
 	project: Project,
-	release: Release,
+	releases: Array<Release>,
 	copies: Array<Copy>,
 	{ overwrite, ...options }: Options,
 ): number {
@@ -130,15 +153,17 @@ function add(
 
 	if (kept.length > 0) {
 		const names = [...new Set(kept.map(({ item }) => item))];
+		const sources = [...new Set(kept.map(({ source }) => source))];
 		console.log(
-			`\n${kept.length} ${kept.length === 1 ? "file differs" : "files differ"} from ${release.label}, and ${kept.length === 1 ? "was" : "were"} left alone.`,
+			`\n${kept.length} ${kept.length === 1 ? "file differs" : "files differ"} from ${sources.join(" and ")}, and ${kept.length === 1 ? "was" : "were"} left alone.`,
 		);
 		console.log(`See what differs:   ${commandLine("diff", names, options)}`);
-		console.log(`Take the package's: ${commandLine("add", names, options)} --overwrite`);
+		console.log(`Take the new files: ${commandLine("add", names, options)} --overwrite`);
 	}
 
 	const missing = new Set(
-		release.items
+		releases
+			.flatMap(({ items }) => items)
 			.flatMap(({ dependencies }) => dependencies)
 			.filter((dependency) => !project.packages.has(packageName(dependency))),
 	);
@@ -149,11 +174,11 @@ function add(
 	return kept.length > 0 ? EXIT.differs : EXIT.ok;
 }
 
-function diff(release: Release, copies: Array<Copy>, options: Options): number {
+function diff(copies: Array<Copy>, options: Options): number {
 	const missing: Array<Copy> = [];
 	let differs = false;
 	for (const copy of copies) {
-		const { label, content, current } = copy;
+		const { label, source, content, current } = copy;
 		if (current === undefined) {
 			missing.push(copy);
 			console.log(`missing    ${label}`);
@@ -161,7 +186,7 @@ function diff(release: Release, copies: Array<Copy>, options: Options): number {
 			console.log(`identical  ${label}`);
 		} else {
 			differs = true;
-			console.log(`differs    ${label}  (- yours, + ${release.label})`);
+			console.log(`differs    ${label}  (- yours, + ${source})`);
 			for (const line of lineDiff(withLf(current), withLf(content))) {
 				console.log(`    ${line}`);
 			}

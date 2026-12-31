@@ -1,0 +1,114 @@
+- searchbox "Search Orders"
+- text: 1 selected
+- button "Archive"
+- table "Orders":
+  - caption: Orders
+  - rowgroup:
+    - row "Select all rows Customer Total Note Actions":
+      - cell "Select all rows":
+        - checkbox "Select all rows" [checked=mixed]
+      - columnheader "Customer":
+        - button "Customer"
+      - columnheader "Total":
+        - button "Total"
+      - columnheader "Note"
+      - columnheader "Actions"
+  - rowgroup:
+    - row "Select Ada 1 Ada 1 37 private Open Ada 1":
+      - cell "Select Ada 1":
+        - checkbox "Select Ada 1" [checked]
+      - rowheader "Ada 1"
+      - cell "37"
+      - cell "private"
+      - cell "Open Ada 1":
+        - button "Open Ada 1"
+    - row "Select Ada 2 Ada 2 74 private Open Ada 2":
+      - cell "Select Ada 2":
+        - checkbox "Select Ada 2"
+      - rowheader "Ada 2"
+      - cell "74"
+      - cell "private"
+      - cell "Open Ada 2":
+        - button "Open Ada 2"
+    - row "Select Ada 3 Ada 3 11 private Open Ada 3":
+      - cell "Select Ada 3":
+        - checkbox "Select Ada 3"
+      - rowheader "Ada 3"
+      - cell "11"
+      - cell "private"
+      - cell "Open Ada 3":
+        - button "Open Ada 3"
+    - row "Select Ada 4 Ada 4 48 private Open Ada 4":
+      - cell "Select Ada 4":
+        - checkbox "Select Ada 4"
+      - rowheader "Ada 4"
+      - cell "48"
+      - cell "private"
+      - cell "Open Ada 4":
+        - button "Open Ada 4"
+    - row "Select Ada 5 Ada 5 85 private Open Ada 5":
+      - cell "Select Ada 5":
+        - checkbox "Select Ada 5"
+      - rowheader "Ada 5"
+      - cell "85"
+      - cell "private"
+      - cell "Open Ada 5":
+        - button "Open Ada 5"
+    - row "Select Ada 6 Ada 6 22 private Open Ada 6":
+      - cell "Select Ada 6":
+        - checkbox "Select Ada 6"
+      - rowheader "Ada 6"
+      - cell "22"
+      - cell "private"
+      - cell "Open Ada 6":
+        - button "Open Ada 6"
+    - row "Select Zoë 7 Zoë 7 59 private Open Zoë 7":
+      - cell "Select Zoë 7":
+        - checkbox "Select Zoë 7"
+      - rowheader "Zoë 7"
+      - cell "59"
+      - cell "private"
+      - cell "Open Zoë 7":
+        - button "Open Zoë 7"
+    - row "Select Ada 8 Ada 8 96 private Open Ada 8":
+      - cell "Select Ada 8":
+        - checkbox "Select Ada 8"
+      - rowheader "Ada 8"
+      - cell "96"
+      - cell "private"
+      - cell "Open Ada 8":
+        - button "Open Ada 8"
+    - row "Select Ada 9 Ada 9 33 private Open Ada 9":
+      - cell "Select Ada 9":
+        - checkbox "Select Ada 9"
+      - rowheader "Ada 9"
+      - cell "33"
+      - cell "private"
+      - cell "Open Ada 9":
+        - button "Open Ada 9"
+    - row "Select Ada 10 Ada 10 private Open Ada 10":
+      - cell "Select Ada 10":
+        - checkbox "Select Ada 10"
+      - rowheader "Ada 10"
+      - cell
+      - cell "private"
+      - cell "Open Ada 10":
+        - button "Open Ada 10"
+- navigation "Orders":
+  - list:
+    - listitem:
+      - button "Previous" [disabled]
+    - listitem:
+      - button "Page 1": "1"
+    - listitem:
+      - button "Page 2": "2"
+    - listitem:
+      - button "Page 3": "3"
+    - listitem:
+      - button "Page 4": "4"
+    - listitem:
+      - button "Page 5": "5"
+    - listitem:
+      - button "Next"
+- status
+- status

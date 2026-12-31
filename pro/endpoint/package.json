@@ -1,0 +1,20 @@
+{
+	"name": "@inkline-pro/endpoint",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Internal: the Worker that serves Inkline Pro's items to a license key.",
+	"license": "SEE LICENSE IN LICENSE",
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev --infer-origin-from-routes=false",
+		"release:upload": "node scripts/release.ts",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:",
+		"wrangler": "catalog:"
+	}
+}

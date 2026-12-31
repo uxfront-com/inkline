@@ -28,6 +28,8 @@ Peer dependency: `svelte` 5 or newer.
 
 ## Build
 
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/svelte.ts), [`tsdown`](../shared/config/tsdown/svelte.ts) and [`tsconfig`](../shared/config/tsconfig/svelte.json). This package's `vite.config.ts`, `tsdown.config.ts` and `tsconfig.json` load them, so change a setting there.
+
 `vite build && vite build --mode server && node scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx`. Build `@inkline/components` first. Each entry ships twice, in three steps:
 
 1. `vite build` compiles the components for the browser, to `index.js`, `styled.js` and `index.css`.

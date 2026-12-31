@@ -2,7 +2,7 @@
 
 `inkline` copies [Inkline](https://inkline.io)'s styled components into your project as code, so you can change how they look, and shows you what changed in them after an update.
 
-You run the same command in React, Vue, Svelte, Solid, Angular, Qwik and Astro. It reads the files from the `@inkline/<framework>` package in your project, so what you copy always matches the version you have, and it works offline.
+You run the same command in React, Vue, Svelte, Solid, Angular, Qwik and Astro. It reads the files from the `@inkline/<framework>` package in your project, so what you copy always matches the version you have, and it works offline. The components of Inkline Pro come from `pro.inkline.io`, with your license key.
 
 ## Install
 
@@ -34,6 +34,22 @@ npx inkline diff button
 
 Lines with a `-` are yours, and lines with a `+` are the package's. The command keeps no record of what it copied, so it can't tell a change of yours from an older release's line.
 
+## Inkline Pro
+
+Inkline Pro is a paid set of components built on the free ones, like the Data Table. Copying one needs a license key. Put your key in the `INKLINE_PRO_KEY` environment variable, then add one like any other:
+
+```bash
+npx inkline add data-table
+```
+
+The command never prints your key or writes it to a file. It asks `pro.inkline.io` only for a component your Inkline package doesn't have, and sends the key nowhere else.
+
+A Pro component's behavior is in `@inkline-pro/<framework>`, a package on npm that installs without a key. When your project lacks it, the command prints the line that installs it, as for any other package.
+
+With that package installed, `inkline add` copies the files of the same version. Without it, you get the newest version your key covers. A key covers every version that's out by the end of its year of updates, and it keeps working for those after the year ends. When your installed version came out later, or Inkline Pro has no files for it, the command copies nothing and prints the line that installs the newest version your key covers. When the component itself came out after your year of updates, the command says so, since your key covers no version of it.
+
+`inkline diff data-table` compares your copy with the same files, so it needs the key too.
+
 ## Files you already have
 
 `inkline add` never replaces a file that differs from the package's. It leaves yours as it is, says so and exits with 2. Pass `--overwrite` to take the package's files:
@@ -50,13 +66,13 @@ Components share `src/inkline/recipes.ts`, the types of every recipe's options. 
 
 ### Commands
 
-| Command                        | What it does                                                                    |
-| ------------------------------ | ------------------------------------------------------------------------------- |
-| `inkline add <component...>`   | Copies each component's files into your project                                 |
-| `inkline diff <component...>`  | Prints the lines that differ from the installed package, and the files you lack |
-| `inkline --help`, `inkline -h` | Prints the commands, the options and the exit codes                             |
+| Command                        | What it does                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `inkline add <component...>`   | Copies each component's files into your project                                                |
+| `inkline diff <component...>`  | Prints the lines that differ from the installed package or Inkline Pro, and the files you lack |
+| `inkline --help`, `inkline -h` | Prints the commands, the options and the exit codes                                            |
 
-A component goes by its name in kebab-case, like `checkbox-group`. A name the package doesn't have prints the ones it does, and nothing is written.
+A component goes by its name in kebab-case, like `checkbox-group`. A name that neither the package nor Inkline Pro has prints the package's own, and nothing is written.
 
 ### Options
 
@@ -67,6 +83,12 @@ A component goes by its name in kebab-case, like `checkbox-group`. A name the pa
 | `--overwrite`        | Replaces the files that differ. Only for `add`                                                                 |
 
 Your project is the folder of the nearest `package.json`, and the command refuses to write outside it. In a monorepo with a single `package.json` at its root, `--path` says which app the files go to.
+
+### Environment variables
+
+| Variable          | Description                                         |
+| ----------------- | --------------------------------------------------- |
+| `INKLINE_PRO_KEY` | Your license key, for the components of Inkline Pro |
 
 ### Exit codes
 

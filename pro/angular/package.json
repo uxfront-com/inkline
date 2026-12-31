@@ -1,0 +1,59 @@
+{
+	"name": "@inkline-pro/angular",
+	"version": "0.0.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "pro/angular"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/fesm2022/index.mjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vite build && ngc -p tsconfig.types.json && tsdown && rm -rf dist/.ngc"
+	},
+	"dependencies": {
+		"@inkline/shared": "workspace:^"
+	},
+	"devDependencies": {
+		"@analogjs/vite-plugin-angular": "catalog:",
+		"@angular/animations": "catalog:",
+		"@angular/build": "catalog:",
+		"@angular/cli": "catalog:",
+		"@angular/common": "catalog:",
+		"@angular/compiler": "catalog:",
+		"@angular/compiler-cli": "catalog:",
+		"@angular/core": "catalog:",
+		"@angular/platform-browser": "catalog:",
+		"@angular/platform-browser-dynamic": "catalog:",
+		"@angular/platform-server": "catalog:",
+		"@inkline-pro/components": "workspace:*",
+		"@inkline/angular": "workspace:*",
+		"@types/node": "catalog:",
+		"rxjs": "catalog:",
+		"tsdown": "catalog:",
+		"tslib": "catalog:",
+		"typescript": "catalog:ts6",
+		"vite": "catalog:",
+		"zone.js": "catalog:"
+	},
+	"peerDependencies": {
+		"@angular/common": "^22",
+		"@angular/core": "^22",
+		"@inkline/angular": ">=0.3.0"
+	}
+}

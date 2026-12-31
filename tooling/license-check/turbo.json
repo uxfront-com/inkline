@@ -1,0 +1,11 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"test": {
+			// The check reads the whole repository, so a result kept for this package's own files would
+			// miss a change anywhere else.
+			"cache": false
+		}
+	}
+}

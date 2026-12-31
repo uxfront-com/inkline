@@ -101,6 +101,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 | `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                         |
 | `README.md`                                                         | README            |                                                                       |
 | `ui/theme/README.md`                                                | README            |                                                                       |
+| `pro/endpoint/README.md`                                            | README            |                                                                       |
 
 The structure check also reads this table, for the names only Inkline's headings capitalize:
 
@@ -381,6 +382,8 @@ Docus's server features have nothing to run on here, so they're off: `mcp.enable
 The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `nitro.vercel.config.routes` in [`nuxt.config.ts`](./nuxt.config.ts), not in `vercel.json`, whose `routes` and `redirects` Vercel ignores once `.vercel/output/config.json` exists. On Vercel builds, Docus now writes the same negotiation as rewrites to `/llms.txt` and `/raw/<path>.md` ahead of those two rules. Any other server-only behavior needs the same treatment or it does nothing; ADR-007 records this as a standing cost.
 
 On Cloudflare, two jobs in [`ci.yml`](../../.github/workflows/ci.yml) deploy the `inkline` Worker on each push to `main` that changes more than guides, and when you run CI by hand on `main`. `Build Website for Cloudflare` runs `pnpm run build` with `WORKERS_CI=1`, and `Deploy Website` runs `wrangler deploy` on the `dist/` it wrote, unless a newer push already has. The build reads the repository variable `NUXT_PUBLIC_AMPLITUDE_API_KEY`, and stops without it, since the site would lose its analytics. The deploy reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the `cloudflare` environment, which only `main` can use. A pull request gets no deploy: Build Website keeps its site as the `website-build` artifact, for any static server.
+
+`wrangler` is a dev dependency here, from the `catalog:`, so the deploy runs the pinned version.
 
 [`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). The build sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
 

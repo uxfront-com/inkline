@@ -1,0 +1,49 @@
+{
+	"name": "@inkline-pro/svelte",
+	"version": "0.0.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "pro/svelte"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"worker": "./dist/index.server.js",
+			"browser": "./dist/index.js",
+			"default": "./dist/index.server.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "vite build && vite build --mode server && node ../../ui/svelte/scripts/declarations.ts && tsdown && rm -rf dist/.svelte2tsx"
+	},
+	"dependencies": {
+		"@inkline/shared": "workspace:^"
+	},
+	"devDependencies": {
+		"@inkline-pro/components": "workspace:*",
+		"@inkline/svelte": "workspace:*",
+		"@sveltejs/vite-plugin-svelte": "catalog:",
+		"@types/node": "catalog:",
+		"svelte": "catalog:",
+		"svelte2tsx": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:ts6",
+		"vite": "catalog:"
+	},
+	"peerDependencies": {
+		"@inkline/svelte": ">=0.3.0",
+		"svelte": ">=5"
+	}
+}
