@@ -24,7 +24,8 @@ ui/components/
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 │   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
-│   └── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
+│   ├── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
+│   └── newer-deploy.ts    # Tells CI's deploy jobs, the website's too, whether a newer push has already deployed
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # The page's one live region, for what a component says out loud
@@ -58,7 +59,7 @@ pnpm preview:build  # the same preview as static sites: one per target in previe
 pnpm preview:build:<framework>  # one target's site only, in preview-<framework>/
 pnpm preview:combine  # the full preview alone, from the seven preview-<framework>/ folders
 pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, and each preview deploys to its own Worker. It reads the items `pnpm registry` writes
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, each preview deploys to its own Worker, and an older push never deploys over a newer one. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm test:firefox   # the tests of what Firefox does differently, on every target but Astro, in Firefox
 pnpm visual         # unframework visual: every example on every target, compared with the reference
