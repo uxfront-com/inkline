@@ -104,7 +104,7 @@ async function serve(answer: NonNullable<Setup["answer"]>) {
 }
 
 /**
- * Runs the script as the `inkline-preview` Workers Build does, with the stand-in for `npx`, on seven
+ * Runs the script as a Workers Build would, with the stand-in for `npx`, on seven
  * small sites in a folder of its own and a local server in place of their live addresses.
  */
 async function run(

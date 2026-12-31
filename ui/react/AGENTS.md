@@ -36,7 +36,7 @@ Last, the build copies the React registry items from `ui/components/dist/registr
 
 ## Preview
 
-[`wrangler.json`](./wrangler.json) is the `inkline-preview-react` Worker, which the `inkline-preview` Workers Build deploys with the other previews. It serves the React preview that `pnpm --filter @inkline/components preview:build:react` writes to `ui/components/preview-react/`: every example and component on the react target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
+[`wrangler.json`](./wrangler.json) is the `inkline-preview-react` Worker, which CI deploys from `main` with the other previews. It serves the React preview that `pnpm --filter @inkline/components preview:build:react` writes to `ui/components/preview-react/`: every example and component on the react target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
 
 ## Notable target behaviour
 

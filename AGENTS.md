@@ -50,9 +50,10 @@ The gate is everything CI runs on a pull request that your machine can run. `pnp
 
 - [`ci.yml`](./.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`, so a PR to any other branch gets no CI, and the gate is the only check it has.
 - CI shards the unit tests in two and uploads their coverage to Codecov. It shards the component tests in three, and the first shard also runs `test:recipes` and `test:firefox`. Inkline Pro's components have a job of their own, `Pro Components`.
-- Cloudflare Workers Builds builds the website (the `inkline` Worker) for every PR, as a check of its own. It builds the full component preview (`inkline-preview`) too while preview builds are on for that Worker ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview").
+- Cloudflare Workers Builds builds the full component preview (`inkline-preview`) for a PR that changes what it shows, as a check of its own ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview"). No PR gets a link to the website: CI's `Build Website` job keeps the built site as its `website-build` artifact.
+- On `main`, CI also deploys: `Deploy Previews` the eight previews, and `Deploy Website` the site that `Build Website for Cloudflare` builds. All three skip on a PR.
 - CI's `Build Preview` job also runs `preview:deploy --dry-run`, which checks the Worker each preview deploys to, and that the full preview can read and drive each framework's.
-- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other ten jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
+- A `Changes` job runs first, through the shared changes action, and the other jobs skip when a change touches only changesets, changelogs and `version` fields, like the Version Packages pull request. A change that touches only guides, like the root and `docs/` Markdown, a package's `AGENTS.md` or `README.md`, or the issue templates, runs only Build Packages, Lint and Unit Tests, and the other jobs skip. The globs that count as guides are listed in `ci.yml`, above the `Changes outside the guides` step. `CI Success` collects every job, counts a skipped one as passing, and it's the check `main` requires.
 - The `Command on Windows` job runs the `inkline` command's source on Windows.
 - [`lighthouse.yml`](./.github/workflows/lighthouse.yml) audits the website each night, not on PRs ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "SEO and Lighthouse checks").
 
@@ -133,7 +134,7 @@ A merge to `main` runs [`changesets.yml`](./.github/workflows/changesets.yml), w
 - **New API is a `minor`.** A removed export or subpath, or a renamed prop or axis, is breaking: it needs the maintainer's approval and a migration note.
 - **Only the maintainer merges the versions PR**, so only they release.
 
-The website deploys to Vercel and Cloudflare Workers Builds ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "Deploy"), and the component previews to Workers Builds ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview").
+The website deploys to Vercel and Cloudflare Workers ([`apps/docs/AGENTS.md`](./apps/docs/AGENTS.md), "Deploy"), and the component previews to Cloudflare Workers. CI deploys both to Cloudflare on each push to `main` that changes more than guides ([`ui/components/AGENTS.md`](./ui/components/AGENTS.md), "Examples and the preview").
 
 ## Commits and pull requests
 
@@ -141,7 +142,7 @@ The website deploys to Vercel and Cloudflare Workers Builds ([`apps/docs/AGENTS.
 - **PRs merge by squash**, so the PR title becomes the commit.
 - **The PR body follows the [template](./.github/pull_request_template.md)**: Summary, Related issues, Type of change, Test plan and Checklist. A PR that rewrites `__expected__/` files with `--update` says why.
 - **`main` requires `CI Success`** and one code-owner approval, given after the last push.
-- **Deploy checks run beside CI:** `Workers Builds: inkline`, and `Workers Builds: inkline-preview` while preview builds are on for that Worker. Neither is required, and a red one is a failed build of that Worker.
+- **One deploy check runs beside CI:** `Workers Builds: inkline-preview`, on a PR that changes what the previews show. It isn't required, and a red one is a failed build of that Worker.
 
 ## Where to look next
 

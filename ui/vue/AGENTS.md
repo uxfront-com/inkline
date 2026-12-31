@@ -36,7 +36,7 @@ Last, the build copies the Vue registry items from `ui/components/dist/registry/
 
 ## Preview
 
-[`wrangler.json`](./wrangler.json) is the `inkline-preview-vue` Worker, which the `inkline-preview` Workers Build deploys with the other previews. It serves the Vue preview that `pnpm --filter @inkline/components preview:build:vue` writes to `ui/components/preview-vue/`: every example and component on the vue target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
+[`wrangler.json`](./wrangler.json) is the `inkline-preview-vue` Worker, which CI deploys from `main` with the other previews. It serves the Vue preview that `pnpm --filter @inkline/components preview:build:vue` writes to `ui/components/preview-vue/`: every example and component on the vue target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
 
 ## See also
 

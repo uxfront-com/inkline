@@ -9,7 +9,7 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			// `NODE_ENV` and the Styleframe licence key (`STYLEFRAME_KEY`, or a framework-prefixed name like
 			// `NUXT_STYLEFRAME_KEY`) change what a build writes: without the key, the CSS carries a
-			// watermark. Workers Builds sets `WORKERS_CI`, which picks the website's Nitro preset.
+			// watermark. CI's build for Cloudflare sets `WORKERS_CI`, which picks the website's Nitro preset.
 			"env": ["NODE_ENV", "*STYLEFRAME_KEY", "WORKERS_CI", "NUXT_SITE_URL"],
 			"outputs": ["dist/**", ".styleframe/**", ".output/**", "!.output/cache/**"]
 		},

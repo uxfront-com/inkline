@@ -25,7 +25,8 @@ ui/components/
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
 │   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
-│   └── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
+│   ├── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
+│   └── newer-deploy.ts    # Tells CI's deploy jobs, the website's too, whether a newer push has already deployed
 ├── src/
 │   ├── recipes.ts         # Generated: each recipe's props type
 │   ├── announcer/announcer.ts # Re-exports the page's one live region from @inkline/shared
@@ -60,7 +61,7 @@ pnpm preview:build  # the same preview as static sites: one per target in previe
 pnpm preview:build:<framework>  # one target's site only, in preview-<framework>/
 pnpm preview:combine  # the full preview alone, from the seven preview-<framework>/ folders
 pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, and each preview deploys to its own Worker. It reads the items `pnpm registry` writes
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, each preview deploys to its own Worker, and an older push never deploys over a newer one. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm test:firefox   # the tests of what Firefox does differently, on every target but Astro, in Firefox
 pnpm visual         # unframework visual: every example on every target, compared with the reference
@@ -109,7 +110,7 @@ Each site has a Worker of its own on Cloudflare:
 
 The seven framework Workers are `inkline-preview-react`, `inkline-preview-vue`, `inkline-preview-svelte`, `inkline-preview-solid`, `inkline-preview-angular`, `inkline-preview-qwik` and `inkline-preview-astro`. The full preview is at `https://preview.inkline.io`, and each framework's at `https://<framework>.preview.inkline.io`.
 
-One Workers Build deploys all eight, from the Git repository. It's the `inkline-preview` Worker's, with `ui/components` as its root directory, and the seven framework Workers have no build of their own. On `main` it runs `pnpm preview:build`, then `pnpm preview:deploy` as its deploy command. [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) first checks that the full preview will be able to read each framework's site and change its props, and which Worker each of the eight would reach, with a dry run. Then it deploys the seven, composes `preview/` again and deploys it last. One target that fails to build keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the checks. Without the flag it deploys to production, so leave that to the Workers Build.
+CI deploys all eight, on each push to `main` that changes more than guides, and when you run it by hand on `main`. The `Build Preview` job in [`ci.yml`](../../.github/workflows/ci.yml) runs `pnpm preview:build`, then `Deploy Previews` runs `pnpm preview:deploy` on what it built, unless a newer push already has ([`scripts/newer-deploy.ts`](./scripts/newer-deploy.ts)). [`scripts/preview-deploy.ts`](./scripts/preview-deploy.ts) first checks that the full preview will be able to read each framework's site and change its props, and which Worker each of the eight would reach, with a dry run. Then it deploys the seven, composes `preview/` again and deploys it last. One target that fails to build keeps all eight sites as they were. `pnpm preview:deploy --dry-run` runs only the checks. Without the flag it deploys to production, so leave that to CI.
 
 The full preview is composed in two ways:
 
@@ -122,7 +123,7 @@ A deploy can take a moment to reach every location, so `preview:deploy` tries a 
 
 `wrangler` is a dev dependency here, from the `catalog:`. Both deploy commands run it through `npx`, which takes the workspace's own once any package there installs one, so without the dependency they'd find no command.
 
-A pull request gets a preview URL for the full preview only, while preview builds are on for `inkline-preview`. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
+A pull request gets a preview URL for the full preview only, from the `inkline-preview` Worker's own build in Cloudflare Workers Builds. The Worker's build settings list the paths that don't start one, like the guides, the website, the tests and the framework packages. The Version Packages pull request gets none. CI's `Build Preview` job runs `preview:build` on every pull request that changes more than guides, then the dry run, and keeps the full preview as the `preview` artifact.
 
 A new framework needs a `preview:build:<framework>` script that also copies `preview.headers`, a `--reference` in `preview:combine`, a `wrangler.json`, its name in `FRAMEWORKS`, in [`scripts/api-report.ts`](./scripts/api-report.ts), and `<framework>.preview.inkline.io` as its Worker's domain in Cloudflare. Its name in `FRAMEWORKS` is what adds it to the production preview by URL. `pnpm test:recipes` fails when the scripts, the configs and `FRAMEWORKS` disagree, and the dry run fails when a site lacks the header.
 
