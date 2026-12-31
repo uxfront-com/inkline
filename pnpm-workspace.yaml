@@ -88,7 +88,6 @@ catalog:
   jsdom: ^29.1.1
   oxfmt: 0.80.0
   oxlint: 1.95.0
-  oxlint-tsgolint: 7.0.2009
   playwright: ^1.63.0
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -100,6 +99,7 @@ catalog:
   svelte2tsx: ^0.7.65
   tsdown: 0.23.7
   tslib: ^2.9.1
+  tsrs: ^7.1.0
   turbo: ^2.11.2
   typescript: ^7.1.2
   vite: 8.4.0
