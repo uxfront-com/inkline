@@ -270,7 +270,7 @@ Keep the frontmatter `description` to 134 characters or fewer. The layer adds a 
 
 ### Inkline Pro's pages
 
-What Pro is, how it installs and its license are in `05.pro/`. A Pro component's pages sit in `03.components/` with the free ones, and `badge: Pro` in the folder's `.navigation.yml` marks it in the sidebar. [`inkline-pro.test.ts`](./test/inkline-pro.test.ts) holds all of them to what `pnpm run test:registry` runs, to the endpoint's code and to [`pro/LICENSE`](../../pro/LICENSE).
+What Pro is, how it installs and its license are in `05.pro/`. A Pro component's pages sit in `03.components/` with the free ones, and `badge: Pro` in the folder's `.navigation.yml` marks it in the sidebar and in the header's menu, which phones get. [`inkline-pro.test.ts`](./test/inkline-pro.test.ts) holds all of them to what `pnpm run test:registry` runs, to the endpoint's code and to [`pro/LICENSE`](../../pro/LICENSE).
 
 - **The license text decides.** The License page says it in plain words, and promises nothing the file doesn't. State no price.
 - **Where to buy, and where to get a trial key,** are addresses that live under "Get a license" in `00.index.md`, and nowhere else. Every other page links there. An HTML comment marks the place of each one that doesn't exist yet.

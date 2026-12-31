@@ -2,9 +2,8 @@
 // Replaces @uxfront/layer-docs's to add the Version select below 768px, beside the
 // Framework one, in the same indent, and shown below 768px only, like the links
 // (`docsTheme.headerLinks`) the menu starts with there, where AppHeaderCTA has no
-// room for them. Then Docus's navigation.
-import DocusAppHeaderBody from "docus/app/components/app/AppHeaderBody.vue";
-
+// room for them. Then the sidebar's navigation, with its badges and folders, which
+// Docus's own list doesn't have.
 const versionLabelId = useId();
 </script>
 
@@ -21,5 +20,5 @@ const versionLabelId = useId();
 			</div>
 		</div>
 	</div>
-	<DocusAppHeaderBody />
+	<DocsSidebarNavigation />
 </template>

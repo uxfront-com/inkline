@@ -184,6 +184,14 @@ describe("the Data Table's pages", () => {
 		expect(read(`${DOCS}/03.components/59.data-table/.navigation.yml`)).toMatch(/^badge: Pro$/m);
 	});
 
+	// A static build holds no menu, since it renders when it opens. So this holds the menu to the
+	// sidebar's list, and `site.build.test.ts` holds that list to the badge.
+	it("carry the Pro badge in the header's menu, which phones get", () => {
+		const menu = read("apps/docs/app/components/app/AppHeaderBody.vue");
+		const template = menu.slice(menu.indexOf("<template>")).replaceAll(/<!--[\s\S]*?-->/g, "");
+		expect(template).toContain("<DocsSidebarNavigation />");
+	});
+
 	it("show pictures that exist, each at a desktop's size and at a phone's", () => {
 		const shown = pro.flatMap(({ text }) =>
 			[...text.matchAll(/!\[([^\]]*)\]\((\/pro\/[^)]+)\)\{width="(\d+)"/g)].map(
