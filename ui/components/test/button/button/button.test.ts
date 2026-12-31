@@ -2,6 +2,7 @@ import { describeTargets, it, mount, mountScenario } from "@unframework.dev/test
 import { afterEach, expect } from "vitest";
 
 import { announce, prepareAnnouncer, releaseAnnouncer } from "../../../src/announcer/announcer";
+import { holdLongTimers } from "../../announcer/timers";
 import ButtonCase from "./ButtonCase.uf.tsx";
 
 // Each message stays in the page's live region for 5 seconds, so one a test leaves behind would show
@@ -204,6 +205,8 @@ describeTargets("button/button", () => {
 		"keeps its focus and name while loading, and emits nothing",
 		{ requires: ["interactivity"] },
 		async () => {
+			// Held, so "Saving" is still in the live region at the last capture.
+			holdLongTimers();
 			const view = await mount(ButtonCase, { props: { loadingLabel: "Saving" } });
 			const save = view.getByRole("button", { name: "Save" });
 			await view.user.tab();

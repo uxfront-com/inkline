@@ -8,6 +8,7 @@ import {
 } from "@unframework.dev/testing";
 import { afterEach, expect, onTestFinished, vi } from "vitest";
 
+import { holdLongTimers } from "../../announcer/timers";
 import TextareaCase from "./TextareaCase.uf.tsx";
 
 // Each message stays in the page's live region for 5 seconds, so one a test leaves behind would show
@@ -180,6 +181,8 @@ describeTargets("textarea/textarea", () => {
 		"textarea/no-truncation lets people type past the limit",
 		{ requires: ["interactivity"] },
 		async () => {
+			// Held, so the count isn't announced before the capture.
+			holdLongTimers();
 			const view = await mountScenario(TextareaCase, "count-at");
 			await view.expectParity("count-at-2");
 			const control = view.getByRole("textbox", { name: "Bio" });
@@ -331,6 +334,7 @@ describeTargets("textarea/textarea", () => {
 		"textarea/announce-count announces the count once people pause near the limit, not on every keystroke",
 		{ requires: ["interactivity"] },
 		async () => {
+			const timers = holdLongTimers();
 			const view = await mountScenario(TextareaCase, "count-under");
 			await view.expectParity("count-under-3");
 			const control = view.getByRole("textbox", { name: "Bio" });
@@ -339,6 +343,7 @@ describeTargets("textarea/textarea", () => {
 			expect(announcer()?.getAttribute("role")).toBe("status");
 			expect(announcer()?.textContent).toBe("");
 			await view.expectParity("count-typed-near");
+			timers.advance(1000);
 			await expect
 				.poll(() => announcer()?.textContent, { timeout: 3000 })
 				.toBe("2 characters left");
@@ -350,12 +355,14 @@ describeTargets("textarea/textarea", () => {
 		"textarea/announce-count announces in an open dialog",
 		{ requires: ["interactivity"] },
 		async () => {
+			const timers = holdLongTimers();
 			const view = await mount(TextareaCase, { props: { scenario: "dialog" } });
 			const dialog = view.container.querySelector("dialog")!;
 			dialog.showModal();
 			await view.user.type(view.getByRole("textbox", { name: "Bio" }), "12345678");
 			await view.expectParity("dialog-typed");
 			expect(dialog.contains(announcer())).toBe(true);
+			timers.advance(1000);
 			await expect
 				.poll(() => announcer()?.textContent, { timeout: 3000 })
 				.toBe("2 characters left");
@@ -367,19 +374,24 @@ describeTargets("textarea/textarea", () => {
 		"textarea/announce-count says nothing again when the count is what it last said",
 		{ requires: ["interactivity"] },
 		async () => {
+			const timers = holdLongTimers();
 			const view = await mountScenario(TextareaCase, "count-under");
 			await view.expectParity("count-under-5");
 			const control = view.getByRole("textbox", { name: "Bio" });
 			await view.user.type(control, "!!!");
 			await view.expectParity("count-typed-near-2");
+			timers.advance(1000);
 			await expect
 				.poll(() => announcer()?.textContent, { timeout: 3000 })
 				.toBe("2 characters left");
 			const said = announcer()?.firstElementChild;
 			await view.user.type(control, "?{Backspace}");
 			await view.expectParity("count-retyped-near");
-			await pause(1500);
+			timers.advance(1500);
+			// A wrong message could still wait for the region to settle, which takes 100 ms.
+			await pause(300);
 			expect(announcer()?.firstElementChild).toBe(said);
+			expect(announcer()?.childElementCount).toBe(1);
 		},
 	);
 

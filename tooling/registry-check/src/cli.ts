@@ -25,11 +25,13 @@
  * 7. **Use the File Upload,** on Qwik only (`file-upload.ts`). The app adds it with `inkline`, and in
  *    the built app and in Vite's dev server, the headless and the copied one each take two files, list
  *    them, return them from `fileOf` and send them with a form.
- * 8. **Use Inkline Pro.** `@inkline-pro/<framework>` installs from the local registry with no license
+ * 8. **Type-check the List,** on Qwik only. The app adds it with `inkline`, then builds and
+ *    type-checks with the copied files in it.
+ * 9. **Use Inkline Pro.** `@inkline-pro/<framework>` installs from the local registry with no license
  *    key and no credentials, which that registry refuses. Its Data Table takes the Button's place, the
  *    app builds and type-checks, and the table renders on the server and searches in the browser
  *    (`pro.ts`).
- * 9. **Add the Data Table with a license key.** Inkline Pro's real endpoint runs on Cloudflare's local
+ * 10. **Add the Data Table with a license key.** Inkline Pro's real endpoint runs on Cloudflare's local
  *    runtime, with a stand-in for Polar and the items `pro/components` built (`route.ts`). From the
  *    clean app, `inkline add data-table` and shadcn's `add @inkline-pro/data-table` both fail with no
  *    key, and change no file. With a key, `inkline` writes the item's files and its install line
@@ -37,7 +39,7 @@
  *    The app builds and type-checks, the styled table renders with its look, a search leaves the
  *    right rows and says their count, and once `@inkline-pro/<framework>` is gone the build fails and
  *    names it.
- * 10. **Use a key past its year,** on React only. Its year of updates ends between two uploads.
+ * 11. **Use a key past its year,** on React only. Its year of updates ends between two uploads.
  *    `inkline add data-table` writes the first version. With the later package installed, it writes
  *    nothing, says when the updates ended and names the first version.
  *
@@ -285,7 +287,8 @@ async function checkApp(
 		}
 	}
 	if (framework === "qwik") {
-		problems.push(...(await checkFileUpload(app, project)));
+		const uploadProblems = await checkFileUpload(app, project);
+		problems.push(...uploadProblems, ...(await checkList(app, project)));
 	}
 	problems.push(
 		...(await checkPro(framework, app, project)),
@@ -528,6 +531,27 @@ async function checkFileUpload(app: App, project: string): Promise<Array<string>
 		);
 	}
 	return problems;
+}
+
+/**
+ * Adds the List to the Qwik app and type-checks it there. Its root is a generic component that
+ * renders one of two tags, and its `ref` was once typed for the first alone.
+ */
+async function checkList(app: App, project: string): Promise<Array<string>> {
+	const added = await inkline(["add", "list"], project);
+	if (added.status !== 0) {
+		return [`\`inkline add list\` ${describe(added)}`];
+	}
+	try {
+		for (const command of app.build) {
+			await run("pnpm", ["exec", ...command], project);
+		}
+	} catch (error) {
+		// Returned, not thrown, so what the steps before found is still printed.
+		return [(error as Error).message];
+	}
+	console.log("qwik: the app builds and type-checks with the List");
+	return [];
 }
 
 // ---------------------------------------------------------------------------------------------------

@@ -74,8 +74,9 @@ export default function IListBase<Item extends ListItem>({
 						<>
 							{slots.media ? <div data-slot="media">{slots.media?.({ item })}</div> : null}
 							<div data-slot="content">
-								<div data-slot="label">
-									{item.href ? (
+								{/* Each branch has its own element: Solid reads a bare label in a branch once, and never again. */}
+								{item.href ? (
+									<div data-slot="label">
 										<a
 											data-slot="link"
 											href={item.href}
@@ -83,10 +84,10 @@ export default function IListBase<Item extends ListItem>({
 										>
 											{slots.labelContent?.({ item }) ?? item.label}
 										</a>
-									) : (
-										(slots.labelContent?.({ item }) ?? item.label)
-									)}
-								</div>
+									</div>
+								) : (
+									<div data-slot="label">{slots.labelContent?.({ item }) ?? item.label}</div>
+								)}
 								{slots.description || item.description ? (
 									<div data-slot="description">
 										{slots.description?.({ item }) ?? item.description}
