@@ -32,8 +32,10 @@ coverage
 # Playwright MCP
 .playwright-mcp/
 
-# Wrangler local state (wrangler deploy --dry-run, wrangler dev)
+# Wrangler local state (wrangler deploy --dry-run, wrangler dev), and the settings and secrets
+# `wrangler dev` reads
 .wrangler/
+.dev.vars
 
 # Unframework's scratch files, like the Angular toolchain's tsconfig.analog.json
 .uf-tmp/

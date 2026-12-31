@@ -13,13 +13,18 @@
  *    a client build, each entry resolves to the runtime's side under every condition set. Where the
  *    package exports `toast()`, `.` and `./styled` reach one copy of its store (`store.ts`).
  * 2. **Types.** The tarball and its peers, at the `catalog:` versions, go into a fresh project
- *    outside the workspace, installed by pnpm with the workspace's supply-chain guard. A file
+ *    outside the workspace, installed by pnpm with the workspace's supply-chain guard. The
+ *    `@inkline/shared` it depends on is the workspace's too, packed the same way. A file
  *    generated from `api.json` imports every name from `.` and `./styled`, and fails to type-check
  *    when one is `any`. The fixture (`fixtures.ts`) adds the framework's own check.
  * 3. **Server.** The project renders a base and a styled Button on a server, and each render holds a
  *    `<button`. Then, where the package exports `toast()`, it raises a toast with a secret text on the
  *    server and renders the Toaster twice, as two requests: neither holds the text or a toast, and
  *    `toast()` stored nothing, so its handle's ID is empty. On Astro, the two give the same stack.
+ *
+ * Then it packs each `@inkline-pro/<framework>`, and checks that it holds the behavior of the paid
+ * components, under their license, and none of their look (`pro.ts`). `pnpm run test:registry`
+ * installs it.
  *
  * It exits with 1 when any stage fails, and prints what failed.
  */
@@ -43,6 +48,7 @@ import type { Exports } from "./exports.ts";
 import { CONDITION_SETS, resolveExport, side } from "./exports.ts";
 import type { Renders } from "./fixtures.ts";
 import { fixture } from "./fixtures.ts";
+import { proProblems } from "./pro.ts";
 import {
 	catalogVersion,
 	COMMAND_TIMEOUT,
@@ -105,13 +111,15 @@ for (const framework of requested) {
 const failures: Array<string> = [];
 const work = mkdtempSync(join(tmpdir(), "inkline-package-check-"));
 try {
-	for (const framework of requested.length > 0 ? requested : available) {
-		const problems = checkPackage(framework, join(work, framework));
-		console.log(`${problems.length === 0 ? "pass" : "FAIL"} @inkline/${framework}`);
-		for (const problem of problems) {
-			console.log(`  - ${problem}`);
-		}
-		failures.push(...problems.map((problem) => `@inkline/${framework}: ${problem}`));
+	const frameworks = requested.length > 0 ? requested : available;
+	const shared = pack(join(ROOT, "ui/shared"), work);
+	for (const framework of frameworks) {
+		report(`@inkline/${framework}`, checkPackage(framework, join(work, framework), shared));
+	}
+	const license = readFileSync(join(ROOT, "pro/LICENSE"), "utf8");
+	for (const framework of frameworks) {
+		const { extracted } = unpack(join(ROOT, "pro", framework), join(work, "pro", framework));
+		report(`@inkline-pro/${framework}`, proProblems(extracted, license));
 	}
 } finally {
 	rmSync(work, { recursive: true, force: true });
@@ -121,16 +129,35 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
-function checkPackage(framework: string, dir: string): Array<string> {
-	const packageDir = join(ROOT, "ui", framework);
-	const project = join(dir, "project");
+/** Prints how a package did, and keeps its problems for the exit. */
+function report(name: string, problems: Array<string>): void {
+	console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${name}`);
+	for (const problem of problems) {
+		console.log(`  - ${problem}`);
+	}
+	failures.push(...problems.map((problem) => `${name}: ${problem}`));
+}
+
+/** Packs a package into a folder, and unpacks the tarball beside it. */
+function unpack(packageDir: string, dir: string): { tarball: string; extracted: string } {
 	const extracted = join(dir, "package");
+	mkdirSync(extracted, { recursive: true });
+	const tarball = pack(packageDir, dir);
+	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
+	return { tarball, extracted };
+}
+
+/** Packs a package into a folder, and returns the tarball's path. */
+function pack(packageDir: string, destination: string): string {
+	const output = run("pnpm", ["pack", "--json", "--pack-destination", destination], packageDir);
+	return resolve(destination, (JSON.parse(output) as { filename: string }).filename);
+}
+
+function checkPackage(framework: string, dir: string, shared: string): Array<string> {
+	const project = join(dir, "project");
 	mkdirSync(project, { recursive: true });
 
-	const packOutput = run("pnpm", ["pack", "--json", "--pack-destination", dir], packageDir);
-	const tarball = resolve(dir, (JSON.parse(packOutput) as { filename: string }).filename);
-	mkdirSync(extracted);
-	run("tar", ["-xzf", tarball, "-C", extracted, "--strip-components=1"], dir);
+	const { tarball, extracted } = unpack(join(ROOT, "ui", framework), dir);
 	const manifest = readJson<Manifest>(join(extracted, "package.json"));
 
 	const report = readJson<ApiReport>(join(ROOT, "ui", framework, "test/api.json"));
@@ -141,7 +168,7 @@ function checkPackage(framework: string, dir: string): Array<string> {
 	}
 
 	const setup = fixture(framework, manifest.name, SECRET);
-	writeProject(project, manifest.name, tarball, setup);
+	writeProject(project, manifest.name, { tarball, shared }, setup);
 	const install = attempt("pnpm", ["install"], project);
 	if (install) {
 		return [...problems, `install: ${install}`];
@@ -338,7 +365,7 @@ function checkSides(
 function writeProject(
 	project: string,
 	pkg: string,
-	tarball: string,
+	{ tarball, shared }: { tarball: string; shared: string },
 	setup: ReturnType<typeof fixture>,
 ): void {
 	const report = readJson<ApiReport>(
@@ -362,6 +389,8 @@ function writeProject(
 		"pnpm-workspace.yaml": JSON.stringify({
 			minimumReleaseAgeExclude: workspace.minimumReleaseAgeExclude,
 			allowBuilds: workspace.allowBuilds,
+			// npm has no release of it with what the package was just built on.
+			overrides: { "@inkline/shared": `file:${shared}` },
 		}),
 		"tsconfig.json": JSON.stringify(
 			setup.tsconfig ?? {

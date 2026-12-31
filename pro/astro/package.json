@@ -1,0 +1,40 @@
+{
+	"name": "@inkline-pro/astro",
+	"version": "0.0.0",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uxfront-com/inkline.git",
+		"directory": "pro/astro"
+	},
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.mjs"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown && node ../../ui/astro/scripts/recipe-imports.ts"
+	},
+	"devDependencies": {
+		"@inkline-pro/components": "workspace:*",
+		"@inkline/astro": "workspace:*",
+		"@types/node": "catalog:",
+		"astro": "catalog:",
+		"tsdown": "catalog:"
+	},
+	"peerDependencies": {
+		"@inkline/astro": ">=0.3.0",
+		"astro": "^7"
+	}
+}

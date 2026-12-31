@@ -10,7 +10,8 @@ import { parse } from "yaml";
 export const ROOT = resolve(import.meta.dirname, "../../..");
 /**
  * The environment the fresh projects run in: without the workspace's folders a workspace script adds
- * to `PATH`, like its `node_modules/.bin`, so a command resolves only from the project it runs in.
+ * to `PATH`, like its `node_modules/.bin`, so a command resolves only from the project it runs in. No
+ * check needs a license key, so a machine that has one leaves it out.
  */
 export const ENV = {
 	...process.env,
@@ -18,6 +19,7 @@ export const ENV = {
 		.split(delimiter)
 		.filter((dir) => dir !== "" && relative(ROOT, resolve(dir)).startsWith(".."))
 		.join(delimiter),
+	INKLINE_PRO_KEY: undefined,
 };
 /** How long one command, like an install or a build, may take before it counts as failed. */
 export const COMMAND_TIMEOUT = 5 * 60 * 1000;

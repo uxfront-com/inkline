@@ -18,6 +18,7 @@ import ts from "@typescript/typescript6";
 import { parse } from "yaml";
 
 import { barrelSources, componentScript, FRAMEWORKS, resolveEmitted } from "./api-report.ts";
+import { readFamilies } from "./families.ts";
 import { ROOT } from "./recipes.ts";
 
 /** Where the items go, in a folder for each framework. */
@@ -51,54 +52,25 @@ export interface RegistryItem {
 	};
 }
 
-/**
- * The parts that go with a component, which it doesn't import. People compose a menu from its items,
- * so `inkline add dropdown-menu` copies them too. A Context Menu holds the same items.
- */
-const MENU_PARTS = [
-	"IDropdownMenuItem",
-	"IDropdownMenuCheckboxItem",
-	"IDropdownMenuRadioGroup",
-	"IDropdownMenuRadioItem",
-	"IDropdownMenuGroup",
-	"IDropdownMenuSeparator",
-];
-const PARTS: Record<string, Array<string>> = {
-	IAccordion: ["IAccordionItem"],
-	IContextMenu: MENU_PARTS,
-	IDropdownMenu: MENU_PARTS,
-	IToolbar: ["IToolbarSeparator"],
-};
-
-/**
- * The styled components whose recipe a component wears without rendering them. The Combobox's root
- * takes the Select's recipe, so `inkline add combobox` copies the file that registers it too. The
- * Command Palette's takes the Dialog's, the Time Picker's field both of the first two, and the Color
- * Picker's and the Number Input's fields the Input's.
- * The File Upload's are for the headless Buttons and Progress in it, and the Confirm Dialog's for the
- * headless Dialog, Buttons, Spinner and Alert in it. The Toolbar's recipe draws its separator too.
- */
-const RECIPES: Record<string, Array<string>> = {
-	IColorPicker: ["IInput"],
-	ICombobox: ["ISelect"],
-	ICommandPalette: ["IDialog"],
-	IConfirmDialog: ["IDialog", "IButton", "ISpinner", "IAlert"],
-	IFileUpload: ["IButton", "IProgress"],
-	IForm: ["IAlert"],
-	ITimePicker: ["ISelect", "ICombobox"],
-	INumberInput: ["IInput"],
-	ISidebar: ["IDrawer", "ITooltip"],
-	IToolbarSeparator: ["IToolbar"],
-};
-
-/** The items of one target's build, in name order. */
-export function buildItems(buildDir: string, dependencies: Array<string>): Array<RegistryItem> {
+/** The items of one target's build of the components in `sourceDir`, in name order. */
+export async function buildItems(
+	buildDir: string,
+	dependencies: Array<string>,
+	sourceDir = join(ROOT, "src"),
+): Promise<Array<RegistryItem>> {
+	const families = await readFamilies(join(sourceDir, "components"));
+	/** The parts that go with each component, which it doesn't import. */
+	const partsOf = Object.fromEntries(families.flatMap(({ parts = {} }) => Object.entries(parts)));
+	/** The styled components whose recipe each component wears without rendering them. */
+	const recipesOf = Object.fromEntries(
+		families.flatMap(({ recipes = {} }) => Object.entries(recipes)),
+	);
 	/** Each styled component, by its file. */
 	const styled = new Map(
 		[...barrelSources(buildDir, ["index.ts"])].map(([name, { file }]) => [file, name]),
 	);
 	const fileOf = new Map([...styled].map(([file, name]) => [name, file]));
-	/** The file of a component that `component` names in a table above. */
+	/** The file of a component that `component` names in its `family.ts`. */
 	const named = (component: string, name: string) => {
 		const path = fileOf.get(name);
 		if (!path) {
@@ -108,18 +80,13 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 	};
 	return [...styled]
 		.map(([file, component]): RegistryItem => {
-			const parts = (PARTS[component] ?? []).map((part) => named(component, part));
+			const parts = (partsOf[component] ?? []).map((part) => named(component, part));
 			const files = [...new Set([file, ...parts].flatMap(closure))];
 			const components = files.flatMap((path) => styled.get(path) ?? []);
-			const worn = (RECIPES[component] ?? []).map((name) => named(component, name));
+			const worn = (recipesOf[component] ?? []).map((name) => named(component, name));
 			const recipes = [...files, ...worn].flatMap((path) => {
 				const name = styled.get(path);
-				const recipe = join(
-					ROOT,
-					"src",
-					relative(buildDir, dirname(path)),
-					`${name}.styleframe.ts`,
-				);
+				const recipe = join(sourceDir, relative(buildDir, dirname(path)), `${name}.styleframe.ts`);
 				return name && existsSync(recipe) ? [recipe] : [];
 			});
 			return {
@@ -129,7 +96,7 @@ export function buildItems(buildDir: string, dependencies: Array<string>): Array
 				dependencies,
 				files: [
 					...files.map((path) => registryFile(buildDir, path)),
-					...recipes.map((path) => registryFile(join(ROOT, "src"), path)),
+					...recipes.map((path) => registryFile(sourceDir, path)),
 				],
 				meta: {
 					requires: components
@@ -189,11 +156,34 @@ export function catalogRange(name: string): string {
 	return range;
 }
 
-/** `@inkline/<name>` at the version its manifest has, which a release publishes with the items. */
-function pinned(name: string): string {
-	const manifest = join(ROOT, "..", name, "package.json");
-	const { version } = JSON.parse(readFileSync(manifest, "utf8")) as { version: string };
-	return `@inkline/${name}@${version}`;
+/** The package in a folder, at the version its manifest has, which a release publishes with the items. */
+export function pinned(folder: string): string {
+	const { name, version } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8")) as {
+		name: string;
+		version: string;
+	};
+	return `${name}@${version}`;
+}
+
+/** Writes a package's items to `dir`, with the index of them. */
+export function writeItems(dir: string, name: string, items: Array<RegistryItem>): void {
+	const index = {
+		$schema: "https://ui.shadcn.com/schema/registry.json",
+		name,
+		homepage: "https://inkline.io",
+		items: items.map((item) => ({
+			...item,
+			files: item.files.map(({ content: _content, ...file }) => file),
+		})),
+	};
+	mkdirSync(dir, { recursive: true });
+	for (const [file, json] of [
+		["index", index] as const,
+		...items.map((i) => [i.name, i] as const),
+	]) {
+		writeFileSync(join(dir, `${file}.json`), `${JSON.stringify(json, null, 2)}\n`);
+	}
+	console.log(`Wrote ${items.length} items to ${relative(process.cwd(), dir)}`);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -202,28 +192,11 @@ function pinned(name: string): string {
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
 	rmSync(REGISTRY_DIR, { recursive: true, force: true });
 	for (const framework of FRAMEWORKS) {
-		const items = buildItems(join(BUILD_DIR, framework), [
-			pinned(framework),
-			pinned("theme"),
+		const items = await buildItems(join(BUILD_DIR, framework), [
+			pinned(join(ROOT, "..", framework)),
+			pinned(join(ROOT, "../theme")),
 			`@styleframe/runtime@${catalogRange("@styleframe/runtime")}`,
 		]);
-		const index = {
-			$schema: "https://ui.shadcn.com/schema/registry.json",
-			name: `@inkline/${framework}`,
-			homepage: "https://inkline.io",
-			items: items.map((item) => ({
-				...item,
-				files: item.files.map(({ content: _content, ...file }) => file),
-			})),
-		};
-		const dir = join(REGISTRY_DIR, framework);
-		mkdirSync(dir, { recursive: true });
-		for (const [name, json] of [
-			["index", index] as const,
-			...items.map((i) => [i.name, i] as const),
-		]) {
-			writeFileSync(join(dir, `${name}.json`), `${JSON.stringify(json, null, 2)}\n`);
-		}
-		console.log(`Wrote ${items.length} items to ${relative(process.cwd(), dir)}`);
+		writeItems(join(REGISTRY_DIR, framework), `@inkline/${framework}`, items);
 	}
 }

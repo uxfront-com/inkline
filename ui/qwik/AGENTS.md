@@ -28,6 +28,8 @@ Peer dependency: `@qwik.dev/core` 2.0.0-rc.5 exactly, the version Unframework ge
 
 ## Build
 
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/qwik.ts), [`tsdown`](../shared/config/tsdown/qwik.ts) and [`tsconfig`](../shared/config/tsconfig/qwik.json). This package's `vite.config.ts`, `tsdown.config.ts` and `tsconfig.json` load them, so change a setting there.
+
 `vite build --mode lib && tsdown`. Output goes to `dist/`: `index.qwik.mjs`, `styled.qwik.mjs` and `index.css`, and tsdown writes the declarations, `index.d.mts` and `styled.d.mts` ([`tsdown.config.ts`](./tsdown.config.ts)). Without `--mode lib`, Qwik's Vite plugin runs an app build, which writes neither entry. Qwik's plugin names assets by their hash, so `vite.config.ts` gives the stylesheet its fixed name. Build `@inkline/components` first.
 
 [`tsconfig.json`](./tsconfig.json) resolves modules the way Vite does (`moduleResolution: "bundler"`). Unframework's output imports its siblings without a file extension, like `../../dialog/headless/IDialogBase`. Under the root's `nodenext`, TypeScript can't resolve those, and tsdown prints no error and writes the props they give as `Omit<any, …>`, so an app's type check rejects every prop of a copied Drawer, and accepts any prop on a component from `./styled`. `pnpm run test:packages qwik` fails when a declaration holds one.

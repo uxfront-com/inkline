@@ -1,0 +1,8 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		// Styleframe's declarations import each other without file extensions.
+		"module": "preserve",
+		"moduleResolution": "bundler"
+	}
+}

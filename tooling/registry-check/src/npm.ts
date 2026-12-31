@@ -2,10 +2,12 @@
  * An npm registry that serves the packed packages of the workspace, for as long as the check runs.
  * npm holds only placeholders of them until the first release, and an item pins the versions the
  * next one publishes, like `@inkline/vue@0.3.0`. So each app takes the `@inkline` scope from here, and
- * installs those versions as it will from npm.
+ * installs those versions as it will from npm. Inkline Pro's packages come from here the same way, and
+ * nobody needs an account for them, so it refuses a request with credentials. A package can have
+ * several versions here, and the first one given is its `latest`.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { Server } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -31,36 +33,62 @@ export async function pack(path: string, destination: string): Promise<PackedPac
 	return { tarball, manifest: JSON.parse(manifest) as PackedPackage["manifest"] };
 }
 
+/** A copy of a packed package under another version, as a later release of it would be. */
+export async function packAs(
+	{ tarball, manifest }: PackedPackage,
+	version: string,
+	destination: string,
+): Promise<PackedPackage> {
+	const later = { ...manifest, version };
+	const copy = join(destination, basename(tarball).replace(manifest.version, version));
+	const work = mkdtempSync(join(destination, "pack-"));
+	try {
+		await run("tar", ["-xzf", tarball, "-C", work], destination);
+		writeFileSync(join(work, "package/package.json"), JSON.stringify(later));
+		await run("tar", ["-czf", copy, "-C", work, "package"], destination);
+	} finally {
+		rmSync(work, { recursive: true, force: true });
+	}
+	return { tarball: copy, manifest: later };
+}
+
 /** Serves the packages on a free port, and returns the registry's URL and its server. */
 export async function startRegistry(
 	packages: Array<PackedPackage>,
 ): Promise<{ url: string; server: Server }> {
 	const server = createServer((request, response) => {
+		if (request.headers.authorization !== undefined) {
+			response.writeHead(400).end("a public package needs no credentials");
+			return;
+		}
 		const path = decodeURIComponent(request.url ?? "/").slice(1);
-		const requested = packages.find(
-			({ tarball, manifest }) => path === manifest.name || path === basename(tarball),
-		);
-		if (!requested) {
+		const file = packages.find(({ tarball }) => path === basename(tarball));
+		if (file) {
+			response
+				.writeHead(200, { "content-type": "application/octet-stream" })
+				.end(readFileSync(file.tarball));
+			return;
+		}
+		const versions = packages.filter(({ manifest }) => path === manifest.name);
+		const [latest] = versions;
+		if (!latest) {
 			response.writeHead(404).end();
 			return;
 		}
-		const { tarball, manifest } = requested;
-		const content = readFileSync(tarball);
-		if (path === basename(tarball)) {
-			response.writeHead(200, { "content-type": "application/octet-stream" }).end(content);
-			return;
-		}
-		const integrity = `sha512-${createHash("sha512").update(content).digest("base64")}`;
 		response.writeHead(200, { "content-type": "application/json" }).end(
 			JSON.stringify({
-				name: manifest.name,
-				"dist-tags": { latest: manifest.version },
-				versions: {
-					[manifest.version]: {
-						...manifest,
-						dist: { tarball: `http://${request.headers.host}/${basename(tarball)}`, integrity },
-					},
-				},
+				name: path,
+				"dist-tags": { latest: latest.manifest.version },
+				versions: Object.fromEntries(
+					versions.map(({ tarball, manifest }) => {
+						const hash = createHash("sha512").update(readFileSync(tarball)).digest("base64");
+						const dist = {
+							tarball: `http://${request.headers.host}/${basename(tarball)}`,
+							integrity: `sha512-${hash}`,
+						};
+						return [manifest.version, { ...manifest, dist }];
+					}),
+				),
 			}),
 		);
 	});

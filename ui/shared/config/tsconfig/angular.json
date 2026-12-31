@@ -1,0 +1,13 @@
+{
+	"extends": "./base.json",
+	"compilerOptions": {
+		"experimentalDecorators": true,
+		"types": ["node"]
+	},
+	"include": [
+		"${configDir}/src",
+		"${configDir}/test",
+		"${configDir}/*.styleframe.ts",
+		"${configDir}/.styleframe/**/*.d.ts"
+	]
+}

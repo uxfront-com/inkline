@@ -1,0 +1,332 @@
+<div>
+  <div>
+    <div data-slot="toolbar">
+      <input aria-label="Search Orders" autocomplete="off" id="orders-search" type="search" uf:focused="" uf:value="">
+    </div>
+    <div data-slot="bulk">
+      <span data-slot="selected">
+        "1 selected"
+      </span>
+      <button type="button">
+        "Archive"
+      </button>
+    </div>
+    <div>
+      <div data-slot="scroll">
+        <table data-slot="table" id="orders">
+          <caption data-slot="caption">
+            <span id="orders-caption">
+              "Orders"
+            </span>
+          </caption>
+          <thead data-slot="head">
+            <tr>
+              <td data-slot="check">
+                <input aria-label="Select all rows" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="true" value="on">
+              </td>
+              <th data-slot="column" scope="col">
+                <button data-slot="sort" type="button">
+                  <span data-slot="label">
+                    "Customer"
+                  </span>
+                  <svg aria-hidden="true" data-slot="arrow" viewBox="0 0 16 16">
+                    <path d="M4.5 6.5 8 3l3.5 3.5" data-mark="up"></path>
+                    <path d="M4.5 9.5 8 13l3.5-3.5" data-mark="down"></path>
+                  </svg>
+                </button>
+              </th>
+              <th data-align="end" data-slot="column" scope="col">
+                <button data-slot="sort" type="button">
+                  <span data-slot="label">
+                    "Total"
+                  </span>
+                  <svg aria-hidden="true" data-slot="arrow" viewBox="0 0 16 16">
+                    <path d="M4.5 6.5 8 3l3.5 3.5" data-mark="up"></path>
+                    <path d="M4.5 9.5 8 13l3.5-3.5" data-mark="down"></path>
+                  </svg>
+                </button>
+              </th>
+              <th data-slot="column" scope="col">
+                <span data-slot="label">
+                  "Note"
+                </span>
+              </th>
+              <th data-slot="column" scope="col">
+                <span data-hidden="" data-slot="label">
+                  "Actions"
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody data-slot="body">
+            <tr data-selected="" data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 1" data-slot="box" type="checkbox" uf:checked="true" uf:indeterminate="false" value="o1">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 1"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "37"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 1"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 2" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o2">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 2"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "74"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 2"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 3" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o3">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 3"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "11"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 3"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 4" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o4">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 4"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "48"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 4"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 5" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o5">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 5"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "85"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 5"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 6" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o6">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 6"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "22"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 6"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Zoë 7" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o7">
+              </td>
+              <th data-slot="name" scope="row">
+                "Zoë 7"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "59"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Zoë 7"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 8" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o8">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 8"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "96"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 8"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 9" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o9">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 9"
+              </th>
+              <td data-align="end" data-slot="cell">
+                "33"
+              </td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 9"
+                </button>
+              </td>
+            </tr>
+            <tr data-slot="row">
+              <td data-slot="check">
+                <input aria-label="Select Ada 10" data-slot="box" type="checkbox" uf:checked="false" uf:indeterminate="false" value="o10">
+              </td>
+              <th data-slot="name" scope="row">
+                "Ada 10"
+              </th>
+              <td data-align="end" data-slot="cell"></td>
+              <td data-slot="cell">
+                "private"
+              </td>
+              <td data-slot="cell">
+                <button type="button">
+                  "Open Ada 10"
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <nav aria-label="Orders">
+      <ul data-slot="list" role="list">
+        <li data-slot="item">
+          <button aria-disabled="true" data-kind="previous" data-page="0" type="button">
+            <span data-slot="label">
+              <svg aria-hidden="true" data-slot="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                <path d="m10 4-4 4 4 4"></path>
+              </svg>
+              <span>
+                "Previous"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button aria-current="page" aria-label="Page 1" data-kind="page" data-page="1" type="button">
+            <span data-slot="label">
+              <span>
+                "1"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button aria-label="Page 2" data-kind="page" data-page="2" type="button">
+            <span data-slot="label">
+              <span>
+                "2"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button aria-label="Page 3" data-kind="page" data-page="3" type="button">
+            <span data-slot="label">
+              <span>
+                "3"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button aria-label="Page 4" data-kind="page" data-page="4" type="button">
+            <span data-slot="label">
+              <span>
+                "4"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button aria-label="Page 5" data-kind="page" data-page="5" type="button">
+            <span data-slot="label">
+              <span>
+                "5"
+              </span>
+            </span>
+          </button>
+        </li>
+        <li data-slot="item">
+          <button data-kind="next" data-page="2" type="button">
+            <span data-slot="label">
+              <span>
+                "Next"
+              </span>
+              <svg aria-hidden="true" data-slot="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 16 16" width="16">
+                <path d="m6 4 4 4-4 4"></path>
+              </svg>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <output></output>
+</div>
+<uf:teleported>
+  <div aria-atomic="false" data-inkline-announcer="2" role="status" style="clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px;"></div>
+</uf:teleported>

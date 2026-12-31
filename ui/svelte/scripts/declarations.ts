@@ -3,14 +3,15 @@
  * through svelte2tsx's `emitDts`, which `@sveltejs/package` uses too. tsdown bundles them next
  * (`tsdown.config.ts`), and the build deletes the folder.
  *
- * `pnpm --filter @inkline/svelte build` runs it after `vite build`.
+ * `pnpm --filter @inkline/svelte build` runs it after `vite build`, from the package's own folder, and
+ * so does Inkline Pro's.
  */
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
 import { emitDts } from "svelte2tsx";
 
-const ROOT = resolve(import.meta.dirname, "..");
+const ROOT = process.cwd();
 
 await emitDts({
 	libRoot: resolve(ROOT, "../components/dist/svelte"),

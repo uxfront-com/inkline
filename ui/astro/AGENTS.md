@@ -28,6 +28,8 @@ Peer dependency: `astro` 7.
 
 ## Build
 
+The settings are in `@inkline/shared`: [`vite`](../shared/config/vite/astro.ts), [`tsdown`](../shared/config/tsdown/astro.ts) and [`tsconfig`](../shared/config/tsconfig/astro.json). This package's `vite.config.ts`, `tsdown.config.ts` and `tsconfig.json` load them, so change a setting there. Its `tsconfig.json` keeps its own `include`, which names component families.
+
 `vite build && tsdown && node scripts/recipe-imports.ts`. Build `@inkline/components` first. tsdown never runs Vite plugins, so the build goes in three steps:
 
 1. `vite build` runs Styleframe's plugin over two entries. `src/css.ts` gives the stylesheet, and `src/styleframe.ts` gives the recipe functions the styled components call. Both come from the same plugin run, so the class names the recipes return match the stylesheet's.

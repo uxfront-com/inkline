@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual, throws } from "node:assert";
+import { deepStrictEqual, ok, rejects, strictEqual, throws } from "node:assert";
 import {
 	existsSync,
 	mkdirSync,
@@ -240,7 +240,7 @@ for (const framework of FRAMEWORKS) {
 	});
 }
 
-await test("fails on an import that isn't in the build", () => {
+await test("fails on an import that isn't in the build", async () => {
 	const dir = mkdtempSync(join(tmpdir(), "inkline-registry-"));
 	try {
 		const files = {
@@ -251,7 +251,7 @@ await test("fails on an import that isn't in the build", () => {
 			mkdirSync(dirname(join(dir, file)), { recursive: true });
 			writeFileSync(join(dir, file), content);
 		}
-		throws(() => buildItems(dir, []), /gone: no emitted file/);
+		await rejects(buildItems(dir, []), /gone: no emitted file/);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}

@@ -1,13 +1,14 @@
 /**
  * `pnpm run test:registry [framework...]`: adds the Button's registry item to each framework's
  * starter app, with `inkline add` and with shadcn's command, the two ways a reader does, and checks
- * that it works there. Run `pnpm run build` first. With no framework named, it checks all seven. Each
- * app goes through these steps:
+ * that it works there. Run `pnpm run build` first. With no framework named, it checks all seven. First,
+ * it loads two copies of the packed `@inkline/shared` in one page, which have to share its live region
+ * and its dialogs (`copies.ts`). Then each app goes through these steps:
  *
  * 1. **Set up.** The framework's starter, at a pinned version, is scaffolded outside the workspace
  *    and gets Styleframe (`apps.ts`). pnpm installs it with the workspace's supply-chain guard, and
- *    takes `@inkline/<framework>` and `@inkline/theme` from a local registry of the packed packages
- *    (`npm.ts`).
+ *    takes `@inkline/<framework>`, `@inkline/shared` and `@inkline/theme` from a local registry of the
+ *    packed packages (`npm.ts`).
  * 2. **Add with `inkline`.** The packed command writes the Button's item from the installed package.
  *    Every file lands where the item says, byte for byte, and no other file changes. `inkline diff`
  *    then finds no difference, and the install line the command printed runs as it is.
@@ -26,6 +27,21 @@
  *    them, return them from `fileOf` and send them with a form.
  * 8. **Type-check the List,** on Qwik only. The app adds it with `inkline`, then builds and
  *    type-checks with the copied files in it.
+ * 9. **Use Inkline Pro.** `@inkline-pro/<framework>` installs from the local registry with no license
+ *    key and no credentials, which that registry refuses. Its Data Table takes the Button's place, the
+ *    app builds and type-checks, and the table renders on the server and searches in the browser
+ *    (`pro.ts`).
+ * 10. **Add the Data Table with a license key.** Inkline Pro's real endpoint runs on Cloudflare's local
+ *    runtime, with a stand-in for Polar and the items `pro/components` built (`route.ts`). From the
+ *    clean app, `inkline add data-table` and shadcn's `add @inkline-pro/data-table` both fail with no
+ *    key, and change no file. With a key, `inkline` writes the item's files and its install line
+ *    runs, and shadcn's command, through the registry in `components.json`, leaves the same project.
+ *    The app builds and type-checks, the styled table renders with its look, a search leaves the
+ *    right rows and says their count, and once `@inkline-pro/<framework>` is gone the build fails and
+ *    names it.
+ * 11. **Use a key past its year,** on React only. Its year of updates ends between two uploads.
+ *    `inkline add data-table` writes the first version. With the later package installed, it writes
+ *    nothing, says when the updates ended and names the first version.
  *
  * It needs the npm registry and Playwright's Chromium. It exits with 1 when any step fails, and
  * prints what failed. Set `KEEP_APPS=1` to keep the apps, in the folder it prints.
@@ -59,11 +75,15 @@ import { chromium } from "playwright";
 import type { App } from "./apps.ts";
 import { APP_DIR, APPS, RECIPE_FILE } from "./apps.ts";
 import type { RegistryItem } from "./command.ts";
-import { addButton, describe, packCommand } from "./command.ts";
+import { addItem, describe, packCommand } from "./command.ts";
+import { copiesProblems } from "./copies.ts";
 import { formServer, uploadPages, useUploads } from "./file-upload.ts";
 import type { PackedPackage } from "./npm.ts";
-import { listen, pack, startRegistry } from "./npm.ts";
-import { run } from "./run.ts";
+import { listen, pack, packAs, startRegistry } from "./npm.ts";
+import { dataTablePage, dataTableProblems } from "./pro.ts";
+import { ITEM, KEY_VARIABLE, NAMESPACE, startRoute } from "./route.ts";
+import { run, wholeOutput } from "./run.ts";
+import type { Tree } from "./tree.ts";
 import { differences, readTree, restoreTree } from "./tree.ts";
 
 const SHADCN = "shadcn@4.24.1";
@@ -89,11 +109,16 @@ const OVERRIDDEN_RECIPE = `${RECIPE}; s.selector(".button", { borderRadius: "${O
 /** The Qwik app's two servers: of its build, and for development, as its starter's scripts run them. */
 const QWIK_PREVIEW = ["vite", "preview"];
 const QWIK_DEV = ["vite", "--mode", "ssr"];
+/** The one app that uses a key past its year of updates. */
+const ENDED_YEAR_APP = "react";
+/** The version of Inkline Pro's package that comes out after that year, newer than any real one. */
+const LATER_VERSION = "99.0.0";
 /** Where the server's HTML goes, for an app that renders in the browser. */
 const SERVER_PAGE = "server.html";
 const CONTENT_TYPES: Record<string, string> = {
 	".html": "text/html",
 	".js": "text/javascript",
+	".mjs": "text/javascript",
 	".css": "text/css",
 	".svg": "image/svg+xml",
 	".json": "application/json",
@@ -118,11 +143,18 @@ const starters = (requested.length > 0 ? requested : Object.keys(APPS)).map((fra
 const work = mkdtempSync(join(tmpdir(), "inkline-registry-check-"));
 const inkline = await packCommand(work);
 const theme = await pack("ui/theme", work);
+const shared = await pack("ui/shared", work);
 const packages: Array<PackedPackage> = [];
+/** A later release of Inkline Pro's package, which no item of the workspace names. */
+const laterPackages: Array<PackedPackage> = [];
 for (const { framework } of starters) {
-	packages.push(await pack(`ui/${framework}`, work));
+	const pro = await pack(`pro/${framework}`, work);
+	packages.push(await pack(`ui/${framework}`, work), pro);
+	if (framework === ENDED_YEAR_APP) {
+		laterPackages.push(await packAs(pro, LATER_VERSION, work));
+	}
 }
-const registry = await startRegistry([theme, ...packages]);
+const registry = await startRegistry([theme, shared, ...packages, ...laterPackages]);
 /** The version of each packed package, by its name. */
 const packedVersions = Object.fromEntries(
 	[theme, ...packages].map(({ manifest }) => [manifest.name, manifest.version]),
@@ -130,9 +162,18 @@ const packedVersions = Object.fromEntries(
 /** Stands in for the website: the items `pnpm --filter website registry` copies to its `/r/`. */
 const items = serveFiles(join(ROOT, "ui/components/dist/registry"));
 const itemsUrl = await listen(items);
+const route = await startRoute();
+/** A key made today, so it covers every version. */
+const goodKey = route.key(new Date());
 const browser = await chromium.launch();
 const failures: Array<string> = [];
 try {
+	const copies = join(work, "copies");
+	mkdirSync(copies);
+	report(
+		"two copies of @inkline/shared",
+		await copiesProblems(browser, shared, copies, serveFiles),
+	);
 	const defaultBackground = await browserDefault(browser);
 	for (const { framework, app } of starters) {
 		const problems: Array<string> = [];
@@ -141,16 +182,13 @@ try {
 		} catch (error) {
 			problems.push((error as Error).message);
 		}
-		console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${framework}`);
-		for (const problem of problems) {
-			console.log(`  - ${problem}`);
-		}
-		failures.push(...problems);
+		report(framework, problems);
 	}
 } finally {
 	await browser.close();
 	registry.server.close();
 	items.close();
+	await route.stop();
 	if (process.env.KEEP_APPS) {
 		console.log(`The apps are in ${work}`);
 	} else {
@@ -160,6 +198,15 @@ try {
 if (failures.length > 0) {
 	console.error(`\n${failures.length} problem(s) in the starter apps`);
 	process.exit(1);
+}
+
+/** Prints how one part of the check went, and keeps its problems for the end. */
+function report(name: string, problems: Array<string>): void {
+	console.log(`${problems.length === 0 ? "pass" : "FAIL"} ${name}`);
+	for (const problem of problems) {
+		console.log(`  - ${problem}`);
+	}
+	failures.push(...problems);
 }
 
 async function checkApp(
@@ -179,7 +226,7 @@ async function checkApp(
 		join(project, `node_modules/@inkline/${framework}/dist/registry/button.json`),
 	);
 	const clean = readTree(project);
-	const { stdout, problems } = await addButton(inkline, buttonItem, { root: project });
+	const { stdout, problems } = await addItem(inkline, buttonItem, { root: project });
 	const installLine = stdout.split("\n").find((line) => line.startsWith("pnpm add "));
 	if (installLine) {
 		// Through a shell, as a reader pastes it.
@@ -243,7 +290,212 @@ async function checkApp(
 		const uploadProblems = await checkFileUpload(app, project);
 		problems.push(...uploadProblems, ...(await checkList(app, project)));
 	}
+	problems.push(
+		...(await checkPro(framework, app, project)),
+		...(await checkRoute(framework, app, project, clean)),
+	);
 	return problems;
+}
+
+/** Installs Inkline Pro's package in the app the steps before left, with no key, and uses it. */
+async function checkPro(framework: string, app: App, project: string): Promise<Array<string>> {
+	const library = `@inkline-pro/${framework}`;
+	await run("pnpm", ["add", `${library}@${packedVersions[library]}`], project);
+	write(project, dataTablePage(framework, false));
+	for (const command of app.build) {
+		await run("pnpm", ["exec", ...command], project);
+	}
+	const { url, serverPage, stop } = await serve(app, project);
+	try {
+		const problems = await dataTableProblems(browser, {
+			page: url,
+			server: `${url}/${serverPage}`,
+			// Astro's components run no code in the page.
+			live: framework !== "astro",
+			styled: false,
+		});
+		if (problems.length === 0) {
+			console.log(
+				`${framework}: ${library} installed with INKLINE_PRO_KEY unset and no registry credentials, and the app built`,
+			);
+		}
+		return problems;
+	} finally {
+		stop();
+	}
+}
+
+/**
+ * Adds the Data Table from Inkline Pro's endpoint to the clean app, with no key and with one, by
+ * `inkline` and by shadcn's command, then uses it.
+ */
+async function checkRoute(
+	framework: string,
+	app: App,
+	project: string,
+	clean: Tree,
+): Promise<Array<string>> {
+	const library = `${NAMESPACE}/${framework}`;
+	const shadcnAdd = ["dlx", SHADCN, "add", `${NAMESPACE}/${ITEM}`, "--yes"];
+	const item = route.item(framework);
+	restoreTree(project, clean);
+	write(project, {
+		...dataTablePage(framework, true),
+		"components.json": route.componentsJson(framework),
+	});
+	await run("pnpm", ["install"], project);
+	const start = readTree(project);
+	const problems: Array<string> = [];
+
+	const refused = await inkline(["add", ITEM], project, route.env());
+	if (refused.status !== 1 || !refused.stderr.includes(KEY_VARIABLE)) {
+		problems.push(`with no key, \`inkline add ${ITEM}\` ${describe(refused)}`);
+	}
+	const shadcnRefused = await failure(run("pnpm", shadcnAdd, project, route.env()));
+	if (!shadcnRefused?.message.includes(KEY_VARIABLE)) {
+		problems.push(
+			`with no key, shadcn's \`add ${NAMESPACE}/${ITEM}\` ${shadcnRefused?.message ?? "didn't fail"}`,
+		);
+	}
+	problems.push(
+		...differences(start, readTree(project)).map((path) => `with no key, ${path} changed`),
+	);
+
+	const env = route.env(goodKey);
+	const added = await addItem(inkline, item, { root: project, env });
+	problems.push(...added.problems);
+	const installLine = added.stdout.split("\n").find((line) => line.startsWith("pnpm add "));
+	if (!installLine?.includes(`"${library}@`)) {
+		problems.push(`\`inkline add ${ITEM}\` printed no install line with ${library}`);
+	} else {
+		// With no key: the packages are public.
+		await run("sh", ["-c", installLine], project);
+	}
+	const ours = readTree(project);
+
+	restoreTree(project, start);
+	await run("pnpm", ["install"], project);
+	const unadded = await failure(run("pnpm", shadcnAdd, project, env));
+	if (unadded) {
+		// With what `inkline add` did with the same key.
+		return [...problems, unadded.message];
+	}
+	const count = problems.length;
+	problems.push(
+		...differences(ours, readTree(project)).map(
+			(path) =>
+				`${path} isn't the same after shadcn's \`add ${NAMESPACE}/${ITEM}\` as after \`inkline add ${ITEM}\` and ${installLine ?? "no install line"}`,
+		),
+	);
+	if (problems.length === count) {
+		console.log(
+			`${framework}: \`shadcn add ${NAMESPACE}/${ITEM}\` wrote the same ${item.files.length} files as \`inkline add ${ITEM}\``,
+		);
+	}
+
+	const unbuilt = await failure(build(app, project));
+	if (unbuilt) {
+		// With what the two commands left, which may be why.
+		return [...problems, unbuilt.message];
+	}
+	const { url, serverPage, stop } = await serve(app, project);
+	try {
+		problems.push(
+			...(await dataTableProblems(browser, {
+				page: url,
+				server: `${url}/${serverPage}`,
+				// Astro's components run no code in the page.
+				live: framework !== "astro",
+				styled: true,
+			})),
+		);
+	} finally {
+		stop();
+	}
+	await run("pnpm", ["remove", library], project);
+	// The app built a moment ago, and the package is all that changed.
+	const broken = await failure(build(app, project));
+	if (!broken) {
+		problems.push(`the app still builds without ${library}`);
+	} else if (!wholeOutput(broken).includes(library)) {
+		problems.push(`without ${library}, the build failed and didn't name it: ${broken.message}`);
+	}
+	if (problems.length === 0) {
+		console.log(
+			`${framework}: \`inkline add ${ITEM}\` wrote the item's ${item.files.length} files with ${KEY_VARIABLE} set, the app built, passed its type check and rendered it, and the build without ${library} failed and named it`,
+		);
+	}
+	if (framework === ENDED_YEAR_APP) {
+		problems.push(...(await checkEndedYear(library, project, start)));
+	}
+	return problems;
+}
+
+/**
+ * Uses a key whose year of updates ends now: after the first version of the item was uploaded, and
+ * before a later one is. `start` is the app before it has the item.
+ */
+async function checkEndedYear(
+	library: string,
+	project: string,
+	start: Tree,
+): Promise<Array<string>> {
+	const framework = library.replace(`${NAMESPACE}/`, "");
+	const first = route.item(framework);
+	const ends = new Date();
+	const made = new Date(ends);
+	made.setUTCFullYear(made.getUTCFullYear() - 1);
+	const env = route.env(route.key(made));
+	route.uploadLater(framework, LATER_VERSION);
+
+	restoreTree(project, start);
+	await run("pnpm", ["install"], project);
+	const added = await addItem(inkline, first, { root: project, env });
+	const problems = added.problems.map((problem) => `with a key past its year, ${problem}`);
+
+	restoreTree(project, start);
+	await run("pnpm", ["add", `${library}@${LATER_VERSION}`], project);
+	const before = readTree(project);
+	const refused = await inkline(["add", ITEM], project, env);
+	const updatesUntil = ends.toISOString().slice(0, "2027-12-29".length);
+	const firstVersion = `${library} ${packedVersions[library]}`;
+	if (
+		refused.status !== 1 ||
+		!refused.stderr.includes(`updates ended on ${updatesUntil}`) ||
+		!refused.stderr.includes(firstVersion)
+	) {
+		problems.push(
+			`with a key past its year and ${library} ${LATER_VERSION} installed, \`inkline add ${ITEM}\` didn't refuse with ${updatesUntil} and ${firstVersion}. It ${describe(refused)}`,
+		);
+	}
+	problems.push(
+		...differences(before, readTree(project)).map(
+			(path) => `with a key past its year, ${path} changed after the refusal`,
+		),
+	);
+	if (problems.length === 0) {
+		console.log(
+			`${framework}: a key whose updates ended on ${updatesUntil} got ${firstVersion}, and was refused ${LATER_VERSION} with that date and that version`,
+		);
+	}
+	return problems;
+}
+
+/** The app's own build, then its type check. */
+async function build(app: App, project: string): Promise<void> {
+	for (const command of app.build) {
+		await run("pnpm", ["exec", ...command], project);
+	}
+}
+
+/** What a command failed with, or nothing when it didn't fail. */
+async function failure(command: Promise<unknown>): Promise<Error | undefined> {
+	try {
+		await command;
+		return undefined;
+	} catch (error) {
+		return error as Error;
+	}
 }
 
 /** Adds the File Upload to the Qwik app the Button's steps left, and uses it in both servers. */
@@ -311,11 +563,15 @@ function pnpmFiles(overrides: Record<string, string> = {}): Record<string, strin
 		"package.json": JSON.stringify({ private: true, packageManager }),
 		"pnpm-workspace.yaml": JSON.stringify({
 			// The local registry serves what the workspace just packed.
-			minimumReleaseAgeExclude: [...workspace.minimumReleaseAgeExclude, "@inkline/*"],
+			minimumReleaseAgeExclude: [
+				...workspace.minimumReleaseAgeExclude,
+				"@inkline/*",
+				"@inkline-pro/*",
+			],
 			allowBuilds: workspace.allowBuilds,
 			overrides,
 		}),
-		".npmrc": `@inkline:registry=${registry.url}\n`,
+		".npmrc": `@inkline:registry=${registry.url}\n@inkline-pro:registry=${registry.url}\n`,
 	};
 }
 

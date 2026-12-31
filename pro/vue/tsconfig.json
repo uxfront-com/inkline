@@ -1,0 +1,3 @@
+{
+	"extends": "@inkline/shared/config/tsconfig/vue.json"
+}

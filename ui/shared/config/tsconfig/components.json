@@ -1,0 +1,21 @@
+{
+	"extends": "./base.json",
+	"compilerOptions": {
+		"jsx": "preserve",
+		"jsxImportSource": "@uxfront/unframework",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"strict": true
+	},
+	// Only the sources and what reads them: the outputs Unframework compiles from a `.uf.tsx`, like
+	// `IButton.uf.tsx.tsx`, stay outside, so React's and Solid's JSX keeps its own import source.
+	"include": [
+		"${configDir}/src/**/*.uf.tsx",
+		"${configDir}/src/**/*.ts",
+		"${configDir}/test/**/*.uf.tsx",
+		"${configDir}/test/**/*.ts",
+		"${configDir}/scripts/**/*.ts",
+		"${configDir}/*.config.ts",
+		"${configDir}/.styleframe/**/*.d.ts"
+	]
+}

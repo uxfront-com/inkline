@@ -6,19 +6,19 @@ These are the conventions the whole repository follows for code, tests, files an
 
 Each concern has one tool, set up in one place:
 
-| Concern                 | Tool                      | Configured in                                                                                                               |
-| ----------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Package manager         | pnpm 11.x                 | [`package.json`](../package.json) `packageManager` field                                                                    |
-| Node runtime            | Node 24 or later          | [`package.json`](../package.json) `engines.node`                                                                            |
-| Workspace layout        | pnpm workspaces           | [`pnpm-workspace.yaml`](../pnpm-workspace.yaml)                                                                             |
-| Task runner             | Turbo                     | root [`turbo.json`](../turbo.json)                                                                                          |
-| Build / dev / test      | Vite, Vitest, tsdown      | per-package [`vite.config.ts`](../ui/react/vite.config.ts), and [`tsdown.config.ts`](../ui/astro/tsdown.config.ts) on Astro |
-| Linter                  | OXLint (`pnpm run lint`)  | root [`oxlint.config.ts`](../oxlint.config.ts), which extends `@uxfront/oxlint-config/vue`                                  |
-| Formatter               | Oxfmt (`pnpm run format`) | root [`oxfmt.config.ts`](../oxfmt.config.ts), which spreads `@uxfront/oxfmt-config`                                         |
-| Type checker            | `pnpm run typecheck`      | root [`tsconfig.json`](../tsconfig.json) and each package's own, never a bare `tsc` from the root                           |
-| Test runner             | Vitest                    | per-package `vite.config.ts` `test` section                                                                                 |
-| Versioning / publishing | Changesets                | [`.changeset/config.json`](../.changeset/config.json), as [release-process.md](./release-process.md) explains               |
-| Component previews      | `unframework preview`     | [`ui/components/unframework.config.ts`](../ui/components/unframework.config.ts)                                             |
+| Concern                 | Tool                      | Configured in                                                                                                                                                         |
+| ----------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package manager         | pnpm 11.x                 | [`package.json`](../package.json) `packageManager` field                                                                                                              |
+| Node runtime            | Node 24 or later          | [`package.json`](../package.json) `engines.node`                                                                                                                      |
+| Workspace layout        | pnpm workspaces           | [`pnpm-workspace.yaml`](../pnpm-workspace.yaml)                                                                                                                       |
+| Task runner             | Turbo                     | root [`turbo.json`](../turbo.json)                                                                                                                                    |
+| Build / dev / test      | Vite, Vitest, tsdown      | [`ui/shared/config/`](../ui/shared/config/), which each package's `vite.config.ts` and `tsdown.config.ts` load                                                        |
+| Linter                  | OXLint (`pnpm run lint`)  | root [`oxlint.config.ts`](../oxlint.config.ts), over [`ui/shared/config/oxlint.ts`](../ui/shared/config/oxlint.ts), which extends `@uxfront/oxlint-config/vue`        |
+| Formatter               | Oxfmt (`pnpm run format`) | root [`oxfmt.config.ts`](../oxfmt.config.ts), which spreads `@uxfront/oxfmt-config`                                                                                   |
+| Type checker            | `pnpm run typecheck`      | root [`tsconfig.json`](../tsconfig.json) and each package's own, over [`ui/shared/config/tsconfig/`](../ui/shared/config/tsconfig/), never a bare `tsc` from the root |
+| Test runner             | Vitest                    | per-package `vite.config.ts` `test` section                                                                                                                           |
+| Versioning / publishing | Changesets                | [`.changeset/config.json`](../.changeset/config.json), as [release-process.md](./release-process.md) explains                                                         |
+| Component previews      | `unframework preview`     | [`ui/shared/config/unframework.ts`](../ui/shared/config/unframework.ts)                                                                                               |
 
 We don't use ESLint or Prettier. Some framework plugins, for Vue, Svelte, Angular, Astro, Solid and Qwik, ship ESLint configs as transitive dependencies, and we never run them.
 
@@ -26,7 +26,7 @@ We don't use ESLint or Prettier. Some framework plugins, for Vue, Svelte, Angula
 
 ```
 tooling/   the `inkline` command (tooling/cli), docs link check, the checks of the packages and the registry items, Angular's toolchain for Unframework's tools
-ui/        single-source components + 7 generated framework packages
+ui/        single-source components + 7 generated framework packages, their recipes and what they share
 apps/      docs website
 ```
 
@@ -65,7 +65,7 @@ The code follows five rules:
 
 - You write TypeScript everywhere, and there's no JavaScript source.
 - Oxfmt has the last word on formatting, so don't set up editor formatters that disagree with it. Run `pnpm run format` before you commit, since CI's Lint job runs `pnpm run format:check`.
-- The lint config in [`oxlint.config.ts`](../oxlint.config.ts) extends `@uxfront/oxlint-config/vue`, the config the other UXFront repositories share, and sets `typeAware: true, typeCheck: true`. Each rule it turns off has its reason in a comment above it. A lint failure fails CI.
+- The lint config in [`oxlint.config.ts`](../oxlint.config.ts) adds what names a component family or the website to [`ui/shared/config/oxlint.ts`](../ui/shared/config/oxlint.ts). That one extends `@uxfront/oxlint-config/vue`, the config the other UXFront repositories share, and sets `typeAware: true, typeCheck: true`. Each rule it turns off has its reason in a comment above it. A lint failure fails CI.
 - Keep `console.log` out of shipped code, since the linter flags it as an error.
 - Public APIs are typed explicitly at the boundary, with no inferred return types on exported functions.
 
