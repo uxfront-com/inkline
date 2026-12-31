@@ -1,6 +1,6 @@
 {
 	"name": "@inkline-pro/astro",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"license": "SEE LICENSE IN LICENSE",
 	"repository": {
 		"type": "git",
@@ -33,7 +33,7 @@
 		"tsdown": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/astro": ">=0.3.0",
+		"@inkline/astro": ">=0.4.0",
 		"astro": "^7"
 	}
 }

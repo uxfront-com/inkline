@@ -1,6 +1,6 @@
 {
 	"name": "@inkline-pro/angular",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"license": "SEE LICENSE IN LICENSE",
 	"repository": {
 		"type": "git",
@@ -53,6 +53,6 @@
 	"peerDependencies": {
 		"@angular/common": "^22",
 		"@angular/core": "^22",
-		"@inkline/angular": ">=0.3.0"
+		"@inkline/angular": ">=0.4.0"
 	}
 }

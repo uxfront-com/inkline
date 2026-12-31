@@ -1,6 +1,6 @@
 {
 	"name": "@inkline/shared",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "What Inkline's packages share in a page: one live region and one stack of open dialogs.",
 	"license": "MIT",
 	"repository": {

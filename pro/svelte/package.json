@@ -1,6 +1,6 @@
 {
 	"name": "@inkline-pro/svelte",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"license": "SEE LICENSE IN LICENSE",
 	"repository": {
 		"type": "git",
@@ -42,7 +42,7 @@
 		"vite": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/svelte": ">=0.3.0",
+		"@inkline/svelte": ">=0.4.0",
 		"svelte": ">=5"
 	}
 }
