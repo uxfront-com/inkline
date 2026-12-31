@@ -136,3 +136,4 @@ If Inkline saves you time in your daily work, you can support Alex on
 ## Copyright
 
 Copyright © 2026 [UXFront](https://uxfront.com). Inkline is released under the [MIT License](./LICENSE).
+The [`pro/`](./pro) folder has [a license of its own](./pro/LICENSE), which covers Inkline Pro.

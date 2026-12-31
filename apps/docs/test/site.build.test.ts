@@ -691,6 +691,10 @@ describe("markdown twins", () => {
 				.replaceAll(/<\/?(?!framework>)[^>]+>/g, "\n");
 			for (const [, args] of text.matchAll(/npx shadcn@4 add (.+)/g)) {
 				for (const url of args!.trim().split(/\s+/)) {
+					// Inkline Pro's items come from its own endpoint, for a license key, and not from the site.
+					if (url.startsWith("@")) {
+						continue;
+					}
 					shown.add(url);
 					const items = url.includes("<framework>")
 						? FRAMEWORKS.map((framework) => url.replace("<framework>", framework))
@@ -710,6 +714,23 @@ describe("markdown twins", () => {
 			expect([...shown]).toContain(`${SITE_URL}/r/${framework}/button.json`);
 		}
 		expect(broken).toEqual([]);
+	});
+
+	// The badge comes from the folder's `.navigation.yml`, through the docs theme.
+	it("shows the Pro badge on the Data Table in the sidebar, and on no other entry", () => {
+		for (const framework of FRAMEWORKS) {
+			const badged = [
+				...read(`docs/${framework}/pro.html`).matchAll(
+					/<(?:a|button)\b[^>]*>(?:(?!<\/(?:a|button)>)[\s\S])*docs-sidebar-badge\b[\s\S]*?<\/(?:a|button)>/g,
+				),
+			].map(([entry]) =>
+				entry
+					.replaceAll(/<[^>]+>/g, " ")
+					.replaceAll(/\s+/g, " ")
+					.trim(),
+			);
+			expect(new Set(badged), framework).toEqual(new Set(["Data Table Pro"]));
+		}
 	});
 
 	it("sends no reader into node_modules for an Inkline package", () => {
