@@ -2,7 +2,7 @@
 
 The paid components, built on the free ones in `ui/`. Their behavior ships on npm, for anyone to install, and a license key opens their look, through the registry. [ADR-015](../docs/adrs/015-pro-is-built-on-the-free-families.md) says why.
 
-**This folder has a license of its own,** [`LICENSE`](./LICENSE), and the root one doesn't cover it. That text is a placeholder for now, so we take no pull requests here from outside the team yet, and nothing in the folder is published.
+**This folder has a license of its own,** [`LICENSE`](./LICENSE), and the root one doesn't cover it. The owner approves every change to that text, and each package here has a copy of it, which `@inkline/license-check` compares. We take no pull requests here from outside the team, since we can't sell someone else's code without an agreement.
 
 ## Layout
 

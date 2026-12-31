@@ -183,6 +183,8 @@ describe("licenseProblems", () => {
 
 	it.each([[false], [undefined]])("reports private: %s with the placeholder", (isPrivate) => {
 		writeProPackage({ private: isPrivate });
+		write("pro/LICENSE", "Inkline Pro License: placeholder\n");
+		write("pro/react/LICENSE", "Inkline Pro License: placeholder\n");
 		expect(licenseProblems(root)).toEqual([expect.stringContaining('needs "private": true')]);
 	});
 

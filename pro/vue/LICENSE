@@ -1,11 +1,131 @@
-Inkline Pro License: placeholder
+# Inkline Pro License
 
-Copyright (c) 2026 UXFront. All rights reserved.
+Copyright (c) 2026 Grozav Alex-Ioan PFA
 
-The license of Inkline Pro isn't published yet. This text covers everything in
-this folder, and every package and file made from it, until it is.
+This is the license between you and Grozav Alex-Ioan PFA ("we" and "us"). "You" are the person who uses Inkline Pro, or the company that person uses it for. A company includes its group: any company it owns more than half of, any that owns more than half of it, and the others that one owns more than half of. You accept this license when you buy or use Inkline Pro.
 
-The source is here for you to read. Nobody may use, copy, change, share or sell
-it until the license is published.
+## What this covers
 
-The rest of this repository is under its own LICENSE, at the repository's root.
+This license covers Inkline Pro, which we call "Pro" from here on:
+
+- everything in the `pro/` folder of the Inkline repository
+- the npm packages whose names start with `@inkline-pro/`
+- the files you copy into a project with a license key
+
+The rest of Inkline is free under the MIT License. That includes any free Inkline code that comes along with the files you copy.
+
+You can read Pro's source on GitHub, and fork the repository there, as GitHub's terms allow. That alone gives you no right to use Pro.
+
+## Who needs a license
+
+You need a license for each developer who works on the front-end code of a project that uses Pro. Front-end code is the code behind what people see and use in the browser. A developer counts even when they never touch Pro themselves, or only reach it through components your team built on top of it. An employee, a contractor and a freelancer all count.
+
+Count the developers who work on that code on the same day, and buy enough licenses for your busiest day. So licenses belong to you, and they move between your developers as people join, leave or change teams.
+
+A developer who has an AI tool write that code counts, and the tool doesn't. People who only design, use or test the app don't count, and neither do back-end developers who run it to check their own work. A build server doesn't count either.
+
+### License keys and checks
+
+A license key lets you copy the files that need one. Having a key isn't a license by itself: you also need enough licenses, and you need to follow these terms.
+
+To check that licenses are in order and to make Pro better, a version of Pro may do two things while you develop:
+
+- **Check your license key,** and show a warning when something doesn't match.
+- **Send us data about how Pro is used,** like how many machines develop with it. It tells you what it sends before it first does, and you can turn that off at any time.
+
+Pro sends us nothing from an app in production.
+
+## The trial
+
+You can try Pro for free for 30 days, starting on the day you first use it, to see whether it fits what you need. You don't need a key for the packages. A trial key also lets you copy the files that need one, and the terms are the same with or without it.
+
+The trial is for use outside production. Production is any app or site that people use for real, and an internal tool counts too. Building, testing and showing a demo aren't production.
+
+After the 30 days, buy a license or take Pro out of your project. You can still use Pro without a license for a small test outside production, like reproducing a bug for a report or measuring how fast it is.
+
+## Using it in production
+
+With enough licenses, you can use Pro in any number of apps and sites, for yourself or for clients. What you can pass on depends on whether it's a built app or Pro's source code.
+
+### Shipping a built app
+
+A built app is what your build makes of your project, for people to use. It has the parts of Pro it needs to run. You can publish it, sell it or give it to anyone, and the people who use it need no license.
+
+### Sharing Pro's source code
+
+Pro's source code is every file of Pro that a developer could build with: the files you copied, the packages and what's in the `pro/` folder, changed or not. You can share it in only two ways:
+
+- **With your own team.** It can be in your private repositories, and in a component library or a design system that only your company uses.
+- **With a client you build an app for.** You can hand over that app's source, with Pro's files in it. Tell the client that this license covers those files. The client can build and run the app without a license, and they need licenses of their own once their developers work on its front-end code.
+
+## A year of updates
+
+A license covers every version of Pro that's out on the day you buy it, and every version we release in the year after.
+
+It doesn't cover a version we release later, even though npm lets you install it. To use a later version, you need a license that covers it.
+
+### Support
+
+Your license includes support for Pro during that year. Open an issue in Inkline's repository on GitHub, and say that you have a license. We look at those issues before the ones from people without one. Issues are public, so never put your license key in one.
+
+We don't promise how fast we answer, and a fix comes in a new version. Support covers Pro as we release it. It doesn't cover the changes you make to it, or the trial.
+
+## What you keep
+
+You can use every version your license covers with no end date, in development and in production. The end of your year of updates doesn't change that, and we can't change this license for those versions later.
+
+## Files you copy and change
+
+You can change any part of Pro for your own apps and your clients' apps. Pro's code stays under this license after you change it. The code you write around it is yours.
+
+You can keep back-up copies.
+
+## What you may not do
+
+You may not sell, share or publish Pro's source code, changed or not, in any other way than the two above. So you may not put it in:
+
+- a public repository, other than a fork of Inkline's own on GitHub
+- a UI kit, a template or a theme that you give or sell to others
+- a component library that people outside your company can use
+
+You also may not use Pro, even in a built app, to make a product that competes with Pro or does much the same job. That includes a UI kit, a component library, a development toolkit, a design tool, a site builder, and any other tool made mainly for developers or designers to build interfaces with. A library or a tool that only your company uses is fine, and so is an app that uses Pro for its own screens.
+
+A public repository can still list an `@inkline-pro/` package as a dependency, since that puts none of Pro's source code in it.
+
+You may not share a license key with anyone outside your company, other than the people who work on your project for you.
+
+## How it ends
+
+If you break this license, we can send you a written notice that says what's wrong. You then have 30 days to fix it. If you don't, your license ends. When the problem is too few licenses, buying the missing ones fixes it.
+
+A license also ends when you get your money back for it.
+
+When your license ends, stop using Pro, take it out of your apps and delete your copies. An app you handed to a client before then can keep running.
+
+## Warranty
+
+For 12 months from the day you buy a license, we promise that Pro works, in all that matters, the way its documentation says. If it doesn't, tell us in writing within those 12 months.
+
+We then make a reasonable effort to fix it in a reasonable time. If we can't, or the fix would cost more than is reasonable, we can end your license and give you back all you paid for it. As far as the law allows, that's everything we owe you under this promise.
+
+We also promise that we never knowingly put malware in Pro.
+
+The 12-month promise doesn't cover the trial, the changes you make, or anything we mark as unstable or experimental, like an alpha or a beta version.
+
+Beyond these promises, and as far as the law allows, Pro comes as is. We don't promise that it has no errors, or that it fits what you need it for.
+
+## Limits on liability
+
+As far as the law allows, everything we owe you because of Pro or this license, for any reason, is at most what you paid for Pro in the 12 months before the claim.
+
+This limit doesn't cover harm we cause on purpose or through gross negligence, or harm to someone's life or health.
+
+## Your rights as a consumer
+
+If you buy Pro as a consumer, the law gives you rights that a license can't take away. Nothing here limits them, and that includes the sections on warranty, liability and which law applies.
+
+## Which law applies
+
+Grozav Alex-Ioan PFA, in Romania, grants you this license. The law of Romania applies to it.
+
+If a court finds that a part of this license doesn't hold, the rest still does.
