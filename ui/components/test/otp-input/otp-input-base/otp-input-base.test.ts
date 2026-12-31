@@ -29,7 +29,8 @@ describeTargets("otp-input/otp-input-base", () => {
 		const input = control.element() as HTMLInputElement;
 		select(input, 0);
 		insert(input, "12-3");
-		await expect.element(view.getByRole("status")).toHaveTextContent("123");
+		// `insert` isn't a step of the view, so nothing has waited for the page to follow it.
+		await expect.element(view.getByRole("status"), { timeout: 5000 }).toHaveTextContent("123");
 		await view.user.keyboard("4");
 		await expect.element(view.getByRole("status")).toHaveTextContent("1234");
 		await expect.poll(() => view.emitted("complete")).toEqual([["1234"]]);
