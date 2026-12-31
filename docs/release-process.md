@@ -4,12 +4,12 @@ A release is how your change reaches the people who install Inkline from npm. In
 
 ## What gets published
 
-The packages in `ui/*` are published to npm under the `@inkline/` scope, and the command in [`tooling/cli`](../tooling/cli/AGENTS.md) as `inkline`. Two kinds of packages aren't published:
+The packages in `ui/*` are published to npm under the `@inkline/` scope, Inkline Pro's framework packages in [`pro/`](../pro/AGENTS.md) under `@inkline-pro/`, and the command in [`tooling/cli`](../tooling/cli/AGENTS.md) as `inkline`. Two kinds of packages aren't published:
 
 - Packages with `"private": true` in their `package.json`, like `@inkline/components`. The `apps/*` packages are private, and so is every `tooling/*` package but `tooling/cli`.
-- Packages listed in `ignore` in [`.changeset/config.json`](../.changeset/config.json), which today are `website`, `@inkline/components` and Inkline Pro's, `@inkline-pro/*`.
+- Packages listed in `ignore` in [`.changeset/config.json`](../.changeset/config.json), which today are `website`, `@inkline/components`, `@inkline-pro/components` and `@inkline-pro/endpoint`.
 
-Inkline Pro's framework packages in [`pro/`](../pro/AGENTS.md) are private and ignored until its license and its first release are ready. To publish them, take `"private": true` out of each one and `@inkline-pro/*` off the list, but keep `@inkline-pro/components` on it. From then on, a changeset releases them as it does the free ones.
+A changeset releases Inkline Pro's packages as it does the free ones, under the license in [`pro/LICENSE`](../pro/LICENSE). Upload a release's items to the endpoint before you merge its versions PR, as [the endpoint's README](../pro/endpoint/README.md#upload-a-release) says, so a package never comes out before its look.
 
 Changesets versions private packages too, and never tags them in Git (`privatePackages` in the same file), as Changesets 2 did. Access is `public`, set in [`.changeset/config.json`](../.changeset/config.json) as well.
 
@@ -69,7 +69,7 @@ Keep the workflow's file name, since the trusted publisher names it, and after a
 
 ### Adding a new published package
 
-npm lets you add a trusted publisher only to a package that already exists. Before a new package's first release, a maintainer with publish rights on the `@inkline` scope claims the name once from their machine, then adds the trusted publisher:
+npm lets you add a trusted publisher only to a package that already exists. Before a new package's first release, a maintainer with publish rights on its scope claims the name once from their machine, then adds the trusted publisher:
 
 ```bash
 npm publish <placeholder-dir>   # a package.json at 0.0.0 with a README, public access
@@ -80,6 +80,8 @@ npm trust list @inkline/<name>  # check it
 Keep in mind that npm expires a new trusted publisher that hasn't published within two days. So add it when the release is ready to merge, not weeks before. The first changeset then takes the package past `0.0.0`, and CI publishes it from there.
 
 `@inkline/shared` still needs both steps. Every framework package depends on it, so do them before the first release that includes it. Without them, the framework packages would publish with a dependency nobody can install.
+
+The seven `@inkline-pro/<framework>` packages need them too, before their first release. In the commands, put `@inkline-pro/<framework>` in place of `@inkline/<name>`.
 
 ### The version of `@inkline/shared`
 
