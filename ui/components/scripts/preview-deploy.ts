@@ -1,7 +1,7 @@
 /**
  * Deploys the eight preview sites `preview:build` writes, each to the Worker its `wrangler.json`
- * names: the seven frameworks' first, then the full preview, `inkline-preview`. The `inkline-preview`
- * Workers Build runs it as its deploy command, so one build updates every preview.
+ * names: the seven frameworks' first, then the full preview, `inkline-preview`. CI's Deploy
+ * Previews job runs it on `main`, so one build updates every preview.
  *
  * `preview:build` composes the full preview by path, from copies of the seven, which is what a pull
  * request and CI keep. Once the seven are live, this composes it again by URL, so

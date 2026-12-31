@@ -51,7 +51,7 @@ Last, the build copies the Angular registry items from `ui/components/dist/regis
 
 ## Preview
 
-[`wrangler.json`](./wrangler.json) is the `inkline-preview-angular` Worker, which the `inkline-preview` Workers Build deploys with the other previews. It serves the Angular preview that `pnpm --filter @inkline/components preview:build:angular` writes to `ui/components/preview-angular/`: every example and component on the angular target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
+[`wrangler.json`](./wrangler.json) is the `inkline-preview-angular` Worker, which CI deploys from `main` with the other previews. It serves the Angular preview that `pnpm --filter @inkline/components preview:build:angular` writes to `ui/components/preview-angular/`: every example and component on the angular target only. [`ui/components/AGENTS.md`](../components/AGENTS.md) lists all eight preview Workers.
 
 ## Notable target behaviour
 

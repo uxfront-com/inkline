@@ -151,7 +151,7 @@ export default defineNuxtConfig({
 	},
 
 	nitro: {
-		// Cloudflare Workers Builds sets WORKERS_CI, and Nitro reads it to pick its
+		// CI's build for Cloudflare sets WORKERS_CI, and Nitro reads it to pick its
 		// `cloudflare-module` server preset, even under `nuxt generate`. That preset
 		// writes .wrangler/deploy/config.json, which Wrangler prefers over this app's
 		// wrangler.json. `cloudflare_pages_static` writes a static site to dist/ instead,

@@ -37,6 +37,7 @@
 		"ajv-formats": "catalog:",
 		"typescript": "catalog:ts6",
 		"vitest": "catalog:",
+		"wrangler": "catalog:",
 		"yaml": "catalog:"
 	}
 }

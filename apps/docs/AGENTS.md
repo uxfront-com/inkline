@@ -372,7 +372,7 @@ Turn the performance and accessibility categories back to `error` once the site 
 
 ## Deploy
 
-Two hosts build the same static site: Vercel and Cloudflare Workers Builds.
+Two hosts serve the same static site: Vercel, which builds it, and Cloudflare Workers, which CI builds it for and deploys it to.
 
 On Vercel, it's fully static. `vercel.json` sets `NITRO_PRESET=vercel_static`, which writes the Build Output API bundle to `.vercel/output`: `static/` only, no `functions/`. Copy `.env.example` to `.env` for local work. Every `NUXT_PUBLIC_*` value is baked into the HTML at build time, so changing one on Vercel takes a rebuild, not a restart.
 
@@ -380,12 +380,14 @@ Docus's server features have nothing to run on here, so they're off: `mcp.enable
 
 The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `nitro.vercel.config.routes` in [`nuxt.config.ts`](./nuxt.config.ts), not in `vercel.json`, whose `routes` and `redirects` Vercel ignores once `.vercel/output/config.json` exists. On Vercel builds, Docus now writes the same negotiation as rewrites to `/llms.txt` and `/raw/<path>.md` ahead of those two rules. Any other server-only behavior needs the same treatment or it does nothing; ADR-007 records this as a standing cost.
 
-On Cloudflare, set the `inkline` Worker's build command to `pnpm run generate`. [`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). Workers Builds sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
+On Cloudflare, two jobs in [`ci.yml`](../../.github/workflows/ci.yml) deploy the `inkline` Worker on each push to `main` that changes more than guides, and when you run CI by hand on `main`. `Build Website for Cloudflare` runs `pnpm run build` with `WORKERS_CI=1`, and `Deploy Website` runs `wrangler deploy` on the `dist/` it wrote, unless a newer push already has. The build reads the repository variable `NUXT_PUBLIC_AMPLITUDE_API_KEY`, and stops without it, since the site would lose its analytics. The deploy reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the `cloudflare` environment, which only `main` can use. A pull request gets no deploy: Build Website keeps its site as the `website-build` artifact, for any static server.
+
+[`wrangler.json`](./wrangler.json) serves `dist/` as static assets, with `404.html` for any path that has no file (`not_found_handling`). The build sets `WORKERS_CI`, which Nitro reads to pick its `cloudflare-module` server preset, even under `nuxt generate`. That preset writes `.wrangler/deploy/config.json`, which Wrangler prefers over `wrangler.json`, so `nuxt.config.ts` sets `nitro.preset` to `cloudflare_pages_static` when `WORKERS_CI` is set:
 
 - It writes `dist/` with a `_headers` file built from `routeRules`, so the security headers and the `/_nuxt/**` cache carry over.
 - A `nitro:init` hook drops the `/* /404.html 404` line it writes to `_redirects`, since Workers rejects 404 as a redirect status and fails the deploy.
 - The same hook adds a block to `_headers` that sends `X-Robots-Tag: noindex` on `next.inkline.io` only (`NEXT_HOST_HEADERS` in `server/lib/headers.ts`), so that host stays out of search. It names the host, so it never applies to `inkline.io`.
-- Keep `NITRO_PRESET` off the `inkline` Worker. `nuxt generate` passes it as an override that wins over `nitro.preset`, and Vercel relies on exactly that.
+- Keep `NITRO_PRESET` off the build for Cloudflare. `nuxt generate` passes it as an override that wins over `nitro.preset`, and Vercel relies on exactly that.
 - The pin applies only under `WORKERS_CI`, so the local and CI `generate` keep writing `.output/public`, which `test:build` reads.
 
 The URLs of the site that was on `inkline.io` before this one redirect with a 301, from the map in [`app/data/old-site.ts`](./app/data/old-site.ts). To add one, add its line to `OLD_PAGES`, with no trailing slash: `oldSiteRules()` makes a rule for both forms, since Cloudflare matches a rule's exact path. A path the map doesn't list goes to its section's page in `OLD_SECTIONS`. The old legal pages, in `OLD_PAGES_WITHOUT_REDIRECT`, answer 404 until they have a page to go to. Cloudflare takes 2,000 exact rules and 100 pattern rules, which `test/old-site.test.ts` counts. To check a deployed site, from this folder:

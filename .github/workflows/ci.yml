@@ -7,8 +7,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A newer push to a pull request cancels its run. Each push to `main` has a group of its own, so none
+# is dropped before it deploys: GitHub keeps only the newest waiting run of a group. The deploy jobs
+# keep the pushes to `main` in order themselves.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -26,10 +29,10 @@ jobs:
   #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
   #   Tests skip with `build`.
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
-  #   Type Check, Component Tests, Visual and Build Preview gate on it, and Build Website, API Report,
-  #   Package Checks, Registry Checks and Command on Windows gate on it as well as on `build`. Lint and
-  #   Unit Tests still run on a guide-only change, since oxfmt formats guides and agents-check checks
-  #   their links.
+  #   Type Check, Component Tests, Visual, Build Preview and Build Website for Cloudflare gate on it,
+  #   and so do the two deploy jobs, through their builds. Build Website, API Report, Package Checks,
+  #   Registry Checks and Command on Windows gate on it as well as on `build`. Lint and Unit Tests
+  #   still run on a guide-only change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
   # a status function, a job skips whenever any job above it failed, so the jobs after `build` check
@@ -491,18 +494,18 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Builds the eight preview sites as the `inkline-preview` Workers Build does: each target once, then
-  # the full preview combined by path from the seven. In production, the deploy composes the full one
-  # again by URL, once the seven are live. Then this job dry-runs their deploys, which need no
-  # Cloudflare credentials, and checks that the full preview can read and drive each framework's site.
-  # So a change that breaks any of them can't merge.
+  # Builds the eight preview sites, each target once, then the full preview combined by path from the
+  # seven. In production, Deploy Previews composes the full one again by URL, once the seven are live.
+  # Then this job dry-runs their deploys, which need no Cloudflare credentials, and checks that the
+  # full preview can read and drive each framework's site. So a change that breaks any of them can't
+  # merge.
   build-preview:
     name: Build Preview
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 20
-    # The dry run downloads Wrangler, so this job's token only reads.
+    # The dry run runs Wrangler, so this job's token only reads.
     permissions:
       contents: read
     steps:
@@ -534,6 +537,154 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      # What Deploy Previews deploys, with the `preview` artifact.
+      - name: Upload each framework's preview
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: framework-previews
+          path: ui/components/preview-*/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  # Builds the website the way the `inkline` Worker serves it: `nuxt build` with `WORKERS_CI`, which
+  # writes `dist/` with its `_headers` and `_redirects` (apps/docs/nuxt.config.ts). Build Website's
+  # `generate` writes another site, for the checks and Vercel. The Amplitude key is public, since the
+  # build writes it into every page, and without it the site would lose its analytics.
+  build-website-cloudflare:
+    name: Build Website for Cloudflare
+    runs-on: ubuntu-latest
+    needs: changes
+    if: >-
+      ${{ !cancelled() && needs.changes.outputs.code != 'false'
+      && github.repository == 'uxfront-com/inkline' && github.ref == 'refs/heads/main' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Build the website
+        run: |
+          : "${NUXT_PUBLIC_AMPLITUDE_API_KEY:?Set it under Settings, Secrets and variables, Actions, Variables}"
+          pnpm --filter website run build
+        env:
+          WORKERS_CI: 1
+          NUXT_PUBLIC_AMPLITUDE_API_KEY: ${{ vars.NUXT_PUBLIC_AMPLITUDE_API_KEY }}
+
+      - name: Upload the website
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: website-cloudflare
+          path: apps/docs/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  # The two deploy jobs put what this run built on Cloudflare, for each push to `main` and each run
+  # started by hand on it. They wait for their build and not for the tests. Only they can read the
+  # Cloudflare token, through the `cloudflare` environment, which allows `main` alone, and only the
+  # Deploy step gets it.
+  #
+  # Runs on `main` overlap, so each job has a queue that runs one deploy at a time and drops none.
+  # Before it deploys, it looks for a newer run that already has, and then leaves the site alone
+  # (ui/components/scripts/newer-deploy.ts). A failed deploy turns the run red and doesn't stop the
+  # other one.
+  deploy-previews:
+    name: Deploy Previews
+    runs-on: ubuntu-latest
+    needs: build-preview
+    if: >-
+      ${{ !cancelled() && needs.build-preview.result == 'success'
+      && github.repository == 'uxfront-com/inkline' && github.ref == 'refs/heads/main' }}
+    timeout-minutes: 20
+    environment: cloudflare
+    concurrency:
+      group: deploy-previews
+      queue: max
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Download the full preview
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: preview
+          path: ui/components/preview
+
+      - name: Download each framework's preview
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: framework-previews
+          path: ui/components
+
+      - name: Look for a newer deploy
+        id: order
+        run: node ui/components/scripts/newer-deploy.ts "Deploy Previews" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Deploy
+        if: ${{ steps.order.outputs.newer == 'false' }}
+        run: pnpm --filter @inkline/components run preview:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-website:
+    name: Deploy Website
+    runs-on: ubuntu-latest
+    needs: build-website-cloudflare
+    if: ${{ !cancelled() && needs.build-website-cloudflare.result == 'success' }}
+    timeout-minutes: 20
+    environment: cloudflare
+    concurrency:
+      group: deploy-website
+      queue: max
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup
+        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
+
+      - name: Download the website
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: website-cloudflare
+          path: apps/docs/dist
+
+      - name: Look for a newer deploy
+        id: order
+        run: node ui/components/scripts/newer-deploy.ts "Deploy Website" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Deploy
+        if: ${{ steps.order.outputs.newer == 'false' }}
+        run: pnpm --filter website exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+  # The deploy jobs aren't here: they skip on a pull request, and on `main` a failed one turns the run
+  # red by itself.
   ci-success:
     name: CI Success
     runs-on: ubuntu-latest
