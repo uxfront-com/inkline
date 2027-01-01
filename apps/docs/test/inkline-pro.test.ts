@@ -17,6 +17,8 @@ const DOCS = "apps/docs/content/docs";
 const FRAMEWORKS = LANDING_FRAMEWORKS.map(({ value }) => value);
 /** Where the endpoint is for a buyer. The check runs it on the machine instead. */
 const ENDPOINT = "https://pro.inkline.io";
+/** Where people subscribe and start the trial. */
+const CHECKOUT = "https://buy.polar.sh/polar_cl_E6IrAUv3jkAnYH8s2hrVPOuPDhF8WyyjSDlvM002Xcs";
 
 const load = (pattern: string) =>
 	globSync(`${DOCS}/${pattern}`, { cwd: root })
@@ -36,14 +38,13 @@ const license = page("05.pro/02.license.md");
 // The check's own route, with a stand-in for the endpoint it starts, so `componentsJson()` writes the
 // buyers' address and nothing runs.
 vi.doMock(`${root}pro/endpoint/scripts/local.ts`, () => ({
-	BENEFIT: "",
 	startEndpoint: () =>
 		Promise.resolve({
 			url: ENDPOINT,
 			upload: () => ({ status: 0, output: "" }),
 			stop: () => Promise.resolve(),
 		}),
-	startPolar: () => Promise.resolve({ url: "", keys: new Map(), stop: () => Promise.resolve() }),
+	startPolar: () => Promise.resolve({ url: "", stop: () => Promise.resolve() }),
 }));
 const { ITEM, KEY_VARIABLE, NAMESPACE, startRoute } =
 	await import("../../../tooling/registry-check/src/route.ts");
@@ -95,6 +96,16 @@ describe("the commands in the Pro pages", () => {
 		},
 	);
 
+	it("install a covered version again, with its look, in every framework", () => {
+		const shown = code(installation, "bash").filter((block) => block.includes("--save-exact"));
+		expect(shown).toEqual(
+			FRAMEWORKS.map(
+				(framework) =>
+					`npm install --save-exact ${NAMESPACE}/${framework}@<version>\nnpx inkline add ${ITEM}\n`,
+			),
+		);
+	});
+
 	it("name the key's variable as the commands read it", () => {
 		const named = pro.flatMap(({ text }) => text.match(/\b[A-Z]+(?:_[A-Z]+)*_KEY\b/g) ?? []);
 		expect(new Set(named)).toEqual(new Set([KEY_VARIABLE]));
@@ -142,6 +153,16 @@ describe("what the Pro pages say", () => {
 		["the warranty", /12 months/, /within 12 months of the day you bought it/],
 		["the year of updates", /year/, /every version we release in the year after/],
 		[
+			"what each paid year adds",
+			/yearly subscription\. Each year you pay for adds every version we release in that year\./,
+			/Each year you pay for adds every version we release in that year\./,
+		],
+		[
+			"what stays after a cancellation",
+			/If you cancel, or a payment fails, you keep every version your license covered up to the end of the last year you paid for/,
+			/If you cancel, or a payment fails, you keep every version your license covered up to the end of the last year you paid for/,
+		],
+		[
 			"who needs one",
 			/each developer/i,
 			/a license for each developer who works on the front-end code/,
@@ -151,13 +172,21 @@ describe("what the Pro pages say", () => {
 		expect(flat(license)).toMatch(onPage);
 	});
 
-	it("keeps the places for the two missing addresses on the overview alone", () => {
-		const holders = all.filter(({ text }) => /<!-- The address where people/.test(text));
-		expect(holders.map(({ path }) => path)).toEqual(["05.pro/00.index.md"]);
+	it("links the place to subscribe once, on the overview alone", () => {
+		const links = all.flatMap(({ path, text }) =>
+			(text.match(/https?:\/\/buy\.polar\.sh[^)\s]*/g) ?? []).map((url) => ({ path, url })),
+		);
+		expect(links).toEqual([{ path: "05.pro/00.index.md", url: CHECKOUT }]);
 	});
 
 	it("states no price", () => {
-		const priced = pro.filter(({ text }) => /[€£]\s?\d|\d\s?(?:EUR|USD)\b/.test(text));
+		const priced = pro.filter(({ path, text }) =>
+			// The Data Table's example rows hold amounts in dollars.
+			(path.startsWith("05.pro/")
+				? /[€£$]\s?\d|\d\s?(?:EUR|USD)\b/
+				: /[€£]\s?\d|\d\s?(?:EUR|USD)\b/
+			).test(text),
+		);
 		expect(priced.map(({ path }) => path)).toEqual([]);
 	});
 });

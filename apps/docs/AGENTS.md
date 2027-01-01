@@ -91,24 +91,24 @@ Four rules hold on every page under `content/docs/`, whatever its type:
 
 Each page's type comes from the first row whose path matches it. The structure check reads this table, and the docs structure gives each type's outline:
 
-| Path                                                                | Page type         | Note                                                                          |
-| ------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------- |
-| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                                |
-| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                               |
-| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}`         |
-| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                               |
-| `apps/docs/content/docs/01.getting-started/05.component-pieces.md`  | Concept           | What holds for every component's three pieces                                 |
-| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component, Theming and Updating                                    |
-| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)             |
-| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model             |
-| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                               |
-| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                                 |
-| `apps/docs/content/docs/05.pro/00.index.md`                         | Index             | Holds the two addresses, as the note on [Pro pages](#inkline-pros-pages) says |
-| `apps/docs/content/docs/05.pro/01.installation.md`                  | Installation      |                                                                               |
-| `apps/docs/content/docs/05.pro/02.license.md`                       | Concept           | The license in plain words. The file decides                                  |
-| `README.md`                                                         | README            |                                                                               |
-| `ui/theme/README.md`                                                | README            |                                                                               |
-| `pro/endpoint/README.md`                                            | README            |                                                                               |
+| Path                                                                | Page type         | Note                                                                              |
+| ------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------- |
+| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                                    |
+| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                                   |
+| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}`             |
+| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                                   |
+| `apps/docs/content/docs/01.getting-started/05.component-pieces.md`  | Concept           | What holds for every component's three pieces                                     |
+| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component, Theming and Updating                                        |
+| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)                 |
+| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model                 |
+| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                                   |
+| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                                     |
+| `apps/docs/content/docs/05.pro/00.index.md`                         | Index             | Holds the link to subscribe, as the note on [Pro pages](#inkline-pros-pages) says |
+| `apps/docs/content/docs/05.pro/01.installation.md`                  | Installation      |                                                                                   |
+| `apps/docs/content/docs/05.pro/02.license.md`                       | Concept           | The license in plain words. The file decides                                      |
+| `README.md`                                                         | README            |                                                                                   |
+| `ui/theme/README.md`                                                | README            |                                                                                   |
+| `pro/endpoint/README.md`                                            | README            |                                                                                   |
 
 The structure check also reads this table, for the names only Inkline's headings capitalize:
 
@@ -273,7 +273,8 @@ Keep the frontmatter `description` to 134 characters or fewer. The layer adds a 
 What Pro is, how it installs and its license are in `05.pro/`. A Pro component's pages sit in `03.components/` with the free ones, and `badge: Pro` in the folder's `.navigation.yml` marks it in the sidebar and in the header's menu, which phones get. [`inkline-pro.test.ts`](./test/inkline-pro.test.ts) holds all of them to what `pnpm run test:registry` runs, to the endpoint's code and to [`pro/LICENSE`](../../pro/LICENSE).
 
 - **The license text decides.** The License page says it in plain words, and promises nothing the file doesn't. State no price.
-- **Where to buy, and where to get a trial key,** are addresses that live under "Get a license" in `00.index.md`, and nowhere else. Every other page links there. An HTML comment marks the place of each one that doesn't exist yet.
+- **The link to subscribe** is Polar's checkout, which also starts the trial. It lives under "Get a license" in `00.index.md`, once, and nowhere else. Every other page links there, and the test holds it.
+- **What a key gets, in the trial, while the subscription runs and after it ends,** is the endpoint's to decide ([ADR-016](../../docs/adrs/016-a-key-follows-its-subscription.md)). Change the pages with it.
 - **A Pro component has no recipe page and no `::component-pieces`.** Its recipe is only in the copied file, so the overview says so in prose.
 - **Its add commands are written by hand,** in a `::code-group`, since `::add-component` writes shadcn's with an address on this site. The test holds them.
 - **It has no live example.** The preview holds the free components, so its pages show pictures from `public/pro/`, each at a desktop's size and at a phone's, at two pixels to one. Take them again when the look changes: build `pnpm --filter @inkline-pro/components exec unframework preview build --target react`, then shoot each example at 768px and at 390px wide.
