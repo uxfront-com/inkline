@@ -1,11 +1,12 @@
 /**
- * A key source that keeps another one's `valid` answers for a while. So a buyer with a recent answer
- * doesn't notice a short outage of the source, and a revoked key keeps working until its answer runs
- * out. A refusal is never kept, so a new key works at once.
+ * A key source that keeps another one's answers for a good key for a while. So a buyer with a recent
+ * answer doesn't notice a short outage of the source, and a revoked key keeps working until its answer
+ * runs out. A refusal is never kept, so a new key works at once. Neither is an answer for a key whose
+ * updates ended, so someone who pays late gets the new versions at the next try.
  */
 import type { KeySource, ValidKey } from "./keys.ts";
 
-/** How long a `valid` answer is kept, which is also how long a revoked key can keep working. */
+/** How long a good key's answer is kept, which is also how long a revoked key can keep working. */
 export const KEPT_HOURS = 1;
 const HOUR = 60 * 60 * 1000;
 
@@ -37,7 +38,7 @@ export function cachedKeys(source: KeySource, cache: KeyCache, now: () => number
 				return kept.answer;
 			}
 			const answer = await source.check(key);
-			if (answer.state === "valid") {
+			if (answer.state === "valid" && answer.updatesUntil === null) {
 				const asked = now();
 				const until = Math.min(asked + KEPT_HOURS * HOUR, answer.expiresAt ?? Infinity);
 				if (until > asked) {

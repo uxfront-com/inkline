@@ -1,13 +1,16 @@
-/** A key that's good, with the dates that decide what it gets. Each is in milliseconds since 1970. */
+/** A key that gets something, with the dates that decide what. Each is in milliseconds since 1970. */
 export interface ValidKey {
 	state: "valid";
-	/** When the key was made, which starts its year of updates. */
-	createdAt: number;
-	/** When it stops working, for a trial key. A paid key has no such date. */
+	/** When its updates ended, or `null` while its subscription runs and it gets every version. */
+	updatesUntil: number | null;
+	/** When it stops working, for a key with an end date. A subscription's key has no such date. */
 	expiresAt: number | null;
 }
 
-/** A source can't tell a mistyped key from a revoked or an expired one, so all three are `invalid`. */
+/**
+ * `invalid` covers a mistyped and an expired key, and a revoked one with no paid year, since a source
+ * can't always tell them apart.
+ */
 export type KeyAnswer = ValidKey | { state: "invalid" };
 
 /** Where license keys come from. A second source is one more file that implements this. */

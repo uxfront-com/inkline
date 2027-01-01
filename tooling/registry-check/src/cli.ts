@@ -39,7 +39,7 @@
  *    The app builds and type-checks, the styled table renders with its look, a search leaves the
  *    right rows and says their count, and once `@inkline-pro/<framework>` is gone the build fails and
  *    names it.
- * 11. **Use a key past its year,** on React only. Its year of updates ends between two uploads.
+ * 11. **Use a key whose subscription ended,** on React only. Its paid year ends between two uploads.
  *    `inkline add data-table` writes the first version. With the later package installed, it writes
  *    nothing, says when the updates ended and names the first version.
  *
@@ -109,9 +109,9 @@ const OVERRIDDEN_RECIPE = `${RECIPE}; s.selector(".button", { borderRadius: "${O
 /** The Qwik app's two servers: of its build, and for development, as its starter's scripts run them. */
 const QWIK_PREVIEW = ["vite", "preview"];
 const QWIK_DEV = ["vite", "--mode", "ssr"];
-/** The one app that uses a key past its year of updates. */
-const ENDED_YEAR_APP = "react";
-/** The version of Inkline Pro's package that comes out after that year, newer than any real one. */
+/** The one app that uses a key whose subscription ended. */
+const ENDED_KEY_APP = "react";
+/** The version of Inkline Pro's package that comes out after its paid year, newer than any real one. */
 const LATER_VERSION = "99.0.0";
 /** Where the server's HTML goes, for an app that renders in the browser. */
 const SERVER_PAGE = "server.html";
@@ -150,7 +150,7 @@ const laterPackages: Array<PackedPackage> = [];
 for (const { framework } of starters) {
 	const pro = await pack(`pro/${framework}`, work);
 	packages.push(await pack(`ui/${framework}`, work), pro);
-	if (framework === ENDED_YEAR_APP) {
+	if (framework === ENDED_KEY_APP) {
 		laterPackages.push(await packAs(pro, LATER_VERSION, work));
 	}
 }
@@ -163,8 +163,8 @@ const packedVersions = Object.fromEntries(
 const items = serveFiles(join(ROOT, "ui/components/dist/registry"));
 const itemsUrl = await listen(items);
 const route = await startRoute();
-/** A key made today, so it covers every version. */
-const goodKey = route.key(new Date());
+/** A key whose subscription runs, so it covers every version. */
+const goodKey = route.key();
 const browser = await chromium.launch();
 const failures: Array<string> = [];
 try {
@@ -425,17 +425,17 @@ async function checkRoute(
 			`${framework}: \`inkline add ${ITEM}\` wrote the item's ${item.files.length} files with ${KEY_VARIABLE} set, the app built, passed its type check and rendered it, and the build without ${library} failed and named it`,
 		);
 	}
-	if (framework === ENDED_YEAR_APP) {
-		problems.push(...(await checkEndedYear(library, project, start)));
+	if (framework === ENDED_KEY_APP) {
+		problems.push(...(await checkEndedKey(library, project, start)));
 	}
 	return problems;
 }
 
 /**
- * Uses a key whose year of updates ends now: after the first version of the item was uploaded, and
+ * Uses a key whose subscription ended, and whose paid year ends now: after the first version of the item was uploaded, and
  * before a later one is. `start` is the app before it has the item.
  */
-async function checkEndedYear(
+async function checkEndedKey(
 	library: string,
 	project: string,
 	start: Tree,
@@ -443,15 +443,17 @@ async function checkEndedYear(
 	const framework = library.replace(`${NAMESPACE}/`, "");
 	const first = route.item(framework);
 	const ends = new Date();
-	const made = new Date(ends);
-	made.setUTCFullYear(made.getUTCFullYear() - 1);
-	const env = route.env(route.key(made));
+	const paid = new Date(ends);
+	paid.setUTCFullYear(paid.getUTCFullYear() - 1);
+	const env = route.env(await route.endedKey(paid));
 	route.uploadLater(framework, LATER_VERSION);
 
 	restoreTree(project, start);
 	await run("pnpm", ["install"], project);
 	const added = await addItem(inkline, first, { root: project, env });
-	const problems = added.problems.map((problem) => `with a key past its year, ${problem}`);
+	const problems = added.problems.map(
+		(problem) => `with a key whose subscription ended, ${problem}`,
+	);
 
 	restoreTree(project, start);
 	await run("pnpm", ["add", `${library}@${LATER_VERSION}`], project);
@@ -465,12 +467,12 @@ async function checkEndedYear(
 		!refused.stderr.includes(firstVersion)
 	) {
 		problems.push(
-			`with a key past its year and ${library} ${LATER_VERSION} installed, \`inkline add ${ITEM}\` didn't refuse with ${updatesUntil} and ${firstVersion}. It ${describe(refused)}`,
+			`with a key whose subscription ended and ${library} ${LATER_VERSION} installed, \`inkline add ${ITEM}\` didn't refuse with ${updatesUntil} and ${firstVersion}. It ${describe(refused)}`,
 		);
 	}
 	problems.push(
 		...differences(before, readTree(project)).map(
-			(path) => `with a key past its year, ${path} changed after the refusal`,
+			(path) => `with a key whose subscription ended, ${path} changed after the refusal`,
 		),
 	);
 	if (problems.length === 0) {

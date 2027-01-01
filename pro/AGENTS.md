@@ -8,7 +8,7 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 
 - [`components/`](./components/) (`@inkline-pro/components`, private) has the sources, laid out as in [`ui/components`](../ui/components/AGENTS.md), whose rules hold here too. Its build runs the scripts of `ui/components` on this folder.
 - `<framework>/` (`@inkline-pro/<framework>`) is one package per framework, built as its `ui/<framework>` is, with the same settings from [`ui/shared/config/`](../ui/shared/AGENTS.md). Each exports `.` and `./package.json` only.
-- [`endpoint/`](./endpoint/README.md) (`@inkline-pro/endpoint`, private) is the Worker at `pro.inkline.io`. It serves the items that `components/` builds to a license key, and asks Polar whether the key is good. Its README has the routes, each answer and the steps to deploy and to upload a release.
+- [`endpoint/`](./endpoint/README.md) (`@inkline-pro/endpoint`, private) is the Worker at `pro.inkline.io`. It serves the items that `components/` builds to a license key, and asks Polar whether the key is good, or what it paid for. Its README has the routes, each answer and the steps to deploy and to upload a release.
 
 `dist/`, `dist-registry/`, `.registry/` and `.styleframe/` are generated, so never edit them.
 
@@ -43,13 +43,15 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 
 ## The endpoint
 
-Its logic takes what it reads as arguments, so each file has tests with no Worker in them. [`src/releases.ts`](./endpoint/src/releases.ts) picks the version a key gets, [`src/polar-keys.ts`](./endpoint/src/polar-keys.ts) asks Polar, [`src/cached-keys.ts`](./endpoint/src/cached-keys.ts) keeps a good answer for one hour, and [`src/routes.ts`](./endpoint/src/routes.ts) has the route and every refusal.
+Its logic takes what it reads as arguments, so each file has tests with no Worker in them. [`src/releases.ts`](./endpoint/src/releases.ts) picks the version a key gets, [`src/polar-keys.ts`](./endpoint/src/polar-keys.ts) asks Polar and decides which orders pay for a year, [`src/known-keys.ts`](./endpoint/src/known-keys.ts) remembers the id of each good key in the bucket, [`src/cached-keys.ts`](./endpoint/src/cached-keys.ts) keeps a good key's answer for one hour, and [`src/routes.ts`](./endpoint/src/routes.ts) has the route and every refusal.
 
 - **Never deploy it, and never upload to the live bucket.** Both are the maintainer's, with the steps in its README.
 - **No test calls Polar, and no real id goes in the repository.** [`scripts/local.ts`](./endpoint/scripts/local.ts) starts the Worker on Cloudflare's local runtime with a stand-in for Polar. `pnpm run test:registry` starts the same one, uploads the built items to it and adds the Data Table to each starter app with a key.
-- **Never log the key or the address,** and keep only the key's SHA-256. A test looks for every key it sent in the log, the cache and the bucket.
+- **A key follows its subscription.** While it runs, the key gets every version. After that, it gets the versions of its paid years. [ADR-016](../docs/adrs/016-a-key-follows-its-subscription.md) says why.
+- **Send Polar no `Polar-Version` header.** Polar answers 404 for a version it has removed, which reads as a bad key.
+- **Never log the key or the address,** and keep only the key's SHA-256 and its id at Polar. A test looks for every key it sent in the log, the cache and the bucket.
 - **A refusal's fields are a contract with `inkline`.** A 403 carries `updatesUntil`, like `2027-12-29`, and `newest`. A 409 carries `newest`. [`tooling/cli/src/pro.ts`](../tooling/cli/src/pro.ts) reads them by those names, and takes nothing else from the body.
-- **An uploaded version never changes.** A key keeps the versions of its year for good, so `release:upload` stops on a file that differs.
+- **An uploaded version never changes.** A key keeps the versions of its paid years for good, so `release:upload` stops on a file that differs.
 
 ## Commands
 

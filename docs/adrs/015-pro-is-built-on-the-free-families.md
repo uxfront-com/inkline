@@ -2,7 +2,7 @@
 
 Date: 2026-12-29 · Status: Accepted
 Deciders: Project owner
-Supersedes: none · Superseded by: none
+Supersedes: none · Superseded by: [ADR-016](./016-a-key-follows-its-subscription.md) **in part**: in Decision 5, which answers are kept and for what, and in Decision 7, how the year is counted, only
 
 ## Context
 

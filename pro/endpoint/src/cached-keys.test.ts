@@ -11,7 +11,7 @@ import type { KeyAnswer, KeySource } from "./keys.ts";
 const KEY = "INKPRO-0000-TEST-KEY";
 const MINUTE = 60 * 1000;
 const START = Date.parse("2026-06-01T12:00:00Z");
-const VALID: KeyAnswer = { state: "valid", createdAt: START - MINUTE, expiresAt: null };
+const VALID: KeyAnswer = { state: "valid", updatesUntil: null, expiresAt: null };
 
 /** A key source, a cache and a clock, each of which a test can change. */
 function setup(first: KeyAnswer = VALID) {
@@ -66,6 +66,16 @@ describe("cachedKeys", () => {
 	it("asks about a refusal again at once, so a new key works at once", async () => {
 		const { state, kept, keys } = setup({ state: "invalid" });
 		expect(await keys.check(KEY)).toEqual({ state: "invalid" });
+		expect(kept.size).toBe(0);
+		state.answer = VALID;
+		expect(await keys.check(KEY)).toEqual(VALID);
+		expect(state.asked).toBe(2);
+	});
+
+	it("keeps nothing for a key whose updates ended, so a late payment counts at once", async () => {
+		const ended: KeyAnswer = { ...VALID, updatesUntil: START - MINUTE };
+		const { state, kept, keys } = setup(ended);
+		expect(await keys.check(KEY)).toEqual(ended);
 		expect(kept.size).toBe(0);
 		state.answer = VALID;
 		expect(await keys.check(KEY)).toEqual(VALID);

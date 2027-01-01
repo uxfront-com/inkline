@@ -17,9 +17,16 @@ import { parseArgs } from "node:util";
 import type { Store, Upload } from "./upload.ts";
 import { upload } from "./upload.ts";
 import type { Place } from "./wrangler.ts";
-import { Failure, main, PLACE_OPTIONS, placeOf, tryWrangler, wrangler } from "./wrangler.ts";
+import {
+	BUCKET,
+	Failure,
+	main,
+	PLACE_OPTIONS,
+	placeOf,
+	tryWrangler,
+	wrangler,
+} from "./wrangler.ts";
 
-const BUCKET = "inkline-pro";
 /** The folder of Inkline Pro, which holds the built items and each framework's package. */
 const PRO = resolve(import.meta.dirname, "../..");
 /** What wrangler prints for a path that has no file. Any other error stops the upload. */
