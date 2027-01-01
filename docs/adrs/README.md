@@ -23,6 +23,7 @@ pays for the same lesson twice.
 | [013](./013-api-reports-are-checked-once.md)                          | The API reports are checked once, by a script                           | 2026-11-19 | Accepted   | components, ci, tests     |
 | [014](./014-the-look-is-copied-into-the-project.md)                   | The behavior ships on npm, and the look is copied into the project      | 2026-12-12 | Accepted   | packages, components, cli |
 | [015](./015-pro-is-built-on-the-free-families.md)                     | Every family is free, and Pro is what we build on them                  | 2026-12-29 | Accepted   | packages, components, cli |
+| [016](./016-a-key-follows-its-subscription.md)                        | A Pro key follows its subscription, and keeps what was paid for         | 2027-01-01 | Accepted   | packages, cli             |
 
 ADR-006 was superseded **in part** by ADR-008, for its Decision 1 mechanism claim and its Option D
 uniqueness claim only, and then in whole by ADR-012, with every other compiler record.
@@ -32,6 +33,10 @@ describes stay, and a script checks them once per CI run instead of a test in ea
 supersedes it in part too, for the `.` and `./headless` entries in its Decision 1 only: each package
 exports the base components from its root entry, and the prebuilt styled components from `./styled`,
 with the stylesheet still at `./css`.
+
+ADR-015 was superseded **in part** by ADR-016, for what the endpoint asks Polar and keeps in its
+Decision 5 and for how the year is counted in its Decision 7 only. Polar still issues the keys, and a
+key still keeps the versions it covered.
 
 If you arrived here from a link to `008-emitted-output-is-typechecked-in-the-unit-suite.md`: that
 draft was never merged, its number was subsequently taken by ADR-008 above, and the decision it

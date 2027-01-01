@@ -1,12 +1,13 @@
 import type { KeyCache, KeptAnswer } from "./cached-keys.ts";
 import { cachedKeys } from "./cached-keys.ts";
+import type { Bucket } from "./known-keys.ts";
+import { knownKeys } from "./known-keys.ts";
 import type { PolarSettings } from "./polar-keys.ts";
 import { polarKeys } from "./polar-keys.ts";
-import type { Files } from "./routes.ts";
-import { answer } from "./routes.ts";
+import { answer, logFailure } from "./routes.ts";
 
 interface Env extends PolarSettings {
-	FILES: Files;
+	FILES: Bucket;
 }
 
 /** The part of the Workers cache this uses. It holds answers one data center at a time. */
@@ -32,6 +33,10 @@ const keptKeys: KeyCache = {
 };
 
 export default {
-	fetch: (request: Request, env: Env) =>
-		answer(request, env.FILES, cachedKeys(polarKeys(env), keptKeys, Date.now)),
+	fetch(request: Request, env: Env) {
+		const keys = polarKeys(env, knownKeys(env.FILES), (error) => {
+			logFailure("Can't remember a key:", error);
+		});
+		return answer(request, env.FILES, cachedKeys(keys, keptKeys, Date.now));
+	},
 };

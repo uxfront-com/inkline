@@ -8,17 +8,18 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Endpoint, Polar, PolarKey } from "../scripts/local.ts";
 import {
 	BENEFIT,
-	RENEWAL_BENEFIT,
+	SECOND_BENEFIT,
 	startEndpoint,
 	startPolar,
 	temporaryFolder,
 	writeFiles,
 } from "../scripts/local.ts";
+import { BUCKET, tryWrangler } from "../scripts/wrangler.ts";
+import { hashKey } from "./cached-keys.ts";
 
 const ITEM = "/r/react/data-table.json";
 /** What only an item holds, which no refusal may repeat. */
 const CONTENT = "PAID-LOOK";
-const YEAR_AGO = -1;
 const LOG_WAIT = 100;
 const LOG_WAITS = 50;
 
@@ -60,20 +61,15 @@ function key(name: string, known?: Partial<PolarKey>): string {
 	const value = `INKPRO-${name.toUpperCase()}-${used.length}`;
 	used.push(value);
 	if (known) {
-		polar.keys.set(value, {
-			benefit_id: BENEFIT,
-			created_at: new Date().toISOString(),
-			expires_at: null,
-			...known,
-		});
+		polar.grant(value, known);
 	}
 	return value;
 }
 
-function yearsFrom(from: Date, years: number): string {
-	const date = new Date(from);
-	date.setUTCFullYear(date.getUTCFullYear() + years);
-	return date.toISOString();
+function yearBefore(date: Date): Date {
+	const before = new Date(date);
+	before.setUTCFullYear(before.getUTCFullYear() - 1);
+	return before;
 }
 
 async function ask(path: string, sent?: string) {
@@ -85,6 +81,15 @@ async function ask(path: string, sent?: string) {
 	const response = await fetch(endpoint.url + path, { headers });
 	const text = await response.text();
 	return { status: response.status, text, body: JSON.parse(text) as Body };
+}
+
+/** The id the local bucket holds for a key, when there's one. */
+async function rememberedId(sent: string): Promise<string | undefined> {
+	const path = `${BUCKET}/keys/${await hashKey(sent)}.json`;
+	const { status, output } = tryWrangler(
+		["r2", "object", "get", path, "--pipe", "--local"].concat("--persist-to", endpoint.state),
+	);
+	return status === 0 ? (JSON.parse(output) as { id: string }).id : undefined;
 }
 
 /** Every file under a folder, as one text. */
@@ -107,8 +112,8 @@ afterAll(async () => {
 });
 
 describe("the endpoint", () => {
-	it("serves an item to a valid key, and to a renewal's", async () => {
-		for (const benefit of [BENEFIT, RENEWAL_BENEFIT]) {
+	it("serves an item to a valid key, of either benefit", async () => {
+		for (const benefit of [BENEFIT, SECOND_BENEFIT]) {
 			const { status, body } = await ask(ITEM, key("valid", { benefit_id: benefit }));
 			expect(status).toBe(200);
 			expect(body).toEqual({ name: "data-table", files: [`${CONTENT} 1.0.0`] });
@@ -116,8 +121,7 @@ describe("the endpoint", () => {
 	});
 
 	it("refuses a missing, an unknown, a revoked and an expired key, with none of the item", async () => {
-		const revoked = key("revoked", {});
-		polar.keys.delete(revoked);
+		const revoked = key("revoked", { status: "revoked" });
 		const expired = key("expired", { expires_at: new Date(Date.now() - 1000).toISOString() });
 		const other = key("other", { benefit_id: "00000000-0000-4000-8000-00000000ffff" });
 		const cases = [
@@ -147,25 +151,30 @@ describe("the endpoint", () => {
 		polar.keys.delete(good);
 		expect((await ask(ITEM, good)).status).toBe(200);
 		// The same key, refused first, works as soon as Polar knows it.
-		polar.keys.set(refused, {
-			benefit_id: BENEFIT,
-			created_at: new Date().toISOString(),
-			expires_at: null,
-		});
+		polar.grant(refused);
 		expect((await ask(ITEM, refused)).status).toBe(200);
 	});
 
-	it("keeps a key past its year on the version of its year, and leaves that version as it was", async () => {
+	it("keeps an ended subscription's key on the versions of its paid year, until it's paid again", async () => {
 		// Its year ends now, after 1.0.0 was uploaded and before 2.0.0 is.
 		const ends = new Date();
 		const updatesUntil = ends.toISOString().slice(0, "2027-12-29".length);
-		const past = key("past", { created_at: yearsFrom(ends, YEAR_AGO) });
+		const past = key("past");
+		const atPolar = polar.end(past, yearBefore(ends));
+		// Used while it was good, its answer would be kept for an hour. So only its id is in the bucket.
+		await endpoint.remember(past, atPolar.id);
+		const unused = key("unused");
+		polar.end(unused, yearBefore(ends));
 		await wait(10);
 		upload("2.0.0");
-		const current = key("current", {});
+		const old = { created_at: yearBefore(yearBefore(ends)).toISOString() };
+		const renewed = key("renewed", old);
 
-		expect((await ask(ITEM, current)).body.files).toEqual([`${CONTENT} 2.0.0`]);
-		expect((await ask(`${ITEM}?version=1.0.0`, current)).body.files).toEqual([`${CONTENT} 1.0.0`]);
+		expect((await ask(ITEM, renewed)).body.files).toEqual([`${CONTENT} 2.0.0`]);
+		for (const version of ["1.0.0", "2.0.0"]) {
+			const { body } = await ask(`${ITEM}?version=${version}`, renewed);
+			expect(body.files).toEqual([`${CONTENT} ${version}`]);
+		}
 		expect((await ask(ITEM, past)).body.files).toEqual([`${CONTENT} 1.0.0`]);
 		expect((await ask(`${ITEM}?version=1.0.0`, past)).body.files).toEqual([`${CONTENT} 1.0.0`]);
 
@@ -173,6 +182,19 @@ describe("the endpoint", () => {
 		expect(later.status).toBe(403);
 		expect(later.body).toMatchObject({ error: "Inkline Pro", updatesUntil, newest: "1.0.0" });
 		expect(later.text).not.toContain(CONTENT);
+		expect((await ask(ITEM, unused)).status).toBe(401);
+
+		polar.grant(past, { ...atPolar, status: "granted" });
+		expect((await ask(ITEM, past)).body.files).toEqual([`${CONTENT} 2.0.0`]);
+	});
+
+	it("remembers the id of a key that's good, under its hash, and of no other", async () => {
+		const good = key("remembered", {});
+		const refused = key("forgotten");
+		await ask(ITEM, good);
+		await ask(ITEM, refused);
+		expect(await rememberedId(good)).toBe(polar.keys.get(good)?.id);
+		expect(await rememberedId(refused)).toBeUndefined();
 	});
 
 	it("answers 409 for a version that was never uploaded, and 404 for a name no version has", async () => {

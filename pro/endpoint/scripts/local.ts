@@ -3,12 +3,16 @@
  * stand-in for Polar. The tests use it as Alex and a command do: through `release:upload` and HTTP.
  */
 import { spawn, spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
+import { knownKeys } from "../src/known-keys.ts";
+import { BUCKET, wrangler } from "./wrangler.ts";
 
 const ENDPOINT = resolve(import.meta.dirname, "..");
 const WRANGLER = join(ENDPOINT, "node_modules/wrangler/bin/wrangler.js");
@@ -19,8 +23,8 @@ const TOKEN = "polar_oat_stand_in";
 const ORGANIZATION = "00000000-0000-4000-8000-000000000001";
 /** The benefit whose keys open Inkline Pro at the stand-in. */
 export const BENEFIT = "00000000-0000-4000-8000-000000000002";
-/** A renewal's benefit, which opens it too. */
-export const RENEWAL_BENEFIT = "00000000-0000-4000-8000-000000000003";
+/** A second benefit, which opens it too. */
+export const SECOND_BENEFIT = "00000000-0000-4000-8000-000000000003";
 
 export interface Result {
 	status: number | null;
@@ -28,26 +32,54 @@ export interface Result {
 	output: string;
 }
 
-/** What the stand-in knows of a key that's good. */
+/** The product that sells Inkline Pro at the stand-in. */
+const PRODUCT = "00000000-0000-4000-8000-000000000004";
+
+/** What the stand-in knows of a key. */
 export interface PolarKey {
+	id: string;
+	customer_id: string;
 	benefit_id: string;
+	status: "granted" | "revoked" | "disabled";
 	created_at: string;
 	expires_at: string | null;
 }
 
-/** Polar's answer: a key that's good, or an error. */
+/** A subscription, as each of its orders shows it today. */
+interface PolarSubscription {
+	status: "trialing" | "active" | "past_due" | "canceled" | "trial_ended";
+	trial_end: string | null;
+}
+
+interface PolarOrder {
+	customer_id: string;
+	product_id: string;
+	status: "pending" | "paid" | "refunded" | "partially_refunded";
+	billing_reason: "subscription_create" | "subscription_cycle" | "subscription_update";
+	created_at: string;
+	subscription: PolarSubscription;
+}
+
+/** Polar's answer: a key, a page of orders, or an error. */
 type PolarAnswer =
-	| (PolarKey & { key: string; status: "granted" })
+	| (PolarKey & { key: string })
+	| { items: Array<PolarOrder>; pagination: { total_count: number; max_page: number } }
 	| { error: string; detail: string };
 
 export interface Polar {
 	url: string;
-	/** The keys that are good. Polar answers 404 for any other, and for one past its end date. */
+	/** The keys it has. Only one that's granted and not past its end date is good. */
 	keys: Map<string, PolarKey>;
+	/** Every customer's orders, in any order. */
+	orders: Array<PolarOrder>;
 	/** A status to answer every request with, for an outage. */
 	fails: number | undefined;
-	/** Each key it was asked about, in order. */
+	/** Each key it was asked to validate, in order. */
 	asked: Array<string>;
+	/** Makes a good key, for a customer of its own. */
+	grant(key: string, changes?: Partial<PolarKey>): PolarKey;
+	/** Makes a key whose subscription was paid for once, at a time, and is canceled by now. */
+	end(key: string, paidAt: Date): PolarKey;
 	stop(): Promise<void>;
 }
 
@@ -57,6 +89,8 @@ export interface Endpoint {
 	state: string;
 	/** Uploads the items of a folder laid out as `pro/` is. */
 	upload(from: string): Result;
+	/** Puts a key's id in the local bucket, as if the endpoint had seen the key while it was good. */
+	remember(key: string, id: string): Promise<void>;
 	/** All the endpoint logged so far, in its console and in wrangler's log file. */
 	log(): string;
 	stop(): Promise<void>;
@@ -82,26 +116,97 @@ async function bodyOf(request: IncomingMessage): Promise<string> {
 	return body;
 }
 
-/** A stand-in for Polar's `POST /v1/license-keys/validate`, with answers in Polar's shape. */
+const VALIDATE = "/v1/license-keys/validate";
+const KEY_BY_ID = /^\/v1\/license-keys\/([^/]+)$/;
+const ORDERS = "/v1/orders/";
+const NOT_FOUND: [number, PolarAnswer] = [404, { error: "ResourceNotFound", detail: "Not found" }];
+
+/** The page of a customer's orders that a query asks for, filtered and sorted as Polar does. */
+function pageOf(orders: Array<PolarOrder>, query: URLSearchParams): PolarAnswer {
+	const products = query.getAll("product_id");
+	const limit = Number(query.get("limit") ?? 10);
+	const start = (Number(query.get("page") ?? 1) - 1) * limit;
+	const oldestFirst = query.get("sorting") === "created_at";
+	const found = orders
+		.filter(({ customer_id }) => customer_id === query.get("customer_id"))
+		.filter(({ product_id }) => products.length === 0 || products.includes(product_id))
+		.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+	return {
+		items: (oldestFirst ? found.reverse() : found).slice(start, start + limit),
+		pagination: { total_count: found.length, max_page: Math.ceil(found.length / limit) },
+	};
+}
+
+/** A stand-in for the three operations of Polar the endpoint uses, with answers in Polar's shape. */
 export async function startPolar(): Promise<Polar> {
-	const polar: Omit<Polar, "url" | "stop"> = { keys: new Map(), fails: undefined, asked: [] };
+	const grant: Polar["grant"] = (key, changes) => {
+		const known: PolarKey = {
+			id: randomUUID(),
+			customer_id: randomUUID(),
+			benefit_id: BENEFIT,
+			status: "granted",
+			created_at: new Date().toISOString(),
+			expires_at: null,
+			...changes,
+		};
+		polar.keys.set(key, known);
+		return known;
+	};
+	const polar: Omit<Polar, "url" | "stop"> = {
+		keys: new Map(),
+		orders: [],
+		fails: undefined,
+		asked: [],
+		grant,
+		end(key, paidAt) {
+			const created_at = paidAt.toISOString();
+			const known = grant(key, { status: "revoked", created_at });
+			polar.orders.push({
+				customer_id: known.customer_id,
+				product_id: PRODUCT,
+				status: "paid",
+				billing_reason: "subscription_create",
+				created_at,
+				subscription: { status: "canceled", trial_end: null },
+			});
+			return known;
+		},
+	};
 	const answerTo = (request: IncomingMessage, body: string): [number, PolarAnswer] => {
-		if (request.method !== "POST" || request.url !== "/v1/license-keys/validate") {
+		const { pathname, searchParams } = new URL(request.url ?? "/", "http://127.0.0.1");
+		const [, id] = KEY_BY_ID.exec(pathname) ?? [];
+		const operation = `${request.method} ${id === undefined || pathname === VALIDATE ? pathname : "key"}`;
+		if (![`POST ${VALIDATE}`, "GET key", `GET ${ORDERS}`].includes(operation)) {
 			return [405, { error: "MethodNotAllowed", detail: "No such operation" }];
 		}
 		if (request.headers.authorization !== `Bearer ${TOKEN}`) {
 			return [401, { error: "Unauthorized", detail: "No such token" }];
 		}
-		const asked = JSON.parse(body) as { key: string; organization_id: string };
-		polar.asked.push(asked.key);
+		const asked =
+			pathname === VALIDATE
+				? (JSON.parse(body) as { key: string; organization_id: string })
+				: undefined;
+		if (asked) {
+			polar.asked.push(asked.key);
+		}
 		if (polar.fails !== undefined) {
 			return [polar.fails, { error: "Unavailable", detail: "Try again" }];
 		}
-		const known = asked.organization_id === ORGANIZATION ? polar.keys.get(asked.key) : undefined;
-		if (!known || (known.expires_at !== null && Date.parse(known.expires_at) <= Date.now())) {
-			return [404, { error: "ResourceNotFound", detail: "Not found" }];
+		if (pathname === ORDERS) {
+			return [200, pageOf(polar.orders, searchParams)];
 		}
-		return [200, { ...known, key: asked.key, status: "granted" }];
+		if (!asked) {
+			const [key, known] = [...polar.keys].find(([, { id: known }]) => known === id) ?? [];
+			return key !== undefined && known ? [200, { ...known, key }] : NOT_FOUND;
+		}
+		const known = asked.organization_id === ORGANIZATION ? polar.keys.get(asked.key) : undefined;
+		if (
+			known?.status !== "granted" ||
+			(known.expires_at !== null && Date.parse(known.expires_at) <= Date.now())
+		) {
+			return NOT_FOUND;
+		}
+		return [200, { ...known, key: asked.key }];
 	};
 	const server = createServer((request, response) => {
 		void bodyOf(request).then((body) => {
@@ -141,7 +246,8 @@ export async function startEndpoint(polarUrl: string): Promise<Endpoint> {
 		POLAR_TOKEN: TOKEN,
 		POLAR_URL: polarUrl,
 		POLAR_ORGANIZATION_ID: ORGANIZATION,
-		POLAR_BENEFIT_IDS: `${BENEFIT},${RENEWAL_BENEFIT}`,
+		POLAR_BENEFIT_IDS: `${BENEFIT},${SECOND_BENEFIT}`,
+		POLAR_PRODUCT_IDS: PRODUCT,
 	};
 	const dev = [
 		"dev",
@@ -182,6 +288,24 @@ export async function startEndpoint(polarUrl: string): Promise<Endpoint> {
 			});
 			return { status, output: stdout + stderr };
 		},
+		remember: (key, id) =>
+			knownKeys({
+				get: () => Promise.reject(new Error("nothing reads the bucket this way")),
+				async put(path, content) {
+					const file = join(work, "remembered.json");
+					writeFileSync(file, content);
+					wrangler([
+						"r2",
+						"object",
+						"put",
+						`${BUCKET}/${path}`,
+						"--file",
+						file,
+						"--local",
+						...place,
+					]);
+				},
+			}).remember(key, id),
 		log: () =>
 			globSync(join(work, "logs/**/*.log")).reduce(
 				(all, file) => all + readFileSync(file, "utf8"),

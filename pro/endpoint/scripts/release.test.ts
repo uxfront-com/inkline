@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import type { Release } from "../src/releases.ts";
 import type { Endpoint, Polar } from "./local.ts";
-import { BENEFIT, startEndpoint, startPolar, temporaryFolder, writeFiles } from "./local.ts";
+import { startEndpoint, startPolar, temporaryFolder, writeFiles } from "./local.ts";
 
 const KEY = "INKPRO-RELEASE-TEST";
 const ENDPOINT = join(import.meta.dirname, "..");
@@ -61,11 +61,7 @@ const listOf = (framework: string) =>
 
 beforeAll(async () => {
 	polar = await startPolar();
-	polar.keys.set(KEY, {
-		benefit_id: BENEFIT,
-		created_at: new Date().toISOString(),
-		expires_at: null,
-	});
+	polar.grant(KEY);
 	endpoint = await startEndpoint(polar.url);
 });
 

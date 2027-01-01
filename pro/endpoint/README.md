@@ -19,6 +19,7 @@ POLAR_URL="https://sandbox-api.polar.sh"
 POLAR_TOKEN="<an organization token of the sandbox>"
 POLAR_ORGANIZATION_ID="<the sandbox organization's id>"
 POLAR_BENEFIT_IDS="<the id of the license key benefit>"
+POLAR_PRODUCT_IDS="<the id of the product that sells it>"
 ```
 
 Then start it, with a local bucket. It runs until you stop it:
@@ -50,41 +51,55 @@ The version is the one of `@inkline-pro/<framework>`. `inkline add` asks for the
 
 A refusal is JSON with `error` and `message`. It says what's wrong and what to do next, and it carries nothing of the item:
 
-| Status | When                                                               | It also carries          |
-| ------ | ------------------------------------------------------------------ | ------------------------ |
-| 401    | There's no key, or Polar doesn't know it as a good one             |                          |
-| 403    | The key is good, and its year of updates ended before that version | `updatesUntil`, `newest` |
-| 404    | No version has an item of this name, with or without a key         |                          |
-| 405    | The request isn't a `GET` or a `HEAD`                              |                          |
-| 409    | The item exists, and not for the version you asked for             | `newest`                 |
-| 503    | Polar or the bucket can't be reached                               |                          |
+| Status | When                                                        | It also carries          |
+| ------ | ----------------------------------------------------------- | ------------------------ |
+| 401    | There's no key, or it isn't good and has no paid year left  |                          |
+| 403    | The key's last paid year ended before that version came out | `updatesUntil`, `newest` |
+| 404    | No version has an item of this name, with or without a key  |                          |
+| 405    | The request isn't a `GET` or a `HEAD`                       |                          |
+| 409    | The item exists, and not for the version you asked for      | `newest`                 |
+| 503    | Polar or the bucket can't be reached                        |                          |
 
-- **A 401 for a key can't say why.** Polar gives one answer for a mistyped, a revoked and an expired key, so the message names all three.
+- **A 401 for a key doesn't say why.** Polar gives one answer for a mistyped, a revoked and an expired key, so the message names all three.
 - **`updatesUntil` is a date, like `2027-12-29`,** and `newest` is the newest version the key covers that has the item. `inkline` writes its own message from them.
-- **A 403 has no `newest` when the item came out after the key's year.** The key covers no version of that item, so the message says to renew the license.
+- **A 403 has no `newest` when the item came out after the key's last paid year.** The key covers no version of that item, so the message says to renew the license.
 - **A 409 means the version was never uploaded,** or it's older than the item. `newest` is then the newest version the key covers that has the item.
-- **A 503 never calls a key wrong.** When Polar doesn't answer in 5 seconds, or answers with anything but a 200 or a 404, the message says that keys can't be checked right now.
+- **A 503 never calls a key wrong.** When Polar's answers about a key take longer than 5 seconds together, or one is anything but a 200 or a 404, the message says that keys can't be checked right now.
 
 ## Keys
 
-Polar issues the keys, and the endpoint keeps none. It calls `POST /v1/license-keys/validate` for a key, and takes the key only when its benefit is one of `POLAR_BENEFIT_IDS`, so a key for another UXFront product opens nothing here.
+Polar issues the keys, and sells Inkline Pro as a yearly subscription. A key is good at Polar while its subscription is active or in its trial. The endpoint calls `POST /v1/license-keys/validate` for a key, and takes it only when its benefit is one of `POLAR_BENEFIT_IDS`, so a key for another UXFront product opens nothing here.
 
-- **A good answer is kept for one hour,** in the Worker's cache, under the key's SHA-256 and never the key. A trial key's answer is kept until the key expires, when that's sooner. A refusal isn't kept, so a new key works at once.
+- **A good key's answer is kept for one hour,** in the Worker's cache, under the key's SHA-256 and never the key. When the key has an end date in Polar, its answer is kept until that date if it's sooner. A refusal isn't kept, so a new key works at once.
 - **A revoked key works for up to one hour.** That's the price of the cache, and the same cache means that someone with a recent answer doesn't notice a short outage at Polar.
-- **A renewal is one more benefit.** Add its id to `POLAR_BENEFIT_IDS`, with a comma between the ids.
+- **The endpoint remembers each good key's id at Polar,** in the bucket, at `keys/<SHA-256 of the key>.json`. Polar can't look up a revoked key by its text, and it can by its id.
 
-The route knows keys only through `KeySource`, in [`src/keys.ts`](./src/keys.ts). [`src/polar-keys.ts`](./src/polar-keys.ts) asks Polar, and [`src/cached-keys.ts`](./src/cached-keys.ts) keeps the answers of any source.
+When Polar refuses a key the endpoint remembers, the endpoint asks for two more things: the key by its id, and its customer's orders. An order pays for a year when all of these hold:
+
+- Its product is one of `POLAR_PRODUCT_IDS`.
+- Its status is `paid` or `partially_refunded`. One that's refunded in full doesn't count.
+- It started the subscription or renewed it. The order that only starts a trial doesn't count, and neither does an added seat.
+
+The key's updates end a year after the newest order that counts. That answer isn't kept, so someone who pays late or subscribes again gets the new versions at the next try.
+
+The key gets a 401 when no order counts. It gets one too when it's disabled, when the customer replaced it, or when its seat was taken away while the subscription still runs.
+
+**A key that was never used while it was good gets a 401 after its subscription ends,** since the endpoint has no id for it. To help its holder, grant them the benefit by hand in Polar.
+
+The route knows keys only through `KeySource`, in [`src/keys.ts`](./src/keys.ts). [`src/polar-keys.ts`](./src/polar-keys.ts) asks Polar, [`src/known-keys.ts`](./src/known-keys.ts) remembers the ids, and [`src/cached-keys.ts`](./src/cached-keys.ts) keeps the answers of any source.
+
+The requests name no version of Polar's API, so they follow its newest one, which comes out each quarter. Polar answers 404 for a version it has removed, and the endpoint would read that as a bad key.
 
 ## What a key gets after its year
 
-A key covers every version uploaded in the year after Polar made it, and every version from before. It keeps them for good, so the paid key has no end date in Polar, and the endpoint counts the year from the `created_at` date in Polar's answer.
+While its subscription runs, a key gets every version. After that, it keeps every version uploaded by the end of its last paid year, for good.
 
-| Someone asks for                        | With a key in its year | With a key whose year has ended                                 |
-| --------------------------------------- | ---------------------- | --------------------------------------------------------------- |
-| No version                              | The newest one         | The newest one from their year                                  |
-| A version from their year, or before it | That one               | That one                                                        |
-| A later version                         | Doesn't happen         | A 403 with the day their updates ended and the newest they have |
-| An item that came out after their year  | Doesn't happen         | A 403 with the day their updates ended, and no version          |
+| Someone asks for                               | While the subscription runs | After it ends                                                   |
+| ---------------------------------------------- | --------------------------- | --------------------------------------------------------------- |
+| No version                                     | The newest one              | The newest one from before the last paid year ended             |
+| A version from before the last paid year ended | That one                    | That one                                                        |
+| A later version                                | That one                    | A 403 with the day their updates ended and the newest they have |
+| An item that came out after the last paid year | The newest one              | A 403 with the day their updates ended, and no version          |
 
 "Newest" goes by the version's number and not by its upload date, so a fix to an old line that's uploaded after a new major version doesn't become the newest.
 
@@ -126,15 +141,16 @@ Only Alex deploys. You need a Cloudflare account that has the `inkline.io` domai
    pnpm --filter @inkline-pro/endpoint exec wrangler r2 bucket create inkline-pro --update-config=false
    ```
 
-3. Give the Worker its three settings for Polar. Each command asks for the value, and creates the Worker when it isn't there yet. The token is an organization token with the `license_keys:write` scope. The benefits are the license key benefits of the paid product and the trial, with a comma between their ids:
+3. Give the Worker its four settings for Polar. Each command asks for the value, and creates the Worker when it isn't there yet. The token is an organization token with the `license_keys:write` and `orders:read` scopes. The benefits are the license key benefits that open Inkline Pro, and the products are the ones that sell it. Put a comma between two ids:
 
    ```bash
    pnpm --filter @inkline-pro/endpoint exec wrangler secret put POLAR_TOKEN
    pnpm --filter @inkline-pro/endpoint exec wrangler secret put POLAR_ORGANIZATION_ID
    pnpm --filter @inkline-pro/endpoint exec wrangler secret put POLAR_BENEFIT_IDS
+   pnpm --filter @inkline-pro/endpoint exec wrangler secret put POLAR_PRODUCT_IDS
    ```
 
-4. Deploy the Worker. This also connects `pro.inkline.io` to it, so that name can't have a DNS record yet. The deploy stops when one of the three settings is missing:
+4. Deploy the Worker. This also connects `pro.inkline.io` to it, so that name can't have a DNS record yet. The deploy stops when one of the four settings is missing:
 
    ```bash
    pnpm --filter @inkline-pro/endpoint exec wrangler deploy
@@ -154,10 +170,15 @@ Only Alex deploys. You need a Cloudflare account that has the `inkline.io` domai
    curl -i https://pro.inkline.io/r/react/data-table.json
    ```
 
-The three settings are secrets, so a later deploy keeps them and none of them is in the repository, and Polar's address is the one setting in [`wrangler.json`](./wrangler.json). For a later change to the Worker, run step 4 again.
+The four settings are secrets, so a later deploy keeps them and none of them is in the repository, and Polar's address is the one setting in [`wrangler.json`](./wrangler.json). For a later change to the Worker, run step 4 again.
 
-In Polar, give the paid key no expiry, since the endpoint counts the year. Leave the limit on activations off, or Polar answers 404 for a good key. When you refund someone, leave the option to revoke their benefits on, or the key keeps working.
+In Polar, set up the product like this:
+
+- **Attach a License Keys benefit to the product,** with no expiry, since the subscription decides how long the key is good. Leave its limit on activations off, or Polar answers 404 for a good key.
+- **Leave the grace period for failed payments at "Immediately".** A key whose payment failed then keeps its paid versions, and gets no new ones until the payment goes through.
+
+**To refund someone, cancel their subscription as well.** In Polar, a refund doesn't end a subscription, so the key stays good until you cancel. Once the subscription has ended, a full refund takes that year away from the key. A partial one doesn't.
 
 ## What it logs
 
-The Worker logs one line when Polar or the bucket fails. That line holds neither the key nor the address. Cloudflare's own log of each request is off, in `wrangler.json`. Keep it off, since that log holds the request's headers.
+The Worker logs one line when Polar or the bucket fails, and one when it can't remember a key's id, which it then serves all the same. A line holds neither the key nor the address. Cloudflare's own log of each request is off, in `wrangler.json`. Keep it off, since that log holds the request's headers.

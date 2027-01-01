@@ -1,6 +1,6 @@
 {
 	"name": "@inkline-pro/solid",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"license": "SEE LICENSE IN LICENSE",
 	"repository": {
 		"type": "git",
@@ -42,7 +42,7 @@
 		"vite-plugin-solid": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/solid": ">=0.3.0",
+		"@inkline/solid": ">=0.4.0",
 		"solid-js": ">=1"
 	}
 }

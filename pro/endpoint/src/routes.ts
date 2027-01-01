@@ -86,7 +86,7 @@ const REFUSALS = {
 	},
 } satisfies Record<string, Refusal>;
 
-/** A key whose year of updates ended before the version it asks for, or before the item came out. */
+/** A key whose last paid year ended before the version it asks for, or before the item came out. */
 function ended(updatesUntil: string, newest: string | undefined): Refusal {
 	const covers =
 		newest === undefined
@@ -145,7 +145,7 @@ export async function answer(request: Request, files: Files, keys: KeySource): P
 	}
 
 	const asked = searchParams.get(VERSION_PARAMETER) ?? undefined;
-	const choice = chooseRelease(releases, name, asked, checked.createdAt);
+	const choice = chooseRelease(releases, name, asked, checked.updatesUntil);
 	if (choice.kind === "ended") {
 		return refuse(ended(choice.updatesUntil, choice.newest));
 	}
@@ -177,10 +177,14 @@ function refuse({ status, ...fields }: Refusal, headers: Record<string, string> 
 	);
 }
 
-/** Logs why there's no answer. The line holds neither the key nor the address, where a key can end up by mistake. */
+/** Logs what failed, in one line that holds neither the key nor the address, where a key can end up by mistake. */
+export function logFailure(what: string, error: unknown): void {
+	console.error(what, error instanceof Error ? error.message : "unknown error");
+}
+
+/** Logs why there's no answer, and says so. */
 function unavailable(what: "keys" | "files", error: unknown): Response {
-	const reason = error instanceof Error ? error.message : "unknown error";
-	console.error(what === "keys" ? "Can't check a key:" : "Can't read the files:", reason);
+	logFailure(what === "keys" ? "Can't check a key:" : "Can't read the files:", error);
 	return refuse(REFUSALS[what]);
 }
 
