@@ -27,16 +27,16 @@ const FILES: Record<string, string> = {
 	"private.json": `"${CONTENT} outside r/"`,
 };
 
-/** Each key, and what the key source says of it. `PAST` was made 13 months before the last upload. */
+/** Each key, and what the key source says of it. The updates of `past` ended a month before the last upload. */
 const KEYS: Record<string, KeyAnswer> = {
-	good: { state: "valid", createdAt: Date.parse("2027-01-01T00:00:00Z"), expiresAt: null },
+	good: { state: "valid", updatesUntil: null, expiresAt: null },
 	trial: {
 		state: "valid",
-		createdAt: Date.parse("2027-03-10T00:00:00Z"),
+		updatesUntil: null,
 		expiresAt: Date.parse("2027-04-09T00:00:00Z"),
 	},
-	past: { state: "valid", createdAt: Date.parse("2026-02-02T09:30:00Z"), expiresAt: null },
-	early: { state: "valid", createdAt: Date.parse("2025-02-01T00:00:00Z"), expiresAt: null },
+	past: { state: "valid", updatesUntil: Date.parse("2027-02-02T09:30:00Z"), expiresAt: null },
+	early: { state: "valid", updatesUntil: Date.parse("2026-02-01T00:00:00Z"), expiresAt: null },
 };
 
 function filesOf(stored: Record<string, string>): Files & { read: Array<string> } {
@@ -101,7 +101,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-describe("a key in its year", () => {
+describe("a key whose subscription runs", () => {
 	it("gets the newest version of an item, which no cache may keep", async () => {
 		const { response, status, body } = await ask(ITEM, "Bearer good");
 		expect(status).toBe(200);
@@ -166,7 +166,7 @@ describe("a key whose year of updates has ended", () => {
 	});
 
 	it("is told plainly when it covers no version at all", async () => {
-		const early = { ...KEYS.early, createdAt: Date.parse("2024-01-01T00:00:00Z") } as KeyAnswer;
+		const early = { ...KEYS.early, updatesUntil: Date.parse("2025-01-01T00:00:00Z") } as KeyAnswer;
 		const { status, body } = await ask(ITEM, "Bearer x", { keys: { check: async () => early } });
 		expect(status).toBe(403);
 		expect(body).toEqual({

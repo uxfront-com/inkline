@@ -1,6 +1,7 @@
 /**
- * Which version of an item a key gets. A key covers every version uploaded before its year of updates
- * ended, and keeps them for good. Nothing here reads a request, a bucket or a clock.
+ * Which version of an item a key gets. A key covers every version while its subscription
+ * runs, and then every one uploaded before its updates ended, for good. Nothing here reads a request, a
+ * bucket or a clock.
  */
 
 /** One version of a framework's package, as `r/<framework>/releases.json` lists it. */
@@ -72,13 +73,6 @@ export function hasItem(releases: Array<Release>, name: string): boolean {
 	return releases.some(({ items }) => items.includes(name));
 }
 
-/** The day a key's year of updates ends, in milliseconds since 1970. */
-function updatesEnd(createdAt: number): number {
-	const end = new Date(createdAt);
-	end.setUTCFullYear(end.getUTCFullYear() + 1);
-	return end.getTime();
-}
-
 function newestOf(releases: Array<Release>): string | undefined {
 	return releases
 		.map(({ version }) => version)
@@ -87,29 +81,30 @@ function newestOf(releases: Array<Release>): string | undefined {
 }
 
 /**
- * The version of the item `name` that a key made at `createdAt` gets: the one it asks for, or the
- * newest it covers when it asks for none.
+ * The version of the item `name` that a key gets: the one it asks for, or the newest it covers when it
+ * asks for none. Its updates ended at `updatesUntil`, in milliseconds since 1970, or `null` when it
+ * covers every version. Some version has the item, which `hasItem` tells.
  */
 export function chooseRelease(
 	releases: Array<Release>,
 	name: string,
 	asked: string | undefined,
-	createdAt: number,
+	updatesUntil: number | null,
 ): Choice {
-	const end = updatesEnd(createdAt);
+	const end = updatesUntil ?? Infinity;
 	const covered = releases.filter(({ uploadedAt }) => Date.parse(uploadedAt) <= end);
 	const newest = newestOf(covered.filter(({ items }) => items.includes(name)));
-	const ended: Choice = {
+	const ended = (): Choice => ({
 		kind: "ended",
 		updatesUntil: new Date(end).toISOString().slice(0, "2027-12-29".length),
 		newest,
-	};
+	});
 	if (asked === undefined) {
-		return newest === undefined ? ended : { kind: "serve", version: newest };
+		return newest === undefined ? ended() : { kind: "serve", version: newest };
 	}
 	const wanted = releases.find(({ version, items }) => version === asked && items.includes(name));
 	if (!wanted) {
-		return newest === undefined ? ended : { kind: "unknownVersion", newest };
+		return newest === undefined ? ended() : { kind: "unknownVersion", newest };
 	}
-	return covered.includes(wanted) ? { kind: "serve", version: asked } : ended;
+	return covered.includes(wanted) ? { kind: "serve", version: asked } : ended();
 }

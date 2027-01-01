@@ -10,7 +10,6 @@ import { join } from "node:path";
 import { ENV, readJson, ROOT } from "@inkline/package-check/project";
 
 import {
-	BENEFIT,
 	startEndpoint,
 	startPolar,
 	temporaryFolder,
@@ -31,8 +30,10 @@ export const KEY_VARIABLE = "INKLINE_PRO_KEY";
 export interface Route {
 	/** The environment of a command that reaches the endpoint, with this key or with none. */
 	env(key?: string): NodeJS.ProcessEnv;
-	/** A license key Polar made at a time, which it calls good. */
-	key(createdAt: Date): string;
+	/** A license key whose subscription runs. */
+	key(): string;
+	/** A license key whose subscription ended, paid for once at a time and used while it was good. */
+	endedKey(paidAt: Date): Promise<string>;
 	/** The item, as the endpoint has it for the version of the framework's package. */
 	item(framework: string): RegistryItem;
 	/** What a project's `components.json` holds for shadcn's command to add a Pro item. */
@@ -47,6 +48,10 @@ export interface Route {
 
 function item(framework: string): RegistryItem {
 	return readJson<RegistryItem>(join(PRO, ITEMS, framework, `${ITEM}.json`));
+}
+
+function newKey(): string {
+	return `INKPRO-${randomUUID()}`;
 }
 
 /** Starts the endpoint and its Polar, and uploads what `pro/components` built. */
@@ -64,13 +69,15 @@ export async function startRoute(): Promise<Route> {
 	};
 	const route: Route = {
 		env: (key) => ({ ...ENV, INKLINE_PRO_URL: endpoint.url, [KEY_VARIABLE]: key }),
-		key(createdAt) {
-			const key = `INKPRO-${randomUUID()}`;
-			polar.keys.set(key, {
-				benefit_id: BENEFIT,
-				created_at: createdAt.toISOString(),
-				expires_at: null,
-			});
+		key() {
+			const key = newKey();
+			polar.grant(key);
+			return key;
+		},
+		async endedKey(paidAt) {
+			const key = newKey();
+			// Used while it was good, its answer would be kept for an hour. So only its id is kept.
+			await endpoint.remember(key, polar.end(key, paidAt).id);
 			return key;
 		},
 		item,

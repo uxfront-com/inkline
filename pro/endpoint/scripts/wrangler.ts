@@ -3,6 +3,8 @@ import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const ENDPOINT = resolve(import.meta.dirname, "..");
+/** The bucket's name, local and live, as `wrangler.json` has it. */
+export const BUCKET = "inkline-pro";
 const MAX_OUTPUT = 256 * 1024 * 1024;
 
 /** An error whose message the reader sees. Any other one is a bug, and prints its stack. */
