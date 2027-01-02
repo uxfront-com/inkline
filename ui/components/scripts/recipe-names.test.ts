@@ -11,7 +11,6 @@ const NO_COMPONENT: Record<string, string> = {
 	chip: "its component hasn't shipped yet",
 	dismiss: "a shared helper for close buttons, not a component",
 	"page-hero": "its component hasn't shipped yet",
-	placeholder: "its component hasn't shipped yet",
 };
 
 /** The name of each recipe a file exports. */
