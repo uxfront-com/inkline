@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"label\":\"Map of our offices\"}",
+      "dom": [
+        "<div>",
+        "  <div>",
+        "    <span data-slot=\"label\">",
+        "      \"Map of our offices\"",
+        "    </span>",
+        "  </div>",
+        "</div>"
+      ],
+      "aria": [
+        "- text: Map of our offices"
+      ],
+      "events": {}
+    }
+  ]
+}

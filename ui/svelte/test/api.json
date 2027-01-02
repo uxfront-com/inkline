@@ -54,6 +54,7 @@
       "IPaginationBase",
       "IPaginationButtonBase",
       "IPaginationLinkBase",
+      "IPlaceholderBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -135,6 +136,7 @@
       "INumberInput",
       "IOtpInput",
       "IPagination",
+      "IPlaceholder",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -2375,6 +2377,32 @@
         "kind",
         "label",
         "page",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholder": {
+      "props": [
+        "children",
+        "class",
+        "label",
+        "style"
+      ],
+      "models": [
+        "ref"
+      ],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholderBase": {
+      "props": [
+        "children",
+        "class",
+        "label",
         "style"
       ],
       "models": [
