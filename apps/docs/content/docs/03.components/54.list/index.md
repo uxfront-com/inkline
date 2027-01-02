@@ -3,6 +3,7 @@ title: List
 description: Inkline's List in three pieces, the headless rows, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A list shows things of one kind in rows, like a team's members, your messages or the files in a

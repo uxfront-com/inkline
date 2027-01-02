@@ -3,6 +3,7 @@ title: Radio Group
 description: Inkline's Radio Group in three pieces, the headless behavior, the recipes' look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A radio group lets people pick one answer from a short set, like a delivery

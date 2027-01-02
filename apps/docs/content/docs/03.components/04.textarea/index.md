@@ -3,6 +3,7 @@ title: Textarea
 description: Inkline's Textarea in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A textarea lets people write more than one line, like a message, a comment or a

@@ -3,6 +3,7 @@ title: Card
 description: Inkline's Card in three pieces, the headless markup, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A card groups what people need to know about one thing, like a project, an article

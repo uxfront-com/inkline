@@ -3,6 +3,7 @@ title: Tabs
 description: Inkline's Tabs in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 Tabs let people switch between panels of related content, one at a time, like an

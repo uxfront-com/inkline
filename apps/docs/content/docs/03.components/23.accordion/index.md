@@ -3,6 +3,7 @@ title: Accordion
 description: Inkline's Accordion in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 An accordion lets people open the sections of a page they need and skip the rest, like

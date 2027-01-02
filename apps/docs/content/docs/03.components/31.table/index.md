@@ -3,6 +3,7 @@ title: Table
 description: Inkline's Table in three pieces, the headless behavior, the recipe's look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A table lets people compare things column by column, like the orders of a shop or the people in a

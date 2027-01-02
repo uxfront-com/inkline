@@ -3,6 +3,7 @@ title: Avatar Group
 description: Inkline's Avatar Group in three pieces, the headless list, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 An avatar group shows who's on a project, in a conversation or behind a review, in the

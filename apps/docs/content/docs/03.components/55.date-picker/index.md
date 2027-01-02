@@ -3,6 +3,7 @@ title: Date Picker
 description: Inkline's Date Picker in three pieces, the headless behavior, the recipes' look and the styled field, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A date picker lets people type a date or pick it from a calendar, like a delivery day, a hotel

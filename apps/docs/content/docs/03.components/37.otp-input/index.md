@@ -3,6 +3,7 @@ title: OTP Input
 description: Inkline's OTP Input in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 An OTP input lets people type or paste a short one-time code, like the 6 digits a site sends to

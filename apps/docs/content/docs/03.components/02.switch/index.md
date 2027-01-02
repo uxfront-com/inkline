@@ -3,6 +3,7 @@ title: Switch
 description: Inkline's Switch in three pieces, the headless behavior, the recipes' look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A switch lets people turn a setting on or off, like notifications or dark mode,

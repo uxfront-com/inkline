@@ -3,6 +3,7 @@ title: Dialog
 description: Inkline's Dialog in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A dialog asks for someone's full attention, like to confirm a delete or edit a

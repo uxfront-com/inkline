@@ -3,6 +3,7 @@ title: Hamburger Menu
 description: Inkline's Hamburger Menu in three pieces, the headless button, the recipe's look and the styled component they make.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 People press the three bars to find a site's other pages. On a phone, that button is often

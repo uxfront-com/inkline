@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { CATEGORIES } from "../app/data/categories.ts";
 import { LANDING_FRAMEWORKS } from "../app/data/frameworks.ts";
 import { MOVED_PAGES } from "../app/data/moved-pages.ts";
 import { closesFence, opensFence, readBlock } from "../server/lib/raw.ts";
@@ -730,6 +731,40 @@ describe("markdown twins", () => {
 					.trim(),
 			);
 			expect(new Set(badged), framework).toEqual(new Set(["Data Table Pro"]));
+		}
+	});
+
+	// The grouping itself is `navigation.test.ts`'s. This holds the sidebar to it, and the links
+	// to the previous and next pages to the sidebar.
+	it("lists the components by category in the sidebar, and links the pages in that order", () => {
+		for (const framework of FRAMEWORKS) {
+			const base = `/docs/${framework}/components/`;
+			const html = read(`docs/${framework}/components/button.html`);
+			const sidebar = html.slice(html.indexOf("<aside"), html.indexOf("</aside>"));
+			const headings = [
+				...sidebar.matchAll(/<div data-state="open"[^>]*>(?:<!--[\s\S]*?-->)*<span[^>]*>([^<]+)</g),
+			].map(([, title]) => title!.trim());
+			expect(
+				headings.filter((title) => CATEGORIES.includes(title)),
+				framework,
+			).toEqual(CATEGORIES);
+
+			const links = [...sidebar.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href!);
+			const pages = links.filter((href, index) => links.indexOf(href) === index);
+			const wrong = pages.flatMap((href, index) => {
+				if (!href.startsWith(base)) {
+					return [];
+				}
+				const shown = [
+					...read(`${href.slice(1)}.html`).matchAll(
+						/<a\b[^>]*\bhref="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*data-slot="linkDescription"/g,
+					),
+				].map(([, link]) => link);
+				const around = [pages[index - 1], pages[index + 1]].filter(Boolean);
+				return shown.join() === around.join() ? [] : [`${href}: ${shown.join(" and ")}`];
+			});
+			expect(pages.filter((href) => href.startsWith(base)).length, framework).toBeGreaterThan(0);
+			expect(wrong, framework).toEqual([]);
 		}
 	});
 
