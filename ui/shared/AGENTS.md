@@ -49,7 +49,7 @@ Each file in `drawings/` is a picture of one component, for its card on the comp
 - **Keep every rule in `drawings.css` under `.inkline-drawing`.** Names like `.text` and `.line` would style other things on the page.
 - **Draw simple shapes, with bars for words.** The card hides the drawing from assistive technologies, since its name and its sentence already say what the component is.
 
-The stylesheet reads Nuxt UI's `--ui-*` tokens, so each site that shows the drawings gives them its own colors. That's why a page writes the SVG inline: an `<img>` can't read them. The [README](./README.md#component-drawings) lists the tokens for people who load the drawings from npm. Both entry points are plain files, so they go in `files` and need no build.
+The stylesheet reads Nuxt UI's `--ui-*` tokens. Each site gets its own colors that way. An `<img>` can't read them, so a page writes the SVG inline. The [README](./README.md#component-drawings) lists the tokens for people who load the drawings from npm, where both entry points are plain files that go in `files` and in both `exports` maps. They need no build.
 
 ## Two `exports` maps
 
