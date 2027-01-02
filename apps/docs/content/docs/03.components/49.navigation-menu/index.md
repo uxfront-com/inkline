@@ -3,6 +3,7 @@ title: Navigation Menu
 description: Inkline's Navigation Menu in three pieces, the headless behavior, the recipe's look and the styled component they make.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 A navigation menu takes people to the main parts of your site, from its header. They open a

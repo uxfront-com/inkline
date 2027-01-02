@@ -3,6 +3,7 @@ title: Spinner
 description: Inkline's Spinner in three pieces, the headless markup, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 A spinner tells people that something is on its way, like a saved draft, search

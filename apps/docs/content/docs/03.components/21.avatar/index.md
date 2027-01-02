@@ -3,6 +3,7 @@ title: Avatar
 description: Inkline's Avatar in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 An avatar shows people who's behind a comment, a message or an account, with a photo,

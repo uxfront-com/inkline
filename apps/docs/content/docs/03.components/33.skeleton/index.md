@@ -3,6 +3,7 @@ title: Skeleton
 description: Inkline's Skeleton in three pieces, the headless shapes, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 A skeleton shows people the shape of what's coming, like the lines of an article or the

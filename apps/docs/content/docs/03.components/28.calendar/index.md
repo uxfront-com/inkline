@@ -3,6 +3,7 @@ title: Calendar
 description: Inkline's Calendar in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A calendar lets people pick a date, or a range of dates, from a grid of days, like a delivery

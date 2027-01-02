@@ -3,6 +3,7 @@ title: Form
 description: Inkline's Form in three pieces, the headless form, the recipe that spaces it and the styled component.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A form asks people for several things at once, and something is often wrong when they send it.

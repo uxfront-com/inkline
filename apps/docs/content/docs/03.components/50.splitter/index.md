@@ -3,6 +3,7 @@ title: Splitter
 description: Inkline's Splitter in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Layout
 ---
 
 A splitter lets people give more room to the panel they're working in, like a list of files beside the

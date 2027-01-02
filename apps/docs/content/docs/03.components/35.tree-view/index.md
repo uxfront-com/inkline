@@ -3,6 +3,7 @@ title: Tree View
 description: Inkline's Tree View in three pieces, the headless behavior, the recipe's look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A tree view lets people browse items that hold other items, like the folders and files in a

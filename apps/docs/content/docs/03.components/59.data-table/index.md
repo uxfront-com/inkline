@@ -3,6 +3,7 @@ title: Data Table
 description: Inkline Pro's Data Table searches, sorts, pages and selects rows. What it does, its two pieces and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A data table lets people find a few rows in many, like one customer's orders in a year of them. They

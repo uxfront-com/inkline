@@ -3,6 +3,7 @@ title: App Layout
 description: Inkline's App Layout in three pieces, the headless frame, the recipe's look and the styled component they make.
 navigation:
   title: Overview
+  category: Layout
 ---
 
 The frame around an app is how people keep their place. The header, the links and the page are where

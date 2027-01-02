@@ -3,6 +3,7 @@ title: Empty State
 description: Inkline's Empty State in three pieces, the headless markup, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 An empty state stands where content would be, like a project list on someone's first day
