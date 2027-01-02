@@ -86,9 +86,9 @@ When you need only part of the gate while you work, run `pnpm run check`, `pnpm 
 pnpm run typecheck
 ```
 
-That's the one supported way to type-check, and it's the command CI's `typecheck` job runs. Two rules stand behind it:
+That's the one supported way to type-check on your machine. Two rules stand behind it:
 
-- **The build isn't optional.** Package types resolve through each package's `exports` into `dist/`. So a check without a build type-checks the code as it was _before_ your change, and reports **success**. That really happened, and it's why this script exists. `pnpm run typecheck` builds first, and Turbo caches the build, so it costs little when nothing changed.
+- **The build isn't optional.** Package types resolve through each package's `exports` into `dist/`. So a check without a build type-checks the code as it was _before_ your change, and reports **success**. That really happened, and it's why this script exists. `pnpm run typecheck` builds first, and Turbo caches the build, so it costs little when nothing changed. CI runs `check-types` alone, on the build the same run just made, which can't be stale.
 - **`tsc` from the repository's root isn't the gate, and isn't even TypeScript.** There's no root TypeScript install, so `npx tsc` reaches past the repository and resolves an unrelated `tsc` package from npm. It exits non-zero, so nobody can mistake it for a pass. Its message is about npx, not your code, so ignore it and run the script above.
 
 To run the real compiler on a single package, run `tsrs`, the Rust port of TypeScript 7, against that package's tsconfig: `pnpm -C <pkg> exec tsrs --noEmit --fast`.
@@ -97,29 +97,32 @@ To run the real compiler on a single package, run `tsrs`, the Rust port of TypeS
 
 Three workflows live in [`.github/workflows/`](../.github/workflows/):
 
-- [`ci.yml`](../.github/workflows/ci.yml) runs on every push to `main` and every PR to `main`. Its jobs are listed below.
+- [`ci.yml`](../.github/workflows/ci.yml) runs on every push to `main`, every PR to `main` and every merge group of a merge queue. Its jobs are listed below.
 - [`changesets.yml`](../.github/workflows/changesets.yml) runs on every push to `main`. It uses `changesets/action` to keep a "chore: update versions" PR up to date. See [release-process.md](./release-process.md).
 - [`lighthouse.yml`](../.github/workflows/lighthouse.yml) runs Lighthouse CI on the docs site each night, through the shared workflow in `uxfront-com/.github`, and only when `main` has moved since the last audit. A PR that changes it runs it once. You can run it by hand from the Actions tab at any time. See [`apps/docs/AGENTS.md`](../apps/docs/AGENTS.md).
 
-In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides, so `build`, `lint` and `test` run, and `build-website`, `api-report`, `package-checks`, `registry-checks`, `command-windows`, `typecheck`, `component-tests`, `visual`, `pro-components`, `build-preview` and the three jobs that deploy skip.
+In `ci.yml`, a `changes` job runs first, through the shared changes action. The other jobs skip when it finds that a change touches only changesets, changelogs and `version` fields, like the Version Packages PR. Its second output, `code`, is also `false` when a change touches only guides, so `build` runs, and the lint, formatting and unit tests in `checks`. The other steps of `checks` skip, and so do `build-website`, `registry-checks`, `command-windows`, `component-tests`, `visual`, `pro-components`, `build-preview` and the three jobs that deploy.
 
 The guides are the Markdown at the root, in `docs/` and in the agents' folders, the issue templates and README logos under `.github/`, and the `AGENTS.md` and `README.md` of each package under `apps/`, `ui/`, `pro/` and `tooling/`. Their globs are listed in `ci.yml`, above the `Changes outside the guides` step. A run you start by hand (`workflow_dispatch`) runs every job.
 
 The rest of `ci.yml` is parallel jobs:
 
-- `build`, `build-website`, `lint` and `test`.
-- `api-report`: the components' `api:check`, once per run.
-- `package-checks`: `pnpm run test:packages`, every framework package packed and checked in a fresh project, and Inkline Pro's checked for any look.
+- `build`: every package but the website.
+- `build-website`: the three packages the site needs, then the site and its checks.
+- `checks`: what reads the build and takes a minute or two each, one step for each. They're the lint, the formatting, `check-types`, the components' `api:check`, `pnpm run test:packages`, which packs every framework package, checks it in a fresh project and checks Inkline Pro's for any look, and the unit tests with their coverage. A step runs when one before it fails, so one run shows every failure.
 - `registry-checks`: `pnpm run test:registry`, two copies of `@inkline/shared` loaded in one page, then the Button added to each framework's starter app by `inkline add` and by shadcn's command, and rendered there, the File Upload used and the List type-checked in Qwik's, and Inkline Pro's package installed and used in each. Then `pnpm run test:installs`, `inkline add` with each package manager. It builds the command itself, since the build's artifacts hold only `ui/` and `pro/`.
 - `command-windows`: `inkline add button` and `inkline diff button` on Windows, from the command's source.
-- `typecheck`.
-- `component-tests`: the components' `test:targets`, every case on every target, split over three shards that run side by side. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes` and `test:firefox`.
-- `visual`: `unframework visual`, every example on every target, compared with the reference target's capture.
+- `component-tests`: the components' `test:targets`, every case on every target, split over six shards that run side by side, by the seconds each case takes. A case stays whole, with all its targets in one shard, because each target's screenshot is compared with the reference target's from the same run. The first shard also runs `test:recipes` and `test:firefox`.
+- `visual`: `unframework visual`, every example on every target, over three jobs of two targets each. Each job also captures the reference target, and compares its own two with it.
 - `pro-components`: Inkline Pro's registry items, `test:recipes`, `test:targets` and `visual`.
 - `build-preview`: the components' build, then `preview:build`, which builds each target once and combines the seven by path into the full preview, so it shows the pull request's own components. Then `preview:deploy --dry-run` checks the Worker each of the eight sites deploys to, and that each framework's site lets the full preview read its index and change its props, since production composes the full preview by URL. The job keeps the full preview as its `preview` artifact.
 - `build-website-cloudflare`, `deploy-previews` and `deploy-website`, on `main` only: the first builds the website as Cloudflare serves it, and the other two deploy the previews and the website. They wait for their own build, not for the tests, and skip when a newer push has already deployed. See [`ui/components/AGENTS.md`](../ui/components/AGENTS.md) and [`apps/docs/AGENTS.md`](../apps/docs/AGENTS.md).
 
-`build-website`, `lint`, `api-report`, `package-checks`, `registry-checks`, `command-windows` and `test` depend on `build` and reuse its artifacts. `typecheck` builds for itself, so the job runs the same command a contributor runs and can't check against a stale `dist/`. `component-tests`, `visual`, `pro-components` and `build-preview` compile the components from source.
+`checks`, `registry-checks` and `command-windows` depend on `build` and reuse its artifacts. `component-tests`, `visual`, `pro-components` and `build-preview` compile the components from source.
+
+`build` and `build-website` build through Turbo, and first restore the builds `main` saved. A package whose inputs match one of those isn't built again, and the run's summary lists it. Only a push to `main` saves builds, and it restores none, so `main` builds every package afresh. When a build starts to read a file outside its own package and its dependencies, add the file to `globalDependencies` in [`turbo.json`](../turbo.json), or CI restores a build that's out of date ([ADR-017](./adrs/017-ci-builds-once-and-reuses-mains-builds.md)).
+
+`registry-checks`, `component-tests`, `visual` and `pro-components` run in Playwright's image, which has the browsers and their system packages. Its tag in `ci.yml` is the version of `playwright` in the lockfile, and `test:recipes` fails when the two differ.
 
 A final `ci-success` job collects the status of every job but the three that deploy. It fails when any of them fails or is canceled, and counts a skipped one as passing. A new push to the same ref cancels a PR's run, and runs on `main` are never canceled: each push there runs at once, beside the others. So a PR commit that a newer push replaces shows a red `CI Success`, and that's expected: branch protection reads only the head commit.
 

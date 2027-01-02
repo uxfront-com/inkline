@@ -2,7 +2,7 @@
 
 Date: 2026-11-19 · Status: Accepted
 Deciders: Project owner
-Supersedes: [ADR-012](./012-components-compile-with-unframework.md) **in part**: the check in its Decision 5, only · Superseded by: none
+Supersedes: [ADR-012](./012-components-compile-with-unframework.md) **in part**: the check in its Decision 5, only · Superseded by: [ADR-017](./017-ci-builds-once-and-reuses-mains-builds.md) **in part**: the job in Decision 2, only
 
 > **Note (2026-11-27).** The commands this record names are given as the tools they ran, because
 > Inkline has since moved to running Oxfmt, OXLint, Vite and Vitest directly, through Turbo (see

@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Each job but the deploys runs in the merge queue too, on the commit `main` is about to receive.
+  merge_group:
   workflow_dispatch:
 
 # A newer push to a pull request cancels its run. Each push to `main` has a group of its own, so none
@@ -26,14 +28,14 @@ jobs:
   # filter skips never reports `CI Success`, so the pull request would wait for it for ever.
   #
   # - `source` is `false` for the Version Packages pull request and for a change that touches only
-  #   changesets, changelogs and `version` fields. Build Packages carries it, and Lint and Unit
-  #   Tests skip with `build`.
+  #   changesets, changelogs and `version` fields. Build Packages carries it, and Checks skips with
+  #   `build`.
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
-  #   Type Check, Component Tests, Visual, Pro Components, Build Preview and Build Website for
-  #   Cloudflare gate on it, and so do the two deploy jobs, through their builds. Build Website, API
-  #   Report, Package Checks, Registry Checks and Command on Windows gate on it as well as on `build`.
-  #   Lint and Unit Tests still run on a guide-only change, since oxfmt formats guides and agents-check
-  #   checks their links.
+  #   Build Website, Component Tests, Visual, Pro Components, Build Preview and Build Website for
+  #   Cloudflare gate on it, and so do the two deploy jobs, through their builds. Registry Checks and
+  #   Command on Windows gate on it as well as on `build`, and so do the type check, the API reports
+  #   and the packed packages in Checks. Its lint, formatting and unit tests still run on a guide-only
+  #   change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
   # a status function, a job skips whenever any job above it failed, so the jobs after `build` check
@@ -69,7 +71,7 @@ jobs:
       # a file type, so a script added there still runs the suite. A guide anywhere else, like in a new
       # top-level folder or in `apps/docs/content/`, where a Markdown file becomes a page, runs it too.
       # No heavy job reads these files: the website renders only `apps/docs/content/`, oxlint reads
-      # only JS and TS, and the one test that reads `.github/assets/` runs in Unit Tests.
+      # only JS and TS, and the one test that reads `.github/assets/` is a unit test.
       - name: Changes outside the guides
         id: code
         uses: uxfront-com/.github/.github/actions/changes@1a457d6d6d3b49101ee4de8ce70dc1643e37ca8b # main
@@ -94,6 +96,8 @@ jobs:
             tooling/**/AGENTS.md
             tooling/**/README.md
 
+  # Builds every package but the website, which has a job of its own. The jobs that need the packages
+  # read its artifacts, so a run builds them once.
   build:
     name: Build Packages
     runs-on: ubuntu-latest
@@ -110,9 +114,19 @@ jobs:
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
 
       - name: Build packages
-        run: pnpm run build
-        env:
-          NODE_ENV: production
+        uses: ./.github/actions/turbo-build
+        with:
+          filter: "!website"
+
+      # Only a push to `main` saves turbo's cache, and it built everything, since the action restores
+      # nothing there. So a run never reads what another pull request built, and what `main` saves
+      # holds one commit's builds and doesn't grow.
+      - name: Save turbo's cache
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
 
       # The paths meet at the root, so each job that downloads them does it there.
       - name: Upload build artifacts
@@ -127,11 +141,13 @@ jobs:
             pro/*/dist
             pro/*/.styleframe
 
+  # Builds the packages the site is made of, and doesn't wait for Build Packages: they take about a
+  # minute, or nothing when turbo's cache has them.
   build-website:
     name: Build Website
     runs-on: ubuntu-latest
-    needs: [changes, build]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -142,11 +158,10 @@ jobs:
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
 
-      - name: Download build artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - name: Build the packages the site needs
+        uses: ./.github/actions/turbo-build
         with:
-          name: build-artifacts
-          path: .
+          filter: "website^..."
 
       # `generate`, not `build`: the site ships as a fully prerendered static
       # bundle (docs/adrs/007-website-ships-as-a-static-site.md). Only `generate`
@@ -159,7 +174,7 @@ jobs:
           NODE_ENV: production
 
       # Consumes the artifact the step above produced, which is why it lives
-      # here and not in the `test` job — that job never builds the website.
+      # here and not with the unit tests in Checks — that job never builds the website.
       #
       # Checks the static site: every docs URL prerendered as a file, plus
       # llms.txt, sitemap.xml, robots.txt, 200.html and 404.html, and no Docus
@@ -184,12 +199,16 @@ jobs:
           include-hidden-files: true
           retention-days: 1
 
-  lint:
-    name: Lint
+  # The checks that read Build Packages' artifacts and take a minute or two each, in one job, since each
+  # job costs a runner and a setup of its own. Each is a step, and runs when one before it fails.
+  checks:
+    name: Checks
     runs-on: ubuntu-latest
-    needs: build
+    needs: [changes, build]
     if: ${{ !cancelled() && needs.build.result == 'success' }}
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -200,72 +219,61 @@ jobs:
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
 
       - name: Download build artifacts
+        id: artifacts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: build-artifacts
           path: .
 
-      - name: Run oxlint
+      - name: Lint
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
         run: pnpm run lint
 
-      - name: Check formatting
+      - name: Formatting
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
         run: pnpm run format:check
 
-  # Builds each framework package's API report from Build Packages' artifacts and compares it with
-  # the committed `ui/<framework>/test/api.json`, once per run. A difference fails the job with the
-  # lines that differ and the command that writes the reports again
-  # (docs/adrs/013-api-reports-are-checked-once.md).
-  api-report:
-    name: API Report
-    runs-on: ubuntu-latest
-    needs: [changes, build]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
+      # Package types resolve through each package's `exports` into `dist/`, so a check against a
+      # stale `dist/` passes on the types from before the change. Here it can't be stale: the artifacts
+      # are from this run, and so from this commit. `pnpm run typecheck` builds first, for everyone else.
+      - name: Type check
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' && env.CODE != 'false' }}
+        run: pnpm run check-types
 
-      - name: Setup
-        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: build-artifacts
-          path: .
-
-      - name: Check the API reports
+      # Builds each framework package's API report and compares it with the committed
+      # `ui/<framework>/test/api.json`, once per run. A difference fails the step with the lines that
+      # differ and the command that writes the reports again
+      # (docs/adrs/013-api-reports-are-checked-once.md).
+      - name: API reports
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' && env.CODE != 'false' }}
         run: pnpm --filter @inkline/components run api:check
 
-  # Packs each framework package from Build Packages' artifacts and installs it into a fresh project
-  # outside the workspace, then checks its entries, its types and a server render of a base and a
-  # styled Button (tooling/package-check/src/cli.ts). It also checks that Inkline Pro's packages hold
-  # no look (tooling/package-check/src/pro.ts). The installs need the npm registry.
-  package-checks:
-    name: Package Checks
-    runs-on: ubuntu-latest
-    needs: [changes, build]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
-
-      - name: Setup
-        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: build-artifacts
-          path: .
-
-      - name: Check the packed packages
+      # Packs each framework package and installs it into a fresh project outside the workspace, then
+      # checks its entries, its types and a server render of a base and a styled Button
+      # (tooling/package-check/src/cli.ts). It also checks that Inkline Pro's packages hold no look
+      # (tooling/package-check/src/pro.ts). The installs need the npm registry.
+      - name: Packed packages
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' && env.CODE != 'false' }}
         run: pnpm run test:packages
+
+      # The whole suite, so each package's coverage thresholds hold. The `--` ends Turbo's own options:
+      # Turbo passes what follows it to each package's `test` script, `vitest run`, with no `--` in
+      # front, since Vitest ignores everything after a `--` that isn't its first argument. So no
+      # package's `test` script may repeat one of these flags, or Vitest fails on the repeat.
+      # Turbo's cache isn't restored here, since a test's key doesn't cover the builds it reads.
+      - name: Unit tests
+        id: unit
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' }}
+        run: pnpm run test -- --coverage --passWithNoTests
+        env:
+          NODE_ENV: test
+
+      - name: Upload coverage reports
+        if: ${{ !cancelled() && steps.unit.outcome == 'success' }}
+        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4.6.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
   # Adds the Button's registry item, from Build Packages' artifacts, to each framework's starter app
   # with `inkline add` and with shadcn's command, which have to leave the same project, then builds,
@@ -281,6 +289,8 @@ jobs:
     needs: [changes, build]
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -289,9 +299,6 @@ jobs:
 
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Install Playwright Chromium
-        run: pnpm --filter @inkline/registry-check exec playwright install --with-deps chromium
 
       - name: Download build artifacts
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -345,91 +352,21 @@ jobs:
           node "$GITHUB_WORKSPACE/tooling/cli/src/cli.ts" diff button
           test -f "$app/src/inkline/components/button/styled/IButton.vue"
 
-  # Deliberately does not reuse the `build` artifacts. Package types resolve through each package's
-  # `exports` into `dist/`, so a check run against someone else's `dist` is only as trustworthy as
-  # the coupling that delivered it — and the same check run locally against a stale `dist` reports
-  # success on the pre-change types. `pnpm run typecheck` builds first, which makes that impossible
-  # and makes this job byte-identical to what a contributor runs. It costs one extra build, in
-  # parallel with `build` rather than after it, so wall-clock is roughly unchanged.
-  typecheck:
-    name: Type Check
-    runs-on: ubuntu-latest
-    needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
-
-      - name: Setup
-        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Run type checking
-        run: pnpm run typecheck
-
-  test:
-    name: Unit Tests (shard ${{ matrix.shard }})
-    runs-on: ubuntu-latest
-    needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
-
-      - name: Setup
-        uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Download build artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: build-artifacts
-          path: .
-
-      - name: Run tests
-        # Each shard runs only part of the suite, so per-package coverage is partial. Disable the
-        # 100% coverage thresholds for the sharded run (Codecov merges the two shard uploads); the
-        # gate still applies to full local `vitest run --coverage` runs. A CLI flag is used rather than
-        # an env var because Turbo runs tasks with only the env vars `turbo.json` names.
-        # The `--` ends Turbo's own options: Turbo passes what follows it to each package's `test`
-        # script, `vitest run`, with no `--` in front, since Vitest ignores everything after a `--`
-        # that isn't its first argument. So no package's `test` script may repeat one of these
-        # flags, or Vitest fails on the repeat.
-        run: >-
-          pnpm run test --
-          --coverage --shard=${{ matrix.shard }}/2 --passWithNoTests
-          --coverage.thresholds.lines=0 --coverage.thresholds.branches=0
-          --coverage.thresholds.functions=0 --coverage.thresholds.statements=0
-        env:
-          NODE_ENV: test
-
-      - name: Upload coverage reports
-        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4.6.0
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
-          flags: shard-${{ matrix.shard }}
-
+  # The jobs that drive a browser run in Playwright's image, which has the browsers and the packages
+  # they need, so nothing is installed with `apt`. Its tag is the lockfile's `playwright`, and
+  # ui/components/scripts/ci.test.ts fails when the two differ.
   component-tests:
     name: Component Tests (shard ${{ matrix.shard }})
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
-    # The slowest shard takes 26 minutes, and `apt` can hold each of its two browser installs for over
-    # 9 more when Ubuntu's package servers are slow.
-    timeout-minutes: 50
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -438,9 +375,6 @@ jobs:
 
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Install Playwright Chromium
-        run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
 
       # This job has no build artifacts, and `test:recipes` checks the registry items. The shards
       # don't split either step, so only the first shard runs them.
@@ -453,9 +387,9 @@ jobs:
         run: pnpm --filter @inkline/components run test:recipes
 
       # Every case on every target, in Chromium and in a server render, compared with the
-      # expectations under ui/components/test/*/*/__expected__. Each shard runs whole cases
-      # (ui/components/scripts/case-shards.ts), since a target's screenshot is compared with the
-      # reference's from the same run.
+      # expectations under ui/components/test/*/*/__expected__. Each shard runs whole cases, since a
+      # target's screenshot is compared with the reference's from the same run, and about as many
+      # seconds of them as the others (ui/components/scripts/case-shards.ts).
       - name: Run the component tests on every target
         run: >-
           pnpm --filter @inkline/components run test:targets --
@@ -463,20 +397,31 @@ jobs:
 
       # The tests of what Firefox does differently (ui/components/vitest.firefox.config.ts). They
       # take under a minute, so only the first shard runs them.
-      - name: Install Playwright Firefox
-        if: ${{ matrix.shard == 1 }}
-        run: pnpm --filter @inkline/components exec playwright install --with-deps firefox
-
+      # Firefox starts only when its user owns the home folder, and the runner's belongs to another one.
       - name: Run the Firefox tests
         if: ${{ matrix.shard == 1 }}
         run: pnpm --filter @inkline/components run test:firefox
+        env:
+          HOME: /root
 
+  # Every example on every target, two targets in each job. Unframework adds the reference, Vue, to
+  # each, so a target is still compared with the reference's capture from its own run.
+  # ui/components/scripts/ci.test.ts fails when a target is in no job.
   visual:
-    name: Visual
+    name: Visual (${{ join(matrix.targets, ', ') }})
     runs-on: ubuntu-latest
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        targets:
+          - [react, astro]
+          - [svelte, angular]
+          - [solid, qwik]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -486,18 +431,16 @@ jobs:
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
 
-      - name: Install Playwright Chromium
-        run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
-
-      # Every example on every target, compared with the reference's capture in the same run.
-      - name: Render the examples on every target
-        run: pnpm --filter @inkline/components run visual
+      - name: Render the examples
+        run: >-
+          pnpm --filter @inkline/components run visual
+          --target ${{ join(matrix.targets, ' --target ') }}
 
       - name: Upload the visual report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: visual-report
+          name: visual-report-${{ join(matrix.targets, '-') }}
           path: ui/components/.unframework/visual
           include-hidden-files: true
           if-no-files-found: error
@@ -511,6 +454,8 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -519,9 +464,6 @@ jobs:
 
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
-
-      - name: Install Playwright Chromium
-        run: pnpm --filter @inkline/components exec playwright install --with-deps chromium
 
       # This job has no build artifacts, and `test:recipes` checks the registry items.
       - name: Write the registry items
@@ -744,13 +686,9 @@ jobs:
       - changes
       - build
       - build-website
-      - lint
-      - api-report
-      - package-checks
+      - checks
       - registry-checks
       - command-windows
-      - typecheck
-      - test
       - component-tests
       - visual
       - pro-components
