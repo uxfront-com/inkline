@@ -51,12 +51,12 @@ catalog:
   "@floating-ui/dom": ^1.8.0
   "@qwik.dev/core": 2.0.0-rc.5
   "@styleframe/cli": ^4.3.0
-  "@styleframe/core": ^3.7.0
+  "@styleframe/core": ^3.8.2
   "@styleframe/license": ^2.0.2
   "@styleframe/loader": ^3.1.0
   "@styleframe/plugin": ^3.5.2
   "@styleframe/runtime": ^3.2.3
-  "@styleframe/theme": ^3.11.0
+  "@styleframe/theme": ^4.0.0
   "@styleframe/transpiler": ^3.5.0
   "@sveltejs/vite-plugin-svelte": ^7.3.2
   "@tsdown/css": ^0.23.7
