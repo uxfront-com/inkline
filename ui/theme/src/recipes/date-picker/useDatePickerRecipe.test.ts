@@ -2,9 +2,9 @@ import { styleframe } from "@styleframe/core";
 import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@styleframe/theme";
 import { consumeCSS } from "@styleframe/transpiler";
 
-import { useInputDateRecipe } from "../input-date";
 import { datePickerSizes } from "./datePickerLook";
 import { useDatePickerRecipe } from "./index";
+import { useDatePickerFieldRecipe } from "./useDatePickerFieldRecipe";
 
 function render() {
 	const s = styleframe();
@@ -28,7 +28,10 @@ const RANGE = '.date-picker[data-range] .input-date[data-slot="field"]';
 describe("useDatePickerRecipe", () => {
 	it("date-picker/one-field has the field's five sizes, with its height and padding", () => {
 		const { s, recipe } = render();
-		const field = useInputDateRecipe(s).variants!.size as Record<string, Record<string, string>>;
+		const field = useDatePickerFieldRecipe(s).variants!.size as Record<
+			string,
+			Record<string, string>
+		>;
 
 		expect(Object.keys(recipe.variants!.size)).toEqual(Object.keys(field));
 		for (const [size, { height, padding }] of Object.entries(datePickerSizes)) {

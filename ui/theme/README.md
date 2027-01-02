@@ -2,7 +2,7 @@
 
 The Styleframe recipes that style Inkline's components: the button, input, checkbox, dialog and 37 more families, each a `use…Recipe` composable that registers its classes on your Styleframe instance.
 
-The recipes used to ship in `@styleframe/theme` 3.x. They keep the same names, options and defaults here, so moving to this package only changes the import. The Toast's are the exception: they're now `useToasterRecipe()` for the stack and `useToastRecipe()` for each toast, made for Inkline's Toaster.
+The recipes used to ship in `@styleframe/theme` 3.x. Most are the same here, so moving to this package only changes the import. [Moving from `@styleframe/theme`](#moving-from-styleframetheme) lists the ones whose names changed.
 
 ## Install
 
@@ -41,5 +41,17 @@ Import each recipe from `@inkline/theme` instead, and keep the presets, modifier
 +import { useDesignTokensPreset } from "@styleframe/theme";
 +import { useButtonRecipe } from "@inkline/theme";
 ```
+
+These recipes have another name here, after the component each one styles:
+
+| In `@styleframe/theme` 3.x    | In `@inkline/theme`                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `useOtpRecipe()`              | `useOtpInputRowRecipe()`                                                                             |
+| `useOtpCellRecipe()`          | `useOtpInputCellRecipe()`                                                                            |
+| `useToggleRecipe()`           | `useToggleGroupItemRecipe()`                                                                         |
+| `useInputDateRecipe()`        | `useDatePickerFieldRecipe()`                                                                         |
+| `useInputDateSegmentRecipe()` | `useDatePickerSegmentRecipe()`                                                                       |
+| The six `useCallout…Recipe()` | `useAlertRecipe()`, with a look and options of its own                                               |
+| The Toast's                   | `useToasterRecipe()` for the stack and `useToastRecipe()` for each toast, made for Inkline's Toaster |
 
 Writing a recipe of your own stays a Styleframe feature: `recipe()` and `createUseRecipe` come from Styleframe.

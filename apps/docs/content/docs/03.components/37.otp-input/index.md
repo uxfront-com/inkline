@@ -24,19 +24,19 @@ Here's the styled OTP Input, with its six digits in two groups:
 
 ## At a glance
 
-| Aspect   | OTP Input                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Styled   | [`IOtpInput`](/docs/components/otp-input/styled), which you copy into your project                                           |
-| Headless | [`IOtpInputBase` and `IOtpInputControlBase`](/docs/components/otp-input/headless), from `@inkline/<framework>`               |
-| Recipe   | [`useOtpRecipe()`, `useOtpCellRecipe()` and `useOtpInputRecipe()`](/docs/components/otp-input/recipe), from `@inkline/theme` |
-| Element  | One native `<input>` for the whole code                                                                                      |
-| Codes    | 4 to 10 characters, of digits or of letters and digits                                                                       |
-| Keyboard | The browser's own, as in any text field                                                                                      |
-| Colors   | `light`, `dark` and `neutral`, the default                                                                                   |
-| Variants | `default`, the default, `soft` and `ghost`                                                                                   |
-| Sizes    | `sm`, `md`, the default, and `lg`                                                                                            |
-| States   | Disabled, read-only, required and invalid                                                                                    |
-| Standard | [Open Components OTP Input](https://opencomponents.dev/docs/components/otp-input)                                            |
+| Aspect   | OTP Input                                                                                                                                 |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Styled   | [`IOtpInput`](/docs/components/otp-input/styled), which you copy into your project                                                        |
+| Headless | [`IOtpInputBase` and `IOtpInputControlBase`](/docs/components/otp-input/headless), from `@inkline/<framework>`                            |
+| Recipe   | [`useOtpInputRowRecipe()`, `useOtpInputCellRecipe()` and `useOtpInputRecipe()`](/docs/components/otp-input/recipe), from `@inkline/theme` |
+| Element  | One native `<input>` for the whole code                                                                                                   |
+| Codes    | 4 to 10 characters, of digits or of letters and digits                                                                                    |
+| Keyboard | The browser's own, as in any text field                                                                                                   |
+| Colors   | `light`, `dark` and `neutral`, the default                                                                                                |
+| Variants | `default`, the default, `soft` and `ghost`                                                                                                |
+| Sizes    | `sm`, `md`, the default, and `lg`                                                                                                         |
+| States   | Disabled, read-only, required and invalid                                                                                                 |
+| Standard | [Open Components OTP Input](https://opencomponents.dev/docs/components/otp-input)                                                         |
 
 ## How it fits together
 

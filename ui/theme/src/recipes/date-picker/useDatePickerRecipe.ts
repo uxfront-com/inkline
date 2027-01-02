@@ -17,11 +17,11 @@ const BORDER = "1px";
 const ERROR_LINE = "4px";
 
 /**
- * Date Picker recipe. It sits on the Date Picker's root and styles what `useInputDateRecipe` leaves
+ * Date Picker recipe. It sits on the Date Picker's root and styles what `useDatePickerFieldRecipe` leaves
  * out, by `data-slot`: the button, the labels of a range's two ends and the line under the field. It
  * also lays the field out, with the two ends of a range under each other when there's no room for both.
  *
- * The field itself, `[data-slot="field"]`, takes `useInputDateRecipe`, which draws its fill, border,
+ * The field itself, `[data-slot="field"]`, takes `useDatePickerFieldRecipe`, which draws its fill, border,
  * radius, text and states. So the two line up with the Input in a form, at all five sizes. This recipe
  * takes that field's padding away and gives it to each input, so an input and the button are as tall as
  * the field, 24px at `xs`, and each has a focus ring of its own.
