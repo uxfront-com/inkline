@@ -1,0 +1,45 @@
+name: Turbo build
+description: Builds packages through turbo, with the builds `main` saved, and lists what it restored.
+
+# Call it after the checkout and the setup. Callers never save the cache themselves: ci.yml's Build
+# Packages does, and only on a push to `main`.
+inputs:
+  filter:
+    description: The packages to build, as a turbo filter.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # A push to `main` restores nothing, so each commit there is built in full, and a build that a
+    # wrong key would restore shows within one merge.
+    - name: Restore turbo's cache
+      if: ${{ github.ref != 'refs/heads/main' }}
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .turbo/cache
+        key: turbo-${{ runner.os }}-${{ github.sha }}
+        restore-keys: turbo-${{ runner.os }}-
+
+    - name: Build
+      shell: bash
+      env:
+        FILTER: ${{ inputs.filter }}
+        NODE_ENV: production
+      run: pnpm run build --filter="$FILTER" --summarize
+
+    - name: List what turbo restored
+      shell: bash
+      run: |
+        jq -r '
+          [.tasks[] | select(.cache.status == "HIT")] as $hits
+          | "### Builds turbo restored: \($hits | length) of \(.tasks | length)",
+            "",
+            if ($hits | length) > 0 then
+              "`main` already built each of these from the same inputs, so this job didn\u0027t build them again.",
+              "",
+              ($hits | sort_by(.taskId)[] | "- `\(.taskId)`, inputs `\(.hash)`")
+            else
+              "No saved build has these inputs, so this job built every package."
+            end
+        ' .turbo/runs/*.json >> "$GITHUB_STEP_SUMMARY"

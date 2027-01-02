@@ -3,6 +3,11 @@
 	// Tasks see only the environment variables named here. GitHub's, Playwright's browser path and
 	// the colour flag reach every task without changing what it caches.
 	"globalPassThroughEnv": ["GITHUB_*", "PLAYWRIGHT_BROWSERS_PATH", "FORCE_COLOR"],
+	// What a build reads that turbo can't see from the package's own files and dependencies, so without
+	// these CI would restore a build they have since changed: the Node version, the TypeScript settings
+	// at the root, and Angular's toolchain, which `ui/components` loads by path, so only the lockfile
+	// shows its versions.
+	"globalDependencies": [".node-version", "pnpm-lock.yaml", "tsconfig.json"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],

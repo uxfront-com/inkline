@@ -24,7 +24,8 @@ ui/components/
 │   ├── barrels.ts         # Splits each target's barrel into index.ts (base) and styled.ts, with Angular's slot directives and the types an app writes its data in
 │   ├── registry.ts        # Writes dist/registry/, a registry item for each styled component and framework
 │   ├── api-report.ts      # Checks and writes each framework package's API report (ui/<framework>/test/api.json)
-│   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard
+│   ├── case-shards.ts     # Splits `test:targets --shard` by case, so all of a case's targets run in one shard, and by seconds
+│   ├── case-seconds.ts    # Writes case-seconds.json, the seconds each case takes, from a CI run's log
 │   ├── preview-deploy.ts  # Deploys the eight previews, each to its own Worker
 │   └── newer-deploy.ts    # Tells CI's deploy jobs, the website's too, whether a newer push has already deployed
 ├── src/
@@ -61,7 +62,7 @@ pnpm preview:build  # the same preview as static sites: one per target in previe
 pnpm preview:build:<framework>  # one target's site only, in preview-<framework>/
 pnpm preview:combine  # the full preview alone, from the seven preview-<framework>/ folders
 pnpm preview:deploy --dry-run  # checks the Worker each of the eight sites deploys to, and deploys nothing
-pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, each preview deploys to its own Worker, and an older push never deploys over a newer one. It reads the items `pnpm registry` writes
+pnpm test:recipes   # node --test: no example sets an inline style, each styled component has a numbered anatomy example, src/recipes.ts is current, .styleframe/ declares virtual:styleframe, the barrel split and the API report diff work, each registry item holds everything its files import, a shard keeps a case whole, `ci.yml` has the lockfile's Playwright and every target, each preview deploys to its own Worker, and an older push never deploys over a newer one. It reads the items `pnpm registry` writes
 pnpm test:targets   # unframework test: every case on every target, in Chromium and on the server
 pnpm test:firefox   # the tests of what Firefox does differently, on every target but Astro, in Firefox
 pnpm visual         # unframework visual: every example on every target, compared with the reference
@@ -84,7 +85,7 @@ pnpm visual --target react                         # one target's examples, comp
 - `--update` refuses to run while `CI` is set ("CI never writes artefacts"), so unset it for an update.
 - A second full `test:targets` run in one checkout fails about 130 server-render cases on React and Solid, because Vitest's cache in `node_modules/.vitest-cache`, at the repository's root, goes stale between runs. Delete it before each full run, as the gate in the root [`AGENTS.md`](../../AGENTS.md) does.
 - `test:targets` sets `UF_FRAMES=real`, so the pages run the browser's own animation frames. `@unframework.dev/testing` 0.4.0 runs them on a frame clock by default, and under it the cases that check the live region after a Button starts loading or a Textarea's form resets capture an empty region on every target. A bare `unframework test` runs the clock.
-- `pnpm test:targets -- --shard=<index>/<count>` runs one part of the cases, as CI does. [`scripts/case-shards.ts`](./scripts/case-shards.ts) splits them by case, where Vitest's own split can separate a target from the reference it's compared with, which skips the comparison and still passes.
+- `pnpm test:targets -- --shard=<index>/<count>` runs one part of the cases, as CI does. [`scripts/case-shards.ts`](./scripts/case-shards.ts) splits them by case, where Vitest's own split can separate a target from the reference it's compared with, which skips the comparison and still passes. It gives each shard about the same number of seconds, from `scripts/case-seconds.json`. A case that isn't in that file counts as an average one, so a new case needs no change there. When CI's shards drift apart, write the file again from a green run: `gh run view <run> --log | grep '^Component Tests' | node scripts/case-seconds.ts`.
 - `test:firefox` runs only the files and the test names in [`vitest.firefox.config.ts`](./vitest.firefox.config.ts), today the Toggle Group's `toggle-group/form-reset` tests, and `test:targets` runs them in Chromium too. The other tests compare a render with Chromium's, so they'd fail in Firefox. It fails when no test ran on a target, so a renamed test can't turn it off. `-t "<name>"` runs other tests by name, from the same files.
 
 ## Examples and the preview
