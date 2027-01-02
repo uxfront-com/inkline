@@ -83,6 +83,15 @@ export function actOnToast(id: string): void {
 	dismissToast(id);
 }
 
+/** The next generated ID, skipping any a caller already took with their own `id`. */
+function nextToastId(): string {
+	let id: string;
+	do {
+		id = `toast-${(count += 1)}`;
+	} while (toasts.some((item) => item.id === id));
+	return id;
+}
+
 /**
  * Shows a short message, like "Changes saved", in the Toaster in the page, and announces it politely,
  * without moving focus. The same message again, with the same type and action, shows once and is
@@ -114,7 +123,7 @@ export function toast(
 	);
 	const next: Toast = previous
 		? { ...previous, message, type, action, shown: previous.shown + 1 }
-		: { id: id ?? `toast-${(count += 1)}`, message, type, action, shown: 0 };
+		: { id: id ?? nextToastId(), message, type, action, shown: 0 };
 	update(previous ? toasts.map((item) => (item === previous ? next : item)) : [...toasts, next]);
 	return { id: next.id, dismiss: () => dismissToast(next.id) };
 }
