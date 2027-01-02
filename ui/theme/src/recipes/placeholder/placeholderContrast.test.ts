@@ -73,8 +73,8 @@ describe("placeholder contrast", () => {
 			place: `the ${theme} page`,
 			theme,
 			values,
-			text: "@color.text" as unknown,
-			background: "@color.background" as unknown,
+			text: "@color.text",
+			background: "@color.background",
 		},
 		...card.compoundVariants!.map(({ match, css }) => {
 			const surface = (theme === "dark" ? (css as Slot)["&:dark"] : css) as Slot;
