@@ -1,5 +1,4 @@
 import { describeTargets, it, mount } from "@unframework.dev/testing";
-import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 
 import { expectSaid, listen, tableIn, wait } from "../page";
