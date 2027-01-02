@@ -1,0 +1,17 @@
+{
+	"name": "@inkline/release-bump",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Internal: gives `inkline` at least a minor in every release, before `changeset version` runs.",
+	"type": "module",
+	"scripts": {
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^3.1.0",
+		"@types/node": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

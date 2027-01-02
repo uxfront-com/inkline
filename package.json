@@ -19,7 +19,7 @@
 		"check": "pnpm run format:check && pnpm run lint",
 		"typecheck": "pnpm run build && pnpm run check-types",
 		"clean": "pnpm -r exec rm -rf dist",
-		"ci:version": "changeset version",
+		"ci:version": "node tooling/release-bump/src/cli.ts && changeset version",
 		"ci:prepublish": "pnpm run build",
 		"ci:publish": "pnpm run ci:prepublish && changeset publish"
 	},

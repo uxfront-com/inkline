@@ -34,5 +34,7 @@ jobs:
     uses: uxfront-com/.github/.github/workflows/release.yml@18a1d7cb1576c8053a80f3d166cfefecd470f5b3 # main
     with:
       build: pnpm run ci:prepublish
+      # Gives `inkline` at least a minor, then runs `changeset version`.
+      version-script: pnpm run ci:version
       commit-message: "chore: update versions"
       pr-title: "chore: update versions"
