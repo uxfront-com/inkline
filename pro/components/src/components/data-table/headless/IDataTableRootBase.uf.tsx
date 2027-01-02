@@ -25,7 +25,7 @@ import { followFocus } from "./focus";
 // `<div>` and says nothing.
 export default function IDataTableRootBase({
 	query,
-	count,
+	view,
 	loading = false,
 	error,
 	loadedLabel = "{count} rows",
@@ -34,7 +34,7 @@ export default function IDataTableRootBase({
 	const root = useTemplateRef<HTMLDivElement>();
 	const now = computed(() => ({
 		query: searchText(query),
-		count,
+		count: view.count,
 		loading,
 		error: error ?? "",
 	}));
@@ -42,7 +42,7 @@ export default function IDataTableRootBase({
 	// Kept for `onUnmounted`, where the template ref is already empty on some targets.
 	let element: HTMLElement | undefined;
 	let unfollow: (() => void) | undefined;
-	let known = { query: searchText(query), count, loading, error: error ?? "" };
+	let known = { query: searchText(query), count: view.count, loading, error: error ?? "" };
 
 	onMounted(() => {
 		const el = root.value;

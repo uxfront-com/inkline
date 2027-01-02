@@ -33,12 +33,17 @@ import type { EmbedTheme } from "~/lib/inkline-embed";
  */
 const props = withDefaults(
 	defineProps<{
-		/** The example's component folder and name in Inkline, like `button/ButtonVariants`. */
+		/**
+		 * The example's component folder and name in Inkline, like `button/ButtonVariants`, with `pro/`
+		 * before an Inkline Pro one, like `pro/data-table/DataTablePlayground`.
+		 */
 		example: string;
 		/** What the example shows, which names the frame for screen readers, like "Button variants". */
 		title: string;
 		/** Shows the example's controls beside it, as a playground. */
 		controls?: boolean;
+		/** Shows React on Astro's page, for a component that has no working controls on Astro. */
+		interactive?: boolean;
 		/** The height the frame keeps until the example reports its own, in pixels, so the page jumps less. */
 		height?: number;
 		/**
@@ -48,24 +53,29 @@ const props = withDefaults(
 		 */
 		heightNarrow?: number;
 	}>(),
-	{ controls: false, height: 72 },
+	{ controls: false, interactive: false, height: 72 },
 );
 
 const { current, frameworks } = useFramework();
 const colorMode = useColorMode();
 
-const target = computed(() => inklineTarget(current.value?.value, { controls: props.controls }));
-// The framework the frame shows, which isn't the page's for a playground on Astro.
+const target = computed(() =>
+	inklineTarget(current.value?.value, { controls: props.controls, interactive: props.interactive }),
+);
+// The framework the frame shows, which isn't the page's for a playground or an interactive example on Astro.
 const label = computed(
 	() => frameworks.value.find((option) => option.value === target.value)?.label ?? target.value,
 );
 // Under the frame when it shows another framework than the page's. The page's
 // framework comes from its URL, so the note is in the prerendered HTML.
-const note = computed(() =>
-	target.value === current.value?.value
-		? undefined
-		: `This playground shows ${label.value}, since Astro's static build renders an example with its first props only.`,
-);
+const note = computed(() => {
+	if (target.value === current.value?.value) {
+		return undefined;
+	}
+	return props.interactive
+		? `This demo runs in ${label.value}, since the component has no working controls on Astro.`
+		: `This playground shows ${label.value}, since Astro's static build renders an example with its first props only.`;
+});
 const theme = computed(() => embedTheme(colorMode.value));
 
 const frame = ref<HTMLIFrameElement>();

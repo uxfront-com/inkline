@@ -25,7 +25,7 @@ The paid components, built on the free ones in `ui/`. Their behavior ships on np
 [`headless/data.ts`](./components/src/components/data-table/headless/data.ts) works out what the table shows, with no DOM in it: the search, the order, the page and the selection. The base and the look both call it.
 
 - **Its controls appear once a script runs.** A server's page, and Astro's, has the first page of rows and nothing to press. The look's toolbar is there from the start, with the title and the row count, and keeps the search's room, so no row moves when the controls come in. On Astro that room stays empty where the frame is narrow.
-- **One voice.** The free Table says when rows come, go, load or fail. The frame, `IDataTableRootBase`, says only what a search left, so nobody hears it twice.
+- **One voice.** The free Table says when rows come, go, load or fail. The frame, `IDataTableRootBase`, says only what a search left, so nobody hears it twice. It reads the number from `view`, the page `viewOf()` gives. As a number of its own, the preview would make a control of it and pass it nothing.
 - **The page follows what people do.** A new search or a new order starts on its first page, and a page past the last one becomes the last, unless the app sets a page at the same time. `pageAfter()` decides, for the base and the look.
 - **A search with no match isn't an empty table.** It says `noMatchLabel` with a button that clears the search and gives it focus. The `empty` slot is for a table with no rows and no search.
 - **Don't read the selection in the table's own template.** Give it to `IDataTableBulkBase`. On Qwik, a slot called beside the table redraws all of it on each press, and some rows' boxes keep their old state.
@@ -61,6 +61,7 @@ pnpm --filter @inkline-pro/components test:recipes   # the item build, data.ts a
 pnpm --filter @inkline-pro/components test:targets   # every case on every target
 pnpm --filter @inkline-pro/components visual         # every example on every target
 pnpm --filter @inkline-pro/components dev            # the preview, which never exits
+pnpm --filter @inkline-pro/components preview:build  # each framework's preview, in ui/components/preview-<framework>/pro/, where the docs embed it from. ui/components' preview:build runs it last
 pnpm --filter @inkline-pro/endpoint test             # the endpoint: its logic, then the Worker on Cloudflare's local runtime
 pnpm --filter @inkline-pro/endpoint release:upload   # the built items, to the local bucket
 ```

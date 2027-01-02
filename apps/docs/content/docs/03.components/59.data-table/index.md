@@ -16,11 +16,11 @@ controls.
 It's part of [Inkline Pro](/docs/pro). The headless Data Table is its behavior, and anyone can install
 it. The styled Data Table adds the look, and you copy it with a license key.
 
-Here's the styled one, at a desktop's width and at a phone's:
+Here's the styled one. Search it, sort it by a header, go to another page, and check a few rows to
+archive them:
 
-![A table of orders with "ada" in the search. Beside the title is the number 4, and the four orders from Ada are below, with the pages under them.](/pro/data-table-search.png){width="752" height="359"}
-
-![The same table at a phone's width, with the search under the title.](/pro/data-table-search-phone.png){width="374" height="410"}
+::inkline-example{example="pro/data-table/DataTableBulkActions" title="Orders to search, sort and archive" interactive :height="418" :height-narrow="469"}
+::
 
 ## At a glance
 

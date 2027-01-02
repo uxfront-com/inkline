@@ -18,15 +18,26 @@ const TARGETS = new Set(["react", "vue", "svelte", "solid", "angular", "qwik", "
 // in for a framework the preview doesn't render in.
 const DEFAULT_TARGET = "react";
 
+// What an Inkline Pro example starts with, like `pro/data-table/DataTablePlayground`.
+// Each target's preview holds Pro's examples in a folder of the same name.
+const PRO_PREFIX = "pro/";
+
+/** Whether an example is one of Inkline Pro's, whose source is in `pro/components`. */
+export function isProExample(example: string): boolean {
+	return example.startsWith(PRO_PREFIX);
+}
+
 /**
  * An example's id in Inkline's preview, from its component folder and its name,
  * as `button/ButtonVariants` gives `src/components/button/examples/ButtonVariants`.
+ * A Pro one has the same id without its `pro/`, in a preview of its own.
  */
 export function inklineExampleId(example: string): string {
-	const [component, name, ...rest] = example.split("/");
+	const path = isProExample(example) ? example.slice(PRO_PREFIX.length) : example;
+	const [component, name, ...rest] = path.split("/");
 	if (!component || !name || rest.length) {
 		throw new Error(
-			`An Inkline example is "<component>/<Name>", like "button/ButtonVariants", not ${JSON.stringify(example)}.`,
+			`An Inkline example is "<component>/<Name>", like "button/ButtonVariants", with "pro/" before a Pro one, not ${JSON.stringify(example)}.`,
 		);
 	}
 	return `src/components/${component}/examples/${name}`;
@@ -37,13 +48,17 @@ export function inklineExampleId(example: string): string {
  * in the framework of the page it's on. A framework the preview doesn't render
  * in takes the default. An example with controls never takes Astro, since Astro's
  * static build renders only an example's first props, so a changed control
- * would show a message in place of the component.
+ * would show a message in place of the component. Neither does an interactive
+ * one, whose component has no working controls there.
  */
-export function inklineTarget(framework: string | undefined, { controls = false } = {}): string {
+export function inklineTarget(
+	framework: string | undefined,
+	{ controls = false, interactive = false } = {},
+): string {
 	if (!framework || !TARGETS.has(framework)) {
 		return DEFAULT_TARGET;
 	}
-	if (controls && framework === "astro") {
+	if ((controls || interactive) && framework === "astro") {
 		return DEFAULT_TARGET;
 	}
 	return framework;
@@ -74,7 +89,8 @@ export function inklineEmbedUrl({
 	theme: EmbedTheme;
 	controls?: boolean;
 }): string {
-	const url = new URL("/embed.html", inklinePreviewOrigin(target));
+	const page = isProExample(example) ? `/${PRO_PREFIX}embed.html` : "/embed.html";
+	const url = new URL(page, inklinePreviewOrigin(target));
 	url.searchParams.set("example", inklineExampleId(example));
 	url.searchParams.set("target", target);
 	if (controls) {

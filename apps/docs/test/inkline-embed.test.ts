@@ -7,6 +7,7 @@ import {
 	inklineExampleId,
 	inklinePreviewOrigin,
 	inklineTarget,
+	isProExample,
 	readResizeMessage,
 	themeMessage,
 	themeOnReady,
@@ -33,6 +34,46 @@ describe("inklineExampleId", () => {
 	});
 });
 
+describe("an Inkline Pro example", () => {
+	it("is one that starts with pro/", () => {
+		expect(isProExample("pro/data-table/DataTablePlayground")).toBe(true);
+		expect(isProExample("button/ButtonVariants")).toBe(false);
+		expect(isProExample("progress/ProgressSizes")).toBe(false);
+	});
+
+	it("has the id its own preview gives it, without pro/", () => {
+		expect(inklineExampleId("pro/data-table/DataTablePlayground")).toBe(
+			"src/components/data-table/examples/DataTablePlayground",
+		);
+	});
+
+	it("still needs its component and its name, and nothing more", () => {
+		for (const example of ["pro/", "pro/DataTablePlayground", "pro/data-table/a/b", "pro//A"]) {
+			expect(() => inklineExampleId(example)).toThrow(/<component>\/<Name>/);
+		}
+	});
+
+	it("loads from the pro/ folder of its target's preview", () => {
+		const url = new URL(
+			inklineEmbedUrl({
+				example: "pro/data-table/DataTablePlayground",
+				target: "vue",
+				theme: "dark",
+				controls: true,
+			}),
+		);
+		expect(url.origin).toBe("https://vue.preview.inkline.io");
+		expect(url.pathname).toBe("/pro/embed.html");
+		expect(Object.fromEntries(url.searchParams)).toEqual({
+			example: "src/components/data-table/examples/DataTablePlayground",
+			target: "vue",
+			controls: "true",
+			theme: "dark",
+			resize: "true",
+		});
+	});
+});
+
 describe("inklineTarget", () => {
 	it("shows the reader's framework, for each of the docs' seven", () => {
 		for (const framework of ["react", "vue", "svelte", "solid", "angular", "qwik", "astro"]) {
@@ -49,6 +90,12 @@ describe("inklineTarget", () => {
 		expect(inklineTarget("astro", { controls: true })).toBe("react");
 		expect(inklineTarget("vue", { controls: true })).toBe("vue");
 		expect(inklineTarget("qwik", { controls: true })).toBe("qwik");
+	});
+
+	it("shows an interactive example in React rather than Astro, which has no working controls", () => {
+		expect(inklineTarget("astro", { interactive: true })).toBe("react");
+		expect(inklineTarget("astro", { controls: true, interactive: true })).toBe("react");
+		expect(inklineTarget("vue", { interactive: true })).toBe("vue");
 	});
 });
 

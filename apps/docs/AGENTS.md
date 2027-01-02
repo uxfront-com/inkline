@@ -37,7 +37,6 @@ apps/docs/
 │   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
 │   └── lib/inkline-embed.ts  # the previews' address, and the embed's URL, target and messages
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
-├── public/pro/               # the Pro components' pictures, each at a desktop's and a phone's size
 ├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
 ├── scripts/fetch-history.mjs # before `nuxt generate`: unshallows the clone for the sitemap's dates
 ├── scripts/check-redirects.mjs # asks a host for each old inkline.io URL, and prints each failure
@@ -277,7 +276,12 @@ What Pro is, how it installs and its license are in `05.pro/`. A Pro component's
 - **What a key gets, in the trial, while the subscription runs and after it ends,** is the endpoint's to decide ([ADR-016](../../docs/adrs/016-a-key-follows-its-subscription.md)). Change the pages with it.
 - **A Pro component has no recipe page and no `::component-pieces`.** Its recipe is only in the copied file, so the overview says so in prose.
 - **Its add commands are written by hand,** in a `::code-group`, since `::add-component` writes shadcn's with an address on this site. The test holds them.
-- **It has no live example.** The preview holds the free components, so its pages show pictures from `public/pro/`, each at a desktop's size and at a phone's, at two pixels to one. Take them again when the look changes: build `pnpm --filter @inkline-pro/components exec unframework preview build --target react`, then shoot each example at 768px and at 390px wide.
+- **Its live examples are embedded with `pro/` before the id,** and `interactive`, which shows React on Astro's page for a component with no working controls on Astro. `inkline-examples.test.ts` looks for the source in `pro/components`, and fails without `interactive` on a Pro example whose source says `@requires interactivity`. They need no key. "Multi-framework examples", below, has the rest. A new Pro component needs only its examples and its pages.
+
+  ```md
+  ::inkline-example{example="pro/data-table/DataTablePlayground" title="Data Table playground" controls interactive}
+  ::
+  ```
 
 ## Multi-framework examples
 
@@ -313,16 +317,17 @@ Inside another component, like the `::steps` on the Installation page, open the 
 ::
 ```
 
-- `example` is the example's folder and name, `<component>/<Name>`, for `ui/components/src/components/<component>/examples/<Name>.example.uf.tsx`. `inkline-examples.test.ts` fails on an id with no such file.
+- `example` is the example's folder and name, `<component>/<Name>`, for `ui/components/src/components/<component>/examples/<Name>.example.uf.tsx`. An Inkline Pro one starts with `pro/`, like `pro/data-table/DataTablePlayground`, for the same path in `pro/components`. `inkline-examples.test.ts` fails on an id with no such file.
 - `title` names the frame, with the framework it shows: "Button variants, in Vue". The test fails without one.
 - `controls` shows the example's controls beside it, as a playground.
+- `interactive` shows the example in React on an Astro page, for a component that has no working controls on Astro.
 - `height` is the frame's height in pixels until the example reports its own, 72 by default, and only from 640px wide up when `height-narrow` is set. Set it to the reported height on a tall example, so the page jumps less.
 - `height-narrow` is the frame's height in pixels while it's narrower than 640px, until the example reports its own, and `height` by default. Unframework's preview stacks a playground's controls under the example in a frame that narrow, so a playground sets both: the Button's takes `:height="420" :height-narrow="1304"`. The frame's own width decides, not the window's, so a 768px window can get the wide layout and a 1024px one the narrow layout.
 - The default slot shows under the frame, like a `::framework-switcher` with the code. Nest the switcher with as many colons as the example.
 
-The frame loads from its target's own preview, `https://<target>.preview.inkline.io`, like `https://vue.preview.inkline.io`. `inklinePreviewOrigin()` in `app/lib/inkline-embed.ts` builds that address, the only place it appears. The preview is the deployed one, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it.
+The frame loads from its target's own preview, `https://<target>.preview.inkline.io`, like `https://vue.preview.inkline.io`. `inklinePreviewOrigin()` in `app/lib/inkline-embed.ts` builds that address, the only place it appears. Inkline Pro's examples load from the `pro/` folder of the same site. The preview is the deployed one, not the pull request's own build, so a page shows each example as deployed, not as the pull request changes it.
 
-Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props. The frame says so in a note under it, so the page needs no sentence of its own.
+Its target is the page's framework, and each of the seven has a target of the same name. An example with `controls` on an Astro page shows React, since Astro's static build renders only an example's first props. So does one with `interactive`. The frame says so, and why, in a note under it, so the page needs no sentence of its own.
 
 The built page holds a placeholder of the frame's height, and the frame loads lazily once the page mounts. It follows the docs' color mode by message, without a reload.
 
@@ -400,7 +405,7 @@ Docus's server features have nothing to run on here, so they're off: `mcp.enable
 
 The `/` → `/llms.txt` negotiation for agents and curl is two edge rules in `nitro.vercel.config.routes` in [`nuxt.config.ts`](./nuxt.config.ts), not in `vercel.json`, whose `routes` and `redirects` Vercel ignores once `.vercel/output/config.json` exists. On Vercel builds, Docus now writes the same negotiation as rewrites to `/llms.txt` and `/raw/<path>.md` ahead of those two rules. Any other server-only behavior needs the same treatment or it does nothing; ADR-007 records this as a standing cost.
 
-On Cloudflare, two jobs in [`ci.yml`](../../.github/workflows/ci.yml) deploy the `inkline` Worker on each push to `main` that changes more than guides, and when you run CI by hand on `main`. `Build Website for Cloudflare` runs `pnpm run build` with `WORKERS_CI=1`, and `Deploy Website` runs `wrangler deploy` on the `dist/` it wrote, unless a newer push already has. The build reads the repository variable `NUXT_PUBLIC_AMPLITUDE_API_KEY`, and stops without it, since the site would lose its analytics. The deploy reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the `cloudflare` environment, which only `main` can use. A pull request gets no deploy: Build Website keeps its site as the `website-build` artifact, for any static server.
+On Cloudflare, two jobs in [`ci.yml`](../../.github/workflows/ci.yml) deploy the `inkline` Worker on each push to `main` that changes more than guides, and when you run CI by hand on `main`. `Build Website for Cloudflare` runs `pnpm run build` with `WORKERS_CI=1`, and `Deploy Website` runs `wrangler deploy` on the `dist/` it wrote, unless a newer push already has. `Deploy Website` waits for `Deploy Previews` and runs only if it succeeded, so no page goes live before the examples it embeds. When the previews fail to deploy, rerun that job, and the website follows. CI is the only thing that deploys `main`: Cloudflare's own builds of it are off for both Workers, since they wait for nothing. The build reads the repository variable `NUXT_PUBLIC_AMPLITUDE_API_KEY`, and stops without it, since the site would lose its analytics. The deploy reads the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID` from the `cloudflare` environment, which only `main` can use. A pull request gets no deploy: Build Website keeps its site as the `website-build` artifact, for any static server.
 
 `wrangler` is a dev dependency here, from the `catalog:`, so the deploy runs the pinned version.
 

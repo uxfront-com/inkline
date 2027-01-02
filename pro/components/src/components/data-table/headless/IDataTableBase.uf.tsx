@@ -110,7 +110,7 @@ export default function IDataTableBase<Row extends DataTableRow>({
 	return (
 		<IDataTableRootBase
 			query={query.value}
-			count={view.value.count}
+			view={view.value}
 			loading={loading}
 			error={error}
 			loadedLabel={loadedLabel}

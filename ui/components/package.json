@@ -10,7 +10,7 @@
 		"api:check": "node scripts/api-report.ts check",
 		"api:update": "node scripts/api-report.ts update",
 		"dev": "unframework preview",
-		"preview:build": "pnpm run --workspace-concurrency=4 \"/^preview:build:/\" && pnpm run preview:combine",
+		"preview:build": "pnpm run --workspace-concurrency=4 \"/^preview:build:/\" && pnpm run preview:combine && pnpm --filter @inkline-pro/components run preview:build",
 		"preview:build:react": "unframework preview build --target react --out preview-react && cp preview.headers preview-react/_headers",
 		"preview:build:vue": "unframework preview build --target vue --out preview-vue && cp preview.headers preview-vue/_headers",
 		"preview:build:svelte": "unframework preview build --target svelte --out preview-svelte && cp preview.headers preview-svelte/_headers",

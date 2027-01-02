@@ -220,22 +220,6 @@ describe("the Data Table's pages", () => {
 		const template = menu.slice(menu.indexOf("<template>")).replaceAll(/<!--[\s\S]*?-->/g, "");
 		expect(template).toContain("<DocsSidebarNavigation />");
 	});
-
-	it("show pictures that exist, each at a desktop's size and at a phone's", () => {
-		const shown = pro.flatMap(({ text }) =>
-			[...text.matchAll(/!\[([^\]]*)\]\((\/pro\/[^)]+)\)\{width="(\d+)"/g)].map(
-				([, alt, src, width]) => ({ alt: alt!, src: src!, width: Number(width) }),
-			),
-		);
-		expect(shown.some(({ width }) => width > 700)).toBe(true);
-		for (const { alt, src, width } of shown) {
-			expect(alt, src).not.toBe("");
-			expect(width < 400, src).toBe(src.endsWith("-phone.png"));
-			// A PNG holds its width in the bytes from 16, and these are twice the size they show at.
-			const png = readFileSync(`${root}apps/docs/public${src}`);
-			expect(png.readUInt32BE(16), src).toBe(width * 2);
-		}
-	});
 });
 
 describe("the README", () => {

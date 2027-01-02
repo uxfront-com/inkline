@@ -129,7 +129,7 @@ export default function IDataTable<Row extends DataTableRow>({
 			class={dataTableRecipe({ size })}
 			data-size={size}
 			query={query.value}
-			count={view.value.count}
+			view={view.value}
 			loading={loading}
 			error={error}
 			loadedLabel={loadedLabel}

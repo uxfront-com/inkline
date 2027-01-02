@@ -648,7 +648,12 @@ jobs:
   # Runs on `main` overlap, so each job has a queue that runs one deploy at a time and drops none.
   # Before it deploys, it looks for a newer run that already has, and then leaves the site alone
   # (ui/components/scripts/newer-deploy.ts). A failed deploy turns the run red and doesn't stop the
-  # other one.
+  # other one, but for one case: the website waits for the previews and deploys only if they did, since
+  # its pages embed the examples the previews serve (apps/docs/AGENTS.md, "Deploy"). Rerun a failed
+  # Deploy Previews and the website follows.
+  #
+  # Only these jobs deploy `main`. Cloudflare's own builds of it are off for both Workers, since they
+  # wait for nothing and could publish a page before the examples in it.
   deploy-previews:
     name: Deploy Previews
     runs-on: ubuntu-latest
@@ -699,8 +704,10 @@ jobs:
   deploy-website:
     name: Deploy Website
     runs-on: ubuntu-latest
-    needs: build-website-cloudflare
-    if: ${{ !cancelled() && needs.build-website-cloudflare.result == 'success' }}
+    needs: [build-website-cloudflare, deploy-previews]
+    if: >-
+      ${{ !cancelled() && needs.build-website-cloudflare.result == 'success'
+      && needs.deploy-previews.result == 'success' }}
     timeout-minutes: 20
     environment: cloudflare
     concurrency:
