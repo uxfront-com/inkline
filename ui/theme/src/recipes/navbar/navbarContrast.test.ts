@@ -3,7 +3,7 @@ import { useDesignTokensPreset, useModifiersPreset, useUtilitiesPreset } from "@
 import { consumeCSS } from "@styleframe/transpiler";
 import { formatHex, interpolate, wcagContrast } from "culori";
 
-import { useNavigationMenuRecipe } from "../nav";
+import { useNavigationMenuRecipe } from "../navigation-menu";
 import { useNavbarRecipe } from "./useNavbarRecipe";
 
 type Theme = "light" | "dark";

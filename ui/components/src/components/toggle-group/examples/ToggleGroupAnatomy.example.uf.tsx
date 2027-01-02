@@ -12,7 +12,7 @@ const options = [
 // The diagram pictures the list below, so the stage is `inert` and every marker is `aria-hidden`. An
 // item is positioned, so the markers of its parts sit inside its `leading` slot and follow it. What's
 // inside an item is marked on the one that's off, since the lines have the color of the other's fill. The
-// focus ring is drawn on the first item as `useToggleRecipe.ts` draws it on `:focus-visible`: 2px solid
+// focus ring is drawn on the first item as `useToggleGroupItemRecipe.ts` draws it on `:focus-visible`: 2px solid
 // `@color.primary`, 2px outside the item. The control can't be seen, and the group has no border, so a
 // dashed outline shows the edge of each.
 /**

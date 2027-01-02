@@ -66,7 +66,7 @@ pnpm run test         # every package's Vitest through Turbo, but not the compon
 pnpm run test:packages [framework...]   # packs each framework package and checks it in a fresh project, and that Pro's hold no look, after a build. It needs the npm registry
 pnpm run test:registry [framework...]   # adds the Button to each framework's starter app with `inkline add` and shadcn's command, and renders it, on Qwik uses the File Upload and type-checks the List, installs and uses Pro's package, and adds Pro's Data Table from a local endpoint with a key, after a build. It needs the npm registry
 pnpm run test:installs                  # runs `inkline add` in a monorepo installed by npm, pnpm, Yarn 1, Yarn 4 and Bun, after a build. It needs the npm registry
-pnpm --filter @inkline/components test:recipes   # src/recipes.ts, .styleframe/, the barrel split, the API report, the registry items, the split of the component tests over shards, no inline style in an example and an anatomy example for each styled component
+pnpm --filter @inkline/components test:recipes   # src/recipes.ts, the recipe folders' names, .styleframe/, the barrel split, the API report, the registry items, the split of the component tests over shards, no inline style in an example and an anatomy example for each styled component
 pnpm --filter @inkline/components build          # Unframework's output for every target, in ui/components/dist/<target>, and the registry items in dist/registry/<target>
 pnpm --filter website generate && pnpm --filter website test:build && pnpm --filter website check:seo   # the website, as CI's Build Website runs it
 ```
@@ -127,7 +127,7 @@ For which doc to update when something else changes, see [docs/maintenance.md](.
 
 ## Releases
 
-A merge to `main` runs [`changesets.yml`](./.github/workflows/changesets.yml), which calls the shared release workflow in `uxfront-com/.github` with npm trusted publishing. While changesets are pending, it opens or updates the "chore: update versions" PR. Merging that PR publishes every package whose version isn't on npm yet, then tags and releases it. So far, npm holds only `0.0.0` placeholders of the `@inkline/*` packages, none yet of `@inkline/shared`, and `inkline` 2.6.1, the old Vue command that `tooling/cli` replaces at 3.0.0. [docs/release-process.md](./docs/release-process.md) has the whole flow.
+A merge to `main` runs [`changesets.yml`](./.github/workflows/changesets.yml), which calls the shared release workflow in `uxfront-com/.github` with npm trusted publishing. While changesets are pending, it opens or updates the "chore: update versions" PR. Merging that PR publishes every package whose version isn't on npm yet, then tags and releases it. The `@inkline/*` and `@inkline-pro/*` packages and the `inkline` command are all on npm, so a removed or renamed export reaches people who use it. [docs/release-process.md](./docs/release-process.md) has the whole flow.
 
 - **Never rename `changesets.yml`.** The trusted publisher names the file, so a renamed one fails the publish with a misleading E404.
 - **A change to a published package needs a changeset**, written to `.changeset/`. A component change needs one for each affected `@inkline/<framework>`, or `@inkline-pro/<framework>` for a Pro one, since it ships through them, and a recipe change one for `@inkline/theme` as well. `@inkline/components`, `website`, `@inkline-pro/components` and `@inkline-pro/endpoint` are on the ignore list in `.changeset/config.json`, and a change to the docs alone needs none.

@@ -26,18 +26,18 @@ button for the calendar:
 
 ## At a glance
 
-| Aspect              | Date Picker                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Component           | [`IDatePicker`](/docs/components/date-picker/styled), copied into your project                                   |
-| Headless            | [`IDatePickerBase`](/docs/components/date-picker/headless), from your framework's package                        |
-| Recipes             | [`useDatePickerRecipe()` and `useInputDateRecipe()`](/docs/components/date-picker/recipe), from `@inkline/theme` |
-| Element             | A text `<input>` for each date, a `<button>` that opens the calendar and a line that says the date in words      |
-| Value               | A date as `YYYY-MM-DD`, or `{ start, end }` with `range`                                                         |
-| Calendar            | The [Calendar](/docs/components/calendar), in a [Popover](/docs/components/popover)                              |
-| Colors and variants | `light`, `dark` and `neutral`, the default, each as `default`, `soft` or `ghost`                                 |
-| Sizes               | `xs`, `sm`, `md`, the default, `lg` and `xl`, the same as the Input's                                            |
-| States              | Wrong, required, read-only and disabled                                                                          |
-| Standard            | [Open Components Date Picker](https://opencomponents.dev/docs/components/date-picker)                            |
+| Aspect              | Date Picker                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Component           | [`IDatePicker`](/docs/components/date-picker/styled), copied into your project                                         |
+| Headless            | [`IDatePickerBase`](/docs/components/date-picker/headless), from your framework's package                              |
+| Recipes             | [`useDatePickerRecipe()` and `useDatePickerFieldRecipe()`](/docs/components/date-picker/recipe), from `@inkline/theme` |
+| Element             | A text `<input>` for each date, a `<button>` that opens the calendar and a line that says the date in words            |
+| Value               | A date as `YYYY-MM-DD`, or `{ start, end }` with `range`                                                               |
+| Calendar            | The [Calendar](/docs/components/calendar), in a [Popover](/docs/components/popover)                                    |
+| Colors and variants | `light`, `dark` and `neutral`, the default, each as `default`, `soft` or `ghost`                                       |
+| Sizes               | `xs`, `sm`, `md`, the default, `lg` and `xl`, the same as the Input's                                                  |
+| States              | Wrong, required, read-only and disabled                                                                                |
+| Standard            | [Open Components Date Picker](https://opencomponents.dev/docs/components/date-picker)                                  |
 
 ## How it fits together
 
@@ -51,7 +51,7 @@ styled Date Picker:
 The text fields, the button, the errors and what the form sends. It reads what people type in each language, and opens a headless Calendar in a headless Popover. It has no styles.
 
 #recipe
-The classes of the root, with a look for the button, the labels and the line under the field. `useInputDateRecipe()` draws the field itself. They have no markup.
+The classes of the root, with a look for the button, the labels and the line under the field. `useDatePickerFieldRecipe()` draws the field itself. They have no markup.
 
 #styled
 The headless Date Picker with both recipes' classes, and the styled Calendar and Popover in place of the headless ones. It's the one you copy into your project.

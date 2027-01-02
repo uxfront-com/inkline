@@ -29,7 +29,7 @@ icons:
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Styled   | [`IToggleGroup`](/docs/components/toggle-group/styled), which you copy into your project                                                        |
 | Headless | [`IToggleGroupBase`, `IToggleGroupRadioBase` and `IToggleGroupButtonBase`](/docs/components/toggle-group/headless), from `@inkline/<framework>` |
-| Recipe   | [`useToggleGroupRecipe()` and `useToggleRecipe()`](/docs/components/toggle-group/recipe), from `@inkline/theme`                                 |
+| Recipe   | [`useToggleGroupRecipe()` and `useToggleGroupItemRecipe()`](/docs/components/toggle-group/recipe), from `@inkline/theme`                        |
 | Element  | Native radios with one on, and `<button>`s with `aria-pressed` with several on                                                                  |
 | Keyboard | The browser's own: the arrow keys between radios, and `Space` or `Enter` on a button                                                            |
 | Variants | `solid`, the default, `outline` and `ghost`                                                                                                     |
@@ -50,7 +50,7 @@ its items. Put them together and you get the styled Toggle Group:
 The group, its role and its name, with a radio or a button for each item in two more parts. It has no classes.
 
 #recipe
-The classes of the row or the column, and the space in it. A second recipe, `useToggleRecipe()`, styles each item. They have no markup.
+The classes of the row or the column, and the space in it. A second recipe, `useToggleGroupItemRecipe()`, styles each item. They have no markup.
 
 #styled
 The headless parts with the classes of both recipes, from a list of options. It's the one you copy into your project.

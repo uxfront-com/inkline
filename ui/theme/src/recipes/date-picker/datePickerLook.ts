@@ -2,7 +2,7 @@ import { FIELD_MUTED_TEXT } from "../input/createFieldRecipe";
 
 /**
  * What each size sets, by the tokens' names without `date-picker.`. `height` and `padding` are
- * `useInputDateRecipe`'s, which `useDatePickerRecipe.test.ts` checks.
+ * `useDatePickerFieldRecipe`'s, which `useDatePickerRecipe.test.ts` checks.
  */
 export const datePickerSizes = {
 	xs: { height: "1.5rem", padding: "0.5rem", "icon.size": "0.875rem" },
