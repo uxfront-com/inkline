@@ -36,7 +36,7 @@
 		"vite": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/qwik": ">=0.4.0",
+		"@inkline/qwik": ">=0.5.0",
 		"@qwik.dev/core": "2.0.0-rc.5"
 	},
 	"qwik": "./dist/index.qwik.mjs"

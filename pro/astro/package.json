@@ -33,7 +33,7 @@
 		"tsdown": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/astro": ">=0.4.0",
+		"@inkline/astro": ">=0.5.0",
 		"astro": "^7"
 	}
 }
