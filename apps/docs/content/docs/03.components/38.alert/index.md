@@ -3,6 +3,7 @@ title: Alert
 description: Inkline's Alert in three pieces, the headless markup, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 An alert tells people something they need to know or fix, right on the page where it

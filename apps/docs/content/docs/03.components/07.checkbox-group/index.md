@@ -3,6 +3,7 @@ title: Checkbox Group
 description: The Checkbox Group in three pieces, its headless behavior, its recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A checkbox group lets people pick any number of options that answer one

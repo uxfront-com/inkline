@@ -3,6 +3,7 @@ title: Confirm Dialog
 description: Inkline's Confirm Dialog in three pieces, its behavior, its look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A confirm dialog asks people one question before something they can't undo, like

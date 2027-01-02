@@ -3,6 +3,7 @@ title: Chat Message
 description: Inkline's Chat Message in three pieces, the headless markup, the recipe's look and the styled component, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A chat message is one turn in a conversation, between people or with an assistant. People read who

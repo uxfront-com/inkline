@@ -3,6 +3,7 @@ title: Popover
 description: Inkline's Popover in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A popover lets people change a few settings, fill in a short form or read a hint

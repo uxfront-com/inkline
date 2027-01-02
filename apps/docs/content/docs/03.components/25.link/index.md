@@ -3,6 +3,7 @@ title: Link
 description: Inkline's Link in three pieces, the headless markup, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 Links take people to a page, a section or a file. Inkline's Link renders a native

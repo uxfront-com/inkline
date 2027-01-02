@@ -3,6 +3,7 @@ title: Toggle Group
 description: Inkline's Toggle Group in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Actions
 ---
 
 A toggle group lets people switch between a few short choices and see the effect at once,

@@ -3,6 +3,7 @@ title: Slider
 description: Inkline's Slider in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A slider lets people pick a rough value on a scale they know, like a volume, or a range,

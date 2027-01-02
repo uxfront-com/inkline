@@ -3,6 +3,7 @@ title: Navbar
 description: Inkline's Navbar in three pieces, the headless behavior, the recipe's look and the styled component they make.
 navigation:
   title: Overview
+  category: Layout
 ---
 
 The bar at the top of a site is how people get home, move to another page, search and reach their

@@ -3,6 +3,7 @@ title: Stepper
 description: Inkline's Stepper in three pieces, the headless steps, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 A stepper shows people which step of a longer task they're on, what's done and what's left. In

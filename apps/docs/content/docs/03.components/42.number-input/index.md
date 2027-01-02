@@ -3,6 +3,7 @@ title: Number Input
 description: Inkline's Number Input in three pieces, the headless behavior, the recipe's look and the styled field, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A number input lets people type an exact amount or step to it, like a quantity, a price or a weight.

@@ -3,6 +3,7 @@ title: Tag Group
 description: Inkline's Tag Group in three pieces, the headless list, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A tag group holds the tags that belong together, like an issue's labels, a post's

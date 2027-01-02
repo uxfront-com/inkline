@@ -3,6 +3,7 @@ title: Time Picker
 description: Inkline's Time Picker in three pieces, the headless behavior, the recipe's look and the styled field, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A time picker lets people type a time or pick it from a list, like a meeting, a pickup or the start of a

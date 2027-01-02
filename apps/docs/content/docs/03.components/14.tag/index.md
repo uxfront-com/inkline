@@ -3,6 +3,7 @@ title: Tag
 description: Inkline's Tag in three pieces, the headless markup, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A tag says what something is about, like a post's topic, an issue's label or a

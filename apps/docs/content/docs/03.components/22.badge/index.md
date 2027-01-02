@@ -3,6 +3,7 @@ title: Badge
 description: Inkline's Badge in three pieces, the headless markup, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A badge shows people a status or a count at a glance, like "New" on a feature, "Paid"

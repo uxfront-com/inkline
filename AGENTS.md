@@ -120,7 +120,7 @@ Each of these changes in one PR, and two PRs that touch the same one collide:
 - **The API reports:** a new component or an API change rewrites every `ui/<framework>/test/api.json`, all seven of them.
 - **The expectations** under `ui/components/test/<family>/<case>/__expected__/`: what every target is held to, rewritten only with `test:targets --update`.
 - **Example names:** the website embeds each example by name (`::inkline-example{example="button/ButtonVariants"}` in `apps/docs/content/docs/**`), so renaming an `examples/<Example>.example.uf.tsx` updates those pages in the same PR.
-- **The website's navigation:** the `<NN>.` numbering under `apps/docs/content/docs/`, each section's `.navigation.yml` and `apps/docs/app/app.config.ts`.
+- **The website's navigation:** the `<NN>.` numbering under `apps/docs/content/docs/`, each section's `.navigation.yml`, each component's `category` with `apps/docs/app/data/categories.ts`, and `apps/docs/app/app.config.ts`.
 - **ADR and RFC numbers:** the indexes in `docs/adrs/README.md` and `docs/rfcs/README.md`.
 - **Dependencies:** `pnpm-workspace.yaml` (the `catalog:` and the Styleframe ranges) and `pnpm-lock.yaml`.
 
