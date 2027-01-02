@@ -1,0 +1,11 @@
+{
+	"description": "The styled placeholder: a label, none, a slot, a flex row, a 60-character word, and sizes from the page's own classes.",
+	"ssr": {
+		"label": { "props": { "label": "Hero image" } },
+		"bare": { "props": {} },
+		"slot": { "props": { "scenario": "slot" } },
+		"row": { "props": { "scenario": "row" } },
+		"long": { "props": { "scenario": "long" } },
+		"sized": { "props": { "scenario": "sized" } }
+	}
+}

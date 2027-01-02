@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {}",
+      "dom": [
+        "<div>",
+        "  <div>",
+        "    <span data-slot=\"label\"></span>",
+        "  </div>",
+        "</div>"
+      ],
+      "aria": [],
+      "events": {}
+    }
+  ]
+}
