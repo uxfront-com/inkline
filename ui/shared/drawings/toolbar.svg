@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Toolbar: two tools and two toggles with a separator between them, and focus on the first. -->
+	<rect class="paper" x="24" y="44" width="40" height="32" rx="8" />
+	<rect class="text" x="34" y="57" width="20" height="6" rx="3" />
+	<rect class="stroke" x="20" y="40" width="48" height="40" rx="11" />
+	<rect class="paper" x="72" y="44" width="40" height="32" rx="8" />
+	<rect class="text" x="82" y="57" width="20" height="6" rx="3" />
+	<path class="stroke" d="M120 44 v32" />
+	<rect class="accent" x="128" y="44" width="40" height="32" rx="8" />
+	<rect class="on-accent" x="138" y="57" width="20" height="6" rx="3" />
+	<rect class="paper" x="176" y="44" width="40" height="32" rx="8" />
+	<rect class="text" x="186" y="57" width="20" height="6" rx="3" />
+</svg>

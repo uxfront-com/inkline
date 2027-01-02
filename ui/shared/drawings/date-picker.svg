@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Date Picker: a date with its button and the line under it, and the calendar open with a day picked. -->
+	<rect class="paper" x="52" y="8" width="136" height="26" rx="6" />
+	<rect class="text" x="62" y="18" width="52" height="6" rx="3" />
+	<rect class="stroke-accent" x="168" y="15" width="12" height="12" rx="2.5" />
+	<path class="stroke-accent" d="M168 19.5 h12 M171.5 13 v3 M176.5 13 v3" />
+	<rect class="line" x="52" y="40" width="76" height="4" rx="2" />
+	<rect class="paper" x="92" y="50" width="96" height="62" rx="6" />
+	<circle class="line" cx="106" cy="64" r="3.5" />
+	<circle class="line" cx="123" cy="64" r="3.5" />
+	<circle class="line" cx="140" cy="64" r="3.5" />
+	<circle class="line" cx="157" cy="64" r="3.5" />
+	<circle class="line" cx="174" cy="64" r="3.5" />
+	<circle class="line" cx="106" cy="81" r="3.5" />
+	<circle class="line" cx="123" cy="81" r="3.5" />
+	<circle class="accent" cx="140" cy="81" r="5.5" />
+	<circle class="line" cx="157" cy="81" r="3.5" />
+	<circle class="line" cx="174" cy="81" r="3.5" />
+	<circle class="line" cx="106" cy="98" r="3.5" />
+	<circle class="line" cx="123" cy="98" r="3.5" />
+	<circle class="line" cx="140" cy="98" r="3.5" />
+	<circle class="line" cx="157" cy="98" r="3.5" />
+	<circle class="line" cx="174" cy="98" r="3.5" />
+</svg>

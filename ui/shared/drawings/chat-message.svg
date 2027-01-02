@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Chat Message: a message with its avatar and its author, and the reader's own on the other side. -->
+	<circle class="tint-accent" cx="50" cy="26" r="10" />
+	<rect class="text" x="68" y="17" width="40" height="6" rx="3" />
+	<rect class="paper" x="68" y="29" width="104" height="36" rx="8" />
+	<rect class="line" x="78" y="39" width="84" height="5" rx="2.5" />
+	<rect class="line" x="78" y="50" width="56" height="5" rx="2.5" />
+	<rect class="text" x="180" y="73" width="22" height="6" rx="3" />
+	<rect class="tint-accent" x="118" y="85" width="84" height="22" rx="8" />
+	<rect class="line" x="128" y="93.5" width="64" height="5" rx="2.5" />
+</svg>

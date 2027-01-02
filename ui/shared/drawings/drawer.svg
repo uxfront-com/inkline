@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Drawer: a panel on the end edge, at full height, with the page dimmed behind it. -->
+	<rect class="line" x="20" y="16" width="80" height="6" rx="3" />
+	<rect class="line" x="20" y="32" width="200" height="5" rx="2.5" />
+	<rect class="line" x="20" y="44" width="180" height="5" rx="2.5" />
+	<rect class="line" x="20" y="56" width="196" height="5" rx="2.5" />
+	<rect class="line" x="20" y="68" width="150" height="5" rx="2.5" />
+	<rect class="backdrop" width="240" height="120" />
+	<rect class="paper" x="136" y="-1" width="105" height="122" />
+	<rect class="text" x="148" y="14" width="48" height="7" rx="3.5" />
+	<path class="stroke" d="M218 14 l7 7 m0 -7 l-7 7" />
+	<rect class="line" x="148" y="34" width="76" height="5" rx="2.5" />
+	<rect class="line" x="148" y="46" width="60" height="5" rx="2.5" />
+	<rect class="line" x="148" y="58" width="70" height="5" rx="2.5" />
+	<rect class="paper" x="148" y="94" width="34" height="14" rx="4" />
+	<rect class="accent" x="190" y="94" width="34" height="14" rx="4" />
+</svg>

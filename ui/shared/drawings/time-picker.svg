@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Time Picker: a time with its button, and the list open with the time picked and one taken. -->
+	<rect class="paper" x="52" y="8" width="136" height="26" rx="6" />
+	<rect class="text" x="62" y="18" width="40" height="6" rx="3" />
+	<circle class="stroke-accent" cx="174" cy="21" r="6" />
+	<path class="stroke-accent" d="M174 17.5 v3.5 l2.5 1.5" />
+	<rect class="paper" x="52" y="40" width="136" height="72" rx="6" />
+	<rect class="line" x="62" y="49" width="40" height="6" rx="3" />
+	<rect class="text" x="62" y="65" width="40" height="6" rx="3" />
+	<path class="stroke-accent" d="m169 68 3.5 3.5 6 -7" />
+	<rect class="line" x="62" y="81" width="40" height="6" rx="3" />
+	<rect class="line" x="134" y="82" width="44" height="4" rx="2" />
+	<rect class="line" x="62" y="97" width="40" height="6" rx="3" />
+</svg>

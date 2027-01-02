@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Placeholder: a dashed box with a label in the middle, above two lines of real text. -->
+	<rect class="stroke" x="52" y="18" width="136" height="58" rx="6" stroke-dasharray="5 5" />
+	<rect class="accent" x="94" y="44" width="52" height="6" rx="3" />
+	<rect class="text" x="52" y="87" width="88" height="6" rx="3" />
+	<rect class="line" x="52" y="99" width="136" height="5" rx="2.5" />
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Spinner: a track, and the arc that turns around it. -->
+	<circle class="track" cx="120" cy="60" r="22" />
+	<path class="arc" d="M120 38 A22 22 0 0 1 142 60" />
+</svg>

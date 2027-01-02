@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Color Picker: a hex field over its panel, with the square and the hue track. -->
+	<rect class="paper" x="52" y="8" width="136" height="26" rx="6" />
+	<rect class="accent" x="59" y="14" width="14" height="14" rx="3" />
+	<rect class="text" x="82" y="18" width="46" height="6" rx="3" />
+	<rect class="line" x="52" y="40" width="64" height="4" rx="2" />
+	<rect class="paper" x="52" y="50" width="104" height="62" rx="6" />
+	<rect class="tint-accent" x="60" y="58" width="68" height="46" rx="3" />
+	<circle class="stroke-accent" cx="108" cy="72" r="5" />
+	<rect class="line" x="136" y="58" width="12" height="46" rx="3" />
+	<rect class="accent" x="134" y="76" width="16" height="5" rx="2.5" />
+</svg>

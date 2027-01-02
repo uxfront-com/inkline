@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Skeleton: a circle beside two lines of text, above a block. -->
+	<circle class="line" cx="66" cy="36" r="14" />
+	<rect class="line" x="90" y="26" width="100" height="7" rx="3.5" />
+	<rect class="line" x="90" y="40" width="60" height="7" rx="3.5" />
+	<rect class="line" x="52" y="62" width="138" height="38" rx="6" />
+</svg>

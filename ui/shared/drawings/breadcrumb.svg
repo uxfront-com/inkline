@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Breadcrumb: two steps and the current page, with a chevron before all but the first. -->
+	<rect class="accent" x="36" y="57" width="36" height="6" rx="3" />
+	<path class="stroke" d="M82 55l5 5l-5 5" />
+	<rect class="accent" x="97" y="57" width="44" height="6" rx="3" />
+	<path class="stroke" d="M151 55l5 5l-5 5" />
+	<rect class="text" x="166" y="56" width="38" height="8" rx="4" />
+</svg>

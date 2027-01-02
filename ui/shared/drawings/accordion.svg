@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Accordion: three sections with a line between them, the first one open. -->
+	<rect class="paper" x="52" y="12" width="136" height="96" rx="8" />
+	<rect class="text" x="64" y="24" width="64" height="6" rx="3" />
+	<path class="stroke" d="M167 29.5 l5 -5 l5 5" />
+	<rect class="line" x="64" y="39" width="104" height="5" rx="2.5" />
+	<rect class="line" x="64" y="49" width="80" height="5" rx="2.5" />
+	<rect class="line" x="52" y="62" width="136" height="1.5" />
+	<rect class="text" x="64" y="71" width="76" height="6" rx="3" />
+	<path class="stroke" d="M167 71.5 l5 5 l5 -5" />
+	<rect class="line" x="52" y="85" width="136" height="1.5" />
+	<rect class="text" x="64" y="94" width="52" height="6" rx="3" />
+	<path class="stroke" d="M167 94.5 l5 5 l5 -5" />
+</svg>

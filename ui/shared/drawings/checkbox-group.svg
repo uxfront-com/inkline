@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Checkbox Group: three options, two of them checked. -->
+	<rect class="accent" x="78" y="27" width="18" height="18" rx="4" />
+	<path class="check" d="M82 36 l3.5 3.5 l6 -7" />
+	<rect class="text" x="106" y="33" width="64" height="6" rx="3" />
+	<rect class="paper" x="78" y="51" width="18" height="18" rx="4" />
+	<rect class="text" x="106" y="57" width="48" height="6" rx="3" />
+	<rect class="accent" x="78" y="75" width="18" height="18" rx="4" />
+	<path class="check" d="M82 84 l3.5 3.5 l6 -7" />
+	<rect class="text" x="106" y="81" width="56" height="6" rx="3" />
+</svg>

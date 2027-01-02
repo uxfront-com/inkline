@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Radio Group: three options, the middle one picked. -->
+	<circle class="paper" cx="87" cy="36" r="9" />
+	<rect class="text" x="106" y="33" width="56" height="6" rx="3" />
+	<circle class="paper-accent" cx="87" cy="60" r="9" />
+	<circle class="accent" cx="87" cy="60" r="4.5" />
+	<rect class="text" x="106" y="57" width="64" height="6" rx="3" />
+	<circle class="paper" cx="87" cy="84" r="9" />
+	<rect class="text" x="106" y="81" width="48" height="6" rx="3" />
+</svg>

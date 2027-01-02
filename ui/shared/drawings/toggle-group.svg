@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Toggle Group: three items in a row, with the first one on. -->
+	<rect class="accent" x="36" y="44" width="52" height="32" rx="8" />
+	<rect class="on-accent" x="48" y="57" width="28" height="6" rx="3" />
+	<rect class="paper" x="94" y="44" width="52" height="32" rx="8" />
+	<rect class="text" x="106" y="57" width="28" height="6" rx="3" />
+	<rect class="paper" x="152" y="44" width="52" height="32" rx="8" />
+	<rect class="text" x="164" y="57" width="28" height="6" rx="3" />
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Textarea: lines of text and a resize grip. -->
+	<rect class="paper" x="50" y="22" width="140" height="76" rx="6" />
+	<rect class="text" x="62" y="36" width="104" height="5" rx="2.5" />
+	<rect class="text" x="62" y="48" width="112" height="5" rx="2.5" />
+	<rect class="text" x="62" y="60" width="72" height="5" rx="2.5" />
+	<path class="stroke" d="M176 92 L184 84 M180 92 L184 88" />
+</svg>

@@ -1,6 +1,6 @@
 # @inkline/shared
 
-What Inkline's packages have to agree on. At run time, that's the page's one live region and its one stack of open dialogs. At build time, it's the settings the framework packages build with.
+What Inkline's packages have to agree on. At run time, that's the page's one live region and its one stack of open dialogs. At build time, it's the settings the framework packages build with. It also ships a drawing of each component, which Inkline's website shows and Open Components can load from npm.
 
 A project can have two sets of components in a page, Inkline's and Inkline Pro's, and each comes in its own package. With a copy of the live region in each, screen readers would get two, and a dialog opened from one package wouldn't give focus back to the other.
 
@@ -9,6 +9,7 @@ A project can have two sets of components in a page, Inkline's and Inkline Pro's
 - `src/announcer.ts` keeps the live region, and `src/modal.ts` does what a modal dialog does in the page. [`ui/components/AGENTS.md`](../components/AGENTS.md) explains how the components use both, under "The live region" and "The Dialog".
 - `src/page.ts` holds the state of both, in one object.
 - `config/` holds the build settings: [`unframework.ts`](./config/unframework.ts), [`styleframe.ts`](./config/styleframe.ts), [`oxlint.ts`](./config/oxlint.ts), and one file for each framework in `vite/`, `tsdown/` and `tsconfig/`.
+- `drawings/` holds one SVG file for each component, and [`drawings.css`](./drawings/drawings.css), their colors.
 
 ## The page's state
 
@@ -37,6 +38,20 @@ export default viteConfig(import.meta.dirname);
 - **A package with no `./styled` export has no look,** like Inkline Pro's. [`config/entries.ts`](./config/entries.ts) reads that from its `package.json`, so it gets one entry, no Styleframe plugin and no stylesheet.
 - **A setting that names one component family stays in Inkline's own file,** like the overrides in the root [`oxlint.config.ts`](../../oxlint.config.ts) and the `include` of [`ui/astro/tsconfig.json`](../astro/tsconfig.json).
 - **The tsconfig files ship from `config/tsconfig/`, at the path `extends` names.** Angular's compiler never reads a package's `exports` for them. When it can't find the file, it drops `angularCompilerOptions` with no error, and `@inkline/angular` ships compiled for one Angular version only. `test/dist.test.ts` in `ui/angular` checks for that.
+
+## The component drawings
+
+Each file in `drawings/` is a picture of one component, for its card on the components' Overview at `/docs/<framework>/components`. A new component needs its drawing here and its card there ([`apps/docs/AGENTS.md`](../../apps/docs/AGENTS.md#the-components-overview)).
+
+- **Name the file as the component's docs folder,** without its number, like `button.svg`. The card finds the drawing by that name. `@inkline/shared/drawings/<name>.svg` is public, so a renamed file is a breaking change.
+- **Start from a drawing that's here,** and keep its `<svg>` line as it is. `src/drawings.test.ts` compares that line, and allows only `<rect>`, `<circle>` and `<path>`.
+- **Color a shape with one class from `drawings.css`,** and with no `fill`, `stroke` or `style` of its own. Each class has a color for light, dark and forced colors, so a new drawing works in all three.
+- **Keep every rule in `drawings.css` under `.inkline-drawing`.** Names like `.text` and `.line` would style other things on the page.
+- **Draw simple shapes, with bars for words.** The card hides the drawing from assistive technologies, since its name and its sentence already say what the component is.
+
+The stylesheet reads Nuxt UI's `--ui-*` tokens, and each site that shows the drawings sets those for its own light and dark mode, so the same file takes Inkline's purple here and Open Components' blue there. An `<img>` can't read them. So you write the SVG inline. The [README](./README.md#component-drawings) lists the tokens.
+
+Both entry points are plain files. They need no build. They go in `files`, and in both `exports` maps below.
 
 ## Two `exports` maps
 

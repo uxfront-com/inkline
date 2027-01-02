@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Card: a container with media, a title and text. -->
+	<rect class="paper" x="72" y="14" width="96" height="92" rx="8" />
+	<rect class="tint-accent" x="80" y="22" width="80" height="36" rx="4" />
+	<rect class="text" x="80" y="68" width="56" height="6" rx="3" />
+	<rect class="line" x="80" y="81" width="80" height="5" rx="2.5" />
+	<rect class="line" x="80" y="92" width="64" height="5" rx="2.5" />
+</svg>

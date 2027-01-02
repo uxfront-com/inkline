@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Splitter: two panels with lines of text, and a line with a grip between them. -->
+	<rect class="paper" x="40" y="18" width="160" height="84" rx="6" />
+	<rect class="text" x="52" y="32" width="34" height="5" rx="2.5" />
+	<rect class="line" x="52" y="46" width="28" height="5" rx="2.5" />
+	<rect class="line" x="52" y="60" width="34" height="5" rx="2.5" />
+	<rect class="text" x="118" y="32" width="50" height="5" rx="2.5" />
+	<rect class="line" x="118" y="46" width="70" height="5" rx="2.5" />
+	<rect class="line" x="118" y="60" width="62" height="5" rx="2.5" />
+	<rect class="line" x="118" y="74" width="66" height="5" rx="2.5" />
+	<path class="stroke-accent" d="M102 18 V102" />
+	<rect class="accent" x="98" y="46" width="8" height="28" rx="4" />
+</svg>

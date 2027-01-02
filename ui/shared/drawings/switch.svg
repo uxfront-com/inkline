@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Switch: on, with its label. -->
+	<rect class="accent" x="71" y="46" width="48" height="28" rx="14" />
+	<circle class="on-accent" cx="105" cy="60" r="10" />
+	<rect class="text" x="129" y="57" width="40" height="6" rx="3" />
+</svg>

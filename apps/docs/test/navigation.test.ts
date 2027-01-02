@@ -117,6 +117,28 @@ describe("sortNavigation", () => {
 		]);
 	});
 
+	it("lists the section's own page first, whatever its title, even before a component with no category", () => {
+		const navigation = sortNavigation(
+			docs(...shipped, component("avatar", "Avatar"), page("/docs/components", "Overview")),
+		);
+
+		expect(componentsIn(navigation).map(({ title }) => title)).toEqual([
+			"Overview",
+			"Avatar",
+			"Actions",
+			"Forms",
+			"Overlays",
+		]);
+	});
+
+	// The docs theme matches a section to its own page by path, so no category may have it.
+	it("gives each category a path of its own", () => {
+		const paths = componentsIn(sortNavigation(docs(...shipped))).map(({ path }) => path);
+
+		expect(new Set(paths).size).toBe(paths.length);
+		expect(paths).not.toContain("/docs/components");
+	});
+
 	it("keeps the other sections in the order Nuxt Content gives them", () => {
 		const [root] = sortNavigation(docs(...shipped));
 

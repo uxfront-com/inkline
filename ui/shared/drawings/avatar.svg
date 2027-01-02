@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Avatar: a photo, initials with a status, and a team's square with an icon. -->
+	<circle class="tint-accent" cx="64" cy="60" r="22" />
+	<circle class="accent" cx="64" cy="53" r="7" />
+	<path class="accent" d="M50.5 74 A13.5 11 0 0 1 77.5 74 A20 20 0 0 1 50.5 74 Z" />
+	<circle class="paper" cx="120" cy="60" r="22" />
+	<path class="stroke" d="M109 67 L114.5 53 L120 67 M111 62.5 H118 M125 53 V67 H132" />
+	<circle class="cover" cx="136" cy="76" r="8" />
+	<circle class="accent" cx="136" cy="76" r="5.5" />
+	<rect class="paper" x="154" y="38" width="44" height="44" rx="8" />
+	<rect class="line" x="165" y="49" width="9" height="9" rx="2" />
+	<rect class="line" x="178" y="49" width="9" height="9" rx="2" />
+	<rect class="line" x="165" y="62" width="9" height="9" rx="2" />
+	<rect class="line" x="178" y="62" width="9" height="9" rx="2" />
+</svg>

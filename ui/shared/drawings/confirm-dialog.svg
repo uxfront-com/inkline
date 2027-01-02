@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Confirm Dialog: a question with a mark, over a dimmed page, and focus on its safe button. -->
+	<rect class="line" x="20" y="16" width="80" height="6" rx="3" />
+	<rect class="line" x="20" y="32" width="200" height="5" rx="2.5" />
+	<rect class="line" x="20" y="44" width="180" height="5" rx="2.5" />
+	<rect class="line" x="20" y="100" width="150" height="5" rx="2.5" />
+	<rect class="backdrop" width="240" height="120" />
+	<rect class="paper" x="54" y="26" width="132" height="68" rx="8" />
+	<rect class="text" x="66" y="38" width="62" height="7" rx="3.5" />
+	<path class="stroke" d="M133 39.5 a3 3 0 1 1 4 2.8 q-1.2 .6 -1.2 1.7 m0 2.2 v.2" />
+	<rect class="line" x="66" y="53" width="100" height="5" rx="2.5" />
+	<rect class="paper" x="78" y="70" width="46" height="14" rx="4" />
+	<rect class="stroke" x="75.5" y="67.5" width="51" height="19" rx="6" />
+	<rect class="accent" x="132" y="70" width="42" height="14" rx="4" />
+</svg>

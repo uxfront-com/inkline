@@ -28,7 +28,9 @@ apps/docs/
 │   │   ├── UContentSurround.vue  # the links to the previous and next pages, in the sidebar's order
 │   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview;
 │   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram;
-│   │   │                     # AddComponent: ::add-component, the two commands that copy a component
+│   │   │                     # AddComponent: ::add-component, the two commands that copy a component;
+│   │   │                     # components-hub/: the components Overview's grid and cards, with the
+│   │   │                     # drawings from ui/shared/drawings/
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
 │   ├── data/categories.ts    # CATEGORIES: the seven component categories, in the sidebar's order
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
@@ -39,7 +41,8 @@ apps/docs/
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
 │   ├── lib/inkline-embed.ts  # the previews' address, and the embed's URL, target and messages
-│   └── lib/navigation.ts     # sortNavigation(): the components by category, then by name, and
+│   └── lib/navigation.ts     # sortNavigation(): the components' Overview, then the components by
+│                             # category and by name, and
 │                             # findSurround(): the pages before and after one
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── public/pro/               # the Pro components' pictures, each at a desktop's and a phone's size
@@ -58,7 +61,8 @@ apps/docs/
 │                             # (new-flow), the Installation page's setup (installation), the
 │                             # old site's redirects (old-site), next.inkline.io's noindex (headers);
 │                             # Inkline Pro's commands and claims (inkline-pro); the sidebar's
-│                             # order and each component's category (navigation);
+│                             # order and each component's category (navigation); each component's card
+│                             # and drawing (components-hub);
 │                             # site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
@@ -66,7 +70,7 @@ apps/docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support,
         │                        # 05.component-pieces, 06.updating
-        ├── 03.components/       # .navigation.yml, then a numbered folder for each shipped
+        ├── 03.components/       # .navigation.yml, index, the components' Overview, then a numbered folder for each shipped
         │                        # component, like 01.button/, with its overview and its
         │                        # styled, headless and recipe pages
         ├── 04.recipes/          # .navigation.yml, 00.index, then one page per
@@ -79,7 +83,7 @@ apps/docs/
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, color mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), `findSurround()` in `app/lib/navigation.ts`, and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect, now in `app/data/old-site.ts`, and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The redirects in `nuxt.config.ts` of the moved pages, from `app/data/moved-pages.ts`, and of the old site, from `app/data/old-site.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), `findSurround()` in `app/lib/navigation.ts`, the cards of the components' Overview (`app/components/content/components-hub/`), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect, now in `app/data/old-site.ts`, and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The redirects in `nuxt.config.ts` of the moved pages, from `app/data/moved-pages.ts`, and of the old site, from `app/data/old-site.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
 - **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the navigation overrides, `app/components/docs/DocsAsideLeftBody.vue` and `app/components/UContentSurround.vue`, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
@@ -97,24 +101,25 @@ Four rules hold on every page under `content/docs/`, whatever its type:
 
 Each page's type comes from the first row whose path matches it. The structure check reads this table, and the docs structure gives each type's outline:
 
-| Path                                                                | Page type         | Note                                                                              |
-| ------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                                    |
-| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                                   |
-| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}`             |
-| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                                   |
-| `apps/docs/content/docs/01.getting-started/05.component-pieces.md`  | Concept           | What holds for every component's three pieces                                     |
-| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component, Theming and Updating                                        |
-| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)                 |
-| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model                 |
-| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                                   |
-| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                                     |
-| `apps/docs/content/docs/05.pro/00.index.md`                         | Index             | Holds the link to subscribe, as the note on [Pro pages](#inkline-pros-pages) says |
-| `apps/docs/content/docs/05.pro/01.installation.md`                  | Installation      |                                                                                   |
-| `apps/docs/content/docs/05.pro/02.license.md`                       | Concept           | The license in plain words. The file decides                                      |
-| `README.md`                                                         | README            |                                                                                   |
-| `ui/theme/README.md`                                                | README            |                                                                                   |
-| `pro/endpoint/README.md`                                            | README            |                                                                                   |
+| Path                                                                | Page type         | Note                                                                                 |
+| ------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------ |
+| `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                                       |
+| `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                                      |
+| `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}`                |
+| `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                                      |
+| `apps/docs/content/docs/01.getting-started/05.component-pieces.md`  | Concept           | What holds for every component's three pieces                                        |
+| `apps/docs/content/docs/01.getting-started/*.md`                    | Guide             | Your first component, Theming and Updating                                           |
+| `apps/docs/content/docs/03.components/index.md`                     | Index             | [The components' Overview](#the-components-overview), with a card for each component |
+| `apps/docs/content/docs/03.components/*/index.md`                   | Index             | A component's overview, under [Component pages](#component-pages)                    |
+| `apps/docs/content/docs/03.components/**`                           | product:Component | [Component pages](#component-pages), with the Button as the model                    |
+| `apps/docs/content/docs/04.recipes/00.index.md`                     | Index             |                                                                                      |
+| `apps/docs/content/docs/04.recipes/**`                              | product:Recipe    | [Recipe pages](#recipe-pages)                                                        |
+| `apps/docs/content/docs/05.pro/00.index.md`                         | Index             | Holds the link to subscribe, as the note on [Pro pages](#inkline-pros-pages) says    |
+| `apps/docs/content/docs/05.pro/01.installation.md`                  | Installation      |                                                                                      |
+| `apps/docs/content/docs/05.pro/02.license.md`                       | Concept           | The license in plain words. The file decides                                         |
+| `README.md`                                                         | README            |                                                                                      |
+| `ui/theme/README.md`                                                | README            |                                                                                      |
+| `pro/endpoint/README.md`                                            | README            |                                                                                      |
 
 The structure check also reads this table, for the names only Inkline's headings capitalize:
 
@@ -137,11 +142,22 @@ Docus renders `content/docs/` under `/docs`, once for each framework: framework 
 
 Each section folder has a `.navigation.yml` with its sidebar title and icon. There is no section registry: a section shows once its folder holds a page.
 
-The sidebar and the header's menu list the components under seven categories, in the order of `app/data/categories.ts`, and by name in each. A category is a heading, with no folder and no URL. `sortNavigation()` in `app/lib/navigation.ts` groups them by the `category` in each Overview, and the links to the previous and next pages follow the same order. The categories are Open Components', and so is each component's, so change one there first. Only the Data Table, which Open Components doesn't have, gets its category here.
+The sidebar and the header's menu list the components' Overview first, then the components under seven categories, in the order of `app/data/categories.ts`, and by name in each. A category is a heading, with no folder and no URL. `sortNavigation()` in `app/lib/navigation.ts` groups them by the `category` in each Overview, and the links to the previous and next pages follow the same order. The categories are Open Components', and so is each component's, so change one there first. Only the Data Table, which Open Components doesn't have, gets its category here.
 
 Give links between pages a path without a framework, like `/docs/getting-started/theming`: the layer puts them under the page's framework, and so does `DOCS_URL` in `docsTheme.headerLinks`. Links outside the docs shell, like the homepage's, take their URL from `docsPath("/getting-started")`, which gives the first framework there. Keep content folders from sharing a name with a framework, and keep every other top-level page off a framework's name, since `/<framework>` is its landing page.
 
 Each page's markdown is served at `/raw/docs/<page>.md`, which `llms.txt` lists and which holds every framework's examples, and at `/raw/docs/<framework>/<page>.md`, which Docus's "Copy page" fetches. That one keeps only its framework's slot of each `::framework-switcher`, without the switcher's lines. Where a switcher has no slot for it, it keeps the first framework the switcher covers, under the line the HTML page shows, like "Not available for Svelte, showing React." In both, a link to a docs page points at that page's raw copy, with its anchor, and each `::add-component` is written out as its two commands, with `<framework>` in shadcn's URL in the first kind. `server/middleware/raw-markdown.ts` serves both, ahead of the layer's handler, which serves the whole page at the framework path. The `llms` block in `nuxt.config.ts` adds a note on asking for one framework's copy, and a Contracts section that lists each component's contract, like the Button's in `public/raw/docs/components/button.yaml`. Nuxt Content builds the first kind only when `/llms.txt` prerenders before `/`, since it hands them to the prerenderer in the response for `/`. That's why `/llms.txt` comes first in `nitro.prerender.routes`: keep it there when you add a route, or the build drops them without an error.
+
+### The components' Overview
+
+[`03.components/index.md`](./content/docs/03.components/index.md) shows every component that has a docs page, at `/docs/<framework>/components`. It has a section for each category in `app/data/categories.ts`, in that order, and a card for each component in it, by name. It's the same page as Open Components' [Components](https://opencomponents.dev/docs/components), with Inkline's links.
+
+A new component needs two things here, and `test/components-hub.test.ts` fails without either one:
+
+- **A card,** a `:::components-hub-card` under its category. It holds the component's name, linked to its overview, a sentence on what it's for, and a list with a link to each of its other pages. They're all in the markdown, and none is a prop, so the page's raw copy gives agents every link.
+- **A drawing,** `ui/shared/drawings/<name>.svg`, named as the component's folder without its number. It ships in `@inkline/shared`, so Open Components can show it too. [`ui/shared/AGENTS.md`](../../ui/shared/AGENTS.md#the-component-drawings) says how to draw one.
+
+The card finds its drawing from the last part of its overview's link, and writes it into the page, so it takes the site's colors. A card whose drawing is missing fails the build.
 
 ### Component pages
 

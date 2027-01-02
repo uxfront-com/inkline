@@ -1,0 +1,140 @@
+/* The colors of Inkline's component drawings, the SVG files beside this one. A page writes the SVG
+   inline and loads this stylesheet, since a drawing in an `<img>` can't read the page's tokens.
+   It reads Nuxt UI's `--ui-*` color tokens, which README.md lists. */
+.inkline-drawing {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* The page's color tokens, so the drawings follow its light and dark mode. */
+.inkline-drawing .paper {
+	fill: var(--ui-bg);
+	stroke: var(--ui-border-accented);
+	stroke-width: 1.5;
+}
+.inkline-drawing .paper-accent {
+	fill: var(--ui-bg);
+	stroke: var(--ui-primary);
+	stroke-width: 1.5;
+}
+.inkline-drawing .cover {
+	fill: var(--ui-bg);
+}
+.inkline-drawing .text {
+	fill: var(--ui-text-dimmed);
+}
+.inkline-drawing .line {
+	fill: var(--ui-border-accented);
+}
+.inkline-drawing .accent {
+	fill: var(--ui-primary);
+}
+.inkline-drawing .on-accent {
+	fill: var(--ui-bg);
+}
+.inkline-drawing .tint {
+	fill: color-mix(in srgb, var(--ui-primary) 14%, var(--ui-bg));
+}
+.inkline-drawing .tint-accent {
+	fill: color-mix(in srgb, var(--ui-primary) 14%, var(--ui-bg));
+	stroke: color-mix(in srgb, var(--ui-primary) 40%, var(--ui-bg));
+	stroke-width: 1;
+}
+.inkline-drawing .inverted {
+	fill: var(--ui-bg-inverted);
+}
+.inkline-drawing .on-inverted {
+	fill: var(--ui-bg-accented);
+}
+.inkline-drawing .backdrop {
+	fill: var(--ui-bg-inverted);
+	fill-opacity: 0.14;
+}
+.inkline-drawing .ring {
+	fill: none;
+	stroke: var(--ui-primary);
+	stroke-width: 2;
+}
+.inkline-drawing .stroke,
+.inkline-drawing .stroke-accent,
+.inkline-drawing .check,
+.inkline-drawing .track,
+.inkline-drawing .arc {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.inkline-drawing .stroke {
+	stroke: var(--ui-text-dimmed);
+	stroke-width: 2;
+}
+.inkline-drawing .stroke-accent {
+	stroke: var(--ui-primary);
+	stroke-width: 2;
+}
+.inkline-drawing .check {
+	stroke: var(--ui-bg);
+	stroke-width: 2.5;
+}
+.inkline-drawing .track {
+	stroke: var(--ui-border-accented);
+	stroke-width: 5;
+}
+.inkline-drawing .arc {
+	stroke: var(--ui-primary);
+	stroke-width: 5;
+}
+
+/* With forced colors, the browser leaves SVG fills alone, so a drawing could vanish
+   into the background. The shapes take the system's colors instead: outlines and
+   text in CanvasText, and what's picked or on in Highlight. */
+@media (forced-colors: active) {
+	.inkline-drawing {
+		forced-color-adjust: none;
+	}
+	.inkline-drawing .paper,
+	.inkline-drawing .paper-accent,
+	.inkline-drawing .cover,
+	.inkline-drawing .tint,
+	.inkline-drawing .tint-accent,
+	.inkline-drawing .on-inverted {
+		fill: Canvas;
+	}
+	.inkline-drawing .paper,
+	.inkline-drawing .tint-accent {
+		stroke: CanvasText;
+	}
+	.inkline-drawing .text,
+	.inkline-drawing .line,
+	.inkline-drawing .inverted {
+		fill: CanvasText;
+	}
+	.inkline-drawing .accent {
+		fill: Highlight;
+	}
+	.inkline-drawing .on-accent {
+		fill: HighlightText;
+	}
+	.inkline-drawing .check {
+		stroke: HighlightText;
+	}
+	/* The highlighted option keeps its place with an outline, since its tint is gone. */
+	.inkline-drawing .tint {
+		stroke: Highlight;
+		stroke-width: 2;
+	}
+	.inkline-drawing .paper-accent,
+	.inkline-drawing .ring,
+	.inkline-drawing .stroke-accent,
+	.inkline-drawing .arc {
+		stroke: Highlight;
+	}
+	.inkline-drawing .stroke,
+	.inkline-drawing .track {
+		stroke: CanvasText;
+	}
+	.inkline-drawing .backdrop {
+		fill: none;
+	}
+}

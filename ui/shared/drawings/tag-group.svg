@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Tag Group: tags wrapping onto a second row. -->
+	<rect class="tint-accent" x="44" y="30" width="64" height="24" rx="12" />
+	<rect class="accent" x="55" y="39.5" width="28" height="5" rx="2.5" />
+	<path class="stroke-accent" d="M91 39 l6 6 m0 -6 l-6 6" />
+	<rect class="tint-accent" x="114" y="30" width="82" height="24" rx="12" />
+	<rect class="accent" x="125" y="39.5" width="46" height="5" rx="2.5" />
+	<path class="stroke-accent" d="M179 39 l6 6 m0 -6 l-6 6" />
+	<rect class="tint-accent" x="44" y="66" width="82" height="24" rx="12" />
+	<rect class="accent" x="55" y="75.5" width="46" height="5" rx="2.5" />
+	<path class="stroke-accent" d="M109 75 l6 6 m0 -6 l-6 6" />
+	<rect class="tint-accent" x="132" y="66" width="64" height="24" rx="12" />
+	<rect class="accent" x="143" y="75.5" width="28" height="5" rx="2.5" />
+	<path class="stroke-accent" d="M179 75 l6 6 m0 -6 l-6 6" />
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Popover: a panel open above the button that opened it, pointing at it. -->
+	<rect class="paper" x="52" y="14" width="136" height="48" rx="8" />
+	<path class="paper" d="M68 61.5 L76 69.5 L84 61.5" />
+	<rect class="cover" x="68.5" y="59" width="15" height="3.5" />
+	<rect class="text" x="64" y="26" width="60" height="6" rx="3" />
+	<rect class="line" x="64" y="39" width="108" height="5" rx="2.5" />
+	<rect class="line" x="64" y="49" width="84" height="5" rx="2.5" />
+	<rect class="paper" x="52" y="76" width="48" height="26" rx="6" />
+	<rect class="text" x="62" y="86.5" width="28" height="5" rx="2.5" />
+</svg>

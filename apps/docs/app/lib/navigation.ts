@@ -2,12 +2,12 @@ import type { ContentNavigationItem } from "@nuxt/content";
 
 import { CATEGORIES } from "../data/categories.ts";
 
-// The section whose folders are listed by category, then by name.
+// The section whose folders are listed by category, then by name, under its own page.
 const COMPONENTS = "/docs/components";
 
 /**
- * The docs' navigation with the components under a heading for each category, and by
- * name in each. The sidebar (DocsAsideLeftBody.vue), the header's menu
+ * The docs' navigation with the components' Overview first, then the components under a
+ * heading for each category, and by name in each. The sidebar (DocsAsideLeftBody.vue), the header's menu
  * (AppHeaderBody.vue) and the links to the previous and next pages
  * (UContentSurround.vue) all read it, so they list the pages the same way. The other
  * sections, and a component's own pages, keep Nuxt Content's order, which their
@@ -21,24 +21,25 @@ export function sortNavigation(
 			return item;
 		}
 		const children =
-			item.path === COMPONENTS
-				? groupByCategory(item, item.children)
-				: sortNavigation(item.children);
+			item.path === COMPONENTS ? groupByCategory(item.children) : sortNavigation(item.children);
 		return { ...item, children };
 	});
 }
 
-// A category is a heading and never a page, so it has no URL of its own and takes its
-// section's. A component without a known category comes first, above the headings, so
-// it never disappears.
-function groupByCategory(
-	section: ContentNavigationItem,
-	components: Array<ContentNavigationItem>,
-): Array<ContentNavigationItem> {
-	const byName = [...components].sort((a, b) => a.title.localeCompare(b.title, "en"));
+const overviewFirst = (a: ContentNavigationItem, b: ContentNavigationItem) =>
+	Number(b.path === COMPONENTS) - Number(a.path === COMPONENTS);
+
+// The section's own page, its Overview, comes first whatever its title. A component
+// without a known category comes next, above the headings, so it never disappears.
+function groupByCategory(components: Array<ContentNavigationItem>): Array<ContentNavigationItem> {
+	const byName = [...components].sort(
+		(a, b) => overviewFirst(a, b) || a.title.localeCompare(b.title, "en"),
+	);
 	const groups = CATEGORIES.map((title) => ({
 		title,
-		path: section.path,
+		// A category is a heading and never a page, so it has no URL: its path only tells it
+		// apart from the Overview, which has the section's, and from the other categories.
+		path: `${COMPONENTS}#${title}`,
 		page: false as const,
 		children: byName.filter(({ category }) => category === title),
 	}));

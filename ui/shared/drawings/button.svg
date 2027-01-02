@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Button: a primary button beside a secondary one. -->
+	<rect class="accent" x="52" y="44" width="72" height="32" rx="8" />
+	<rect class="on-accent" x="68" y="57" width="40" height="6" rx="3" />
+	<rect class="paper" x="132" y="44" width="56" height="32" rx="8" />
+	<rect class="text" x="146" y="57" width="28" height="6" rx="3" />
+</svg>
