@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "action": "rerender {\"label\":\"Chart\"}",
+      "dom": [
+        "<div>",
+        "  <div>",
+        "    <span data-slot=\"label\">",
+        "      \"Chart\"",
+        "    </span>",
+        "  </div>",
+        "</div>"
+      ],
+      "aria": [
+        "- text: Chart"
+      ],
+      "events": {}
+    }
+  ]
+}

@@ -57,6 +57,7 @@ export type OtpRecipeProps = { size?: "sm" | "md" | "lg" };
 export type PaginationEllipsisRecipeProps = { color?: "light" | "dark" | "neutral"; size?: "sm" | "md" | "lg" };
 export type PaginationItemRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link"; size?: "sm" | "md" | "lg"; active?: "true" | "false" | boolean; disabled?: "true" | "false" | boolean };
 export type PaginationRecipeProps = { orientation?: "horizontal" | "vertical"; size?: "sm" | "md" | "lg" };
+export type PlaceholderRecipeProps = Record<string, never>;
 export type PopoverArrowRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; placement?: "top" | "bottom" | "start" | "end" };
 export type PopoverBodyRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };
 export type PopoverHeaderRecipeProps = { color?: "light" | "dark" | "neutral"; variant?: "solid" | "soft" | "subtle"; size?: "sm" | "md" | "lg" };

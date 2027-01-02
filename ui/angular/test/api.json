@@ -137,6 +137,7 @@
       "IPaginationBase",
       "IPaginationButtonBase",
       "IPaginationLinkBase",
+      "IPlaceholderBase",
       "IPopoverBase",
       "IPopoverBaseBody",
       "IPopoverBaseHeader",
@@ -337,6 +338,7 @@
       "INumberInputTrailing",
       "IOtpInput",
       "IPagination",
+      "IPlaceholder",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -2800,6 +2802,36 @@
         "ufAttributes",
         "ufListeners",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholder": {
+      "selectors": [
+        "uf-i-placeholder"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholderBase": {
+      "selectors": [
+        "uf-i-placeholder-base"
+      ],
+      "props": [
+        "class",
+        "label",
+        "style",
+        "ufAttributes",
+        "ufListeners"
       ],
       "models": [],
       "events": [],
