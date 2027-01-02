@@ -11,7 +11,11 @@ import { addCommands } from "../app/lib/add-component.ts";
  * the registry, every import names a file or an entry that exists, every command is
  * one a check runs, and no page tells a reader to theme a prebuilt component.
  *
- * Reads the registry items, so it runs after a build of `@inkline/components`.
+ * Inkline Pro's Data Table takes a license key, so its commands are its own, and
+ * `inkline-pro.test.ts` holds them.
+ *
+ * Reads the registry items, so it runs after a build of `@inkline/components` and
+ * `pro/components`.
  */
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const read = (path: string) => readFileSync(`${root}${path}`, "utf8");
@@ -49,11 +53,12 @@ const copied = new Map(
 	FRAMEWORKS.map((framework) => [
 		framework,
 		new Map(
-			globSync(`ui/components/dist/registry/${framework}/*.json`, { cwd: root }).flatMap((item) =>
-				((JSON.parse(read(item)) as RegistryItem).files ?? []).map(
-					({ target, content }) =>
-						[target.replace("src/inkline/", "").replace(/\.tsx?$/, ""), content] as const,
-				),
+			globSync(`{ui,pro}/components/dist/registry/${framework}/*.json`, { cwd: root }).flatMap(
+				(item) =>
+					((JSON.parse(read(item)) as RegistryItem).files ?? []).map(
+						({ target, content }) =>
+							[target.replace("src/inkline/", "").replace(/\.tsx?$/, ""), content] as const,
+					),
 			),
 		),
 	]),
@@ -94,6 +99,9 @@ function ownPage(item: string) {
 		) ?? pages.find(({ path }) => new RegExp(`^04\\.recipes/\\d+\\.${name}\\.md$`).test(path))
 	);
 }
+
+/** Inkline Pro's own add commands, which `::add-component` doesn't write. */
+const PRO_COMMAND = /: npx (?:inkline add data-table|shadcn@4 add @inkline-pro\/data-table)$/;
 
 /** Every `::add-component` in `text`, as its registry names. */
 function added(text: string): Array<string> {
@@ -221,7 +229,7 @@ describe("the pages that add a component", () => {
 	it("writes no add command by hand, so the two tabs stay the one source", () => {
 		const byHand =
 			/^\s*(?:npx|pnpm dlx|yarn dlx|bunx) (?:inkline|shadcn@\S+) add (?!.*--(?:overwrite|path)).*$/gm;
-		expect(find(pages, byHand)).toEqual([]);
+		expect(find(pages, byHand).filter((command) => !PRO_COMMAND.test(command))).toEqual([]);
 	});
 });
 
@@ -274,10 +282,11 @@ describe("the imports in the docs", () => {
 // A command a reader pastes is one a check runs: `test:registry`, `test:packages`,
 // the `inkline` command's own tests, or an app's scripts. Inkline 4's two run with
 // its own version.
-const PACKAGE = String.raw`(?:@inkline/\w+|@styleframe/\w+|styleframe|@qwik\.dev/\w+@2\.0\.0-rc\.5|typescript(?:@6)?)`;
+const PACKAGE = String.raw`(?:@inkline(?:-pro)?/\w+|@styleframe/\w+|styleframe|@qwik\.dev/\w+@2\.0\.0-rc\.5|typescript(?:@6)?)`;
 const KNOWN_COMMANDS = [
 	new RegExp(`^npm install (?:-D )?(?:--save-exact )?${PACKAGE}(?: ${PACKAGE})*$`),
 	/^npx inkline (?:add|diff) [a-z -]+?(?: --overwrite| --path \S+)?$/,
+	/^npx shadcn@4 add @inkline-pro\/data-table$/,
 	/^npx styleframe build$/,
 	/^npx inkline@2 (?:init|generate)/,
 	/^npm run (?:dev|build)$/,

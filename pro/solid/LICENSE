@@ -62,6 +62,8 @@ Pro's source code is every file of Pro that a developer could build with: the fi
 
 A license covers every version of Pro that's out on the day you buy it, and every version we release in the year after.
 
+We sell licenses as a yearly subscription. Each year you pay for adds every version we release in that year. If you cancel, or a payment fails, you keep every version your license covered up to the end of the last year you paid for, and you get no later ones.
+
 It doesn't cover a version we release later, even though npm lets you install it. To use a later version, you need a license that covers it.
 
 ### Support
