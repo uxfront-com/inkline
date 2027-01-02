@@ -54,6 +54,7 @@
       "IPaginationBase",
       "IPaginationButtonBase",
       "IPaginationLinkBase",
+      "IPlaceholderBase",
       "IPopoverBase",
       "IProgressBase",
       "IRadioBase",
@@ -135,6 +136,7 @@
       "INumberInput",
       "IOtpInput",
       "IPagination",
+      "IPlaceholder",
       "IPopover",
       "IProgress",
       "IRadioGroup",
@@ -2371,6 +2373,26 @@
         "target",
         "trailing$",
         "variant"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholder": {
+      "props": [
+        "class",
+        "label",
+        "style"
+      ],
+      "models": [],
+      "events": [],
+      "attributes": true
+    },
+    "IPlaceholderBase": {
+      "props": [
+        "class",
+        "label",
+        "style"
       ],
       "models": [],
       "events": [],

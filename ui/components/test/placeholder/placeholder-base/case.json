@@ -1,0 +1,10 @@
+{
+	"description": "The headless placeholder: a label, none, an empty one, a slot that takes its place, and attributes of the page's own.",
+	"ssr": {
+		"label": { "props": { "label": "Hero image" } },
+		"bare": { "props": {} },
+		"empty": { "props": { "label": "" } },
+		"slot": { "props": { "scenario": "slot" } },
+		"root": { "props": { "scenario": "root" } }
+	}
+}
