@@ -3,6 +3,7 @@ title: Command Palette
 description: The Command Palette in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A command palette lets people run any command in an app from the keyboard. They press a

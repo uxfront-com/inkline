@@ -3,6 +3,7 @@ title: Pagination
 description: Inkline's Pagination in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 A pagination lets people go through a long list a page at a time, like their orders or the

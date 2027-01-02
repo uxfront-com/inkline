@@ -24,10 +24,13 @@ apps/docs/
 │   ├── components/
 │   │   ├── app/              # AppHeaderCTA, AppHeaderBody: the layer's header with the
 │   │   │                     # version select; VersionSelect (<AppVersionSelect>)
+│   │   ├── docs/             # DocsAsideLeftBody: the sidebar, with the components by category
+│   │   ├── UContentSurround.vue  # the links to the previous and next pages, in the sidebar's order
 │   │   ├── content/          # InklineExample: ::inkline-example, a live example from the preview;
 │   │   │                     # ComponentPieces: ::component-pieces, an overview's diagram;
 │   │   │                     # AddComponent: ::add-component, the two commands that copy a component
 │   │   └── site/             # SiteHeader: the homepage's and landing pages' header
+│   ├── data/categories.ts    # CATEGORIES: the seven component categories, in the sidebar's order
 │   ├── data/frameworks.ts    # LANDING_FRAMEWORKS: one entry per landing page
 │   ├── data/mark.ts          # INKLINE_MARK: the logo the homepage hero draws in particles
 │   ├── data/moved-pages.ts   # MOVED_PAGES: old docs paths that redirect to their new page
@@ -35,7 +38,9 @@ apps/docs/
 │   ├── data/site.ts          # DOCS_URL, SITE_URL, GITHUB_URL, SITE_DESCRIPTION, SHARE_IMAGE
 │   ├── data/versions.ts      # VERSIONS: v5 (this site), v4, v3, v2
 │   ├── lib/add-component.ts  # addCommands(): the two commands, for the tabs and the raw copies
-│   └── lib/inkline-embed.ts  # the previews' address, and the embed's URL, target and messages
+│   ├── lib/inkline-embed.ts  # the previews' address, and the embed's URL, target and messages
+│   └── lib/navigation.ts     # sortNavigation(): the components by category, then by name, and
+│                             # findSurround(): the pages before and after one
 ├── public/share.png          # the homepage's and landing pages' share image, 1200 × 630
 ├── public/pro/               # the Pro components' pictures, each at a desktop's and a phone's size
 ├── public/r/                 # generated: the registry items `pnpm run registry` copies, ignored by Git
@@ -52,7 +57,8 @@ apps/docs/
 │                             # its page's snippets, the add commands and the copied imports
 │                             # (new-flow), the Installation page's setup (installation), the
 │                             # old site's redirects (old-site), next.inkline.io's noindex (headers);
-│                             # Inkline Pro's commands and claims (inkline-pro);
+│                             # Inkline Pro's commands and claims (inkline-pro); the sidebar's
+│                             # order and each component's category (navigation);
 │                             # site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
@@ -73,8 +79,8 @@ apps/docs/
 ## Shared and local
 
 - **From the packages (don't copy or edit here):** Docus's header, sidebar, search, table of contents, color mode, llms.txt, robots.txt and OG images; the layer's `FrameworkSwitcher`, Framework select, header wordmark and header links (`AppHeaderLinks`, from `docsTheme.headerLinks`), its framework URLs, `docsPath()` and the sitemap's docs entries (`getDocsSitemapEntries()`); the homepage components and the scene. If a build needs a package change, flag it upstream rather than forking the package into this app.
-- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect, now in `app/data/old-site.ts`, and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The redirects in `nuxt.config.ts` of the moved pages, from `app/data/moved-pages.ts`, and of the old site, from `app/data/old-site.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
-- **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
+- **Copied from Open Components:** `app/app.vue`, `app/error.vue`, `server/`, the embed (`app/lib/inkline-embed.ts` and `app/components/content/InklineExample.vue`, with seven targets), `findSurround()` in `app/lib/navigation.ts`, and the generic parts of `nuxt.config.ts` and `app/app.config.ts`. Keep them close to the source, so a fix there carries over. Framework URLs moved two of them away from that copy: the `/docs` redirect, now in `app/data/old-site.ts`, and `server/routes/sitemap.xml.ts`, which lists the layer's entries in place of its own query. The redirects in `nuxt.config.ts` of the moved pages, from `app/data/moved-pages.ts`, and of the old site, from `app/data/old-site.ts`, are local too. So are the raw copies, in `server/middleware/raw-markdown.ts` and `server/lib/raw.ts`: Inkline's point each link to a docs page at its raw copy, and serve each framework's copy with that framework's examples only. The embed's `InklineExample.vue` moved away from it as well: its `height-narrow` and the note under a frame that shows another framework are Inkline's own.
+- **Local to this app:** the brand (`app/app.config.ts`, `app/app.css`), the header overrides in `app/components/app/`, which compose the layer's `AppHeaderLinks` and `AppHeaderFramework` around the Version select, the navigation overrides, `app/components/docs/DocsAsideLeftBody.vue` and `app/components/UContentSurround.vue`, the homepage and the framework landing pages, the Vercel rules, the Cloudflare config and all markdown under `content/`.
 
 ## Docs content
 
@@ -127,9 +133,11 @@ The prompt and the steps describe a setup that works, and nothing else. When a s
 
 ### How the site builds the pages
 
-Docus renders `content/docs/` under `/docs`, once for each framework: framework URLs are on (`frameworkUrls` in `nuxt.config.ts`, and "Framework URLs" in the [`@uxfront/layer-docs` README](https://www.npmjs.com/package/@uxfront/layer-docs)). The numeric prefixes order the sidebar and are stripped from the URL: `01.getting-started/01.installation.md` is served at `/docs/react/getting-started/installation`, `/docs/vue/getting-started/installation` and so on, and `00.index.md` at `/docs/<framework>/getting-started`. The unprefixed `/docs/getting-started/installation` isn't built, and `/docs` redirects to the first framework's introduction.
+Docus renders `content/docs/` under `/docs`, once for each framework: framework URLs are on (`frameworkUrls` in `nuxt.config.ts`, and "Framework URLs" in the [`@uxfront/layer-docs` README](https://www.npmjs.com/package/@uxfront/layer-docs)). The numeric prefixes order the sidebar, except for the components, and are stripped from the URL: `01.getting-started/01.installation.md` is served at `/docs/react/getting-started/installation`, `/docs/vue/getting-started/installation` and so on, and `00.index.md` at `/docs/<framework>/getting-started`. The unprefixed `/docs/getting-started/installation` isn't built, and `/docs` redirects to the first framework's introduction.
 
 Each section folder has a `.navigation.yml` with its sidebar title and icon. There is no section registry: a section shows once its folder holds a page.
+
+The sidebar and the header's menu list the components under seven categories, in the order of `app/data/categories.ts`, and by name in each. A category is a heading, with no folder and no URL. `sortNavigation()` in `app/lib/navigation.ts` groups them by the `category` in each Overview, and the links to the previous and next pages follow the same order. The categories are Open Components', and so is each component's, so change one there first. Only the Data Table, which Open Components doesn't have, gets its category here.
 
 Give links between pages a path without a framework, like `/docs/getting-started/theming`: the layer puts them under the page's framework, and so does `DOCS_URL` in `docsTheme.headerLinks`. Links outside the docs shell, like the homepage's, take their URL from `docsPath("/getting-started")`, which gives the first framework there. Keep content folders from sharing a name with a framework, and keep every other top-level page off a framework's name, since `/<framework>` is its landing page.
 
@@ -148,7 +156,7 @@ A component is two things, its behavior and its look, and Inkline ships each one
 | `2.headless.md` | `/components/<name>/headless` | Headless | The behavior, under CSS of their own                     |
 | `3.recipe.md`   | `/components/<name>/recipe`   | Recipe   | The look, on markup of their own or on the headless part |
 
-The folder's `.navigation.yml` holds the component's name, and each page's `navigation.title` is its Sidebar name. The titles are the component's name, "Styled <Name>", "Headless <Name>" and "<Name> recipe".
+The folder's `.navigation.yml` holds the component's name, and each page's `navigation.title` is its Sidebar name. The overview's `navigation.category` is the component's category, one of those in `app/data/categories.ts` and the one Open Components gives it. Without it, the component shows above the categories and `test/navigation.test.ts` fails. The folder's number is the next one free, and it doesn't set the component's place in the sidebar. The titles are the component's name, "Styled <Name>", "Headless <Name>" and "<Name> recipe".
 
 Each page answers its reader's question and links to the others for theirs. A fact two pages share lives on the styled page, and the others give it one sentence and a link. No component page has an "Install" section: [Installation](./content/docs/01.getting-started/01.installation.md) covers the framework package once, and the styled page's Usage links to it. The recipe page keeps its "Install the recipe" step, for a reader who takes the recipe alone.
 

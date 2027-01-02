@@ -3,6 +3,7 @@ title: Field Group
 description: Inkline's Field Group in three pieces, the headless group, the recipe that joins the controls and the styled component.
 navigation:
   title: Overview
+  category: Actions
 ---
 
 A field group joins controls that act together, like a search field and its button, or a

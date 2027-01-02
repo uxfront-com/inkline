@@ -3,6 +3,7 @@ title: Color Picker
 description: Inkline's Color Picker in three pieces, the headless behavior, the recipes' look and the styled field, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A color picker lets people choose any color, like a brand's, a theme's or a label's. Many leave

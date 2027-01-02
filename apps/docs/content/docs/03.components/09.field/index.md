@@ -3,6 +3,7 @@ title: Field
 description: Inkline's Field in three pieces, the headless markup, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A form control needs words around it: a label that names it, a hint that helps

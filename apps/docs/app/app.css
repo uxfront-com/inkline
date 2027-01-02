@@ -13,6 +13,22 @@ table td:first-child > code {
 	white-space: nowrap;
 }
 
+/* A category's components in the sidebar and the header's menu (app/lib/navigation.ts),
+   in line with its heading: no second indent and no line beside them, so a long name
+   isn't cut short. The margin takes back the indent each entry in a list adds. A
+   category is a heading inside a section, and a component a `.docs-sidebar-folder`. */
+nav[data-slot="root"]
+	> ul
+	> li
+	> [data-slot="content"]
+	> ul
+	> li[data-slot="itemWithChildren"]:not(:has(> .docs-sidebar-folder))
+	> [data-slot="content"]
+	> ul {
+	margin-inline-start: calc(1px - 0.375rem);
+	border-inline-start: 0;
+}
+
 /*
  * Inkline brand palette. The base hue is the brand mark's (public/favicon.svg,
  * #863bff), with saturation and lightness eased for UI legibility across the

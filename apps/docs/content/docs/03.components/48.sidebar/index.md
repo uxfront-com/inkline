@@ -3,6 +3,7 @@ title: Sidebar
 description: Inkline's Sidebar in three pieces, the headless behavior, the recipes' look and the styled component, and which one to use.
 navigation:
   title: Overview
+  category: Layout
 ---
 
 A sidebar lets people move between an app's many pages, from a list down one side that stays

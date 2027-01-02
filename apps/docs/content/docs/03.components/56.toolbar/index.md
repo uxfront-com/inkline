@@ -3,6 +3,7 @@ title: Toolbar
 description: Inkline's Toolbar in three pieces, the headless keys, the recipe that lays out the tools and the styled component.
 navigation:
   title: Overview
+  category: Actions
 ---
 
 People who format a text or edit an image use the same few tools again and again. With 12 buttons in

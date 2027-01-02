@@ -3,6 +3,7 @@ title: Carousel
 description: Inkline's Carousel in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Data display
 ---
 
 A carousel lets people go through a few things in one row, like the photos of a flat or a handful of

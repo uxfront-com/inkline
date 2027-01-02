@@ -3,6 +3,7 @@ title: Breadcrumb
 description: Inkline's Breadcrumb in three pieces, the headless trail, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Navigation
 ---
 
 A breadcrumb shows people where a page sits in your site and takes them back up a level.

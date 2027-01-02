@@ -3,6 +3,7 @@ title: Progress
 description: Inkline's Progress in three pieces, the headless behavior, the recipes' look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 A progress bar tells people how far along a task is, like an upload or an export, so they

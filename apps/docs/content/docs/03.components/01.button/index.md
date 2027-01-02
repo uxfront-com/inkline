@@ -3,6 +3,7 @@ title: Button
 description: Inkline's Button in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Actions
 ---
 
 Buttons let people act on what's in front of them, whether that's saving a

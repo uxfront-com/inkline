@@ -3,8 +3,12 @@
 // Framework one, in the same indent, and shown below 768px only, like the links
 // (`docsTheme.headerLinks`) the menu starts with there, where AppHeaderCTA has no
 // room for them. Then the sidebar's navigation, with its badges and folders, which
-// Docus's own list doesn't have.
+// Docus's own list doesn't have, and the same list as DocsAsideLeftBody.vue passes it.
+import { sortNavigation } from "~/lib/navigation";
+
 const versionLabelId = useId();
+const { sidebarNavigation } = useSubNavigation();
+const navigation = computed(() => sortNavigation(sidebarNavigation.value));
 </script>
 
 <template>
@@ -20,5 +24,5 @@ const versionLabelId = useId();
 			</div>
 		</div>
 	</div>
-	<DocsSidebarNavigation />
+	<DocsSidebarNavigation :navigation />
 </template>

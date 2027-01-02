@@ -3,6 +3,7 @@ title: Toast
 description: Inkline's Toast in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Feedback
 ---
 
 A toast tells people that something happened, like "Changes saved", and then goes

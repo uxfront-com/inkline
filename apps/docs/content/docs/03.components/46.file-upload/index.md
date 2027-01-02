@@ -3,6 +3,7 @@ title: File Upload
 description: Inkline's File Upload in three pieces, the headless behavior, the recipe's look and the styled one, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A file upload lets people add files to a form, like a CV, a few receipts or their photos. Many leave

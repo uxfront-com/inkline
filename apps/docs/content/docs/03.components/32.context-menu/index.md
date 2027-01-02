@@ -3,6 +3,7 @@ title: Context Menu
 description: The Context Menu in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A context menu lets people act on the thing they right-click, like a file in a list or

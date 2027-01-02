@@ -3,6 +3,7 @@ title: Combobox
 description: The Combobox in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A combobox lets people type to find an option in a list that's too long to scroll, like

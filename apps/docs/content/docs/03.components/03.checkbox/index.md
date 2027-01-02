@@ -3,6 +3,7 @@ title: Checkbox
 description: Inkline's Checkbox in three pieces, the headless behavior, the recipes' look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 A checkbox lets people turn one option on or off, like agreeing to the terms or

@@ -3,6 +3,7 @@ title: Input
 description: Inkline's Input in three pieces, the headless behavior, the recipe's look and the styled component they make, and which to use.
 navigation:
   title: Overview
+  category: Forms
 ---
 
 An input lets people type one line of text, like a name, an email address or an

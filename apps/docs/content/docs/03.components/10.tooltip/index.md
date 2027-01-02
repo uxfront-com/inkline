@@ -3,6 +3,7 @@ title: Tooltip
 description: Inkline's Tooltip in three pieces, the headless behavior, the recipe's look and the styled component they make, and which one to use.
 navigation:
   title: Overview
+  category: Overlays
 ---
 
 A tooltip lets people read a few words about a control before they use it, like
