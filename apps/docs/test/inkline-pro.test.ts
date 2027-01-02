@@ -222,6 +222,33 @@ describe("the Data Table's pages", () => {
 	});
 });
 
+// The docs embed Pro's examples from `pro/` in each framework's preview site.
+describe("the previews of Pro's examples", () => {
+	const scripts = (path: string) =>
+		(JSON.parse(read(path)) as { scripts: Record<string, string> }).scripts;
+
+	it("build into pro/ of each framework's site", () => {
+		const built = Object.entries(scripts("pro/components/package.json")).filter(([name]) =>
+			name.startsWith("preview:build:"),
+		);
+		expect(Object.fromEntries(built)).toEqual(
+			Object.fromEntries(
+				FRAMEWORKS.map((framework) => [
+					`preview:build:${framework}`,
+					`unframework preview build --target ${framework} --out ../../ui/components/preview-${framework}/pro`,
+				]),
+			),
+		);
+	});
+
+	// Building a framework's site empties its folder, and the full preview copies the seven sites.
+	it("build after the free ones and the full preview", () => {
+		expect(scripts("ui/components/package.json")["preview:build"]).toMatch(
+			/"\/\^preview:build:\/" && pnpm run preview:combine && pnpm --filter @inkline-pro\/components run preview:build$/,
+		);
+	});
+});
+
 describe("the README", () => {
 	it("says that pro/ has a license of its own, and links it", () => {
 		expect(flat(read("README.md"))).toMatch(
