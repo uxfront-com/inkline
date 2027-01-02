@@ -56,6 +56,7 @@ apps/docs/
 │                             # site.build.test.ts after generate
 └── content/
     ├── _compiler/            # parked, unrouted: compiler pages awaiting /compiler
+    ├── changelog/            # one file per release of `inkline`, named by its version
     └── docs/
         ├── 01.getting-started/  # .navigation.yml, 00.index, 01.installation,
         │                        # 02.first-component, 03.theming, 04.framework-support,
@@ -94,6 +95,7 @@ Each page's type comes from the first row whose path matches it. The structure c
 | Path                                                                | Page type         | Note                                                                              |
 | ------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------- |
 | `apps/docs/content/_compiler/**`                                    | skip              | The parked compiler pages, which aren't routed                                    |
+| `apps/docs/content/changelog/*.md`                                  | Changelog entry   | [Changelog entries](#changelog-entries)                                           |
 | `apps/docs/content/docs/01.getting-started/00.index.md`             | Introduction      |                                                                                   |
 | `apps/docs/content/docs/01.getting-started/01.installation.md`      | Installation      | The agent's prompt first, then the same steps in `::steps{level="3"}`             |
 | `apps/docs/content/docs/01.getting-started/04.framework-support.md` | Reference         |                                                                                   |
@@ -278,6 +280,23 @@ What Pro is, how it installs and its license are in `05.pro/`. A Pro component's
 - **A Pro component has no recipe page and no `::component-pieces`.** Its recipe is only in the copied file, so the overview says so in prose.
 - **Its add commands are written by hand,** in a `::code-group`, since `::add-component` writes shadcn's with an address on this site. The test holds them.
 - **It has no live example.** The preview holds the free components, so its pages show pictures from `public/pro/`, each at a desktop's size and at a phone's, at two pixels to one. Take them again when the look changes: build `pnpm --filter @inkline-pro/components exec unframework preview build --target react`, then shoot each example at 768px and at 390px wide.
+
+### Changelog entries
+
+Each release of `inkline` has one entry, in `apps/docs/content/changelog/`. The file's name is the version, like [`3.1.0.md`](./content/changelog/3.1.0.md), and that's the model to follow. It covers every package released with that version, and says which ones to install.
+
+An entry has four fields in its front matter, and needs all of them:
+
+| Field         | What it holds                            | Rule                                                                                                      |
+| ------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `title`       | The news in a few words, with no version | At most 50 characters, since the site adds " - Inkline" and the SEO check stops at 60                     |
+| `description` | What the release means for the reader    | 70 to 160 characters                                                                                      |
+| `date`        | The day of the GitHub release            | Like `2027-01-01`. When two entries share a day, one of them adds a UTC time, like `2027-01-01T12:00:00Z` |
+| `version`     | The version of `inkline`                 | Like `3.1.0`, the same as the file's name                                                                 |
+
+The body follows the Changelog entry outline of the [docs structure](https://github.com/uxfront-com/.github/blob/main/DOCS.md). It opens with a paragraph that gives the news and what it means for the reader. Then come any of "Breaking changes", "New", "Improved", "Fixed" and "Notes", in that order, with at least one of "New", "Improved" and "Fixed".
+
+Write a link to the docs with its framework, like `/docs/react/getting-started/installation`. Nothing adds the framework outside the docs pages, so `/docs/getting-started/installation` leads to a page that isn't built.
 
 ## Multi-framework examples
 
