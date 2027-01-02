@@ -17,10 +17,10 @@ A pull request waited about 25 minutes for `CI Success`, and most of that was wo
 ## Decision
 
 1. **Build Packages builds everything but the website, once.** Every check that needs the packages reads its artifacts, the type check included: they come from the same run, so from the same commit, and can't be stale. `pnpm run typecheck` still builds first for contributors. Build Website builds only the three packages the site needs, and waits for nothing.
-2. **The short checks share one job.** The lint, the formatting, the type check, the API reports, the packed packages and the unit tests are steps of Checks, and each runs when one before it fails. The unit tests run whole, so their coverage thresholds hold in CI too.
+2. **The short checks share one job.** The lint, the formatting, the type check, the components' `test:recipes`, the API reports, the packed packages and the unit tests are steps of Checks, and each runs when one before it fails. The unit tests run whole, so their coverage thresholds hold in CI too.
 3. **The component tests are split by seconds.** `ui/components/scripts/case-seconds.json` holds what each case took in a CI run, and a case still runs on all its targets in one shard.
 4. **CI restores Turbo's builds from `main`, and only a push to `main` saves them.** That push restores nothing and builds every package. Only builds are reused: a test's key doesn't cover the builds it reads, so its result never is. Each run's summary lists what was restored.
-5. **The browser jobs run in Playwright's image,** at the lockfile's version, and a test holds the two together.
+5. **The browser jobs run in Playwright's image,** at the lockfile's version, and a test holds the two together. The image draws Arabic text with FreeSerif, which the components' list of system fonts now names.
 6. **CI runs on `merge_group` too,** so `main` can have a merge queue.
 
 ## Consequences

@@ -33,8 +33,8 @@ jobs:
   # - `code` is also `false` for a change that touches only guides, the globs listed above its step.
   #   Build Website, Component Tests, Visual, Pro Components, Build Preview and Build Website for
   #   Cloudflare gate on it, and so do the two deploy jobs, through their builds. Registry Checks and
-  #   Command on Windows gate on it as well as on `build`, and so do the type check, the API reports
-  #   and the packed packages in Checks. Its lint, formatting and unit tests still run on a guide-only
+  #   Command on Windows gate on it as well as on `build`, and so do the type check, the recipes,
+  #   the API reports and the packed packages in Checks. Its lint, formatting and unit tests still run on a guide-only
   #   change, since oxfmt formats guides and agents-check checks their links.
   #
   # Each gated `if:` starts with `!cancelled()`, so the suite still runs when this job fails. Without
@@ -240,6 +240,12 @@ jobs:
         if: ${{ !cancelled() && steps.artifacts.outcome == 'success' && env.CODE != 'false' }}
         run: pnpm run check-types
 
+      # The checks of what surrounds the components, like the recipe types, the barrel split and the
+      # registry items, which the artifacts hold.
+      - name: Recipes and registry items
+        if: ${{ !cancelled() && steps.artifacts.outcome == 'success' && env.CODE != 'false' }}
+        run: pnpm --filter @inkline/components run test:recipes
+
       # Builds each framework package's API report and compares it with the committed
       # `ui/<framework>/test/api.json`, once per run. A difference fails the step with the lines that
       # differ and the command that writes the reports again
@@ -376,16 +382,6 @@ jobs:
       - name: Setup
         uses: uxfront-com/.github/.github/actions/setup@35f7cdaf9b3c62c04b411c6c454c6f75ae43e54b # main
 
-      # This job has no build artifacts, and `test:recipes` checks the registry items. The shards
-      # don't split either step, so only the first shard runs them.
-      - name: Write the registry items
-        if: ${{ matrix.shard == 1 }}
-        run: pnpm --filter @inkline/components run registry
-
-      - name: Check the recipe types, the barrel split and the registry items
-        if: ${{ matrix.shard == 1 }}
-        run: pnpm --filter @inkline/components run test:recipes
-
       # Every case on every target, in Chromium and in a server render, compared with the
       # expectations under ui/components/test/*/*/__expected__. Each shard runs whole cases, since a
       # target's screenshot is compared with the reference's from the same run, and about as many
@@ -394,6 +390,13 @@ jobs:
         run: >-
           pnpm --filter @inkline/components run test:targets --
           --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+
+      - name: Name the fonts unstyled text gets (temporary)
+        if: ${{ !cancelled() && matrix.shard == 1 }}
+        run: |
+          for family in "Times New Roman" serif sans-serif system-ui Arial monospace nonexistent ":lang=ar" ":lang=he"; do
+            echo "$family -> $(fc-match "$family")"
+          done
 
       # The tests of what Firefox does differently (ui/components/vitest.firefox.config.ts). They
       # take under a minute, so only the first shard runs them.
@@ -419,9 +422,9 @@ jobs:
       fail-fast: false
       matrix:
         targets:
-          - [react, astro]
-          - [svelte, angular]
+          - [react, svelte]
           - [solid, qwik]
+          - [angular, astro]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

@@ -114,13 +114,14 @@ export function unframeworkConfig(dir: string, base?: string): UnframeworkConfig
 		},
 		// Inkline's typeface is the system font stack, so the family Chromium draws with depends on the
 		// platform: San Francisco on macOS, and DejaVu Sans or Liberation Sans on Linux, CI included.
-		// Arabic text, like the Button's languages example, falls back to SF Arabic on macOS, and DejaVu
-		// Sans has Arabic letters on Linux. Hebrew text, in the Chat Message's languages example, falls back
-		// to SF Hebrew on macOS, and on Linux to DejaVu Sans, Liberation Sans or FreeSans, which Playwright
-		// installs with Chromium. Chinese text, like the Avatar's initials, falls back to PingFang
-		// on macOS, which Chromium also names in Chinese, and on Linux to one of the fonts Playwright
-		// installs with Chromium. An OTP Input's code is in the system's monospace font: Menlo on macOS, and
-		// Liberation Mono or DejaVu Sans Mono on Linux.
+		// Arabic text, like the Button's languages example, falls back to SF Arabic on macOS, and on Linux
+		// to DejaVu Sans, or to FreeSerif where that isn't installed, like in Playwright's image, which CI
+		// runs in. Hebrew text, in the Chat Message's languages example, falls back to SF Hebrew on macOS,
+		// and on Linux to DejaVu Sans, Liberation Sans or FreeSans, which Playwright installs with Chromium.
+		// Chinese text, like the Avatar's initials, falls back to PingFang on macOS, which Chromium also
+		// names in Chinese, and on Linux to one of the fonts Playwright installs with Chromium. An OTP
+		// Input's code is in the system's monospace font: Menlo on macOS, and Liberation Mono or DejaVu
+		// Sans Mono on Linux.
 		liveFonts: [
 			".SF NS",
 			".SF Arabic",
@@ -130,6 +131,7 @@ export function unframeworkConfig(dir: string, base?: string): UnframeworkConfig
 			"DejaVu Sans",
 			"Liberation Sans",
 			"FreeSans",
+			"FreeSerif",
 			"WenQuanYi Zen Hei",
 			"IPAGothic",
 			"Unifont",

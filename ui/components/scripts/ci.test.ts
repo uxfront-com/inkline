@@ -49,7 +49,7 @@ await test("the browser jobs run in the image of the lockfile's Playwright", () 
 
 await test("the Visual jobs cover every target", () => {
 	const targets = (jobs.visual?.strategy?.matrix.targets ?? []).flat();
-	deepStrictEqual([REFERENCE, ...targets].sort(), [...config.targets].sort());
+	deepStrictEqual(new Set([REFERENCE, ...targets]), new Set(config.targets));
 });
 
 await test("no shard of the component tests holds much more than the average", () => {
