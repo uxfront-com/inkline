@@ -1,7 +1,7 @@
 {
 	"name": "@inkline/shared",
 	"version": "1.0.0",
-	"description": "What Inkline's packages share in a page: one live region and one stack of open dialogs.",
+	"description": "What Inkline's packages share in a page: one live region and one stack of open dialogs. And a drawing of each component, as an SVG.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -10,14 +10,19 @@
 	},
 	"files": [
 		"config/tsconfig",
-		"dist"
+		"dist",
+		"drawings"
 	],
 	"type": "module",
-	"sideEffects": false,
+	"sideEffects": [
+		"**/*.css"
+	],
 	"exports": {
 		".": "./src/index.ts",
 		"./config/*.json": "./config/*.json",
 		"./config/*": "./config/*.ts",
+		"./drawings.css": "./drawings/drawings.css",
+		"./drawings/*.svg": "./drawings/*.svg",
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
@@ -31,6 +36,8 @@
 				"types": "./dist/config/*.d.mts",
 				"default": "./dist/config/*.mjs"
 			},
+			"./drawings.css": "./drawings/drawings.css",
+			"./drawings/*.svg": "./drawings/*.svg",
 			"./package.json": "./package.json"
 		},
 		"access": "public"

@@ -547,6 +547,95 @@ describe("moved pages", () => {
 	});
 });
 
+// The Overview of the components, from content/docs/03.components/index.md. What's on its cards is
+// `components-hub.test.ts`'s, and this holds the built page to what the docs render from them.
+describe("the components' Overview", () => {
+	const names = readdirSync(join(content, "03.components"), { withFileTypes: true })
+		.filter((entry) => entry.isDirectory())
+		.map(({ name }) => name.replace(/^\d+\./, ""));
+	/** Every docs page of every component, without a framework, like `/components/button/styled`. */
+	const componentPages = contentPages()
+		.map(({ path }) => path)
+		.filter((path) => path.startsWith("/components/"));
+	const cards = (html: string) =>
+		[...html.matchAll(/<li[^>]*data-slot="component-card"[\s\S]*?<\/ul><\/li>/g)].map(
+			([card]) => card,
+		);
+	const text = (html: string) =>
+		html
+			.replaceAll(/<!--[\s\S]*?-->|<[^>]+>/g, "")
+			.replaceAll(/\s+/g, " ")
+			.trim();
+
+	it.each(FRAMEWORKS)("is the first link under Components in the sidebar for %s", (framework) => {
+		const html = read(`docs/${framework}/components.html`);
+		const sidebar = html.slice(html.indexOf("<aside"), html.indexOf("</aside>"));
+		const [first] = [...sidebar.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].filter(
+			([, href]) => href!.startsWith(`/docs/${framework}/components`),
+		);
+
+		expect(first?.[1]).toBe(`/docs/${framework}/components`);
+		expect(text(first?.[2] ?? "")).toBe("Overview");
+	});
+
+	it.each(FRAMEWORKS)(
+		"has a card with an inline drawing for each component for %s",
+		(framework) => {
+			const html = read(`docs/${framework}/components.html`);
+			const drawn = cards(html).filter((card) =>
+				/<div(?=[^>]* inert)(?=[^>]* aria-hidden="true")[^>]*><svg[^>]*class="inkline-drawing"/.test(
+					card,
+				),
+			);
+
+			expect(drawn).toHaveLength(names.length);
+			expect(html.match(/<svg[^>]*class="inkline-drawing"/g)).toHaveLength(names.length);
+		},
+	);
+
+	it("names the component in each of its card's links", () => {
+		const card = cards(read("docs/vue/components.html")).find((html) =>
+			html.includes('href="/docs/vue/components/button"'),
+		);
+		const links = [...(card ?? "").matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(
+			([, href, label]) => [href, text(label!)],
+		);
+
+		expect(links).toEqual([
+			["/docs/vue/components/button", "Button"],
+			["/docs/vue/components/button/styled", "Styled of the Button"],
+			["/docs/vue/components/button/headless", "Headless of the Button"],
+			["/docs/vue/components/button/recipe", "Recipe of the Button"],
+		]);
+	});
+
+	it.each([
+		["raw/docs/components.md", "/raw/docs"],
+		["raw/docs/vue/components.md", "/raw/docs/vue"],
+	])("links every component's pages in %s", (file, base) => {
+		const raw = read(file);
+		expect(componentPages.length).toBeGreaterThan(names.length);
+		expect(componentPages.filter((path) => !raw.includes(`](${base}${path}.md)`))).toEqual([]);
+	});
+
+	it("is in the sitemap for every framework, and in llms.txt", () => {
+		const sitemap = read("sitemap.xml");
+		for (const framework of FRAMEWORKS) {
+			expect(sitemap).toContain(`<loc>${SITE_URL}/docs/${framework}/components</loc>`);
+		}
+		expect(read("llms.txt")).toContain(`(${SITE_URL}/raw/docs/components.md)`);
+	});
+
+	// The drawings are 60 KB of text, so only the page that shows them loads them.
+	it("keeps the drawings out of the other pages' scripts", () => {
+		const scripts = readdirSync(join(output, "_nuxt")).filter(
+			(file) => file.endsWith(".js") && read(`_nuxt/${file}`).includes("inkline-drawing"),
+		);
+		expect(scripts).toHaveLength(1);
+		expect(read("docs/vue/components/button.html")).not.toContain(scripts[0]);
+	});
+});
+
 // The playground's frame keeps the height of the layout its width gives the
 // embed, so the page doesn't jump as it loads: the controls sit beside the
 // example from 640px wide up, and stack under it below.

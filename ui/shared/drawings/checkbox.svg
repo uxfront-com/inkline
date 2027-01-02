@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Checkbox: checked, with its label. -->
+	<rect class="accent" x="76" y="48" width="24" height="24" rx="5" />
+	<path class="check" d="M82 60 l5 5 l8 -9" />
+	<rect class="text" x="110" y="57" width="56" height="6" rx="3" />
+</svg>

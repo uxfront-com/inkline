@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Toast: two short messages stacked in the corner, each with an icon and a close button. -->
+	<rect class="line" x="20" y="18" width="92" height="5" rx="2.5" />
+	<rect class="line" x="20" y="30" width="72" height="5" rx="2.5" />
+	<rect class="paper" x="76" y="44" width="148" height="28" rx="6" />
+	<circle class="stroke" cx="90" cy="58" r="5" />
+	<rect class="text" x="102" y="55.5" width="72" height="5" rx="2.5" />
+	<path class="stroke" d="M206 54 L214 62 M214 54 L206 62" />
+	<rect class="paper" x="76" y="78" width="148" height="28" rx="6" />
+	<circle class="stroke" cx="90" cy="92" r="5" />
+	<rect class="text" x="102" y="89.5" width="56" height="5" rx="2.5" />
+	<rect class="tint-accent" x="166" y="85" width="30" height="14" rx="4" />
+	<path class="stroke" d="M206 88 L214 96 M214 88 L206 96" />
+</svg>

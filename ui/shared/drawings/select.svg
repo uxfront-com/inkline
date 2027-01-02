@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Select: its trigger, and the list open below it, with an option highlighted. -->
+	<rect class="paper" x="64" y="14" width="112" height="28" rx="6" />
+	<rect class="text" x="74" y="25" width="48" height="6" rx="3" />
+	<path class="stroke" d="M156 25 l5 5 l5 -5" />
+	<rect class="paper" x="64" y="48" width="112" height="60" rx="6" />
+	<rect class="tint" x="68" y="70" width="104" height="18" rx="4" />
+	<rect class="line" x="78" y="57" width="56" height="5" rx="2.5" />
+	<rect class="text" x="78" y="76.5" width="64" height="5" rx="2.5" />
+	<rect class="line" x="78" y="95" width="44" height="5" rx="2.5" />
+</svg>

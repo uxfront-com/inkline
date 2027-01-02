@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { appendFile, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 
 import { LANDING_FRAMEWORKS, LANDING_PATHS } from "./app/data/frameworks";
 import { MOVED_PAGES } from "./app/data/moved-pages";
@@ -18,6 +19,11 @@ const MOVED_REDIRECTS = LANDING_FRAMEWORKS.flatMap(({ value }) =>
 		`/docs/${value}${from}`,
 		`/docs/${value}${to}`,
 	]),
+);
+
+// Where @inkline/shared keeps the components' drawings, for the components Overview.
+const DRAWINGS = dirname(
+	createRequire(import.meta.url).resolve("@inkline/shared/drawings/button.svg"),
 );
 
 // Docus reads the site URL from the environment: for canonical URLs, robots.txt
@@ -43,6 +49,12 @@ export default defineNuxtConfig({
 		// plus the framework switcher (`docsTheme.frameworks` in app/app.config.ts).
 		"@uxfront/layer-docs",
 	],
+
+	// `import.meta.glob` takes an alias and no package name
+	// (app/components/content/components-hub/drawings.ts).
+	alias: {
+		"#drawings": DRAWINGS,
+	},
 
 	// Every docs page at /docs/<framework>/<page>, once for each framework in
 	// `docsTheme.frameworks`, and built for each ("Framework URLs" in the

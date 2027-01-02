@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Tree View: an open branch with its items, one of them selected, and a closed branch. -->
+	<rect class="paper" x="52" y="12" width="136" height="96" rx="8" />
+	<path class="stroke" d="M65 26.5 l4 4 l4 -4" />
+	<rect class="text" x="80" y="25" width="56" height="6" rx="3" />
+	<rect class="line" x="68.5" y="38" width="1" height="42" />
+	<rect class="line" x="94" y="43" width="64" height="5" rx="2.5" />
+	<rect class="tint" x="76" y="55" width="104" height="17" rx="3" />
+	<rect class="accent" x="76" y="55" width="3" height="17" rx="1.5" />
+	<rect class="text" x="94" y="60.5" width="48" height="6" rx="3" />
+	<path class="stroke" d="M67 85 l4 4 l-4 4" />
+	<rect class="text" x="80" y="86" width="40" height="6" rx="3" />
+</svg>

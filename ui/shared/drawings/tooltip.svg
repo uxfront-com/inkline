@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Tooltip: a short hint above an icon-only button. -->
+	<rect class="inverted" x="76" y="24" width="88" height="28" rx="6" />
+	<path class="inverted" d="M113 51.5 L120 58.5 L127 51.5 Z" />
+	<rect class="on-inverted" x="88" y="35.5" width="64" height="5" rx="2.5" />
+	<rect class="paper" x="104" y="66" width="32" height="32" rx="8" />
+	<circle class="stroke" cx="120" cy="82" r="6" />
+</svg>

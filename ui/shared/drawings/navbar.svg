@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Navbar: a page with its bar at the top, which has the brand, two links, a search and an action. -->
+	<rect class="paper" x="28" y="16" width="184" height="88" rx="8" />
+	<circle class="accent" cx="42" cy="32" r="5" />
+	<rect class="text" x="56" y="29" width="22" height="6" rx="3" />
+	<rect class="line" x="84" y="29" width="22" height="6" rx="3" />
+	<rect class="line" x="116" y="25" width="50" height="14" rx="4" />
+	<rect class="accent" x="174" y="25" width="28" height="14" rx="4" />
+	<rect class="line" x="28" y="47" width="184" height="1.5" />
+	<rect class="text" x="44" y="62" width="64" height="6" rx="3" />
+	<rect class="line" x="44" y="76" width="152" height="5" rx="2.5" />
+	<rect class="line" x="44" y="88" width="112" height="5" rx="2.5" />
+</svg>

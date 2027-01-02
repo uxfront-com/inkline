@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Empty State: a folder, a heading, a line of text and an action, centered. -->
+	<path class="stroke" d="M106 20 h9 l4 5 h15 v17 h-28 Z" />
+	<rect class="text" x="86" y="54" width="68" height="6" rx="3" />
+	<rect class="line" x="72" y="67" width="96" height="5" rx="2.5" />
+	<rect class="accent" x="98" y="82" width="44" height="16" rx="5" />
+</svg>

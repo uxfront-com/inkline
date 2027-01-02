@@ -22,6 +22,9 @@
  *    server and renders the Toaster twice, as two requests: neither holds the text or a toast, and
  *    `toast()` stored nothing, so its handle's ID is empty. On Astro, the two give the same stack.
  *
+ * It also installs the packed `@inkline/shared` alone in a fresh project, which has to load each
+ * component's drawing and their stylesheet (`shared.ts`).
+ *
  * Then it packs each `@inkline-pro/<framework>`, and checks that it holds the behavior of the paid
  * components, under their license, and none of their look (`pro.ts`). `pnpm run test:registry`
  * installs it.
@@ -59,6 +62,7 @@ import {
 	ROOT,
 	workspace,
 } from "./project.ts";
+import { drawingProblems } from "./shared.ts";
 import { SPECIFIER, storeMarker, storeProblems } from "./store.ts";
 
 const ENTRIES = [".", "./styled"];
@@ -113,6 +117,7 @@ const work = mkdtempSync(join(tmpdir(), "inkline-package-check-"));
 try {
 	const frameworks = requested.length > 0 ? requested : available;
 	const shared = pack(join(ROOT, "ui/shared"), work);
+	report("@inkline/shared", checkShared(join(work, "shared"), shared));
 	for (const framework of frameworks) {
 		report(`@inkline/${framework}`, checkPackage(framework, join(work, framework), shared));
 	}
@@ -151,6 +156,21 @@ function unpack(packageDir: string, dir: string): { tarball: string; extracted: 
 function pack(packageDir: string, destination: string): string {
 	const output = run("pnpm", ["pack", "--json", "--pack-destination", destination], packageDir);
 	return resolve(destination, (JSON.parse(output) as { filename: string }).filename);
+}
+
+/** What a project with only the packed `@inkline/shared` in it can't load. */
+function checkShared(project: string, tarball: string): Array<string> {
+	mkdirSync(project);
+	const manifest = { private: true, packageManager };
+	writeFileSync(
+		join(project, "package.json"),
+		JSON.stringify({ ...manifest, dependencies: { "@inkline/shared": `file:${tarball}` } }),
+	);
+	writeFileSync(join(project, "pnpm-workspace.yaml"), "{}");
+	const install = attempt("pnpm", ["install"], project);
+	return install
+		? [`install: ${install}`]
+		: drawingProblems(project, join(ROOT, "ui/shared/drawings"));
 }
 
 function checkPackage(framework: string, dir: string, shared: string): Array<string> {

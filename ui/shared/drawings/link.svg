@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Link: an underlined link in a paragraph. -->
+	<rect class="line" x="52" y="38" width="136" height="5" rx="2.5" />
+	<rect class="line" x="52" y="57" width="36" height="5" rx="2.5" />
+	<rect class="accent" x="96" y="56" width="56" height="7" rx="3.5" />
+	<rect class="accent" x="96" y="67" width="56" height="2" />
+	<rect class="line" x="160" y="57" width="28" height="5" rx="2.5" />
+	<rect class="line" x="52" y="80" width="92" height="5" rx="2.5" />
+</svg>

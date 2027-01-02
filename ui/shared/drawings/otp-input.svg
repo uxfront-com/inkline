@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- OTP Input: a focused row of cells, with half a code and a caret after it. -->
+	<rect class="ring" x="32" y="42" width="176" height="36" rx="9" />
+	<rect class="paper" x="36" y="46" width="23" height="28" rx="5" />
+	<rect class="paper" x="65" y="46" width="23" height="28" rx="5" />
+	<rect class="paper" x="94" y="46" width="23" height="28" rx="5" />
+	<rect class="paper" x="123" y="46" width="23" height="28" rx="5" />
+	<rect class="paper" x="152" y="46" width="23" height="28" rx="5" />
+	<rect class="paper" x="181" y="46" width="23" height="28" rx="5" />
+	<rect class="text" x="44" y="55" width="7" height="10" rx="2" />
+	<rect class="text" x="73" y="55" width="7" height="10" rx="2" />
+	<rect class="text" x="102" y="55" width="7" height="10" rx="2" />
+	<rect class="accent" x="133.5" y="52" width="1.5" height="16" />
+</svg>

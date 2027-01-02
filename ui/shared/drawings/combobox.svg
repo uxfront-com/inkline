@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Combobox: a focused input, and the suggestions its text matches. -->
+	<rect class="ring" x="60" y="10" width="120" height="36" rx="9" />
+	<rect class="paper" x="64" y="14" width="112" height="28" rx="6" />
+	<rect class="text" x="74" y="25" width="28" height="6" rx="3" />
+	<rect class="accent" x="105" y="20" width="1.5" height="16" />
+	<rect class="paper" x="64" y="52" width="112" height="44" rx="6" />
+	<rect class="tint" x="68" y="56" width="104" height="18" rx="4" />
+	<rect class="accent" x="78" y="62.5" width="24" height="5" rx="2.5" />
+	<rect class="text" x="102" y="62.5" width="36" height="5" rx="2.5" />
+	<rect class="accent" x="78" y="81" width="24" height="5" rx="2.5" />
+	<rect class="line" x="102" y="81" width="24" height="5" rx="2.5" />
+</svg>

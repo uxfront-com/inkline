@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Field: a label, its control and a hint. -->
+	<rect class="text" x="60" y="26" width="48" height="6" rx="3" />
+	<rect class="paper" x="60" y="40" width="120" height="30" rx="6" />
+	<rect class="line" x="70" y="52" width="56" height="6" rx="3" />
+	<rect class="line" x="60" y="80" width="88" height="5" rx="2.5" />
+</svg>

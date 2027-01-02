@@ -17,6 +17,7 @@
 	},
 	"dependencies": {
 		"@iconify-json/mdi": "^1.2.3",
+		"@inkline/shared": "workspace:*",
 		"@nuxt/content": "^3.17.0",
 		"@uxfront/layer-docs": "catalog:",
 		"@uxfront/layer-ui": "catalog:",

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Progress: a label and a count, above a track that's partly filled. -->
+	<rect class="text" x="50" y="42" width="56" height="6" rx="3" />
+	<rect class="line" x="162" y="42" width="28" height="6" rx="3" />
+	<rect class="paper" x="50" y="60" width="140" height="12" rx="6" />
+	<rect class="accent" x="50" y="60" width="84" height="12" rx="6" />
+</svg>

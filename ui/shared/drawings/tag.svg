@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Tag: a label with its remove button. -->
+	<rect class="tint-accent" x="72" y="46" width="96" height="28" rx="14" />
+	<rect class="accent" x="86" y="57" width="44" height="6" rx="3" />
+	<path class="stroke-accent" d="M146 56 l8 8 M154 56 l-8 8" />
+</svg>

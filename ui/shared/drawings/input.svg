@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="inkline-drawing" viewBox="0 0 240 120" focusable="false">
+	<!-- Input: a focused input with a caret after its text. -->
+	<rect class="ring" x="36" y="40" width="168" height="40" rx="9" />
+	<rect class="paper" x="40" y="44" width="160" height="32" rx="6" />
+	<rect class="text" x="52" y="57" width="60" height="6" rx="3" />
+	<rect class="accent" x="116" y="52" width="1.5" height="16" />
+</svg>
