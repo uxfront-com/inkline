@@ -1,5 +1,11 @@
 # @inkline-pro/angular
 
+## 0.1.1
+
+### Patch Changes
+
+- 3685e75: Say in the package's `LICENSE` how the yearly subscription works. The license gave you a year of updates, and didn't say what a renewal adds or what happens after you cancel. Now it says that each year you pay for adds every version we release in that year. If you cancel, or a payment fails, you keep every version your license covered up to the end of the last year you paid for, and you get no later ones. The code is the same.
+
 ## 0.1.0
 
 ### Minor Changes
