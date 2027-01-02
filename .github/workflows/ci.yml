@@ -122,7 +122,7 @@ jobs:
       # nothing there. So a run never reads what another pull request built, and what `main` saves
       # holds one commit's builds and doesn't grow.
       - name: Save turbo's cache
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
