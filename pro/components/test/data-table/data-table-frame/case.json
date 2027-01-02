@@ -1,0 +1,6 @@
+{
+	"description": "The frame alone, around a look of its own: it says what a search leaves, from the page `viewOf()` gives it.",
+	"ssr": {
+		"default": { "props": {} }
+	}
+}

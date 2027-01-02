@@ -126,8 +126,8 @@ export interface DataTableBulkBaseProps {
 export interface DataTableRootBaseProps {
 	/** What people typed in the search. */
 	query: string;
-	/** How many rows the search leaves, on all pages. */
-	count: number;
+	/** The page the table shows, from `viewOf()`. Its `count` is what screen readers hear. */
+	view: DataTableView<DataTableRow>;
 	/** The rows are on their way. */
 	loading?: boolean;
 	/** What went wrong. */

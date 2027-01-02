@@ -102,6 +102,7 @@ What catches people out:
   | `apps/docs/public/r/`                                                                                                                    | `pnpm --filter website registry`, which `generate` runs              |
   | `ui/components/src/recipes.ts`                                                                                                           | `node scripts/recipes.ts` in `ui/components`                         |
   | `ui/components/preview/`, `ui/components/preview-<framework>/`                                                                           | `preview:build` there, or `preview:build:<framework>` for one        |
+  | `ui/components/preview-<framework>/pro/`                                                                                                 | `preview:build` in `pro/components`                                  |
   | `ui/<framework>/dist/`, `ui/<framework>/.styleframe/`, `pro/<framework>/dist/`, `ui/theme/dist/`, `ui/shared/dist/`, `tooling/cli/dist/` | `pnpm run build`                                                     |
   | `coverage/`                                                                                                                              | `pnpm run test -- --coverage`                                        |
 

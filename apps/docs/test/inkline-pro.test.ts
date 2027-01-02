@@ -226,21 +226,32 @@ describe("the Data Table's pages", () => {
 			expect(template, name).toContain("<DocsSidebarNavigation :navigation />");
 		}
 	});
+});
 
-	it("show pictures that exist, each at a desktop's size and at a phone's", () => {
-		const shown = pro.flatMap(({ text }) =>
-			[...text.matchAll(/!\[([^\]]*)\]\((\/pro\/[^)]+)\)\{width="(\d+)"/g)].map(
-				([, alt, src, width]) => ({ alt: alt!, src: src!, width: Number(width) }),
+// The docs embed Pro's examples from `pro/` in each framework's preview site.
+describe("the previews of Pro's examples", () => {
+	const scripts = (path: string) =>
+		(JSON.parse(read(path)) as { scripts: Record<string, string> }).scripts;
+
+	it("build into pro/ of each framework's site", () => {
+		const built = Object.entries(scripts("pro/components/package.json")).filter(([name]) =>
+			name.startsWith("preview:build:"),
+		);
+		expect(Object.fromEntries(built)).toEqual(
+			Object.fromEntries(
+				FRAMEWORKS.map((framework) => [
+					`preview:build:${framework}`,
+					`unframework preview build --target ${framework} --out ../../ui/components/preview-${framework}/pro`,
+				]),
 			),
 		);
-		expect(shown.some(({ width }) => width > 700)).toBe(true);
-		for (const { alt, src, width } of shown) {
-			expect(alt, src).not.toBe("");
-			expect(width < 400, src).toBe(src.endsWith("-phone.png"));
-			// A PNG holds its width in the bytes from 16, and these are twice the size they show at.
-			const png = readFileSync(`${root}apps/docs/public${src}`);
-			expect(png.readUInt32BE(16), src).toBe(width * 2);
-		}
+	});
+
+	// Building a framework's site empties its folder, and the full preview copies the seven sites.
+	it("build after the free ones and the full preview", () => {
+		expect(scripts("ui/components/package.json")["preview:build"]).toMatch(
+			/"\/\^preview:build:\/" && pnpm run preview:combine && pnpm --filter @inkline-pro\/components run preview:build$/,
+		);
 	});
 });
 

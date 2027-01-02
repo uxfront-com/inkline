@@ -140,15 +140,27 @@ function coveredFrameworks(markdown: string): Array<string> {
 	return FRAMEWORKS.filter((framework) => switchers.every((slots) => slots.has(framework)));
 }
 
-/** Whether a page's markdown has a playground: an `::inkline-example` with `controls`. */
-const hasPlayground = (markdown: string) =>
-	[...markdown.matchAll(/^:{2,}inkline-example\{([^}]*)\}/gm)].some(([, attributes]) =>
-		/(?:^|\s)controls(?:\s|$)/.test(attributes!.replaceAll(/"[^"]*"/g, '""')),
-	);
+const PLAYGROUND_NOTE =
+	"This playground shows React, since Astro&#39;s static build renders an example with its first props only.";
+const INTERACTIVE_NOTE =
+	"This demo runs in React, since the component has no working controls on Astro.";
+
+/**
+ * The notes a page's examples need on Astro, in order: one under each `::inkline-example` with
+ * `interactive` or `controls`, which show React there. With both, `interactive` says why.
+ */
+const notesOnAstro = (markdown: string) =>
+	[...markdown.matchAll(/^:{2,}inkline-example\{([^}]*)\}/gm)].flatMap(([, attributes]) => {
+		const names = attributes!.replaceAll(/"[^"]*"/g, '""').split(/\s+/);
+		if (names.includes("interactive")) {
+			return [INTERACTIVE_NOTE];
+		}
+		return names.includes("controls") ? [PLAYGROUND_NOTE] : [];
+	});
 
 /**
  * Every page in `content/docs`: its file, its path without a framework, what it
- * covers, and whether it has a playground.
+ * covers, and the notes its examples need on Astro.
  */
 const contentPages = () =>
 	[...walk(content)]
@@ -160,7 +172,7 @@ const contentPages = () =>
 				source,
 				path: `/${source}`.replaceAll(/\/\d+\./g, "/").replace(/(?:\/index)?\.md$/, ""),
 				covers: coveredFrameworks(markdown),
-				playground: hasPlayground(markdown),
+				notes: notesOnAstro(markdown),
 			};
 		});
 
@@ -593,24 +605,29 @@ describe("the playground's frame", () => {
 	});
 });
 
-// A playground on Astro shows React, and its frame says so in a note under it,
-// in the prerendered HTML, so no page says it in prose.
-describe("the playground's note", () => {
-	const playgroundPages = contentPages()
-		.filter(({ playground }) => playground)
-		.map(({ path }) => path);
+// A playground on Astro shows React, and so does an interactive example. Its frame says so in a note
+// under it, in the prerendered HTML, so no page says it in prose.
+describe("the note under an example that shows React", () => {
+	const pages = contentPages().filter(({ notes }) => notes.length > 0);
 	const notes = (html: string) =>
 		[...html.matchAll(/<p[^>]*class="[^"]*\binkline-example-note\b[^>]*>([^<]*)<\/p>/g)].map(
 			([, text]) => text,
 		);
 
-	it.each(playgroundPages)("names React under the frame on Astro's %s", (path) => {
-		expect(notes(read(`docs/astro${path}.html`))).toEqual([
-			"This playground shows React, since Astro&#39;s static build renders an example with its first props only.",
-		]);
+	it("is on the pages of both kinds", () => {
+		const all = pages.flatMap((page) => page.notes);
+		expect(all).toContain(PLAYGROUND_NOTE);
+		expect(all).toContain(INTERACTIVE_NOTE);
 	});
 
-	it.each(playgroundPages)("has no note on React's %s", (path) => {
+	it.each(pages)(
+		"is under each frame that needs it on Astro's $path",
+		({ path, notes: needed }) => {
+			expect(notes(read(`docs/astro${path}.html`))).toEqual(needed);
+		},
+	);
+
+	it.each(pages)("isn't on React's $path", ({ path }) => {
 		expect(notes(read(`docs/react${path}.html`))).toEqual([]);
 	});
 });
