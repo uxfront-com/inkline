@@ -14,6 +14,9 @@ const NO_COMPONENT: Record<string, string> = {
 	placeholder: "its component hasn't shipped yet",
 };
 
+/** The name of each recipe a file exports. */
+const EXPORTED_RECIPES = /(?<=^export const )use\w+Recipe\b/gm;
+
 /** The names of the folders right inside `path`. */
 function foldersIn(path: string): Array<string> {
 	return readdirSync(path, { withFileTypes: true })
@@ -38,16 +41,14 @@ await test("every component takes its recipes from the folder with its name", ()
 	const folderOf = new Map<string, string>();
 	for (const file of globSync(`${RECIPES}/*/*.ts`, { exclude: ["**/*.test.ts"] })) {
 		// A file can export more than one, like `useProgressRecipe.ts`.
-		for (const [, recipe] of readFileSync(file, "utf8").matchAll(
-			/^export const (use\w+Recipe)\b/gm,
-		)) {
+		for (const recipe of readFileSync(file, "utf8").match(EXPORTED_RECIPES) ?? []) {
 			folderOf.set(recipe, basename(dirname(file)));
 		}
 	}
 	const elsewhere: Array<string> = [];
 	for (const component of foldersIn(COMPONENTS)) {
 		for (const file of globSync(join(COMPONENTS, component, "**/*.styleframe.ts"))) {
-			for (const recipe of new Set(readFileSync(file, "utf8").match(/\buse\w+Recipe\b/g))) {
+			for (const recipe of new Set(readFileSync(file, "utf8").match(/\buse\w+Recipe\b/g) ?? [])) {
 				const folder = folderOf.get(recipe);
 				if (folder !== component) {
 					elsewhere.push(`${component} uses ${recipe} from ${folder ?? "no recipe folder"}`);
