@@ -40,7 +40,7 @@
 		"vite": "catalog:"
 	},
 	"peerDependencies": {
-		"@inkline/react": ">=0.4.0",
+		"@inkline/react": ">=0.5.0",
 		"react": ">=19.2"
 	}
 }
