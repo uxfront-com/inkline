@@ -39,8 +39,9 @@ The release runs in two phases, through [`.github/workflows/changesets.yml`](../
 
 ### Phase A: collect changesets
 
-On every push to `main`, `changesets.yml` calls the shared release workflow, [`release.yml` in `uxfront-com/.github`](https://github.com/uxfront-com/.github/blob/main/.github/workflows/release.yml), pinned to a commit SHA. While changesets are pending, its version job runs [`changesets/action`](https://github.com/changesets/action), which opens or updates a PR titled `chore: update versions`. That PR:
+On every push to `main`, `changesets.yml` calls the shared release workflow, [`release.yml` in `uxfront-com/.github`](https://github.com/uxfront-com/.github/blob/main/.github/workflows/release.yml), pinned to a commit SHA. While changesets are pending, its version job runs [`changesets/action`](https://github.com/changesets/action), which opens or updates a PR titled `chore: update versions`. It versions the packages with `pnpm run ci:version`. That PR:
 
+- Gives `inkline` at least a minor, as [The version of `inkline`](#the-version-of-inkline) says.
 - Applies every pending `.changeset/*.md` file to the `package.json` versions.
 - Updates the internal `@inkline/*` dependencies, as `updateInternalDependencies: "patch"` sets.
 - Updates each package's `CHANGELOG.md`.
@@ -83,6 +84,16 @@ Keep in mind that npm expires a new trusted publisher that hasn't published with
 
 The seven `@inkline-pro/<framework>` packages need them too, before their first release. In the commands, put `@inkline-pro/<framework>` in place of `@inkline/<name>`.
 
+### The version of `inkline`
+
+Every release moves `inkline`, so one version number names the release and its changelog page. You don't add a changeset for that. `pnpm run ci:version` first runs [`tooling/release-bump`](../tooling/release-bump/src/cli.ts), which reads the pending changesets and adds one for `inkline` when it needs it:
+
+- **A `major`** when any of them is a `major` for a public package. Inkline Pro's packages and the ones at `0.x` count too.
+- **A `minor`** when they bump a public package by less.
+- **Nothing** when they already bump `inkline` by that much or more, or when they bump no public package.
+
+The entry it adds to the changelog of `inkline` names the packages that changed and their new versions. Every other package gets the version its changesets give it.
+
 ### The version of `@inkline/shared`
 
 It starts at 1.0.0, with a `major` changeset, and the framework packages depend on it with a caret range. On `0.x`, a caret range stops at the next minor, so two packages released a minor apart would each bring a copy of their own. Its `./config/*` subpaths are for Inkline's own packages and can change in any version, so a change there is a `patch`.
@@ -122,7 +133,7 @@ For a one-off release, like when CI is down, a maintainer logged in to npm can p
 git checkout main && git pull
 pnpm install --frozen-lockfile
 pnpm run ci:prepublish
-pnpm exec changeset version
+pnpm run ci:version
 pnpm exec changeset publish
 git push --follow-tags
 ```

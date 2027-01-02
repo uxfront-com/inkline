@@ -129,7 +129,7 @@ export default defineConfig({
 		},
 		{
 			// Command-line scripts: what they print to the console is their output.
-			files: ["apps/docs/scripts/**", "pro/endpoint/scripts/**"],
+			files: ["apps/docs/scripts/**", "pro/endpoint/scripts/**", "tooling/release-bump/src/cli.ts"],
 			rules: {
 				"no-console": "off",
 			},

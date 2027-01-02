@@ -47,6 +47,7 @@ The components' outputs import `virtual:styleframe` as written. Unframework pass
 | `@inkline/license-check` (private)                                       | Keeps the free code apart from `pro/`, and its license on every package there                                                                                                |
 | `@inkline/package-check` (private)                                       | Packs each framework package and checks it in a fresh project                                                                                                                |
 | `@inkline/registry-check` (private)                                      | Runs `inkline add` and shadcn's command in each framework's starter app, and `inkline add` with each package manager                                                         |
+| `@inkline/release-bump` (private)                                        | Gives `inkline` at least a minor in every release, before `changeset version` runs                                                                                           |
 | `website` (`apps/docs`)                                                  | The documentation site                                                                                                                                                       |
 
 Inkline's compiler packages were removed once the components moved to Unframework.
